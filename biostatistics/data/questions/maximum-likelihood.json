@@ -1,0 +1,1027 @@
+{
+ "stimuli": {
+  "maximum-likelihood-s1": {
+   "kind": "quantitative",
+   "title": "Ticks from a meadow",
+   "text": "A lab tests 25 ticks from one meadow. Eight carry a certain bacterium. For several values of the true proportion <i>p</i>, a student works out the probability of exactly 8 carriers out of 25, and its natural logarithm.",
+   "invented": true,
+   "table": {
+    "caption": "Likelihood of p when 8 of 25 ticks are carriers (invented data for practice)",
+    "cols": [
+     "p",
+     "Likelihood",
+     "Log-likelihood"
+    ],
+    "rows": [
+     [
+      "0.10",
+      "0.0018",
+      "−6.32"
+     ],
+     [
+      "0.20",
+      "0.0623",
+      "−2.78"
+     ],
+     [
+      "0.32",
+      "0.1690",
+      "−1.78"
+     ],
+     [
+      "0.40",
+      "0.1200",
+      "−2.12"
+     ],
+     [
+      "0.50",
+      "0.0322",
+      "−3.44"
+     ],
+     [
+      "0.55",
+      "0.0115",
+      "−4.46"
+     ]
+    ]
+   }
+  },
+  "maximum-likelihood-s2": {
+   "kind": "quantitative",
+   "title": "Wasps choose a color",
+   "text": "Ecologists hang up nest blocks in four colors, the same number of each. A total of 100 solitary wasps settle in them. If color does not matter, 25 are expected in each color.",
+   "invented": true,
+   "table": {
+    "caption": "Wasps by color of the nest block (invented data for practice)",
+    "cols": [
+     "Color",
+     "Observed (O)",
+     "Expected (E)",
+     "2 × O × ln(O/E)"
+    ],
+    "rows": [
+     [
+      "Yellow",
+      "34",
+      "25",
+      "20.91"
+     ],
+     [
+      "White",
+      "28",
+      "25",
+      "6.35"
+     ],
+     [
+      "Blue",
+      "21",
+      "25",
+      "?"
+     ],
+     [
+      "Black",
+      "17",
+      "25",
+      "−13.11"
+     ]
+    ]
+   }
+  },
+  "maximum-likelihood-s3": {
+   "kind": "quantitative",
+   "title": "What sends bees out?",
+   "text": "On 50 days, a beekeeper counts how many bees leave a hive in one minute. Four regression models are fitted by maximum likelihood to the same 50 days.",
+   "invented": true,
+   "table": {
+    "caption": "Four models for the number of bees leaving, n = 50 (invented data for practice)",
+    "cols": [
+     "Model",
+     "Explanatory variables",
+     "Log-likelihood"
+    ],
+    "rows": [
+     [
+      "0",
+      "none",
+      "−172.4"
+     ],
+     [
+      "1",
+      "temperature",
+      "−155.1"
+     ],
+     [
+      "2",
+      "temperature, wind",
+      "−148.6"
+     ],
+     [
+      "3",
+      "temperature, wind, clouds",
+      "−148.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-maximum-likelihood-1",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the maximum likelihood estimate of <i>p</i>?",
+   "stimulus": "maximum-likelihood-s1",
+   "options": [
+    "0.169, the largest likelihood in the table",
+    "0.50, the value in the middle of the possible range",
+    "0.32, the value under which 8 of 25 is most probable",
+    "0.55, the value with the most negative logarithm in this part"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a proportion, the maximum likelihood estimate is the sample proportion.",
+    "options": [
+     "That is the height of the curve. The estimate is the value of <i>p</i> where the height is reached.",
+     "The data make 0.32 more than five times as likely as 0.50.",
+     "Right: it is the sample proportion, 8/25.",
+     "A more negative logarithm means a worse fit."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-2",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large is the likelihood at 0.32 as the likelihood at 0.50?",
+   "stimulus": "maximum-likelihood-s1",
+   "why": {
+    "correct": "$\\frac{0.1690}{0.0322} = 5.2$. The data are about five times as probable if <i>p</i> is 0.32."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.169,
+      0.0322
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.169,
+        0.0322
+       ]
+      },
+      "why": "\"How many times\" asks for a ratio, not a difference."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.32,
+        0.5
+       ]
+      },
+      "why": "Compare the likelihoods, not the values of <i>p</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-3",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Test the null hypothesis that <i>p</i> = 0.50 with a likelihood ratio test. Write the setup for the statistic from the two log-likelihoods. Then give its value.",
+   "stimulus": "maximum-likelihood-s1",
+   "why": {
+    "correct": "$2 \\times (-1.78 + 3.44) = 3.32$. With 1 degree of freedom the critical value at α = 0.05 is 3.841, so you fail to reject."
+   },
+   "setup": {
+    "answer": "2 * (-1.78 - (-3.44))",
+    "mistakes": [
+     {
+      "expr": "-1.78 - (-3.44)",
+      "why": "Double the difference. The factor 2 makes the chi-square distribution fit."
+     },
+     {
+      "expr": "2 * (-3.44 - (-1.78))",
+      "why": "The model with the free parameter fits better, so its log-likelihood comes first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "sub",
+        "args": [
+         -1.78,
+         -3.44
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-4",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which values of <i>p</i> would the likelihood ratio test reject at α = 0.05 (critical value 3.841)? Select all that apply.",
+   "stimulus": "maximum-likelihood-s1",
+   "options": [
+    "0.10",
+    "0.20",
+    "0.40",
+    "0.50"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The values that are not rejected form a 95% confidence interval. This one runs from about 0.16 to 0.51.",
+    "options": [
+     "Right: 2 × (−1.78 + 6.32) = 9.08.",
+     "2 × (−1.78 + 2.78) = 2.00, which is below 3.841.",
+     "2 × (−1.78 + 2.12) = 0.68, which is below 3.841.",
+     "2 × (−1.78 + 3.44) = 3.32, which is below 3.841."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-5",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the missing value for blue.",
+   "stimulus": "maximum-likelihood-s2",
+   "why": {
+    "correct": "$2 \\times 21 \\times \\ln\\left(\\frac{21}{25}\\right) = 42 \\times (-0.174) = -7.32$. It is negative because fewer wasps came than expected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      42,
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          21,
+          25
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        21,
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            21,
+            25
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Double it. The factor 2 belongs to each term."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        25
+       ]
+      },
+      "why": "That is the term of the usual chi-square, (O − E)²/E."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-6",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the value of <i>G</i> for the whole table.",
+   "stimulus": "maximum-likelihood-s2",
+   "why": {
+    "correct": "$20.91 + 6.35 - 7.32 - 13.11 = 6.83$, or 6.82 without rounding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          34,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              34,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              28,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          21,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              21,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          17,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              17,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        20.91,
+        6.35,
+        7.32,
+        13.11
+       ]
+      },
+      "why": "Keep the minus signs. Terms with O below E are negative."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.82,
+        2
+       ]
+      },
+      "why": "The terms in the table already contain the factor 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-7",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With 3 degrees of freedom, p = 0.078. What is the conclusion at α = 0.05?",
+   "stimulus": "maximum-likelihood-s2",
+   "options": [
+    "Wasps of this species have no preference among the four colors",
+    "The data do not give clear evidence of a color preference",
+    "Yellow is preferred, since 34 is the largest count",
+    "There is a 7.8% chance that the colors are equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The steps after the statistic are those of a goodness-of-fit test.",
+    "options": [
+     "A test cannot show that a preference is absent.",
+     "Right: fail to reject. A larger sample might settle it.",
+     "One color has to come first even if color does not matter.",
+     "The p-value is worked out as if color did not matter."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-8",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The usual chi-square for the same counts is 6.80. What does this comparison show?",
+   "stimulus": "maximum-likelihood-s2",
+   "options": [
+    "One of the two values contains an error in the calculation",
+    "The G-test is more powerful, since 6.82 is larger",
+    "The G-test has fewer degrees of freedom",
+    "The two tests nearly agree for large counts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Report the one that you planned, or that your class uses. The rules for expected counts are the same.",
+    "options": [
+     "They are two different measures of the same gaps.",
+     "Which one is larger varies from table to table.",
+     "Both have 3 here.",
+     "Right: they approach the same distribution."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-9",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the likelihood ratio statistic that tests whether wind adds anything to temperature.",
+   "stimulus": "maximum-likelihood-s3",
+   "why": {
+    "correct": "$2 \\times (-148.6 + 155.1) = 13.0$ with 1 degree of freedom, p below 0.001. Wind adds information."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        -148.6,
+        -155.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -148.6,
+        -155.1
+       ]
+      },
+      "why": "Double the difference between the log-likelihoods."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "sub",
+         "args": [
+          -148.6,
+          -172.4
+         ]
+        }
+       ]
+      },
+      "why": "That compares model 2 with no variables. Compare it with model 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-10",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees of freedom does a test of model 3 against model 1 have?",
+   "stimulus": "maximum-likelihood-s3",
+   "why": {
+    "correct": "Model 3 has two more parameters: a slope for wind and a slope for clouds. So df = 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Two variables are added, not one."
+     },
+     {
+      "value": 46,
+      "why": "Those are the residual degrees of freedom of model 3. This test counts the added parameters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-11",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from the comparison of model 3 with model 2?",
+   "stimulus": "maximum-likelihood-s3",
+   "options": [
+    "Clouds add almost nothing once temperature and wind are known",
+    "Model 3 is better, because its log-likelihood is higher",
+    "Bees do not react to clouds in any way",
+    "Model 2 is wrong, because it leaves out a variable"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test charges for extra parameters through its degrees of freedom.",
+    "options": [
+     "Right: 2 × 0.1 = 0.2, far below 3.841.",
+     "The larger of two nested models has the higher value nearly each time. The question is by how much.",
+     "That accepts the null hypothesis. Clouds may also act by way of temperature.",
+     "A simpler model that fits about as well is preferred."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-12",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A colleague wants to compare \"temperature, wind\" with \"clouds, humidity\" in the same way. What is the problem?",
+   "stimulus": "maximum-likelihood-s3",
+   "options": [
+    "The two models have the same number of days",
+    "The log-likelihoods are negative numbers",
+    "Neither model contains the other",
+    "Neither model has an indicator variable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For models that are not nested, use a criterion such as the one in the next topic.",
+    "options": [
+     "The same data are needed, so this is fine.",
+     "That is usual and does no harm.",
+     "Right: the test needs nested models.",
+     "Nothing requires one."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-13",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "A likelihood of 0.0322 at <i>p</i> = 0.50. How should this be read?",
+   "options": [
+    "There is a 3.22% chance that <i>p</i> is 0.50",
+    "The estimate of <i>p</i> is off by about 0.0322 from the true proportion",
+    "The null hypothesis is rejected at the 5% level",
+    "If <i>p</i> is 0.50, these data have a probability of 0.0322"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same formula, other question: probability runs from a known <i>p</i> to data, likelihood from known data to <i>p</i>.",
+    "options": [
+     "A parameter is a fixed number here. The probability belongs to the data.",
+     "A likelihood is not an error.",
+     "A likelihood is not a p-value. It leaves out the more extreme results.",
+     "Right: the parameter is supposed, and the data are judged."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-14",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two plants are tested, and each carries a virus with probability <i>p</i>, independently. The first one does, and the second one does not. Find the likelihood of this result at <i>p</i> = 0.3.",
+   "why": {
+    "correct": "Multiply the probabilities: $0.3 \\times 0.7 = 0.21$. Trying other values shows that <i>p</i> = 0.5 gives the maximum, 0.25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      0.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.3,
+        0.7
+       ]
+      },
+      "why": "The order is known here: first yes, then no. So there is one way, not two."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.3
+       ]
+      },
+      "why": "The second plant does not carry the virus. Its probability is 1 − 0.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-15",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 2 × 2 table of frogs has observed counts 30, 10, 20 and 20, with expected counts 25, 15, 25 and 15. Find <i>G</i>.",
+   "why": {
+    "correct": "$2 \\times (5.47 - 4.05 - 4.46 + 5.75) = 5.42$, or 5.41 with more digits. The usual chi-square is 5.33. Both have 1 degree of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              30,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              10,
+              15
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              20,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              20,
+              15
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              30,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              10,
+              15
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              20,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              20,
+              15
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Double the sum at the end."
+     },
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         30,
+         10,
+         20,
+         20
+        ],
+        [
+         25,
+         15,
+         25,
+         15
+        ]
+       ]
+      },
+      "why": "That is the usual chi-square, with squared gaps. The question asks for G."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-16",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do programs work with the logarithm of the likelihood?",
+   "options": [
+    "It turns negative results into positive ones, which are easier to compare",
+    "Products of many small numbers become sums",
+    "It moves the maximum closer to the true value",
+    "It makes the likelihoods add up to 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With 1,000 patients the likelihood itself would be too small for a calculator.",
+    "options": [
+     "It does the opposite: probabilities below 1 have negative logarithms.",
+     "Right: and the maximum is at the same value of the parameter.",
+     "The logarithm keeps the maximum where it is.",
+     "Likelihoods need not add up to 1, with or without a logarithm."
+    ]
+   }
+  },
+  {
+   "id": "bst-maximum-likelihood-17",
+   "unit": "many-variables",
+   "topic": "maximum-likelihood",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A model with 5 slopes has a log-likelihood of −210.0. Without two of these slopes it is −211.5. The critical values are 3.841 (df = 1), 5.991 (df = 2) and 11.070 (df = 5). Complete the report.",
+   "why": {
+    "correct": "Twice the difference, one degree of freedom for each parameter removed."
+   },
+   "specific": {
+    "frame": "The likelihood ratio statistic is ___ with ___ degrees of freedom, so the two variables ___.",
+    "slots": {
+     "a": {
+      "label": "Statistic",
+      "options": [
+       "3.0",
+       "1.5",
+       "6.0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Double the difference between the log-likelihoods.",
+       "2": "The difference is 1.5. Doubled once, it is 3.0."
+      }
+     },
+     "b": {
+      "label": "Degrees of freedom",
+      "options": [
+       "2",
+       "5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Count the slopes that were removed, not all of them."
+      }
+     },
+     "c": {
+      "label": "Conclusion",
+      "options": [
+       "show no clear added value",
+       "clearly improve the model"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "3.0 is below 5.991."
+      }
+     }
+    },
+    "model": "The likelihood ratio statistic is 3.0 with 2 degrees of freedom, so the two variables show no clear added value."
+   }
+  }
+ ]
+}

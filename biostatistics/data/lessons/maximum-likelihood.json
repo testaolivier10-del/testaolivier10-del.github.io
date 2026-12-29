@@ -1,0 +1,71 @@
+{
+ "topic": "maximum-likelihood",
+ "hook": "Seven of ten owl boxes are in use. What is the true rate? It could be 70%. It could be 50% with some luck. Could it be 20%? There is one question that sorts all these values: how probable would my data be?",
+ "prereq": [
+  {
+   "q": "A binomial variable counts successes in 10 trials with <i>p</i> = 0.5. What does the formula give for 7?",
+   "options": [
+    "The probability of exactly 7 successes",
+    "The probability of 7 or more successes",
+    "The expected number of successes"
+   ],
+   "correct": 0,
+   "why": "This topic uses the same formula, with the data fixed and <i>p</i> changing.",
+   "review": "binomial-probabilities"
+  },
+  {
+   "q": "Where does a chi-square distribution with 1 degree of freedom cut off the upper 5%?",
+   "options": [
+    "At 3.841",
+    "At 1.96",
+    "At 0.05"
+   ],
+   "correct": 0,
+   "why": "The number 3.841 is 1.96 squared.",
+   "review": "comparing-variances"
+  }
+ ],
+ "figure": {
+  "figure": "likelihood-owl-boxes",
+  "caption": "A sharp peak means that the data pin the parameter down."
+ },
+ "chain": [
+  {
+   "cause": "Fix the data and try many values of the parameter",
+   "effect": "each value gets a likelihood"
+  },
+  {
+   "cause": "Pick the value with the highest likelihood",
+   "effect": "that is the maximum likelihood estimate"
+  },
+  {
+   "cause": "Compare the best value with the null value",
+   "effect": "the ratio shows how much better the best one fits"
+  },
+  {
+   "cause": "Take the logarithm and double it",
+   "effect": "the result follows a chi-square distribution if the null hypothesis is true"
+  }
+ ],
+ "ideas": [
+  "Likelihood: probability of these data for a supposed parameter value.",
+  "Statistic: $2 \\times (\\ln L_{\\text{large}} - \\ln L_{\\text{small}})$. df = number of extra parameters.",
+  "<i>G</i> = $2 \\sum O \\ln\\frac{O}{E}$, close to the usual chi-square.",
+  "The test needs nested models fitted to the same data."
+ ],
+ "misconception": {
+  "wrong": "The likelihood of a value is the probability that the value is true.",
+  "right": "It is the probability of the data if the value were true. Likelihoods of different values need not add up to 1."
+ },
+ "check": [
+  "bst-maximum-likelihood-1",
+  "bst-maximum-likelihood-2",
+  "bst-maximum-likelihood-3",
+  "bst-maximum-likelihood-5",
+  "bst-maximum-likelihood-6",
+  "bst-maximum-likelihood-9",
+  "bst-maximum-likelihood-11",
+  "bst-maximum-likelihood-14"
+ ],
+ "summary": "Likelihood turns the usual question around: which value of the parameter makes these data most probable? That value is the maximum likelihood estimate. Twice the difference between two log-likelihoods is a test statistic with a chi-square distribution. For counts this is the G-test, and for nested regression models it tells you whether the extra variables earn their place."
+}

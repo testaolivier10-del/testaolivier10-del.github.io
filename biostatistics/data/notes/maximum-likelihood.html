@@ -1,0 +1,59 @@
+<p>A forester puts up 10 nest boxes for owls. A year later, 7 are in use (invented data). What is the true proportion <i>p</i> of such boxes that owls use? The natural guess is 0.7. This topic shows why, and turns the reason into a method that works for almost any model.</p>
+
+<h2>Turn the question around</h2>
+<p>For a known <i>p</i>, the binomial formula gives the probability of the data. Now the data are known and <i>p</i> is not. So keep "7 of 10" fixed and try different values of <i>p</i>:</p>
+<table class="compare">
+<thead><tr><th><i>p</i></th><th>0.3</th><th>0.5</th><th>0.6</th><th>0.7</th><th>0.8</th><th>0.9</th></tr></thead>
+<tbody><tr><th>Probability of 7 of 10</th><td>0.009</td><td>0.117</td><td>0.215</td><td>0.267</td><td>0.201</td><td>0.057</td></tr></tbody>
+</table>
+<p>Read this way, as a function of the parameter, the probability of the data is called the likelihood, and the whole curve is the <b>likelihood function</b>. The value at the top is the <b>maximum likelihood estimate</b>. Here it is 0.7, the sample proportion. For normal data, the estimate of the mean is the sample mean, and least squares gives the same line as maximum likelihood. So you have used the method for a long time without its name.</p>
+<figure id="fig-owls" data-fig="likelihood-owl-boxes"><figcaption>Both samples have the same estimate. The larger one leaves far fewer values in the running.</figcaption></figure>
+<p>A likelihood is <b>not</b> the probability that <i>p</i> has a certain value. It is the probability of the data if <i>p</i> had that value.</p>
+
+<h2>Why logarithms?</h2>
+<p>For independent units, the probabilities multiply. A product of a hundred small numbers is tiny. Logarithms turn it into a sum, the <b>log-likelihood</b>, and the top stays at the same place. A log-likelihood is usually negative. Closer to zero is better: −120 beats −125 on the same data.</p>
+
+<h2>The likelihood ratio test</h2>
+<p>How much worse is the null value than the best value? Compare their likelihoods. The test statistic is</p>
+<p>$$G = 2 \times \ln\left(\frac{L_{\text{best}}}{L_{\text{null}}}\right) = 2 \times (\ln L_{\text{best}} - \ln L_{\text{null}})$$</p>
+<p>If the null hypothesis is true and the sample is not small, <i>G</i> follows about a chi-square distribution. The degrees of freedom are the number of parameters that the null hypothesis fixes.</p>
+<div class="worked">
+<p><b>Worked problem: do owls use half of the boxes?</b> Test <i>p</i> = 0.5 with 7 of 10, and then with 70 of 100.</p>
+<p><b>1. Ratio.</b> $\frac{0.2668}{0.1172} = 2.28$. The data are 2.28 times as probable at 0.7 as at 0.5.</p>
+<p><b>2. Statistic.</b> $2 \times \ln(2.28) = 1.65$.</p>
+<p><b>3. Decision.</b> With 1 degree of freedom the critical value is 3.841, and p = 0.20. Fail to reject. Ten boxes are too few to tell.</p>
+<p><b>4. A larger sample.</b> With 70 of 100 the statistic is ten times as large, 16.5, and p is below 0.001. The estimate is the same. The curve is narrower.</p>
+</div>
+<p>All values of <i>p</i> with <i>G</i> below 3.841 form a 95% confidence interval: 0.39 to 0.92 for the 10 boxes. It is not symmetric around 0.7, and it cannot leave the range from 0 to 1.</p>
+
+<h2>The G-test for counts</h2>
+<p>The same idea applied to a table of counts gives the <b>G-test</b>. For observed counts <i>O</i> and expected counts <i>E</i>:</p>
+<p>$$G = 2 \sum O \times \ln\left(\frac{O}{E}\right)$$</p>
+<div class="worked">
+<p><b>Worked problem: seeds and feeders.</b> A total of 120 finches visit three feeders with different seeds: 52, 38 and 30 birds. Do they have a preference?</p>
+<p><b>1. Expected.</b> 40 at each feeder, if the seeds do not matter.</p>
+<p><b>2. Terms.</b> $52 \ln(1.30) = 13.64$, $38 \ln(0.95) = -1.95$, and $30 \ln(0.75) = -8.63$.</p>
+<p><b>3. Add and double.</b> $2 \times (13.64 - 1.95 - 8.63) = 6.12$, or 6.13 without rounding.</p>
+<p><b>4. Decision.</b> df = $3 - 1 = 2$, the critical value is 5.991, and p = 0.047. Reject. The visits are not spread evenly.</p>
+<p><b>5. Compare.</b> The usual chi-square is $\frac{144 + 4 + 100}{40} = 6.20$, p = 0.045. The two tests agree closely.</p>
+</div>
+<p>The G-test also works for contingency tables, with the same expected counts and degrees of freedom as chi-square. The conditions are the same too. Some fields, such as genetics and ecology, use it often. A category with a count of zero adds zero to the sum.</p>
+
+<h2>Comparing nested models</h2>
+<p>Two models are <b>nested</b> if the smaller one is the larger one with some parameters set to zero. "Growth from light" is nested in "growth from light and water". Fit both to the same data, and double the difference between the log-likelihoods.</p>
+<div class="worked">
+<p><b>Worked problem: does soil type matter?</b> A model for plant growth has a log-likelihood of −94.2 with light alone, and −90.0 with light and two indicators for soil type. Do the soils add anything?</p>
+<p><b>1. Statistic.</b> $2 \times (-90.0 + 94.2) = 8.4$.</p>
+<p><b>2. Degrees of freedom.</b> Two parameters were added, so df = 2.</p>
+<p><b>3. Decision.</b> 8.4 is above 5.991, and p = 0.015. Growth is linked to soil type, for equal light.</p>
+</div>
+<p>This is how a category with several levels is tested in one step. Programs often print −2 times the log-likelihood, or a close relative called the <b>deviance</b>. Smaller is better, and the difference between two nested models is the test statistic. For ordinary regression, an F-test does the same job and is more exact in small samples. For the models of the next topics, likelihood is the standard tool.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a likelihood as the probability of a hypothesis.</b> That needs a prior probability as well.</li>
+<li><b>Forgetting the factor 2,</b> or using a logarithm to base 10.</li>
+<li><b>Dropping the minus signs in the G-test.</b> Some terms are negative. The sum is not.</li>
+<li><b>Comparing models fitted to different patients.</b> If the added variable has missing values, the program may drop people without a word.</li>
+<li><b>Confusing this with the likelihood ratio of a diagnostic test.</b> Both compare two probabilities of the same evidence, but the uses differ.</li>
+</ul>
