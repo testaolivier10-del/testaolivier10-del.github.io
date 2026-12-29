@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "renal-acid-excretion-s1": {
+   "kind": "quantitative",
+   "title": "A day of urine from three people",
+   "text": "Everyone makes acid from food. The urine of a full day was analyzed. Per and Quinn eat the same diet. Rosa has eaten very little for two weeks, and her tissues make extra acid.",
+   "invented": true,
+   "table": {
+    "caption": "Acid in urine (invented data for practice)",
+    "cols": [
+     "Person",
+     "Titratable acid (mmol)",
+     "NH<sub>4</sub><sup>+</sup> (mmol)",
+     "HCO<sub>3</sub><sup>−</sup> (mmol)",
+     "Nonvolatile acid made (mmol)"
+    ],
+    "rows": [
+     [
+      "Per",
+      "26",
+      "44",
+      "2",
+      "68"
+     ],
+     [
+      "Quinn",
+      "15",
+      "14",
+      "1",
+      "68"
+     ],
+     [
+      "Rosa",
+      "48",
+      "192",
+      "0",
+      "255"
+     ]
+    ]
+   }
+  },
+  "renal-acid-excretion-s2": {
+   "kind": "quantitative",
+   "title": "Five days of an acid salt",
+   "text": "A volunteer swallows a salt that adds 120 mmol of acid a day for five days. The usual acid load is 60 mmol a day.",
+   "invented": true,
+   "table": {
+    "caption": "Answer to an acid load (invented data for practice)",
+    "cols": [
+     "Day",
+     "Urine pH",
+     "Titratable acid (mmol)",
+     "NH<sub>4</sub><sup>+</sup> (mmol)",
+     "Plasma HCO<sub>3</sub><sup>−</sup> (mmol/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "6.0",
+      "22",
+      "38",
+      "25"
+     ],
+     [
+      "1",
+      "5.1",
+      "36",
+      "60",
+      "22"
+     ],
+     [
+      "3",
+      "5.0",
+      "39",
+      "112",
+      "20"
+     ],
+     [
+      "5",
+      "5.0",
+      "40",
+      "140",
+      "20"
+     ]
+    ]
+   }
+  },
+  "renal-acid-excretion-s3": {
+   "kind": "quantitative",
+   "title": "A drug that blocks carbonic anhydrase",
+   "text": "The amount of filtered bicarbonate that is still in the tubule was measured before and after the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Bicarbonate left in the tubule (invented data for practice)",
+    "cols": [
+     "Place",
+     "Before (%)",
+     "With the drug (%)"
+    ],
+    "rows": [
+     [
+      "End of the proximal tubule",
+      "18",
+      "62"
+     ],
+     [
+      "Start of the distal tubule",
+      "6",
+      "38"
+     ],
+     [
+      "Urine",
+      "0.1",
+      "28"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-renal-acid-excretion-1",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do the kidneys take back filtered bicarbonate?",
+   "options": [
+    "A pump on the tubule side carries it into the cell",
+    "It slips between the cells together with water",
+    "It is swapped for chloride at the macula densa",
+    "H<sup>+</sup> turns it into CO<sub>2</sub>, which enters the cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One H<sup>+</sup> goes out, one HCO<sub>3</sub><sup>−</sup> goes to the blood. The H<sup>+</sup> is used over and over.",
+    "options": [
+     "No pump for it is known on that side in the proximal tubule.",
+     "The amount that goes this way is small.",
+     "The macula densa senses salt. It does not do this job.",
+     "Right: inside the cell the reaction runs back, and bicarbonate leaves on the blood side."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-2",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of reclaiming one bicarbonate ion in the proximal tubule in order.",
+   "options": [
+    "The cell sends H<sup>+</sup> into the tubule in exchange for Na<sup>+</sup>",
+    "H<sup>+</sup> joins filtered HCO<sub>3</sub><sup>−</sup>",
+    "Carbonic anhydrase on the brush border makes CO<sub>2</sub> and water",
+    "CO<sub>2</sub> diffuses into the cell",
+    "In the cell it becomes H<sup>+</sup> and HCO<sub>3</sub><sup>−</sup> again",
+    "HCO<sub>3</sub><sup>−</sup> leaves on the blood side with Na<sup>+</sup>"
+   ],
+   "why": {
+    "correct": "The H<sup>+</sup> in the cell is ready for the next round. Nothing has left the body."
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-3",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net acid excretion of Per, in mmol per day?",
+   "stimulus": "renal-acid-excretion-s1",
+   "why": {
+    "correct": "26 + 44 − 2 = 68 mmol. This equals the acid that was made, so Per is in balance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        26,
+        44
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        26,
+        44
+       ]
+      },
+      "why": "Bicarbonate in the urine is lost base. Subtract it."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        26,
+        44,
+        2
+       ]
+      },
+      "why": "Losing base has the same effect as keeping acid, so subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-4",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much acid does Quinn keep in the body each day, in mmol?",
+   "stimulus": "renal-acid-excretion-s1",
+   "why": {
+    "correct": "Quinn excretes 15 + 14 − 1 = 28 mmol and makes 68. So 40 mmol a day are kept."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          15,
+          14
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is what leaves. Compare it with the 68 mmol that are made."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-5",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Quinn has a GFR of 22 mL/min. Which part of the job has suffered the most?",
+   "stimulus": "renal-acid-excretion-s1",
+   "options": [
+    "Holding on to bicarbonate",
+    "Making ammonium",
+    "Lowering the pH of the urine",
+    "Filtering phosphate for titratable acid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In chronic kidney disease the lack of ammonium is the main reason why acid builds up.",
+    "options": [
+     "Only 1 mmol was lost.",
+     "Right: 14 mmol against 44 in Per. Fewer nephrons mean fewer cells that make it.",
+     "The table does not show a urine pH. The largest gap is in ammonium.",
+     "This is lower too, but by 11 mmol, not by 30."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-6",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does Rosa get rid of almost four times as much acid as Per?",
+   "stimulus": "renal-acid-excretion-s1",
+   "options": [
+    "Mostly by making more ammonium",
+    "Mostly by filtering more phosphate",
+    "By passing free H<sup>+</sup> in very acid urine",
+    "By holding on to more bicarbonate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Phosphate is limited by diet. Ammonium can be made to order.",
+    "options": [
+     "Right: 192 instead of 44 mmol. Titratable acid did not even double.",
+     "Titratable acid rose by 22 mmol, ammonium by 148.",
+     "Free H<sup>+</sup> is well under 1 mmol a day, even at the lowest pH.",
+     "That gains 2 mmol compared with Per."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-7",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much acid was kept in the body on day 1, in mmol? (Urine bicarbonate was 0.)",
+   "stimulus": "renal-acid-excretion-s2",
+   "why": {
+    "correct": "Load: 60 + 120 = 180 mmol. Excreted: 36 + 60 = 96 mmol. Kept: 84 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      180,
+      {
+       "fn": "add",
+       "args": [
+        36,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        120,
+        {
+         "fn": "add",
+         "args": [
+          36,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "The usual 60 mmol a day are still made. The load is 180."
+     },
+     {
+      "value": 96,
+      "why": "That is what was excreted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-8",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened between day 1 and day 5?",
+   "stimulus": "renal-acid-excretion-s2",
+   "options": [
+    "The urine got more and more acid",
+    "Phosphate carried more and more H<sup>+</sup>",
+    "Ammonium rose until output met the load",
+    "Plasma bicarbonate returned to 25 mmol/L"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The enzymes that break down glutamine have to be made first. This takes days.",
+    "options": [
+     "The pH hardly changed after day 1.",
+     "Titratable acid rose by 4 mmol in four days.",
+     "Right: 40 + 140 = 180 mmol on day 5.",
+     "It stayed at 20. Balance is back, but at a lower level."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-9",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The volunteer stops taking the salt after day 5. What happens to plasma bicarbonate in the next days?",
+   "stimulus": "renal-acid-excretion-s2",
+   "options": [
+    "It stays at 20, since the acid is balanced",
+    "It climbs, since ammonium excretion stays high for a while",
+    "It falls further, since no more salt is taken",
+    "It jumps back to 25 mmol/L within a single hour"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The slow start has a slow end as its partner.",
+    "options": [
+     "The load falls to 60 mmol, and excretion is still far higher.",
+     "Right: more new bicarbonate is made than is used, until the store is full again.",
+     "Less acid comes in, so less bicarbonate is used.",
+     "The missing bicarbonate has to be made by the kidneys, and that takes days."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-10",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With 4300 mmol of bicarbonate filtered a day, how much would be lost per day if the effect stayed the same, in mmol?",
+   "stimulus": "renal-acid-excretion-s3",
+   "why": {
+    "correct": "0.28 × 4300 = 1200 mmol a day, several times what the extracellular fluid holds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.28,
+      4300
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.62,
+        4300
+       ]
+      },
+      "why": "That is what leaves the proximal tubule. Later segments take back more than half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-11",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the urine look like with this drug?",
+   "stimulus": "renal-acid-excretion-s3",
+   "options": [
+    "More acid than before, and small in volume",
+    "More acid than before, and large in volume",
+    "Alkaline, and larger in volume",
+    "Alkaline, and small in volume"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a weak diuretic. Climbers use it: losing bicarbonate lets them breathe faster at altitude.",
+    "options": [
+     "Bicarbonate in urine makes it alkaline.",
+     "The volume part is right. The bicarbonate raises the pH.",
+     "Right: bicarbonate and sodium stay in the tubule and hold water.",
+     "Solute that is left in the tubule holds water."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-12",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a few days the drug loses much of its effect on bicarbonate. Why?",
+   "stimulus": "renal-acid-excretion-s3",
+   "options": [
+    "The body has made a new kind of carbonic anhydrase",
+    "The proximal tubule has been replaced by new cells",
+    "The filtration of bicarbonate has stopped",
+    "Plasma bicarbonate fell, so less is filtered"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A new steady state again: lower level in plasma, output equal to intake.",
+    "options": [
+     "The enzyme stays blocked.",
+     "This does not happen in a few days.",
+     "It is filtered as long as there is any in plasma.",
+     "Right: the smaller load can be handled by what is left of the transport."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-13",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "GFR is 125 mL/min and plasma bicarbonate 24 mmol/L. How much bicarbonate is filtered in a day, in mmol?",
+   "why": {
+    "correct": "0.125 L/min × 24 mmol/L × 1440 min = 4320 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "filteredLoad",
+       "args": [
+        0.125,
+        24
+       ]
+      },
+      1440
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/day",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "filteredLoad",
+       "args": [
+        0.125,
+        24
+       ]
+      },
+      "why": "That is for one minute. A day has 1440."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        24
+       ]
+      },
+      "why": "That is the store in the extracellular fluid. It is filtered 12 times a day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-14",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Urine can go down to pH 4.5. How much free H<sup>+</sup> is in 1.5 L of such urine, in mmol?",
+   "why": {
+    "correct": "10<sup>−4.5</sup> M = 0.032 mmol/L, and 1.5 L hold 0.047 mmol. The body must lose about 70 mmol a day, so free H<sup>+</sup> is no help."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.5
+         ]
+        }
+       ]
+      },
+      "why": "That is for one liter. Multiply by 1.5."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.5
+         ]
+        }
+       ]
+      },
+      "why": "That is in moles. Multiply by 1000 for mmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-15",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these add new bicarbonate to the blood? Select all that apply.",
+   "options": [
+    "An H<sup>+</sup> that joins filtered bicarbonate",
+    "An H<sup>+</sup> that is excreted bound to phosphate",
+    "Urea that is excreted",
+    "An NH<sub>4</sub><sup>+</sup> that is excreted"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "For each H<sup>+</sup> that leaves the body, one new HCO<sub>3</sub><sup>−</sup> goes to the blood.",
+    "options": [
+     "Not right: this only brings back what was filtered.",
+     "Right: its partner, a bicarbonate ion, stays in the blood.",
+     "Not right: urea carries no H<sup>+</sup>.",
+     "Right: breaking down glutamine leaves one new bicarbonate for each."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-16",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has breathed too little for a week, and arterial CO<sub>2</sub> is high. What do the kidneys do? Select all that apply.",
+   "options": [
+    "They excrete more bicarbonate",
+    "They make less ammonium",
+    "They secrete more H<sup>+</sup> and add bicarbonate to the blood",
+    "They stop filtering bicarbonate"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The kidneys answer a change in the lungs by moving bicarbonate in the direction that brings pH back.",
+    "options": [
+     "Not right: that would lower the pH further.",
+     "Not right: ammonium excretion goes up.",
+     "Right: high CO<sub>2</sub> in the tubule cells drives this.",
+     "Not right: it is filtered freely at any level."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-acid-excretion-17",
+   "unit": "fluid-acid-base",
+   "topic": "renal-acid-excretion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does ammonium not show up as titratable acid?",
+   "options": [
+    "It still holds its H<sup>+</sup> at pH 7.4",
+    "It gives off its H<sup>+</sup> as soon as it is in the urine",
+    "It is made by the liver and not by the kidney",
+    "It is present in amounts too small to be measured"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a lab measures ammonium separately.",
+    "options": [
+     "Right: its p<i>K</i><sub>a</sub> is about 9, so adding base up to pH 7.4 takes almost none of the H<sup>+</sup> off.",
+     "Then it would be NH<sub>3</sub>, and the test would find the acid.",
+     "The kidney makes it, from glutamine.",
+     "It carries about two thirds of the acid."
+    ]
+   }
+  }
+ ]
+}

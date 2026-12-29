@@ -1,0 +1,72 @@
+{
+ "topic": "renal-acid-excretion",
+ "hook": "Your urine is often a hundred times more acid than your blood. Even so, almost no acid leaves as free hydrogen ions. The kidneys hide it on two passengers, and one of them is made fresh from an amino acid.",
+ "prereq": [
+  {
+   "q": "What uses up bicarbonate in the blood every day?",
+   "options": [
+    "Nonvolatile acid from food",
+    "Oxygen from the lungs",
+    "Sodium from salt"
+   ],
+   "correct": 0,
+   "why": "About 70 mmol a day are made, mostly from protein.",
+   "review": "buffers-henderson-hasselbalch"
+  },
+  {
+   "q": "Which cells of the collecting duct pump H<sup>+</sup> into the tubule?",
+   "options": [
+    "Intercalated cells",
+    "Principal cells",
+    "Podocytes"
+   ],
+   "correct": 0,
+   "why": "Principal cells handle sodium, potassium and water.",
+   "review": "potassium-balance"
+  }
+ ],
+ "figure": {
+  "figure": "renal-acid-excretion-new",
+  "caption": "Follow the hydrogen ion to the left and its partner to the right."
+ },
+ "chain": [
+  {
+   "cause": "Nonvolatile acid uses up bicarbonate",
+   "effect": "plasma bicarbonate falls a little"
+  },
+  {
+   "cause": "The kidneys take back all filtered bicarbonate",
+   "effect": "nothing is lost, but nothing is gained"
+  },
+  {
+   "cause": "Intercalated cells pump out H<sup>+</sup>, and phosphate and ammonia carry it off",
+   "effect": "for each H<sup>+</sup> excreted, one new bicarbonate goes to the blood"
+  },
+  {
+   "cause": "If the acid load lasts, the tubules make more ammonium",
+   "effect": "excretion matches the load after some days"
+  }
+ ],
+ "ideas": [
+  "<b>Job 1:</b> take back about 4300 mmol of filtered bicarbonate a day. About 80% of it in the proximal tubule.",
+  "<b>Job 2:</b> excrete about 70 mmol of acid and so make 70 mmol of <b>new bicarbonate</b>.",
+  "Acid leaves on phosphate (<b>titratable acid</b>, about a third) and as <b>ammonium</b> (about two thirds).",
+  "<b>Net acid excretion</b> = titratable acid + ammonium − bicarbonate.",
+  "In a long acid load, ammonium rises several times over."
+ ],
+ "misconception": {
+  "wrong": "The kidneys get rid of acid by making the urine very acid.",
+  "right": "A low pH helps, but free H<sup>+</sup> is less than a tenth of a millimole a day. The acid leaves on phosphate and as ammonium."
+ },
+ "check": [
+  "hph-renal-acid-excretion-1",
+  "hph-renal-acid-excretion-3",
+  "hph-renal-acid-excretion-4",
+  "hph-renal-acid-excretion-5",
+  "hph-renal-acid-excretion-7",
+  "hph-renal-acid-excretion-8",
+  "hph-renal-acid-excretion-14",
+  "hph-renal-acid-excretion-15"
+ ],
+ "summary": "The kidneys first bring back all filtered bicarbonate with H<sup>+</sup> that goes in circles. Then they excrete the acid of the day on phosphate and as ammonium. Each H<sup>+</sup> that leaves puts one new bicarbonate into the blood. Under a long acid load ammonium does nearly all of the extra work."
+}
