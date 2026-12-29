@@ -1,0 +1,185 @@
+{
+ "id": "frq-heat-sensitive-ligase",
+ "type": "problem",
+ "points": 10,
+ "title": "A bacterium that cannot finish its DNA",
+ "units": [
+  "dna-replication"
+ ],
+ "topics": [
+  "how-dna-replicates",
+  "dna-double-helix",
+  "dna-repair-telomeres"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Strain L",
+  "invented": true,
+  "text": "A soil bacterium has 33% G in its DNA. Strain L of this bacterium grows at 30 °C but not at 42 °C, because one enzyme used in copying DNA loses its shape at 42 °C. A lab lets cells copy DNA for a few minutes at each temperature. Then it separates the strands and measures the new ones.",
+  "table": {
+   "caption": "New DNA strands (invented data for practice)",
+   "cols": [
+    "Strain",
+    "Temperature (°C)",
+    "New strands in one long piece (%)",
+    "New strands in pieces of about 1,200 bases (%)"
+   ],
+   "rows": [
+    [
+     "Usual",
+     "30",
+     "98",
+     "2"
+    ],
+    [
+     "Usual",
+     "42",
+     "97",
+     "3"
+    ],
+    [
+     "L",
+     "30",
+     "97",
+     "3"
+    ],
+    [
+     "L",
+     "42",
+     "51",
+     "49"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of this DNA is A? Show your work.",
+   "rubric": [
+    {
+     "point": "G = C, so G and C make up 66%.",
+     "accept": [
+      "C is 33%"
+     ]
+    },
+    {
+     "point": "The other 34% is split evenly between A and T: 17% A.",
+     "accept": [
+      "17%"
+     ]
+    }
+   ],
+   "sample": "G pairs with C, so C is also 33%, and the two make 66%. That leaves 34% for A and T. They are equal, so A is 17%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         100,
+         66
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 33,
+       "why": "G equals C, not A. Take away both G and C, and then share what is left between A and T."
+      },
+      {
+       "value": 34,
+       "why": "That is A and T together. Divide it by 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "At 42 °C about half of the new DNA of strain L is in short pieces. Name these pieces, and explain why only about half of the new DNA is affected.",
+   "rubric": [
+    {
+     "point": "They are Okazaki fragments.",
+     "accept": [
+      "pieces of the lagging strand"
+     ]
+    },
+    {
+     "point": "The strands of DNA are antiparallel, and DNA polymerase adds only to a 3′ end.",
+     "accept": [
+      "DNA is built only 5′ to 3′"
+     ]
+    },
+    {
+     "point": "The leading strand is made in one piece, so only the lagging strand, about half of the new DNA, is in pieces.",
+     "accept": [
+      "one of the two new strands is made without breaks"
+     ]
+    }
+   ],
+   "sample": "The pieces are Okazaki fragments. The two template strands run in opposite directions, and DNA polymerase adds only to 3′ ends. So one new strand, the leading strand, follows the fork and is made in one piece. The other, the lagging strand, is made in fragments. It is about half of the new DNA."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which enzyme most likely fails in strain L at 42 °C? Support your answer with the table.",
+   "rubric": [
+    {
+     "point": "DNA ligase.",
+     "accept": [
+      "ligase"
+     ]
+    },
+    {
+     "point": "The pieces are made but not joined at 42 °C, while at 30 °C they are joined as in the usual strain.",
+     "accept": [
+      "49% in pieces at 42 °C and 3% at 30 °C"
+     ]
+    }
+   ],
+   "sample": "DNA ligase. At 42 °C strain L makes the pieces, so helicase, primase and polymerase work. The pieces are not joined. At 30 °C only 3% are in pieces, as in the usual strain, so the enzyme works there."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Cells of both strains are given ultraviolet light and then kept at 42 °C in the dark. Predict which strain survives better, and explain with the steps of excision repair.",
+   "rubric": [
+    {
+     "point": "The usual strain survives better.",
+     "accept": [
+      "strain L does worse"
+     ]
+    },
+    {
+     "point": "Enzymes cut out the thymine dimer, and DNA polymerase fills the gap.",
+     "accept": [
+      "the damaged piece is removed and replaced"
+     ]
+    },
+    {
+     "point": "Ligase has to seal the backbone at the end, and it does not work in strain L at 42 °C, so breaks remain.",
+     "accept": [
+      "the last step fails in strain L"
+     ]
+    }
+   ],
+   "sample": "The usual strain survives better. In excision repair, enzymes cut out the piece with the thymine dimer, DNA polymerase fills the gap, and ligase seals the backbone. At 42 °C strain L has no working ligase, so each repair leaves a break in the strand."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<p>On a sunny day, ultraviolet light makes thousands of damaged spots in the DNA of each exposed skin cell. Copying adds errors of its own. Yet a human cell makes only a few lasting mistakes when it copies more than 6 billion base pairs. That is not because the copying is perfect. It is because the mistakes are found and fixed.</p>
+
+<h2>Filter 1: choosing and proofreading</h2>
+<p>DNA polymerase picks a wrong nucleotide about once in 100,000 (the rate differs between enzymes). A wrong pair does not have the right shape. The enzyme slows down, backs up, cuts off the last nucleotide and tries again. This is <b>proofreading</b>. It removes most of the errors.</p>
+
+<h2>Filter 2: mismatch repair</h2>
+<p>A few wrong pairs get through, such as G across from T. In <b>mismatch repair</b> other proteins scan the DNA that has just been made. They cut a stretch out of the <i>new</i> strand, and polymerase fills it in again. Which strand is new? In <i>E. coli</i> the old strand carries small chemical marks, and the new one does not have them yet. Eukaryotic cells seem to use the breaks that are still open in the new strand.</p>
+<p>With all steps together, about one error stays for each billion base pairs or more.</p>
+<div class="worked">
+<p><b>Worked problem: count the errors.</b> A bacterium adds 10 million nucleotides when it copies its DNA. Its polymerase errs once in 100,000. Proofreading removes 98% of the errors, and mismatch repair removes 99% of the rest. How many errors stay in one round?</p>
+<p><b>1. At first.</b> $\frac{10{,}000{,}000}{100{,}000} = 100$ errors.</p>
+<p><b>2. After proofreading.</b> 2% are left: $100 \times 0.02 = 2$.</p>
+<p><b>3. After mismatch repair.</b> 1% of those is left: $2 \times 0.01 = 0.02$.</p>
+<p><b>4. Meaning.</b> About one cell in 50 gets a new error. Multiply by what is <i>left</i> at each step, not by what is removed.</p>
+</div>
+
+<h2>Damage between copyings</h2>
+<p>DNA is also harmed when it is not being copied. Tobacco smoke attaches bulky groups to bases. Water and oxygen change some bases by chance. UV light joins neighboring thymines into a <b>thymine dimer</b>. The helix bends there, and DNA polymerase gets stuck.</p>
+<p>In <b>nucleotide excision repair</b> the damaged piece is cut out and replaced.</p>
+<figure id="fig-ner" data-fig="dna-repair-telomeres-excision"><figcaption>The damaged strand is thrown away for a short stretch. The other strand tells polymerase what to put back.</figcaption></figure>
+<p>Smaller damage to a single base is handled in a similar way: a different set of enzymes removes just that base (base excision repair). A break through both strands is the most dangerous kind, because no whole strand is left at that spot. Cells can copy the missing part from the sister chromatid, or join the ends and risk losing a few bases.</p>
+<table class="compare">
+<thead><tr><th></th><th>When</th><th>What it fixes</th></tr></thead>
+<tbody>
+<tr><th>Proofreading</th><td>During copying</td><td>The nucleotide just added</td></tr>
+<tr><th>Mismatch repair</th><td>Soon after copying</td><td>Wrong pairs that were left</td></tr>
+<tr><th>Excision repair</th><td>At any time</td><td>Damaged bases</td></tr>
+</tbody>
+</table>
+<p>People with xeroderma pigmentosum are born with excision repair that does not work. Their skin is very easily harmed by sunlight, and skin cancers often start in childhood. Inherited faults in mismatch repair raise the risk of colon cancer (Lynch syndrome). An error or damage that is not fixed before the next copying becomes permanent, because then both strands match again and nothing looks wrong. Such lasting changes are a cause of disease. They are also where new alleles come from.</p>
+
+<h2>The problem at the ends</h2>
+<p>Bacteria have circular chromosomes, and copying can go all the way around. Straight chromosomes have ends, and there DNA polymerase meets its limit (from How DNA is replicated). It can only add to a 3′ end. When the last primer of the lagging strand is removed, there is nothing beyond it to add to. The new strand stays a bit short.</p>
+<figure id="fig-end" data-fig="dna-repair-telomeres-end"><figcaption>The right end of a chromosome. Gold boxes are telomere repeats.</figcaption></figure>
+<p>So a chromosome loses a little from its ends each time it is copied. No genes are lost at first, because the ends are <b>telomeres</b>: the same short sequence, TTAGGG in people, over and over. Human telomeres are about 8,000 to 14,000 base pairs long at birth. They also carry proteins that keep the cell from treating the end as a broken piece of DNA.</p>
+<p>When telomeres get very short, the cell stops dividing or dies. This may be one brake on cancer, and it probably plays a part in aging. How large a part is still being studied.</p>
+<p><b>Telomerase</b> can make the ends longer. It is an enzyme that carries a piece of RNA as its own template, and it adds repeats to the 3′ end. In people it is very active in cells that give rise to eggs and sperm. So children do not start life with worn telomeres. Most body cells have little or none. About 9 in 10 cancers have switched it on again.</p>
+<div class="worked">
+<p><b>Worked problem: how many divisions?</b> A cell has telomeres of 11,000 base pairs and no telomerase. It loses 60 at each division and stops at 5,000. How many times can it divide?</p>
+<p><b>1. What it can lose.</b> $11{,}000 - 5{,}000 = 6{,}000$.</p>
+<p><b>2. Divide by the loss.</b> $\frac{6{,}000}{60} = 100$ divisions.</p>
+<p><b>3. With telomerase.</b> If the enzyme adds 60 each time, the length does not change, and this limit is gone.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up proofreading and mismatch repair.</b> Polymerase proofreads at once. Other proteins do mismatch repair a little later.</li>
+<li><b>Fixing the old strand.</b> After a copying error the new strand is the wrong one.</li>
+<li><b>Mixing up telomere and telomerase.</b> The telomere is DNA. Words that end in <i>-ase</i> are enzymes.</li>
+<li><b>Giving bacteria telomeres.</b> Circles have no ends.</li>
+</ul>

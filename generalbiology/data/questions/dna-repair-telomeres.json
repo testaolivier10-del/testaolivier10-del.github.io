@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "dna-repair-telomeres-s1": {
+   "kind": "quantitative",
+   "title": "Three filters for errors",
+   "text": "A pond protist has 40 million base pairs, so it adds 80 million nucleotides each time it copies its DNA. Its DNA polymerase picks a wrong nucleotide about once in 100,000. Two more steps then remove errors.",
+   "invented": true,
+   "table": {
+    "caption": "Error removal in a protist (invented data for practice)",
+    "cols": [
+     "Step",
+     "Share of the remaining errors it removes"
+    ],
+    "rows": [
+     [
+      "Proofreading",
+      "99%"
+     ],
+     [
+      "Mismatch repair",
+      "95%"
+     ]
+    ]
+   }
+  },
+  "dna-repair-telomeres-s2": {
+   "kind": "quantitative",
+   "title": "Bacteria under a sunlamp",
+   "text": "A lab gives bacteria a dose of ultraviolet (UV) light. Then it keeps them in the dark or under visible light for an hour. Strain E lacks an enzyme that cuts damaged pieces out of DNA.",
+   "invented": true,
+   "table": {
+    "caption": "Survival after UV (invented data for practice)",
+    "cols": [
+     "Strain",
+     "UV?",
+     "Next hour",
+     "Cells that survive (%)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "no",
+      "dark",
+      "100"
+     ],
+     [
+      "Usual",
+      "yes",
+      "dark",
+      "42"
+     ],
+     [
+      "Usual",
+      "yes",
+      "visible light",
+      "78"
+     ],
+     [
+      "E",
+      "no",
+      "dark",
+      "99"
+     ],
+     [
+      "E",
+      "yes",
+      "dark",
+      "1"
+     ],
+     [
+      "E",
+      "yes",
+      "visible light",
+      "55"
+     ]
+    ]
+   }
+  },
+  "dna-repair-telomeres-s3": {
+   "kind": "quantitative",
+   "title": "How long are the ends?",
+   "text": "A lab grew four kinds of human cells and measured the average length of their telomeres at the start and after 40 divisions.",
+   "invented": true,
+   "table": {
+    "caption": "Telomeres in four kinds of cells (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Telomere at the start (base pairs)",
+     "After 40 divisions",
+     "Telomerase"
+    ],
+    "rows": [
+     [
+      "Skin",
+      "10,000",
+      "6,800",
+      "none"
+     ],
+     [
+      "Blood-forming",
+      "10,500",
+      "9,300",
+      "a little"
+     ],
+     [
+      "Sperm-forming",
+      "13,000",
+      "13,000",
+      "a lot"
+     ],
+     [
+      "A cancer cell line",
+      "4,200",
+      "4,200",
+      "a lot"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-dna-repair-telomeres-1",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is proofreading by DNA polymerase?",
+   "options": [
+    "Removing a wrong nucleotide right after adding it",
+    "Checking the DNA for damage by sunlight",
+    "Reading a gene to make a protein",
+    "Joining the Okazaki fragments"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It works like a delete key, pressed at the moment of the error.",
+    "options": [
+     "Right: the enzyme backs up one step, cuts it off and tries again.",
+     "Other enzymes look for damage, at any time.",
+     "Polymerase copies DNA. It does not make proteins.",
+     "That is the work of ligase."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-2",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many wrong nucleotides are first added in one round of copying?",
+   "stimulus": "dna-repair-telomeres-s1",
+   "why": {
+    "correct": "$\\frac{80{,}000{,}000}{100{,}000} = 800$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      80000000,
+      100000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "Both strands are copied, so 80 million nucleotides are added, not 40 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-3",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of errors that are left after both steps. Then give the number.",
+   "stimulus": "dna-repair-telomeres-s1",
+   "why": {
+    "correct": "Proofreading leaves 1%: 8. Mismatch repair leaves 5% of those: 0.4. So there is about one error in every two or three rounds."
+   },
+   "setup": {
+    "answer": "800*0.01*0.05",
+    "mistakes": [
+     {
+      "expr": "800*0.99*0.95",
+      "why": "Those are the shares removed. Multiply by the shares that are left."
+     },
+     {
+      "expr": "800*(0.01+0.05)",
+      "why": "The second step works on what the first one left, so multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       800,
+       {
+        "fn": "mul",
+        "args": [
+         0.01,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-4",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A strain has no mismatch repair. How many times as many errors does it keep as the usual strain?",
+   "stimulus": "dna-repair-telomeres-s1",
+   "why": {
+    "correct": "Without that step 8 errors stay in place of 0.4: $\\frac{8}{0.4} = 20$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "The step removes 95% of the errors. The ratio is 100% to 5%."
+     },
+     {
+      "value": 7.6,
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-5",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would raise the final number of errors most?",
+   "stimulus": "dna-repair-telomeres-s1",
+   "options": [
+    "Losing mismatch repair",
+    "Copying the DNA at half the speed",
+    "A genome that is twice as large",
+    "Losing proofreading"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare what is left with the step and without it.",
+    "options": [
+     "That raises it 20 times.",
+     "The table gives no effect of speed, and less haste would not add errors.",
+     "That doubles the number.",
+     "Right: that raises it 100 times, from 1% left to 100% left."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-6",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the rows kept in the dark show?",
+   "stimulus": "dna-repair-telomeres-s2",
+   "options": [
+    "UV harms the usual strain as much as it harms strain E",
+    "Cutting out damaged DNA saves many cells after UV",
+    "Strain E is weak and dies easily, with or without UV",
+    "Darkness kills bacteria"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare strains that got the same treatment and differ in one enzyme.",
+    "options": [
+     "42% of one strain survives, and 1% of the other.",
+     "Right: without that enzyme, survival in the dark drops from 42% to 1%.",
+     "99% of its cells survive without UV.",
+     "All but a few cells survive in the dark without UV."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-7",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Visible light raises the survival of strain E from 1% to 55%. What is the best explanation?",
+   "stimulus": "dna-repair-telomeres-s2",
+   "options": [
+    "Visible light gives strain E the enzyme that it is missing, so it can cut again",
+    "Visible light is a second dose of damage",
+    "The bacteria have another repair system that uses light",
+    "UV does no harm to strain E"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many organisms have an enzyme, photolyase, that uses visible light to split thymine dimers. People do not have it.",
+    "options": [
+     "Light does not build a missing gene.",
+     "Then fewer cells would survive.",
+     "Right: strain E cannot use the cutting system, so something else must be at work.",
+     "In the dark 99% of its cells die."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-8",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the dark, how many times as well does the usual strain survive UV as strain E?",
+   "stimulus": "dna-repair-telomeres-s2",
+   "why": {
+    "correct": "$\\frac{42\\%}{1\\%} = 42$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      42,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 41,
+      "why": "That is the difference in percentage points. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-9",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a thymine dimer kill a cell that cannot repair it?",
+   "stimulus": "dna-repair-telomeres-s2",
+   "options": [
+    "DNA polymerase gets stuck at the bend",
+    "It turns the DNA into RNA",
+    "It removes the centromere",
+    "It joins the two sister chromatids to each other for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two joined bases no longer fit into the helix and do not pair well.",
+    "options": [
+     "Right: the DNA cannot be copied, and genes there cannot be read well.",
+     "The sugars do not change. Two bases on one strand are joined.",
+     "The damage is small and can be anywhere in the DNA.",
+     "The two thymines are neighbors on the same strand."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-10",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many base pairs did the skin cells lose at each division, on average?",
+   "stimulus": "dna-repair-telomeres-s3",
+   "why": {
+    "correct": "$10{,}000 - 6{,}800 = 3{,}200$. $\\frac{3{,}200}{40} = 80$ base pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3200,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3200,
+      "why": "That is the loss over all 40 divisions."
+     },
+     {
+      "value": 170,
+      "why": "That divides the final length by 40. Use the length that was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-11",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The skin cells stop dividing when their telomeres are down to 5,000 base pairs. After how many divisions in all, counted from the start, does that happen?",
+   "stimulus": "dna-repair-telomeres-s3",
+   "why": {
+    "correct": "They can lose $10{,}000 - 5{,}000 = 5{,}000$. At 80 for each division that takes $\\frac{5{,}000}{80} = 62.5$, so about 62."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000,
+      80
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 22.5,
+      "why": "That counts from the 40th division. The question counts from the start."
+     },
+     {
+      "value": 125,
+      "why": "They stop at 5,000, not at zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-12",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cancer cells have the shortest telomeres of the four. Why do they not stop dividing?",
+   "stimulus": "dna-repair-telomeres-s3",
+   "options": [
+    "Short telomeres make cells divide faster",
+    "They skip the copying of their DNA before they divide",
+    "Their chromosomes are circles",
+    "Telomerase keeps their telomeres at the same length"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What counts is whether the ends go on shrinking, not how long they were at first.",
+    "options": [
+     "The skin cells stop when their telomeres get short.",
+     "A cell that skipped copying would lose chromosomes.",
+     "Human chromosomes are straight, in cancer cells too.",
+     "Right: 4,200 at the start and 4,200 after 40 divisions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-13",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the steps of excision repair.",
+   "why": {
+    "correct": "The undamaged strand still has the information. That is the benefit of two strands."
+   },
+   "specific": {
+    "frame": "An enzyme ___ the damaged piece. DNA polymerase ___. Ligase ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "cuts out",
+       "copies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If the damage were copied, it would stay."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "fills the gap, using the other strand as template",
+       "joins the two strands together"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The strands pair by themselves. The gap needs new nucleotides."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "seals the backbone",
+       "removes the primer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No primer is needed here. The strand next to the gap offers a 3′ end."
+      }
+     }
+    },
+    "model": "An enzyme cuts out the damaged piece. DNA polymerase fills the gap, using the other strand as template. Ligase seals the backbone."
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-14",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the end of a straight chromosome get shorter when it is copied?",
+   "options": [
+    "Helicase cuts off the last piece",
+    "The two forks meet at the end and crash",
+    "The last primer cannot be replaced with DNA",
+    "Ligase uses up the last nucleotides to join the other pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Polymerase needs a 3′ end. At the tip there is none.",
+    "options": [
+     "Helicase separates strands. It does not cut them.",
+     "Forks run off the end of a straight chromosome.",
+     "Right: there is no 3′ end beyond it for polymerase to add to.",
+     "Ligase joins pieces and uses up no nucleotides."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-15",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which chromosomes would <i>not</i> have the problem of shrinking ends? Select all that apply.",
+   "options": [
+    "The 46 chromosomes of a human skin cell",
+    "The circular chromosome of <i>E. coli</i>",
+    "The straight chromosomes of a pea plant",
+    "The straight chromosomes of a yeast cell"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "On a circle there is always a 3′ end behind each primer.",
+    "options": [
+     "They have ends, so they shrink.",
+     "Right: a circle has no ends.",
+     "They have ends and need telomerase in the right cells.",
+     "They have ends. Yeast cells keep telomerase on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-16",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Human telomeres repeat the six bases TTAGGG. How many repeats are in a telomere of 9,000 base pairs?",
+   "why": {
+    "correct": "$\\frac{9{,}000}{6} = 1{,}500$ repeats."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9000,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 9000,
+      "why": "Each repeat takes 6 base pairs, so divide by 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-repair-telomeres-17",
+   "unit": "dna-replication",
+   "topic": "dna-repair-telomeres",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some people are born with nucleotide excision repair that does not work. Which would you expect? Select all that apply.",
+   "options": [
+    "Their skin is very easily damaged by sunlight",
+    "Their telomeres grow longer each year",
+    "They have a high risk of skin cancer",
+    "Their DNA polymerase has lost its proofreading"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The condition is xeroderma pigmentosum. People who have it need strict protection from the sun.",
+    "options": [
+     "Right: thymine dimers made by UV stay in the DNA.",
+     "Not expected: excision repair does not lengthen telomeres.",
+     "Right: unrepaired damage leads to lasting changes in genes.",
+     "Not expected: proofreading is a different step, done by polymerase itself."
+    ]
+   }
+  }
+ ]
+}

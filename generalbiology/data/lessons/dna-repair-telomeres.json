@@ -1,0 +1,71 @@
+{
+ "topic": "dna-repair-telomeres",
+ "hook": "An hour in strong sun can leave thousands of damaged spots in the DNA of a single skin cell. Most are gone by the next day. Your cells run a repair service that never closes, and it depends on one simple fact: DNA has two strands.",
+ "prereq": [
+  {
+   "q": "Where does DNA polymerase add nucleotides?",
+   "options": [
+    "At the 3′ end of an existing strand",
+    "At the 5′ end of an existing strand",
+    "Anywhere, with no strand needed"
+   ],
+   "correct": 0,
+   "why": "It needs a primer or another strand end to start from.",
+   "review": "how-dna-replicates"
+  },
+  {
+   "q": "What does ligase do?",
+   "options": [
+    "It joins two pieces of DNA",
+    "It separates the strands",
+    "It makes primers"
+   ],
+   "correct": 0,
+   "why": "It closes the last gap in the backbone.",
+   "review": "how-dna-replicates"
+  }
+ ],
+ "figure": {
+  "figure": "dna-repair-telomeres-excision",
+  "caption": "Cut, remove, fill, seal. The lower strand holds the information."
+ },
+ "chain": [
+  {
+   "cause": "Polymerase adds a wrong base about once in 100,000",
+   "effect": "most are removed at once by proofreading"
+  },
+  {
+   "cause": "A few wrong pairs are left behind",
+   "effect": "mismatch repair cuts them out of the new strand"
+  },
+  {
+   "cause": "Sunlight and chemicals damage bases at any time",
+   "effect": "excision repair replaces the damaged piece"
+  },
+  {
+   "cause": "The tip of a straight chromosome cannot be fully copied",
+   "effect": "telomeres get shorter, unless telomerase rebuilds them"
+  }
+ ],
+ "ideas": [
+  "Proofreading works during copying. Mismatch repair works just after it. Excision repair works at any time.",
+  "Repair needs a good strand to copy from.",
+  "Telomeres are repeats without instructions for proteins. Losing some of them does no harm at first.",
+  "Telomerase is on in cells that make eggs and sperm and in most cancers. It is off in most body cells."
+ ],
+ "misconception": {
+  "wrong": "Telomeres shrink because DNA is damaged when a cell divides.",
+  "right": "They shrink because the last <i>primer</i> at the end cannot be replaced with DNA. No damage is needed."
+ },
+ "check": [
+  "gbi-dna-repair-telomeres-1",
+  "gbi-dna-repair-telomeres-2",
+  "gbi-dna-repair-telomeres-3",
+  "gbi-dna-repair-telomeres-4",
+  "gbi-dna-repair-telomeres-5",
+  "gbi-dna-repair-telomeres-13",
+  "gbi-dna-repair-telomeres-14",
+  "gbi-dna-repair-telomeres-16"
+ ],
+ "summary": "DNA polymerase proofreads as it works, and mismatch repair corrects most of the errors that remain. Damage from sunlight or chemicals is cut out and replaced, with the other strand as a guide. The ends of straight chromosomes shrink at each copying, because the last primer cannot be replaced. Telomeres take the loss, and in some cells telomerase makes them longer again."
+}
