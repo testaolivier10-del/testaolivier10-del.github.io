@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "flatworms-mollusks-annelids-s1": {
+   "kind": "quantitative",
+   "title": "How long does oxygen take?",
+   "text": "Oxygen can cross living tissue by diffusion alone. The table gives a rough time for different distances.",
+   "source": "Calculated from t = x²/(2D) with D = 1.5 × 10⁻⁹ m²/s, a typical value for tissue",
+   "table": {
+    "caption": "Diffusion of oxygen in tissue",
+    "cols": [
+     "Distance (mm)",
+     "Time (minutes)"
+    ],
+    "rows": [
+     [
+      "0.25",
+      "0.35"
+     ],
+     [
+      "0.5",
+      "1.4"
+     ],
+     [
+      "1",
+      "5.6"
+     ],
+     [
+      "2",
+      "22"
+     ]
+    ]
+   }
+  },
+  "flatworms-mollusks-annelids-s2": {
+   "kind": "quantitative",
+   "title": "Mussels in a tank",
+   "text": "Two tanks hold the same water with single-celled algae. Six mussels sit in one of them. Light is kept low, so that the algae do not grow.",
+   "invented": true,
+   "table": {
+    "caption": "Algae in the water (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "With mussels (thousand algae per mL)",
+     "Without mussels (thousand algae per mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "800",
+      "800"
+     ],
+     [
+      "1",
+      "400",
+      "796"
+     ],
+     [
+      "2",
+      "200",
+      "790"
+     ],
+     [
+      "3",
+      "100",
+      "785"
+     ]
+    ]
+   }
+  },
+  "flatworms-mollusks-annelids-s3": {
+   "kind": "quantitative",
+   "title": "Four mollusks",
+   "text": "A beachcomber notes some traits of four mollusks.",
+   "invented": true,
+   "table": {
+    "caption": "Field notes (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Shell",
+     "Foot",
+     "Head"
+    ],
+    "rows": [
+     [
+      "1",
+      "one, coiled",
+      "broad and flat",
+      "with two pairs of tentacles"
+     ],
+     [
+      "2",
+      "two halves with a hinge",
+      "shaped like a hatchet",
+      "none"
+     ],
+     [
+      "3",
+      "thin, inside the body",
+      "turned into arms",
+      "large, with big eyes"
+     ],
+     [
+      "4",
+      "eight plates in a row",
+      "broad and flat",
+      "small"
+     ]
+    ]
+   }
+  },
+  "flatworms-mollusks-annelids-s4": {
+   "kind": "quantitative",
+   "title": "Worms from the water",
+   "text": "Blood flukes live in people’s veins. Their eggs leave with urine or feces. In fresh water a larva hatches and enters a snail. Later another larval stage leaves the snail and gets in through the skin of people who wade. Three regions try different programs for four years.",
+   "invented": true,
+   "table": {
+    "caption": "Blood flukes in school children (invented data for practice)",
+    "cols": [
+     "Program",
+     "Children infected before (%)",
+     "Children infected after (%)"
+    ],
+    "rows": [
+     [
+      "A: medicine once a year",
+      "50",
+      "30"
+     ],
+     [
+      "B: medicine once a year, toilets, fewer snails in the canals",
+      "52",
+      "8"
+     ],
+     [
+      "C: none",
+      "49",
+      "51"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-flatworms-mollusks-annelids-1",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the time when the distance doubles?",
+   "stimulus": "flatworms-mollusks-annelids-s1",
+   "options": [
+    "It doubles as well",
+    "It rises by about 4 minutes each time",
+    "It becomes four times as long",
+    "It stays about the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Twice as far, four times as long. Diffusion is quick over short distances only.",
+    "options": [
+     "From 1 to 2 mm it rises from 5.6 to 22 minutes, which is more than double.",
+     "That fits from 0.5 to 1 mm but not from 1 to 2 mm.",
+     "Right: 0.35, 1.4, 5.6, 22. The time goes with the square of the distance.",
+     "Look down the second column."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-2",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many minutes would oxygen need to cross 4 mm?",
+   "stimulus": "flatworms-mollusks-annelids-s1",
+   "why": {
+    "correct": "4 mm is 4 times 1 mm, so the time is $4^2 = 16$ times as long: $5.6 \\times 16 = 90$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5.6,
+      {
+       "fn": "pow",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "You doubled the time for 2 mm. Doubling the distance makes it four times as long."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.6,
+        4
+       ]
+      },
+      "why": "You multiplied by 4. The time goes with the square, so multiply by 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-3",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many flatworms are less than 1 mm thick and have no blood vessels. An earthworm is 5 mm thick. What does it need?",
+   "stimulus": "flatworms-mollusks-annelids-s1",
+   "options": [
+    "Vessels that carry oxygen inward",
+    "A thicker skin that holds more oxygen",
+    "A longer body with more rings",
+    "Cells that work without any oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Flat or well supplied: a body has to be one of the two.",
+    "options": [
+     "Right: 2.5 mm to the center would take more than half an hour by diffusion.",
+     "A thicker skin adds distance.",
+     "Length does not bring the center closer to the surface.",
+     "Its muscles need far more ATP than fermentation gives."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-4",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many thousand algae per mL do you expect in the tank with mussels after 5 hours?",
+   "stimulus": "flatworms-mollusks-annelids-s2",
+   "why": {
+    "correct": "The number halves each hour: $800 \\times \\left(\\frac{1}{2}\\right)^5 = 25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      800,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "It does not fall by the same number each hour. It halves."
+     },
+     {
+      "value": 50,
+      "why": "That is after 4 hours. Halve once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-5",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many thousand algae per mL did the mussels themselves remove in the first hour? Take the loss in the other tank into account.",
+   "stimulus": "flatworms-mollusks-annelids-s2",
+   "why": {
+    "correct": "The tank with mussels lost 400, and 4 of these would have been lost anyway: $400 - 4 = 396$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        400
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        796
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is the whole loss. Subtract the 4 that the tank without mussels lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-6",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the tank without mussels for?",
+   "stimulus": "flatworms-mollusks-annelids-s2",
+   "options": [
+    "It shows how fast algae multiply in light",
+    "It shows the loss without mussels",
+    "It gives the mussels fresh water to feed on",
+    "It shows that mussels need algae"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without a control, you could not rule out that the algae simply sank.",
+    "options": [
+     "The light was kept low.",
+     "Right: some settle or die, but few. The rest of the drop is due to the mussels.",
+     "The two tanks are separate.",
+     "That would take a test with mussels and without algae."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-7",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does a mussel catch the algae?",
+   "stimulus": "flatworms-mollusks-annelids-s2",
+   "options": [
+    "It scrapes them off with its radula",
+    "It stings them with its tentacles",
+    "It creeps after them on its foot",
+    "Its gills draw in water and trap them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clams, mussels and oysters live by filtering. An adult oyster can clear more than 100 L on a good day.",
+    "options": [
+     "Bivalves have lost the radula, and these algae float.",
+     "Stinging cells belong to cnidarians.",
+     "A mussel is tied to its place by threads.",
+     "Right: cilia on the gills make the current. The gills serve for breathing and for feeding."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-8",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one is a cephalopod?",
+   "stimulus": "flatworms-mollusks-annelids-s3",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The name means “head foot”.",
+    "options": [
+     "A coiled shell and a flat foot belong to a gastropod.",
+     "Two hinged halves belong to a bivalve.",
+     "Right: arms, large eyes and an inner shell fit a squid.",
+     "Eight plates belong to a chiton."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-9",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which animal most likely has no radula?",
+   "stimulus": "flatworms-mollusks-annelids-s3",
+   "options": [
+    "1, since it creeps",
+    "2, a filter feeder",
+    "3, since it has arms",
+    "4, since it is small"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at how it feeds.",
+    "options": [
+     "Creeping snails scrape algae off rocks with a radula.",
+     "Right: bivalves have no need to scrape, and they have lost it.",
+     "The arms catch food. A beak and a radula in the mouth cut it up.",
+     "Chitons scrape rocks, and some have teeth capped with iron."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-10",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four have in common, although they look so different?",
+   "stimulus": "flatworms-mollusks-annelids-s3",
+   "options": [
+    "A soft body with a foot and a mantle",
+    "A shell on the outside",
+    "A body in segments",
+    "A head with eyes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Foot, mantle and visceral mass are the marks of a mollusk.",
+    "options": [
+     "Right: the parts are the same and have been reshaped.",
+     "Animal 3 has its shell inside, and slugs and octopuses have hardly any.",
+     "The eight plates of a chiton look like it, but mollusks are not segmented.",
+     "Bivalves have no head."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-11",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did program B lower the share of infected children, compared with its own start?",
+   "stimulus": "flatworms-mollusks-annelids-s4",
+   "why": {
+    "correct": "$\\frac{52 - 8}{52} = 0.85$, or 85% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        52,
+        8
+       ]
+      },
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is the drop in percentage points. Divide it by the start value, 52."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        52
+       ]
+      },
+      "why": "That is what is left. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-12",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does medicine alone work less well than B?",
+   "stimulus": "flatworms-mollusks-annelids-s4",
+   "options": [
+    "The medicine kills snails as well",
+    "The worms in region A are a different animal",
+    "Children in A started with far more infections than in B",
+    "Treated children catch it again in the water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "B breaks the cycle at three places: in people, on the way to the water, and in the snail.",
+    "options": [
+     "That would make A work better, not worse.",
+     "Nothing in the table suggests this.",
+     "The start values are nearly the same.",
+     "Right: the life cycle in water and snails goes on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-13",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which steps would stop the life cycle if they worked completely? Select all that apply.",
+   "stimulus": "flatworms-mollusks-annelids-s4",
+   "options": [
+    "Keeping urine and feces out of the canals",
+    "Removing the kind of snail that hosts the larvae",
+    "Washing hands before meals",
+    "Cooking vegetables from the canal banks"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Follow the parasite from host to host, and look for a link that you can cut.",
+    "options": [
+     "Right: no eggs reach the water.",
+     "Right: the larvae cannot develop without it.",
+     "Not right: the larvae come in through the skin.",
+     "Not right: this fluke is not caught by eating."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-14",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a tapeworm are right? Select all that apply.",
+   "options": [
+    "It chews the wall of the gut with a radula",
+    "Its rings show that it is an annelid",
+    "It takes in food through its body surface",
+    "It can live on its own in a pond for years"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Long and divided does not make an annelid. Ask what is inside.",
+    "options": [
+     "Not right: a radula belongs to mollusks, and a tapeworm has no mouth.",
+     "Not right: its units are packets of eggs and sperm. It is a flatworm and has no coelom.",
+     "Right: it lies in food that the host has digested.",
+     "Not right: the adult depends on its host."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-15",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flatworm is a sheet 12 mm long, 5 mm wide and 0.4 mm thick. How large is its upper and lower side together, in mm² for each mm³ of volume?",
+   "why": {
+    "correct": "Upper and lower side: $2 \\times 12 \\times 5 = 120$ mm². Volume: $12 \\times 5 \\times 0.4 = 24$ mm³. The ratio is $\\frac{120}{24} = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        12,
+        5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        5,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "You counted one side. Oxygen comes in from above and from below."
+     },
+     {
+      "value": 120,
+      "why": "That is the area. Divide it by the volume, 24 mm³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-16",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets annelids such as earthworms apart from flatworms?",
+   "options": [
+    "Bilateral symmetry",
+    "A coelom and segments",
+    "Three germ layers",
+    "Life in water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Annelids also have a gut with two openings and blood that stays in vessels.",
+    "options": [
+     "Both have it.",
+     "Right: flatworms are solid and not segmented.",
+     "Both have them.",
+     "Both groups have members in water, and some on land."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flatworms-mollusks-annelids-17",
+   "unit": "invertebrates",
+   "topic": "flatworms-mollusks-annelids",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An earthworm has circular muscles around each ring and long muscles along the body. Complete the description of crawling.",
+   "why": {
+    "correct": "The fluid in the coelom does not shrink, so a ring that gets thinner has to get longer."
+   },
+   "specific": {
+    "frame": "When the circular muscles contract, the front rings get ___. Then the ___ hold the front in place. When the long muscles contract, the worm gets shorter and ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "long and thin",
+       "short and thick"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens when the long muscles contract."
+      }
+     },
+     "b": {
+      "label": "Grip",
+      "options": [
+       "bristles",
+       "arms",
+       "eyespots"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Earthworms have none.",
+       "2": "Those belong to a planarian."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "pulls up its rear end",
+       "pushes its front back",
+       "floats up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The front is anchored by the bristles.",
+       "2": "It moves in the soil."
+      }
+     }
+    },
+    "model": "The front rings get long and thin. The bristles hold the front in place. The worm gets shorter and pulls up its rear end."
+   }
+  }
+ ]
+}
