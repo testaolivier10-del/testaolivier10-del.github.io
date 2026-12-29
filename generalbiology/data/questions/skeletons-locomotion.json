@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "skeletons-locomotion-s1": {
+   "kind": "quantitative",
+   "title": "One segment of a worm",
+   "text": "A segment of an earthworm is filled with fluid, and fluid cannot be squeezed into a smaller volume. Treat the segment as a cylinder, so its volume is its length times the area of its cross section.",
+   "invented": true,
+   "table": {
+    "caption": "Shape of one segment (invented data for practice)",
+    "cols": [
+     "State",
+     "Length (mm)",
+     "Area of cross section (mm²)"
+    ],
+    "rows": [
+     [
+      "Short",
+      "2.0",
+      "18"
+     ],
+     [
+      "Long",
+      "3.0",
+      "?"
+     ]
+    ]
+   }
+  },
+  "skeletons-locomotion-s2": {
+   "kind": "quantitative",
+   "title": "A digger and a runner",
+   "text": "In both animals, a muscle pulls on a bone behind the elbow, and the foot pushes on the ground. In balance, muscle force times its lever arm equals foot force times the length of the forearm and foot.",
+   "invented": true,
+   "table": {
+    "caption": "Front legs of two animals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Lever arm of the muscle (cm)",
+     "Elbow to foot (cm)"
+    ],
+    "rows": [
+     [
+      "Badger",
+      "3.0",
+      "12"
+     ],
+     [
+      "Small antelope",
+      "2.5",
+      "40"
+     ]
+    ]
+   }
+  },
+  "skeletons-locomotion-s3": {
+   "kind": "quantitative",
+   "title": "The price of a kilometer",
+   "text": "The table gives the cost of transport, the energy to move one kilogram of the animal over one meter. All were tested in a lab at a steady, comfortable speed.",
+   "invented": true,
+   "table": {
+    "caption": "Cost of moving (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Mass (kg)",
+     "Way of moving",
+     "Cost (J per kg per m)"
+    ],
+    "rows": [
+     [
+      "Trout",
+      "1.0",
+      "swims",
+      "1.2"
+     ],
+     [
+      "Gull",
+      "1.0",
+      "flies",
+      "3.5"
+     ],
+     [
+      "Squirrel",
+      "1.0",
+      "runs",
+      "11"
+     ],
+     [
+      "Deer",
+      "100",
+      "runs",
+      "2.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-skeletons-locomotion-1",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a tendon connect?",
+   "options": [
+    "Bone to bone",
+    "Muscle to nerve",
+    "Muscle to bone",
+    "Cartilage to skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tendon: muscle to bone. Ligament: bone to bone.",
+    "options": [
+     "That is a ligament.",
+     "A synapse links those.",
+     "Right: it passes on the pull of the muscle.",
+     "No such band is needed at a joint."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-2",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the area of the cross section in the long state, in mm²?",
+   "stimulus": "skeletons-locomotion-s1",
+   "why": {
+    "correct": "The volume stays the same: $2.0 \\times 18 = 36$ mm³. $\\frac{36}{3.0} = 12$ mm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        18
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mm²",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Then the volume would grow. It has to stay at 36 mm³."
+     },
+     {
+      "value": 27,
+      "why": "You made the area larger by the same factor as the length. A longer segment has to be thinner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-3",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which muscles contracted to make the segment long?",
+   "stimulus": "skeletons-locomotion-s1",
+   "options": [
+    "The ring muscles around it",
+    "The muscles that run along it",
+    "Both sets at the same time",
+    "Neither set, since fluid moves on its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Muscles pull only. The fluid turns a squeeze around the waist into a push at the ends.",
+    "options": [
+     "Right: they squeeze it thin, and the fluid pushes the ends apart.",
+     "They make it short and thick.",
+     "Then the segment would get stiff and keep its shape.",
+     "Fluid moves here because muscles press on it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-4",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bird’s beak pierces the segment, and fluid leaks out. Why can the worm not stretch this segment any more?",
+   "stimulus": "skeletons-locomotion-s1",
+   "options": [
+    "Its ring muscles are cut off from the brain",
+    "Its bones have come out of place",
+    "Its muscles can now push and no longer pull",
+    "Its muscles have nothing to press against"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fluid is the skeleton. A leak is like a broken bone.",
+    "options": [
+     "A small hole does not cut the nerves of the whole segment.",
+     "An earthworm has no bones.",
+     "Muscles pull in every case.",
+     "Right: without trapped fluid, there is no pressure to push the ends apart."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-5",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The badger’s muscle pulls with 600 N. With what force does its foot push, in N?",
+   "stimulus": "skeletons-locomotion-s2",
+   "why": {
+    "correct": "$600 \\times 3.0 = F \\times 12$, so $F = \\frac{1{,}800}{12} = 150$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        600,
+        3
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          600,
+          12
+         ]
+        },
+        3
+       ]
+      },
+      "why": "You swapped the lever arms. The foot is farther from the elbow, so its force is smaller."
+     },
+     {
+      "value": 1800,
+      "why": "That is force times lever arm. Divide it by 12 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-6",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The muscle pulls its end of the bone by 1.0 cm. How far does the antelope’s foot move, in cm? (The distances are in proportion to the lengths.)",
+   "stimulus": "skeletons-locomotion-s2",
+   "why": {
+    "correct": "$\\frac{40}{2.5} = 16$, so the foot moves 16 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        3
+       ]
+      },
+      "why": "That is the badger. Use the lengths of the antelope."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.5,
+        40
+       ]
+      },
+      "why": "Upside down. The far end moves more than the near end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-7",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which trade-off do these two legs show?",
+   "stimulus": "skeletons-locomotion-s2",
+   "options": [
+    "Size against speed: a smaller animal is a faster animal",
+    "Force (badger) against speed (antelope)",
+    "Fuel against force: the badger uses less energy",
+    "Bone against muscle: the antelope has no muscles below the elbow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You cannot have both from the same lever. Structure fits the way of life.",
+    "options": [
+     "Size is not what the table compares.",
+     "Right: a long lever arm for the muscle gives force, and a short one gives a wide, fast swing.",
+     "No energy is given.",
+     "Long legs do have light lower parts, but the table does not show this."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-8",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does the gull need to fly 5 km, in kJ?",
+   "stimulus": "skeletons-locomotion-s3",
+   "why": {
+    "correct": "$3.5 \\times 1.0 \\times 5{,}000 = 17{,}500$ J, which is 17.5 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.5,
+        1,
+        5000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 17500,
+      "why": "That is in joules. Divide by 1,000."
+     },
+     {
+      "value": 0.0175,
+      "why": "You used 5 m in place of 5,000 m. Turn kilometers into meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-9",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the comparison of squirrel and deer show?",
+   "stimulus": "skeletons-locomotion-s3",
+   "options": [
+    "A deer uses less energy in total for the same distance",
+    "Running costs the same for small and large animals",
+    "A kilogram of a large runner is cheaper to move",
+    "Deer have found a way to run without friction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Per kilogram the large animal is cheaper. In total it needs more food.",
+    "options": [
+     "In total it uses far more: $2.4 \\times 100$ against $11 \\times 1$ J per meter.",
+     "11 and 2.4 J are not the same.",
+     "Right: 2.4 J per meter against 11.",
+     "Friction and lost energy are smaller per kilogram, but not zero."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-10",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is swimming so cheap for the trout, although water resists movement much more than air?",
+   "stimulus": "skeletons-locomotion-s3",
+   "options": [
+    "Water carries its weight, and its shape cuts drag",
+    "Its muscles need no ATP in cold water",
+    "It moves with the help of its bones, not its muscles",
+    "It breathes less often than a bird"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A runner lifts its body with each step. A flier has to push air down all the time.",
+    "options": [
+     "Right: a fish spends little on holding itself up, and its smooth shape cuts drag.",
+     "All muscles need ATP.",
+     "Bones do not contract.",
+     "The way it breathes does not explain a low cost per meter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-11",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You bend your arm and then straighten it. What do the two muscles of the upper arm do?",
+   "options": [
+    "The same muscle pulls first and then pushes",
+    "One pulls to bend it, the other to straighten it",
+    "Both of them relax when the arm is straightened",
+    "Both contract when the arm bends"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each movement needs a muscle, and so does its reverse.",
+    "options": [
+     "Muscles cannot push.",
+     "Right: they are antagonistic muscles, biceps and triceps.",
+     "Gravity could straighten it then, but not against a load.",
+     "Then they would work against each other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-12",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a drawback of a hard outer skeleton for an insect?",
+   "options": [
+    "It leaves the soft organs without protection",
+    "It gives muscles nothing to pull on",
+    "It lets too much water out",
+    "It does not grow with the animal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Weight is a second drawback: a thick shell becomes too heavy for a large animal on land.",
+    "options": [
+     "Protection is one of its main advantages.",
+     "Muscles attach to its inner side.",
+     "Its waxy layer keeps water in.",
+     "Right: it has to be shed and replaced, and the animal is soft for a while."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-13",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about bone are right? Select all that apply.",
+   "options": [
+    "It is living tissue with cells and blood vessels",
+    "It stops changing once a person is grown",
+    "It grows thicker where it is loaded often",
+    "It consists of calcium and nothing else"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Osteoclasts remove, osteoblasts build.",
+    "options": [
+     "Right: that is why a broken bone can heal.",
+     "Not right: it is broken down and rebuilt through life.",
+     "Right: a tennis player’s racket arm has thicker bones.",
+     "Not right: collagen fibers make it tough, and the mineral makes it hard."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-14",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which joints are matched with the right kind of movement? Select all that apply.",
+   "options": [
+    "Knee: ball and socket, turns any way you like",
+    "Hip: ball and socket, turns in all directions",
+    "Shoulder: hinge, bends in one plane",
+    "Skull bones of an adult: pivot, one turns on the other"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Freedom of movement and stability are traded against each other.",
+    "options": [
+     "Not right: the knee works mainly as a hinge.",
+     "Right: the round head of the thigh bone sits in a cup.",
+     "Not right: it is a ball and socket, the most mobile joint you have.",
+     "Not right: most of them are locked together and do not move."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-15",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person holds a 30 N book in the hand, 32 cm from the elbow. The muscle that bends the arm pulls 4 cm from the elbow. Leave out the weight of the arm. Set up the force of the muscle in newtons.",
+   "why": {
+    "correct": "Balance: $F \\times 4 = 30 \\times 32$, so $F = 240$ N. That is 8 times the weight of the book."
+   },
+   "setup": {
+    "answer": "30*32/4",
+    "mistakes": [
+     {
+      "expr": "30*4/32",
+      "why": "The lever arms are swapped. The muscle is closer to the joint, so it has to pull harder."
+     },
+     {
+      "expr": "30*(32-4)/4",
+      "why": "Measure both distances from the elbow. Do not subtract them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         32
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "askUnit": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-16",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A kangaroo hops faster, and its use of oxygen hardly rises. Which structure explains this best?",
+   "options": [
+    "Long tendons that act like springs",
+    "A long, heavy tail that pulls it forward",
+    "Lungs that make ATP without oxygen",
+    "A light outer skeleton"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Your own Achilles tendon works in the same way when you run.",
+    "options": [
+     "Right: they stretch at landing and give back much of the energy at takeoff.",
+     "The tail helps with balance. A weight does not pull forward.",
+     "ATP is made in cells, and lungs do not do this.",
+     "Kangaroos have an inner skeleton of bone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-skeletons-locomotion-17",
+   "unit": "senses-movement",
+   "topic": "skeletons-locomotion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each animal to its skeleton.",
+   "why": {
+    "correct": "Ask what is hard, and which side the living tissue is on."
+   },
+   "specific": {
+    "frame": "A sea anemone holds its shape with ___. A lobster has ___. A sea urchin has ___ under a thin skin.",
+    "slots": {
+     "a": {
+      "label": "Sea anemone",
+      "options": [
+       "fluid under pressure",
+       "a jointed shell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is soft, with no hard parts."
+      }
+     },
+     "b": {
+      "label": "Lobster",
+      "options": [
+       "an exoskeleton",
+       "an endoskeleton"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its hard shell lies on the outside, and its muscles inside."
+      }
+     },
+     "c": {
+      "label": "Sea urchin",
+      "options": [
+       "an endoskeleton of hard plates",
+       "an exoskeleton of chitin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its plates are covered by living skin, so they are inside the body."
+      }
+     }
+    },
+    "model": "A sea anemone holds its shape with fluid under pressure. A lobster has an exoskeleton. A sea urchin has an endoskeleton of hard plates under a thin skin."
+   }
+  }
+ ]
+}
