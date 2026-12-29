@@ -1,4 +1,4 @@
-<p>A biologist wants to know if frogs jump farther when it is warm. The jump length (cm), the temperature (°C) and the body mass (g) of 48 frogs go into a regression, and out comes a wall of numbers. Every program prints a different wall. The bricks are the same.</p>
+<p>A biologist wants to know if newly hatched sea turtles crawl faster on warm sand. The distance crawled in 10 seconds (cm), the temperature of the sand (°C) and the body mass (g) of 48 young turtles go into a regression, and out comes a wall of numbers. Every program prints a different wall. The bricks are the same.</p>
 
 <h2>Five numbers to find</h2>
 <table class="compare">
@@ -12,12 +12,12 @@
 </table>
 <div class="worked">
 <p><b>Worked problem: read the row for temperature.</b></p>
-<p><b>1. How many units?</b> 46 of 48 frogs were used. Two had a missing value. The df is $46 - 3 = 43$, since the model has three coefficients.</p>
-<p><b>2. Estimate.</b> 2.40 cm more for each °C, among frogs of the same mass.</p>
+<p><b>1. How many units?</b> 46 of 48 turtles were used. Two had a missing value. The df is $46 - 3 = 43$, since the model has three coefficients.</p>
+<p><b>2. Estimate.</b> 2.40 cm more for each °C, among turtles of the same mass.</p>
 <p><b>3. Standard error.</b> 0.75. Check: $\frac{2.40}{0.75} = 3.20$, the printed <i>t</i>.</p>
 <p><b>4. Interval.</b> With a multiplier of 2.02 for 43 df: $2.40 \pm 2.02 \times 0.75$, or 0.9 to 3.9 cm.</p>
 <p><b>5. p-value.</b> 0.003, two-sided, for the null hypothesis that the slope is 0.</p>
-<p><b>6. Sentence.</b> "At the same body mass, frogs jumped 2.4 cm farther for each extra °C (95% CI 0.9 to 3.9, p = 0.003)."</p>
+<p><b>6. Sentence.</b> "At the same body mass, turtles crawled 2.4 cm farther in 10 seconds for each extra °C (95% CI 0.9 to 3.9, p = 0.003)."</p>
 </div>
 <figure id="fig-row" data-fig="software-one-row-picture"><figcaption>The row for temperature, as numbers and as a picture.</figcaption></figure>
 
