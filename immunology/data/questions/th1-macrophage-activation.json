@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "th1-macrophage-activation-s1": {
+   "kind": "quantitative",
+   "title": "One go-ahead or two?",
+   "text": "Mouse macrophages have swallowed bacteria that can live inside them. The lab adds signals that Th1 cells give and counts the live bacteria after 48 hours. The number at the start is 100%.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria inside macrophages (invented data for practice)",
+    "cols": [
+     "Added",
+     "Live bacteria after 48 hours (%)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "310"
+     ],
+     [
+      "interferon gamma",
+      "125"
+     ],
+     [
+      "CD40 ligand",
+      "250"
+     ],
+     [
+      "interferon gamma and CD40 ligand",
+      "20"
+     ],
+     [
+      "both, and a blocker of iNOS",
+      "95"
+     ]
+    ]
+   }
+  },
+  "th1-macrophage-activation-s2": {
+   "kind": "quantitative",
+   "title": "Three families, one weak spot",
+   "text": "Three children have each had a severe infection with mycobacteria that hardly ever harm people. The lab tests one step at a time. A healthy donor gives 100% in each test.",
+   "invented": true,
+   "table": {
+    "caption": "Tests of the route from phagocyte to T cell and back (invented data for practice)",
+    "cols": [
+     "Child",
+     "IL-12 released by phagocytes (%)",
+     "Interferon gamma from T cells given IL-12 (%)",
+     "Killing by macrophages given interferon gamma (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "96",
+      "102"
+     ],
+     [
+      "2",
+      "105",
+      "5",
+      "98"
+     ],
+     [
+      "3",
+      "110",
+      "94",
+      "4"
+     ]
+    ]
+   }
+  },
+  "th1-macrophage-activation-s3": {
+   "kind": "quantitative",
+   "title": "Holding a wall together",
+   "text": "Mice have carried a stable lung infection with mycobacteria for months. Half of them now get an antibody that blocks TNF.",
+   "invented": true,
+   "table": {
+    "caption": "A stable infection before and after TNF is blocked (invented data for practice)",
+    "cols": [
+     "Weeks after the antibody",
+     "Bacteria per lung, no antibody",
+     "Bacteria per lung, TNF blocked",
+     "Granulomas still intact, TNF blocked (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "20,000",
+      "20,000",
+      "96"
+     ],
+     [
+      "2",
+      "22,000",
+      "160,000",
+      "55"
+     ],
+     [
+      "4",
+      "19,000",
+      "2,560,000",
+      "12"
+     ]
+    ]
+   }
+  },
+  "th1-macrophage-activation-s4": {
+   "kind": "quantitative",
+   "title": "One bacterium, two reactions",
+   "text": "Leprosy, also called Hansen disease, is caused by <i>Mycobacterium leprae</i> and can be cured with antibiotics. Skin samples from two people show the two ends of a range.",
+   "invented": true,
+   "table": {
+    "caption": "Two skin samples (invented data for practice)",
+    "cols": [
+     "",
+     "Person 1",
+     "Person 2"
+    ],
+    "rows": [
+     [
+      "Bacteria in the sample",
+      "hardly any",
+      "very many"
+     ],
+     [
+      "Granulomas",
+      "well formed",
+      "none"
+     ],
+     [
+      "Interferon gamma",
+      "high",
+      "low"
+     ],
+     [
+      "IL-4",
+      "low",
+      "high"
+     ],
+     [
+      "Antibody against the bacterium in blood",
+      "low",
+      "high"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-th1-macrophage-activation-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the first four rows show about the two signals?",
+   "stimulus": "th1-macrophage-activation-s1",
+   "options": [
+    "Together they turn slow growth into killing",
+    "Interferon gamma alone kills most bacteria",
+    "The two signals do the same thing in the same amount",
+    "CD40 ligand cancels the effect of interferon gamma"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A macrophage that needs two go-aheads is less likely to be armed by mistake.",
+    "options": [
+     "Right: each alone leaves more bacteria than at the start, and both leave a fifth.",
+     "With it alone, 125% are left, which is more than at the start.",
+     "Their effects alone differ, and together they do what neither can.",
+     "With both the number is far lower than with interferon gamma alone."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor do the two signals together lower the number of bacteria, compared with no signal?",
+   "stimulus": "th1-macrophage-activation-s1",
+   "why": {
+    "correct": "$\\frac{310}{20} = 15.5$ times fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      310,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You divided the 100% at the start by 20%. Compare with the untreated cells after the same time."
+     },
+     {
+      "value": 290,
+      "why": "That is a difference in percentage points. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show about nitric oxide?",
+   "stimulus": "th1-macrophage-activation-s1",
+   "options": [
+    "It does much of the killing",
+    "It is the one weapon that these cells have",
+    "It plays no part in the killing",
+    "It feeds the bacteria inside the vesicle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other weapons help as well: better fusion with lysosomes, more reactive oxygen species, and withholding iron.",
+    "options": [
+     "Right: without it 95% are left instead of 20%, yet that is still far below 310%.",
+     "Then the bacteria would grow to 310% when iNOS is blocked.",
+     "Blocking iNOS raises the number almost five times.",
+     "Then blocking it would lower the number."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The macrophages come from mice without the interferon gamma receptor. What do you expect with both signals added?",
+   "stimulus": "th1-macrophage-activation-s1",
+   "options": [
+    "A number near 125%, as with interferon gamma alone",
+    "A number near 20%, since both signals are present",
+    "A number near 0%, since the signal is not used up",
+    "A number near 250%, as with CD40 ligand alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Remove a receptor in your mind, then find the row that matches.",
+    "options": [
+     "That is the signal they cannot receive.",
+     "Being present is not enough. The cell needs a receptor.",
+     "A signal that is not received does no work.",
+     "Right: the cells cannot hear interferon gamma, so one signal is left."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is most likely broken in child 2?",
+   "stimulus": "th1-macrophage-activation-s2",
+   "options": [
+    "The gene for IL-12",
+    "The enzyme NADPH oxidase",
+    "The interferon gamma receptor",
+    "The IL-12 receptor on T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IL-12 goes from phagocyte to T cell, and interferon gamma comes back. Find the leg that fails.",
+    "options": [
+     "Child 2 releases a normal amount of IL-12. This fits child 1.",
+     "Killing after interferon gamma is normal, so the weapons work.",
+     "Macrophages of child 2 respond well to interferon gamma. This fits child 3.",
+     "Right: IL-12 is made, but the T cells do not answer it. The macrophages are fine."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Doctors consider giving interferon gamma as a drug together with antibiotics. For whom could it work? Select all that apply.",
+   "stimulus": "th1-macrophage-activation-s2",
+   "options": [
+    "Child 1",
+    "Child 2",
+    "Child 3",
+    "A child without any macrophages"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A missing messenger can be replaced. A missing receptor cannot be helped with more messenger.",
+    "options": [
+     "The macrophages respond to interferon gamma, and the drug replaces what the T cells were never told to make.",
+     "The macrophages respond, and the drug replaces what the T cells do not make.",
+     "The macrophages do not respond to interferon gamma, so more of it does not help.",
+     "There would be no cell to make stronger."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do these children handle most ordinary bacteria, such as those that infect a cut?",
+   "stimulus": "th1-macrophage-activation-s2",
+   "options": [
+    "Neutrophils and antibody deal with these",
+    "Th1 cells in the skin work without any cytokines",
+    "Bacteria in a cut are killed by CD40 ligand directly",
+    "Bacteria in a cut are not swallowed by phagocytes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The kind of microbe that causes trouble points to the arm that is weak.",
+    "options": [
+     "Right: this part of the defense does not depend on interferon gamma.",
+     "Th1 cells act through cytokines and contact, in the skin too.",
+     "CD40 ligand is a signal between cells. It does not kill microbes.",
+     "They are swallowed and killed well, mostly by neutrophils."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the bacteria increase in four weeks when TNF was blocked?",
+   "stimulus": "th1-macrophage-activation-s3",
+   "why": {
+    "correct": "$\\frac{2{,}560{,}000}{20{,}000} = 128$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2560000,
+      20000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        2560000,
+        160000
+       ]
+      },
+      "why": "You started from week 2. Start from week 0."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        2560000,
+        19000
+       ]
+      },
+      "why": "You compared with the other group. The question asks about the change over time in one group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many times did the number of bacteria double in these four weeks? Count net doublings.",
+   "stimulus": "th1-macrophage-activation-s3",
+   "why": {
+    "correct": "$\\log_2 128 = 7$, because $2^7 = 128$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      20000,
+      2560000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 128,
+      "why": "That is the factor. Ask how many doublings give this factor."
+     },
+     {
+      "value": 64,
+      "why": "Half of 128 is not the number of doublings. Each doubling multiplies by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns for treated mice suggest together?",
+   "stimulus": "th1-macrophage-activation-s3",
+   "options": [
+    "TNF makes bacteria grow, and the antibody slows them down",
+    "TNF keeps granulomas together, and these hold the bacteria",
+    "Granulomas feed the bacteria, and TNF breaks them down",
+    "TNF kills mycobacteria directly, and granulomas play no part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why people are tested for tuberculosis infection before they start a drug that blocks TNF.",
+    "options": [
+     "The bacteria grow in the group with the antibody.",
+     "Right: as granulomas break down, the bacteria multiply.",
+     "Then losing granulomas would lower the number of bacteria.",
+     "TNF is a signal between cells. The loss of granulomas goes along with the growth."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mice without antibody still carry about 20,000 bacteria after months. What does this say about granulomas?",
+   "stimulus": "th1-macrophage-activation-s3",
+   "options": [
+    "They have no effect on the infection",
+    "They appear after the bacteria are gone",
+    "They remove an infection within a few weeks",
+    "They can hold an infection without ending it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A truce is not a victory. The truce can end years later.",
+    "options": [
+     "Without them the number rises 128 times.",
+     "They are present while the bacteria are.",
+     "The number stays the same for as long as it was watched.",
+     "Right: growth and killing balance, and the microbe persists."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits person 1?",
+   "stimulus": "th1-macrophage-activation-s4",
+   "options": [
+    "No response of T cells to the bacterium",
+    "A Th2 response that keeps the bacteria few",
+    "A Th1 response that lets the bacteria spread",
+    "A Th1 response that keeps the bacteria few"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This end of the range is called tuberculoid leprosy. The other end is called lepromatous leprosy.",
+    "options": [
+     "Interferon gamma and granulomas show that T cells are at work.",
+     "IL-4 is low in person 1.",
+     "Hardly any bacteria are found.",
+     "Right: high interferon gamma, granulomas and hardly any bacteria go together."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person 2 has much antibody against the bacterium, and yet the bacteria are many. Why?",
+   "stimulus": "th1-macrophage-activation-s4",
+   "options": [
+    "The antibody helps the bacteria to divide in the blood",
+    "Antibody is made after an infection is over",
+    "The antibody blocks IL-4, which would kill them",
+    "Antibody does not reach bacteria inside cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The amount of a response matters less than its kind.",
+    "options": [
+     "They live inside cells of the skin and nerves, not free in blood.",
+     "The blood holds it now, while the bacteria are present.",
+     "Antibody against the bacterium does not bind IL-4, and IL-4 does not kill.",
+     "Right: these bacteria must be killed by the cell that holds them, and that needs interferon gamma."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The skin and nerves of person 1 are damaged even though there are few bacteria. What is the likely cause?",
+   "stimulus": "th1-macrophage-activation-s4",
+   "options": [
+    "Activated macrophages harm healthy tissue nearby",
+    "Too little interferon gamma reaches the skin",
+    "The antibody in the blood attacks the nerves",
+    "A strong poison is released by the few bacteria present"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This price is one reason why the body arms macrophages with care.",
+    "options": [
+     "Right: the weapons are strong and do not hit microbes alone.",
+     "Interferon gamma is high in person 1.",
+     "Person 1 has little antibody.",
+     "The damage goes along with the strong response, and hardly any bacteria are there."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What two signals does a Th1 cell give a macrophage to activate it?",
+   "options": [
+    "CD40 ligand and interferon gamma",
+    "Antibody and complement",
+    "IL-12 and peptide on MHC class II",
+    "IL-4 and IL-13"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One signal through a cytokine receptor, and one through CD40.",
+    "options": [
+     "Right: one is released, and the other is on the surface of the T cell.",
+     "These coat microbes. Th1 cells do not release them.",
+     "These go the other way: the macrophage releases one and shows the other.",
+     "These come from Th2 cells and turn macrophages toward repair."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child is born without working CD40 ligand. Which jobs of helper T cells are directly weakened? Select all that apply.",
+   "options": [
+    "Recognizing peptides on MHC class II",
+    "Moving through blood and lymph nodes",
+    "Giving macrophages their second signal",
+    "Releasing interferon gamma in answer to IL-12"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Such children get infections with microbes that live in macrophages. Their B cells miss the signal too, which is a story for Chapter 11.",
+    "options": [
+     "The T cell receptor and CD4 do this, and both are intact.",
+     "Movement depends on chemokine receptors and adhesion molecules.",
+     "CD40 ligand is one of the two signals for macrophage activation.",
+     "This runs through the IL-12 receptor and STAT4."
+    ]
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bacteria survive inside a macrophage. Put the events that lead to their death in order.",
+   "options": [
+    "The macrophage shows a bacterial peptide on MHC class II",
+    "A Th1 cell recognizes the peptide and holds on",
+    "The Th1 cell gives interferon gamma and CD40 ligand",
+    "The macrophage makes iNOS and fuses more lysosomes",
+    "Nitric oxide and lysosomal enzymes kill the bacteria"
+   ],
+   "why": {
+    "correct": "The macrophage asks for help by showing a peptide. The T cell checks it, gives permission, and the macrophage does the killing."
+   }
+  },
+  {
+   "id": "imm-th1-macrophage-activation-18",
+   "unit": "effector-t-nk-cells",
+   "topic": "th1-macrophage-activation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe a granuloma of the lung in tuberculosis.",
+   "why": {
+    "correct": "From the center out: dead tissue, macrophages, lymphocytes."
+   },
+   "specific": {
+    "frame": "In the middle there may be dead tissue, called ___. Around it lie macrophages, some of them fused into ___. The outer rim is made of ___.",
+    "slots": {
+     "a": {
+      "label": "Center",
+      "options": [
+       "caseous necrosis",
+       "a lymph follicle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Follicles are places for B cells. The center here is dead tissue."
+      }
+     },
+     "b": {
+      "label": "Fused cells",
+      "options": [
+       "multinucleated giant cells",
+       "platelets",
+       "neutrophil traps"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Platelets are cell pieces in blood and have no nucleus.",
+       "2": "Those are webs of DNA, not fused cells."
+      }
+     },
+     "c": {
+      "label": "Rim",
+      "options": [
+       "lymphocytes, mostly T cells",
+       "red blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These stay in the vessels."
+      }
+     }
+    },
+    "model": "Caseous necrosis, multinucleated giant cells, and a rim of T cells."
+   }
+  }
+ ]
+}

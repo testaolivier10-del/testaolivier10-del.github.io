@@ -1,0 +1,62 @@
+<p>In tuberculosis most infected people never feel ill. The bacteria are in the lung, swallowed by macrophages, and still alive. In about nine of ten people with a healthy immune system they stay locked up for life. Two things do the locking: macrophages that have been made stronger, and a wall of cells around them. Both depend on Th1 cells.</p>
+
+<h2>The problem: eaten but not dead</h2>
+<p>From the topic Phagocytosis you know how a phagocyte kills. Some microbes slip out of that process. <i>Mycobacterium tuberculosis</i> keeps lysosomes from fusing with its vesicle. A resting macrophage often cannot kill it, and antibody in the blood does not reach it.</p>
+<p>Yet the macrophage gives it away. Pieces of bacterial protein appear on MHC class II, and helper T cells can read them.</p>
+
+<h2>Two signals from the Th1 cell</h2>
+<p>A Th1 cell that recognizes the peptide holds on to the macrophage and gives two signals.</p>
+<ul>
+<li><b>Interferon gamma.</b> It is released into the narrow space between the two cells. It acts through JAK1, JAK2 and STAT1.</li>
+<li><b>CD40 ligand</b>, a protein on the T cell surface. It binds CD40 on the macrophage and acts through NF-κB.</li>
+</ul>
+<figure id="fig-contact" data-fig="th1-macrophage-activation-contact"><figcaption>The T cell helps the macrophage that shows the right peptide, and hardly its neighbors.</figcaption></figure>
+<p>The result is <b>macrophage activation</b>. Books also call it classical activation, or M1. The macrophage now:</p>
+<ul>
+<li>makes the enzyme <b>inducible nitric oxide synthase</b> (iNOS), which turns the amino acid arginine into nitric oxide. In mice this is a main weapon. In humans its share is less clear, and other weapons, helped by vitamin D, matter as well;</li>
+<li>makes more reactive oxygen species and fuses more lysosomes with its vesicles;</li>
+<li>shows more MHC class II, and releases IL-12 and TNF.</li>
+</ul>
+<p>IL-12 keeps the T cell in its Th1 state. So the two cells push each other forward: IL-12 to the T cell, interferon gamma back. Natural killer cells supply interferon gamma in the first days, before T cells arrive.</p>
+<p>Why does it take permission? The weapons also harm the body's own tissue. A T cell that has checked a microbial peptide is a good reason to use them.</p>
+<table class="compare">
+<thead><tr><th>From the Th1 cell</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><th>Interferon gamma</th><td>activates macrophages</td></tr>
+<tr><th>CD40 ligand</th><td>second signal for macrophages; also helps dendritic cells and B cells</td></tr>
+<tr><th>TNF</th><td>lets blood vessels catch more leukocytes; keeps granulomas together</td></tr>
+<tr><th>Chemokines and growth factors</th><td>bring in monocytes and raise their production in the marrow</td></tr>
+<tr><th>IL-2</th><td>makes T cells divide</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: help against the clock.</b> A macrophage holds 6 bacteria that double once a day. In macrophage 1 no help comes. Macrophage 2 is activated at once, and then half of its bacteria die each day while the rest do not divide. How many are there after 4 days?</p>
+<p><b>1. Without help:</b> $6 \times 2^4 = 96$.</p>
+<p><b>2. With help:</b> $6 \times 0.5^4 = 0.375$. In most such macrophages none is left.</p>
+<p><b>3. What if help comes on day 3?</b> Then there are $6 \times 2^3 = 48$ bacteria when killing starts, and one day later 24. Early help is worth far more than late help.</p>
+</div>
+
+<h2>When killing fails: the granuloma</h2>
+<p>If microbes or particles stay, more macrophages and T cells gather. They form a ball called a granuloma. Pathologists speak of an <b>epithelioid granuloma</b>, after the <b>epithelioid cells</b> in it. These are macrophages that have become large and flat and lie close together, like cells of a lining. Some macrophages fuse into <b>multinucleated giant cells</b>.</p>
+<figure id="fig-granuloma" data-fig="th1-macrophage-activation-granuloma"><figcaption>Not to scale. A real granuloma can hold thousands of cells and may be up to a few millimeters wide or more.</figcaption></figure>
+<p>In tuberculosis the middle often dies. The dead part looks like crumbly cheese, so it is called <b>caseous necrosis</b>. There is little oxygen there, and the bacteria hardly divide.</p>
+<p>A granuloma is a truce. It keeps the microbe in one place, and it also gives the microbe a place to stay. If T cells become few, as in untreated HIV infection, or if TNF is blocked by a drug, the wall can fail and the infection can wake up. So people are tested for tuberculosis infection before they take a drug that blocks TNF.</p>
+<p>Granulomas also form around other things that macrophages cannot remove: some fungi, worm eggs, a splinter of glass. In some illnesses, such as sarcoidosis, the cause is unknown.</p>
+<div class="worked">
+<p><b>Worked problem: which leg is broken?</b> A baby becomes ill from BCG, a vaccine made of live, weakened bacteria. Her macrophages release IL-12. Her T cells release interferon gamma. Added interferon gamma leaves her macrophages unchanged. Where is the fault?</p>
+<p><b>1. Out:</b> IL-12 is made, and the T cells answer it. This leg works.</p>
+<p><b>2. Back:</b> interferon gamma is there, and the macrophages do not respond. This leg is broken.</p>
+<p><b>3. Name parts:</b> the interferon gamma receptor, or STAT1 behind it.</p>
+<p><b>4. Consequence:</b> interferon gamma as a drug would not help much. A few hundred people with faults somewhere on this route are known. Mycobacteria that are harmless to most people, and <i>Salmonella</i>, are their typical problems.</p>
+</div>
+
+<h2>The same microbe, two outcomes</h2>
+<p>Leprosy (Hansen disease) shows how much the kind of help matters. Some people answer <i>Mycobacterium leprae</i> with a strong Th1 response. They have granulomas and hardly any bacteria, but their nerves can be harmed by the response. Others have little interferon gamma, more Th2 cytokines and much antibody. The bacteria fill their macrophages. Most people with the disease are somewhere between these ends. Antibiotics cure it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Letting the T cell do the killing.</b> It gives orders. The macrophage kills.</li>
+<li><b>Sending IL-12 the wrong way.</b> IL-12 goes to the T cell. Interferon gamma goes to the macrophage.</li>
+<li><b>Calling a granuloma a cure.</b> It contains. It does not always clear.</li>
+<li><b>Expecting antibody to solve it.</b> Antibody does not reach microbes that live inside cells.</li>
+</ul>
