@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "tumor-antigens-surveillance-s1": {
+   "kind": "quantitative",
+   "title": "Two tumors, one chemical",
+   "text": "A chemical causes tumor A in one mouse and tumor B in a second mouse of the same inbred strain. Healthy mice of this strain are first injected with cells that can no longer divide. Three weeks later they get living tumor cells.",
+   "invented": true,
+   "table": {
+    "caption": "Protection against a tumor (invented data for practice)",
+    "cols": [
+     "First injection",
+     "Living cells given later",
+     "Mice in which the tumor grows"
+    ],
+    "rows": [
+     [
+      "none",
+      "A",
+      "12 of 12"
+     ],
+     [
+      "dead cells of A",
+      "A",
+      "1 of 12"
+     ],
+     [
+      "dead cells of A",
+      "B",
+      "12 of 12"
+     ],
+     [
+      "dead skin cells of the strain",
+      "A",
+      "12 of 12"
+     ],
+     [
+      "dead cells of A, and CD8 T cells removed",
+      "A",
+      "10 of 12"
+     ]
+    ]
+   }
+  },
+  "tumor-antigens-surveillance-s2": {
+   "kind": "quantitative",
+   "title": "Which mutation can be seen?",
+   "text": "The DNA of a tumor is compared with healthy blood cells of the same patient. Four mutations change a peptide of nine amino acids. The table gives how well the normal and the changed peptide bind the patient's HLA-A molecule. A low K<sub>d</sub> means tight binding, and in this lab a peptide above 500 nM counts as not shown.",
+   "invented": true,
+   "table": {
+    "caption": "Four mutations of one tumor (invented data for practice)",
+    "cols": [
+     "Mutation",
+     "K<sub>d</sub> normal peptide (nM)",
+     "K<sub>d</sub> changed peptide (nM)",
+     "Gene read in the tumor",
+     "T cells respond"
+    ],
+    "rows": [
+     [
+      "1",
+      "9,000",
+      "45",
+      "yes",
+      "yes"
+     ],
+     [
+      "2",
+      "70",
+      "60",
+      "yes",
+      "yes"
+     ],
+     [
+      "3",
+      "8,000",
+      "7,200",
+      "yes",
+      "no"
+     ],
+     [
+      "4",
+      "6,500",
+      "30",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  },
+  "tumor-antigens-surveillance-s3": {
+   "kind": "quantitative",
+   "title": "Four proteins, four risks",
+   "text": "A team looks for targets on a common tumor. It measures the RNA of four proteins in the tumor and in healthy organs. The numbers are relative units.",
+   "invented": true,
+   "table": {
+    "caption": "RNA in tumor and healthy tissue (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Tumor",
+     "Skin pigment cells",
+     "Testis (germ cells)",
+     "Heart and lung",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "P",
+      "85",
+      "0",
+      "90",
+      "0",
+      "normal protein"
+     ],
+     [
+      "Q",
+      "70",
+      "65",
+      "0",
+      "0",
+      "normal protein"
+     ],
+     [
+      "R",
+      "60",
+      "0",
+      "0",
+      "0",
+      "protein of a virus"
+     ],
+     [
+      "S",
+      "90",
+      "4",
+      "3",
+      "12",
+      "normal protein, gene copied many times in the tumor"
+     ]
+    ]
+   }
+  },
+  "tumor-antigens-surveillance-s4": {
+   "kind": "quantitative",
+   "title": "Cancer after a transplant",
+   "text": "People with a transplanted organ take drugs that weaken T cells. A study compared 175,732 transplants in the United States with the general population of the same age. The ratio gives cases seen divided by cases expected.",
+   "source": "Engels and colleagues, JAMA 2011",
+   "table": {
+    "caption": "Cancer in transplant recipients",
+    "cols": [
+     "Cancer",
+     "Cases seen / cases expected"
+    ],
+    "rows": [
+     [
+      "all cancers together",
+      "2.10"
+     ],
+     [
+      "non-Hodgkin lymphoma",
+      "7.54"
+     ],
+     [
+      "liver",
+      "11.56"
+     ],
+     [
+      "kidney",
+      "4.65"
+     ],
+     [
+      "lung",
+      "1.97"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-tumor-antigens-surveillance-1",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row add to the second?",
+   "stimulus": "tumor-antigens-surveillance-s1",
+   "options": [
+    "The protection had faded after the three weeks",
+    "The protection fits each tumor that this chemical causes",
+    "The protection fits tumor A and not tumor B",
+    "The protection fits any cell that divides quickly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chance decides which genes a chemical damages. So each tumor gets its own set of changed proteins.",
+    "options": [
+     "The second row used the same wait, and there it held.",
+     "Then mice prepared with A would also have stopped B.",
+     "Right: the two tumors carry different antigens, although the same chemical caused them.",
+     "B divides as well, and it grew in all 12 mice."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-2",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the researchers include dead skin cells?",
+   "stimulus": "tumor-antigens-surveillance-s1",
+   "options": [
+    "To feed the T cells before the tumor arrives",
+    "To see whether normal antigens protect",
+    "To see whether skin cells can turn into a tumor",
+    "To show that dead cells in general wake up immunity"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A control should differ from the test in one thing. Here that thing is the change from a normal cell to a tumor cell.",
+    "options": [
+     "T cells are not fed by dead skin. They need their own antigen.",
+     "Right: they do not, so the protective antigen is special to the tumor.",
+     "The cells were dead. They could not turn into anything.",
+     "They did not protect any mouse, so this was not shown."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-3",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percentage of the mice did dead cells of A prevent tumor A, when T cells were left alone?",
+   "stimulus": "tumor-antigens-surveillance-s1",
+   "why": {
+    "correct": "The tumor grew in 1 of 12, so 11 of 12 were protected: $\\frac{11}{12} = 91.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        12
+       ]
+      },
+      "why": "That is the share in which the tumor grew. The question asks for the share that stayed free of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-4",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show about the protection?",
+   "stimulus": "tumor-antigens-surveillance-s1",
+   "options": [
+    "CD8 T cells help the tumor to grow",
+    "Most of it depends on antibodies alone",
+    "CD8 T cells are needed for the tumor to take hold",
+    "Most of it depends on CD8 T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The antigen is a peptide inside the cell. MHC class I brings it to the surface, and CD8 T cells read it.",
+    "options": [
+     "Removing them made growth more common, not less.",
+     "Antibodies were still possible in that group, and the mice were hardly protected.",
+     "The tumor took hold in 10 mice that lacked them.",
+     "Right: without them the tumor grew in 10 of 12 mice instead of 1 of 12."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-5",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times tighter does the changed peptide of mutation 1 bind than the normal one?",
+   "stimulus": "tumor-antigens-surveillance-s2",
+   "why": {
+    "correct": "$\\frac{9{,}000}{45} = 200$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9000,
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 8955,
+      "why": "You subtracted. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-6",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutation 2 hardly changes the binding. How can T cells still tell the two peptides apart?",
+   "stimulus": "tumor-antigens-surveillance-s2",
+   "options": [
+    "The changed amino acid sits deep in the groove as an anchor",
+    "The normal peptide is not shown, so it is new to T cells",
+    "The changed peptide moves over to MHC class II",
+    "The changed amino acid points up to the T cell receptor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A mutation can help in two ways. It can bring a peptide into the groove, or it can change the face that the receptor sees.",
+    "options": [
+     "A new anchor would change the binding, and the two numbers are nearly the same.",
+     "With 70 nM it is shown on healthy cells too.",
+     "The table is about HLA-A, which is class I, and it binds there.",
+     "Right: the groove holds both peptides, but the part that the receptor touches is different."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-7",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do T cells ignore mutation 4 although its peptide would bind so well?",
+   "stimulus": "tumor-antigens-surveillance-s2",
+   "options": [
+    "T cells need a peptide that binds above 500 nM",
+    "The gene is not read, so the peptide is not made",
+    "The peptide binds so tightly that it stays hidden",
+    "The normal peptide has already made the T cells tolerant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lists of mutations are always longer than lists of antigens.",
+    "options": [
+     "It is the other way round. Above 500 nM a peptide counts as not shown here.",
+     "Right: no RNA, no protein, no peptide.",
+     "Tight binding keeps a peptide on the surface longer.",
+     "At 6,500 nM the normal peptide was not shown either."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-8",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the T cell pool likely to hold cells for mutation 1?",
+   "stimulus": "tumor-antigens-surveillance-s2",
+   "options": [
+    "The mutation also happened in the thymus of the patient",
+    "The normal peptide was not shown, so no clone was deleted for it",
+    "The tumor sends its peptides to the thymus for positive selection",
+    "The changed peptide is found in healthy tissue as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the strength of a neoantigen: it was never part of self.",
+    "options": [
+     "It happened in one body cell that became the tumor.",
+     "Right: negative selection removes only T cells whose peptide appears in the thymus.",
+     "Mature T cells were made long before. Tumors do not order them.",
+     "A mutation of the tumor is found in the tumor."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-9",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of antigen is protein P?",
+   "stimulus": "tumor-antigens-surveillance-s3",
+   "options": [
+    "A neoantigen of this patient",
+    "A cancer-testis antigen",
+    "A minor blood group antigen",
+    "A viral tumor antigen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The germ cells of the testis show hardly any MHC class I. So T cells against P would mostly leave them alone.",
+    "options": [
+     "A neoantigen comes from a mutation. P is a normal protein.",
+     "Right: besides the tumor, only the germ cells make it.",
+     "Nothing here points to red blood cells.",
+     "The virus protein in this table is R."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-10",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "T cells against Q destroy the tumor. Which side effect fits best?",
+   "stimulus": "tumor-antigens-surveillance-s3",
+   "options": [
+    "Failure of the heart",
+    "Pale patches of skin",
+    "A fall in the number of sperm",
+    "A return of the virus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This really happens. People treated for melanoma sometimes get pale patches, called vitiligo.",
+    "options": [
+     "Heart and lung show no Q.",
+     "Right: the pigment cells make Q too, so the T cells attack them as well.",
+     "The testis shows no Q.",
+     "The virus protein is R, and T cells against Q do not touch it."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-11",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "S is a protein on the cell surface. An antibody against S works well in the clinic. Which organ should doctors watch, going by the table?",
+   "stimulus": "tumor-antigens-surveillance-s3",
+   "options": [
+    "The testis, which makes the most S after the tumor",
+    "No organ, since S is found in the tumor and nowhere else",
+    "The pigment cells, since S is a pigment protein",
+    "The heart and lungs, which make a little S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "S behaves like HER2, which some breast cancers make in excess. The function of the heart is checked during treatment against HER2.",
+    "options": [
+     "It has 3 units. Heart and lung have 12.",
+     "S is low in healthy tissue, and that is different from zero.",
+     "The pigment protein is Q. Here S reaches 4 units.",
+     "Right: small amounts on healthy cells can be enough for harm."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-12",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which protein could be a shared target for many patients and is foreign to the body?",
+   "stimulus": "tumor-antigens-surveillance-s3",
+   "options": [
+    "S",
+    "Q",
+    "R",
+    "P"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why virus proteins such as E7 are attractive targets.",
+    "options": [
+     "It is shared, but healthy cells make some of it, so it is self.",
+     "It is shared among melanomas, but pigment cells make it.",
+     "Right: the virus brings the same protein into each of these tumors, and healthy cells lack it.",
+     "It is shared by several tumors, but it is a normal human protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-13",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In all, 10,656 cancers were seen. About how many would be expected in a similar group without a transplant?",
+   "stimulus": "tumor-antigens-surveillance-s4",
+   "why": {
+    "correct": "Seen / expected = 2.10, so expected = $\\frac{10{,}656}{2.10} \\approx 5{,}070$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10656,
+      2.1
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10656,
+        2.1
+       ]
+      },
+      "why": "You multiplied. The number seen is already the larger one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-14",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many of the lymphomas after a transplant carry Epstein-Barr virus. How does this fit surveillance?",
+   "stimulus": "tumor-antigens-surveillance-s4",
+   "options": [
+    "The drugs change the virus into one that infects lymphocytes",
+    "The transplanted organ turns into a lymphoma by itself",
+    "Weakened T cells no longer hold the virus-infected B cells in check",
+    "Stronger T cells attack the virus and turn cancerous"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Part of cancer surveillance is really virus control.",
+    "options": [
+     "The virus infects B cells in healthy people as well.",
+     "A lymphoma comes from lymphocytes, not from kidney or heart cells.",
+     "Right: the virus lives on in B cells for life, and T cells normally stop these cells from growing out.",
+     "The drugs make T cells weaker, and these tumors come mostly from B cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-15",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do these numbers alone <b>not</b> prove that T cells remove early tumors of the liver?",
+   "stimulus": "tumor-antigens-surveillance-s4",
+   "options": [
+    "The ratio for the liver is lower than the overall ratio",
+    "The study counted too few people to say anything",
+    "The liver has no MHC class I, so T cells ignore it",
+    "Many recipients had a damaged liver before the transplant"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People who need a transplant differ from other people in more than their drugs. Mice bred to be alike are the cleaner test.",
+    "options": [
+     "It is 11.56 against 2.10.",
+     "It covered more than 175,000 transplants.",
+     "Liver cells do show class I, and T cells act on them in hepatitis.",
+     "Right: hepatitis or scarring raises the risk by itself. In liver recipients the ratio was far higher than in the others."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-16",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a neoantigen different from other tumor antigens?",
+   "options": [
+    "It is an antibody that the tumor releases",
+    "It is made by newborns and by tumors alike",
+    "It comes from a mutation in the tumor",
+    "It is a normal protein in a larger amount"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neo means new.",
+    "options": [
+     "An antigen is what is recognized. It is not an antibody.",
+     "That describes proteins of early life that some tumors switch on again.",
+     "Right: it is new to the body.",
+     "That is a tumor-associated antigen."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-17",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutated protein stays inside the nucleus of a tumor cell. Which cells or molecules of the patient could recognize the mutated part on a living tumor cell? Select all that apply.",
+   "options": [
+    "A B cell receptor",
+    "A complement protein",
+    "A CD8 T cell",
+    "An antibody in the blood"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Most neoantigens are inside the cell. That makes them a matter for T cells.",
+    "options": [
+     "It binds whole molecules outside the cell, as an antibody does.",
+     "Complement marks surfaces and does not read peptides.",
+     "Right: proteins from inside are cut up, and MHC class I shows the pieces.",
+     "It cannot enter the living cell, and the protein is not on the surface."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-antigens-surveillance-18",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-antigens-surveillance",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings support the idea of immune surveillance? Select all that apply.",
+   "options": [
+    "Colon cancers with many CD8 T cells inside tend to return less often",
+    "Smoking raises the number of mutations in lung cells",
+    "Older people get more cancers than younger people",
+    "Mice without lymphocytes get more tumors than normal mice"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for a change in the immune system that goes along with a change in the tumors.",
+    "options": [
+     "Seen in many studies of patients. It fits, though it does not prove the cause.",
+     "This is about the start of cancer, not about its control.",
+     "Mutations add up with age, so this does not single out immunity.",
+     "This was shown in 2001 and points to lymphocytes directly."
+    ]
+   }
+  }
+ ]
+}
