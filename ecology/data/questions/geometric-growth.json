@@ -1,0 +1,818 @@
+{
+ "stimuli": {
+  "geometric-growth-s1": {
+   "kind": "quantitative",
+   "title": "Orchids in a wet meadow",
+   "text": "Volunteers count every flowering marsh orchid in one meadow in the third week of June each year. No seeds arrive from outside.",
+   "invented": true,
+   "table": {
+    "caption": "Orchid counts (invented data for practice)",
+    "cols": [
+     "Year",
+     "Flowering plants"
+    ],
+    "rows": [
+     [
+      "2021",
+      "240"
+     ],
+     [
+      "2022",
+      "300"
+     ],
+     [
+      "2023",
+      "375"
+     ],
+     [
+      "2024",
+      "469"
+     ]
+    ]
+   }
+  },
+  "geometric-growth-s2": {
+   "kind": "quantitative",
+   "title": "Partridges on a hill farm",
+   "text": "A biologist follows gray partridges on a farm with no birds coming or going. All numbers are per adult counted in April. The next count is 12 months later.",
+   "invented": true,
+   "table": {
+    "caption": "Partridge year (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Chance that an adult lives to the next April",
+      "0.45"
+     ],
+     [
+      "Chicks hatched per adult",
+      "3.0"
+     ],
+     [
+      "Chance that a chick lives to the next April",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "geometric-growth-s3": {
+   "kind": "quantitative",
+   "title": "A bee with good and bad years",
+   "text": "A ground nesting bee lives in one sandbank. Its λ depends on spring rain. The first count, in year 0, is 400 nests.",
+   "invented": true,
+   "table": {
+    "caption": "Yearly λ of the bee (invented data for practice)",
+    "cols": [
+     "Year",
+     "λ for that year"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.6"
+     ],
+     [
+      "2",
+      "0.5"
+     ],
+     [
+      "3",
+      "1.5"
+     ],
+     [
+      "4",
+      "0.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-geometric-growth-1",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A population has λ = 1 for a year. What does that mean?",
+   "options": [
+    "Each individual left one surviving young during the year",
+    "The population grew by 1% over the year",
+    "The population was the same size at the end as at the start",
+    "There were no births and no deaths in the population that year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "λ is a multiplier. Multiplying by 1 changes nothing.",
+    "options": [
+     "If the parents also lived, that would double the population.",
+     "Growth of 1% is λ = 1.01.",
+     "Right: it was multiplied by 1.",
+     "Births and deaths can both be large, as long as they balance."
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-2",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is λ from 2021 to 2022?",
+   "stimulus": "geometric-growth-s1",
+   "why": {
+    "correct": "$\\lambda = \\frac{N_{t+1}}{N_t} = \\frac{300}{240} = 1.25$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      240
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        300
+       ]
+      },
+      "why": "That is upside down. Divide the later count by the earlier one."
+     },
+     {
+      "value": 60,
+      "why": "That is the number of plants added. λ is a ratio, not a difference."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the fraction added. λ also counts the 1 you started with."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-3",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "What do the four counts show?",
+   "stimulus": "geometric-growth-s1",
+   "options": [
+    "The meadow gains the same number of plants each year",
+    "The meadow is multiplied by the same number each year",
+    "The meadow grows more slowly each year",
+    "The meadow doubles its number of plants in two years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "300/240, 375/300 and 469/375 are all 1.25. Check ratios, not differences.",
+    "options": [
+     "It gains 60, then 75, then 94. The gains rise.",
+     "Right: each count is close to 1.25 times the one before.",
+     "The plants added per year go up, and λ stays the same.",
+     "Two years multiply it by about 1.56."
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-4",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If λ stays the same, how many flowering plants will there be in 2028? Give the nearest whole number.",
+   "stimulus": "geometric-growth-s1",
+   "why": {
+    "correct": "From 2021 to 2028 is 7 years: $N_7 = 240 \\times 1.25^7 = 240 \\times 4.77 = 1{,}144$ plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "geoGrow",
+     "args": [
+      240,
+      1.25,
+      7
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          240,
+          1.25
+         ]
+        },
+        7
+       ]
+      },
+      "why": "You multiplied by λ once and then by 7. Raise λ to the 7th power."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        240,
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          7
+         ]
+        }
+       ]
+      },
+      "why": "You added 60 plants a year. The gain gets larger as the population does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-5",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of years it takes to go from 240 to 2,400 plants at this λ. Then give the number.",
+   "stimulus": "geometric-growth-s1",
+   "why": {
+    "correct": "Start from $2400 = 240 \\times 1.25^t$. Divide by 240 and take logs: $t = \\frac{\\ln 10}{\\ln 1.25} = \\frac{2.303}{0.223} = 10.3$ years. The count at 11 years is the first one above 2,400."
+   },
+   "setup": {
+    "answer": "ln(2400/240)/ln(1.25)",
+    "mistakes": [
+     {
+      "expr": "ln(2400/240)/1.25",
+      "why": "The bottom of the fraction needs the log of λ."
+     },
+     {
+      "expr": "(2400/240)/1.25",
+      "why": "You undid a power by dividing. Powers are undone with logs."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "ln",
+        "args": [
+         10
+        ]
+       },
+       {
+        "fn": "ln",
+        "args": [
+         1.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-geometric-growth-6",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is λ for this population?",
+   "stimulus": "geometric-growth-s2",
+   "why": {
+    "correct": "Each adult counted now leaves 0.45 of itself (survival) plus $3.0 \\times 0.20 = 0.60$ new birds. $\\lambda = 0.45 + 0.60 = 1.05$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.45,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.2
+       ]
+      },
+      "why": "That counts the new birds only. The adults that lived are in the next count too."
+     },
+     {
+      "value": 3.45,
+      "why": "You counted all hatched chicks. Only the ones alive in April are counted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-7",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wet spring cuts chick survival from 0.20 to 0.10. What is λ that year?",
+   "stimulus": "geometric-growth-s2",
+   "why": {
+    "correct": "$\\lambda = 0.45 + 3.0 \\times 0.10 = 0.75$. The population loses a quarter of its birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.45,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.05,
+        2
+       ]
+      },
+      "why": "Only the chick part is halved. Adult survival stays at 0.45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-8",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With adult survival at 0.45 and 3.0 chicks per adult, how high must chick survival be to keep the population the same size? Give it as a decimal.",
+   "stimulus": "geometric-growth-s2",
+   "why": {
+    "correct": "Set λ to 1: $0.45 + 3.0 \\times s = 1$, so $s = \\frac{0.55}{3.0} = 0.183$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.45
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That would replace every adult with chicks. 45% of the adults live and need no replacing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-9",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another team counts the same farm in September, just after hatching ends. What will they find?",
+   "stimulus": "geometric-growth-s2",
+   "options": [
+    "A lower λ, since chicks die over the winter",
+    "A higher λ, since there are more birds in September",
+    "No usable λ, since the birds do not breed in September",
+    "Higher counts, but about the same λ from year to year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "λ covers a whole cycle of births and deaths. Pick a date and keep it.",
+    "options": [
+     "Winter deaths happen once in every 12 months, wherever the count falls.",
+     "Both of their counts are high. The ratio of one to the next is what matters.",
+     "Any date works if it is the same each year.",
+     "Right: a full year runs from one September to the next, just as from April to April."
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-10",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many nests are there after the 4 years?",
+   "stimulus": "geometric-growth-s3",
+   "why": {
+    "correct": "Multiply through: $400 \\times 1.6 \\times 0.5 \\times 1.5 \\times 0.9 = 400 \\times 1.08 = 432$ nests."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6,
+          0.5
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          0.9
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "geoGrow",
+       "args": [
+        400,
+        1.125,
+        4
+       ]
+      },
+      "why": "You used the ordinary average of λ, 1.125, for each year. Multiply the real yearly values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-11",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What steady λ would give the same result over 4 years?",
+   "stimulus": "geometric-growth-s3",
+   "why": {
+    "correct": "Take the fourth root of the product: $1.08^{1/4} = 1.019$. This is the geometric mean of the four values."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6,
+          0.5
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          0.9
+         ]
+        }
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1.125,
+      "why": "That is the ordinary average. λ values multiply, so take the fourth root of their product."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.08,
+        4
+       ]
+      },
+      "why": "You divided the product by 4. Take its fourth root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-12",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The order of the years is changed so that the bad year comes first. What happens to the number after 4 years?",
+   "stimulus": "geometric-growth-s3",
+   "options": [
+    "It stays at 432, because the product is the same",
+    "It falls, because the loss comes before the gains",
+    "It rises, because the good years come last",
+    "It halves, because half the nests are lost at the start"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Order changes the path and the numbers on the way. It does not change the end point.",
+    "options": [
+     "Right: 0.5 × 1.6 × 1.5 × 0.9 is still 1.08.",
+     "The gains then act on fewer nests, and the loss took fewer nests too. The two cancel.",
+     "The final product does not depend on the order.",
+     "Half are lost in either order."
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-13",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lake population of a rare snail has λ = 0.80 each year. What percent of the snails are left after 3 years?",
+   "why": {
+    "correct": "$0.80^3 = 0.512$, so 51% are left. The lake loses 20% each year of what is there, not of the first number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "You took away 20% of the first number three times. Each year removes 20% of what is left."
+     },
+     {
+      "value": 48.8,
+      "why": "That is the percent lost. The question asks for the percent left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-14",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lizard population went from 500 to 460 in one year. Complete the statement.",
+   "why": {
+    "correct": "Find λ, turn it into a percent with 100(λ − 1), then multiply the newest count by λ."
+   },
+   "specific": {
+    "frame": "λ was ___, so the population changed by ___ in that year. If λ stays the same, the next count will be about ___.",
+    "slots": {
+     "a": {
+      "label": "Finite rate",
+      "options": [
+       "0.92",
+       "1.09",
+       "0.08"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 500/460. Put the later count on top.",
+       "2": "That is the fraction lost, 1 − λ."
+      }
+     },
+     "b": {
+      "label": "Percent change",
+      "options": [
+       "−8%",
+       "−40%",
+       "+8%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "40 is the number of lizards lost, not a percent.",
+       "2": "The number went down."
+      }
+     },
+     "c": {
+      "label": "Next count",
+      "options": [
+       "423",
+       "420",
+       "500"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That takes away 40 again. The loss is 8% of 460, which is 37.",
+       "2": "That would need λ above 1."
+      }
+     }
+    },
+    "model": "λ was 0.92, so the population changed by −8% in that year. If λ stays the same, the next count will be about 423."
+   }
+  },
+  {
+   "id": "eco-geometric-growth-15",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which populations fit the geometric model best? Select all that apply.",
+   "options": [
+    "Bacteria that divide at any hour of the day",
+    "A mountain wildflower that seeds once each summer",
+    "People in a large city",
+    "A deer herd that is halved by a new disease each time it doubles"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The model needs growth in steps with a steady multiplier. One breeding season a year makes a natural step.",
+    "options": [
+     "Not a good fit: births happen all the time, so smooth growth describes them better.",
+     "Right: births come in one burst a year, so the number moves in yearly steps.",
+     "Not a good fit: births and deaths occur every day.",
+     "Not a good fit: its λ is not steady."
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-16",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two geese populations both start at 1,000. One has λ = 1.10 and the other λ = 1.20. How do they compare after 10 years?",
+   "options": [
+    "The second is about twice as large, since it grew twice as fast",
+    "The second is about 2.4 times as large",
+    "The second is about 1.1 times as large",
+    "The second has 1,000 more geese"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small differences in λ grow into large differences in number.",
+    "options": [
+     "Its yearly gain of 20% is twice 10%, but the gains build on each other.",
+     "Right: 1.20<sup>10</sup> = 6.19 and 1.10<sup>10</sup> = 2.59, and 6.19/2.59 = 2.4.",
+     "That is the difference after one year.",
+     "It has about 6,190 against 2,590."
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-17",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A herd of 80 reindeer is released on an island and grows with λ = 1.25 per year. What yearly percent change is that, and what is the number after 3 years? Give the number of animals after 3 years, to the nearest whole number.",
+   "why": {
+    "correct": "λ = 1.25 is growth of 25% a year. $80 \\times 1.25^3 = 80 \\times 1.953 = 156$ animals."
+   },
+   "numeric": {
+    "from": {
+     "fn": "geoGrow",
+     "args": [
+      80,
+      1.25,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "You added 25% of the first herd three times. Each year's gain is 25% of the herd at that time."
+     },
+     {
+      "value": 300,
+      "why": "You multiplied by 1.25 and by 3. Raise λ to the third power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-geometric-growth-18",
+   "unit": "population-growth",
+   "topic": "geometric-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The yearly counts of a tortoise are plotted on a log scale and fall on a straight line that slopes down. What does this show?",
+   "options": [
+    "The same number of tortoises is lost each year",
+    "λ is getting smaller from one year to the next",
+    "λ is steady and lies between 0 and 1",
+    "λ is steady, and it is a negative number"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On a log scale a steady multiplier makes a straight line. The slope shows whether λ is above or below 1.",
+    "options": [
+     "A steady number lost gives a straight line on an ordinary scale.",
+     "Then the line would bend downward.",
+     "Right: equal steps down a log scale are equal multipliers below 1.",
+     "A count cannot be multiplied by a negative number. A decline has λ between 0 and 1."
+    ]
+   }
+  }
+ ]
+}
