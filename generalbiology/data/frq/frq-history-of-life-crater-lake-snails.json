@@ -1,0 +1,194 @@
+{
+ "id": "frq-history-of-life-crater-lake-snails",
+ "type": "problem",
+ "points": 10,
+ "title": "Snails in the mud of an old lake",
+ "units": [
+  "history-of-life"
+ ],
+ "topics": [
+  "fossils-dating",
+  "extinctions-radiations",
+  "evo-devo-genes"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A core from the floor of a lake",
+  "text": "A lake on a remote island has kept its mud, layer on layer, for millions of years. Researchers drilled a core and counted the kinds of fossil snails. Three layers of volcanic ash could be dated. The layers were not disturbed. The DNA of the snails that live there today shows that they are a clade. Their closest relative lives on the mainland.",
+  "table": {
+   "caption": "Layers of the core, from top to bottom (invented data for practice)",
+   "cols": [
+    "Layer",
+    "What it holds"
+   ],
+   "rows": [
+    [
+     "Mud 3",
+     "4 kinds of snails"
+    ],
+    [
+     "Ash C",
+     "3.0 million years old"
+    ],
+    [
+     "Mud 2",
+     "14 kinds of snails with thick, thin, tall and flat shells"
+    ],
+    [
+     "Ash B",
+     "8.0 million years old"
+    ],
+    [
+     "Mud 1",
+     "1 kind of snail"
+    ],
+    [
+     "Ash A",
+     "12.0 million years old"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What do the ash layers tell about the age of the snails in Mud 2? Explain why the ash was dated and not the mud.",
+   "rubric": [
+    {
+     "point": "Between 8.0 and 3.0 million years old, because Mud 2 lies above Ash B and below Ash C.",
+     "accept": [
+      "8.0 to 3.0 million years"
+     ]
+    },
+    {
+     "point": "Crystals in fresh ash start with a new clock. Grains of mud come from older rocks of many ages.",
+     "accept": [
+      "mud grains are older than the layer"
+     ]
+    }
+   ],
+   "sample": "Mud 2 lies above Ash B and below Ash C, so its snails lived between 8.0 and 3.0 million years ago. The isotopes in ash start their clock when the ash forms. Mud is made of grains from older rocks, so its isotopes would not give the age of the layer."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the kinds of snails in Mud 2 are missing from Mud 3, if all 4 kinds in Mud 3 were already in Mud 2? Show your work.",
+   "rubric": [
+    {
+     "point": "14 − 4 = 10 kinds were lost.",
+     "accept": [
+      "10 of 14"
+     ]
+    },
+    {
+     "point": "10/14 = 71%.",
+     "accept": [
+      "71%",
+      "71.4%"
+     ]
+    }
+   ],
+   "sample": "$14 - 4 = 10$ kinds were lost, and $\\frac{10}{14} = 0.71$, or 71%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       10,
+       14
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         4,
+         14
+        ]
+       },
+       "why": "That is the share that is still there."
+      },
+      {
+       "value": 10,
+       "why": "That is the number of kinds. Divide it by 14."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A classmate calls this loss a mass extinction. Do you agree? Give a reason, and name one kind of evidence that would change your mind.",
+   "rubric": [
+    {
+     "point": "No. A mass extinction is worldwide and hits many groups. This is one group in one lake.",
+     "accept": [
+      "worldwide",
+      "many groups"
+     ]
+    },
+    {
+     "point": "For example, the same drop at the same time in many groups on other continents and in the sea.",
+     "accept": [
+      "same date elsewhere, in other groups"
+     ]
+    }
+   ],
+   "sample": "No. A mass extinction hits many groups all over the world. Here one group in one lake lost species, perhaps because of the eruption that left Ash C. I would change my mind if many other groups on several continents and in the sea dropped at the same time."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Do the data support an adaptive radiation of snails in this lake? Use one piece of evidence that is given, and say what else you would need to know.",
+   "rubric": [
+    {
+     "point": "One settler: Mud 1 holds a single kind, or the living species are a clade with one mainland relative. Then 14 kinds appear.",
+     "accept": [
+      "one ancestor and many species"
+     ]
+    },
+    {
+     "point": "Whether the shell shapes fit different ways of life, such as food or depth.",
+     "accept": [
+      "adaptation to different ways of life"
+     ]
+    }
+   ],
+   "sample": "They fit one. Mud 1 holds a single kind of snail, and the living species form a clade, so all go back to one settler. By Mud 2 there were 14 kinds with different shells. To call it adaptive I would need to know that the shells fit different ways of life, for example different food or depths."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "One snail in Mud 3 has the shell shape of a very young snail of Mud 2, but it is fully grown and could reproduce. Name this pattern. Explain how it could arise without a new protein.",
+   "rubric": [
+    {
+     "point": "Paedomorphosis, a kind of heterochrony.",
+     "accept": [
+      "paedomorphosis",
+      "heterochrony"
+     ]
+    },
+    {
+     "point": "A change in regulation, such as in an enhancer, delays or weakens the genes that start the adult shell shape.",
+     "accept": [
+      "a switch changes the time or strength of gene activity"
+     ]
+    }
+   ],
+   "sample": "This is paedomorphosis. The proteins can stay the same. A mutation in an enhancer could keep the genes for the adult shape from being turned on, or turn them on later, so that the snail reproduces while its shell still has the young shape."
+  }
+ ]
+}
