@@ -5231,6 +5231,92 @@
    ]
   },
   {
+   "id": "diopter",
+   "term": "diopter",
+   "aliases": [
+    "diopters",
+    "refractive power"
+   ],
+   "taughtIn": "eye-optics",
+   "dependsOn": []
+  },
+  {
+   "id": "accommodation-eye",
+   "term": "accommodation",
+   "aliases": [
+    "ciliary muscle"
+   ],
+   "taughtIn": "eye-optics",
+   "dependsOn": [
+    "diopter"
+   ]
+  },
+  {
+   "id": "near-point",
+   "term": "near point",
+   "aliases": [
+    "far point"
+   ],
+   "taughtIn": "eye-optics",
+   "dependsOn": [
+    "accommodation-eye"
+   ]
+  },
+  {
+   "id": "presbyopia",
+   "term": "presbyopia",
+   "aliases": [],
+   "taughtIn": "eye-optics",
+   "dependsOn": [
+    "near-point"
+   ]
+  },
+  {
+   "id": "myopia",
+   "term": "myopia",
+   "aliases": [
+    "nearsighted",
+    "nearsightedness",
+    "myopic"
+   ],
+   "taughtIn": "eye-optics",
+   "dependsOn": [
+    "near-point"
+   ]
+  },
+  {
+   "id": "hyperopia",
+   "term": "hyperopia",
+   "aliases": [
+    "farsighted",
+    "farsightedness",
+    "hyperopic"
+   ],
+   "taughtIn": "eye-optics",
+   "dependsOn": [
+    "near-point"
+   ]
+  },
+  {
+   "id": "astigmatism",
+   "term": "astigmatism",
+   "aliases": [],
+   "taughtIn": "eye-optics",
+   "dependsOn": [
+    "diopter"
+   ]
+  },
+  {
+   "id": "aqueous-humor",
+   "term": "aqueous humor",
+   "aliases": [
+    "intraocular pressure",
+    "glaucoma"
+   ],
+   "taughtIn": "eye-optics",
+   "dependsOn": []
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -6196,6 +6282,93 @@
    "dependsOn": [
     "pleural-pressure",
     "transpulmonary-pressure"
+   ]
+  },
+  {
+   "id": "nephron",
+   "term": "nephron",
+   "aliases": [
+    "nephrons"
+   ],
+   "taughtIn": "nephron-processes",
+   "dependsOn": []
+  },
+  {
+   "id": "glomerulus",
+   "term": "glomerulus (kidney)",
+   "aliases": [
+    "glomerular"
+   ],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "nephron",
+    "fenestrated-capillary"
+   ]
+  },
+  {
+   "id": "bowmans-capsule",
+   "term": "Bowman's capsule",
+   "aliases": [
+    "Bowman's space"
+   ],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "glomerulus"
+   ]
+  },
+  {
+   "id": "tubule-segments",
+   "term": "proximal tubule",
+   "aliases": [
+    "loop of Henle",
+    "distal tubule",
+    "collecting duct"
+   ],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "nephron"
+   ]
+  },
+  {
+   "id": "peritubular-capillaries",
+   "term": "peritubular capillary",
+   "aliases": [
+    "peritubular capillaries"
+   ],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "glomerulus"
+   ]
+  },
+  {
+   "id": "glomerular-filtration",
+   "term": "glomerular filtration",
+   "aliases": [
+    "filtrate"
+   ],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "glomerulus",
+    "starling-forces"
+   ]
+  },
+  {
+   "id": "tubular-reabsorption",
+   "term": "tubular reabsorption",
+   "aliases": [],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "glomerular-filtration",
+    "epithelial-tissue"
+   ]
+  },
+  {
+   "id": "tubular-secretion",
+   "term": "tubular secretion",
+   "aliases": [],
+   "taughtIn": "nephron-processes",
+   "dependsOn": [
+    "peritubular-capillaries"
    ]
   }
  ],

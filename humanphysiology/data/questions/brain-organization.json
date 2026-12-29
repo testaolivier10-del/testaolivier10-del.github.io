@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "brain-organization-s1": {
+   "kind": "visual",
+   "title": "A map to read",
+   "text": "The drawing shows the left side of a brain. The front is on the left.",
+   "invented": true,
+   "figure": "brain-organization-numbered"
+  },
+  "brain-organization-s2": {
+   "kind": "quantitative",
+   "title": "What gets into the brain?",
+   "text": "Five substances are kept at a steady level in the blood. After an hour the level in the brain fluid is measured, as a percent of the free level in the plasma.",
+   "invented": true,
+   "table": {
+    "caption": "Crossing into the brain (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Dissolves in lipid?",
+     "Carrier in the capillary wall?",
+     "Level in the brain (%)"
+    ],
+    "rows": [
+     [
+      "Drug 1",
+      "well",
+      "none",
+      "92"
+     ],
+     [
+      "Drug 2",
+      "poorly (charged)",
+      "none",
+      "2"
+     ],
+     [
+      "Drug 3",
+      "well",
+      "a pump that sends it back out",
+      "6"
+     ],
+     [
+      "Drug 3 with the pump blocked",
+      "well",
+      "blocked",
+      "84"
+     ],
+     [
+      "Sugar 4",
+      "poorly",
+      "inward, by facilitated diffusion",
+      "60"
+     ]
+    ]
+   }
+  },
+  "brain-organization-s3": {
+   "kind": "quantitative",
+   "title": "Bookkeeping for brain fluid",
+   "text": "An adult makes 0.35 mL of cerebrospinal fluid (CSF) per minute. The volume is steady at 150 mL.",
+   "invented": true,
+   "table": {
+    "caption": "CSF in one adult (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Made",
+      "0.35 mL/min"
+     ],
+     [
+      "Volume in place",
+      "150 mL"
+     ],
+     [
+      "Absorbed into the blood",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-brain-organization-1",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which number marks the lobe that handles vision first?",
+   "stimulus": "brain-organization-s1",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Signals from the eyes travel all the way to the back of the brain.",
+    "options": [
+     "This is the frontal lobe: planning and movement.",
+     "This is the parietal lobe: touch and the sense of space.",
+     "This is the temporal lobe: hearing, memory and understanding words.",
+     "Right: the occipital lobe, at the back."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-2",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a small stroke a person walks as if drunk and overshoots when reaching for a cup. Strength and feeling are normal. Which number marks the most likely place?",
+   "stimulus": "brain-organization-s1",
+   "options": [
+    "1",
+    "5",
+    "2",
+    "6"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Normal strength with poor aim points to the cerebellum.",
+    "options": [
+     "Damage there would more likely weaken the opposite side or change planning.",
+     "Right: the cerebellum corrects movement as it happens.",
+     "Damage there would change feeling or the sense of space.",
+     "Damage there usually affects many functions at once, such as breathing, the face and strength."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-3",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Damage at number 6 can stop breathing, though the rest of the brain is unharmed. Why?",
+   "stimulus": "brain-organization-s1",
+   "options": [
+    "The muscles for breathing get their blood through it",
+    "It is the main relay for touch, which starts each breath",
+    "The neurons that drive the breathing rhythm lie there",
+    "It makes the transmitters for the whole body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small region, vital job. That is why swelling that presses on the brainstem is an emergency.",
+    "options": [
+     "Vessels to those muscles do not run there.",
+     "Touch does not start breaths.",
+     "Right: they are in the medulla, the lowest part of the brainstem.",
+     "Neurons make their own transmitters."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-4",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drug 1 and drug 2 differ in one feature. What does the comparison show?",
+   "stimulus": "brain-organization-s2",
+   "options": [
+    "Lipid-soluble substances can cross the capillary cells themselves",
+    "Charged substances cross through gaps between the cells",
+    "Both drugs need a carrier to cross",
+    "Drug 2 is broken down faster in the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In most of the body, small charged drugs slip out between capillary cells. In the brain they cannot.",
+    "options": [
+     "Right: there are no gaps to slip through, so a solute has to go through the cells.",
+     "Tight junctions close those gaps.",
+     "Drug 1 has none and crosses well.",
+     "The blood levels were kept steady."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-5",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the level of drug 3 rise when the pump is blocked?",
+   "stimulus": "brain-organization-s2",
+   "why": {
+    "correct": "84/6 = 14 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      6
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "That is the difference in percent. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-6",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company wants an allergy drug that does not make people sleepy. Which design fits best?",
+   "stimulus": "brain-organization-s2",
+   "options": [
+    "A drug that dissolves well in lipid and has no pump",
+    "A drug carried in by the sugar carrier",
+    "A drug that also blocks the pump",
+    "A drug that is charged or is sent out by the pump"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Newer antihistamines work this way. Older ones cross easily and cause sleepiness.",
+    "options": [
+     "It would enter the brain, like drug 1.",
+     "That would bring it into the brain.",
+     "It would raise the level in the brain.",
+     "Right: it can act in the body and stays low in the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-7",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sugar 4 is glucose. What would happen to the brain if its carrier in the capillary wall were missing?",
+   "stimulus": "brain-organization-s2",
+   "options": [
+    "It would switch to glucose that leaks between the cells",
+    "It would be short of fuel even with normal blood glucose",
+    "It would take up more glucose, since nothing limits it",
+    "It would be unaffected, because it stores plenty of glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rare inherited lack of this carrier, GLUT1, causes seizures in children.",
+    "options": [
+     "The junctions are tight, so hardly any leaks in.",
+     "Right: glucose cannot cross the cells without the carrier.",
+     "The carrier is the way in, not the limit to remove.",
+     "The brain stores very little."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-8",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much CSF is made in a day, in mL?",
+   "stimulus": "brain-organization-s3",
+   "why": {
+    "correct": "0.35 × 60 × 24 = 504 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.35,
+      60,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the amount in one hour. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-9",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times a day is the whole volume replaced? Give one decimal.",
+   "stimulus": "brain-organization-s3",
+   "why": {
+    "correct": "504/150 = 3.4 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      504,
+      150
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        504
+       ]
+      },
+      "why": "That is the part of a day for one change. Turn the ratio over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-10",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The way out is suddenly blocked completely, and production goes on. How many minutes does it take to add 21 mL?",
+   "stimulus": "brain-organization-s3",
+   "why": {
+    "correct": "With nothing leaving, the volume grows by 0.35 mL each minute. 21/0.35 = 60 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        21,
+        0.35
+       ]
+      },
+      "why": "You multiplied. Divide the volume by the rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-11",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is white matter mostly made of?",
+   "options": [
+    "Cell bodies and dendrites",
+    "Blood vessels and fluid",
+    "Axons with myelin",
+    "Glial cells with no axons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gray matter works on signals. White matter carries them.",
+    "options": [
+     "That is gray matter.",
+     "They run through all of the brain, but they do not make it white.",
+     "Right: myelin is rich in fat, and that looks white.",
+     "Glia are in both, and white matter is full of axons."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-12",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The dorsal roots of one arm are cut, and the ventral roots are not. What does the person notice?",
+   "options": [
+    "No feeling and no movement in the arm",
+    "No feeling in the arm, though the muscles can still be moved",
+    "No movement in the arm, though feeling is normal",
+    "No change, as the ventral roots take over"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dorsal in, ventral out. In practice the person moves the arm clumsily, because the brain gets no reports from it.",
+    "options": [
+     "Motor axons leave through the ventral roots, so the muscles still work.",
+     "Right: signals can go out, but none come in.",
+     "That is the result of cut ventral roots.",
+     "The two roots carry different axons."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-13",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a meal, K<sup>+</sup> in the blood can rise for a while from 4.0 to 4.8 mM. The fluid around the neurons of the brain stays near 3 mM. What protects it?",
+   "options": [
+    "Tight junctions keep K<sup>+</sup> from slipping in between the capillary cells",
+    "Myelin around the axons keeps K<sup>+</sup> out of the brain",
+    "Neurons pump the extra K<sup>+</sup> back into the blood",
+    "Cerebrospinal fluid washes the extra K<sup>+</sup> away within a second"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From \"The resting potential\": neurons depolarize when K<sup>+</sup> outside rises, so this steadiness matters.",
+    "options": [
+     "Right: ions can cross only through controlled carriers and channels in those cells.",
+     "Myelin insulates axons. It does not wrap the capillaries.",
+     "Neurons do not border on the blood. The capillary wall lies between.",
+     "It is replaced over hours."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-14",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A brain of 1.4 kg uses 49 mL of oxygen per minute. The whole body, 70 kg, uses 250 mL per minute. For each kilogram, how many times more oxygen does the brain use than the body as a whole? Give one decimal.",
+   "why": {
+    "correct": "Brain: 49/1.4 = 35 mL/min for each kg. Body: 250/70 = 3.57. 35/3.57 = 9.8 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        49,
+        1.4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        250,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        49,
+        250
+       ]
+      },
+      "why": "That is the share of the total, about 20%. Divide each value by its mass first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-15",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are jobs of the hypothalamus? Select all that apply.",
+   "options": [
+    "Controlling body temperature, thirst and hunger",
+    "Holding the neurons that move the fingers",
+    "Linking the brain to hormones from the pituitary gland",
+    "Passing signals from the skin on to the cortex"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Small, deep, and in charge of staying steady.",
+    "options": [
+     "Right: it is a main control center for the internal environment.",
+     "They lie in the frontal lobe and the spinal cord.",
+     "Right: it sits just above that gland and controls it.",
+     "That is the thalamus."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-16",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has had a stroke in the left frontal lobe, close to the area that controls the face and mouth. The person understands speech well. Which problem is most likely? Select all that apply.",
+   "options": [
+    "Loss of vision on the right side",
+    "Weakness of the left hand",
+    "Fluent speech with words that make little sense",
+    "Slow, broken speech with great effort"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Producing speech sits toward the front, understanding it farther back, and in most people both are on the left.",
+    "options": [
+     "The visual area is in the occipital lobe.",
+     "The left side of the brain controls the right hand.",
+     "That comes from damage farther back, in the temporal lobe.",
+     "Right: Broca's area, for producing speech, lies here in most people."
+    ]
+   }
+  },
+  {
+   "id": "hph-brain-organization-17",
+   "unit": "synapses-brain",
+   "topic": "brain-organization",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace a touch on the right hand to the brain.",
+   "why": {
+    "correct": "In at the back, relay in the middle, cross to the other side."
+   },
+   "specific": {
+    "frame": "The signal enters the spinal cord through a ___ root. It passes through the ___, and reaches the ___ side of the cortex.",
+    "slots": {
+     "a": {
+      "label": "Root",
+      "options": [
+       "dorsal",
+       "ventral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ventral roots carry motor signals out."
+      }
+     },
+     "b": {
+      "label": "Relay deep in the brain",
+      "options": [
+       "thalamus",
+       "hypothalamus",
+       "cerebellum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one controls the internal environment.",
+       "2": "It gets a copy for guiding movement, but it is not the relay to the cortex."
+      }
+     },
+     "c": {
+      "label": "Side",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pathway crosses over on the way up."
+      }
+     }
+    },
+    "model": "The signal enters the spinal cord through a dorsal root. It passes through the thalamus, and reaches the left side of the cortex."
+   }
+  }
+ ]
+}
