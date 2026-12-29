@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "birth-lactation-s1": {
+   "kind": "quantitative",
+   "title": "Ten minutes of labor",
+   "text": "The pressure in the uterus of an invented patient was recorded for ten minutes. Between contractions it was 10 mmHg. There were four contractions. Each lasted 60 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "Peaks in ten minutes (invented data for practice)",
+    "cols": [
+     "Contraction",
+     "Peak pressure (mmHg)"
+    ],
+    "rows": [
+     [
+      "1",
+      "62"
+     ],
+     [
+      "2",
+      "68"
+     ],
+     [
+      "3",
+      "60"
+     ],
+     [
+      "4",
+      "70"
+     ]
+    ]
+   }
+  },
+  "birth-lactation-s2": {
+   "kind": "quantitative",
+   "title": "Muscle of the uterus",
+   "text": "Strips of uterine muscle from invented patients were tested in a bath. The level of oxytocin in the blood is about the same in the last two groups before contractions begin.",
+   "invented": true,
+   "table": {
+    "caption": "Three stages (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Oxytocin receptors (relative)",
+     "EC<sub>50</sub> for oxytocin (nM)",
+     "Gap junctions (relative)"
+    ],
+    "rows": [
+     [
+      "Not pregnant",
+      "1",
+      "50",
+      "1"
+     ],
+     [
+      "28 weeks",
+      "6",
+      "12",
+      "2"
+     ],
+     [
+      "40 weeks, in labor",
+      "100",
+      "0.5",
+      "20"
+     ]
+    ]
+   }
+  },
+  "birth-lactation-s3": {
+   "kind": "quantitative",
+   "title": "Milk comes in",
+   "text": "Hormones and milk were followed in two invented mothers. In mother 2, a piece of the placenta stayed in the uterus.",
+   "invented": true,
+   "table": {
+    "caption": "Progesterone and milk (invented data for practice)",
+    "cols": [
+     "Days after birth",
+     "Progesterone, mother 1 (nM)",
+     "Milk, mother 1 (mL/day)",
+     "Progesterone, mother 2 (nM)",
+     "Milk, mother 2 (mL/day)"
+    ],
+    "rows": [
+     [
+      "0",
+      "420",
+      "30",
+      "430",
+      "30"
+     ],
+     [
+      "1",
+      "40",
+      "50",
+      "180",
+      "30"
+     ],
+     [
+      "2",
+      "8",
+      "190",
+      "150",
+      "40"
+     ],
+     [
+      "3",
+      "4",
+      "400",
+      "140",
+      "40"
+     ],
+     [
+      "4",
+      "3",
+      "560",
+      "130",
+      "50"
+     ]
+    ]
+   }
+  },
+  "birth-lactation-s4": {
+   "kind": "quantitative",
+   "title": "What suckling does",
+   "text": "Invented mothers were studied for 15 minutes each. Hormones are given as a percentage of the level before.",
+   "invented": true,
+   "table": {
+    "caption": "Nursing (invented data for practice)",
+    "cols": [
+     "Situation",
+     "Prolactin",
+     "Oxytocin",
+     "Milk obtained (mL)"
+    ],
+    "rows": [
+     [
+      "Baby suckles",
+      "320",
+      "450",
+      "85"
+     ],
+     [
+      "Mother hears her baby cry",
+      "105",
+      "280",
+      "drips"
+     ],
+     [
+      "Baby suckles, oxytocin receptors blocked",
+      "315",
+      "460",
+      "9"
+     ],
+     [
+      "Baby suckles, mother has taken a drug that acts like dopamine",
+      "60",
+      "440",
+      "80 (much less over the next week)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-birth-lactation-1",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which hormone makes milk flow out, and which makes the cells produce it?",
+   "options": [
+    "Prolactin makes it flow, and oxytocin makes the cells produce it",
+    "Oxytocin makes it flow, and prolactin makes the cells produce it",
+    "Oxytocin makes it flow, and progesterone makes the cells produce it",
+    "Estrogen makes it flow, and prolactin makes the cells produce it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One hormone comes from the posterior pituitary, the other from the anterior pituitary.",
+    "options": [
+     "It is the other way round.",
+     "Right: oxytocin squeezes, prolactin supplies.",
+     "Progesterone holds milk production back.",
+     "Estrogen makes the ducts grow. It does not eject milk."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-2",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Clinicians add up the height of each peak above the resting pressure over ten minutes (Montevideo units). What is the sum here, in mmHg?",
+   "stimulus": "birth-lactation-s1",
+   "why": {
+    "correct": "52 + 58 + 50 + 60 = 220. About 200 or more is taken as strong enough for labor to go on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        62,
+        68,
+        60,
+        70
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 260,
+      "why": "That adds the peaks. Take the resting 10 mmHg off each one."
+     },
+     {
+      "value": 250,
+      "why": "The resting pressure has to come off each of the four peaks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-3",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For what percentage of these ten minutes is the uterus relaxed?",
+   "stimulus": "birth-lactation-s1",
+   "why": {
+    "correct": "4 × 60 = 240 s of contraction. 600 − 240 = 360 s, which is 60% of 600 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        600,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          60
+         ]
+        }
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the share of time in contraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-4",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the fetus depend on these pauses?",
+   "stimulus": "birth-lactation-s1",
+   "options": [
+    "Its heart stops beating while the uterus contracts",
+    "Oxytocin crosses to the fetus during a contraction",
+    "The cervix closes again in each pause",
+    "Contracting muscle squeezes the arteries that supply the placenta"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the same as in the wall of the heart: contracting muscle presses on its own vessels.",
+    "options": [
+     "The fetal heart goes on beating, though its rate may dip.",
+     "That is not what limits its oxygen.",
+     "It keeps what it has gained and opens step by step.",
+     "Right: blood flow to the villi falls during each one and comes back in the pause."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-5",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the sensitivity to oxytocin rise from the first to the last sample?",
+   "stimulus": "birth-lactation-s2",
+   "why": {
+    "correct": "The EC<sub>50</sub> falls from 50 to 0.5 nM. 50/0.5 = 100 times less hormone gives the same effect."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50,
+      0.5
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 49.5,
+      "why": "That is the difference in nM. Divide to get a factor."
+     },
+     {
+      "value": 24,
+      "why": "That compares with the sample at 28 weeks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-6",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can labor begin although blood oxytocin has not risen much?",
+   "stimulus": "birth-lactation-s2",
+   "options": [
+    "The muscle has become far more sensitive",
+    "The muscle no longer needs any calcium",
+    "The muscle now makes and stores its own ATP",
+    "The muscle has lost its receptors for oxytocin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The response depends on signal and receptor. Estrogen raises the number of receptors toward the end.",
+    "options": [
+     "Right: with many more receptors, a small signal is enough.",
+     "It still contracts with Ca<sup>2+</sup> and light-chain kinase.",
+     "Any living muscle does that.",
+     "It has gained them."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-7",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the additional gap junctions change?",
+   "stimulus": "birth-lactation-s2",
+   "options": [
+    "They let blood of mother and fetus mix",
+    "They bring more oxytocin into each cell",
+    "They let the whole uterus contract as one",
+    "They stop the cervix from opening too early"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before term, small patches contract on their own. These mild contractions do not open the cervix.",
+    "options": [
+     "They join muscle cells to each other.",
+     "Oxytocin acts from outside, on a receptor.",
+     "Right: action potentials spread from cell to cell, so many cells pull together.",
+     "They are in the muscle of the wall."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-8",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks oxytocin receptors. What might it be used for?",
+   "stimulus": "birth-lactation-s2",
+   "options": [
+    "To speed up a labor that has slowed down",
+    "To slow contractions that start much too early",
+    "To stop heavy bleeding just after a birth",
+    "To help milk to flow in the first days after birth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The use follows from the receptor: less contraction.",
+    "options": [
+     "Oxytocin itself is given for that.",
+     "Right: a few days gained give time for treatment that helps the fetal lungs.",
+     "This needs strong contraction, so blocking it would do harm.",
+     "Milk flow needs oxytocin receptors."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-9",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What seems to start full milk production?",
+   "stimulus": "birth-lactation-s3",
+   "options": [
+    "The rise of progesterone after the birth",
+    "The rise of prolactin after the birth",
+    "The use of the first milk by the baby",
+    "The fall of progesterone after the birth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Late in pregnancy the cells are ready and prolactin is high. Progesterone is the brake.",
+    "options": [
+     "It falls in both mothers.",
+     "Prolactin was already high before birth, and the table does not show it.",
+     "Both mothers have the same small amount at first.",
+     "Right: milk rises where progesterone falls, and stays low where it does not."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-10",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you expect in mother 2 when the piece of placenta is removed?",
+   "stimulus": "birth-lactation-s3",
+   "options": [
+    "Progesterone falls, and milk production rises in two or three days",
+    "Progesterone falls, and milk production stops",
+    "Prolactin falls, and milk production rises",
+    "Nothing changes, as the first days have passed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is known from real patients. Poor milk supply can be the first sign of placenta left behind.",
+    "options": [
+     "Right: the source of the brake is gone.",
+     "Milk production needs this fall.",
+     "Without prolactin there would be hardly any milk.",
+     "The delay is caused by the hormone, not by the calendar."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-11",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did mother 1’s milk rise from day 1 to day 4?",
+   "stimulus": "birth-lactation-s3",
+   "why": {
+    "correct": "560/50 = 11 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      560,
+      50
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        560,
+        30
+       ]
+      },
+      "why": "That starts from day 0. The question starts from day 1."
+     },
+     {
+      "value": 510,
+      "why": "That is the difference in mL per day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-12",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row show?",
+   "stimulus": "birth-lactation-s4",
+   "options": [
+    "Without oxytocin the glands stop making milk at once",
+    "Without oxytocin the pituitary releases no prolactin",
+    "Suction alone draws out only a small part of the milk",
+    "The drug has blocked the nerves of the nipple"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sucking empties the large ducts. The rest needs contraction of the cells around the alveoli.",
+    "options": [
+     "The milk was there. It could not get out.",
+     "Prolactin rose as usual.",
+     "Right: most of it has to be squeezed from the alveoli.",
+     "Both hormones rose, so the nerve signal arrived."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-13",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the drug in the last row hardly change today’s milk but reduce it over a week?",
+   "stimulus": "birth-lactation-s4",
+   "options": [
+    "It blocks oxytocin slowly, so milk flow fades away",
+    "It lowers prolactin, which keeps up production",
+    "It raises progesterone, which returns in a week",
+    "It makes the baby suckle with less strength"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dopamine is the hormone that holds prolactin back.",
+    "options": [
+     "Oxytocin rose as usual.",
+     "Right: the milk of today was made earlier. Without prolactin less is made.",
+     "The placenta is gone, and the drug does not act on progesterone.",
+     "The table does not show this, and today’s milk was close to usual."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-14",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mother makes 750 mL of milk a day with 0.67 kcal per mL. Her body turns food energy into milk energy with 80% efficiency. How much energy does this cost her per day, in kcal/day?",
+   "stimulus": "birth-lactation-s4",
+   "why": {
+    "correct": "750 × 0.67 = 503 kcal in the milk. 503/0.80 = 628 kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        750,
+        0.67
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "kcal/day",
+    "askUnit": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        750,
+        0.67
+       ]
+      },
+      "why": "That is the energy in the milk. Making it costs more."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        750,
+        0.67,
+        0.8
+       ]
+      },
+      "why": "Divide by the efficiency. The cost must be larger than the output."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-15",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the loop of labor.",
+   "why": {
+    "correct": "Positive feedback needs an event that removes the stimulus."
+   },
+   "specific": {
+    "frame": "The head of the baby presses on the cervix. Stretch receptors send signals to the ___, more oxytocin is released, and contractions get ___. The loop ends when ___.",
+    "slots": {
+     "a": {
+      "label": "Integrating center",
+      "options": [
+       "hypothalamus",
+       "ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxytocin is made in neurons of the hypothalamus."
+      }
+     },
+     "b": {
+      "label": "Effect",
+      "options": [
+       "stronger",
+       "weaker"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be negative feedback."
+      }
+     },
+     "c": {
+      "label": "End",
+      "options": [
+       "the baby is born",
+       "oxytocin runs out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The stretch disappears when the baby has left. That stops the signal."
+      }
+     }
+    },
+    "model": "The head of the baby presses on the cervix. Stretch receptors send signals to the hypothalamus, more oxytocin is released, and contractions get stronger. The loop ends when the baby is born."
+   }
+  },
+  {
+   "id": "hph-birth-lactation-16",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Right after the placenta has left, the uterus should contract hard. Why does this matter? Select all that apply.",
+   "options": [
+    "It pushes milk toward the nipples",
+    "It squeezes shut the arteries that fed the placenta",
+    "It closes the cervix within a few minutes",
+    "It makes the endometrium ready for the next embryo"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Suckling releases oxytocin and helps with this. It is also given as a drug after birth.",
+    "options": [
+     "Not right: oxytocin does this in the breast, with other cells.",
+     "Right: these vessels run between the muscle fibers. Without this, a mother can lose much blood in minutes.",
+     "Not right: the cervix takes days to weeks.",
+     "Not right: the lining grows back over weeks."
+    ]
+   }
+  },
+  {
+   "id": "hph-birth-lactation-17",
+   "unit": "reproductive-physiology",
+   "topic": "birth-lactation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that nerve signals from the cervix no longer reach the brain of a patient in labor. What would you expect?",
+   "options": [
+    "Contractions stop at once, because the muscle needs its nerves",
+    "Contractions get stronger, because a brake has been removed",
+    "Contractions go on, but they may gain strength more slowly",
+    "Contractions go on, and the oxytocin peaks become larger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The loop strengthens contractions. It is not the only thing that causes them. People with a spinal cord injury can go into labor.",
+    "options": [
+     "The muscle is single-unit smooth muscle. It can contract without nerves.",
+     "The signal is a push, not a brake.",
+     "Right: the oxytocin arm of the loop is weaker. Prostaglandins and pacemaker cells still work.",
+     "The peaks depend on these nerve signals, so they get smaller."
+    ]
+   }
+  }
+ ]
+}
