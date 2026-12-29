@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "climate-change-life-s1": {
+   "kind": "quantitative",
+   "title": "Fawns and fresh leaves",
+   "text": "In a forest in Champagne, France, roe deer were followed from 1985 to 2011. The does give birth in May, when young leaves are richest. The growth rate λ is the number of deer in one year divided by the number the year before.",
+   "source": "Plard and others 2014, PLoS Biology",
+   "table": {
+    "caption": "Roe deer in 27 springs",
+    "cols": [
+     "Measured",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Start of spring plant growth",
+      "0.6 days earlier each year"
+     ],
+     [
+      "Day of birth",
+      "no change"
+     ],
+     [
+      "λ in 1985",
+      "1.23"
+     ],
+     [
+      "λ in 2011",
+      "1.06"
+     ]
+    ]
+   }
+  },
+  "climate-change-life-s2": {
+   "kind": "quantitative",
+   "title": "Moving along a coast",
+   "text": "A long coast runs from south to north, and the water has warmed. Biologists compare the edges of three ranges in 1970 and now, in km from the southern tip.",
+   "invented": true,
+   "table": {
+    "caption": "Three ranges on one coast (invented data for practice)",
+    "cols": [
+     "Animal",
+     "1970: from, to",
+     "Now: from, to"
+    ],
+    "rows": [
+     [
+      "squid",
+      "200 to 900",
+      "430 to 1,150"
+     ],
+     [
+      "snail",
+      "300 to 800",
+      "520 to 820"
+     ],
+     [
+      "sea urchin",
+      "100 to 1,000",
+      "100 to 1,190"
+     ]
+    ]
+   }
+  },
+  "climate-change-life-s3": {
+   "kind": "quantitative",
+   "title": "Eggs in a warm river bank",
+   "text": "In many turtles the warmth of the nest decides if an embryo becomes male or female. Eggs of a river turtle are kept at four temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "Turtle eggs at four temperatures (invented data for practice)",
+    "cols": [
+     "Nest (°C)",
+     "Eggs that hatch (%)",
+     "Females among the hatchlings (%)"
+    ],
+    "rows": [
+     [
+      "26",
+      "88",
+      "4"
+     ],
+     [
+      "28",
+      "90",
+      "45"
+     ],
+     [
+      "30",
+      "85",
+      "96"
+     ],
+     [
+      "33",
+      "52",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-climate-change-life-1",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many days did the start of plant growth move from 1985 to 2011?",
+   "stimulus": "climate-change-life-s1",
+   "why": {
+    "correct": "$2011 - 1985 = 26$ years, and $26 \\times 0.6 = 15.6$ days, about two weeks earlier."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "sub",
+       "args": [
+        2011,
+        1985
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the number of years. Each year moves the start by 0.6 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-2",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With λ = 1.23, a herd of 200 deer becomes 246 in one year. How many would it be with the λ of 2011?",
+   "stimulus": "climate-change-life-s1",
+   "why": {
+    "correct": "$200 \\times 1.06 = 212$ deer. The herd still grows, but by 12 and not by 46."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      1.06
+     ]
+    },
+    "prob": false,
+    "unit": "deer",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.06
+       ]
+      },
+      "why": "That is the increase. Add it to the 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-3",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Roe deer mate in summer, and day length sets the time of birth. How does this explain that births did not move?",
+   "stimulus": "climate-change-life-s1",
+   "options": [
+    "Day length changes with the climate, but slowly, as the Earth warms",
+    "Day length is the same each year, warm or not",
+    "Deer are not able to sense day length at all, but plants are",
+    "Fawns decide on the day of their birth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Species that use different signals can get out of step.",
+    "options": [
+     "Day length depends on the path of the Earth around the sun, not on the climate.",
+     "Right: plants respond to warmth, the deer respond to light. The two signals have come apart.",
+     "The question says that day length sets the time.",
+     "The time follows from the day of mating and the length of pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-4",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would have to be true for natural selection to move the births earlier?",
+   "stimulus": "climate-change-life-s1",
+   "options": [
+    "Does would have to notice that their fawns starve",
+    "The does would have to give birth on one and the same day of the year",
+    "Birth dates would have to differ by inherited alleles",
+    "Plants would have to stop growing for some years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In this study birth dates seemed to have little inherited variation. So the deer had little to evolve with.",
+    "options": [
+     "Selection does not need insight.",
+     "Then there would be nothing to select.",
+     "Right: then does that give birth early would leave more offspring, and their alleles would spread.",
+     "This would harm all deer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-5",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the length of the snail’s range shrink?",
+   "stimulus": "climate-change-life-s2",
+   "why": {
+    "correct": "It was $800 - 300 = 500$ km and is $820 - 520 = 300$ km. $\\frac{200}{500} = 0.40$, or 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        500,
+        300
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is what is left."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        300
+       ]
+      },
+      "why": "Divide by the length at the start, 500 km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-6",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which animal has moved as a whole, with little change in the length of its range?",
+   "stimulus": "climate-change-life-s2",
+   "options": [
+    "the squid",
+    "the snail",
+    "the sea urchin",
+    "no animal here, since each one lost its southern end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at both edges. One edge alone does not tell what happened.",
+    "options": [
+     "Right: the southern edge moved by 230 km and the northern one by 250 km.",
+     "It lost 220 km in the south and gained 20 km in the north.",
+     "Its southern edge did not move, so its range grew.",
+     "The urchin still lives at km 100."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-7",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might the snail hardly gain ground in the north?",
+   "stimulus": "climate-change-life-s2",
+   "options": [
+    "The water in the north has become too warm for it",
+    "Snails evolve more slowly than squid",
+    "Its range was too long at the start",
+    "Its young crawl and do not drift far"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bumblebees in Europe and North America show the same pattern: lost ground in the south and no gain in the north (Kerr and others 2015).",
+    "options": [
+     "It is the south that is too warm. The north is cooler.",
+     "A move of a range does not need evolution.",
+     "The urchin had a longer one, and it grew.",
+     "Right: a species that spreads slowly can lose its warm edge faster than it gains at the cool one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-8",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Out of 200 eggs at 33 °C, how many females hatch?",
+   "stimulus": "climate-change-life-s3",
+   "why": {
+    "correct": "$200 \\times 0.52 = 104$ hatch, and all of them are female."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.52
+     ]
+    },
+    "prob": false,
+    "unit": "females",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Just 52% of the eggs hatch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-9",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nests warm from 28 to 30 °C. What happens to this population over the years?",
+   "stimulus": "climate-change-life-s3",
+   "options": [
+    "It dies out at once, since no eggs hatch",
+    "It has many females at first, and later too few males",
+    "Nothing changes, since the number of hatchlings is nearly the same",
+    "It has more males, since males are born in warm nests"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mothers that dig deeper or nest earlier could offset part of this, if they do so in time.",
+    "options": [
+     "At 30 °C 85% still hatch.",
+     "Right: a few males can mate with many females for a while, so the problem shows up late.",
+     "The number is, but the sexes are not.",
+     "The table shows the opposite for this turtle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-10",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which action would help this turtle soonest?",
+   "stimulus": "climate-change-life-s3",
+   "options": [
+    "Moving old males to a zoo",
+    "Waiting until it adapts by natural selection",
+    "Shading some of the nests",
+    "Collecting the eggs for food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Local help buys time. Less warming treats the cause.",
+    "options": [
+     "This makes males even rarer in the wild.",
+     "Turtles take many years to mature, so this is slow.",
+     "Right: cooler nests give males again within one season.",
+     "Fewer eggs will not balance the sexes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-11",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do greenhouse gases warm the surface of the Earth?",
+   "options": [
+    "They absorb heat from the ground and send part of it back",
+    "They make a hole in the ozone layer that lets in more sunlight",
+    "They burn slowly high up in the air and give off heat",
+    "They reflect sunlight back to the ground at night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without any greenhouse effect the Earth would be frozen, about 33 °C colder than now.",
+    "options": [
+     "Right: sunlight comes in, and heat leaves more slowly.",
+     "The ozone layer is a different matter. It holds back ultraviolet light.",
+     "No burning takes place there.",
+     "There is no sunlight at night."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-12",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Before 1800 the air held 278 ppm of carbon dioxide. In 2024 the world mean was 423 ppm. By what percent did it rise?",
+   "why": {
+    "correct": "$\\frac{423 - 278}{278} = 0.52$, or 52%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        423,
+        278
+       ]
+      },
+      278
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 145,
+      "why": "That is the rise in ppm. Divide by 278."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        145,
+        423
+       ]
+      },
+      "why": "Divide by the starting value, 278."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-13",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The climate in which a kind of beech grows best moves north by 1.1 km a year. Its nuts are carried north by birds, and the edge of the forest moves by 0.3 km a year. How far behind is the forest after 50 years?",
+   "why": {
+    "correct": "The gap grows by $1.1 - 0.3 = 0.8$ km a year. In 50 years it is $0.8 \\times 50 = 40$ km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.1,
+        0.3
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is how far the climate moves. The forest moves as well."
+     },
+     {
+      "value": 15,
+      "why": "That is how far the forest moves. Compare it with the climate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-14",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small mosquito of North American bogs stops growing in fall when the days get short. Northern mosquitoes now wait longer than they did decades ago. How can you test if this is an evolved change?",
+   "options": [
+    "Catch mosquitoes in warm and in cold falls and compare them",
+    "Measure the day length in the bogs once more",
+    "Count the mosquitoes in more bogs",
+    "Raise young of old and new lines in the same laboratory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a real study of this kind (Bradshaw and Holzapfel 2001), the critical day length had shifted by evolution, within a few decades.",
+    "options": [
+     "They could react to the warmth of the year itself.",
+     "It has not changed.",
+     "A count does not tell what they inherit.",
+     "Right: if the difference stays when light and warmth are the same, it is inherited."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-15",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two frogs live in one wood. Frog 1 breeds in ponds that now dry up in May, and frog 2 in a deep lake. Which is at greater risk in a hotter, drier climate, and why?",
+   "options": [
+    "Frog 1, since its tadpoles may not finish in time",
+    "Frog 1, since ponds are saltier than lakes",
+    "Frog 2, since deep lakes heat up faster than ponds",
+    "Frog 2, since it has more water to swim through"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The effect of climate change often comes through water, not through heat itself.",
+    "options": [
+     "Right: a pond that dries early leaves no time to grow legs.",
+     "Nothing says so, and salt is not the main threat here.",
+     "Deep lakes heat up more slowly.",
+     "That is no danger for a tadpole."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-16",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these make warming stronger once it has begun? Select all that apply.",
+   "options": [
+    "Sea ice melts, and dark water takes up more sunlight",
+    "Plants grow faster and take up more carbon dioxide",
+    "Frozen soil thaws, and microbes break down old plant matter",
+    "The warmer Earth gives off more heat to space"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A result that adds to its cause is a positive feedback. “Positive” does not mean good.",
+    "options": [
+     "Right: ice reflects sunlight, and open water absorbs it.",
+     "Not right: this weakens the warming.",
+     "Right: this gives off carbon dioxide and methane.",
+     "Not right: this slows the warming."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-change-life-17",
+   "unit": "ecosystems-global-change",
+   "topic": "climate-change-life",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mountain is 2,400 m high. A plant that needs cool summers grew above 1,900 m in 1980. Now it grows above 2,150 m. Complete the statement.",
+   "why": {
+    "correct": "Species of mountain tops are among the most at risk."
+   },
+   "specific": {
+    "frame": "The lower edge of its range has moved ___ by 250 m. The land area it can use has become ___, since mountains get narrower toward the top. At 2,400 m the plant ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "up",
+       "down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is cooler higher up."
+      }
+     },
+     "b": {
+      "label": "Area",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is less land near the top."
+      }
+     },
+     "c": {
+      "label": "At the top",
+      "options": [
+       "has no place left to go",
+       "can evolve wings to leave",
+       "meets warmer air than below"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Evolution does not make what is needed on demand.",
+       "2": "Air gets cooler with height."
+      }
+     }
+    },
+    "model": "The lower edge of its range has moved up by 250 m. The land area it can use has become smaller, since mountains get narrower toward the top. At 2,400 m the plant has no place left to go."
+   }
+  }
+ ]
+}
