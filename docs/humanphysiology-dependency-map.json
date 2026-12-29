@@ -2516,6 +2516,87 @@
    ]
   },
   {
+   "id": "covalent-bond",
+   "term": "covalent bond",
+   "aliases": [
+    "covalent bonds"
+   ],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": []
+  },
+  {
+   "id": "polar-molecule",
+   "term": "polar molecule",
+   "aliases": [
+    "polar molecules"
+   ],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": [
+    "covalent-bond"
+   ]
+  },
+  {
+   "id": "hydrogen-bond",
+   "term": "hydrogen bond",
+   "aliases": [
+    "hydrogen bonds"
+   ],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": [
+    "polar-molecule"
+   ]
+  },
+  {
+   "id": "hydrophobic",
+   "term": "hydrophobic",
+   "aliases": [],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": [
+    "polar-molecule"
+   ]
+  },
+  {
+   "id": "phospholipid",
+   "term": "phospholipid",
+   "aliases": [
+    "phospholipids"
+   ],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": [
+    "hydrophobic"
+   ]
+  },
+  {
+   "id": "molarity",
+   "term": "molarity",
+   "aliases": [
+    "millimolar"
+   ],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": []
+  },
+  {
+   "id": "milliequivalent",
+   "term": "milliequivalent",
+   "aliases": [
+    "milliequivalents",
+    "mEq"
+   ],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": [
+    "molarity"
+   ]
+  },
+  {
+   "id": "ph-scale",
+   "term": "pH scale",
+   "aliases": [],
+   "taughtIn": "body-molecules-ph",
+   "dependsOn": [
+    "molarity"
+   ]
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [
@@ -2931,6 +3012,81 @@
    ]
   },
   {
+   "id": "tonicity",
+   "term": "tonicity",
+   "aliases": [],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "osmolarity"
+   ]
+  },
+  {
+   "id": "isotonic-solution",
+   "term": "isotonic",
+   "aliases": [],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "hypotonic-solution",
+   "term": "hypotonic",
+   "aliases": [],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "hypertonic-solution",
+   "term": "hypertonic",
+   "aliases": [],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "effective-osmole",
+   "term": "effective osmole",
+   "aliases": [
+    "effective osmoles",
+    "nonpenetrating solute",
+    "effective osmolarity"
+   ],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "tonicity",
+    "reflection-coefficient"
+   ]
+  },
+  {
+   "id": "penetrating-solute",
+   "term": "penetrating solute",
+   "aliases": [
+    "ineffective osmole"
+   ],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "fluid-shift-diagram",
+   "term": "fluid shift diagram",
+   "aliases": [
+    "Darrow-Yannet diagram",
+    "fluid shift"
+   ],
+   "taughtIn": "tonicity-fluid-shifts",
+   "dependsOn": [
+    "tonicity",
+    "intracellular-fluid",
+    "extracellular-fluid"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -3227,6 +3383,72 @@
    "taughtIn": "cardiac-cycle",
    "dependsOn": [
     "heart-sound"
+   ]
+  },
+  {
+   "id": "cardiac-output",
+   "term": "cardiac output",
+   "aliases": [],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "stroke-volume"
+   ]
+  },
+  {
+   "id": "stroke-volume",
+   "term": "stroke volume",
+   "aliases": [],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "end-diastolic-volume",
+    "end-systolic-volume"
+   ]
+  },
+  {
+   "id": "ejection-fraction",
+   "term": "ejection fraction",
+   "aliases": [],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "stroke-volume"
+   ]
+  },
+  {
+   "id": "cardiac-index",
+   "term": "cardiac index",
+   "aliases": [],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "cardiac-output"
+   ]
+  },
+  {
+   "id": "cardiac-reserve",
+   "term": "cardiac reserve",
+   "aliases": [],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "cardiac-output"
+   ]
+  },
+  {
+   "id": "fick-principle",
+   "term": "Fick principle",
+   "aliases": [],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "cardiac-output"
+   ]
+  },
+  {
+   "id": "indicator-dilution",
+   "term": "indicator dilution",
+   "aliases": [
+    "thermodilution"
+   ],
+   "taughtIn": "cardiac-output",
+   "dependsOn": [
+    "cardiac-output"
    ]
   }
  ],

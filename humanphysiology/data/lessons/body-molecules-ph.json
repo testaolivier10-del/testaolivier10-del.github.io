@@ -1,0 +1,72 @@
+{
+ "topic": "body-molecules-ph",
+ "hook": "A blood test is a page of concentrations: sodium 140, potassium 4.2, glucose 90, pH 7.41. The units are all different. Once you can read them, half of physiology becomes arithmetic.",
+ "prereq": [
+  {
+   "q": "The potassium in the blood is kept within a narrow range. What does this make it?",
+   "options": [
+    "A regulated variable",
+    "An effector",
+    "An error signal"
+   ],
+   "correct": 0,
+   "why": "It is sensed and held near a set point.",
+   "review": "homeostasis"
+  },
+  {
+   "q": "Mass flow of glucose = 5 mmol/L × 0.8 L/min. What is it?",
+   "options": [
+    "4 mmol/min",
+    "6.25 mmol/min",
+    "5.8 mmol/min"
+   ],
+   "correct": 0,
+   "why": "Concentration times flow gives an amount per minute.",
+   "review": "mass-balance"
+  }
+ ],
+ "figure": {
+  "figure": "molecules-water-ion-membrane",
+  "caption": "Water turns toward charges, and phospholipids hide their tails from it."
+ },
+ "chain": [
+  {
+   "cause": "Water shares its electrons unevenly",
+   "effect": "each water molecule has a slightly negative and a slightly positive side"
+  },
+  {
+   "cause": "Ions and polar molecules attract water",
+   "effect": "they dissolve"
+  },
+  {
+   "cause": "Fatty parts do not attract water",
+   "effect": "they gather away from it"
+  },
+  {
+   "cause": "Phospholipids have one part of each kind",
+   "effect": "they line up in a double layer: a membrane"
+  }
+ ],
+ "ideas": [
+  "Outside cells: mostly Na<sup>+</sup> and Cl<sup>−</sup>. Inside: mostly K<sup>+</sup>, with phosphates and proteins.",
+  "mM = millimoles per liter. From mg/dL: multiply by 10, then divide by the molar mass.",
+  "mEq/L = mM × size of the charge.",
+  "pH = −log[H<sup>+</sup>]. Down 1 unit is 10 times more H<sup>+</sup>. Down 0.3 is twice as much.",
+  "Positive and negative charges in a fluid balance."
+ ],
+ "misconception": {
+  "wrong": "A pH of 7.1 is only slightly different from 7.4.",
+  "right": "It means twice as many hydrogen ions. The pH scale is logarithmic, so small steps hide large changes."
+ },
+ "check": [
+  "hph-body-molecules-ph-1",
+  "hph-body-molecules-ph-2",
+  "hph-body-molecules-ph-3",
+  "hph-body-molecules-ph-6",
+  "hph-body-molecules-ph-7",
+  "hph-body-molecules-ph-10",
+  "hph-body-molecules-ph-12",
+  "hph-body-molecules-ph-14"
+ ],
+ "summary": "Water dissolves ions and polar molecules and pushes hydrophobic ones together, which builds membranes and folds proteins. Concentrations in the body are given in mM, in mEq/L or in mg/dL, and you can turn one into the other. The pH scale turns a tiny hydrogen ion concentration into a handy number: each step of 1 is a factor of 10."
+}
