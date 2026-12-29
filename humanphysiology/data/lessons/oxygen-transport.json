@@ -1,0 +1,72 @@
+{
+ "topic": "oxygen-transport",
+ "hook": "If blood were just salt water, your heart would have to pump more than 80 liters a minute to keep you alive while you sit still. One protein brings that down to five.",
+ "prereq": [
+  {
+   "q": "A receptor has a dissociation constant of 5 nM. What share of receptors is filled at 5 nM of ligand?",
+   "options": [
+    "Half",
+    "All",
+    "A fifth"
+   ],
+   "correct": 0,
+   "why": "The dissociation constant is the concentration that fills half of the sites.",
+   "review": "protein-binding-enzymes"
+  },
+  {
+   "q": "How much oxygen is dissolved in plasma at a P<sub>O2</sub> of 100 mmHg?",
+   "options": [
+    "0.3 mL per dL",
+    "3 mL per dL",
+    "20 mL per dL"
+   ],
+   "correct": 0,
+   "why": "0.003 mL per dL for each mmHg.",
+   "review": "gas-laws-partial-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "oxygen-transport-curve",
+  "caption": "The arteries sit on the flat part and the tissues on the steep part."
+ },
+ "chain": [
+  {
+   "cause": "Blood reaches the lungs",
+   "effect": "P<sub>O2</sub> climbs to about 100 and hemoglobin fills to 97%"
+  },
+  {
+   "cause": "Blood reaches the tissues",
+   "effect": "P<sub>O2</sub> falls onto the steep part and oxygen comes off"
+  },
+  {
+   "cause": "Working cells make acid, CO<sub>2</sub> and heat",
+   "effect": "the curve shifts right and more oxygen comes off"
+  },
+  {
+   "cause": "Venous blood goes back three quarters full at rest",
+   "effect": "a reserve for exercise"
+  }
+ ],
+ "ideas": [
+  "<b>Content</b> = 1.34 × hemoglobin × saturation + 0.003 × P<sub>O2</sub>, about 20 mL per dL.",
+  "Points to know: 27 mmHg, 50%. 40, 75%. 60, 90%. 100, 97 to 98%.",
+  "Right shift (higher P<sub>50</sub>): acid, CO<sub>2</sub>, heat, 2,3-BPG.",
+  "Left shift: fetal hemoglobin, carbon monoxide, cold, less acid.",
+  "<b>Delivery</b> = cardiac output × arterial content."
+ ],
+ "misconception": {
+  "wrong": "A normal P<sub>O2</sub> means enough oxygen in the blood.",
+  "right": "P<sub>O2</sub> counts only what is dissolved. With anemia or carbon monoxide it is normal while the content is far too low."
+ },
+ "check": [
+  "hph-oxygen-transport-1",
+  "hph-oxygen-transport-2",
+  "hph-oxygen-transport-3",
+  "hph-oxygen-transport-6",
+  "hph-oxygen-transport-7",
+  "hph-oxygen-transport-10",
+  "hph-oxygen-transport-13",
+  "hph-oxygen-transport-16"
+ ],
+ "summary": "Hemoglobin carries over 98% of the oxygen in blood. Its S-shaped curve is flat where blood loads and steep where it unloads. Acid, CO<sub>2</sub>, heat and 2,3-BPG lower its affinity and help unloading. Content depends on how much hemoglobin there is and how full it is, and delivery is content times cardiac output."
+}

@@ -1,0 +1,732 @@
+{
+ "stimuli": {
+  "oxygen-transport-s1": {
+   "kind": "visual",
+   "title": "The curve of adult blood",
+   "text": "The graph shows the share of hemoglobin sites that hold oxygen at each P<sub>O2</sub>, at pH 7.40 and 37 °C.",
+   "invented": true,
+   "figure": "oxygen-transport-curve"
+  },
+  "oxygen-transport-s2": {
+   "kind": "quantitative",
+   "title": "Three people with the same P<sub>O2</sub>",
+   "text": "Three invented adults have an arterial P<sub>O2</sub> of 95 mmHg. Viv has been near a stove that burned badly, and 34% of her hemoglobin sites hold carbon monoxide.",
+   "invented": true,
+   "table": {
+    "caption": "Arterial blood (invented data for practice)",
+    "cols": [
+     "Person",
+     "Hemoglobin (g/dL)",
+     "Sites with oxygen (%)",
+     "Sites with carbon monoxide (%)"
+    ],
+    "rows": [
+     [
+      "Tess",
+      "15",
+      "97",
+      "0"
+     ],
+     [
+      "Ulf",
+      "9.0",
+      "97",
+      "0"
+     ],
+     [
+      "Viv",
+      "15",
+      "64",
+      "34"
+     ]
+    ]
+   }
+  },
+  "oxygen-transport-s3": {
+   "kind": "quantitative",
+   "title": "Oxygen on the move",
+   "text": "An invented rower is tested at rest and in hard effort. Arterial oxygen content is 200 mL per L in both.",
+   "invented": true,
+   "table": {
+    "caption": "Supply and use (invented data for practice)",
+    "cols": [
+     "",
+     "Cardiac output (L/min)",
+     "Oxygen used (mL/min)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "5.0",
+      "250"
+     ],
+     [
+      "Rowing",
+      "21",
+      "3150"
+     ]
+    ]
+   }
+  },
+  "oxygen-transport-s4": {
+   "kind": "quantitative",
+   "title": "Which blood is which?",
+   "text": "Three samples of invented blood were tested at two oxygen pressures. One comes from an adult at pH 7.40, one is the same adult blood made acid and warm, and one is from a baby before birth.",
+   "invented": true,
+   "table": {
+    "caption": "Saturation at two pressures (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Saturation at 100 mmHg (%)",
+     "Saturation at 30 mmHg (%)"
+    ],
+    "rows": [
+     [
+      "X",
+      "97",
+      "58"
+     ],
+     [
+      "Y",
+      "95",
+      "42"
+     ],
+     [
+      "Z",
+      "99",
+      "77"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-oxygen-transport-1",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In what form does arterial blood carry most of its oxygen?",
+   "options": [
+    "Dissolved in the plasma",
+    "Bound to plasma proteins",
+    "Dissolved in the red cells",
+    "Held by hemoglobin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only the dissolved part makes the partial pressure. The bound part makes the amount.",
+    "options": [
+     "That is about 0.3 of the 20 mL per dL.",
+     "Albumin and the others have no iron site for it.",
+     "The free part is small in the cells as well.",
+     "Right: over 98% of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-2",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Blood in the veins of the heart wall has a P<sub>O2</sub> of about 20 mmHg. What percent of its hemoglobin sites are still filled?",
+   "stimulus": "oxygen-transport-s1",
+   "why": {
+    "correct": "Read up from 20 to the curve: about 31%. The heart takes most of the oxygen from its blood even at rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hbSat",
+       "args": [
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 4.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the pressure. Go up to the curve and across to the other axis."
+     },
+     {
+      "value": 69,
+      "why": "That is the share that was given up. The question asks for what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-3",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person drives up to a hut, and arterial P<sub>O2</sub> falls from 95 to 60 mmHg. How much oxygen does the hemoglobin lose?",
+   "stimulus": "oxygen-transport-s1",
+   "options": [
+    "Little: saturation drops from 97 to about 90%",
+    "A third, in step with the drop in P<sub>O2</sub>",
+    "Nothing, since hemoglobin is full at any pressure",
+    "Half, because 60 mmHg is near the middle of the curve"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The flat part is a safety margin for the lungs.",
+    "options": [
+     "Right: the top of the curve is nearly flat, which protects the loading of blood.",
+     "That would fit a straight line. This curve is flat here.",
+     "It is full only at high pressure, and it has slipped a little here.",
+     "The middle is at 27 mmHg."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-4",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Blood with 15 g of hemoglobin per dL passes a muscle, and its P<sub>O2</sub> falls from 40 to 20 mmHg. How much bound oxygen does it give up in that step, in mL per dL? (1.34 mL per g)",
+   "stimulus": "oxygen-transport-s1",
+   "why": {
+    "correct": "Saturation falls from 75 to 31%. 1.34 × 15 × 0.44 = 8.8 mL per dL. The larger step from 95 to 40 mmHg gives up only about 4.4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.34,
+      15,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "hbSat",
+         "args": [
+          40
+         ]
+        },
+        {
+         "fn": "hbSat",
+         "args": [
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL per dL",
+     "mL"
+    ],
+    "tol": 1.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.34,
+        15,
+        0.75
+       ]
+      },
+      "why": "That is all that was bound at 40 mmHg. Take the difference in saturation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-5",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the curve S-shaped and not a simple bend like the one for a single binding site?",
+   "stimulus": "oxygen-transport-s1",
+   "options": [
+    "The four sites have different fixed affinities, high to low",
+    "The first oxygen makes the other sites bind more easily",
+    "The red cell pumps oxygen in once the pressure is high",
+    "The oxygen dissolves first and binds after that is full"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Myoglobin in muscle has one site and gives a simple curve. The S needs several sites that affect each other.",
+    "options": [
+     "That would flatten a curve, not give it an S shape.",
+     "Right: binding shifts the whole molecule toward a shape with high affinity.",
+     "No pump and no energy is involved.",
+     "Dissolving and binding go on at the same time."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-6",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the arterial oxygen content of Ulf. Then give the number, in mL/dL.",
+   "stimulus": "oxygen-transport-s2",
+   "why": {
+    "correct": "Bound: 1.34 × 9.0 × 0.97 = 11.7. Dissolved: 0.003 × 95 = 0.3. Together 12.0 mL per dL."
+   },
+   "setup": {
+    "answer": "1.34 * 9.0 * 0.97 + 0.003 * 95",
+    "mistakes": [
+     {
+      "expr": "1.34 * 9.0 * 97 + 0.003 * 95",
+      "why": "Use the saturation as a fraction, 0.97."
+     },
+     {
+      "expr": "1.34 * 9.0 * 95 + 0.003 * 0.97",
+      "why": "Saturation goes with hemoglobin and P_O2 with the dissolved part."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "o2content",
+      "args": [
+       9,
+       0.97,
+       95
+      ]
+     },
+     "prob": false,
+     "unit": "mL/dL",
+     "tol": 0.3
+    },
+    "units": [
+     "g",
+     "mL",
+     "dL",
+     "mmHg"
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-7",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Viv has more oxygen in her blood than Ulf, 13.1 against 12.0 mL/dL. Why are her tissues in greater danger?",
+   "stimulus": "oxygen-transport-s2",
+   "options": [
+    "Her P<sub>O2</sub> is lower, so less oxygen dissolves in plasma",
+    "Her blood is thinner and passes the tissues too fast",
+    "Her hemoglobin holds on to the oxygen it carries",
+    "Her tissues make carbon monoxide and block their enzymes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Less oxygen on board and a curve shifted to the left: a double hit.",
+    "options": [
+     "Both have 95 mmHg.",
+     "She has more hemoglobin than Ulf.",
+     "Right: carbon monoxide raises the affinity of the other sites, so tissue P<sub>O2</sub> must fall very low to free oxygen.",
+     "It came from the stove. It can also slow enzymes, but tissues did not flood the blood with it."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-8",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A common finger clip reads light of two colors and shows 98% for all three. What do you conclude?",
+   "stimulus": "oxygen-transport-s2",
+   "options": [
+    "The clip misses both low hemoglobin and carbon monoxide",
+    "The clip shows that the three deliver oxygen equally well",
+    "The clip is broken, because Ulf should read about 60%",
+    "The clip measures P<sub>O2</sub>, which is the same in the three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "P<sub>O2</sub>, saturation and content are three different things. A disease can hit one and spare the others.",
+    "options": [
+     "Right: it gives a share and not an amount, and it takes carbon monoxide hemoglobin for oxygen hemoglobin.",
+     "Their contents are 19.8, 12.0 and 13.1 mL/dL.",
+     "His saturation is 97%. He is short of hemoglobin, not of saturation.",
+     "It measures color, which follows saturation."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-9",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the oxygen delivered to the body is taken up during rowing?",
+   "stimulus": "oxygen-transport-s3",
+   "why": {
+    "correct": "Delivery = 21 × 200 = 4200 mL/min. 3150/4200 = 75%. At rest it is 250/1000 = 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3150,
+      {
+       "fn": "mul",
+       "args": [
+        21,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the value at rest. Use 21 L/min and 3150 mL/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-10",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the oxygen content of mixed venous blood during rowing, in mL/L?",
+   "stimulus": "oxygen-transport-s3",
+   "why": {
+    "correct": "Each liter gives up 3150/21 = 150 mL. So 200 − 150 = 50 mL/L is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      200,
+      {
+       "fn": "div",
+       "args": [
+        3150,
+        21
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/L",
+    "units": [
+     "mL per L",
+     "mL"
+    ],
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That is what each liter gave up. Subtract it from 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-11",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What helps the rower's blood to give up so much more in the working legs than in the rest of the body?",
+   "stimulus": "oxygen-transport-s3",
+   "options": [
+    "The legs are cool and make little acid, so the curve moves left",
+    "The blood in the legs has more hemoglobin than the blood elsewhere",
+    "The legs have a high P<sub>O2</sub>, so oxygen is pushed off the hemoglobin",
+    "The legs are warm and acid, so the curve moves right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The low P<sub>O2</sub> does most of it. Heat, acid and carbon dioxide add to it just where work is done.",
+    "options": [
+     "Working muscle is warm and acid, and a left shift would hold oxygen back.",
+     "All arteries carry the same blood.",
+     "A low pressure is what makes hemoglobin let go.",
+     "Right: all three lower the saturation of the blood that passes."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-12",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the samples.",
+   "stimulus": "oxygen-transport-s4",
+   "options": [
+    "X is fetal, Y is ordinary adult, Z is acid and warm",
+    "Z is fetal, X is ordinary adult, Y is acid and warm",
+    "Y is fetal, X is ordinary adult, Z is acid and warm",
+    "Z is fetal, Y is ordinary adult, X is acid and warm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rank them by affinity: the higher the saturation at the same pressure, the higher the affinity.",
+    "options": [
+     "Z has the highest saturation at 30 mmHg. Acid and heat lower it.",
+     "Right: fetal blood holds oxygen most tightly, and warm acid blood least.",
+     "Fetal hemoglobin has a high affinity, so it is not the lowest.",
+     "At 30 mmHg ordinary adult blood is a little more than half full. Y is below that."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-13",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points of saturation does sample Y give up between 100 and 30 mmHg, beyond what sample X gives up?",
+   "stimulus": "oxygen-transport-s4",
+   "why": {
+    "correct": "Y: 95 − 42 = 53. X: 97 − 58 = 39. The shift adds 14 points of unloading and costs just 2 of loading."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        42
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        97,
+        58
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That compares only the values at 30 mmHg. Loading at 100 mmHg changed too."
+     },
+     {
+      "value": 53,
+      "why": "That is the unloading of Y. Subtract that of X."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-14",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the placenta, maternal and fetal blood are both near 30 mmHg. Why does oxygen move toward the baby?",
+   "stimulus": "oxygen-transport-s4",
+   "options": [
+    "Fetal blood pumps oxygen in with energy from the placenta",
+    "Fetal blood has a higher dissolved P<sub>O2</sub> than maternal blood",
+    "Fetal hemoglobin binds oxygen that maternal blood lets go",
+    "Fetal hemoglobin has more binding sites on each molecule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At the same pressure, Z is 77% full when X is 58% full.",
+    "options": [
+     "Oxygen crosses by diffusion.",
+     "Then oxygen would diffuse the other way.",
+     "Right: it takes up the dissolved oxygen, which keeps fetal P<sub>O2</sub> lower and diffusion going.",
+     "It also has four."
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-15",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Blood has 13.5 g of hemoglobin per dL. What is its oxygen-carrying capacity, in mL/dL? (1.34 mL per g)",
+   "why": {
+    "correct": "1.34 × 13.5 = 18.1 mL per dL, with every site filled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.34,
+      13.5
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL per dL",
+     "mL"
+    ],
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13.5,
+        1.34
+       ]
+      },
+      "why": "Multiply. Each gram holds 1.34 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-16",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A healthy person (hemoglobin 15 g/dL) changes from room air to pure oxygen. Arterial P<sub>O2</sub> goes from 95 to 620 mmHg and saturation from 97 to 100%. By how much does the oxygen content rise, in mL/dL? (1.34 mL per g)",
+   "why": {
+    "correct": "Bound: 1.34 × 15 × 0.03 = 0.6. Dissolved: 0.003 × 525 = 1.6. Together 2.2 mL per dL, a rise of 11% for more than six times the pressure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "o2content",
+       "args": [
+        15,
+        1,
+        620
+       ]
+      },
+      {
+       "fn": "o2content",
+       "args": [
+        15,
+        0.97,
+        95
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL per dL",
+     "mL"
+    ],
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.003,
+        525
+       ]
+      },
+      "why": "That is the dissolved part. Add the last 3% of the hemoglobin sites."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.34,
+        15,
+        0.03
+       ]
+      },
+      "why": "That is the bound part. Add the dissolved oxygen, 0.003 × 525."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-oxygen-transport-17",
+   "unit": "gas-exchange-transport",
+   "topic": "oxygen-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes raise the P<sub>50</sub> of blood? Select all that apply.",
+   "options": [
+    "More 2,3-BPG in the red cells",
+    "A rise in pH",
+    "Carbon monoxide on some of the sites",
+    "A fever"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Higher P<sub>50</sub> means a curve further to the right and easier unloading.",
+    "options": [
+     "Right: it steadies the low affinity shape.",
+     "Not right: less acid means a higher affinity and a lower P<sub>50</sub>.",
+     "Not right: this shifts the curve to the left.",
+     "Right: heat lowers the affinity."
+    ]
+   }
+  }
+ ]
+}

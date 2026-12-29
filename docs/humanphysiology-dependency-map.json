@@ -8907,16 +8907,16 @@
    ]
   },
   {
-   "id": "oxygen-content",
-   "term": "oxygen content",
+   "id": "oxygen-carrying-capacity",
+   "term": "oxygen-carrying capacity",
    "aliases": [
-    "oxygen-carrying capacity",
-    "oxygen capacity"
+    "oxygen capacity",
+    "oxygen carrying capacity"
    ],
    "taughtIn": "oxygen-transport",
    "dependsOn": [
     "partial-pressure",
-    "henrys-law"
+    "saturation"
    ]
   },
   {
@@ -8998,7 +8998,7 @@
    "aliases": [],
    "taughtIn": "oxygen-transport",
    "dependsOn": [
-    "oxygen-content",
+    "oxygen-carrying-capacity",
     "competitive-binding"
    ]
   },
@@ -9223,6 +9223,19 @@
    ]
   },
   {
+   "id": "para-aminohippurate",
+   "term": "PAH",
+   "aliases": [
+    "para-aminohippurate",
+    "para-aminohippuric acid"
+   ],
+   "taughtIn": "renal-clearance",
+   "dependsOn": [
+    "renal-clearance",
+    "tubular-secretion"
+   ]
+  },
+  {
    "id": "organic-anion-transporter",
    "term": "organic anion transporter",
    "aliases": [
@@ -9268,18 +9281,6 @@
    "dependsOn": [
     "creatinine",
     "glomerular-filtration-rate"
-   ]
-  },
-  {
-   "id": "para-aminohippurate",
-   "term": "PAH",
-   "aliases": [
-    "para-aminohippurate",
-    "para-aminohippuric acid"
-   ],
-   "taughtIn": "measuring-gfr-rpf",
-   "dependsOn": [
-    "organic-anion-transporter"
    ]
   },
   {
@@ -9431,8 +9432,7 @@
    "id": "countercurrent-multiplication",
    "term": "countercurrent multiplication",
    "aliases": [
-    "countercurrent multiplier",
-    "single effect"
+    "countercurrent multiplier"
    ],
    "taughtIn": "loop-of-henle-countercurrent",
    "dependsOn": [
@@ -9543,9 +9543,7 @@
   {
    "id": "free-water-clearance",
    "term": "free water clearance",
-   "aliases": [
-    "free water"
-   ],
+   "aliases": [],
    "taughtIn": "adh-urine-concentration",
    "dependsOn": [
     "osmolar-clearance"
@@ -9649,6 +9647,845 @@
    "taughtIn": "micturition",
    "dependsOn": [
     "micturition-reflex"
+   ]
+  },
+  {
+   "id": "pancreatic-islet",
+   "term": "pancreatic islet",
+   "aliases": [
+    "islet of Langerhans",
+    "islets of Langerhans",
+    "beta cell",
+    "β cell",
+    "alpha cell",
+    "α cell"
+   ],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "endocrine-signaling"
+   ]
+  },
+  {
+   "id": "katp-channel",
+   "term": "K-ATP channel",
+   "aliases": [
+    "KATP channel",
+    "ATP-sensitive potassium channel"
+   ],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "pancreatic-islet"
+   ]
+  },
+  {
+   "id": "c-peptide",
+   "term": "C-peptide",
+   "aliases": [
+    "proinsulin"
+   ],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "pancreatic-islet"
+   ]
+  },
+  {
+   "id": "glut4",
+   "term": "GLUT4",
+   "aliases": [],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "facilitated-diffusion",
+    "insulin-receptor"
+   ]
+  },
+  {
+   "id": "glucagon",
+   "term": "glucagon",
+   "aliases": [],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "pancreatic-islet"
+   ]
+  },
+  {
+   "id": "glycogenolysis",
+   "term": "glycogenolysis",
+   "aliases": [
+    "glycogenesis",
+    "glycogen synthesis"
+   ],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "gluconeogenesis",
+   "term": "gluconeogenesis",
+   "aliases": [],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "incretin-effect",
+   "term": "incretin effect",
+   "aliases": [],
+   "taughtIn": "insulin-glucagon",
+   "dependsOn": [
+    "pancreatic-islet"
+   ]
+  },
+  {
+   "id": "absorptive-state",
+   "term": "absorptive state",
+   "aliases": [
+    "fed state"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "pancreatic-islet"
+   ]
+  },
+  {
+   "id": "postabsorptive-state",
+   "term": "postabsorptive state",
+   "aliases": [
+    "fasted state",
+    "fasting state"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "glucagon",
+    "glycogenolysis"
+   ]
+  },
+  {
+   "id": "lipolysis",
+   "term": "lipolysis",
+   "aliases": [
+    "hormone-sensitive lipase"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "postabsorptive-state"
+   ]
+  },
+  {
+   "id": "ketone-body",
+   "term": "ketone body",
+   "aliases": [
+    "ketone bodies",
+    "ketogenesis",
+    "ketosis"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "lipolysis"
+   ]
+  },
+  {
+   "id": "glucose-sparing",
+   "term": "glucose sparing",
+   "aliases": [],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "ketone-body"
+   ]
+  },
+  {
+   "id": "cori-cycle",
+   "term": "Cori cycle",
+   "aliases": [],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "gluconeogenesis",
+    "lactate"
+   ]
+  },
+  {
+   "id": "diabetes-mellitus",
+   "term": "diabetes mellitus",
+   "aliases": [
+    "type 1 diabetes",
+    "type 2 diabetes",
+    "gestational diabetes"
+   ],
+   "taughtIn": "diabetes-hypoglycemia",
+   "dependsOn": [
+    "pancreatic-islet"
+   ]
+  },
+  {
+   "id": "insulin-resistance",
+   "term": "insulin resistance",
+   "aliases": [],
+   "taughtIn": "diabetes-hypoglycemia",
+   "dependsOn": [
+    "insulin-receptor",
+    "glut4"
+   ]
+  },
+  {
+   "id": "hyperglycemia",
+   "term": "hyperglycemia",
+   "aliases": [
+    "hyperglycemic"
+   ],
+   "taughtIn": "diabetes-hypoglycemia",
+   "dependsOn": [
+    "diabetes-mellitus"
+   ]
+  },
+  {
+   "id": "glucose-tolerance-test",
+   "term": "oral glucose tolerance test",
+   "aliases": [
+    "glucose tolerance test",
+    "OGTT"
+   ],
+   "taughtIn": "diabetes-hypoglycemia",
+   "dependsOn": [
+    "diabetes-mellitus"
+   ]
+  },
+  {
+   "id": "hemoglobin-a1c",
+   "term": "hemoglobin A1c",
+   "aliases": [
+    "HbA1c",
+    "A1C"
+   ],
+   "taughtIn": "diabetes-hypoglycemia",
+   "dependsOn": [
+    "hyperglycemia"
+   ]
+  },
+  {
+   "id": "hypoglycemia",
+   "term": "hypoglycemia",
+   "aliases": [
+    "hypoglycemic"
+   ],
+   "taughtIn": "diabetes-hypoglycemia",
+   "dependsOn": [
+    "glucagon"
+   ]
+  },
+  {
+   "id": "apolipoprotein",
+   "term": "apolipoprotein",
+   "aliases": [
+    "apolipoprotein B",
+    "apoB"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": []
+  },
+  {
+   "id": "lipoprotein-lipase",
+   "term": "lipoprotein lipase",
+   "aliases": [
+    "LPL"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "apolipoprotein"
+   ]
+  },
+  {
+   "id": "ldl",
+   "term": "LDL",
+   "aliases": [
+    "low-density lipoprotein",
+    "VLDL",
+    "very-low-density lipoprotein"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "apolipoprotein"
+   ]
+  },
+  {
+   "id": "hdl",
+   "term": "HDL",
+   "aliases": [
+    "high-density lipoprotein",
+    "reverse cholesterol transport"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "apolipoprotein"
+   ]
+  },
+  {
+   "id": "ldl-receptor",
+   "term": "LDL receptor",
+   "aliases": [
+    "PCSK9"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "ldl",
+    "endocytosis"
+   ]
+  },
+  {
+   "id": "statin",
+   "term": "statin",
+   "aliases": [
+    "HMG-CoA reductase"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "ldl-receptor"
+   ]
+  },
+  {
+   "id": "familial-hypercholesterolemia",
+   "term": "familial hypercholesterolemia",
+   "aliases": [],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "ldl-receptor"
+   ]
+  },
+  {
+   "id": "atherosclerosis",
+   "term": "atherosclerosis",
+   "aliases": [
+    "atherosclerotic",
+    "atheroma",
+    "foam cell"
+   ],
+   "taughtIn": "cholesterol-lipoproteins",
+   "dependsOn": [
+    "ldl",
+    "macrophage"
+   ]
+  },
+  {
+   "id": "metabolic-rate",
+   "term": "metabolic rate",
+   "aliases": [],
+   "taughtIn": "metabolic-rate",
+   "dependsOn": [
+    "aerobic-metabolism"
+   ]
+  },
+  {
+   "id": "basal-metabolic-rate",
+   "term": "basal metabolic rate",
+   "aliases": [
+    "BMR",
+    "resting metabolic rate"
+   ],
+   "taughtIn": "metabolic-rate",
+   "dependsOn": [
+    "metabolic-rate"
+   ]
+  },
+  {
+   "id": "indirect-calorimetry",
+   "term": "indirect calorimetry",
+   "aliases": [
+    "direct calorimetry",
+    "calorimetry"
+   ],
+   "taughtIn": "metabolic-rate",
+   "dependsOn": [
+    "metabolic-rate",
+    "respiratory-quotient"
+   ]
+  },
+  {
+   "id": "energy-equivalent-of-oxygen",
+   "term": "energy equivalent of oxygen",
+   "aliases": [
+    "caloric equivalent of oxygen"
+   ],
+   "taughtIn": "metabolic-rate",
+   "dependsOn": [
+    "indirect-calorimetry"
+   ]
+  },
+  {
+   "id": "thermic-effect-of-food",
+   "term": "thermic effect of food",
+   "aliases": [
+    "diet-induced thermogenesis"
+   ],
+   "taughtIn": "metabolic-rate",
+   "dependsOn": [
+    "basal-metabolic-rate"
+   ]
+  },
+  {
+   "id": "kleibers-law",
+   "term": "Kleiber's law",
+   "aliases": [
+    "Kleiber’s law"
+   ],
+   "taughtIn": "metabolic-rate",
+   "dependsOn": [
+    "basal-metabolic-rate"
+   ]
+  },
+  {
+   "id": "energy-balance",
+   "term": "energy balance",
+   "aliases": [],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "metabolic-rate",
+    "mass-balance"
+   ]
+  },
+  {
+   "id": "satiety-signal",
+   "term": "satiety signal",
+   "aliases": [
+    "satiation"
+   ],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "energy-balance"
+   ]
+  },
+  {
+   "id": "leptin",
+   "term": "leptin",
+   "aliases": [
+    "leptin resistance"
+   ],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "energy-balance"
+   ]
+  },
+  {
+   "id": "ghrelin",
+   "term": "ghrelin",
+   "aliases": [],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "energy-balance"
+   ]
+  },
+  {
+   "id": "arcuate-nucleus",
+   "term": "arcuate nucleus",
+   "aliases": [],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "leptin"
+   ]
+  },
+  {
+   "id": "pomc-neuron",
+   "term": "POMC neuron",
+   "aliases": [
+    "α-MSH",
+    "MC4R",
+    "melanocortin"
+   ],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "arcuate-nucleus"
+   ]
+  },
+  {
+   "id": "agrp-neuron",
+   "term": "AgRP neuron",
+   "aliases": [
+    "AgRP",
+    "neuropeptide Y",
+    "NPY"
+   ],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "arcuate-nucleus"
+   ]
+  },
+  {
+   "id": "parabiosis",
+   "term": "parabiosis",
+   "aliases": [
+    "parabiotic"
+   ],
+   "taughtIn": "appetite-body-weight",
+   "dependsOn": [
+    "leptin"
+   ]
+  },
+  {
+   "id": "epidermis-dermis",
+   "term": "epidermis and dermis",
+   "aliases": [
+    "epidermis",
+    "dermis"
+   ],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "epithelial-tissue",
+    "connective-tissue"
+   ]
+  },
+  {
+   "id": "dry-heat-exchange",
+   "term": "dry heat exchange",
+   "aliases": [
+    "radiation",
+    "heat conduction",
+    "heat convection"
+   ],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "gradient"
+   ]
+  },
+  {
+   "id": "evaporative-cooling",
+   "term": "evaporative cooling",
+   "aliases": [
+    "evaporative heat loss"
+   ],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "dry-heat-exchange"
+   ]
+  },
+  {
+   "id": "eccrine-gland",
+   "term": "eccrine gland",
+   "aliases": [
+    "eccrine sweat gland"
+   ],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "evaporative-cooling"
+   ]
+  },
+  {
+   "id": "thermoneutral-zone",
+   "term": "thermoneutral zone",
+   "aliases": [],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "basal-metabolic-rate",
+    "dry-heat-exchange"
+   ]
+  },
+  {
+   "id": "preoptic-area",
+   "term": "preoptic area",
+   "aliases": [],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "set-point",
+    "thermoneutral-zone"
+   ]
+  },
+  {
+   "id": "brown-adipose-tissue",
+   "term": "brown adipose tissue",
+   "aliases": [
+    "brown fat",
+    "UCP1",
+    "nonshivering thermogenesis"
+   ],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "pyrogen",
+   "term": "pyrogen",
+   "aliases": [
+    "prostaglandin E2"
+   ],
+   "taughtIn": "temperature-regulation",
+   "dependsOn": [
+    "preoptic-area",
+    "cytokine"
+   ]
+  },
+  {
+   "id": "growth-hormone",
+   "term": "growth hormone",
+   "aliases": [
+    "somatotropin"
+   ],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "endocrine-signaling"
+   ]
+  },
+  {
+   "id": "igf-1",
+   "term": "IGF-1",
+   "aliases": [
+    "insulin-like growth factor 1",
+    "insulin-like growth factor"
+   ],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "growth-hormone"
+   ]
+  },
+  {
+   "id": "igf-binding-protein",
+   "term": "IGF-binding protein",
+   "aliases": [
+    "IGFBP-3"
+   ],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "igf-1"
+   ]
+  },
+  {
+   "id": "growth-plate",
+   "term": "growth plate",
+   "aliases": [
+    "epiphyseal plate"
+   ],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "igf-1"
+   ]
+  },
+  {
+   "id": "gigantism",
+   "term": "gigantism",
+   "aliases": [
+    "acromegaly"
+   ],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "growth-hormone",
+    "growth-plate"
+   ]
+  },
+  {
+   "id": "laron-syndrome",
+   "term": "Laron syndrome",
+   "aliases": [
+    "growth hormone insensitivity"
+   ],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "growth-hormone",
+    "igf-1"
+   ]
+  },
+  {
+   "id": "catch-up-growth",
+   "term": "catch-up growth",
+   "aliases": [],
+   "taughtIn": "growth-hormone-igf",
+   "dependsOn": [
+    "growth-plate"
+   ]
+  },
+  {
+   "id": "hydroxyapatite",
+   "term": "hydroxyapatite",
+   "aliases": [
+    "osteoid",
+    "bone matrix"
+   ],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "connective-tissue"
+   ]
+  },
+  {
+   "id": "compact-bone",
+   "term": "compact bone",
+   "aliases": [
+    "cortical bone",
+    "spongy bone",
+    "trabecular bone",
+    "osteon"
+   ],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "hydroxyapatite"
+   ]
+  },
+  {
+   "id": "osteoblast",
+   "term": "osteoblast",
+   "aliases": [],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "hydroxyapatite"
+   ]
+  },
+  {
+   "id": "osteocyte",
+   "term": "osteocyte",
+   "aliases": [
+    "sclerostin"
+   ],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "osteoblast"
+   ]
+  },
+  {
+   "id": "osteoclast",
+   "term": "osteoclast",
+   "aliases": [],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "hydroxyapatite"
+   ]
+  },
+  {
+   "id": "endochondral-ossification",
+   "term": "endochondral ossification",
+   "aliases": [
+    "chondrocyte"
+   ],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "growth-plate",
+    "osteoblast"
+   ]
+  },
+  {
+   "id": "bone-remodeling",
+   "term": "bone remodeling",
+   "aliases": [
+    "bone resorption"
+   ],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "osteoblast",
+    "osteoclast"
+   ]
+  },
+  {
+   "id": "rankl",
+   "term": "RANKL",
+   "aliases": [
+    "osteoprotegerin"
+   ],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "osteoclast",
+    "bone-remodeling"
+   ]
+  },
+  {
+   "id": "osteoporosis",
+   "term": "osteoporosis",
+   "aliases": [],
+   "taughtIn": "bone-remodeling",
+   "dependsOn": [
+    "bone-remodeling"
+   ]
+  },
+  {
+   "id": "ionized-calcium",
+   "term": "ionized calcium",
+   "aliases": [
+    "ionized Ca2+"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": []
+  },
+  {
+   "id": "parathyroid-hormone",
+   "term": "parathyroid hormone",
+   "aliases": [
+    "PTH",
+    "parathyroid gland"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "ionized-calcium",
+    "osteoclast"
+   ]
+  },
+  {
+   "id": "calcium-sensing-receptor",
+   "term": "calcium-sensing receptor",
+   "aliases": [
+    "CaSR"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "parathyroid-hormone"
+   ]
+  },
+  {
+   "id": "calcitriol",
+   "term": "calcitriol",
+   "aliases": [
+    "1,25-dihydroxyvitamin D",
+    "calcidiol"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "parathyroid-hormone"
+   ]
+  },
+  {
+   "id": "fgf23",
+   "term": "FGF23",
+   "aliases": [],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "calcitriol"
+   ]
+  },
+  {
+   "id": "calcitonin",
+   "term": "calcitonin",
+   "aliases": [],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "osteoclast"
+   ]
+  },
+  {
+   "id": "hypocalcemia",
+   "term": "hypocalcemia",
+   "aliases": [
+    "hypercalcemia",
+    "hypocalcemic tetany"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "ionized-calcium"
+   ]
+  },
+  {
+   "id": "hyperparathyroidism",
+   "term": "hyperparathyroidism",
+   "aliases": [
+    "hypoparathyroidism"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "parathyroid-hormone"
+   ]
+  },
+  {
+   "id": "rickets",
+   "term": "rickets",
+   "aliases": [
+    "osteomalacia"
+   ],
+   "taughtIn": "calcium-phosphate-pth",
+   "dependsOn": [
+    "calcitriol",
+    "hydroxyapatite"
    ]
   }
  ],
