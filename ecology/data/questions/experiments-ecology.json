@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "experiments-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Ants on stilts",
+   "text": "Desert ants (<i>Cataglyphis fortis</i>) walked 10 m along a channel from their nest to food. Some then had their legs lengthened with stilts, some had them shortened to stumps, and some were left as they were. In a separate channel, each ant walked home and began to search where it expected the nest. In a second test, ants of both kinds had first walked out from the nest on their changed legs.",
+   "source": "Data: Wittlinger, Wehner and Wolf, Science 312 (2006); medians of 25 ants in each group",
+   "table": {
+    "caption": "Where ants began to search for the nest",
+    "cols": [
+     "Legs",
+     "First test: search began at (m)",
+     "Second test: search began at (m)"
+    ],
+    "rows": [
+     [
+      "Not changed",
+      "10.20",
+      "not tested"
+     ],
+     [
+      "Stilts",
+      "15.30",
+      "10.55"
+     ],
+     [
+      "Stumps",
+      "5.75",
+      "10.25"
+     ]
+    ]
+   }
+  },
+  "experiments-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Logs in a trout stream",
+   "text": "Managers put logs into one stream to make pools for trout. A similar stream nearby gets no logs. Trout are counted in both streams the year before and three years after.",
+   "invented": true,
+   "table": {
+    "caption": "Trout counts (invented data for practice)",
+    "cols": [
+     "Stream",
+     "Trout per 100 m before",
+     "Trout per 100 m after"
+    ],
+    "rows": [
+     [
+      "With logs",
+      "24",
+      "45"
+     ],
+     [
+      "No logs",
+      "26",
+      "35"
+     ]
+    ]
+   }
+  },
+  "experiments-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Grazing on a hillside",
+   "text": "A student asks whether geese reduce the number of flowers. Three plans are on the table. Each uses 20 squares of ground, 1 m wide.",
+   "invented": true,
+   "table": {
+    "caption": "Three plans (invented data for practice)",
+    "cols": [
+     "Plan",
+     "What gets a fence against geese",
+     "Where the 20 squares are"
+    ],
+    "rows": [
+     [
+      "Plan 1",
+      "One large field",
+      "10 in the fenced field, 10 in one open field"
+     ],
+     [
+      "Plan 2",
+      "10 squares picked by coin toss across the hillside",
+      "The 10 fenced squares and 10 open ones between them"
+     ],
+     [
+      "Plan 3",
+      "10 squares at the top of the hill",
+      "10 fenced at the top, 10 open at the bottom"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-experiments-ecology-1",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a study a manipulative experiment?",
+   "options": [
+    "The researcher changes a factor on purpose",
+    "The study takes place in a laboratory with special equipment",
+    "The researcher records a large number of measurements",
+    "The result agrees with what the researcher expected"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The key word is \"changes\". If nature or someone else made the change, it is another kind of study.",
+    "options": [
+     "Right: the researcher sets the treatment and decides which units get it.",
+     "Many manipulative experiments are done outdoors, in ponds, forests and fields.",
+     "A survey can have many measurements and change nothing.",
+     "A good experiment can go against the prediction."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-2",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hypothesis is that ants measure distance by counting steps. Which prediction does it make for the first test?",
+   "stimulus": "experiments-ecology-s1",
+   "options": [
+    "Ants on stilts stop at 10 m, like the ants with normal legs",
+    "Ants on stilts stop short of 10 m",
+    "Ants on stilts walk past 10 m",
+    "Ants on stilts do not walk home"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A prediction has the form \"if the hypothesis is right, we should see this\".",
+    "options": [
+     "That would fit ants that do not use steps, for example ants that judge distance by time or by sight.",
+     "They take the same number of steps as before, and each one is now longer. That carries them too far.",
+     "Right: the same number of longer steps covers more ground.",
+     "Counting steps says how far they go. It does not say that they stay."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-3",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the stilt ants overshoot the distance of the unchanged ants in the first test?",
+   "stimulus": "experiments-ecology-s1",
+   "why": {
+    "correct": "$\\frac{15.30 - 10.20}{10.20} = 0.50$, so they went 50% farther."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        15.3,
+        10.2
+       ]
+      },
+      10.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          15.3,
+          10.2
+         ]
+        },
+        15.3
+       ]
+      },
+      "why": "You divided by the stilt distance. The unchanged ants are the reference here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-4",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers need the ants with unchanged legs?",
+   "stimulus": "experiments-ecology-s1",
+   "options": [
+    "To give the other ants a trail to follow home",
+    "To show where ants stop when nothing is changed",
+    "To make the total number of ants larger",
+    "To prove that desert ants can find their way home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A result has meaning only next to a comparison.",
+    "options": [
+     "Each ant walked home by itself in a channel. No trail is part of the design.",
+     "Right: 10.20 m is the reference. Without it, nobody could say that 15.30 m is far.",
+     "More ants help only if they answer a question. These form the reference group.",
+     "The study takes that for granted and asks how they do it."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-5",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the second test the ants on stilts stopped at 10.55 m. What does that add?",
+   "stimulus": "experiments-ecology-s1",
+   "options": [
+    "It shows that stilts had no effect in the first test",
+    "It shows that the ants had healed by then",
+    "It shows that ants on stilts walk more slowly",
+    "It rules out that stilts just make ants overshoot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The stilts are the same in both tests. Only the match between the outward and the homeward steps differs.",
+    "options": [
+     "The first test showed a large effect. The second one explains it.",
+     "The stilts were still on. Their legs were as long as before.",
+     "Speed was not measured in this table.",
+     "Right: with the same long legs on both trips, the step count matches and the distance is correct."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-6",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many trout per 100 m did the stream with logs change?",
+   "stimulus": "experiments-ecology-s2",
+   "why": {
+    "correct": "$45 - 24 = 21$ more trout per 100 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      45,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45,
+        35
+       ]
+      },
+      "why": "You compared the two streams after the change. The question asks about one stream over time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-7",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the effect of the logs, after taking out the change that would have happened anyway. Then give the number of trout per 100 m.",
+   "stimulus": "experiments-ecology-s2",
+   "why": {
+    "correct": "The stream without logs also gained trout: $35 - 26 = 9$. So the logs explain about $21 - 9 = 12$ trout per 100 m."
+   },
+   "setup": {
+    "answer": "(45 - 24) - (35 - 26)",
+    "mistakes": [
+     {
+      "expr": "45 - 24 + 35 - 26",
+      "why": "You added the two changes. Subtract the change in the stream without logs, because that part was not caused by logs."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         45,
+         24
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         35,
+         26
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-8",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the change in the stream without logs suggest?",
+   "stimulus": "experiments-ecology-s2",
+   "options": [
+    "Logs drifted into it from the other stream",
+    "Something else helped trout in both",
+    "The first count in that stream was wrong",
+    "Logs do not help trout"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why a before and after comparison in one place is not enough.",
+    "options": [
+     "Nothing in the data shows that.",
+     "Right: both streams gained trout, so part of the rise had a shared cause.",
+     "A rise from 26 to 35 can be real. A change is not proof of an error.",
+     "The stream with logs gained 12 more trout than this one did."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-9",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the most important weakness of this study?",
+   "stimulus": "experiments-ecology-s2",
+   "options": [
+    "Trout were counted and not weighed",
+    "The two streams did not start with equal counts",
+    "There is just one stream of each kind",
+    "Three years is too long to see an effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without several streams of each kind, the effect of logs cannot be separated from the luck of one stream.",
+    "options": [
+     "Counts answer the question about numbers. Weight would be an extra.",
+     "The design compares changes, so a small difference at the start matters little.",
+     "Right: any special event in one stream would look like an effect of logs. More streams are needed.",
+     "Trout need time to breed, so a longer wait is useful."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-10",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Plan 1, how many independent replicates does the fenced treatment have?",
+   "stimulus": "experiments-ecology-s3",
+   "why": {
+    "correct": "The fence was put up once, around one field. The 10 squares inside share that field, so there is 1 replicate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Ten squares were measured, but all of them share one fence and one field."
+     },
+     {
+      "value": 20,
+      "why": "That is every square in the study. Count the units that got the treatment separately."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-11",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What goes wrong in Plan 3?",
+   "stimulus": "experiments-ecology-s3",
+   "options": [
+    "Height differs along with the fence",
+    "It has fewer squares than the other two plans",
+    "It has no squares that geese can reach",
+    "Its squares are too small to hold any flowers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Position on the hill is a confounding variable here.",
+    "options": [
+     "Right: the top may be drier or windier, and that could change the flowers without any geese.",
+     "All three plans use 20 squares.",
+     "The 10 squares at the bottom are open.",
+     "They are the same size as in the other plans."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-12",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does Plan 2 use a coin toss?",
+   "stimulus": "experiments-ecology-s3",
+   "options": [
+    "It makes sure that each fenced square has more flowers",
+    "It saves the student from having to measure the open squares",
+    "It removes the natural differences between the 20 squares",
+    "It stops other factors lining up with the fence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chance does not know which squares are wet, so it cannot favor one group.",
+    "options": [
+     "That would build the answer into the study.",
+     "Both kinds of square are measured.",
+     "The differences are still there. The coin spreads them over both groups.",
+     "Right: wet and dry, sunny and shady squares end up in both groups by chance."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-13",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are natural experiments? Select all that apply.",
+   "options": [
+    "Shading half of the tanks in a greenhouse with cloth",
+    "Comparing reefs that a storm hit with reefs that it missed",
+    "Adding fertilizer to ten of twenty plots chosen by lot",
+    "Comparing birdsong before and during a sudden drop in traffic"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask who or what made the difference between the groups.",
+    "options": [
+     "The researcher sets the shade, so this one is manipulative.",
+     "Right: the storm made the comparison.",
+     "The researcher adds the fertilizer.",
+     "Right: the change in traffic was not made by the researchers."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-14",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lakes with fish have fewer dragonflies than lakes without fish. The fish lakes are also deeper. What can you conclude?",
+   "options": [
+    "Fish reduce the number of dragonflies",
+    "Fish and depth are both possible causes",
+    "Depth reduces the number of dragonflies",
+    "Neither fish nor depth has an effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To separate them, compare lakes of equal depth, or add fish to some lakes.",
+    "options": [
+     "They may, but depth could give the same pattern.",
+     "Right: the two go together, so this comparison cannot separate them.",
+     "It may, but fish could give the same pattern.",
+     "The difference between the lakes is real. Its cause is what is unknown."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-15",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team puts mussels into 6 of 12 identical tanks and measures the water after a week, with 5 samples from each tank. Complete the description.",
+   "why": {
+    "correct": "The replicate is the thing that got the treatment on its own: here, a tank."
+   },
+   "specific": {
+    "frame": "The control group is ___. The number of replicates in each group is ___. Treating the samples from one tank as separate replicates would be ___.",
+    "slots": {
+     "a": {
+      "label": "Control group",
+      "options": [
+       "the 6 tanks without mussels",
+       "the 6 tanks with mussels"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those got the treatment. The control group goes without it."
+      }
+     },
+     "b": {
+      "label": "Replicates",
+      "options": [
+       "6",
+       "30",
+       "5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 6 tanks times 5 samples. The mussels were added tank by tank.",
+       "2": "That is the number of samples in one tank."
+      }
+     },
+     "c": {
+      "label": "Name of the slip",
+      "options": [
+       "pseudoreplication",
+       "confounding"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Confounding is a second factor that differs between groups. Here the slip is counting samples as units."
+      }
+     }
+    },
+    "model": "The control group is the 6 tanks without mussels. Each group has 6 replicates, the tanks. Treating the 5 samples from one tank as separate replicates would be pseudoreplication."
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-16",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "To learn how a whole forest responds to a rare ice storm, which approach is the most realistic?",
+   "options": [
+    "Grow tree seedlings in a cold chamber",
+    "Wait for a storm and measure the forest after it",
+    "Compare storm-hit forests with spared ones nearby",
+    "Ask visitors how the forest looked before the storm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Large and rare events are hard to stage, so ecologists use the ones that happen.",
+    "options": [
+     "Seedlings in a chamber are not a forest, though the control is good.",
+     "Without data from before, or from a forest that was spared, the change cannot be judged.",
+     "Right: the storm supplies a real event at full size, and the spared forests supply the comparison.",
+     "Memory is a weak measurement."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-17",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fence keeps deer out of six plots. The fence also catches blowing snow, which waters the plants in spring. Which changes would help to separate the effect of deer from the effect of snow? Select all that apply.",
+   "options": [
+    "Measuring the plants inside the fences more often",
+    "Making the six fenced plots twice as large",
+    "Adding plots with a fence that has gaps for deer",
+    "Leaving out the plots that have no fence"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A control that copies the side effect of the treatment shows what the treatment itself does.",
+    "options": [
+     "More visits describe the same mixture of two effects.",
+     "The fence would still catch snow.",
+     "Right: these plots catch snow too, so the difference that remains is due to deer.",
+     "Then there would be no comparison at all."
+    ]
+   }
+  },
+  {
+   "id": "eco-experiments-ecology-18",
+   "unit": "ecology-science",
+   "topic": "experiments-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mowing stops on 5 meadows and goes on at 5 others. Orchids per meadow rise from 12 to 30 without mowing and from 14 to 18 with mowing. How many extra orchids per meadow does stopping explain?",
+   "why": {
+    "correct": "The change without mowing is 18. The change that happened anyway is 4. The difference is $18 - 4 = 14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        12
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        18,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Orchids also rose by 4 on the mown meadows. Take that off."
+     },
+     {
+      "value": 12,
+      "why": "You compared only the final counts. The meadows did not start at the same number."
+     }
+    ]
+   }
+  }
+ ]
+}
