@@ -1,0 +1,71 @@
+{
+ "topic": "sign-signed-rank",
+ "hook": "Nine people try a stretching routine against leg cramps. Eight results are ordinary. The ninth person goes from 45 cramps a month to 5. That is wonderful news for the patient, and it ruins the t-test. How can better news weaken the evidence?",
+ "prereq": [
+  {
+   "q": "What does a strong outlier do to the <i>t</i> statistic?",
+   "options": [
+    "It inflates the standard deviation, so <i>t</i> can shrink",
+    "It leaves <i>t</i> unchanged",
+    "It makes the sample size smaller"
+   ],
+   "correct": 0,
+   "why": "The standard error contains s, and one far value makes s large.",
+   "review": "checking-assumptions"
+  },
+  {
+   "q": "In a binomial test with a fair coin, what is the chance of 3 heads in 3 tosses?",
+   "options": [
+    "1/8",
+    "1/2",
+    "3/8"
+   ],
+   "correct": 0,
+   "why": "Multiply: 1/2 × 1/2 × 1/2.",
+   "review": "one-proportion-tests"
+  }
+ ],
+ "figure": {
+  "figure": "signed-rank-cramps",
+  "caption": "The outlier counts as the largest difference, but not as 40 times the smallest."
+ },
+ "chain": [
+  {
+   "cause": "One difference is far from the others",
+   "effect": "the mean and the standard deviation follow it"
+  },
+  {
+   "cause": "You replace the sizes by ranks",
+   "effect": "the largest value is just one step above the next"
+  },
+  {
+   "cause": "You add the ranks of each sign",
+   "effect": "a one-sided pattern gives one large and one small sum"
+  },
+  {
+   "cause": "If there were no effect, each sign would be a coin toss",
+   "effect": "you can count how often a sum this small comes up"
+  }
+ ],
+ "ideas": [
+  "Sign test: count plus and minus, leave out zeros, compare with a fair coin.",
+  "Signed-rank test: rank the sizes, then add the ranks for each sign. The smaller sum is the statistic.",
+  "For these tables, a <i>small</i> W means strong evidence.",
+  "Signed-rank assumes roughly symmetric differences. The sign test does not."
+ ],
+ "misconception": {
+  "wrong": "Nonparametric tests have no assumptions, so they are always the safe choice.",
+  "right": "They still need independent pairs. The signed-rank test also leans on symmetric differences, and with very few pairs neither test can reach significance at all."
+ },
+ "check": [
+  "bst-sign-signed-rank-1",
+  "bst-sign-signed-rank-2",
+  "bst-sign-signed-rank-3",
+  "bst-sign-signed-rank-4",
+  "bst-sign-signed-rank-6",
+  "bst-sign-signed-rank-8",
+  "bst-sign-signed-rank-13",
+  "bst-sign-signed-rank-15"
+ ],
+ "summary": "When paired differences have outliers or strong departures from normal, use signs or ranks. The sign test asks how often the differences are positive. The Wilcoxon signed-rank test also uses which differences are large. Both handle one sample against a stated median too."
+}

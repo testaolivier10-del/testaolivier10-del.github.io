@@ -1,0 +1,60 @@
+<p>Nine people with leg cramps spend a month on a stretching routine and a month on a dummy routine, in random order. For each person we count the cramps in both months. The differences, dummy minus stretching, are 3, −1, 8, 5, 12, −2, 40, 7 and 6 (invented data). Seven of nine people had fewer cramps with stretching. Yet the paired t-test gives p = 0.07.</p>
+<p>The culprit is the 40. It raises the mean, but it raises the standard deviation even more, so <i>t</i> shrinks. In Checking assumptions you learned to look for this. Now you get a tool for it.</p>
+
+<h2>Tests that do not need a normal shape</h2>
+<p>A <b>nonparametric test</b> does not assume that the population has a normal shape. It usually throws away part of the information, the exact values, and keeps the part that outliers cannot spoil: signs or ranks. For pairs there are two.</p>
+
+<h2>The sign test: just plus or minus</h2>
+<p>If the routine did nothing, each difference would be positive or negative with equal chance, like a coin toss. The <b>sign test</b> counts the plus signs and runs a binomial test against 0.5. Differences of 0 have no sign, so they are left out.</p>
+<div class="worked">
+<p><b>Worked problem: limping dogs.</b> A vet asks 16 owners whether their dog walks better or worse after a new treatment. 11 say better, 3 say worse and 2 see no change. Test at α = 0.05.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: better and worse are equally likely. <i>H</i><sub>A</sub>: they are not.</p>
+<p><b>2. Drop the ties.</b> n = 11 + 3 = 14.</p>
+<p><b>3. Tail.</b> P(3 or fewer of 14 with a fair coin) $= \frac{1 + 14 + 91 + 364}{2^{14}} = \frac{470}{16384} = 0.0287$.</p>
+<p><b>4. Double it.</b> p = 0.057. Fail to reject.</p>
+<p><b>5. Conclusion.</b> The answers lean toward "better", but they are not clear evidence. Also, nothing here was blinded: owners hope for good news.</p>
+</div>
+<p>The sign test is simple and hard to fool. Its weakness is low power. For the cramps it sees 7 plus and 2 minus and gives p = 0.18. It does not notice that the two minus signs belong to tiny differences.</p>
+
+<h2>The signed-rank test: how large, in order</h2>
+<p>The <b>Wilcoxon signed-rank test</b> uses that information.</p>
+<div class="worked">
+<p><b>Worked problem: leg cramps.</b> Does the number of cramps differ between the two routines?</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the differences are centered on 0. <i>H</i><sub>A</sub>: they are not.</p>
+<p><b>2. Sort by size, without the sign.</b> 1, 2, 3, 5, 6, 7, 8, 12, 40.</p>
+<p><b>3. Give ranks.</b> They get the ranks 1 to 9. The 40 gets rank 9, and it would get rank 9 if it were 13.</p>
+<p><b>4. Put the signs back.</b> The negative differences, −1 and −2, have ranks 1 and 2.</p>
+<p><b>5. Add up.</b> Negative ranks: 1 + 2 = 3. Positive ranks: 42. Check: 3 + 42 = 45, and $\frac{9 \times 10}{2} = 45$.</p>
+<p><b>6. Statistic.</b> W is the smaller sum, 3. For 9 pairs a two-sided test at 0.05 rejects if W is 5 or less. Reject. Software gives p = 0.020.</p>
+<p><b>7. Conclusion.</b> People tend to have fewer cramps in the month with stretching. The median difference is 6 cramps.</p>
+</div>
+<figure id="fig-cramps" data-fig="signed-rank-cramps"><figcaption>Ranks tame the outlier. It is the largest difference, and that is all.</figcaption></figure>
+<p>Where does the p-value come from? If the routines were equal, each rank would get a plus or a minus by coin toss. There are $2^9 = 512$ patterns, all equally likely. Just 5 of them give a negative sum of 3 or less: no minus at all, a minus on rank 1, on rank 2, on rank 3, and on ranks 1 and 2 together. So $p = 2 \times \frac{5}{512} = 0.0195$.</p>
+<p>Notice that a <i>small</i> W is the strong result. Some programs report the sum of the positive ranks, or call it V or T. The p-value is the same.</p>
+
+<h2>Ties, zeros and large samples</h2>
+<ul>
+<li><b>Tied sizes</b> share the average of their ranks. If two differences compete for ranks 4 and 5, both get 4.5.</li>
+<li><b>Zeros</b> are usually dropped, and n goes down.</li>
+<li><b>Large samples</b> (about 20 pairs or more) use a normal approximation: W has a mean of $\frac{n(n+1)}{4}$ and a standard deviation of $\sqrt{\frac{n(n+1)(2n+1)}{24}}$ if the null hypothesis is true.</li>
+</ul>
+
+<h2>Which test for pairs?</h2>
+<table class="compare">
+<thead><tr><th>Test</th><th>Uses</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><th>Paired t</th><td>The differences</td><td>Differences close to normal, or many pairs</td></tr>
+<tr><th>Signed-rank</th><td>Signs and order of size</td><td>Differences roughly symmetric around their center</td></tr>
+<tr><th>Sign</th><td>Signs</td><td>A direction for each pair</td></tr>
+</tbody>
+</table>
+<p>All three need independent pairs. If the differences are normal, the signed-rank test loses very little power next to the t-test. With outliers it often wins. If the differences are strongly skewed, the sign test is the honest choice for a median.</p>
+<p>Both tests also work for one sample. Subtract the stated median from each value, and treat the results as differences.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Ranking with the signs on.</b> −2 is a small difference, not the smallest value. Rank the sizes.</li>
+<li><b>Rejecting for a large W.</b> With the smaller sum, small means extreme.</li>
+<li><b>Using them on five pairs.</b> The smallest possible two-sided p-value is 0.0625.</li>
+<li><b>Reporting the mean.</b> Report the median of the differences, since the test is about the center and not about the mean.</li>
+</ul>

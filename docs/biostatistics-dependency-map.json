@@ -5276,6 +5276,54 @@
    ]
   },
   {
+   "id": "nonparametric-test",
+   "term": "nonparametric test",
+   "aliases": [
+    "nonparametric tests",
+    "distribution-free test",
+    "nonparametric method"
+   ],
+   "taughtIn": "sign-signed-rank",
+   "dependsOn": [
+    "hypothesis-test"
+   ]
+  },
+  {
+   "id": "sign-test",
+   "term": "sign test",
+   "aliases": [],
+   "taughtIn": "sign-signed-rank",
+   "dependsOn": [
+    "binomial-test",
+    "paired-difference"
+   ]
+  },
+  {
+   "id": "signed-rank-test",
+   "term": "Wilcoxon signed-rank test",
+   "aliases": [
+    "signed-rank test",
+    "signed rank test"
+   ],
+   "taughtIn": "sign-signed-rank",
+   "dependsOn": [
+    "sign-test",
+    "paired-t-test"
+   ]
+  },
+  {
+   "id": "tied-ranks",
+   "term": "tied ranks",
+   "aliases": [
+    "average rank",
+    "midrank"
+   ],
+   "taughtIn": "sign-signed-rank",
+   "dependsOn": [
+    "nonparametric-test"
+   ]
+  },
+  {
    "id": "goodness-of-fit-test",
    "term": "goodness-of-fit test",
    "aliases": [
@@ -5533,6 +5581,52 @@
    "taughtIn": "intervals-risk-odds",
    "dependsOn": [
     "interval-odds-ratio"
+   ]
+  },
+  {
+   "id": "mcnemars-test",
+   "term": "McNemar's test",
+   "aliases": [
+    "McNemar test"
+   ],
+   "taughtIn": "mcnemar-paired-counts",
+   "dependsOn": [
+    "paired-data",
+    "pearson-chi-square"
+   ]
+  },
+  {
+   "id": "discordant-pairs",
+   "term": "discordant pairs",
+   "aliases": [
+    "discordant pair"
+   ],
+   "taughtIn": "mcnemar-paired-counts",
+   "dependsOn": [
+    "paired-data"
+   ]
+  },
+  {
+   "id": "concordant-pairs",
+   "term": "concordant pairs",
+   "aliases": [
+    "concordant pair"
+   ],
+   "taughtIn": "mcnemar-paired-counts",
+   "dependsOn": [
+    "paired-data"
+   ]
+  },
+  {
+   "id": "matched-odds-ratio",
+   "term": "matched-pairs odds ratio",
+   "aliases": [
+    "matched odds ratio"
+   ],
+   "taughtIn": "mcnemar-paired-counts",
+   "dependsOn": [
+    "odds-ratio",
+    "discordant-pairs"
    ]
   },
   {
@@ -5897,6 +5991,50 @@
    ]
   },
   {
+   "id": "kruskal-wallis-test",
+   "term": "Kruskal-Wallis test",
+   "aliases": [
+    "Kruskal-Wallis",
+    "Kruskal-Wallis H test"
+   ],
+   "taughtIn": "kruskal-wallis",
+   "dependsOn": [
+    "analysis-of-variance"
+   ]
+  },
+  {
+   "id": "h-statistic",
+   "term": "H statistic",
+   "aliases": [
+    "Kruskal-Wallis statistic"
+   ],
+   "taughtIn": "kruskal-wallis",
+   "dependsOn": [
+    "kruskal-wallis-test"
+   ]
+  },
+  {
+   "id": "mean-rank-group",
+   "term": "mean rank (of a group)",
+   "aliases": [],
+   "taughtIn": "kruskal-wallis",
+   "dependsOn": [
+    "kruskal-wallis-test"
+   ]
+  },
+  {
+   "id": "dunn-test",
+   "term": "Dunn's test",
+   "aliases": [
+    "Dunn test"
+   ],
+   "taughtIn": "kruskal-wallis",
+   "dependsOn": [
+    "kruskal-wallis-test",
+    "post-hoc-test"
+   ]
+  },
+  {
    "id": "correlation-coefficient",
    "term": "correlation coefficient",
    "aliases": [
@@ -5932,6 +6070,56 @@
    "dependsOn": [
     "variance",
     "deviation-from-mean"
+   ]
+  },
+  {
+   "id": "multiple-regression",
+   "term": "multiple regression",
+   "aliases": [
+    "multiple linear regression"
+   ],
+   "taughtIn": "multiple-regression",
+   "dependsOn": [
+    "explanatory-variable",
+    "response-variable"
+   ]
+  },
+  {
+   "id": "partial-regression-coefficient",
+   "term": "partial regression coefficient",
+   "aliases": [
+    "partial slope",
+    "partial slopes",
+    "partial regression coefficients"
+   ],
+   "taughtIn": "multiple-regression",
+   "dependsOn": [
+    "multiple-regression"
+   ]
+  },
+  {
+   "id": "overall-f-test",
+   "term": "overall F-test",
+   "aliases": [
+    "overall F test",
+    "global F-test"
+   ],
+   "taughtIn": "multiple-regression",
+   "dependsOn": [
+    "multiple-regression",
+    "f-distribution"
+   ]
+  },
+  {
+   "id": "adjusted-r-squared",
+   "term": "adjusted R squared",
+   "aliases": [
+    "adjusted R²",
+    "adjusted <i>R</i>²"
+   ],
+   "taughtIn": "multiple-regression",
+   "dependsOn": [
+    "multiple-regression"
    ]
   }
  ],
