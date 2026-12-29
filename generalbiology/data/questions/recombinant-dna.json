@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "recombinant-dna-s1": {
+   "kind": "quantitative",
+   "title": "A short stretch of snail DNA",
+   "text": "Here is one strand of a piece of DNA: 5′-ATGCCGAATTCTTAGCAGGATCCTTGACGGAATTCGTA-3′. The other strand is not shown. Three enzymes cut both strands at the places given in the table. The mark | shows where the strand is cut.",
+   "source": "Standard recognition sequences of EcoRI, BamHI and BglII; the snail sequence is invented",
+   "table": {
+    "caption": "Three restriction enzymes",
+    "cols": [
+     "Enzyme",
+     "Sequence it cuts (5′ to 3′)",
+     "Overhang it leaves"
+    ],
+    "rows": [
+     [
+      "EcoRI",
+      "G|AATTC",
+      "AATT"
+     ],
+     [
+      "BamHI",
+      "G|GATCC",
+      "GATC"
+     ],
+     [
+      "BglII",
+      "A|GATCT",
+      "GATC"
+     ]
+    ]
+   }
+  },
+  "recombinant-dna-s2": {
+   "kind": "quantitative",
+   "title": "Blue and white colonies",
+   "text": "A plasmid carries a gene for resistance to an antibiotic and the gene <i>lacZ</i>, whose enzyme turns a dye blue. The cut for new DNA lies inside <i>lacZ</i>. A lab mixes cut plasmid with different amounts of a crab gene, adds ligase, and puts the DNA into bacteria. All are spread on plates with the antibiotic and the dye.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies counted (invented data for practice)",
+    "cols": [
+     "Crab DNA per plasmid",
+     "Blue colonies",
+     "White colonies"
+    ],
+    "rows": [
+     [
+      "1 to 1",
+      "270",
+      "90"
+     ],
+     [
+      "3 to 1",
+      "150",
+      "150"
+     ],
+     [
+      "9 to 1",
+      "40",
+      "60"
+     ]
+    ]
+   }
+  },
+  "recombinant-dna-s3": {
+   "kind": "quantitative",
+   "title": "An octopus enzyme from bacteria",
+   "text": "A company wants bacteria to make an octopus enzyme. The gene in the octopus chromosome is 8,200 base pairs long, from the start codon to the stop codon. The table shows its parts.",
+   "invented": true,
+   "table": {
+    "caption": "The octopus gene (invented data for practice)",
+    "cols": [
+     "Part",
+     "Total length (base pairs)"
+    ],
+    "rows": [
+     [
+      "5 introns",
+      "6,700"
+     ],
+     [
+      "6 exons",
+      "1,500"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-recombinant-dna-1",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a restriction enzyme do?",
+   "options": [
+    "It joins two pieces of DNA",
+    "It cuts DNA at a specific short sequence",
+    "It copies DNA from a template strand",
+    "It breaks DNA into single nucleotides"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bacteria make these enzymes to cut up the DNA of phages that get in.",
+    "options": [
+     "That is the job of DNA ligase.",
+     "Right: each kind recognizes its own sequence, often 4 to 8 base pairs long.",
+     "That is the job of DNA polymerase.",
+     "That is closer to what a DNase does. A restriction enzyme cuts at chosen places and leaves long pieces."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-2",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Into how many pieces does EcoRI cut this DNA?",
+   "stimulus": "recombinant-dna-s1",
+   "why": {
+    "correct": "GAATTC appears twice. Two cuts in a straight piece of DNA give 3 pieces."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number of cuts. A straight piece with 2 cuts falls into 3 pieces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-3",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many nucleotides long is the middle piece on the strand shown, after EcoRI has cut?",
+   "stimulus": "recombinant-dna-s1",
+   "why": {
+    "correct": "The first cut comes after nucleotide 6 and the second after nucleotide 30. So the middle piece has $30 - 6 = 24$ nucleotides."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the first piece, up to the first cut."
+     },
+     {
+      "value": 19,
+      "why": "The cut falls after the G. The letters AATTC belong to the middle piece."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-4",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One DNA is cut with BamHI, another with BglII. Can the ends be joined?",
+   "stimulus": "recombinant-dna-s1",
+   "options": [
+    "No, the two enzymes recognize different sequences",
+    "No, an end pairs with ends cut by the same enzyme",
+    "Yes, both leave the overhang GATC, so the ends can pair",
+    "Yes, any two ends made by restriction enzymes can pair"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the overhangs, not the names.",
+    "options": [
+     "They do, but what matters for pairing is the overhang.",
+     "It pairs with any end that has a matching overhang.",
+     "Right: GATC pairs with GATC on the other strand, and ligase can then seal the backbone.",
+     "EcoRI ends (AATT) would not pair with these."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-5",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation changes the first GAATTC to GAGTTC. What happens when EcoRI is added?",
+   "stimulus": "recombinant-dna-s1",
+   "options": [
+    "It cuts in two places as before",
+    "It cuts in three places",
+    "It leaves this DNA uncut",
+    "It cuts in one place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A change of one base pair can remove or create a site. Some gene tests make use of that.",
+    "options": [
+     "The enzyme needs its exact sequence. One changed letter is enough to stop it.",
+     "The mutation removes a site. It does not add one.",
+     "The second GAATTC is still there.",
+     "Right: only the second site is left, so there are two pieces."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-6",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a white colony tell you?",
+   "stimulus": "recombinant-dna-s2",
+   "options": [
+    "Its plasmid took in a piece of DNA",
+    "Its cells carry no plasmid",
+    "Its cells have lost the resistance gene",
+    "Its plasmid closed up with no new DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resistance shows that a plasmid is there. The color shows whether something was inserted.",
+    "options": [
+     "Right: the insert interrupts <i>lacZ</i>, so no working enzyme is made and the dye stays white.",
+     "Then the antibiotic would have killed them.",
+     "Then they could not grow on this plate.",
+     "Then <i>lacZ</i> would be whole and the colony blue."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-7",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the colonies at 1 to 1 are white?",
+   "stimulus": "recombinant-dna-s2",
+   "why": {
+    "correct": "$\\frac{90}{270 + 90} \\times 100 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      360
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        270
+       ]
+      },
+      "why": "You divided by the blue colonies. Divide by all 360."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-8",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which mix gives the largest number of colonies with an insert?",
+   "stimulus": "recombinant-dna-s2",
+   "options": [
+    "1 to 1",
+    "3 to 1",
+    "9 to 1",
+    "The three mixes tie"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A share and a count can point to different rows. Read which one the question asks for.",
+    "options": [
+     "It has the most colonies, but just 90 of them are white.",
+     "Right: 150 white colonies, the highest count.",
+     "It has the largest share of white colonies, 60%, but a count of 60.",
+     "The white counts are 90, 150 and 60."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-9",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student forgets to put the antibiotic in the plates. What will the plates look like?",
+   "stimulus": "recombinant-dna-s2",
+   "options": [
+    "Empty plates",
+    "Blue colonies and no white ones",
+    "The same as with the antibiotic",
+    "A layer of bacteria, most of them without a plasmid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The antibiotic is there to kill the cells that did not take up a plasmid.",
+    "options": [
+     "Leaving out the drug lets more cells grow, not fewer.",
+     "Cells with an insert would still grow and stay white.",
+     "The drug was removing the cells without a plasmid, and there are many of them.",
+     "Right: only a few cells in many thousands take up a plasmid. Nothing removes the rest now."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-10",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids does the enzyme have? The stop codon is part of the last exon.",
+   "stimulus": "recombinant-dna-s3",
+   "why": {
+    "correct": "The exons hold $\\frac{1{,}500}{3} = 500$ codons. The last is the stop codon, so there are 499 amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "The stop codon does not stand for an amino acid. Subtract 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8200,
+        3
+       ]
+      },
+      "why": "The introns are not translated. Use the exons, 1,500 base pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-11",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The company puts the whole gene from the chromosome into bacteria. They make mRNA but no working enzyme. Why?",
+   "stimulus": "recombinant-dna-s3",
+   "options": [
+    "Bacteria do not cut the introns out of this mRNA",
+    "Bacteria read a different genetic code than an octopus",
+    "Bacteria have no ribosomes",
+    "Bacteria use RNA letters that an octopus does not have"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gene is copied faithfully. The trouble comes at the step after transcription.",
+    "options": [
+     "Right: they lack the machinery that removes introns, so the ribosomes read intron letters as codons.",
+     "The code is nearly the same in all living things. That is why the method can work at all.",
+     "They have many.",
+     "Both use A, U, G and C."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-12",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the company put into the plasmid instead?",
+   "stimulus": "recombinant-dna-s3",
+   "options": [
+    "The introns of the gene, without the exons",
+    "The enzyme itself, taken from an octopus",
+    "cDNA made from the octopus’s mature mRNA",
+    "The mature mRNA, joined to the ring by ligase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reverse transcriptase makes the DNA copy. Its template is mRNA, so the introns are already gone.",
+    "options": [
+     "The exons carry the message for the enzyme.",
+     "A protein cannot be copied by bacteria.",
+     "Right: that mRNA has had its introns removed, so its DNA copy has none.",
+     "The plasmid is DNA. The mRNA must be copied into DNA first."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-13",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of cloning a gene in order.",
+   "options": [
+    "Cut the plasmid and the DNA with the same enzyme",
+    "Mix them so that the matching ends pair",
+    "Seal the backbones with DNA ligase",
+    "Put the plasmids into bacteria",
+    "Grow the bacteria on plates with an antibiotic"
+   ],
+   "why": {
+    "correct": "Cut, pair, seal, move into cells, then select the cells that took up a plasmid."
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-14",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "First a weak pairing, then a strong seal."
+   },
+   "specific": {
+    "frame": "Two DNA pieces cut by the same enzyme pair through ___ between their overhangs. The enzyme ___ then closes the gaps in the ___.",
+    "slots": {
+     "a": {
+      "label": "What pairs them",
+      "options": [
+       "hydrogen bonds",
+       "covalent bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Base pairs are held by hydrogen bonds. Covalent bonds come in the next step."
+      }
+     },
+     "b": {
+      "label": "Enzyme",
+      "options": [
+       "DNA ligase",
+       "EcoRI",
+       "helicase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That enzyme makes the cuts.",
+       "2": "That enzyme separates the strands in replication."
+      }
+     },
+     "c": {
+      "label": "Where",
+      "options": [
+       "sugar-phosphate backbones",
+       "codons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A codon is a way to read three letters. It is not a place that ligase seals."
+      }
+     }
+    },
+    "model": "Two DNA pieces cut by the same enzyme pair through hydrogen bonds between their overhangs. The enzyme DNA ligase then closes the gaps in the sugar-phosphate backbones."
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-15",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One bacterium holds 40 copies of a plasmid. The plasmid is copied along with the cell, so each new cell has 40 too. Write the setup for the number of plasmids after 10 divisions, starting from one cell. Then give the number.",
+   "why": {
+    "correct": "Ten divisions give $2^{10} = 1{,}024$ cells, and $40 \\times 1{,}024 = 40{,}960$ plasmids."
+   },
+   "setup": {
+    "answer": "40 * 2^10",
+    "mistakes": [
+     {
+      "expr": "40 * 10",
+      "why": "Each division doubles the cells. Use 2 to the power 10."
+     },
+     {
+      "expr": "40 * 2 * 10",
+      "why": "Doubling ten times is 2 to the power 10, not 2 times 10."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       40,
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         10
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-16",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which features does a plasmid need to work as a cloning vector for this method? Select all that apply.",
+   "options": [
+    "A place where its DNA copying can start",
+    "Introns between its genes",
+    "A gene that lets you pick out cells that carry it",
+    "A piece of the bacterium’s own chromosome"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It also needs a restriction site at a place where an insert does no harm.",
+    "options": [
+     "Right: without an origin the cell would not copy the ring.",
+     "Not right: bacteria do not remove them, and they serve no purpose here.",
+     "Right: often a gene for resistance to an antibiotic.",
+     "Not right: a plasmid is separate from the chromosome and is copied on its own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-recombinant-dna-17",
+   "unit": "biotechnology-genomes",
+   "topic": "recombinant-dna",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bacterium carries a cow gene as cDNA and makes the cow protein. Which statement is right? Select all that apply.",
+   "options": [
+    "The bacterium has become a cow cell",
+    "The protein can have the same amino acids as in a cow",
+    "The bacterium’s daughter cells lose the gene at the first division",
+    "The cow protein is built with cow ribosomes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Shared machinery is what makes recombinant DNA useful.",
+    "options": [
+     "Not right: one gene among thousands is new.",
+     "Right: the code is shared, so the same codons give the same amino acids.",
+     "Not right: the plasmid is copied and passed on.",
+     "Not right: the bacterium’s own ribosomes read the mRNA."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+<p>For centuries cheese makers curdled milk with rennet, a liquid from the stomach of a young calf. Its working part is one enzyme, chymosin. In 1990 a new source came on the market in the United States: chymosin made by microbes that had been given the cow’s gene. By 2008 an estimated 80 to 90% of cheese made in the US and Britain used it. How do you give a cow’s gene to a microbe?</p>
+
+<h2>Scissors that read</h2>
+<p>Bacteria are attacked by phages. Part of their defense is a set of <b>restriction enzymes</b>, which cut DNA at one short sequence, the restriction site. EcoRI, from <i>Escherichia coli</i>, cuts at GAATTC. The bacterium protects its own DNA by adding methyl groups to those sites.</p>
+<p>Look at the site on both strands. Read 5′ to 3′, each strand says GAATTC. EcoRI cuts each one between G and A. The cuts are not opposite each other, so each piece ends in a short single strand, AATT. That is a <b>sticky end</b>. It can pair with any other AATT end. (Some enzymes cut straight across and leave blunt ends. Those can be joined too, but less easily.)</p>
+<figure id="fig-cut" data-fig="recombinant-dna-cut-and-join"><figcaption>Teal is DNA from a snail, gold is DNA from a plasmid. Cut by the same enzyme, they fit together. The upper strand of each pair reads 5′ to 3′ from left to right.</figcaption></figure>
+<p>The pairing is weak, just a few hydrogen bonds. DNA ligase, which you met in How DNA is replicated, makes it permanent by sealing the backbones. The product is <b>recombinant DNA</b>: one molecule from two sources.</p>
+
+<div class="worked">
+<p><b>Worked problem: count and measure the pieces.</b> A straight piece of DNA is 9,000 base pairs long. EcoRI cuts it at positions 2,000 and 6,500. What pieces do you get? What if the same DNA were a ring?</p>
+<p><b>1. Straight DNA.</b> Two cuts give three pieces.</p>
+<p><b>2. Subtract neighbors.</b> 2,000 − 0 = 2,000. 6,500 − 2,000 = 4,500. 9,000 − 6,500 = 2,500.</p>
+<p><b>3. Check.</b> 2,000 + 4,500 + 2,500 = 9,000. Good.</p>
+<p><b>4. A ring.</b> Two cuts in a ring give two pieces. One is 4,500. The other runs through the starting point: 2,500 + 2,000 = 4,500.</p>
+</div>
+
+<h2>A ring that carries genes</h2>
+<p>Many bacteria hold <b>plasmids</b>, small rings of DNA apart from the chromosome. A cell copies its plasmids and passes them on. That makes a plasmid a good <b>cloning vector</b>, a carrier that brings a gene into a cell. A vector needs three things:</p>
+<ul>
+<li>an origin of replication, so the cell copies it;</li>
+<li>a restriction site where new DNA can go in;</li>
+<li>a gene that lets you find the cells that carry it, often one for resistance to an <b>antibiotic</b>, a drug that kills bacteria or stops their growth.</li>
+</ul>
+<p>Viruses and small artificial chromosomes also serve as vectors, for example for long pieces of DNA.</p>
+
+<h2>Cloning a gene, step by step</h2>
+<ol>
+<li>Cut the plasmid and the DNA with the same enzyme.</li>
+<li>Mix them. Matching ends pair, and ligase seals them.</li>
+<li>Put the DNA into bacteria. Taking up DNA is bacterial transformation, the process Griffith found.</li>
+<li>Spread the cells on a plate with the antibiotic. Cells without a plasmid die.</li>
+<li>Find the colonies whose plasmid holds the gene, and grow them.</li>
+</ol>
+<figure id="fig-steps" data-fig="recombinant-dna-cloning-steps"><figcaption>Each colony grew from one cell, so all its cells hold the same plasmid.</figcaption></figure>
+<p>Making many copies of a gene this way is <b>gene cloning</b>. Step 5 is needed because a cut plasmid can also close up empty. In a common trick the gene goes into the middle of <i>lacZ</i>, a gene whose enzyme turns a dye blue. An empty plasmid gives a blue colony. A plasmid with an insert gives a white one.</p>
+
+<div class="worked">
+<p><b>Worked problem: read the plates.</b> A lab gets 480 blue and 120 white colonies. It picks 10 white ones, and 9 of them hold the right gene. About how many colonies on the plates hold the right gene?</p>
+<p><b>1. Blue colonies.</b> These plasmids are empty. Leave them out.</p>
+<p><b>2. White colonies.</b> All 120 have some insert. The test says 9 in 10 have the right one.</p>
+<p><b>3. Multiply.</b> 120 × 0.9 = 108 colonies.</p>
+<p><b>4. As a share of all.</b> 108/600 = 18%. Testing colonies at random would waste most of the work.</p>
+</div>
+
+<h2>Getting a protein out</h2>
+<p>If the plasmid also has a bacterial promoter in front of the gene, the bacteria transcribe and translate it. The genetic code is nearly the same in all living things, so a cow’s codons give the cow’s amino acids.</p>
+<p>One problem remains. Most genes of eukaryotes have introns, and bacteria cannot remove them. The way around it is to start from mature mRNA, which has lost its introns. The enzyme reverse transcriptase, found in some viruses, builds a DNA strand on the RNA. The result is <b>complementary DNA</b>, or cDNA.</p>
+<table class="compare">
+<thead><tr><th></th><th>Gene from the chromosome</th><th>cDNA</th></tr></thead>
+<tbody>
+<tr><th>Made from</th><td>DNA of any cell</td><td>mRNA of a cell that uses the gene</td></tr>
+<tr><th>Introns</th><td>Yes, if the gene has them</td><td>No</td></tr>
+<tr><th>Promoter</th><td>Can be included</td><td>No, it must be added</td></tr>
+<tr><th>Good for</th><td>Studying how a gene is built and controlled</td><td>Making the protein in bacteria</td></tr>
+</tbody>
+</table>
+<p>Some proteins need sugars added or a special fold that bacteria cannot manage. Then yeast, insect or mammal cells do the work. A collection of cells that together hold all the pieces of a genome, or all the cDNAs of a tissue, is called a library.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two enzymes.</b> Restriction enzymes cut. Ligase joins.</li>
+<li><b>Trusting the antibiotic too much.</b> It shows that a plasmid is there, not that your gene is.</li>
+<li><b>Counting pieces.</b> Two cuts make three pieces from straight DNA and two from a ring.</li>
+<li><b>“Recombinant” twice.</b> Recombinant offspring come from crossing over. Recombinant DNA is joined in a lab.</li>
+</ul>

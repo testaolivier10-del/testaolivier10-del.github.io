@@ -1,0 +1,71 @@
+{
+ "topic": "recombinant-dna",
+ "hook": "Milk turns into cheese with the help of chymosin, an enzyme from the stomach of a young calf. Most cheese made today never needed a calf. A yeast or a mold in a steel tank makes the enzyme, reading a cow’s gene.",
+ "prereq": [
+  {
+   "q": "What does DNA ligase do?",
+   "options": [
+    "It seals breaks in the sugar-phosphate backbone",
+    "It separates the two strands",
+    "It builds an RNA primer"
+   ],
+   "correct": 0,
+   "why": "Replication uses it to join Okazaki fragments.",
+   "review": "how-dna-replicates"
+  },
+  {
+   "q": "What is removed from a eukaryotic pre-mRNA before translation?",
+   "options": [
+    "Introns",
+    "Exons",
+    "Codons"
+   ],
+   "correct": 0,
+   "why": "The exons are joined, and the mature mRNA leaves the nucleus.",
+   "review": "rna-splicing-processing"
+  }
+ ],
+ "figure": {
+  "figure": "recombinant-dna-cut-and-join",
+  "caption": "The same enzyme cuts both DNAs, so their ends match."
+ },
+ "chain": [
+  {
+   "cause": "A restriction enzyme cuts two DNAs at the same sequence",
+   "effect": "both have the same overhangs"
+  },
+  {
+   "cause": "The overhangs pair, and ligase seals the backbones",
+   "effect": "a gene now sits in a plasmid"
+  },
+  {
+   "cause": "Bacteria take up the plasmid and divide",
+   "effect": "each new cell holds copies of the gene"
+  },
+  {
+   "cause": "An antibiotic kills the cells without a plasmid",
+   "effect": "the colonies that grow all carry one"
+  }
+ ],
+ "ideas": [
+  "Same overhang means the ends can join, whatever species the DNA came from.",
+  "A vector needs an origin, a cutting site and a gene that shows which cells carry it.",
+  "Resistance shows the plasmid is there. A second sign, such as color, shows the insert is there.",
+  "To make a eukaryotic protein in bacteria, use cDNA: it has no introns."
+ ],
+ "misconception": {
+  "wrong": "Colonies on the antibiotic plate all carry the gene you wanted.",
+  "right": "They all carry a plasmid. Some plasmids closed up without the gene, so you need a second test."
+ },
+ "check": [
+  "gbi-recombinant-dna-2",
+  "gbi-recombinant-dna-3",
+  "gbi-recombinant-dna-4",
+  "gbi-recombinant-dna-6",
+  "gbi-recombinant-dna-7",
+  "gbi-recombinant-dna-8",
+  "gbi-recombinant-dna-11",
+  "gbi-recombinant-dna-13"
+ ],
+ "summary": "Restriction enzymes cut DNA at set sequences and often leave sticky ends. DNA ligase joins pieces with matching ends into recombinant DNA. A plasmid carries the new gene into bacteria, which copy it and can make its protein. An antibiotic picks out the cells that took up a plasmid."
+}
