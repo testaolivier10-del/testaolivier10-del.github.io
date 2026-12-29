@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "mitosis-stages-s1": {
+   "kind": "visual",
+   "title": "Four cells under the microscope",
+   "text": "The drawing shows four cells from the same animal. Each is at a different stage.",
+   "invented": true,
+   "figure": "mitosis-stages-quiz"
+  },
+  "mitosis-stages-s2": {
+   "kind": "quantitative",
+   "title": "A cell on film",
+   "text": "A lab filmed a lung cell of a newt through a microscope. Newt chromosomes are so large that they are easy to follow.",
+   "invented": true,
+   "table": {
+    "caption": "Times taken from a film (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "What was seen"
+    ],
+    "rows": [
+     [
+      "0",
+      "thick chromosomes appear in the nucleus"
+     ],
+     [
+      "24",
+      "the nuclear envelope breaks up"
+     ],
+     [
+      "70",
+      "the last chromosome reaches the middle"
+     ],
+     [
+      "82",
+      "all the sister chromatids separate at once"
+     ],
+     [
+      "92",
+      "the two groups reach the poles, 15 µm from the middle"
+     ],
+     [
+      "110",
+      "two cells are seen"
+     ]
+    ]
+   }
+  },
+  "mitosis-stages-s3": {
+   "kind": "quantitative",
+   "title": "Three drugs and a day of waiting",
+   "text": "Growing human cells got one of three drugs. After a day a lab looked at them.",
+   "invented": true,
+   "table": {
+    "caption": "Human cells after three drugs (invented data for practice)",
+    "cols": [
+     "Drug",
+     "What it does",
+     "Most common sight after a day"
+    ],
+    "rows": [
+     [
+      "None",
+      "",
+      "one nucleus with 46 chromosomes"
+     ],
+     [
+      "Drug F",
+      "stops microtubules from forming",
+      "thick chromosomes scattered in the cell, no spindle"
+     ],
+     [
+      "Drug G",
+      "keeps microtubules from getting shorter",
+      "chromosomes stuck in the middle, spindle present"
+     ],
+     [
+      "Drug H",
+      "stops the ring that pinches the cell",
+      "two nuclei in one large cell"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-mitosis-stages-1",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in anaphase of mitosis?",
+   "options": [
+    "The chromosomes line up in the middle of the cell",
+    "The nuclear envelope forms again",
+    "Sister chromatids separate and move apart",
+    "The DNA is copied"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Anaphase: the sisters move <i>apart</i>.",
+    "options": [
+     "That is metaphase.",
+     "That is telophase.",
+     "Right: each one goes to its own pole.",
+     "That happened in S phase, before mitosis began."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-2",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cell is in metaphase?",
+   "stimulus": "mitosis-stages-s1",
+   "options": [
+    "Cell P",
+    "Cell Q",
+    "Cell R",
+    "Cell S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Metaphase: chromosomes in the <i>middle</i>.",
+    "options": [
+     "Its chromosomes have come apart and are moving to the poles.",
+     "Its chromosomes are still inside the nucleus.",
+     "It already has two nuclei.",
+     "Right: doubled chromosomes stand in single file in the middle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-3",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which order did the cells reach their stages?",
+   "stimulus": "mitosis-stages-s1",
+   "options": [
+    "Q, P, S, R",
+    "Q, S, P, R",
+    "S, Q, P, R",
+    "R, Q, S, P"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask three things: is there an envelope, are the sisters joined, and how many nuclei are there?",
+    "options": [
+     "The sisters separate in P. They must line up first, as in S.",
+     "Right: condense, line up, separate, form two nuclei.",
+     "In Q the envelope is still there. It is gone before the chromosomes line up.",
+     "R has two nuclei. It is at the end, not at the start."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-4",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromosomes does an ordinary body cell of this animal have?",
+   "stimulus": "mitosis-stages-s1",
+   "why": {
+    "correct": "Cell S has 6 doubled chromosomes in its line. Each new cell gets one copy of all 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Cell P holds 12 separate chromosomes for a short time, but they are on their way into two cells."
+     },
+     {
+      "value": 3,
+      "why": "Mitosis does not halve the number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-5",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many separate chromosomes are there in the whole of cell P?",
+   "stimulus": "mitosis-stages-s1",
+   "why": {
+    "correct": "The sisters have separated, so each one now counts as a chromosome: 6 on each side, 12 in all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number moving to one pole. The cell is still one cell."
+     },
+     {
+      "value": 24,
+      "why": "Each V is one chromatid, which now counts as one chromosome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-6",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many minutes passed between the breakup of the envelope and the start of anaphase?",
+   "stimulus": "mitosis-stages-s2",
+   "why": {
+    "correct": "Anaphase starts when the sisters separate, at 82 minutes. $82 - 24 = 58$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      82,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "At 70 minutes the chromosomes were lined up. The sisters had not separated yet."
+     },
+     {
+      "value": 68,
+      "why": "At 92 minutes anaphase was nearly over. Use its start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-7",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the average speed of the chromosomes in anaphase, in µm per minute. Then give the number.",
+   "stimulus": "mitosis-stages-s2",
+   "why": {
+    "correct": "They cover 15 µm in $92 - 82 = 10$ minutes: 1.5 µm per minute."
+   },
+   "setup": {
+    "answer": "15/(92-82)",
+    "mistakes": [
+     {
+      "expr": "15/(92-70)",
+      "why": "At 70 minutes the sisters were still joined. They started to move at 82 minutes."
+     },
+     {
+      "expr": "(92-82)/15",
+      "why": "Speed is distance divided by time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       15,
+       10
+      ]
+     },
+     "prob": false,
+     "unit": "µm/min",
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-8",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The last chromosome reached the middle at 70 minutes. The others had been there for a while, and none had separated. What does this suggest?",
+   "stimulus": "mitosis-stages-s2",
+   "options": [
+    "The cell waits until all chromosomes are in place",
+    "The last chromosome was copied later than the others",
+    "Each chromosome separates when it reaches the middle",
+    "The spindle formed late, after the chromosomes had condensed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One late chromosome holds up the rest. The next topic explains the control behind this.",
+    "options": [
+     "Right: then all the sisters separate together.",
+     "All were copied in S phase, long before.",
+     "Then the early ones would have separated first.",
+     "Chromosomes were moving to the middle before that, and the spindle moves them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-9",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which process does drug H block?",
+   "stimulus": "mitosis-stages-s3",
+   "options": [
+    "Condensing of the chromosomes",
+    "Cytokinesis",
+    "Separation of the sisters",
+    "Copying of the DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two nuclei in one cell mean that mitosis happened without cytokinesis.",
+    "options": [
+     "The cells got through mitosis, so the chromosomes had condensed.",
+     "Right: mitosis was finished, but the cytoplasm did not divide.",
+     "Two nuclei formed, so the sisters did separate.",
+     "Without copies there would not be DNA for two nuclei."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-10",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many chromosomes in all does a cell with drug H have, if it has been through one division?",
+   "stimulus": "mitosis-stages-s3",
+   "why": {
+    "correct": "Each nucleus has a full set of 46: $2 \\times 46 = 92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      46,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is one nucleus. The cell has two."
+     },
+     {
+      "value": 23,
+      "why": "Mitosis does not halve the number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-11",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With drug G the spindle is there. Why do the sisters not get to the poles?",
+   "stimulus": "mitosis-stages-s3",
+   "options": [
+    "The chromosomes have no centromeres",
+    "The two poles of the spindle pull the chromosomes in the same direction",
+    "Microtubules have to shorten to bring chromosomes to the poles",
+    "The cell has not copied its DNA yet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A spindle must be able to grow and to shrink. Blocking either one stops mitosis.",
+    "options": [
+     "The drug acts on microtubules, not on chromosomes.",
+     "The poles sit on opposite sides and pull in opposite directions.",
+     "Right: a spindle that cannot change its length cannot do its job.",
+     "The chromosomes are lined up in the middle, long after S phase."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-12",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each event with its stage.",
+   "why": {
+    "correct": "PMAT: prophase, metaphase, anaphase, telophase."
+   },
+   "specific": {
+    "frame": "The chromosomes condense in ___. They line up in ___. Two nuclei form in ___.",
+    "slots": {
+     "a": {
+      "label": "Condensing",
+      "options": [
+       "prophase",
+       "telophase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In telophase the chromosomes loosen again."
+      }
+     },
+     "b": {
+      "label": "Lining up",
+      "options": [
+       "metaphase",
+       "anaphase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In anaphase the sisters are moving apart."
+      }
+     },
+     "c": {
+      "label": "Two nuclei",
+      "options": [
+       "telophase",
+       "prophase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In prophase the one nucleus is about to come apart."
+      }
+     }
+    },
+    "model": "The chromosomes condense in prophase. They line up in metaphase. Two nuclei form in telophase."
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-13",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a plant cell divide by building a cell plate and not by pinching?",
+   "options": [
+    "It has no spindle to pull it apart",
+    "Its stiff wall cannot be pulled inward",
+    "It has more than one nucleus",
+    "It has too much DNA to divide in two"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Vesicles from the Golgi line up in the middle and fuse into the new membranes and wall.",
+    "options": [
+     "Plant cells do form a spindle. It moves chromosomes and does not pinch the cell.",
+     "Right: the cell builds a new wall from the middle outward.",
+     "A plant cell has one nucleus before it divides.",
+     "The amount of DNA does not decide how the cytoplasm divides."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-14",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A broad bean cell has 12 chromosomes. How many kinetochores does it have in metaphase?",
+   "why": {
+    "correct": "Each sister chromatid has its own kinetochore: $12 \\times 2 = 24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Each chromosome has two sisters, and each sister has a kinetochore, one facing each pole."
+     },
+     {
+      "value": 48,
+      "why": "There are 24 chromatids with one kinetochore each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-15",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A microscope image shows a cell with a line of new membrane forming in the middle, two nuclei, and no centrosomes. Which statements fit? Select all that apply.",
+   "options": [
+    "It is an animal cell in anaphase",
+    "It is a plant cell",
+    "It is dividing its cytoplasm",
+    "It has yet to separate its sister chromatids"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look for what is forming in the middle and for what is missing at the poles.",
+    "options": [
+     "Not a fit: animal cells have centrosomes, and in anaphase there are no nuclei.",
+     "Right: a cell plate and no centrosomes point to a plant.",
+     "Right: the new membrane is the start of the cell plate.",
+     "Not a fit: two nuclei have formed, so that is done."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-16",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one cell both sisters of chromosome 7 get attached to the same pole, and the cell divides anyway. What will the two new cells have? Select all that apply.",
+   "options": [
+    "One has an extra chromosome 7, and the other is missing one",
+    "Both have the usual chromosomes, but one is larger",
+    "Both are missing chromosome 7",
+    "One has twice as many of each chromosome as the other"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The sisters must be pulled from opposite sides. That is why each has its own kinetochore.",
+    "options": [
+     "Right: both copies went the same way.",
+     "Not right: both copies of chromosome 7 are in one cell.",
+     "Not right: the two copies went into one of the cells.",
+     "Not right: the other chromosomes were shared normally."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitosis-stages-17",
+   "unit": "signaling-division",
+   "topic": "mitosis-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In animal cells, why does the nuclear envelope have to break up before the chromosomes can line up?",
+   "options": [
+    "The DNA can be copied after the envelope is gone",
+    "The pieces of the envelope turn into spindle fibers",
+    "The chromosomes need oxygen from the cytosol to condense",
+    "The spindle forms outside and cannot reach them until then"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In some fungi, such as yeast, the spindle forms inside the nucleus, and the envelope stays whole.",
+    "options": [
+     "Copying was finished in S phase, inside a whole nucleus.",
+     "The spindle is made of microtubules, which are protein. The envelope is membrane.",
+     "They condense in prophase, while the envelope is still there.",
+     "Right: once the envelope is gone, microtubules can attach to the kinetochores."
+    ]
+   }
+  }
+ ]
+}

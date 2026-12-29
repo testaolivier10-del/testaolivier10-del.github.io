@@ -5067,6 +5067,67 @@
    ]
   },
   {
+   "id": "oxidative-phosphorylation",
+   "term": "oxidative phosphorylation",
+   "aliases": [],
+   "taughtIn": "electron-transport-chemiosmosis",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "chemiosmosis",
+   "term": "chemiosmosis",
+   "aliases": [
+    "chemiosmotic"
+   ],
+   "taughtIn": "electron-transport-chemiosmosis",
+   "dependsOn": [
+    "oxidative-phosphorylation",
+    "hydrogen-ion"
+   ]
+  },
+  {
+   "id": "proton-motive-force",
+   "term": "proton-motive force",
+   "aliases": [],
+   "taughtIn": "electron-transport-chemiosmosis",
+   "dependsOn": [
+    "chemiosmosis"
+   ]
+  },
+  {
+   "id": "atp-synthase",
+   "term": "ATP synthase",
+   "aliases": [],
+   "taughtIn": "electron-transport-chemiosmosis",
+   "dependsOn": [
+    "chemiosmosis"
+   ]
+  },
+  {
+   "id": "final-electron-acceptor",
+   "term": "final electron acceptor",
+   "aliases": [
+    "terminal electron acceptor"
+   ],
+   "taughtIn": "electron-transport-chemiosmosis",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "uncoupler",
+   "term": "uncoupler",
+   "aliases": [
+    "uncoupling protein"
+   ],
+   "taughtIn": "electron-transport-chemiosmosis",
+   "dependsOn": [
+    "proton-motive-force"
+   ]
+  },
+  {
    "id": "ligand",
    "term": "ligand",
    "aliases": [
@@ -5318,6 +5379,89 @@
    "dependsOn": [
     "sister-chromatid",
     "cell-cycle"
+   ]
+  },
+  {
+   "id": "mitotic-spindle",
+   "term": "mitotic spindle",
+   "aliases": [
+    "spindle",
+    "spindle fibers"
+   ],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "mitosis"
+   ]
+  },
+  {
+   "id": "kinetochore",
+   "term": "kinetochore",
+   "aliases": [],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "centromere",
+    "mitotic-spindle"
+   ]
+  },
+  {
+   "id": "prophase",
+   "term": "prophase",
+   "aliases": [
+    "prometaphase"
+   ],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "mitosis"
+   ]
+  },
+  {
+   "id": "metaphase",
+   "term": "metaphase",
+   "aliases": [
+    "metaphase plate"
+   ],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "mitotic-spindle"
+   ]
+  },
+  {
+   "id": "anaphase",
+   "term": "anaphase",
+   "aliases": [],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "sister-chromatid"
+   ]
+  },
+  {
+   "id": "telophase",
+   "term": "telophase",
+   "aliases": [],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "mitosis"
+   ]
+  },
+  {
+   "id": "cytokinesis",
+   "term": "cytokinesis",
+   "aliases": [
+    "cleavage furrow",
+    "cell plate"
+   ],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "mitosis"
+   ]
+  },
+  {
+   "id": "animal-spindle-pole",
+   "term": "centrosome (pole of the spindle)",
+   "aliases": [],
+   "taughtIn": "mitosis-stages",
+   "dependsOn": [
+    "mitotic-spindle"
    ]
   },
   {
@@ -5891,6 +6035,75 @@
    ],
    "taughtIn": "pedigrees-genetic-disorders",
    "dependsOn": []
+  },
+  {
+   "id": "chromosome-theory",
+   "term": "chromosome theory of inheritance",
+   "aliases": [],
+   "taughtIn": "sex-linked-traits",
+   "dependsOn": [
+    "homologous-chromosomes",
+    "law-of-segregation"
+   ]
+  },
+  {
+   "id": "sex-chromosome",
+   "term": "sex chromosome",
+   "aliases": [
+    "X chromosome",
+    "Y chromosome"
+   ],
+   "taughtIn": "sex-linked-traits",
+   "dependsOn": [
+    "autosome"
+   ]
+  },
+  {
+   "id": "x-linked",
+   "term": "X-linked",
+   "aliases": [
+    "sex-linked",
+    "X-linked recessive"
+   ],
+   "taughtIn": "sex-linked-traits",
+   "dependsOn": [
+    "sex-chromosome",
+    "dominant-recessive"
+   ]
+  },
+  {
+   "id": "hemizygous",
+   "term": "hemizygous",
+   "aliases": [],
+   "taughtIn": "sex-linked-traits",
+   "dependsOn": [
+    "x-linked"
+   ]
+  },
+  {
+   "id": "wild-type",
+   "term": "wild type",
+   "aliases": [
+    "wild-type"
+   ],
+   "taughtIn": "sex-linked-traits",
+   "dependsOn": [
+    "phenotype",
+    "allele"
+   ]
+  },
+  {
+   "id": "x-inactivation",
+   "term": "X inactivation",
+   "aliases": [
+    "X-inactivation",
+    "Barr body",
+    "Barr bodies"
+   ],
+   "taughtIn": "sex-linked-traits",
+   "dependsOn": [
+    "sex-chromosome"
+   ]
   }
  ],
  "circularDependencies": []
