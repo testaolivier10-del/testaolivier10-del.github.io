@@ -1,0 +1,59 @@
+<p>In the 1970s researchers wanted to wake up all the B cells in a dish at once. They did not have an antigen that fits all of them. So they used antibodies against the receptor itself. Whole two-armed antibodies worked, at least in part. When they were cut into single arms, they still stuck to the receptor, and nothing happened. That small difference holds the main idea of this topic.</p>
+
+<h2>The receptor and its reporters</h2>
+<p>The B cell receptor is an antibody that sits in the membrane, IgM or IgD on a naive cell. It is good at recognizing and bad at reporting. The part inside the cell is only three amino acids long.</p>
+<p>Two partner proteins, <b>Igα and Igβ</b> (CD79a and CD79b), sit next to it. They have long tails with sites where phosphate can be added. The T cell receptor works the same way: it recognizes, and CD3 and the zeta chains report.</p>
+
+<h2>Step by step to the nucleus</h2>
+<ol>
+<li><b>Clustering.</b> An antigen with several epitopes, or one that sits on a surface, holds several receptors at once. This is <b>receptor cross-linking</b>.</li>
+<li><b>First phosphate.</b> The enzyme <b>Lyn</b> waits at the inner side of the membrane. It adds phosphate groups to Igα and Igβ.</li>
+<li><b>Docking.</b> The enzyme <b>Syk</b> binds to these phosphate groups and becomes active.</li>
+<li><b>Messengers.</b> Syk, together with BTK, switches on phospholipase C. This enzyme cuts a lipid of the membrane into two messengers. One of them releases calcium.</li>
+<li><b>Genes.</b> NF-κB and other gene switches enter the nucleus. The cell grows and gets ready to divide.</li>
+</ol>
+<figure id="fig-route" data-fig="b-cell-receptor-signaling-route"><figcaption>Not to scale, and simplified. Several helper proteins that hold the enzymes together are left out.</figcaption></figure>
+<p>How a small protein with one epitope does this is still being worked out. In a lymph node B cells mostly meet antigen on the surface of other cells. Fixed there, even single epitopes stand side by side and can gather receptors.</p>
+<table class="compare">
+<thead><tr><th></th><th>B cell</th><th>T cell</th></tr></thead>
+<tbody>
+<tr><th>Recognizes</th><td>antigen in its natural shape</td><td>peptide on MHC</td></tr>
+<tr><th>Reports through</th><td>Igα, Igβ</td><td>CD3 chains, zeta chains</td></tr>
+<tr><th>First enzyme</th><td>Lyn (and relatives)</td><td>Lck</td></tr>
+<tr><th>Docking enzyme</th><td>Syk</td><td>ZAP-70</td></tr>
+<tr><th>Coreceptor</th><td>CD21 with CD19, binds C3d</td><td>CD4 or CD8, binds MHC</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: which line lacks what?</b> Two B cell lines fail to raise calcium when their receptors are cross-linked. Line P has phosphate on Igα and Igβ and active Syk. Line Q has phosphate on Igα and Igβ and no active Syk. A drug that empties the calcium stores works in both. Where is each fault?</p>
+<p><b>1. Check the end first.</b> The drug works, so calcium is there. The fault lies in the signal.</p>
+<p><b>2. Line Q:</b> the first step works and the second does not. Suspect Syk.</p>
+<p><b>3. Line P:</b> the second step works as well. The fault comes later: BTK or phospholipase C.</p>
+<p><b>4. Rule:</b> the broken part lies between the last step that works and the first that fails.</p>
+</div>
+
+<h2>A louder signal: the coreceptor</h2>
+<p>From the topic What complement does you know that C3d stays on a microbe after complement has marked it. B cells hold C3d with CD21. CD21 stands in the membrane together with CD19 and CD81. The three form the <b>B cell coreceptor complex</b>.</p>
+<p>When an antigen carries C3d, the receptor holds the antigen and CD21 holds the C3d. CD19 is pulled next to the receptor and gets phosphate too. The signal grows, and far less antigen is enough. It is a sensible rule: something that complement has marked is more likely to be a microbe.</p>
+<div class="worked">
+<p><b>Worked problem: what does C3d save?</b> A B cell starts to divide when 900 of its receptors are clustered. With C3d on the antigen, 60 are enough. The number of clustered receptors rises in step with the dose, and 1 µg of antigen clusters 150 receptors. Which dose is needed in each case?</p>
+<p><b>1. Without C3d:</b> $\frac{900}{150} = 6$ µg.</p>
+<p><b>2. With C3d:</b> $\frac{60}{150} = 0.4$ µg.</p>
+<p><b>3. Compare:</b> $\frac{6}{0.4} = 15$ times less antigen. Early in an infection, when microbes are few, this can decide whether a B cell responds at all.</p>
+</div>
+
+<h2>A softer signal: the brake</h2>
+<p>B cells also carry an Fc receptor that slows them down, FcγRIIB. Late in a response much IgG is around, and it covers the antigen. Then the antigen links the B cell receptor to this Fc receptor. The brake removes phosphate and lipid signals, and the cell calms down. So IgG limits the making of more antibody against the same antigen.</p>
+
+<h2>More than a signal</h2>
+<p>The receptor also works as a hook. The B cell pulls in what the hook holds, cuts up the protein and shows its peptides on MHC class II. It makes more MHC and more B7. More CCR7 leads it to the edge of the follicle, next to the T cells. All of this prepares a meeting, which is the next topic.</p>
+<p>A weak signal is of use too. A resting B cell needs a low, steady signal from its receptor to stay alive. If the receptor is removed from a mature mouse B cell, the cell dies within days.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that binding is enough.</b> One-armed fragments bind and do not wake the cell.</li>
+<li><b>Mixing up Igα and IgA.</b> Igα is a partner of the receptor. IgA is a class of antibody.</li>
+<li><b>Swapping Syk and ZAP-70.</b> Syk belongs to B cells, ZAP-70 to T cells.</li>
+<li><b>Taking CD21 for the antigen receptor.</b> It holds C3d, whatever the antigen is.</li>
+<li><b>Expecting plasma cells at once.</b> This signal is the first of several steps.</li>
+</ul>

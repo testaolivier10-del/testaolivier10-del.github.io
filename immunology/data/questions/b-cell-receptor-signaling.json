@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "b-cell-receptor-signaling-s1": {
+   "kind": "quantitative",
+   "title": "One arm, two arms, and a stem",
+   "text": "Resting mouse B cells carry a dye that glows when calcium enters the cytoplasm. The lab adds antibodies that bind the IgM of the B cells themselves. They stand in for antigen. The highest calcium level is noted.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium in B cells (invented data for practice)",
+    "cols": [
+     "Added",
+     "Highest calcium (nM)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "100"
+     ],
+     [
+      "one-armed fragment (Fab)",
+      "104"
+     ],
+     [
+      "two-armed fragment without a stem",
+      "620"
+     ],
+     [
+      "whole IgG, two arms and a stem",
+      "270"
+     ],
+     [
+      "whole IgG, with the Fc receptor of the B cell blocked",
+      "610"
+     ]
+    ]
+   }
+  },
+  "b-cell-receptor-signaling-s2": {
+   "kind": "quantitative",
+   "title": "Where does the message stop?",
+   "text": "Four B cell lines get the same antigen, which pulls receptors together. The lab checks each step. A plus sign means that the step takes place.",
+   "invented": true,
+   "table": {
+    "caption": "Steps of the signal in four B cell lines (invented data for practice)",
+    "cols": [
+     "Line",
+     "Phosphate on Igα/Igβ",
+     "Active Syk",
+     "Active BTK",
+     "Calcium rises",
+     "Calcium rises when a drug opens calcium stores"
+    ],
+    "rows": [
+     [
+      "1",
+      "+",
+      "+",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "2",
+      "−",
+      "−",
+      "−",
+      "−",
+      "+"
+     ],
+     [
+      "3",
+      "+",
+      "−",
+      "−",
+      "−",
+      "+"
+     ],
+     [
+      "4",
+      "+",
+      "+",
+      "−",
+      "weakly",
+      "+"
+     ]
+    ]
+   }
+  },
+  "b-cell-receptor-signaling-s3": {
+   "kind": "quantitative",
+   "title": "How little is enough?",
+   "text": "Mice get protein W, plain or with C3d attached. The lab finds the dose that gives half of the highest antibody level.",
+   "invented": true,
+   "table": {
+    "caption": "Dose of protein W needed (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Protein W given",
+     "Dose for half of the highest level (µg)"
+    ],
+    "rows": [
+     [
+      "ordinary",
+      "plain",
+      "40"
+     ],
+     [
+      "ordinary",
+      "with C3d",
+      "0.08"
+     ],
+     [
+      "without CD21",
+      "plain",
+      "60"
+     ],
+     [
+      "without CD21",
+      "with C3d",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-b-cell-receptor-signaling-1",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of the one-armed and the two-armed fragment show?",
+   "stimulus": "b-cell-receptor-signaling-s1",
+   "options": [
+    "Receptors let calcium in through a pore of their own",
+    "Receptors must be pulled together",
+    "Receptors respond to the stem of an antibody",
+    "Receptors need to be covered by a protein that binds well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Binding alone is not the signal here. Pulling receptors together is.",
+    "options": [
+     "Then binding with one arm might do as well. The receptor has no pore.",
+     "Right: both fragments bind, but one with two arms can hold two receptors at once.",
+     "Neither fragment has a stem, and yet they differ.",
+     "The one-armed fragment covers them too, and calcium stays at 104."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-2",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times above rest does calcium rise with the two-armed fragment?",
+   "stimulus": "b-cell-receptor-signaling-s1",
+   "why": {
+    "correct": "$\\frac{620}{100} = 6.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      620,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 520,
+      "why": "That is the rise in nM. The question asks how many times the resting level."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        620,
+        270
+       ]
+      },
+      "why": "You divided by the value for whole IgG. Compare with cells that got nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-3",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Whole IgG has two arms as well. Why is its effect weaker?",
+   "stimulus": "b-cell-receptor-signaling-s1",
+   "options": [
+    "It is too large to reach the surface of a B cell",
+    "Its arms bind just one receptor, as a Fab does",
+    "Its stem keeps the two arms from binding IgM on the cell surface",
+    "Its stem also engages an Fc receptor that holds the B cell back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This brake makes sense. IgG on an antigen tells the B cell that enough antibody has been made already.",
+    "options": [
+     "Then blocking the Fc receptor would not help.",
+     "A Fab gives 104. Whole IgG gives far more than that.",
+     "With the Fc receptor blocked, whole IgG gives 610. So the arms bind well.",
+     "Right: when this receptor is blocked, whole IgG works as well as the two-armed fragment."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-4",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "B cells from a mouse without Syk are given the two-armed fragment. Which value do you expect?",
+   "stimulus": "b-cell-receptor-signaling-s1",
+   "options": [
+    "About 620 nM, because the fragment still binds",
+    "About 270 nM, because half of the signal is lost",
+    "Over 620 nM, because Syk holds the signal back",
+    "About 100 nM, because the signal ends early"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A chain ends at its missing link.",
+    "options": [
+     "Binding is step one. Without Syk nothing passes it on.",
+     "That value comes from a brake. Here a needed link is missing.",
+     "Syk passes the signal on. It is no brake.",
+     "Right: the receptors are pulled together, but the next enzyme is missing."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-5",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which protein is most likely missing in line 3?",
+   "stimulus": "b-cell-receptor-signaling-s2",
+   "options": [
+    "Syk, which docks on phosphate",
+    "Lyn, which adds the first phosphate",
+    "BTK, which works just before phospholipase C",
+    "Igβ, which has a long tail"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the first minus sign in a row. The later ones follow from it.",
+    "options": [
+     "Right: the tails carry phosphate, but the enzyme that docks there is not at work.",
+     "Lyn puts phosphate on the tails, and that has happened.",
+     "BTK is inactive here, but the first failed step comes before it.",
+     "Phosphate is found on Igα/Igβ, so the pair is present."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-6",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which faults could explain line 2? Select all that apply.",
+   "stimulus": "b-cell-receptor-signaling-s2",
+   "options": [
+    "Empty calcium stores",
+    "No working Lyn or related enzyme",
+    "Igα and Igβ whose tails lack the sites for phosphate",
+    "No working phospholipase C"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The first step fails, so the fault lies in the tails or in the enzyme that acts on them.",
+    "options": [
+     "The drug raises calcium in line 2, so the stores are full.",
+     "Then nothing puts phosphate on the tails, and all later steps fail.",
+     "Then the first step cannot take place even with Lyn.",
+     "This enzyme acts late. The first steps would still be seen."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-7",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why was the last column measured?",
+   "stimulus": "b-cell-receptor-signaling-s2",
+   "options": [
+    "To show that the drug takes the place of an antigen in the body",
+    "To show that calcium comes before Syk in the chain",
+    "To show that each line has the same number of receptors",
+    "To show that the cells can raise calcium at all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a control. Without it, a dead cell and a cell with a broken signal would look alike.",
+    "options": [
+     "It is a test tool. It does not bind the receptor.",
+     "The drug works without Syk, so this order is not shown.",
+     "The drug does not act on receptors.",
+     "Right: the drug skips the receptor. A cell that answers it has a working calcium system."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-8",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drugs that block BTK are used against some cancers of B cells. Which line does a treated B cell resemble most?",
+   "stimulus": "b-cell-receptor-signaling-s2",
+   "options": [
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many of these cancer cells depend on receptor signals to stay alive, so blocking BTK can starve them of it.",
+    "options": [
+     "There the very first step fails. The drug acts later.",
+     "There Syk fails. The drug leaves Syk alone.",
+     "Right: the first steps go on, and calcium rises poorly.",
+     "In line 1 each step works, BTK included."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-9",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does C3d lower the dose that ordinary mice need?",
+   "stimulus": "b-cell-receptor-signaling-s3",
+   "why": {
+    "correct": "$\\frac{40}{0.08} = 500$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      40,
+      0.08
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        50,
+        0.08
+       ]
+      },
+      "why": "You compared with mice without CD21. Stay with ordinary mice."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.08
+       ]
+      },
+      "why": "You multiplied the two doses. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-10",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the mice without CD21 show?",
+   "stimulus": "b-cell-receptor-signaling-s3",
+   "options": [
+    "C3d works by keeping protein W in the blood for longer",
+    "CD21 is needed for any answer to protein W",
+    "CD21 is a brake on B cells",
+    "C3d works through CD21"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "CD21 holds C3d while the receptor holds the protein. Both sit on the same antigen, so CD19 comes next to the receptor.",
+    "options": [
+     "That would help mice without CD21 as well.",
+     "They do respond to plain protein, at a similar dose.",
+     "Then mice without it would need less protein.",
+     "Right: without CD21, C3d hardly changes the dose."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-11",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an infection, what does C3d on a protein tell the B cell?",
+   "stimulus": "b-cell-receptor-signaling-s3",
+   "options": [
+    "T cells have already recognized a peptide of it",
+    "Enough IgG has been made against it",
+    "The protein belongs to the body itself",
+    "Innate immunity has marked this as foreign"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The receptor says what it is. C3d says that it looks dangerous.",
+    "options": [
+     "C3d comes from complement and says nothing about T cells.",
+     "That message comes through the Fc receptor, and it slows the B cell.",
+     "Body cells carry proteins that keep C3b from piling up.",
+     "Right: complement puts C3b on microbes, and C3b is trimmed to C3d."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-12",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does membrane IgM need Igα and Igβ?",
+   "options": [
+    "Its own arms bind antigen too weakly without them",
+    "They fix the light chains to the heavy chains",
+    "They cut the antigen into peptides for MHC class II",
+    "Its own tail in the cell is too short to signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One part recognizes, another part reports. T cells split the work in the same way, with CD3 and the zeta chains.",
+    "options": [
+     "They do not touch the antigen. They work on the inner side.",
+     "Disulfide bonds in the antibody itself do that.",
+     "Enzymes in vesicles do that.",
+     "Right: the tail of IgM has three amino acids. Igα and Igβ have long tails."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-13",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Antibody levels against a microbe are already high, and IgG covers most of its antigen. What happens in a naive B cell that now binds this antigen? Select all that apply.",
+   "options": [
+    "The receptor changes its light chain",
+    "The Fc receptor on the B cell weakens the signal",
+    "CD21 weakens the signal",
+    "Igα releases the antibody into the blood"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "More antibody would be wasted, so the system slows itself down.",
+    "options": [
+     "That happens in the marrow, in immature cells that bind self.",
+     "The antigen links the B cell receptor to the Fc receptor through the IgG.",
+     "CD21 strengthens it when C3d is present.",
+     "Igα is part of the signal. It does not release anything."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-14",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small free protein has one copy of its epitope. The same protein is then fixed in many copies on a plastic bead. What do you expect of B cells that fit it?",
+   "options": [
+    "Both wake them equally, since the epitope is the same",
+    "The free protein wakes them better, since it moves faster",
+    "Neither wakes them, since the protein is not a peptide on MHC",
+    "The beads wake them far better than the free protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Viruses and bacteria are beads of this kind: their surfaces repeat the same proteins.",
+    "options": [
+     "The epitope is the same, but the number of receptors held together differs.",
+     "Speed does not gather receptors. One free copy holds one receptor.",
+     "That is the need of T cells. B cells bind whole proteins.",
+     "Right: many copies side by side pull many receptors together."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-15",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of the B cell signal in order.",
+   "options": [
+    "Antigen pulls several receptors together",
+    "Lyn puts phosphate on Igα and Igβ",
+    "Syk docks on the phosphate and becomes active",
+    "Phospholipase C cuts a membrane lipid",
+    "Calcium rises and gene switches enter the nucleus"
+   ],
+   "why": {
+    "correct": "From the outside in: cluster, phosphate, docking, messengers, genes."
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-16",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the first steps in B cells and T cells.",
+   "why": {
+    "correct": "The plan is the same, and the parts differ."
+   },
+   "specific": {
+    "frame": "A T cell uses Lck, and a B cell mostly uses ___. A T cell uses ZAP-70, and a B cell uses ___. The coreceptor of a T cell binds MHC, and that of a B cell binds ___.",
+    "slots": {
+     "a": {
+      "label": "First enzyme",
+      "options": [
+       "Lyn",
+       "CD21",
+       "Igα"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD21 is a receptor for C3d, not an enzyme.",
+       "2": "Igα is the protein that receives the phosphate."
+      }
+     },
+     "b": {
+      "label": "Second enzyme",
+      "options": [
+       "Syk",
+       "BTK",
+       "CD19"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "BTK comes one step later.",
+       "2": "CD19 is a membrane protein that makes the signal stronger."
+      }
+     },
+     "c": {
+      "label": "Target",
+      "options": [
+       "C3d on the antigen",
+       "MHC class II on the antigen",
+       "the light chain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antigen in its natural form has no MHC.",
+       "2": "That is part of the receptor itself."
+      }
+     }
+    },
+    "model": "Lyn, Syk, and C3d on the antigen."
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-17",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An activated B cell gets ready to meet a helper T cell. Which changes help with that? Select all that apply.",
+   "options": [
+    "It takes in its antigen and shows peptides on MHC class II",
+    "It stops making B7 molecules",
+    "It joins new V, D and J segments",
+    "It makes more CCR7 and moves to the edge of the follicle",
+    "It releases its MHC class II into the blood"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The signal does more than wake the cell. It prepares a meeting.",
+    "options": [
+     "The T cell can recognize only a peptide on MHC class II.",
+     "It makes more of them. They give the T cell its second signal.",
+     "RAG is off in a mature B cell. The receptor is kept.",
+     "Helper T cells are found next door, in the T cell zone.",
+     "MHC has to stay on the surface to show the peptide."
+    ]
+   }
+  },
+  {
+   "id": "imm-b-cell-receptor-signaling-18",
+   "unit": "b-cell-responses",
+   "topic": "b-cell-receptor-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A B cell carries 120,000 receptors. An antigen pulls 1.5% of them into clusters of six. How many clusters form?",
+   "why": {
+    "correct": "$120{,}000 \\times 0.015 = 1{,}800$ receptors, and $\\frac{1{,}800}{6} = 300$ clusters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120000,
+        0.015
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1800,
+      "why": "That is the number of receptors. Divide by six for the clusters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        120000,
+        6
+       ]
+      },
+      "why": "You used all receptors. Only 1.5% are pulled into clusters."
+     }
+    ]
+   }
+  }
+ ]
+}
