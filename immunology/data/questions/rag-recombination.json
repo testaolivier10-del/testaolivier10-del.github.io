@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "rag-recombination-s1": {
+   "kind": "quantitative",
+   "title": "Testing the signals",
+   "text": "A lab builds small DNA circles that each carry two recombination signals and puts them into cells. The signals differ in the length of their spacers, given in base pairs (bp). After two days the lab counts the circles that have been joined.",
+   "invented": true,
+   "table": {
+    "caption": "Joining of test circles (invented data for practice)",
+    "cols": [
+     "Spacers in the pair",
+     "Change to one signal",
+     "Cells make RAG?",
+     "Circles joined (%)"
+    ],
+    "rows": [
+     [
+      "12 bp with 23 bp",
+      "none",
+      "yes",
+      "8.4"
+     ],
+     [
+      "12 bp with 12 bp",
+      "none",
+      "yes",
+      "0.1"
+     ],
+     [
+      "23 bp with 23 bp",
+      "none",
+      "yes",
+      "0.1"
+     ],
+     [
+      "12 bp with 23 bp",
+      "block of 7 scrambled",
+      "yes",
+      "0.0"
+     ],
+     [
+      "12 bp with 23 bp",
+      "block of 9 scrambled",
+      "yes",
+      "0.6"
+     ],
+     [
+      "12 bp with 23 bp",
+      "none",
+      "no",
+      "0.0"
+     ]
+    ]
+   }
+  },
+  "rag-recombination-s2": {
+   "kind": "quantitative",
+   "title": "What broken DNA looks like in four cell lines",
+   "text": "Developing B cells lacking one protein each are studied. The lab looks for broken DNA at the light chain locus, for finished V to J joints, and for survival after a dose of X-rays, which break DNA anywhere.",
+   "invented": true,
+   "table": {
+    "caption": "Four cell lines (invented data for practice)",
+    "cols": [
+     "Missing protein",
+     "Broken ends found",
+     "VJ joints",
+     "Alive after X-rays (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "very few",
+      "many",
+      "54"
+     ],
+     [
+      "RAG1",
+      "none",
+      "none",
+      "55"
+     ],
+     [
+      "Artemis",
+      "many, closed as hairpins",
+      "almost none",
+      "19"
+     ],
+     [
+      "DNA ligase IV",
+      "many, open",
+      "almost none",
+      "6"
+     ]
+    ]
+   }
+  },
+  "rag-recombination-s3": {
+   "kind": "quantitative",
+   "title": "Circles as a clock",
+   "text": "When a T cell gene is joined, the DNA that was cut out closes into a small circle. A circle is not copied when the cell divides. It goes to one daughter. A lab starts with 2,000 newly made T cells that hold one circle each and lets them grow. No cell dies.",
+   "invented": true,
+   "table": {
+    "caption": "Cells and circles in one dish (invented data for practice)",
+    "cols": [
+     "Day",
+     "Cells",
+     "Circles in the whole dish"
+    ],
+    "rows": [
+     [
+      "0",
+      "2,000",
+      "2,000"
+     ],
+     [
+      "2",
+      "16,000",
+      "2,000"
+     ],
+     [
+      "5",
+      "128,000",
+      "2,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-rag-recombination-1",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the RAG recombinase do?",
+   "options": [
+    "It cuts introns out of the antibody message",
+    "It cuts DNA beside two gene segments",
+    "It copies V, D and J segments into RNA",
+    "It seals the broken DNA ends of the segments"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "RAG makes the cut. General DNA repair makes the joint.",
+    "options": [
+     "Splicing removes introns, and a different machine does it.",
+     "Right: RAG binds a pair of signals and makes the breaks. Repair proteins then join the ends.",
+     "RNA polymerase makes RNA. RAG works on the DNA.",
+     "Sealing is the work of DNA ligase IV, part of the repair pathway."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-2",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which three rows, compared with one another, show the 12/23 rule?",
+   "stimulus": "rag-recombination-s1",
+   "options": [
+    "The three with unchanged signals and RAG",
+    "The three with one 12 bp and one 23 bp spacer and RAG",
+    "The two with a scrambled block and the one without RAG",
+    "The three in which at most 0.1% were joined"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change one thing, the spacer pair, and keep everything else the same.",
+    "options": [
+     "Right: only the spacer pair differs among them, and joining is common in just one.",
+     "These share the same spacers. They test the blocks of 7 and 9.",
+     "None of these compares one spacer pair with another.",
+     "That is four rows, not three, and they differ in several ways."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-3",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Scrambling the block of 9 lowers joining by how many times?",
+   "stimulus": "rag-recombination-s1",
+   "why": {
+    "correct": "$\\frac{8.4}{0.6} = 14$ times lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      8.4,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.4,
+        0.6
+       ]
+      },
+      "why": "That is the difference in percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-4",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two scrambled rows say about the blocks of 7 and 9?",
+   "stimulus": "rag-recombination-s1",
+   "options": [
+    "The blocks matter less than the repair proteins do",
+    "The block of 9 is where the DNA is cut",
+    "Either block can do the work of the other one",
+    "Both matter, and the block of 7 matters more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The block of 7 touches the gene segment and marks where RAG cuts.",
+    "options": [
+     "Repair proteins were the same in each row. The change in the blocks alone removed most joining.",
+     "A little joining remains without it, so it cannot be the cut site. RAG cuts at the edge of the block of 7.",
+     "Then scrambling just one would have had little effect.",
+     "Right: without the block of 7 nothing was joined, and without the block of 9 a little joining was left."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-5",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new circle has a 23 bp spacer on one side and a 24 bp spacer on the other. What do you predict?",
+   "stimulus": "rag-recombination-s1",
+   "options": [
+    "About as much joining as with 12 bp and 23 bp",
+    "Twice as much joining as with 12 bp and 23 bp",
+    "About as little as with two 23 bp spacers",
+    "No joining, because RAG cuts 24 bp spacers apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "About one turn of the DNA helix with about two turns: that is the pair RAG accepts.",
+    "options": [
+     "The rule is one short and one long spacer. This pair has no short one.",
+     "Longer DNA between the blocks does not add joining. The pairing of short with long matters.",
+     "Right: RAG needs one short and one long spacer. This pair holds two long ones.",
+     "RAG does not cut in the spacer. The pair fails because both are long."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-6",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for Artemis suggest about its job?",
+   "stimulus": "rag-recombination-s2",
+   "options": [
+    "It makes the first cut beside the signal",
+    "It seals the two strands at the finished joint",
+    "It opens hairpins before the ends are joined",
+    "It brings the V and J segments to the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A missing step leaves the product of the step before it. Hairpins pile up, so opening them is the missing step.",
+    "options": [
+     "Breaks are present without Artemis, so something else makes them.",
+     "If sealing were its job, the unjoined ends would be open, as they are without ligase IV.",
+     "Right: without it the breaks are made, and the ends stay closed as hairpins.",
+     "The segments are part of a chromosome. They are in the nucleus already."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-7",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the cells without RAG1 survive X-rays as well as complete cells do?",
+   "stimulus": "rag-recombination-s2",
+   "options": [
+    "RAG is not needed to repair broken DNA",
+    "The cells without RAG1 stopped dividing early",
+    "X-rays act on cells with hairpin ends",
+    "RAG1 shields the chromosomes from X-rays"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "RAG is special to lymphocytes. The joining proteins serve every cell.",
+    "options": [
+     "Right: the repair proteins are intact, so X-ray damage is mended as usual.",
+     "Nothing in the table shows this, and the simplest reading is that repair works.",
+     "X-rays break DNA in any cell. Cells without RAG1 have no hairpins and still take damage.",
+     "Then losing it would lower survival. Survival did not change."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-8",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the X-ray survival of complete cells remains when ligase IV is missing?",
+   "stimulus": "rag-recombination-s2",
+   "why": {
+    "correct": "$\\frac{6}{54} = 0.11$, about one ninth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      54
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        54,
+        6
+       ]
+      },
+      "why": "That is upside down. The question asks what part remains, so it is below 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-9",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child inherits two broken copies of the RAG1 gene. Judging by the table and by what RAG does, what do you expect? Select all that apply.",
+   "stimulus": "rag-recombination-s2",
+   "options": [
+    "Extra sensitivity to X-rays in skin cells",
+    "Hardly any B cells or T cells",
+    "Natural killer cells in the usual range",
+    "Antibodies of IgM but no other class"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "This is one form of severe combined immunodeficiency, SCID. It is treated with a stem cell transplant.",
+    "options": [
+     "Skin cells do not use RAG, and repair without RAG1 was normal in the table.",
+     "Both need rearranged receptor genes to develop.",
+     "They do not rearrange receptor genes, so they do not need RAG.",
+     "Without a joined heavy chain gene no antibody of any class can be made."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-10",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many circles are there per 100 cells on day 5? Give one decimal place or more.",
+   "stimulus": "rag-recombination-s3",
+   "why": {
+    "correct": "$\\frac{2000}{128000} \\times 100 = 1.56$ circles per 100 cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2000,
+      128000
+     ]
+    },
+    "prob": false,
+    "tol": 0.07,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That was true on day 0. The cells have multiplied since then, and the circles have not."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        128000,
+        2000
+       ]
+      },
+      "why": "That is the number of cells for each circle, 64. Turn it over for circles per cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-11",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many rounds of division happened between day 0 and day 5?",
+   "stimulus": "rag-recombination-s3",
+   "why": {
+    "correct": "The cells rose $\\frac{128000}{2000} = 64$ times, and $64 = 2^6$, so 6 rounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "divisionsNeeded",
+     "args": [
+      2000,
+      128000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is the fold increase. Count the doublings that give 64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-12",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The joined V(D)J gene is part of a chromosome. If each starting cell had one, how many copies are in the dish on day 5?",
+   "stimulus": "rag-recombination-s3",
+   "why": {
+    "correct": "A chromosome is copied at each division, so each of the 128,000 cells has the joined gene."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      64
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "That is the number of circles. The joined gene is in the chromosome and is copied each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-13",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood T cells of a healthy adult hold far fewer circles per cell than those of a newborn. What is the best explanation?",
+   "stimulus": "rag-recombination-s3",
+   "options": [
+    "Adult T cells use RAG more than newborn T cells do",
+    "More adult cells come from division in the body",
+    "Adult T cells have put the circles back into genes",
+    "Newborn T cells join their segments without RAG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many circles mean many newly made T cells.",
+    "options": [
+     "Mature T cells in the blood have stopped using RAG.",
+     "Right: division thins the circles, while new cells from the thymus bring fresh ones.",
+     "Circles are not returned to the chromosome in this way. They thin out as cells divide.",
+     "RAG is needed at any age."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-14",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newborn screening test finds almost no T cell circles in a drop of dried blood. What does that point to?",
+   "options": [
+    "The baby is making very few new T cells",
+    "The mother passed her T cells to the baby",
+    "The baby has T cells that divide very slowly",
+    "The baby has already met many infections"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "All 50 US states had added this test to newborn screening by the end of 2018.",
+    "options": [
+     "Right: few circles mean little gene joining in the thymus, as in SCID. More tests follow.",
+     "Newborn screening looks for the baby's own new T cells, and these are missing.",
+     "Slow division would keep the circles, not remove them.",
+     "Infection could make T cells divide, but newborns normally have many circles. A near zero count points to a lack of new T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-15",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a human heavy chain locus, V and J segments have signals with 23 bp spacers, and each D segment has a 12 bp signal on both sides. Which joints does the 12/23 rule allow? Select all that apply.",
+   "options": [
+    "V to D",
+    "D to D",
+    "V to J",
+    "D to J"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The layout of the signals makes sure that a heavy chain gene gets a D segment.",
+    "options": [
+     "A 23 bp signal meets a 12 bp signal.",
+     "Both signals have 12 bp spacers.",
+     "Both signals have 23 bp spacers, so a heavy chain cannot skip its D.",
+     "A 12 bp signal meets a 23 bp signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-16",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two kinds of joint that RAG and repair leave behind. Which statement is true of the <b>signal</b> joint? Select all that apply.",
+   "options": [
+    "It is exact, with no bases added or lost as a rule",
+    "Its sequence differs from cell to cell at the seam",
+    "It is copied each time that the T cell divides",
+    "It ends up inside the finished receptor gene"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Signals meet signals, and segments meet segments. The seam that matters for the receptor is the ragged one.",
+    "options": [
+     "The two blocks of 7 are joined end to end.",
+     "That is the coding joint, where bases are trimmed and added.",
+     "A signal joint on a circle is not copied. That is why circles thin out.",
+     "That is the coding joint, which connects the segments."
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-17",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many base pairs long is a whole recombination signal with the longer spacer?",
+   "why": {
+    "correct": "Add the three parts: $7 + 23 + 9 = 39$ base pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      23,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the spacer alone. Add the blocks of 7 and 9 on either side."
+     },
+     {
+      "value": 28,
+      "why": "That is the signal with the 12 bp spacer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-rag-recombination-18",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "rag-recombination",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of one V to J joint in order.",
+   "why": {
+    "correct": "Cut, open, trim or add, seal."
+   },
+   "specific": {
+    "frame": "RAG binds two signals and cuts the DNA, leaving ___ on the coding ends. ___ opens them, and ___ seals the joint.",
+    "slots": {
+     "a": {
+      "label": "Coding ends",
+      "options": [
+       "closed hairpins",
+       "single strands of RNA",
+       "exact signal joints"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cut is in DNA, and no RNA is made.",
+       "2": "Signal ends join to each other. The coding ends are the ones beside the segments."
+      }
+     },
+     "b": {
+      "label": "Opener",
+      "options": [
+       "Artemis",
+       "RAG",
+       "TdT"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "RAG makes the break. The hairpin is opened by a repair protein.",
+       "2": "TdT adds bases to ends that are already open."
+      }
+     },
+     "c": {
+      "label": "Sealer",
+      "options": [
+       "DNA ligase IV",
+       "RNA polymerase",
+       "Ku"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It makes RNA from a DNA template.",
+       "2": "Ku grips the broken ends early. It does not seal them."
+      }
+     }
+    },
+    "model": "RAG leaves closed hairpins on the coding ends. Artemis opens them, and DNA ligase IV seals the joint."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "rag-recombination",
+ "hook": "A broken chromosome is one of the most dangerous things that can happen to a cell. Yet each developing B cell and T cell breaks its own chromosomes on purpose, several times. What keeps the scissors in the right place?",
+ "prereq": [
+  {
+   "q": "What happens to the DNA between a V and a J when they are joined?",
+   "options": [
+    "It is usually cut out",
+    "It is copied twice",
+    "It becomes the constant region"
+   ],
+   "correct": 0,
+   "why": "The stretch between the joined segments leaves the chromosome.",
+   "review": "vdj-gene-segments"
+  },
+  {
+   "q": "In which cells are V, D and J segments joined?",
+   "options": [
+    "Developing B cells and T cells",
+    "Neutrophils and macrophages",
+    "Cells of any tissue"
+   ],
+   "correct": 0,
+   "why": "Only lymphocytes build antigen receptors in this way.",
+   "review": "vdj-gene-segments"
+  }
+ ],
+ "figure": {
+  "figure": "rag-recombination-steps",
+  "caption": "Yellow triangles are the signals. They end up together on a circle, and the segments end up together in the chromosome."
+ },
+ "chain": [
+  {
+   "cause": "RAG binds a signal with a 12 bp spacer and one with a 23 bp spacer",
+   "effect": "two gene segments are held side by side"
+  },
+  {
+   "cause": "RAG cuts exactly between each segment and its signal",
+   "effect": "the coding ends close into hairpins"
+  },
+  {
+   "cause": "Artemis opens the hairpins and repair proteins trim or add bases",
+   "effect": "the seam varies from cell to cell"
+  },
+  {
+   "cause": "DNA ligase IV seals the ends",
+   "effect": "a coding joint stays in the chromosome, and the signals leave on a circle"
+  }
+ ],
+ "ideas": [
+  "Each signal is a block of 7, a spacer of 12 or 23, and a block of 9.",
+  "12/23 rule: a short spacer pairs with a long one. That is why V cannot join J directly in a heavy chain.",
+  "RAG cuts. Ku, Artemis and ligase IV repair. Only the cutting is special to lymphocytes.",
+  "The signal joint is exact. The coding joint is ragged, and that adds variety.",
+  "No RAG: no B cells and no T cells, but NK cells are present."
+ ],
+ "misconception": {
+  "wrong": "RAG joins the gene segments together.",
+  "right": "RAG cuts the DNA and holds the ends. The cell's ordinary repair pathway, nonhomologous end joining, does the joining."
+ },
+ "check": [
+  "imm-rag-recombination-1",
+  "imm-rag-recombination-2",
+  "imm-rag-recombination-3",
+  "imm-rag-recombination-6",
+  "imm-rag-recombination-7",
+  "imm-rag-recombination-11",
+  "imm-rag-recombination-15",
+  "imm-rag-recombination-18"
+ ],
+ "summary": "RAG1 and RAG2 recognize a signal beside each gene segment. They pair a 12 bp signal with a 23 bp signal, cut, and leave hairpins on the coding ends. Nonhomologous end joining opens the hairpins and seals the segments together. The signals leave on a circle. Without RAG there are no B or T cells, and without the repair proteins there are none either and the body's cells become sensitive to X-rays."
+}
