@@ -15655,6 +15655,98 @@
    ]
   },
   {
+   "id": "eardrum",
+   "term": "eardrum",
+   "aliases": [
+    "tympanic membrane"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "mechanoreceptor"
+   ]
+  },
+  {
+   "id": "middle-ear-bones",
+   "term": "middle ear bones",
+   "aliases": [
+    "malleus",
+    "incus",
+    "stapes",
+    "ossicles"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "eardrum"
+   ]
+  },
+  {
+   "id": "cochlea",
+   "term": "cochlea",
+   "aliases": [
+    "organ of Corti"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "middle-ear-bones"
+   ]
+  },
+  {
+   "id": "basilar-membrane",
+   "term": "basilar membrane",
+   "aliases": [],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "cochlea"
+   ]
+  },
+  {
+   "id": "hair-cell",
+   "term": "hair cell",
+   "aliases": [
+    "hair cells",
+    "stereocilia"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "mechanoreceptor"
+   ]
+  },
+  {
+   "id": "semicircular-canal",
+   "term": "semicircular canal",
+   "aliases": [
+    "semicircular canals"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "hair-cell"
+   ]
+  },
+  {
+   "id": "utricle-saccule",
+   "term": "utricle",
+   "aliases": [
+    "saccule"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "hair-cell"
+   ]
+  },
+  {
+   "id": "statocyst",
+   "term": "statocyst",
+   "aliases": [
+    "statocysts",
+    "statolith",
+    "statoliths"
+   ],
+   "taughtIn": "ears-hearing-balance",
+   "dependsOn": [
+    "mechanoreceptor"
+   ]
+  },
+  {
    "id": "innate-behavior",
    "term": "innate behavior",
    "aliases": [
@@ -16135,6 +16227,69 @@
    "taughtIn": "population-density-survivorship",
    "dependsOn": [
     "population"
+   ]
+  },
+  {
+   "id": "per-capita-growth-rate",
+   "term": "per capita growth rate",
+   "aliases": [
+    "per capita rate of increase",
+    "intrinsic rate of increase"
+   ],
+   "taughtIn": "exponential-logistic-growth",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "exponential-population-growth",
+   "term": "exponential growth (of a population)",
+   "aliases": [
+    "J-shaped curve"
+   ],
+   "taughtIn": "exponential-logistic-growth",
+   "dependsOn": [
+    "per-capita-growth-rate"
+   ]
+  },
+  {
+   "id": "doubling-time",
+   "term": "doubling time",
+   "aliases": [],
+   "taughtIn": "exponential-logistic-growth",
+   "dependsOn": [
+    "exponential-population-growth"
+   ]
+  },
+  {
+   "id": "carrying-capacity",
+   "term": "carrying capacity",
+   "aliases": [],
+   "taughtIn": "exponential-logistic-growth",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "logistic-growth",
+   "term": "logistic growth",
+   "aliases": [
+    "logistic model",
+    "S-shaped curve"
+   ],
+   "taughtIn": "exponential-logistic-growth",
+   "dependsOn": [
+    "exponential-population-growth",
+    "carrying-capacity"
+   ]
+  },
+  {
+   "id": "population-overshoot",
+   "term": "overshoot (of a population)",
+   "aliases": [],
+   "taughtIn": "exponential-logistic-growth",
+   "dependsOn": [
+    "carrying-capacity"
    ]
   },
   {
@@ -16632,6 +16787,75 @@
    ],
    "taughtIn": "energy-flow-productivity",
    "dependsOn": []
+  },
+  {
+   "id": "biogeochemical-cycle",
+   "term": "biogeochemical cycle",
+   "aliases": [
+    "biogeochemical cycles",
+    "nutrient cycle",
+    "nutrient cycles"
+   ],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "reservoir-cycle",
+   "term": "reservoir (of a cycle)",
+   "aliases": [],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": [
+    "biogeochemical-cycle"
+   ]
+  },
+  {
+   "id": "evapotranspiration",
+   "term": "evapotranspiration",
+   "aliases": [],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": [
+    "transpiration"
+   ]
+  },
+  {
+   "id": "groundwater",
+   "term": "groundwater",
+   "aliases": [
+    "aquifer",
+    "aquifers"
+   ],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "residence-time",
+   "term": "residence time",
+   "aliases": [],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": [
+    "reservoir-cycle"
+   ]
+  },
+  {
+   "id": "fossil-fuel",
+   "term": "fossil fuel",
+   "aliases": [
+    "fossil fuels"
+   ],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "carbon-sink",
+   "term": "carbon sink",
+   "aliases": [
+    "carbon sinks",
+    "carbon source"
+   ],
+   "taughtIn": "carbon-water-cycles",
+   "dependsOn": [
+    "reservoir-cycle"
+   ]
   }
  ],
  "circularDependencies": []
