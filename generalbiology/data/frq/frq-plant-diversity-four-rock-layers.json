@@ -1,0 +1,209 @@
+{
+ "id": "frq-plant-diversity-four-rock-layers",
+ "type": "problem",
+ "points": 10,
+ "title": "Four rock layers",
+ "units": [
+  "plant-diversity"
+ ],
+ "topics": [
+  "ferns-seedless-vascular",
+  "gymnosperms-seeds",
+  "angiosperms"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A cliff with four layers",
+  "text": "Geologists date four layers in a cliff and list the plant fossils in each. The layers are invented, but the order of the plants fits what is known.",
+  "table": {
+   "caption": "Fossils in the cliff (invented data for practice)",
+   "cols": [
+    "Layer",
+    "Age (million years)",
+    "Plant fossils"
+   ],
+   "rows": [
+    [
+     "1",
+     "425",
+     "Forked stems 4 cm tall. Water tubes with thick, ringed walls. Spores."
+    ],
+    [
+     "2",
+     "385",
+     "Trees 8 m tall. Leaves with branched veins. Spores of one size."
+    ],
+    [
+     "3",
+     "355",
+     "Leaves with branched veins. Ovules with a protective layer. Pollen."
+    ],
+    [
+     "4",
+     "120",
+     "Leaves with parallel veins. Small fruits. Embryos with one cotyledon."
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the feature in layer 1 that shows a vascular plant, and explain how it helped plants to grow taller later on.",
+   "rubric": [
+    {
+     "point": "The water tubes with thick walls (xylem).",
+     "accept": [
+      "xylem",
+      "tubes with ringed walls"
+     ]
+    },
+    {
+     "point": "Stiff, lignin-walled tubes lift water and hold the body up.",
+     "accept": [
+      "lignin supports the stem and carries water"
+     ]
+    }
+   ],
+   "sample": "The water tubes with thick, ringed walls are xylem. Such walls contain lignin. They stay open while water is pulled up, and they support the stem, so later plants could grow into trees."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Name the seed part that an ovule becomes and the part that pollen plays. Then explain why the plants of layer 3 could reproduce in drier places than those of layer 2.",
+   "rubric": [
+    {
+     "point": "An ovule becomes a seed after fertilization.",
+     "accept": [
+      "ovule to seed"
+     ]
+    },
+    {
+     "point": "Pollen is the male gametophyte, which brings the sperm.",
+     "accept": [
+      "pollen carries sperm to the ovule"
+     ]
+    },
+    {
+     "point": "Sperm no longer had to swim through water outside the plant, as they do in spore plants.",
+     "accept": [
+      "no film of water needed for fertilization"
+     ]
+    }
+   ],
+   "sample": "The whole ovule becomes a seed. Pollen is a tiny male gametophyte that travels through the air and brings sperm to the egg. The plants of layer 2 spread by spores, and their sperm had to swim in a film of water. Pollen removed that need."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "To which two groups, one inside the other, do the plants of layer 4 belong? Give one piece of evidence for each.",
+   "rubric": [
+    {
+     "point": "Angiosperms, because they have fruits.",
+     "accept": [
+      "flowering plants, fruits"
+     ]
+    },
+    {
+     "point": "Monocots, because of one cotyledon or parallel veins.",
+     "accept": [
+      "one seed leaf",
+      "parallel veins"
+     ]
+    }
+   ],
+   "sample": "They are angiosperms, because their seeds are enclosed in fruits. Within the angiosperms they are monocots, because the embryos have one cotyledon. The parallel veins agree with that."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Of the time from layer 1 to today, what percentage had passed when layer 4 formed?",
+   "rubric": [
+    {
+     "point": "Time from layer 1 to layer 4: 425 − 120 = 305 million years.",
+     "accept": [
+      "305"
+     ]
+    },
+    {
+     "point": "305/425 = 72%.",
+     "accept": [
+      "about 72%"
+     ]
+    }
+   ],
+   "sample": "From layer 1 to layer 4 is 425 − 120 = 305 million years. Layer 1 formed 425 million years ago, so $\\frac{305}{425} = 0.72$, or about 72%. In this cliff, plants with fruits appear late in the story.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           425,
+           120
+          ]
+         },
+         425
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           120,
+           425
+          ]
+         },
+         100
+        ]
+       },
+       "why": "That is the share of time since layer 4. Use 425 − 120 on top."
+      },
+      {
+       "value": 305,
+       "why": "That is in millions of years. Divide it by 425."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A visitor says: “So the monocots of layer 4 came from pines like those alive today.” What is wrong with this?",
+   "rubric": [
+    {
+     "point": "Living pines and monocots are both living groups that share a seed plant ancestor. Neither came from the other.",
+     "accept": [
+      "they share a common ancestor",
+      "pines alive today are cousins, not ancestors"
+     ]
+    }
+   ],
+   "sample": "A living group cannot be the ancestor of an old fossil. Pines and monocots both descend from earlier seed plants, so they are cousins."
+  }
+ ]
+}
