@@ -1,0 +1,766 @@
+{
+ "stimuli": {
+  "loop-of-henle-countercurrent-s1": {
+   "kind": "quantitative",
+   "title": "One long loop",
+   "text": "Fluid is sampled along one long loop of Henle. Take a simple case: just water crosses the wall of the descending limb, and just solute crosses the wall of the ascending limb.",
+   "invented": true,
+   "table": {
+    "caption": "Down and up again (invented data for practice)",
+    "cols": [
+     "Place",
+     "Osmolarity (mOsm/L)",
+     "Water left (% of filtered)"
+    ],
+    "rows": [
+     [
+      "End of the proximal tubule",
+      "300",
+      "33"
+     ],
+     [
+      "Tip of the loop",
+      "1200",
+      "?"
+     ],
+     [
+      "Start of the distal tubule",
+      "100",
+      "?"
+     ]
+    ]
+   }
+  },
+  "loop-of-henle-countercurrent-s2": {
+   "kind": "quantitative",
+   "title": "A loop on paper",
+   "text": "Divide a loop into three levels. The pump can hold a difference of 160 mOsm/L between the ascending limb and the tissue around it. The descending limb always matches the tissue. In each cycle the pump works first, by moving solute between the two limbs (one goes up by 80, the other down by 80 from their average). Then the fluid moves on by one level, and new fluid of 300 enters at the top.",
+   "invented": true,
+   "table": {
+    "caption": "First cycle, in mOsm/L (invented data for practice)",
+    "cols": [
+     "Level",
+     "Descending, after the first pumping",
+     "Ascending, after the first pumping",
+     "Descending, after the fluid moves",
+     "Ascending, after the fluid moves"
+    ],
+    "rows": [
+     [
+      "Top",
+      "380",
+      "220",
+      "300",
+      "220"
+     ],
+     [
+      "Middle",
+      "380",
+      "220",
+      "380",
+      "220"
+     ],
+     [
+      "Bottom",
+      "380",
+      "220",
+      "380",
+      "380"
+     ]
+    ]
+   }
+  },
+  "loop-of-henle-countercurrent-s3": {
+   "kind": "quantitative",
+   "title": "What washes the gradient out",
+   "text": "The osmolarity at the tip of the medulla is estimated in four situations. The blood stays at 300 mOsm/L in each.",
+   "invented": true,
+   "table": {
+    "caption": "Four medullas (invented data for practice)",
+    "cols": [
+     "Situation",
+     "Tip of the medulla (mOsm/L)"
+    ],
+    "rows": [
+     [
+      "Usual, little to drink",
+      "1180"
+     ],
+     [
+      "An hour after a drug that blocks NKCC2",
+      "330"
+     ],
+     [
+      "Blood flow through the vasa recta doubled",
+      "760"
+     ],
+     [
+      "Very little protein in the diet for weeks",
+      "720"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-loop-of-henle-countercurrent-1",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does the fluid become dilute in the ascending limb of the loop of Henle?",
+   "options": [
+    "Water enters the limb from the salty tissue around it",
+    "Water is pumped into the limb while salt stays",
+    "Salt leaves through a wall that water cannot cross",
+    "Salt is trapped in the limb while the water leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Separating salt from water needs a wall that stops one of the two.",
+    "options": [
+     "That would dilute it, but this wall does not let water through.",
+     "No cell pumps water.",
+     "Right: solute goes, water stays, so the osmolarity falls.",
+     "That describes the descending limb, where the fluid gets concentrated."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-2",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered water is left at the tip? Give one decimal.",
+   "stimulus": "loop-of-henle-countercurrent-s1",
+   "why": {
+    "correct": "The solute stays, so water × osmolarity stays the same: 33 × 300/1200 = 8.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        33,
+        300
+       ]
+      },
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          33,
+          1200
+         ]
+        },
+        300
+       ]
+      },
+      "why": "The fluid got more concentrated, so there is less water, not more."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        33,
+        25
+       ]
+      },
+      "why": "Divide by the factor of 4. Do not subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-3",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the solute that reaches the tip has been taken out by the start of the distal tubule?",
+   "stimulus": "loop-of-henle-countercurrent-s1",
+   "why": {
+    "correct": "No water crosses the ascending limb, so the osmolarity shows the solute: 100/1200 = 8% is left, and 92% has gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          1200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        100,
+        1200
+       ]
+      },
+      "why": "That is what is left."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            100,
+            300
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Compare with the tip, where the osmolarity is 1200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-4",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much water is left at the start of the distal tubule?",
+   "stimulus": "loop-of-henle-countercurrent-s1",
+   "options": [
+    "As much as at the tip",
+    "Less than at the tip, because salt takes water along",
+    "More than at the tip, because the fluid is more dilute",
+    "As much as at the end of the proximal tubule"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dilute does not mean \"more water\". It means less solute for the same water.",
+    "options": [
+     "Right: the wall of the ascending limb is watertight, so its volume does not change.",
+     "Salt leaves alone here. That is what is special about this limb.",
+     "It is dilute because solute left and not because water came in.",
+     "The descending limb took out three quarters of that."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-5",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mouse strain lacks the water channels of the descending limb. What do you expect at the tip of its loops?",
+   "stimulus": "loop-of-henle-countercurrent-s1",
+   "options": [
+    "Fluid that is more concentrated, because the salt stays in",
+    "Fluid as concentrated as usual, because salt enters instead",
+    "Very little fluid, because the loop is blocked",
+    "More fluid that is less concentrated than usual"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Concentrating on the way down depends on water getting out.",
+    "options": [
+     "Without water loss, nothing concentrates it.",
+     "Some solute can enter in real loops, but not enough to replace the water that would have left.",
+     "The loop is open. Water simply stays in it.",
+     "Right: the water that should leave stays in the tubule. Such mice pass large amounts of dilute urine."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-6",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the osmolarity of the descending limb at the bottom after the second pumping, in mOsm/L?",
+   "stimulus": "loop-of-henle-countercurrent-s2",
+   "why": {
+    "correct": "The average at the bottom is (380 + 380)/2 = 380. The pump takes the ascending limb down to 300 and the descending limb and the tissue up to 460."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        380,
+        380
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/L",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 540,
+      "why": "The difference between the limbs is 160, so each moves by 80 from the average."
+     },
+     {
+      "value": 300,
+      "why": "That is the ascending limb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-7",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "And at the top of the descending limb after the second pumping?",
+   "stimulus": "loop-of-henle-countercurrent-s2",
+   "why": {
+    "correct": "The average at the top is (300 + 220)/2 = 260, and 260 + 80 = 340."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        300,
+        220
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/L",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 380,
+      "why": "That was the value after the first pumping. New fluid of 300 has come in since then."
+     },
+     {
+      "value": 180,
+      "why": "That is the ascending limb, 80 below the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-8",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the second pumping the tissue differs by 120 mOsm/L from top to bottom. After the first it was the same at every level. What made the change?",
+   "stimulus": "loop-of-henle-countercurrent-s2",
+   "options": [
+    "The pump got stronger at the bottom of the loop",
+    "Concentrated fluid rounded the bend before the next pumping",
+    "Water was pumped out of the ascending limb at the bottom",
+    "New fluid came in at the top with more solute than before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Flow turns a difference across the limbs into a difference along them.",
+    "options": [
+     "It holds the same 160 at each level.",
+     "Right: the pump at the bottom then starts from fluid that was already concentrated on the way down.",
+     "That wall is watertight, and water is never pumped.",
+     "It always comes in at 300."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-9",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change would give the largest final gradient from top to bottom?",
+   "stimulus": "loop-of-henle-countercurrent-s2",
+   "options": [
+    "Faster flow with the same pump",
+    "A pump that can hold a difference of just 80",
+    "A longer loop with more levels",
+    "A descending limb that lets no water out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Step size and number of steps both count.",
+    "options": [
+     "Fast flow leaves the pump less time at each level and washes the gradient out.",
+     "A weaker single step adds up to less.",
+     "Right: the same step is repeated more often on the way.",
+     "Then the fluid would not get concentrated on the way down."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-10",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does blocking a carrier in the thick ascending limb destroy the gradient at the tip, far away from it?",
+   "stimulus": "loop-of-henle-countercurrent-s3",
+   "options": [
+    "The drug lets water into the thick ascending limb",
+    "The drug opens the vasa recta, which wash the salt away",
+    "The carrier is also what holds the salt in the deep tissue",
+    "The salt it moves is the source of the whole gradient"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stop the pump and the multiplier has nothing to multiply.",
+    "options": [
+     "The wall stays watertight. What stops is the salt.",
+     "It acts on the carrier in the tubule.",
+     "Nothing holds it there. It has to be replaced all the time.",
+     "Right: with no single step there is nothing to add up along the loop."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-11",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does doubling the blood flow reduce the part of the gradient that lies above blood level?",
+   "stimulus": "loop-of-henle-countercurrent-s3",
+   "why": {
+    "correct": "The gradient above blood was 1180 − 300 = 880. It lost 420, and 420/880 = 48%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1180,
+        760
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1180,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        420,
+        1180
+       ]
+      },
+      "why": "Count from the level of blood, 300, and not from zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-12",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a diet with very little protein lower the osmolarity at the tip?",
+   "stimulus": "loop-of-henle-countercurrent-s3",
+   "options": [
+    "Protein supplies the salt that the loop pumps out",
+    "Protein is the source of urea, which makes up much of the solute there",
+    "Protein in the tubule holds the water back",
+    "Protein in blood pulls salt into the medulla"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the deepest part, urea makes up about half of the solute.",
+    "options": [
+     "Salt comes with food of any kind, and the loop has plenty of it.",
+     "Right: less protein means less urea, and so less urea in the deep medulla.",
+     "Hardly any protein is in the tubule.",
+     "Proteins in blood pull water and not salt."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-13",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "NKCC2 carriers take 24 mmol of Cl<sup>−</sup> out of the tubule. How many mmol of ATP does the sodium-potassium pump spend to send the Na<sup>+</sup> that came with it to the blood?",
+   "why": {
+    "correct": "Two Cl<sup>−</sup> come with one Na<sup>+</sup>, so 12 mmol of Na<sup>+</sup>. The pump moves 3 Na<sup>+</sup> per ATP: 12/3 = 4 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Each cycle brings two Cl<sup>−</sup> but just one Na<sup>+</sup>. Halve first."
+     },
+     {
+      "value": 12,
+      "why": "That is the amount of Na<sup>+</sup>. Each ATP moves 3 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-14",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about blood in the vasa recta.",
+   "why": {
+    "correct": "A hairpin gives back on the way up what it took on the way down."
+   },
+   "specific": {
+    "frame": "On the way down, blood ___ salt and loses water. On the way up it does the opposite. It leaves the medulla ___ concentrated than it came. The salt therefore ___.",
+    "slots": {
+     "a": {
+      "label": "Down",
+      "options": [
+       "gains",
+       "loses"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tissue is saltier than the blood on the way down, so salt moves in."
+      }
+     },
+     "b": {
+      "label": "Leaving",
+      "options": [
+       "slightly more",
+       "four times more",
+       "slightly less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would carry off the gradient. The way up reverses most of the change.",
+       "2": "It takes along a little extra salt."
+      }
+     },
+     "c": {
+      "label": "Salt",
+      "options": [
+       "stays mostly in the medulla",
+       "is washed into the cortex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would happen if the vessels ran straight through and out at the tip."
+      }
+     }
+    },
+    "model": "On the way down, blood gains salt and loses water. On the way up it does the opposite. It leaves the medulla slightly more concentrated than it came. The salt therefore stays mostly in the medulla."
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-15",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A drug blocks NKCC2. Why does more calcium appear in the urine as well?",
+   "options": [
+    "NKCC2 carries calcium along with sodium",
+    "The drug lets more calcium through the glomerular filter",
+    "The tubule is no longer positive, so calcium is not pushed out",
+    "The thick ascending limb begins to secrete calcium into its fluid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A carrier can move an ion that it never binds, by way of the voltage it makes.",
+    "options": [
+     "It carries Na<sup>+</sup>, K<sup>+</sup> and Cl<sup>−</sup>.",
+     "It acts in the tubule and not at the filter.",
+     "Right: K<sup>+</sup> that leaks back after NKCC2 makes the tubule positive. That drives Ca<sup>2+</sup> between the cells.",
+     "What changes is reabsorption. Less is taken back."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-16",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At a depth where the tissue is at 700 mOsm/L, how does blood on its way up compare with blood on its way down?",
+   "options": [
+    "It is a little more concentrated, because it comes from deeper",
+    "It is a little less concentrated, because it has lost its salt",
+    "It is much less concentrated, because water has entered",
+    "It is as concentrated as at the tip of the medulla"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A gradient between blood and tissue is what drives the exchange in both directions.",
+    "options": [
+     "Right: exchange takes time, so the blood lags behind the tissue. Going down it is a little below 700, and going up a little above.",
+     "It is still losing salt at this depth, so it must be saltier than the tissue.",
+     "Water enters all the way up, but the blood starts from nearly 1200.",
+     "It has given back salt since the tip."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-17",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these help to keep the medulla salty? Select all that apply.",
+   "options": [
+    "A fast flow of blood through the medulla",
+    "Slow flow in hairpin vessels",
+    "Water that leaves the descending limb",
+    "Salt that leaves the ascending limb"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Salt in, and little salt out.",
+    "options": [
+     "Not right: fast blood carries salt away before it can be given back.",
+     "Right: slow blood has time to exchange with the tissue, so it takes little salt out.",
+     "Not right: this water dilutes the tissue. The vasa recta have to take it away.",
+     "Right: this is the source of the gradient."
+    ]
+   }
+  },
+  {
+   "id": "hph-loop-of-henle-countercurrent-18",
+   "unit": "kidney-physiology",
+   "topic": "loop-of-henle-countercurrent",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which difference between the multiplier and the exchanger is right? Select all that apply.",
+   "options": [
+    "The loop builds the gradient, and the vasa recta protect it",
+    "The loop is passive, and the vasa recta use ATP",
+    "The loop carries blood, and the vasa recta carry tubule fluid",
+    "The loop has opposite flows, and the vasa recta do not"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Same shape, different jobs.",
+    "options": [
+     "Right: one uses energy to make it. The other is passive and keeps it.",
+     "Not right: it is the other way around. The thick ascending limb spends a lot of ATP.",
+     "Not right: the vasa recta are blood vessels.",
+     "Not right: both are hairpins with opposite flows."
+    ]
+   }
+  }
+ ]
+}
