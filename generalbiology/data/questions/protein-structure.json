@@ -1,0 +1,738 @@
+{
+ "stimuli": {
+  "protein-structure-s1": {
+   "kind": "quantitative",
+   "title": "Four side chains",
+   "text": "The side chains are shown as they are near pH 7.",
+   "source": "Standard structures near pH 7",
+   "table": {
+    "caption": "Side chains of four amino acids",
+    "cols": [
+     "Amino acid",
+     "Side chain"
+    ],
+    "rows": [
+     [
+      "Valine",
+      "–CH(CH<sub>3</sub>)<sub>2</sub>"
+     ],
+     [
+      "Serine",
+      "–CH<sub>2</sub>–OH"
+     ],
+     [
+      "Aspartic acid",
+      "–CH<sub>2</sub>–COO<sup>−</sup>"
+     ],
+     [
+      "Lysine",
+      "–(CH<sub>2</sub>)<sub>4</sub>–NH<sub>3</sub><sup>+</sup>"
+     ]
+    ]
+   }
+  },
+  "protein-structure-s2": {
+   "kind": "quantitative",
+   "title": "Hemoglobin by the numbers",
+   "text": "Hemoglobin carries oxygen in human blood. One molecule is made of four chains. In a finished chain, each amino acid adds about 110 daltons on average.",
+   "source": "Standard values for adult human hemoglobin",
+   "table": {
+    "caption": "The chains of adult human hemoglobin",
+    "cols": [
+     "Chain",
+     "How many in one molecule",
+     "Amino acids in each"
+    ],
+    "rows": [
+     [
+      "Alpha chain",
+      "2",
+      "141"
+     ],
+     [
+      "Beta chain",
+      "2",
+      "146"
+     ]
+    ]
+   }
+  },
+  "protein-structure-s3": {
+   "kind": "quantitative",
+   "title": "Heating a protein",
+   "text": "A lab warms a small protein for ten minutes and measures how much of it still works while it is hot. Then it cools the sample to 25 °C, waits an hour, and measures again.",
+   "invented": true,
+   "table": {
+    "caption": "A protein before and after cooling (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "Working while hot (%)",
+     "Working after cooling (%)"
+    ],
+    "rows": [
+     [
+      "25",
+      "100",
+      "100"
+     ],
+     [
+      "50",
+      "64",
+      "98"
+     ],
+     [
+      "60",
+      "15",
+      "89"
+     ],
+     [
+      "80",
+      "0",
+      "4"
+     ]
+    ]
+   }
+  },
+  "protein-structure-s4": {
+   "kind": "quantitative",
+   "title": "Four changed proteins",
+   "text": "A protein unfolds halfway at 62 °C. A lab makes four versions of it, each with one amino acid swapped, and measures where each unfolds halfway.",
+   "invented": true,
+   "table": {
+    "caption": "Four versions of one protein (invented data for practice)",
+    "cols": [
+     "Swap",
+     "Place",
+     "Unfolds halfway at (°C)"
+    ],
+    "rows": [
+     [
+      "Valine to aspartic acid",
+      "Buried",
+      "41"
+     ],
+     [
+      "Valine to leucine (also nonpolar)",
+      "Buried",
+      "60"
+     ],
+     [
+      "Lysine to arginine (also positive)",
+      "Surface",
+      "62"
+     ],
+     [
+      "Cysteine to serine",
+      "Disulfide bridge",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-protein-structure-1",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part makes one kind of amino acid different from another?",
+   "options": [
+    "The amino group at one end",
+    "The carboxyl group at one end",
+    "The peptide bond in the middle",
+    "The side chain on the central carbon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The backbone parts repeat. The side chains give each protein its character.",
+    "options": [
+     "All of the common amino acids carry an amino group.",
+     "All of the common amino acids carry a carboxyl group.",
+     "That bond forms between amino acids. A single one does not have it.",
+     "Right: it can be nonpolar, polar or charged, large or small."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-2",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein folds in water. Which of these four is most likely to end up buried in the middle?",
+   "stimulus": "protein-structure-s1",
+   "options": [
+    "Valine",
+    "Serine",
+    "Aspartic acid",
+    "Lysine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Nonpolar side chains gather inside, as oil gathers in drops.",
+    "options": [
+     "Right: its side chain is a small hydrocarbon, so it stays away from water.",
+     "Its –OH is polar and can face the water.",
+     "Its negative charge is attracted to water.",
+     "Its positive charge is attracted to water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-3",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two side chains can form an ionic bond with each other?",
+   "stimulus": "protein-structure-s1",
+   "options": [
+    "Valine and serine",
+    "Serine and lysine",
+    "Aspartic acid and lysine",
+    "Aspartic acid and valine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for one full minus and one full plus.",
+    "options": [
+     "Neither has a full charge.",
+     "Serine has partial charges only on its –OH, so this would be a hydrogen bond.",
+     "Right: one is negative and the other is positive.",
+     "Valine is nonpolar and has no charge."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-4",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one protein, a lysine on the surface holds on to a negative phosphate group. A change swaps that lysine for aspartic acid. What is the likely result?",
+   "stimulus": "protein-structure-s1",
+   "options": [
+    "The protein holds the phosphate more tightly than before",
+    "The protein holds the phosphate poorly or not at all",
+    "The protein holds the phosphate just as well, since both are charged",
+    "The chain breaks at the place where the lysine used to be"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Follow the charges: plus attracts minus, and minus repels minus.",
+    "options": [
+     "The new side chain is negative, so it repels the phosphate.",
+     "Right: a plus that attracted the phosphate is now a minus that repels it.",
+     "Both are charged, but the signs are opposite.",
+     "Swapping one amino acid leaves the peptide bonds in place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-5",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which swap would change a protein the least, going by the side chains alone?",
+   "stimulus": "protein-structure-s1",
+   "options": [
+    "Valine to aspartic acid",
+    "Lysine to aspartic acid",
+    "Serine to valine",
+    "Lysine to arginine, which is also positive and long"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Swaps between similar side chains often do little. Swaps between unlike ones can ruin the fold.",
+    "options": [
+     "That puts a charge where there was a nonpolar group.",
+     "That reverses the charge.",
+     "That trades a polar group for a nonpolar one.",
+     "Right: the charge and the rough size stay the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-6",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many peptide bonds are in one alpha chain?",
+   "stimulus": "protein-structure-s2",
+   "why": {
+    "correct": "141 amino acids in a line have 140 bonds between them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      141,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 141,
+      "why": "The first amino acid has nothing before it, so there is one bond fewer than there are amino acids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-7",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids are in one whole hemoglobin molecule?",
+   "stimulus": "protein-structure-s2",
+   "why": {
+    "correct": "2 × 141 + 2 × 146 = 282 + 292 = 574."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        141
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        146
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 287,
+      "why": "That counts one of each chain. The molecule has two of each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-8",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many water molecules were released as the peptide bonds of one hemoglobin molecule formed?",
+   "stimulus": "protein-structure-s2",
+   "why": {
+    "correct": "Each peptide bond releases one water. There are 574 amino acids in four separate chains, so 574 − 4 = 570 bonds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          141
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          146
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 574,
+      "why": "Each chain has one bond fewer than it has amino acids, and there are four chains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-9",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the rough mass of the four chains together, in daltons. Then give the number.",
+   "stimulus": "protein-structure-s2",
+   "why": {
+    "correct": "574 × 110 = 63,140 daltons, or about 63,000. The measured value is about 64,500, which includes the four iron-holding groups."
+   },
+   "setup": {
+    "answer": "(2*141 + 2*146)*110",
+    "mistakes": [
+     {
+      "expr": "(141 + 146)*110",
+      "why": "There are two of each chain."
+     },
+     {
+      "expr": "(2*141 + 2*146)*110*4",
+      "why": "The four chains are already counted by the two 2s."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           141
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           146
+          ]
+         }
+        ]
+       },
+       110
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-protein-structure-10",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the 60 °C sample, by how many percentage points does the working share rise on cooling?",
+   "stimulus": "protein-structure-s3",
+   "why": {
+    "correct": "89 − 15 = 74 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      89,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        89,
+        15
+       ]
+      },
+      "why": "That is how many times larger it is. Percentage points are a difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-11",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the recovery of the 60 °C sample suggest?",
+   "stimulus": "protein-structure-s3",
+   "options": [
+    "The order of amino acids holds the information the chain needs to fold",
+    "Heating to 60 °C breaks the peptide bonds, and cooling joins them up again",
+    "The protein works better at 60 °C than it does at 25 °C",
+    "The protein has no tertiary structure at 25 °C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If shape returns with no outside help, the instructions must be in the chain itself.",
+    "options": [
+     "Right: the chain was still whole, and it found its shape again by itself.",
+     "Peptide bonds are covalent and survive this heating. They would not rejoin on their own.",
+     "Only 15% of it worked at 60 °C.",
+     "It works at 25 °C, so it has its shape there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-12",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains why the 80 °C sample stays at 4%?",
+   "stimulus": "protein-structure-s3",
+   "options": [
+    "Its peptide bonds have been hydrolyzed, leaving single amino acids",
+    "Its side chains have been swapped for other side chains",
+    "Its unfolded chains have stuck to each other and cannot sort themselves out",
+    "Its amino acids have changed their order along the chain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Unfolded chains show their nonpolar parts. At high temperature they clump, and the clump rarely comes apart.",
+    "options": [
+     "Ten minutes at 80 °C in water does not do that.",
+     "Heat does not swap amino acids.",
+     "Right: this is what happens in a boiled egg.",
+     "The order is held by covalent bonds that stay in place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-13",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many °C does losing the disulfide bridge lower the halfway point?",
+   "stimulus": "protein-structure-s4",
+   "why": {
+    "correct": "62 − 50 = 12 °C. The covalent bridge was helping to hold the fold."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      62,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the new halfway point. Compare it with 62 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-14",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the first swap do the most harm?",
+   "stimulus": "protein-structure-s4",
+   "options": [
+    "Aspartic acid makes the chain one amino acid longer",
+    "A negative side chain now sits among nonpolar ones",
+    "Aspartic acid forms weaker peptide bonds with the amino acids next to it",
+    "Valine was the part that held the oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A buried charge has nothing to pair with. That is a poor place for it.",
+    "options": [
+     "A swap keeps the length the same.",
+     "Right: the charge is pulled toward water, and that helps the chain open.",
+     "The peptide bond is the same for every common amino acid.",
+     "Nothing in the table is about oxygen. Valine is a nonpolar side chain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-15",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab plans a fifth version: serine to threonine, on the surface. Threonine is also small and has an –OH group. What is the best prediction?",
+   "stimulus": "protein-structure-s4",
+   "options": [
+    "It unfolds near 41 °C",
+    "It unfolds near 50 °C",
+    "It unfolds near 25 °C",
+    "It unfolds near 62 °C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Use the closest case in the data. Like for like on the surface changed nothing.",
+    "options": [
+     "That is what a charge in the core did. This swap is on the surface between similar groups.",
+     "That came from losing a covalent bridge. None is lost here.",
+     "Nothing in the table drops that low, and this swap is mild.",
+     "Right: similar side chains on the surface, like lysine to arginine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-16",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are part of the secondary structure of a protein? Select all that apply.",
+   "options": [
+    "Coils held by hydrogen bonds between backbone groups",
+    "The order of the amino acids",
+    "Strands lying side by side, held by hydrogen bonds between backbone groups",
+    "Two chains fitted together"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Secondary structure comes from the backbone, not from the side chains.",
+    "options": [
+     "Right: this is the alpha helix.",
+     "Not this one. That is primary structure.",
+     "Right: this is the beta pleated sheet.",
+     "Not this one. That is quaternary structure."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-17",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Boiling an egg denatures its proteins. Which of these stays the same in the denatured chains? Select all that apply.",
+   "options": [
+    "The tertiary structure",
+    "The order of amino acids",
+    "Most of the hydrogen bonds that held the coils",
+    "The jobs the proteins did"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Denaturation undoes the fold, not the chain.",
+    "options": [
+     "Not this one. The overall shape is lost.",
+     "Right: the covalent bonds of the backbone hold.",
+     "Not this one. Heat shakes these weak bonds apart.",
+     "Not this one. The job depends on the shape."
+    ]
+   }
+  },
+  {
+   "id": "gbi-protein-structure-18",
+   "unit": "molecules-of-life",
+   "topic": "protein-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Some protein hormones are a single chain of amino acids with no partner. Complete the statement.",
+   "why": {
+    "correct": "Count the chains first. One chain can go as far as tertiary."
+   },
+   "specific": {
+    "frame": "Such a hormone has primary, secondary and ___ structure, but no ___ structure, because that needs at least ___ chains.",
+    "slots": {
+     "a": {
+      "label": "Level it has",
+      "options": [
+       "tertiary",
+       "quaternary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Quaternary structure is about how several chains fit together."
+      }
+     },
+     "b": {
+      "label": "Level it lacks",
+      "options": [
+       "quaternary",
+       "primary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Any chain has an order of amino acids, so it has primary structure."
+      }
+     },
+     "c": {
+      "label": "Chains needed",
+      "options": [
+       "two",
+       "one",
+       "four"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One chain folding up on itself is tertiary structure.",
+       "2": "Hemoglobin has four, but two are enough."
+      }
+     }
+    },
+    "model": "Such a hormone has primary, secondary and tertiary structure, but no quaternary structure, because that needs at least two chains."
+   }
+  }
+ ]
+}
