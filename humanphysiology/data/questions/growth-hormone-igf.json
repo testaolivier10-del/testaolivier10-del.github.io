@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "growth-hormone-igf-s1": {
+   "kind": "visual",
+   "title": "Every twenty minutes for a day",
+   "text": "Blood was drawn from an invented 14 year old every 20 minutes for 24 hours. The graph shows growth hormone and IGF-1.",
+   "invented": true,
+   "figure": "growth-hormone-igf-pulses"
+  },
+  "growth-hormone-igf-s2": {
+   "kind": "quantitative",
+   "title": "Four children who are short for their age",
+   "text": "Four invented children had their growth hormone tested with a drug that causes a pulse. Usual results at their age: a peak above 10 ng/mL and IGF-1 of 150 to 350 ng/mL.",
+   "invented": true,
+   "table": {
+    "caption": "Growth hormone tests (invented data for practice)",
+    "cols": [
+     "Child",
+     "Peak growth hormone (ng/mL)",
+     "IGF-1 (ng/mL)",
+     "IGF-1 after a week of growth hormone injections"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "2",
+      "45",
+      "210"
+     ],
+     [
+      "Bo",
+      "48",
+      "18",
+      "19"
+     ],
+     [
+      "Cy",
+      "14",
+      "230",
+      "not tested"
+     ],
+     [
+      "Di",
+      "35",
+      "60",
+      "66"
+     ]
+    ]
+   }
+  },
+  "growth-hormone-igf-s3": {
+   "kind": "quantitative",
+   "title": "An oral glucose test in an adult",
+   "text": "An invented adult has noticed over the years that rings and shoes no longer fit, and that the jaw has grown. Height has not changed. Glucose usually pushes growth hormone below 1 ng/mL.",
+   "invented": true,
+   "table": {
+    "caption": "Growth hormone after glucose (invented data for practice)",
+    "cols": [
+     "Minutes after 75 g of glucose",
+     "Glucose (mg/dL)",
+     "Growth hormone (ng/mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "112",
+      "14"
+     ],
+     [
+      "60",
+      "208",
+      "13"
+     ],
+     [
+      "120",
+      "171",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-growth-hormone-igf-1",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does growth hormone make long bones longer?",
+   "options": [
+    "It is built into the bone as a part of its structure",
+    "It raises the calcium in plasma until bone forms",
+    "It acts on the growth plate, largely through IGF-1",
+    "It has the pituitary release insulin in larger pulses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Growth hormone starts the message, and IGF-1 carries much of it on.",
+    "options": [
+     "It is a signal, not a building material.",
+     "Calcium is needed, but growth hormone does not work by raising it.",
+     "Right: IGF-1 from the liver and from the plate itself drives the cartilage cells.",
+     "Insulin comes from the pancreas."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-2",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the highest level of growth hormone in the graph, in ng/mL?",
+   "stimulus": "growth-hormone-igf-s1",
+   "why": {
+    "correct": "The tallest pulse comes about an hour after sleep begins and reaches about 24 ng/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      24,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "ng/mL",
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is a typical level between pulses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-3",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A single sample taken at noon shows almost no growth hormone. What can the doctor conclude?",
+   "stimulus": "growth-hormone-igf-s1",
+   "options": [
+    "That the pituitary has stopped working",
+    "Very little, since it may fall between two pulses",
+    "That the liver is not making any IGF-1",
+    "That growth has ended in this teenager"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IGF-1 or a stimulation test tells more than one random sample.",
+    "options": [
+     "Between pulses the level is close to zero in healthy people too.",
+     "Right: one sample of a hormone with pulses is a lottery.",
+     "IGF-1 is steady all day in the graph.",
+     "Growth at this age goes on, driven mostly by the pulses at night."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-4",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Growth hormone swings by more than ten times, while IGF-1 is almost flat. Why?",
+   "stimulus": "growth-hormone-igf-s1",
+   "options": [
+    "IGF-1 is made at the same rate, whatever growth hormone does",
+    "IGF-1 is released by nerves of the liver that fire at a very steady rate",
+    "Growth hormone is destroyed as soon as it touches the liver",
+    "IGF-1 is bound to plasma proteins and leaves the blood slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A long half-life averages the input. IGF-1 is like a running mean of growth hormone.",
+    "options": [
+     "Without growth hormone, IGF-1 falls to a low level over days.",
+     "It is made by cells under the control of a hormone.",
+     "It lasts about 15 to 20 minutes in plasma.",
+     "Right: its half-life is many hours, so it smooths out the pulses."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-5",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child most likely lacks a working growth hormone receptor?",
+   "stimulus": "growth-hormone-igf-s2",
+   "options": [
+    "Ada",
+    "Bo",
+    "Cy",
+    "Di"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is Laron syndrome. The feedback from IGF-1 is missing, so growth hormone is high.",
+    "options": [
+     "Ada makes too little hormone and responds well when it is given.",
+     "Right: much hormone, hardly any IGF-1, and no response to injections.",
+     "Both values are in the usual range.",
+     "Di has some IGF-1, and there is a more common reason for this pattern: see the question on food."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-6",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which treatment could help Bo to grow?",
+   "stimulus": "growth-hormone-igf-s2",
+   "options": [
+    "Larger doses of growth hormone",
+    "A drug that blocks growth hormone release",
+    "Injections of IGF-1 itself",
+    "Injections of somatostatin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the broken step in a chain and enter after it.",
+    "options": [
+     "The receptor does not respond to any dose.",
+     "The hormone does no harm here, and less of it would not add IGF-1.",
+     "Right: they bypass the broken step.",
+     "This would lower growth hormone and leave IGF-1 low."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-7",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Di has a disease of the gut and has absorbed too little food for a year. How does this explain the values?",
+   "stimulus": "growth-hormone-igf-s2",
+   "options": [
+    "Without enough food, the liver answers growth hormone with less IGF-1",
+    "Without enough food, the pituitary has little protein to make growth hormone from",
+    "Without enough food, IGF-1 is burned as a fuel in place of glucose",
+    "Without enough food, growth hormone is digested in the gut wall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It makes sense as a priority: fuel use goes on, and growth waits. When food is absorbed again, catch-up growth can follow.",
+    "options": [
+     "Right: low insulin and few amino acids make the liver resistant, and feedback lets growth hormone climb.",
+     "The peak of 35 is high.",
+     "Plasma holds far too little of it to matter as fuel.",
+     "It is made in the pituitary and travels in the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-8",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did IGF-1 rise in Ada after a week of injections?",
+   "stimulus": "growth-hormone-igf-s2",
+   "why": {
+    "correct": "210/45 = 4.7 times. Her receptors and her liver work. What was missing is the hormone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      210,
+      45
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 165,
+      "why": "That is the difference in ng/mL. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-9",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data point to?",
+   "stimulus": "growth-hormone-igf-s3",
+   "options": [
+    "A lack of growth hormone that began in childhood",
+    "Healthy pulses that the test has caught by chance",
+    "A liver that is resistant to the growth hormone",
+    "Release of growth hormone that ignores feedback"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To test for too much of a hormone, try to turn it off. To test for too little, try to turn it on.",
+    "options": [
+     "The level is high at every time point.",
+     "A pulse would fade within two hours, and glucose should stop it.",
+     "Then the jaw and hands would not have grown.",
+     "Right: glucose should have lowered it. A growth of pituitary cells is the usual cause."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-10",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why has the person not grown taller?",
+   "stimulus": "growth-hormone-igf-s3",
+   "options": [
+    "The growth plates closed at the end of puberty",
+    "The hormone acts on the liver alone in adults",
+    "The bones of the leg have no receptors for it",
+    "The body has used up its supply of cartilage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same hormone excess in a child causes gigantism, and in an adult acromegaly.",
+    "options": [
+     "Right: long bones can still get thicker, but not longer.",
+     "The jaw, hands and organs respond too.",
+     "They have them throughout life.",
+     "Cartilage stays in joints, ears and nose."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-11",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glucose after two hours is 171 mg/dL, higher than usual. How is this linked to growth hormone?",
+   "stimulus": "growth-hormone-igf-s3",
+   "options": [
+    "It destroys the beta cells of the pancreas directly",
+    "It has the gut absorb glucose twice as quickly",
+    "It works against insulin in muscle, liver and fat",
+    "It is changed into new glucose when the liver takes it up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IGF-1 acts a little like insulin, but growth hormone itself does the opposite.",
+    "options": [
+     "Beta cells work, often harder than usual.",
+     "This is not one of its effects.",
+     "Right: it frees fatty acids and lowers glucose uptake, so insulin has less effect.",
+     "There is far too little of it to matter as fuel."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-12",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug for acromegaly blocks the growth hormone receptor. What do you expect in the blood?",
+   "options": [
+    "IGF-1 falls and growth hormone rises",
+    "IGF-1 rises and growth hormone falls",
+    "Both fall, as the pituitary cells shrink",
+    "Both rise, as neither one can be used now"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So with this drug, IGF-1 is measured to see if it works. Growth hormone would mislead.",
+    "options": [
+     "Right: the message is stopped, and so is the feedback that comes with IGF-1.",
+     "The liver gets no message, so it makes less IGF-1.",
+     "The drug acts on the receptor. The pituitary cells go on, with less to hold them back.",
+     "IGF-1 is made in answer to the receptor that is blocked."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-13",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "An invented adult has 260 ng/mL of IGF-1 in plasma, and 99% of it is bound to proteins. How much is free, in ng/mL?",
+   "why": {
+    "correct": "1% of 260 is 2.6 ng/mL. The bound part acts as a large, slow store."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      260,
+      0.01
+     ]
+    },
+    "prob": false,
+    "unit": "ng/mL",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 257.4,
+      "why": "That is the bound part. The free part is the 1% that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-14",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a simple model, growth hormone has a half-life of 18 minutes. A pulse ends at 20 ng/mL. How much is left after 90 minutes, in ng/mL?",
+   "why": {
+    "correct": "90/18 = 5 half-lives. 20 × 0.5<sup>5</sup> = 0.63 ng/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      20,
+      90,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "ng/mL",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That divides by 5. Five half-lives mean halving five times."
+     },
+     {
+      "from": {
+       "fn": "halfLife",
+       "args": [
+        20,
+        72,
+        18
+       ]
+      },
+      "why": "That is four half-lives. 90 minutes hold five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-15",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child is 118.0 cm tall in January and 122.5 cm nine months later. Write the setup for the growth rate in cm per year. Then give the number.",
+   "why": {
+    "correct": "4.5 cm in 0.75 year is 6.0 cm/year, a usual rate between 4 years and puberty."
+   },
+   "setup": {
+    "answer": "(122.5 - 118.0) / (9/12)",
+    "mistakes": [
+     {
+      "expr": "(122.5 - 118.0) * (9/12)",
+      "why": "Divide by the time in years. A shorter time with the same growth means a faster rate."
+     },
+     {
+      "expr": "(122.5 - 118.0) / 9",
+      "why": "That is per month. Use 9/12 of a year."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         122.5,
+         118
+        ]
+       },
+       0.75
+      ]
+     },
+     "prob": false,
+     "unit": "cm/yr",
+     "tol": 0.1
+    },
+    "units": [
+     "cm",
+     "yr"
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-16",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the release of growth hormone? Select all that apply.",
+   "options": [
+    "Deep sleep",
+    "Low plasma glucose",
+    "High IGF-1",
+    "Somatostatin"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "It is turned up by sleep, exercise, fasting and GHRH.",
+    "options": [
+     "Right: the largest pulses come in the first hours of the night.",
+     "Right: growth hormone helps to spare glucose.",
+     "Not right: this is the feedback signal that slows it.",
+     "Not right: this hormone of the hypothalamus holds it back."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-17",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which hormone both speeds growth at puberty and later ends it? Select all that apply.",
+   "options": [
+    "Growth hormone",
+    "Estrogen, in both sexes",
+    "Cortisol",
+    "Thyroid hormone"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In boys, estrogen is made from testosterone. Men who lack a working estrogen receptor keep growing slowly into adult life.",
+    "options": [
+     "Not right: it speeds growth, but it does not close the plates.",
+     "Right: it raises growth hormone at first and later makes the plates turn to bone.",
+     "Not right: too much of it slows growth.",
+     "Not right: it is needed throughout childhood."
+    ]
+   }
+  },
+  {
+   "id": "hph-growth-hormone-igf-18",
+   "unit": "growth-calcium-bone",
+   "topic": "growth-hormone-igf",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the feedback loop.",
+   "why": {
+    "correct": "IGF-1 acts on both the pituitary and the hypothalamus."
+   },
+   "specific": {
+    "frame": "GHRH from the hypothalamus ___ growth hormone. The liver then makes ___, which ___ the release of growth hormone.",
+    "slots": {
+     "a": {
+      "label": "GHRH",
+      "options": [
+       "raises",
+       "lowers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Somatostatin is the one that lowers it."
+      }
+     },
+     "b": {
+      "label": "From the liver",
+      "options": [
+       "IGF-1",
+       "insulin",
+       "cortisol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin comes from the pancreas.",
+       "2": "Cortisol comes from the adrenal cortex."
+      }
+     },
+     "c": {
+      "label": "Feedback",
+      "options": [
+       "slows",
+       "speeds up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be positive feedback, and the level would run away."
+      }
+     }
+    },
+    "model": "GHRH from the hypothalamus raises growth hormone. The liver then makes IGF-1, which slows the release of growth hormone."
+   }
+  }
+ ]
+}
