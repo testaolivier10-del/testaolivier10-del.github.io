@@ -438,6 +438,68 @@
    "id": "hph-gut-regulation-12",
    "unit": "digestive-physiology",
    "topic": "gut-regulation",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Acid chyme enters the duodenum. Put the steps in order.",
+   "options": [
+    "Acid touches the endocrine cells of the lining",
+    "Secretin enters the blood",
+    "The pancreas sends out bicarbonate",
+    "The acid is neutralized",
+    "Less secretin is released"
+   ],
+   "why": {
+    "correct": "The signal removes its own cause: a negative feedback loop."
+   }
+  },
+  {
+   "id": "hph-gut-regulation-13",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two hours after a meal, CCK in the blood is 8.0 ng/L. No more is released, and half of it disappears every 5 minutes. How much is left after 15 minutes, in ng/L?",
+   "why": {
+    "correct": "15 minutes are 3 half-lives: 8.0 → 4.0 → 2.0 → 1.0 ng/L. A gut hormone fades quickly once its trigger is gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      8,
+      15,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "ng/L",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        3
+       ]
+      },
+      "why": "Three half-lives means halving three times, not dividing by 3."
+     },
+     {
+      "value": 4,
+      "why": "That is after one half-life, 5 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-regulation-14",
+   "unit": "digestive-physiology",
+   "topic": "gut-regulation",
    "type": "single",
    "practice": "2",
    "level": "analyze",
@@ -461,7 +523,7 @@
    }
   },
   {
-   "id": "hph-gut-regulation-13",
+   "id": "hph-gut-regulation-15",
    "unit": "digestive-physiology",
    "topic": "gut-regulation",
    "type": "numeric",
@@ -514,7 +576,7 @@
    }
   },
   {
-   "id": "hph-gut-regulation-14",
+   "id": "hph-gut-regulation-16",
    "unit": "digestive-physiology",
    "topic": "gut-regulation",
    "type": "multi",
@@ -543,7 +605,7 @@
    }
   },
   {
-   "id": "hph-gut-regulation-15",
+   "id": "hph-gut-regulation-17",
    "unit": "digestive-physiology",
    "topic": "gut-regulation",
    "type": "multi",
