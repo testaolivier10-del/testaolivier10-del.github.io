@@ -1,0 +1,724 @@
+{
+ "stimuli": {
+  "cytokines-receptors-s1": {
+   "kind": "quantitative",
+   "title": "A signal that fades with distance",
+   "text": "A macrophage in a cut fingertip releases a cytokine. A lab measures the free cytokine at four places. The receptor for it is half full at 100 pM, so the filled share is <i>L</i>/(<i>L</i> + 100), with <i>L</i> in pM.",
+   "invented": true,
+   "table": {
+    "caption": "Cytokine around one macrophage (invented data for practice)",
+    "cols": [
+     "Place",
+     "Free cytokine (pM)"
+    ],
+    "rows": [
+     [
+      "10 µm away",
+      "300"
+     ],
+     [
+      "100 µm away",
+      "100"
+     ],
+     [
+      "1 mm away",
+      "5"
+     ],
+     [
+      "Blood in the arm",
+      "0.1"
+     ]
+    ]
+   }
+  },
+  "cytokines-receptors-s2": {
+   "kind": "quantitative",
+   "title": "One signal, or two?",
+   "text": "Macrophages from mice are kept for a day with one cytokine or with two. Then the lab counts how many of 100 swallowed bacteria each culture has killed.",
+   "invented": true,
+   "table": {
+    "caption": "Killing by macrophages (invented data for practice)",
+    "cols": [
+     "Added",
+     "Bacteria killed (of 100)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "4"
+     ],
+     [
+      "TNF",
+      "10"
+     ],
+     [
+      "interferon gamma",
+      "18"
+     ],
+     [
+      "TNF and interferon gamma",
+      "72"
+     ],
+     [
+      "TNF, interferon gamma and IL-10",
+      "15"
+     ]
+    ]
+   }
+  },
+  "cytokines-receptors-s3": {
+   "kind": "quantitative",
+   "title": "Receptors built from shared parts",
+   "text": "Lymphocyte lines with one broken receptor chain each are given one of four interleukins. Growth is given as a percentage of that in an unchanged line.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of three lines (% of the unchanged line) (invented data for practice)",
+    "cols": [
+     "Line",
+     "IL-2",
+     "IL-4",
+     "IL-7",
+     "IL-15"
+    ],
+    "rows": [
+     [
+      "Line 1",
+      "97",
+      "95",
+      "2",
+      "93"
+     ],
+     [
+      "Line 2",
+      "3",
+      "2",
+      "1",
+      "2"
+     ],
+     [
+      "Line 3",
+      "4",
+      "98",
+      "96",
+      "3"
+     ]
+    ]
+   }
+  },
+  "cytokines-receptors-s4": {
+   "kind": "quantitative",
+   "title": "Two ways to block a cytokine",
+   "text": "In a swollen joint, free cytokine is at 40 pM. Its receptor is half full at 10 pM. Drug D is a loose receptor that floats in the fluid and soaks up 90% of the free cytokine. Drug K is a protein that sits in the receptor on the cell and does not switch it on.",
+   "invented": true,
+   "table": {
+    "caption": "A joint with and without drugs (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Free cytokine (pM)",
+     "Receptors holding cytokine (%)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "40",
+      "80"
+     ],
+     [
+      "Drug D",
+      "4",
+      "?"
+     ],
+     [
+      "Drug K",
+      "40",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-cytokines-receptors-1",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A cytokine drifts past ten kinds of cells, and two of them respond. What sets these two apart?",
+   "options": [
+    "They are closest to a blood vessel",
+    "They carry the receptor for it",
+    "They have met this cytokine before",
+    "They have the gene for the cytokine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The signal is a protein in the fluid. The receptor decides who hears it.",
+    "options": [
+     "Position can change how much cytokine arrives. Without a receptor, even a lot does nothing.",
+     "Right: a cytokine acts on a cell that has its receptor and the machinery behind it.",
+     "Cytokine responses do not need an earlier meeting. That is a feature of memory cells and antigen.",
+     "Nearly every cell has the gene. Making a cytokine and responding to it are different things."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-2",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the receptors is filled on a cell 10 µm away?",
+   "stimulus": "cytokines-receptors-s1",
+   "why": {
+    "correct": "$\\frac{300}{300 + 100} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        300,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That divides 300 by 100. The bottom of the fraction is 300 + 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-3",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage is filled on a cell 1 mm away?",
+   "stimulus": "cytokines-receptors-s1",
+   "why": {
+    "correct": "$\\frac{5}{5 + 100} = 0.048$, or 4.8%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        5,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is 5/100. The bottom is 5 + 100, which gives a little less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-4",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell in this tissue needs at least 20% of its receptors filled to respond. How does the cytokine act here?",
+   "stimulus": "cytokines-receptors-s1",
+   "options": [
+    "On cells nearby, as a paracrine signal",
+    "On cells 1 mm away and beyond, but not nearer",
+    "On cells far away, as an endocrine signal",
+    "On no cell, since it is spread too thin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most cytokines are made in small amounts, are soon taken up or broken down, and stay local.",
+    "options": [
+     "Right: at 100 µm half of the receptors are filled, but at 1 mm less than 5% are.",
+     "The nearest cells have the most filled receptors.",
+     "In the blood 0.1 pM fills about 0.1% of the receptors.",
+     "75% of the receptors are filled 10 µm away."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-5",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a severe infection of the whole body, many macrophages release the cytokine at once and the blood level reaches 25 pM. By what factor does the filled share rise in distant cells, compared with 0.1 pM?",
+   "stimulus": "cytokines-receptors-s1",
+   "why": {
+    "correct": "At 25 pM: $\\frac{25}{125} = 0.20$. At 0.1 pM: $\\frac{0.1}{100.1} = 0.000999$. The ratio is about 200."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "bound",
+       "args": [
+        25,
+        100
+       ]
+      },
+      {
+       "fn": "bound",
+       "args": [
+        0.1,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        0.1
+       ]
+      },
+      "why": "That is how much the concentration rose. Work out the filled share for each level first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-6",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the two effects simply added up, how many bacteria would be killed with TNF and interferon gamma together?",
+   "stimulus": "cytokines-receptors-s2",
+   "why": {
+    "correct": "TNF adds 10 − 4 = 6. Interferon gamma adds 18 − 4 = 14. On top of the 4 killed anyway, that is 4 + 6 + 14 = 24."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        18,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "You added 10 and 18, so the 4 that are killed with nothing added were counted twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-7",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which word describes TNF and interferon gamma in this experiment?",
+   "stimulus": "cytokines-receptors-s2",
+   "options": [
+    "Antagonism: each holds the other back",
+    "Redundancy: each does the work of the other",
+    "Pleiotropy: each acts on many kinds of cell",
+    "Synergy: 72 is far more than the sum"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Synergy works like a two-key lock: strong killing starts when two messages agree.",
+    "options": [
+     "Then the pair would do worse than the better one alone.",
+     "Then one alone would do nearly as well as both.",
+     "One kind of cell was tested, so this cannot be seen here.",
+     "Right: adding up the separate effects predicts 24."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-8",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show about IL-10?",
+   "stimulus": "cytokines-receptors-s2",
+   "options": [
+    "It works together with TNF to kill more",
+    "It kills bacteria itself, but slowly",
+    "It holds the macrophages back",
+    "It has no effect on macrophages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some cytokines turn a response down. IL-10 is the best known of them.",
+    "options": [
+     "The number fell. That is the opposite.",
+     "Fewer bacteria died with it, not more.",
+     "Right: killing drops from 72 to 15 when IL-10 is there too.",
+     "The same mixture without IL-10 killed 72."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-9",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which extra row would show whether the 15 is due to IL-10 removing macrophages rather than calming them?",
+   "stimulus": "cytokines-receptors-s2",
+   "options": [
+    "A second culture with nothing added",
+    "A count of living macrophages in each culture",
+    "A culture with twice as many bacteria",
+    "A culture of bacteria with TNF alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A weaker response can mean fewer cells or quieter cells. Count them before choosing.",
+    "options": [
+     "That repeats the first row and says nothing about IL-10.",
+     "Right: if the cells are alive and as many as before, they are calm, not gone.",
+     "That changes the task, not the question of living cells.",
+     "TNF was already tested. The question is about IL-10."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-10",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chain is broken in line 1?",
+   "stimulus": "cytokines-receptors-s3",
+   "options": [
+    "A chain shared by the IL-2 and IL-15 receptors",
+    "The chain shared by the four receptors",
+    "A chain found in the IL-7 receptor alone",
+    "The gene for the cytokine IL-7 itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One failure points to a private chain.",
+    "options": [
+     "Both of these still work in line 1.",
+     "Then IL-2, IL-4 and IL-15 would fail as well.",
+     "Right: the other three cytokines still work.",
+     "IL-7 was added by the lab. The cells need its receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-11",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains line 2?",
+   "stimulus": "cytokines-receptors-s3",
+   "options": [
+    "It lacks one chain found in all four receptors",
+    "It lacks four chains, one for each receptor",
+    "It has lost the ability to take up food from the medium",
+    "It carries receptors that hold on too tightly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When one mutation wipes out several responses, look for the shared part.",
+    "options": [
+     "Right: this is the common gamma chain.",
+     "Each line has one broken chain, so one loss must explain all four.",
+     "The line was grown before the test, so it can take up food.",
+     "Tight binding would not stop four different cytokines from working."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-12",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you say about the chain broken in line 3?",
+   "stimulus": "cytokines-receptors-s3",
+   "options": [
+    "It is used by IL-2, and IL-15 makes up for it",
+    "The receptors for IL-4 and IL-7 both use it",
+    "The receptors for IL-2 and IL-15 both use it",
+    "It is the common gamma chain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IL-2 and IL-15 share two chains, the beta chain and the common gamma chain. That is why many of their effects overlap.",
+    "options": [
+     "IL-15 fails too, so it cannot make up for anything.",
+     "These two still work without it.",
+     "Right: these two fail together and the other two work.",
+     "IL-4 and IL-7 need that chain, and they still work."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-13",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A baby is born with a common gamma chain that does not work. What do you expect? Select all that apply.",
+   "stimulus": "cytokines-receptors-s3",
+   "options": [
+    "A dose of IL-7 repairs the problem",
+    "Lymphocytes develop poorly",
+    "TNF stops working as well",
+    "Several interleukins fail at once"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is the most common form of severe combined immunodeficiency. Chapter 18 returns to it.",
+    "options": [
+     "IL-7 is not what is missing. The receptor that hears it is.",
+     "IL-7 is needed for T cells to develop, and IL-15 for natural killer cells.",
+     "The TNF receptor belongs to a different family, with no gamma chain.",
+     "IL-2, IL-4, IL-7, IL-9, IL-15 and IL-21 all need this chain."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-14",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the receptors holds the cytokine with drug D?",
+   "stimulus": "cytokines-receptors-s4",
+   "why": {
+    "correct": "$\\frac{4}{4 + 10} = 0.286$, or about 29%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You took a tenth of 80%. The free cytokine fell to a tenth, but the filled share does not follow in a straight line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-15",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does drug K work?",
+   "stimulus": "cytokines-receptors-s4",
+   "options": [
+    "It binds the cytokine like a sponge",
+    "It stops cells from making the cytokine",
+    "It fills the receptor so the cytokine cannot",
+    "It destroys the cytokine in the fluid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Your body makes such a molecule too: IL-1Ra, which sits in the IL-1 receptor.",
+    "options": [
+     "That is what drug D does.",
+     "Then the free level would have dropped.",
+     "Right: that is a receptor antagonist. The cytokine is still there at 40 pM.",
+     "The free cytokine is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-16",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The cell responds fully with just 5% of its receptors filled. What follows for the two drugs at these doses?",
+   "stimulus": "cytokines-receptors-s4",
+   "options": [
+    "Neither can work while free cytokine is left",
+    "Both should work, since both lower the filled share",
+    "Drug K may do little, and drug D may work well",
+    "Drug D may do little, and drug K may work well"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cytokines act at tiny doses. A blocking drug must be in large excess.",
+    "options": [
+     "With K, 40 pM is left and yet hardly any of it finds a receptor.",
+     "Lowering is not enough. The share must fall below 5%.",
+     "K leaves 2% filled, below what is needed. D leaves 29%.",
+     "Right: D leaves 29% filled, far above 5%. K leaves 2%."
+    ]
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-17",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "IL-6 makes liver cells produce defense proteins and helps B cells to mature. IL-6 and IL-1β can both cause fever. Complete the statement.",
+   "why": {
+    "correct": "Pleiotropy: one to many. Redundancy: many to one."
+   },
+   "specific": {
+    "frame": "IL-6 acting differently on liver and B cells is ___. IL-6 and IL-1β causing the same effect is ___.",
+    "slots": {
+     "a": {
+      "label": "One cytokine, several effects",
+      "options": [
+       "pleiotropy",
+       "redundancy",
+       "synergy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is for several cytokines with one effect.",
+       "2": "That word is for two signals that do more together than their sum."
+      }
+     },
+     "b": {
+      "label": "Several cytokines, one effect",
+      "options": [
+       "redundancy",
+       "pleiotropy",
+       "an autocrine effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is for one cytokine with several effects.",
+       "2": "That is about which cell the signal reaches, not about overlap."
+      }
+     }
+    },
+    "model": "IL-6 acting differently on liver and B cells is pleiotropy. IL-6 and IL-1β causing the same effect is redundancy."
+   }
+  },
+  {
+   "id": "imm-cytokines-receptors-18",
+   "unit": "cytokines-inflammation",
+   "topic": "cytokines-receptors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An activated T cell releases IL-2. The IL-2 binds to receptors on that same cell, and the cell divides. Which terms fit? Select all that apply.",
+   "options": [
+    "Receptor antagonist",
+    "Autocrine",
+    "Redundant",
+    "Endocrine"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The same IL-2 can reach a neighbor as well. Then it is paracrine.",
+    "options": [
+     "IL-2 switches its receptor on.",
+     "The cell answers its own signal.",
+     "One cytokine is described, so no overlap is shown.",
+     "That would mean reaching distant cells through the blood."
+    ]
+   }
+  }
+ ]
+}

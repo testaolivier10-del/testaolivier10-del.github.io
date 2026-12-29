@@ -1,0 +1,72 @@
+{
+ "topic": "cytokines-receptors",
+ "hook": "One macrophage in a cut finger can raise your temperature and change what your liver makes. It never leaves the finger. It sends proteins, in amounts so small that some billionths of a gram per liter of blood are enough.",
+ "prereq": [
+  {
+   "q": "What does a macrophage do when it detects a microbe, besides eating it?",
+   "options": [
+    "It releases signals that call other cells",
+    "It turns into a lymphocyte",
+    "It leaves for the thymus"
+   ],
+   "correct": 0,
+   "why": "Macrophages raise the alarm with released proteins.",
+   "review": "myeloid-cells"
+  },
+  {
+   "q": "What happens when NF-κB enters the nucleus?",
+   "options": [
+    "Genes for cytokines are switched on",
+    "The cell copies its DNA",
+    "The receptor is destroyed"
+   ],
+   "correct": 0,
+   "why": "Toll-like receptors lead to NF-κB, and NF-κB to cytokine genes.",
+   "review": "toll-like-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "cytokines-range",
+  "caption": "Orange dots are cytokine. How far they reach depends on how much is made."
+ },
+ "chain": [
+  {
+   "cause": "A cell detects a microbe or damage",
+   "effect": "it makes and releases a cytokine"
+  },
+  {
+   "cause": "The cytokine spreads through the fluid and thins out",
+   "effect": "cells close by receive the most"
+  },
+  {
+   "cause": "It binds its receptor on a cell that carries one",
+   "effect": "proteins inside that cell pass the signal on"
+  },
+  {
+   "cause": "Other genes are read in the receiving cell",
+   "effect": "the cell moves, divides, kills or calms down"
+  }
+ ],
+ "ideas": [
+  "Cytokine: a small signal protein. The receptor decides which cells respond.",
+  "Reach: autocrine (itself), paracrine (neighbors), endocrine (through the blood).",
+  "Pleiotropy: one cytokine, many effects. Redundancy: many cytokines, one effect.",
+  "Synergy: together more than the sum. Antagonism: one holds the other back.",
+  "Receptors in a family share chains, such as the common gamma chain."
+ ],
+ "misconception": {
+  "wrong": "Each cytokine has one job, so blocking it removes one symptom.",
+  "right": "Most cytokines do several jobs in several cells. Blocking TNF calms a swollen joint, and it also weakens the defense against tuberculosis."
+ },
+ "check": [
+  "imm-cytokines-receptors-1",
+  "imm-cytokines-receptors-2",
+  "imm-cytokines-receptors-4",
+  "imm-cytokines-receptors-7",
+  "imm-cytokines-receptors-10",
+  "imm-cytokines-receptors-11",
+  "imm-cytokines-receptors-14",
+  "imm-cytokines-receptors-18"
+ ],
+ "summary": "Cytokines are small proteins that immune cells use to talk. They act at very low concentrations, mostly on neighbors, and a cell responds if it has the receptor. One cytokine can do many things, several can do the same thing, and pairs can strengthen or oppose each other. Their receptors come in families that share parts, so one broken chain can silence several cytokines."
+}
