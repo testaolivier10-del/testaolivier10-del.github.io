@@ -2491,6 +2491,15 @@
    ]
   },
   {
+   "id": "paneth-cell",
+   "term": "Paneth cell",
+   "aliases": [],
+   "taughtIn": "barriers-antimicrobial-peptides",
+   "dependsOn": [
+    "defensin"
+   ]
+  },
+  {
    "id": "lysozyme",
    "term": "lysozyme",
    "aliases": [],
@@ -2899,6 +2908,68 @@
    "dependsOn": []
   },
   {
+   "id": "janus-kinase",
+   "term": "Janus kinase",
+   "aliases": [
+    "JAK",
+    "JAK1",
+    "JAK2",
+    "JAK3",
+    "TYK2"
+   ],
+   "taughtIn": "jak-stat-cytokine-signaling",
+   "dependsOn": []
+  },
+  {
+   "id": "stat-protein",
+   "term": "STAT protein",
+   "aliases": [
+    "STAT",
+    "STAT1",
+    "STAT2",
+    "STAT3",
+    "STAT4",
+    "STAT5",
+    "STAT6"
+   ],
+   "taughtIn": "jak-stat-cytokine-signaling",
+   "dependsOn": [
+    "janus-kinase"
+   ]
+  },
+  {
+   "id": "jak-stat-pathway",
+   "term": "JAK-STAT pathway",
+   "aliases": [
+    "JAK-STAT"
+   ],
+   "taughtIn": "jak-stat-cytokine-signaling",
+   "dependsOn": [
+    "janus-kinase",
+    "stat-protein"
+   ]
+  },
+  {
+   "id": "socs-protein",
+   "term": "SOCS protein",
+   "aliases": [
+    "SOCS"
+   ],
+   "taughtIn": "jak-stat-cytokine-signaling",
+   "dependsOn": [
+    "jak-stat-pathway"
+   ]
+  },
+  {
+   "id": "jak-inhibitor",
+   "term": "JAK inhibitor",
+   "aliases": [],
+   "taughtIn": "jak-stat-cytokine-signaling",
+   "dependsOn": [
+    "janus-kinase"
+   ]
+  },
+  {
    "id": "gene-segment",
    "term": "gene segment",
    "aliases": [
@@ -3297,6 +3368,70 @@
    "taughtIn": "mhc-class-i-ii-structure",
    "dependsOn": [
     "mhc-class-ii"
+   ]
+  },
+  {
+   "id": "hla-polymorphism",
+   "term": "polymorphism",
+   "aliases": [
+    "polymorphic"
+   ],
+   "taughtIn": "hla-genetics",
+   "dependsOn": [
+    "human-leukocyte-antigen"
+   ]
+  },
+  {
+   "id": "polygeny",
+   "term": "polygenic",
+   "aliases": [
+    "polygeny"
+   ],
+   "taughtIn": "hla-genetics",
+   "dependsOn": [
+    "human-leukocyte-antigen"
+   ]
+  },
+  {
+   "id": "codominant-expression",
+   "term": "codominant",
+   "aliases": [
+    "codominance",
+    "codominantly"
+   ],
+   "taughtIn": "hla-genetics",
+   "dependsOn": []
+  },
+  {
+   "id": "hla-haplotype",
+   "term": "haplotype",
+   "aliases": [
+    "HLA haplotype",
+    "MHC haplotype"
+   ],
+   "taughtIn": "hla-genetics",
+   "dependsOn": [
+    "human-leukocyte-antigen"
+   ]
+  },
+  {
+   "id": "linkage-disequilibrium",
+   "term": "linkage disequilibrium",
+   "aliases": [],
+   "taughtIn": "hla-genetics",
+   "dependsOn": [
+    "hla-haplotype"
+   ]
+  },
+  {
+   "id": "hla-typing",
+   "term": "HLA typing",
+   "aliases": [
+    "tissue typing"
+   ],
+   "taughtIn": "hla-genetics",
+   "dependsOn": [
+    "hla-polymorphism"
    ]
   }
  ],

@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "hla-genetics-s1": {
+   "kind": "quantitative",
+   "title": "How many versions?",
+   "text": "The IPD-IMGT/HLA database lists each allele of the HLA genes found so far in people. HLA-DRA and HLA-DRB1 code for the alpha and beta chains of one class II molecule, HLA-DR.",
+   "source": "IPD-IMGT/HLA Database, release 3.66 (October 2026), statistics page",
+   "table": {
+    "caption": "Known HLA alleles, release 3.66",
+    "cols": [
+     "Gene",
+     "Alleles listed"
+    ],
+    "rows": [
+     [
+      "HLA-A",
+      "9,457"
+     ],
+     [
+      "HLA-B",
+      "11,328"
+     ],
+     [
+      "HLA-C",
+      "9,580"
+     ],
+     [
+      "HLA-DRA",
+      "136"
+     ],
+     [
+      "HLA-DRB1",
+      "4,056"
+     ]
+    ]
+   }
+  },
+  "hla-genetics-s2": {
+   "kind": "quantitative",
+   "title": "One family",
+   "text": "Four HLA haplotypes are found in the parents of a family. Each parent has two, one on each chromosome 6.",
+   "invented": true,
+   "table": {
+    "caption": "The parents' haplotypes (invented data for practice)",
+    "cols": [
+     "Haplotype",
+     "HLA-A",
+     "HLA-B",
+     "HLA-DRB1"
+    ],
+    "rows": [
+     [
+      "Mother, 1",
+      "A*02",
+      "B*44",
+      "DRB1*04"
+     ],
+     [
+      "Mother, 2",
+      "A*24",
+      "B*35",
+      "DRB1*11"
+     ],
+     [
+      "Father, 1",
+      "A*01",
+      "B*08",
+      "DRB1*03"
+     ],
+     [
+      "Father, 2",
+      "A*03",
+      "B*07",
+      "DRB1*15"
+     ]
+    ]
+   }
+  },
+  "hla-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Together more often than chance",
+   "text": "In an invented population, researchers count alleles and haplotypes on chromosome 6.",
+   "invented": true,
+   "table": {
+    "caption": "Frequencies in one population (invented data for practice)",
+    "cols": [
+     "Item",
+     "Share of chromosomes"
+    ],
+    "rows": [
+     [
+      "HLA-A*x",
+      "0.16"
+     ],
+     [
+      "HLA-B*y",
+      "0.10"
+     ],
+     [
+      "Chromosomes with both <i>x</i> and <i>y</i>",
+      "0.072"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-hla-genetics-1",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A person inherits HLA-B*07 from one parent and HLA-B*44 from the other. What do the cells with a nucleus show?",
+   "options": [
+    "A blend of the two in one molecule",
+    "One protein or the other, cell by cell",
+    "The protein of the stronger allele",
+    "Both proteins on each cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two alleles, two kinds of molecule, on the same cell.",
+    "options": [
+     "Each heavy chain is made from one allele. There are two kinds of molecule, not a mixture.",
+     "That is how antibody genes behave. HLA genes are read from both chromosomes.",
+     "Neither allele hides the other.",
+     "Right: HLA alleles are codominant, so both are used."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-2",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right way to read the number 11,328?",
+   "stimulus": "hla-genetics-s1",
+   "options": [
+    "It counts the kinds of HLA-B molecule on one human cell",
+    "It counts the peptides that one HLA-B molecule can hold",
+    "It counts versions in all people tested, two at most in each",
+    "It counts the copies of the HLA-B gene in one genome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare with antibodies, where the variety is inside each person.",
+    "options": [
+     "A cell shows one or two kinds of HLA-B.",
+     "The table lists alleles of the gene. Peptides are another matter.",
+     "Right: the variety is in the population. One person has one or two HLA-B alleles.",
+     "A person has two copies of the gene, one on each chromosome 6."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-3",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many alleles are listed for HLA-DRB1 as for HLA-DRA?",
+   "stimulus": "hla-genetics-s1",
+   "why": {
+    "correct": "$\\frac{4056}{136} = 29.8$, about 30 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      4056,
+      136
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4056,
+        136
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-4",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion about HLA-DR molecules fits these counts best?",
+   "stimulus": "hla-genetics-s1",
+   "options": [
+    "People differ mostly in the beta chain half of the groove",
+    "People do not differ in the peptides that HLA-DR can hold",
+    "People differ mostly in the alpha chain half of the groove",
+    "People make about 30 beta chains for each alpha chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most differences between HLA alleles change amino acids in or near the groove.",
+    "options": [
+     "Right: the alpha chain is nearly the same in everyone, while the beta chain has thousands of versions.",
+     "The beta chain forms half of the groove, so different beta chains hold different peptides.",
+     "The alpha chain gene is the one with few alleles.",
+     "The table counts alleles in a population, not proteins in a cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-5",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A daughter types as A*24, A*01, B*35, B*08, DRB1*11, DRB1*03. What did she inherit?",
+   "stimulus": "hla-genetics-s2",
+   "options": [
+    "Mother's haplotype 2 and father's haplotype 1",
+    "Mother's haplotype 2 and father's haplotype 2",
+    "Both of the haplotypes that the father carries",
+    "Mother's haplotype 1 and father's haplotype 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sort the alleles into blocks before you compare.",
+    "options": [
+     "Right: A*24, B*35, DRB1*11 come as one block and A*01, B*08, DRB1*03 as the other.",
+     "Father's haplotype 2 carries A*03 and B*07, which the daughter lacks.",
+     "A child gets one chromosome 6 from each parent.",
+     "Mother's haplotype 1 carries A*02 and B*44, which the daughter lacks."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-6",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that a brother has the same two haplotypes as this daughter? Give a fraction or a decimal.",
+   "stimulus": "hla-genetics-s2",
+   "why": {
+    "correct": "Half from the mother and half from the father: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      "1/2",
+      "1/2"
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance of sharing one certain haplotype from one parent. Both must match."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-7",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The daughter has three siblings, none a twin. What is the chance that at least one of them matches both of her haplotypes?",
+   "stimulus": "hla-genetics-s2",
+   "why": {
+    "correct": "Each fails to match with a chance of $\\frac{3}{4}$. All three fail: $(\\frac{3}{4})^3 = 0.42$. So $1 - 0.42 = 0.58$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "siblingMatch",
+     "args": [
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "You added three quarters. With four siblings that would give certainty, which is wrong."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        "3/4",
+        3
+       ]
+      },
+      "why": "That is the chance that no sibling matches. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-8",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A son types as A*02, A*01, B*44, B*08, DRB1*11, DRB1*03. How did this most likely come about?",
+   "stimulus": "hla-genetics-s2",
+   "options": [
+    "A crossover between the mother's two chromosomes",
+    "A new mutation in the DRB1 gene of the son",
+    "A swap of genes between mother and father",
+    "A crossover between the father's two chromosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Crossovers inside the HLA region are rare, about 1 to 3 in 100 meioses, but they happen.",
+    "options": [
+     "Right: A*02 and B*44 are from her haplotype 1 and DRB1*11 from her haplotype 2.",
+     "DRB1*11 is already present in the mother, so no mutation is needed.",
+     "Parents' chromosomes do not cross over with each other. Each parent makes gametes alone.",
+     "The father's block A*01, B*08, DRB1*03 arrived whole."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-9",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the two alleles were combined at random, what share of chromosomes would carry both?",
+   "stimulus": "hla-genetics-s3",
+   "why": {
+    "correct": "Multiply the two frequencies: $0.16 \\times 0.10 = 0.016$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.16,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.26,
+      "why": "You added. For two independent events that must both happen, multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-10",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as common is the pair as random combination predicts?",
+   "stimulus": "hla-genetics-s3",
+   "why": {
+    "correct": "$\\frac{0.072}{0.016} = 4.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.072,
+      0.016
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.072,
+        0.016
+       ]
+      },
+      "why": "That is the difference. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-11",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best name and reason for this pattern?",
+   "stimulus": "hla-genetics-s3",
+   "options": [
+    "Polygeny: several genes do the same kind of work",
+    "Codominance: both of the alleles are used in each cell",
+    "Linkage disequilibrium: the genes lie close together",
+    "Linkage disequilibrium: the genes lie on two chromosomes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a patient who needs a donor, it means that common haplotypes are easier to match than the allele counts suggest.",
+    "options": [
+     "That is true of HLA, but it does not explain the high count of this pair.",
+     "Codominance is about which alleles are shown, not about how often they travel together.",
+     "Right: crossovers between them are rare, so old combinations stay together, and selection may favor some.",
+     "Genes on different chromosomes are shuffled in each generation."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-12",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person is heterozygous at HLA-A and HLA-C but homozygous at HLA-B. How many different kinds of HLA-A, HLA-B and HLA-C molecule do the cells show?",
+   "why": {
+    "correct": "Two from HLA-A, one from HLA-B, two from HLA-C: 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the most a person can have. The two HLA-B alleles here are the same."
+     },
+     {
+      "value": 3,
+      "why": "That is the number of genes. Heterozygous genes give two products."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-13",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "HLA-DQ is made of an alpha and a beta chain, and both genes vary. A person has two different alleles for each. If any alpha can pair with any beta, how many kinds of HLA-DQ molecule can the cells show?",
+   "why": {
+    "correct": "Two alpha chains times two beta chains: 4 kinds. Two of them mix a chain from the mother with one from the father. Not each mixed pair is stable, so 4 is the most."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That leaves out the mixed pairs, a chain from the mother with one from the father."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-14",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it help a population that HLA genes are so polymorphic?",
+   "options": [
+    "The genes mutate faster while a person is infected",
+    "T cells grow better when parents share their alleles",
+    "Some people can show peptides of a new microbe well",
+    "Each person can bind peptides of any possible microbe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same variety makes organ matching hard. It was shaped by infections, not by transplants.",
+    "options": [
+     "HLA alleles are inherited. They do not change during an infection.",
+     "Sharing alleles lowers the number of different HLA molecules in the child.",
+     "Right: with many versions around, a microbe that hides from some people is shown by others.",
+     "One person has a few HLA molecules, each with its own limits."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-15",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a 1999 study of people with HIV, those who were homozygous at one or more HLA class I genes developed AIDS faster on average. Which statements fit this finding? Select all that apply.",
+   "options": [
+    "Each homozygous person became ill sooner than each other person",
+    "Being heterozygous prevents infection with HIV",
+    "More kinds of HLA molecule can show more viral peptides",
+    "HLA alleles change after a person is infected"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The benefit of being heterozygous is one reason why so many alleles persist.",
+    "options": [
+     "The finding is about averages. Single people varied.",
+     "All the people studied were already infected.",
+     "A heterozygous person has more grooves of different shapes.",
+     "Alleles are inherited and stay the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-16",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two parents carry four different HLA haplotypes between them. Leaving crossovers aside, what is true of each of their children? Select all that apply.",
+   "options": [
+    "The child is a complete match for one of the parents",
+    "The child shares one haplotype with each parent",
+    "The child's cells show alleles from both parents",
+    "The child matches at least one sibling at both haplotypes"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Parent and child are half matches. A full match is most likely among siblings.",
+    "options": [
+     "A child has one haplotype of each parent, so it matches each by half.",
+     "One chromosome 6 comes from each.",
+     "The genes are codominant.",
+     "There are four possible types, so a family can have children who all differ."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-17",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two siblings are compared, and neither is a twin. What is the chance that they share exactly one haplotype? The parents carry four different ones.",
+   "why": {
+    "correct": "They share the mother's but not the father's, or the father's but not the mother's: $\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "mul",
+       "args": [
+        "1/2",
+        "1/2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the chance of sharing both, or neither. There are two ways to share exactly one."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the chance of sharing at least one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-genetics-18",
+   "unit": "mhc-antigen-presentation",
+   "topic": "hla-genetics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name three facts about HLA genes.",
+   "why": {
+    "correct": "Genes, alleles, use: three different ideas."
+   },
+   "specific": {
+    "frame": "Several genes with the same job: HLA is ___. Many alleles in the population: HLA is ___. Both alleles are used in each cell: HLA is ___.",
+    "slots": {
+     "a": {
+      "label": "Several genes",
+      "options": [
+       "polygenic",
+       "polymorphic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is about many alleles of one gene."
+      }
+     },
+     "b": {
+      "label": "Many alleles",
+      "options": [
+       "polymorphic",
+       "polygenic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is about several genes."
+      }
+     },
+     "c": {
+      "label": "Both used",
+      "options": [
+       "codominant",
+       "allelically excluded"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true of antibody genes, not of HLA genes."
+      }
+     }
+    },
+    "model": "HLA is polygenic, polymorphic and codominant."
+   }
+  }
+ ]
+}
