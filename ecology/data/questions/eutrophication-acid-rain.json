@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "eutrophication-acid-rain-s1": {
+   "kind": "quantitative",
+   "title": "How green will the lake get?",
+   "text": "A common model gives the phosphorus in a lake in the long run: $P = \\frac{L}{q(1 + \\sqrt{T})}$. <i>L</i> is the load in g per m² per year, <i>q</i> the water that passes through in m per year, and <i>T</i> the residence time of water in years. For this lake <i>q</i> = 10 and <i>T</i> = 4. Algae become a nuisance above about 0.020 g per m³.",
+   "invented": true,
+   "table": {
+    "caption": "Phosphorus load of a lake (invented data for practice)",
+    "cols": [
+     "Source of phosphorus",
+     "Load (g per m² per year)"
+    ],
+    "rows": [
+     [
+      "Pipe of the sewage plant",
+      "0.70"
+     ],
+     [
+      "Farmland",
+      "0.40"
+     ],
+     [
+      "Forest and rain",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "eutrophication-acid-rain-s2": {
+   "kind": "quantitative",
+   "title": "The dead zone off Louisiana",
+   "text": "Each summer a team sails the northern Gulf of Mexico (also Gulf of America in US documents since 2025) and maps the area with less than 2 mg of oxygen per liter. Nutrients come mostly from farmland in the basin of the Mississippi.",
+   "source": "US National Oceanic and Atmospheric Administration, August 2026",
+   "table": {
+    "caption": "Hypoxic area in the northern Gulf",
+    "cols": [
+     "Quantity",
+     "Area (square miles)"
+    ],
+    "rows": [
+     [
+      "Forecast for summer 2026",
+      "7,027"
+     ],
+     [
+      "Measured, late July 2026",
+      "1,332"
+     ],
+     [
+      "Average of the last five years",
+      "3,745"
+     ],
+     [
+      "Goal for the five-year average, by 2035",
+      "1,900"
+     ]
+    ]
+   }
+  },
+  "eutrophication-acid-rain-s3": {
+   "kind": "quantitative",
+   "title": "Two lakes under the same rain",
+   "text": "Acid rain brings the same amount of acid to two lakes. The acid neutralizing capacity (ANC) is given in microequivalents per liter (µeq/L). When it falls below zero the lake turns acid.",
+   "invented": true,
+   "table": {
+    "caption": "Acid and two lakes (invented data for practice)",
+    "cols": [
+     "Lake",
+     "Rock below",
+     "ANC before (µeq/L)",
+     "Acid added over the years (µeq/L)"
+    ],
+    "rows": [
+     [
+      "North Tarn",
+      "Granite",
+      "55",
+      "80"
+     ],
+     [
+      "Marl Pond",
+      "Limestone",
+      "2,100",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-eutrophication-acid-rain-1",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What finally kills most fish in a lake that has been overfed with nutrients?",
+   "options": [
+    "The nutrients, which poison their blood",
+    "The algae, which eat fish eggs",
+    "Lack of oxygen, when dead algae rot",
+    "The heat that algae give off as they grow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So the chain has several links: nutrients, bloom, death of the bloom, decay, lack of oxygen.",
+    "options": [
+     "At these levels phosphate and nitrate are not the main danger to fish.",
+     "Algae make their own food.",
+     "Right: decomposers use the oxygen up, above all near the bottom.",
+     "Algae do not warm a lake to a deadly level."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-2",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What phosphorus concentration does the model predict, in g per m³?",
+   "stimulus": "eutrophication-acid-rain-s1",
+   "why": {
+    "correct": "$L = 0.70 + 0.40 + 0.10 = 1.20$. $P = \\frac{1.20}{10 \\times (1 + 2)} = 0.040$ g per m³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2,
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "sqrt",
+           "args": [
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "value": 0.12,
+      "why": "You left out the part with the residence time. Divide by 1 + 2 as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        50
+       ]
+      },
+      "why": "Take the square root of 4 before you add 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-3",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To what total load must it fall to reach 0.020 g per m³, in g per m² per year?",
+   "stimulus": "eutrophication-acid-rain-s1",
+   "why": {
+    "correct": "$L = P \\times q(1 + \\sqrt{T}) = 0.020 \\times 10 \\times 3 = 0.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.02,
+      10,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "Multiply by 1 + √<i>T</i> = 3 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-4",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The town can remove 90% of the phosphorus from the sewage. Is that enough?",
+   "stimulus": "eutrophication-acid-rain-s1",
+   "options": [
+    "Nearly: the load falls to 0.57, just below 0.60",
+    "No: the load stays above 1.0, since farmland is the largest source",
+    "Yes: the load falls to 0.12, far below 0.60",
+    "It depends on the number of fish, which is not given"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Point sources are often treated first, since one plant can catch most of the load at one place.",
+    "options": [
+     "Right: $0.07 + 0.40 + 0.10 = 0.57$. There is hardly any room for error.",
+     "Sewage is the largest source here, with 0.70.",
+     "That would mean 90% less from each source.",
+     "The model needs the load and the flow of water."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-5",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ten years later the load is down, but the lake is still green in late summer. The bottom water has no oxygen then. What is the most likely reason?",
+   "stimulus": "eutrophication-acid-rain-s1",
+   "options": [
+    "Fish have eaten the algae and set phosphorus free",
+    "Phosphorus comes out of the mud",
+    "The forest gives off more phosphorus than before",
+    "Sewage has turned the lake into a salt lake"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The deep water and the mud remember the past.",
+    "options": [
+     "Fish do not add phosphorus to the lake as a whole.",
+     "Right: this is internal loading. The model assumes that the lake has settled, and this one has not.",
+     "Nothing points to a change there.",
+     "Sewage does not do that."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-6",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent must the five-year average fall to reach the goal?",
+   "stimulus": "eutrophication-acid-rain-s2",
+   "why": {
+    "correct": "$\\frac{3745 - 1900}{3745} = 49\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1845,
+      3745
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1900,
+        3745
+       ]
+      },
+      "why": "That is the share that may remain."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1845,
+        1900
+       ]
+      },
+      "why": "Divide by the present average, not by the goal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-7",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tropical storm passed over the area just before the survey. How does this explain the difference between forecast and measurement?",
+   "stimulus": "eutrophication-acid-rain-s2",
+   "options": [
+    "Its rain washed nutrients out of the sea",
+    "Its wind blew the algae onto land",
+    "It drove the ship to another part of the Gulf",
+    "Its waves mixed oxygen down to the bottom"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Layers can form again within a week or two, and the oxygen falls again.",
+    "options": [
+     "Rain cannot remove dissolved nutrients from sea water.",
+     "A storm does not empty the sea of algae.",
+     "The survey follows a fixed grid.",
+     "Right: layered water had cut the bottom off from the air."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-8",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"The goal is reached, since 1,332 is below 1,900.\" What is wrong with this statement?",
+   "stimulus": "eutrophication-acid-rain-s2",
+   "options": [
+    "The goal is given in another unit",
+    "The goal is a five-year average, not one year",
+    "The goal is about tonnes of nitrogen and not about area",
+    "A small dead zone is worse than a large one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at what a target is based on before you compare.",
+    "options": [
+     "Both are in square miles.",
+     "Right: weather makes single years jump. The average is still about twice the goal.",
+     "It is stated as an area.",
+     "A smaller one harms less bottom life."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-9",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which measure in the farm states would lower the nitrate that reaches the Gulf?",
+   "stimulus": "eutrophication-acid-rain-s2",
+   "options": [
+    "Drain more wet fields, so that water leaves faster",
+    "Spread manure in winter on frozen ground",
+    "Grow cover crops in the months between harvest and sowing",
+    "Straighten the streams to shorten the way to the sea"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a nonpoint source: thousands of fields, each with a small part.",
+    "options": [
+     "Faster water means less denitrification on the way.",
+     "It washes off with the first rain.",
+     "Right: living roots take up nitrate that would leave with winter rain.",
+     "Shorter contact with the stream bed means less uptake."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-10",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ANC of North Tarn afterwards, in µeq/L?",
+   "stimulus": "eutrophication-acid-rain-s3",
+   "why": {
+    "correct": "$55 - 80 = -25$. The buffer is used up and the lake turns acid."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      55,
+      80
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 135,
+      "why": "Acid uses the capacity up. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-11",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Marl Pond hardly react?",
+   "stimulus": "eutrophication-acid-rain-s3",
+   "options": [
+    "Limestone dissolves and uses up acid",
+    "Limestone keeps rain from reaching the pond",
+    "Limestone contains bacteria that eat sulfate",
+    "Limestone makes the pond deeper than the tarn"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why acid rain harmed lakes in Scandinavia, eastern Canada and the Adirondacks, on hard rock with thin soil, more than lakes on limestone.",
+    "options": [
+     "Right: carbonate takes up hydrogen ions. $2{,}100 - 80 = 2{,}020$, a loss of 4%.",
+     "The rain is the same.",
+     "The rock itself neutralizes the acid.",
+     "ANC is given per liter, so depth plays no part."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-12",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rain has become much cleaner, but North Tarn recovers slowly. Why?",
+   "stimulus": "eutrophication-acid-rain-s3",
+   "options": [
+    "Its fish give off acid as they breathe",
+    "Its water is too cold for chemistry",
+    "Clean rain adds more acid than acid rain",
+    "Its soils lost much of their calcium"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At Hubbard Brook, calcium was added to a watershed as an experiment. Trees grew better there in the years after.",
+    "options": [
+     "CO₂ from fish is of no weight here.",
+     "Reactions with acid run in cold water too.",
+     "Clean rain is only slightly acid.",
+     "Right: weathering of granite replaces calcium and magnesium very slowly."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-13",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rain in clean air has a pH of about 5.6. How many times as much H⁺ does rain of pH 4.2 contain?",
+   "why": {
+    "correct": "$10^{5.6 - 4.2} = 10^{1.4} = 25$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      1.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1.4,
+      "why": "pH is a logarithm. Raise 10 to the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-14",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lake gets much phosphorus and much nitrogen. The town stops the nitrogen but not the phosphorus. Years later the lake is still green, now with other kinds of cyanobacteria. What happened?",
+   "options": [
+    "Kinds that fix N₂ from the air took over",
+    "Kinds that need no nitrogen for their proteins took over",
+    "Kinds that turn phosphorus into nitrogen took over",
+    "Kinds that live on sewage instead of light took over"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This speaks for cutting phosphorus in lakes. Whether nitrogen has to be cut as well is debated and differs from lake to lake.",
+    "options": [
+     "Right: they bring in the missing nitrogen themselves, as long as there is phosphorus.",
+     "All proteins contain nitrogen.",
+     "One element does not turn into another.",
+     "Cyanobacteria live by photosynthesis."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-15",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gases lead to acid rain? Select all that apply.",
+   "options": [
+    "Methane from cattle",
+    "Sulfur dioxide from burning coal",
+    "Oxygen from forests",
+    "Water vapor from cooling towers"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Nitrogen oxides from engines and power plants are the other main cause.",
+    "options": [
+     "Not right: it warms the climate but forms no strong acid.",
+     "Right: it becomes sulfuric acid in clouds.",
+     "Not right: oxygen alone makes no acid.",
+     "Not right: that is just water."
+    ]
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-16",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about acid soil.",
+   "why": {
+    "correct": "The spring melt is the worst time, when a whole winter of acid runs into the streams within days."
+   },
+   "specific": {
+    "frame": "Hydrogen ions push ___ off the clay, and rain washes it away. At low pH, ___ dissolves from minerals and harms roots and the gills of fish. So fish often die from ___ and not from acid alone.",
+    "slots": {
+     "a": {
+      "label": "Pushed off the clay",
+      "options": [
+       "calcium",
+       "sulfate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sulfate is negative and is not held by clay."
+      }
+     },
+     "b": {
+      "label": "Dissolves at low pH",
+      "options": [
+       "aluminum",
+       "nitrogen gas"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gas in the air is not a mineral."
+      }
+     },
+     "c": {
+      "label": "Fish die from",
+      "options": [
+       "metal on their gills",
+       "lack of algae"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few algae do not kill fish at once."
+      }
+     }
+    },
+    "model": "Calcium is pushed off the clay, aluminum dissolves, and fish die from metal on their gills."
+   }
+  },
+  {
+   "id": "eco-eutrophication-acid-rain-17",
+   "unit": "global-change",
+   "topic": "eutrophication-acid-rain",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1973 a lake in Ontario was split in two by a curtain. One half got carbon and nitrogen, the other carbon, nitrogen and phosphorus. Just the second half turned green. What does this design show?",
+   "options": [
+    "Nitrogen has no effect in any lake",
+    "Phosphorus made the difference in this lake",
+    "Carbon was the limiting nutrient of the lake",
+    "Curtains make algae grow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This was Lake 226 (Schindler, 1974). A photo from the air helped to get phosphates out of detergents in many places.",
+    "options": [
+     "One lake cannot show that.",
+     "Right: both halves got carbon and nitrogen, so the difference is phosphorus.",
+     "Both halves got carbon, and one stayed clear.",
+     "The curtain bordered both halves."
+    ]
+   }
+  }
+ ]
+}
