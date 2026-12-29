@@ -601,6 +601,66 @@
    "id": "eco-extinction-causes-14",
    "unit": "conservation-ecology",
    "topic": "extinction-causes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A team wants to measure a background rate of 0.1 E/MSY directly, by watching species for 50 years. How many species must it watch to expect one single extinction?",
+   "why": {
+    "correct": "One extinction needs $\\frac{10^6}{0.1} = 10^7$ species-years. Over 50 years that is $\\frac{10^7}{50} = 200{,}000$ species. So nobody measures it this way. It comes from fossils and family trees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000000.0,
+        0.1
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000.0,
+        0.1
+       ]
+      },
+      "why": "That is the number of species-years. Divide by the 50 years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000000.0,
+          0.1
+         ]
+        },
+        50
+       ]
+      },
+      "why": "Divide a million by 0.1. A lower rate needs more species, not fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-extinction-causes-15",
+   "unit": "conservation-ecology",
+   "topic": "extinction-causes",
    "type": "specific",
    "practice": "1",
    "level": "apply",
@@ -650,7 +710,7 @@
    }
   },
   {
-   "id": "eco-extinction-causes-15",
+   "id": "eco-extinction-causes-16",
    "unit": "conservation-ecology",
    "topic": "extinction-causes",
    "type": "multi",
@@ -678,7 +738,7 @@
    }
   },
   {
-   "id": "eco-extinction-causes-16",
+   "id": "eco-extinction-causes-17",
    "unit": "conservation-ecology",
    "topic": "extinction-causes",
    "type": "single",
