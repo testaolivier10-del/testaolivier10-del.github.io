@@ -32,7 +32,7 @@
    "text": "A ball of bread dough rises because yeast makes gas in it. Inside the dough there is hardly any oxygen. The dough gains 480 mL of CO<sub>2</sub>. In a warm kitchen, 1 mmol of gas takes up about 24 mL.",
    "invented": true,
    "table": {
-    "caption": "Molar masses (invented data for practice)",
+    "caption": "Molar masses (real values, rounded)",
     "cols": [
      "Substance",
      "Mass of 1 mmol (mg)"
@@ -56,7 +56,7 @@
   "fermentation-other-fuels-s3": {
    "kind": "quantitative",
    "title": "What is the goose burning?",
-   "text": "The ratio of CO₂ breathed out to O₂ taken in hints at the fuel. For glucose it is 6/6 = 1.0. For a fatty acid with 16 carbons the equation is C<sub>16</sub>H<sub>32</sub>O<sub>2</sub> + 23 O<sub>2</sub> → 16 CO<sub>2</sub> + 16 H<sub>2</sub>O. A trained goose flies in a wind tunnel.",
+   "text": "The ratio of CO₂ breathed out to O₂ taken in hints at the fuel. For glucose it is 6/6 = 1.0. For a fatty acid with 18 carbons the equation is C<sub>18</sub>H<sub>36</sub>O<sub>2</sub> + 26 O<sub>2</sub> → 18 CO<sub>2</sub> + 18 H<sub>2</sub>O. A trained goose flies in a wind tunnel.",
    "invented": true,
    "table": {
     "caption": "Gas ratio of one goose (invented data for practice)",
@@ -238,7 +238,7 @@
     "Turn it into ethanol and lose it slowly through the skin and the shell",
     "Turn it back into pyruvate and use it as fuel or to rebuild glucose",
     "Turn it straight into oxygen for its muscles",
-    "Store it in its bones for the following winter"
+    "Turn it into carbon dioxide without using any oxygen"
    ],
    "correct": 1,
    "why": {
@@ -247,7 +247,7 @@
      "Turtles do not make ethanol.",
      "Right: the reaction runs both ways, and the pyruvate can now go on.",
      "No animal makes O<sub>2</sub> from its food.",
-     "It is used up once there is oxygen."
+     "Breaking it down that far needs the transport chain, and so oxygen."
     ]
    }
   },
@@ -372,14 +372,14 @@
    "q": "What is the ratio of CO<sub>2</sub> to O<sub>2</sub> for the fatty acid?",
    "stimulus": "fermentation-other-fuels-s3",
    "why": {
-    "correct": "$\\frac{16}{23} = 0.70$."
+    "correct": "$\\frac{18}{26} = 0.69$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      16,
-      23
+      18,
+      26
      ]
     },
     "prob": false,
@@ -389,8 +389,8 @@
       "from": {
        "fn": "div",
        "args": [
-        23,
-        16
+        26,
+        18
        ]
       },
       "why": "That is upside down. CO<sub>2</sub> goes on top."
@@ -433,16 +433,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many acetyl CoA does one fatty acid with 16 carbons give?",
+   "q": "How many acetyl CoA does one fatty acid with 18 carbons give?",
    "stimulus": "fermentation-other-fuels-s3",
    "why": {
-    "correct": "Each acetyl group has two carbons: $\\frac{16}{2} = 8$."
+    "correct": "Each acetyl group has two carbons: $\\frac{18}{2} = 9$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      16,
+      18,
       2
      ]
     },
@@ -450,12 +450,12 @@
     "tol": 0,
     "mistakes": [
      {
-      "value": 16,
+      "value": 18,
       "why": "Each piece has two carbons, not one."
      },
      {
-      "value": 7,
-      "why": "Seven is the number of cuts. Seven cuts leave eight pieces."
+      "value": 8,
+      "why": "Eight is the number of cuts. Eight cuts leave nine pieces."
      }
     ]
    }
