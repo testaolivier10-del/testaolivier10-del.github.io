@@ -1,0 +1,71 @@
+{
+ "topic": "two-variable-graphs",
+ "hook": "On an old gravestone, the round patch of lichen is a clock. The older the stone, the wider the patch. You see it the moment both numbers go on one graph.",
+ "prereq": [
+  {
+   "q": "Does fish in a pond help to explain the number of tadpoles? Which is the response variable?",
+   "options": [
+    "The number of tadpoles",
+    "Fish in the pond",
+    "The pond"
+   ],
+   "correct": 0,
+   "why": "The response is what we want to explain.",
+   "review": "variable-types"
+  },
+  {
+   "q": "Sixty of 480 ticks from the north and 30 of 150 from the south are infected. Where is infection more common?",
+   "options": [
+    "In the south",
+    "In the north",
+    "It is equal"
+   ],
+   "correct": 0,
+   "why": "12.5% against 20%: compare percents, not counts.",
+   "review": "frequency-tables-bar-graphs"
+  }
+ ],
+ "figure": {
+  "figure": "graphs-for-two-variables",
+  "caption": "Sort the two variables into categorical and numerical. The graph follows from that."
+ },
+ "chain": [
+  {
+   "cause": "You name the explanatory and the response variable",
+   "effect": "you know what goes on which axis and which way to take percents"
+  },
+  {
+   "cause": "You ask whether each one is categorical or numerical",
+   "effect": "the kind of graph is settled"
+  },
+  {
+   "cause": "You compare the response across values of the explanatory variable",
+   "effect": "a difference or a trend shows an association"
+  },
+  {
+   "cause": "An association shows up",
+   "effect": "it is a pattern to explain, and not yet a cause"
+  }
+ ],
+ "ideas": [
+  "Two categorical: contingency table, grouped bars or a mosaic plot, with percents <b>within</b> each explanatory group.",
+  "One categorical, one numerical: one dot plot or histogram for each group, on the same scale.",
+  "Two numerical: a scatter plot. Say the direction, the form, how tight it is, and what does not fit.",
+  "Over time: a line graph. Lines mean that the order matters."
+ ],
+ "misconception": {
+  "wrong": "45 infected cows were on straw and 14 on sand, so straw has about three times the infection.",
+  "right": "More cows were on straw. Within each bedding 25% and 10% were infected, which is 2.5 times."
+ },
+ "check": [
+  "bst-two-variable-graphs-1",
+  "bst-two-variable-graphs-2",
+  "bst-two-variable-graphs-4",
+  "bst-two-variable-graphs-6",
+  "bst-two-variable-graphs-8",
+  "bst-two-variable-graphs-10",
+  "bst-two-variable-graphs-14",
+  "bst-two-variable-graphs-17"
+ ],
+ "summary": "Choose the graph from the types of the two variables. For two categorical variables, use a contingency table and compare percents within each explanatory group. For two numerical variables, draw a scatter plot with the explanatory variable on the horizontal axis and describe direction, form, strength and outliers. Use lines when the order matters, as with time. An association is not proof of a cause."
+}

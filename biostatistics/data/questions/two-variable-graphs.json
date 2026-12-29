@@ -1,0 +1,633 @@
+{
+ "stimuli": {
+  "two-variable-graphs-s1": {
+   "kind": "quantitative",
+   "title": "Bedding and udder infections",
+   "text": "A vet checks 320 cows on two kinds of bedding for infections of the udder.",
+   "invented": true,
+   "table": {
+    "caption": "Contingency table of 320 cows (invented data for practice)",
+    "cols": [
+     "Bedding",
+     "Infected",
+     "Not infected",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Straw",
+      "45",
+      "135",
+      "180"
+     ],
+     [
+      "Sand",
+      "14",
+      "126",
+      "140"
+     ],
+     [
+      "Total",
+      "59",
+      "261",
+      "320"
+     ]
+    ]
+   }
+  },
+  "two-variable-graphs-s2": {
+   "kind": "visual",
+   "title": "Lichens on gravestones",
+   "text": "Some lichens grow slowly on stone for centuries. A student measures the largest lichen on each of ten gravestones and reads the year on the stone.",
+   "invented": true,
+   "figure": "scatter-lichen-age"
+  },
+  "two-variable-graphs-s3": {
+   "kind": "quantitative",
+   "title": "Mosquitoes at two ponds",
+   "text": "Traps at two ponds are emptied once a week for six weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Mosquitoes per trap (invented data for practice)",
+    "cols": [
+     "Week",
+     "North pond",
+     "South pond"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "10"
+     ],
+     [
+      "2",
+      "30",
+      "14"
+     ],
+     [
+      "3",
+      "66",
+      "22"
+     ],
+     [
+      "4",
+      "84",
+      "31"
+     ],
+     [
+      "5",
+      "51",
+      "58"
+     ],
+     [
+      "6",
+      "20",
+      "73"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-two-variable-graphs-1",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that two variables are associated?",
+   "options": [
+    "Knowing one helps to predict the other",
+    "One of them is the cause of the other one",
+    "They were measured in the same units",
+    "They have the same average"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Association is about pattern. Cause is a further claim, and it needs more than a graph.",
+    "options": [
+     "Right: the distribution of one differs with the value of the other.",
+     "Causes can produce an association, but so can other things.",
+     "Variables in quite different units can be associated, such as age and height.",
+     "Averages of two different variables say nothing about a link."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-2",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the cows on straw are infected?",
+   "stimulus": "two-variable-graphs-s1",
+   "why": {
+    "correct": "Stay in the row for straw: $\\frac{45}{180} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      180
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        320
+       ]
+      },
+      "why": "You divided by all cows. The question is about cows on straw, 180."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        59
+       ]
+      },
+      "why": "That is the part of infected cows that were on straw. It turns the question around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-3",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for how much larger the infected proportion is on straw than on sand. Then give the number.",
+   "stimulus": "two-variable-graphs-s1",
+   "why": {
+    "correct": "$\\frac{45}{180} - \\frac{14}{140} = 0.25 - 0.10 = 0.15$, or 15 percentage points."
+   },
+   "setup": {
+    "answer": "45/180 - 14/140",
+    "mistakes": [
+     {
+      "expr": "(45 - 14) / 320",
+      "why": "Work out a proportion within each bedding first, then subtract."
+     },
+     {
+      "expr": "45/59 - 14/59",
+      "why": "Those split up the infected cows. Each bedding needs its own total."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       0.25,
+       0.1
+      ]
+     },
+     "prob": true
+    }
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-4",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows whether bedding and infection are associated?",
+   "stimulus": "two-variable-graphs-s1",
+   "options": [
+    "45 cows with 14 cows",
+    "59 cows with 261 cows",
+    "25% of straw cows with 10% of sand cows",
+    "76% of infected cows with 24% of infected cows"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take percents within each group of the explanatory variable, then compare the response.",
+    "options": [
+     "More cows were on straw, so the counts differ for that reason too.",
+     "That compares infected with healthy cows and ignores the bedding.",
+     "Right: percents within each bedding take out the difference in group size.",
+     "Straw also has more cows, so it would have more than half of the infections even without a link."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-5",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a mosaic plot with bedding across the bottom, what fraction of the width does straw take up?",
+   "stimulus": "two-variable-graphs-s1",
+   "why": {
+    "correct": "The width shows the size of the group: $\\frac{180}{320} = 0.5625$ of all cows. The height of the infected tile in it is 0.25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      320
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the height of the infected tile. The width shows how many cows were on straw."
+     },
+     {
+      "value": 0.5,
+      "why": "The columns of a mosaic plot are not equal. Straw has more cows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-6",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How would you describe the main pattern?",
+   "stimulus": "two-variable-graphs-s2",
+   "options": [
+    "Negative: older stones have smaller lichens",
+    "Positive: older stones have larger lichens",
+    "No association between age and width",
+    "Positive at first and negative after 90 years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Describe the direction, the form (here about a straight line), how tightly the points follow it, and any point that breaks the pattern.",
+    "options": [
+     "The points climb from left to right.",
+     "Right: the points climb close to a straight line.",
+     "Knowing the age tells you a lot about the width here.",
+     "One low point does not turn the pattern around. The oldest stone has the widest lichen."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-7",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how wide is the largest lichen on the stone that is 90 years old, in mm?",
+   "stimulus": "two-variable-graphs-s2",
+   "why": {
+    "correct": "Go up from 90 years to the point, then across to the axis: 40 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "You read the age. The width is on the vertical axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-8",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One stone is 135 years old, and its lichen is 30 mm wide. What makes this point unusual?",
+   "stimulus": "two-variable-graphs-s2",
+   "options": [
+    "Its age is far outside the range of the others",
+    "Its lichen is the smallest one in the graph",
+    "It is the oldest stone in the graph",
+    "Its lichen is small for a stone of that age"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A scatter plot can show an outlier that no graph of one variable would. Perhaps that stone was once cleaned.",
+    "options": [
+     "One stone is even older, 150 years.",
+     "Four other lichens are smaller than 30 mm.",
+     "The stone of 150 years is older.",
+     "Right: neither number is odd alone. The pair is."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-9",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The student wants to use lichens to tell the age of stones with no date. What should go on the horizontal axis then?",
+   "stimulus": "two-variable-graphs-s2",
+   "options": [
+    "Lichen width, because it is used to predict age",
+    "Age, because time goes on the horizontal axis",
+    "The number of the stone, because it names the unit",
+    "It makes no difference to the reader"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Explanatory below, response at the side. The question decides which is which.",
+    "options": [
+     "Right: the explanatory variable goes on the horizontal axis, and the question has changed.",
+     "Time often does, but here age is what we want to find out.",
+     "That would spread the points out in a meaningless order.",
+     "The points would show the same link, but readers expect the predictor below."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-10",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which graph shows best how the two ponds changed?",
+   "stimulus": "two-variable-graphs-s3",
+   "options": [
+    "Two pie charts, one for each pond",
+    "A single histogram of the 12 counts",
+    "A line graph with one line for each pond",
+    "A mosaic plot of ponds and weeks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Joining points with lines says that the order matters and that something happened in between.",
+    "options": [
+     "Weeks are not parts of one whole that need slices.",
+     "It would mix the ponds and lose the order of the weeks.",
+     "Right: the order in time matters, and two lines can be compared week by week.",
+     "That suits counts of two categorical variables. Change over time would be hard to follow."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-11",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mosquitoes per week did the North pond count rise on average from week 2 to week 4?",
+   "stimulus": "two-variable-graphs-s3",
+   "why": {
+    "correct": "It rose by $84 - 30 = 54$ in 2 weeks, so $\\frac{54}{2} = 27$ per week. On a line graph this is the steepness of the line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        84,
+        30
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mosquitoes/week",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the rise over both weeks. Divide by 2 weeks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-12",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement describes the difference between the ponds?",
+   "stimulus": "two-variable-graphs-s3",
+   "options": [
+    "North has more mosquitoes in each week",
+    "South copies North, with smaller numbers",
+    "Both ponds peak in week 4",
+    "North peaks early, and South is still rising"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With time, compare when things happen as well as how large they get.",
+    "options": [
+     "In weeks 5 and 6 South has more.",
+     "South does not fall in the last weeks. It is still climbing.",
+     "North does. South is highest in week 6.",
+     "Right: North is highest in week 4, and South in week 6, the last week."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-13",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Over the season North has 263 mosquitoes and South has 208. What does this total hide?",
+   "stimulus": "two-variable-graphs-s3",
+   "options": [
+    "That North had more mosquitoes in total",
+    "That the ponds were busy at different times",
+    "That the study used two traps, one in each pond",
+    "That mosquitoes can be counted"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A total or an average drops the second variable. The graph keeps it.",
+    "options": [
+     "The totals show that plainly.",
+     "Right: the totals are fairly close, while the weeks look quite different.",
+     "The two totals make that clear.",
+     "The totals are counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-14",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study records blood lead (a measured level) for 12 children from each of three towns. Which graph fits?",
+   "options": [
+    "A scatter plot of lead against town",
+    "A mosaic plot of lead and town",
+    "Three dot plots side by side on one scale",
+    "A line that joins the averages of the towns"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One numerical and one categorical variable: draw the numerical one for each group, on the same scale.",
+    "options": [
+     "Town is a category. A scatter plot needs numbers on both axes.",
+     "Lead is a measured amount. It would first have to be cut into groups, and detail would be lost.",
+     "Right: one numerical variable, three groups, and few enough values to show each one.",
+     "Towns have no order, so a line between them suggests a trend that is not there."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-15",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A scatter plot of 5,000 adults shows body mass against daily steps. The points form one dark blob. What would help the reader? Select all that apply.",
+   "options": [
+    "Make the points small and partly see-through",
+    "Join the points with a line from left to right",
+    "Show the first 20 adults on the list",
+    "Draw one panel for each age group"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "When points cover each other, the graph shows the outline of the cloud and hides how dense it is.",
+    "options": [
+     "Right: dark areas then show where many points lie.",
+     "With thousands of people this makes a tangle. Lines are for things in order.",
+     "That throws away nearly all the data, and the first 20 may be special.",
+     "Right: smaller clouds are easier to read, and a third variable can come into view."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-16",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a mosaic plot, the line between \"infected\" and \"not infected\" is at the same height in each column. What does that show?",
+   "options": [
+    "Infection is not associated with the column variable",
+    "Half of the individuals in the study are infected",
+    "The groups are equal in size",
+    "The data have probably been invented"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Steps in the line from column to column show an association. A level line shows none.",
+    "options": [
+     "Right: the infected proportion is the same in each group.",
+     "The height could be anything, as long as it is the same in each column.",
+     "Size is the width of the columns, not the height of the line.",
+     "Equal heights are what no association looks like. Real data come close to it."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-variable-graphs-17",
+   "unit": "graphs-summaries",
+   "topic": "two-variable-graphs",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A nurse wants to show how hours since the last meal relate to blood sugar in 60 people. Complete the statement.",
+   "why": {
+    "correct": "Types first, graph second, axes third."
+   },
+   "specific": {
+    "frame": "Both variables are ___, so the graph is a ___. Hours since the meal goes on the ___ axis.",
+    "slots": {
+     "a": {
+      "label": "Type",
+      "options": [
+       "numerical",
+       "categorical"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hours and blood sugar are both measured amounts."
+      }
+     },
+     "b": {
+      "label": "Graph",
+      "options": [
+       "scatter plot",
+       "mosaic plot",
+       "grouped bar graph"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for two categorical variables.",
+       "2": "That is for counts in groups."
+      }
+     },
+     "c": {
+      "label": "Axis",
+      "options": [
+       "horizontal",
+       "vertical"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hours are used to explain blood sugar, so they go below."
+      }
+     }
+    },
+    "model": "Both variables are numerical, so the graph is a scatter plot. Hours since the meal goes on the horizontal axis."
+   }
+  }
+ ]
+}
