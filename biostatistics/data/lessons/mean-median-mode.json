@@ -1,0 +1,71 @@
+{
+ "topic": "mean-median-mode",
+ "hook": "Eight people have a cold, and they cough for 7 days on average. Yet seven of the eight were done after a week or less. One person coughed for 26 days, and that one person moved the average for everybody.",
+ "prereq": [
+  {
+   "q": "A histogram has a long tail toward large values. What is the shape called?",
+   "options": [
+    "Skewed right",
+    "Skewed left",
+    "Symmetric"
+   ],
+   "correct": 0,
+   "why": "The name follows the tail.",
+   "review": "histograms-shape"
+  },
+  {
+   "q": "Which symbol stands for the mean of a sample?",
+   "options": [
+    "$\\bar{x}$",
+    "$\\mu$",
+    "$\\hat{p}$"
+   ],
+   "correct": 0,
+   "why": "The bar marks a sample mean. The Greek letter belongs to the population.",
+   "review": "populations-parameters"
+  }
+ ],
+ "figure": {
+  "figure": "mean-as-balance-point",
+  "caption": "Moving one value moves the balance point. The middle person stays the middle person."
+ },
+ "chain": [
+  {
+   "cause": "Each value pulls on the mean according to its distance",
+   "effect": "one far value can move it a lot"
+  },
+  {
+   "cause": "The median counts how many lie above and below",
+   "effect": "it does not matter how far away they are"
+  },
+  {
+   "cause": "The data have a long tail",
+   "effect": "the mean lies further toward the tail than the median"
+  },
+  {
+   "cause": "Groups of different size are combined",
+   "effect": "their means need weights, or small groups count too much"
+  }
+ ],
+ "ideas": [
+  "Mean: $\\bar{x} = \\frac{\\sum x}{n}$. Median: order the data, then take the middle. Mode: the most common value.",
+  "Skewed data or outliers: report the median. Roughly symmetric data: the mean is fine and is used in most methods.",
+  "The middle position in ordered data is (<i>n</i> + 1)/2. A position of 4.5 means halfway between the 4th and 5th values.",
+  "Weighted mean: multiply each value by its weight, add up, divide by the total of the weights."
+ ],
+ "misconception": {
+  "wrong": "The mean is 7 days, so half of the patients coughed for more than 7 days.",
+  "right": "Half lie above the <i>median</i>. Here just one of eight coughed for more than 7 days."
+ },
+ "check": [
+  "bst-mean-median-mode-1",
+  "bst-mean-median-mode-2",
+  "bst-mean-median-mode-3",
+  "bst-mean-median-mode-5",
+  "bst-mean-median-mode-6",
+  "bst-mean-median-mode-9",
+  "bst-mean-median-mode-12",
+  "bst-mean-median-mode-15"
+ ],
+ "summary": "The mean is the balance point, the median is the middle of the ordered data and the mode is the most common value. The mean feels every value, so tails and outliers pull it, while the median resists. Combine groups with a weighted mean, and use the geometric mean for values that grow by multiplying."
+}

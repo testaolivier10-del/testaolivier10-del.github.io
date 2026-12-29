@@ -1,0 +1,820 @@
+{
+ "stimuli": {
+  "mean-median-mode-s1": {
+   "kind": "quantitative",
+   "title": "How long a cough lasted",
+   "text": "Eight patients with a bad cold report how many days they coughed.",
+   "invented": true,
+   "table": {
+    "caption": "Days of coughing (invented data for practice)",
+    "cols": [
+     "Patient",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "rows": [
+     [
+      "Days",
+      "5",
+      "2",
+      "26",
+      "3",
+      "7",
+      "4",
+      "3",
+      "6"
+     ]
+    ]
+   }
+  },
+  "mean-median-mode-s2": {
+   "kind": "quantitative",
+   "title": "Fox litters",
+   "text": "Rangers count the pups in 40 fox dens.",
+   "invented": true,
+   "table": {
+    "caption": "Pups per den in 40 dens (invented data for practice)",
+    "cols": [
+     "Pups",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "rows": [
+     [
+      "Dens",
+      "8",
+      "12",
+      "10",
+      "5",
+      "3",
+      "2"
+     ]
+    ]
+   }
+  },
+  "mean-median-mode-s3": {
+   "kind": "quantitative",
+   "title": "Waiting times in three clinics",
+   "text": "A health system reports the mean wait in each of its clinics.",
+   "invented": true,
+   "table": {
+    "caption": "One week in three clinics (invented data for practice)",
+    "cols": [
+     "Clinic",
+     "Mean wait (minutes)",
+     "Patients"
+    ],
+    "rows": [
+     [
+      "Ash",
+      "12",
+      "300"
+     ],
+     [
+      "Bay",
+      "20",
+      "150"
+     ],
+     [
+      "Cove",
+      "45",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-mean-median-mode-1",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the median of a data set?",
+   "options": [
+    "The value that occurs most often",
+    "The sum of the values divided by their number",
+    "The middle value when the data are in order",
+    "The point halfway between the smallest and largest value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Order first, then find the middle. Without ordering, \"middle\" means nothing.",
+    "options": [
+     "That is the mode.",
+     "That is the mean.",
+     "Right: half of the values lie on each side of it.",
+     "That is the midrange. It depends on just two values, so it is rarely used."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-2",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean, in days?",
+   "stimulus": "mean-median-mode-s1",
+   "why": {
+    "correct": "$\\bar{x} = \\frac{5 + 2 + 26 + 3 + 7 + 4 + 3 + 6}{8} = \\frac{56}{8} = 7$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       5,
+       2,
+       26,
+       3,
+       7,
+       4,
+       3,
+       6
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You divided by 7. There are eight patients."
+     },
+     {
+      "value": 4.5,
+      "why": "That is the median. The mean adds the values and divides by 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-3",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the median, in days?",
+   "stimulus": "mean-median-mode-s1",
+   "why": {
+    "correct": "In order: 2, 3, 3, 4, 5, 6, 7, 26. The two in the middle are 4 and 5, so the median is $\\frac{4 + 5}{2} = 4.5$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "median",
+     "args": [
+      [
+       5,
+       2,
+       26,
+       3,
+       7,
+       4,
+       3,
+       6
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          3,
+          26
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You took the middle of the list as it was written. Put the values in order first."
+     },
+     {
+      "value": 4,
+      "why": "With eight values there are two in the middle, 4 and 5. Go halfway between them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-4",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which number describes a typical patient better here?",
+   "stimulus": "mean-median-mode-s1",
+   "options": [
+    "The mean, 7 days, because it uses each value",
+    "The median, 4.5 days, because one long cough does not move it",
+    "The mode, 3 days, because two patients had it",
+    "The mean, because the median leaves out 26 days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For skewed data or data with outliers, report the median, or give both.",
+    "options": [
+     "It does, and that is the trouble: one patient with 26 days pulls it up.",
+     "Right: seven of the eight patients coughed for 7 days or less.",
+     "Two of eight is hardly a pattern. The mode is weak for small sets of numbers.",
+     "The median does count that patient, as one of the four above the middle."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-5",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The record of 26 days was a typing slip for 10 days. After the correction, what happens?",
+   "stimulus": "mean-median-mode-s1",
+   "options": [
+    "Mean and median both fall by 2 days",
+    "The mean stays at 7, and the median falls",
+    "Neither changes, since there are still eight patients",
+    "The mean falls to 5, and the median stays at 4.5"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The median asks just whether a value is above or below the middle. The mean asks how far away it is.",
+    "options": [
+     "The median depends on the two middle values, and they do not change.",
+     "It is the other way around.",
+     "The sum falls by 16, so the mean has to fall.",
+     "Right: the sum goes from 56 to 40, and $\\frac{40}{8} = 5$. The order in the middle is the same."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-6",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mean number of pups per den. Then give the number.",
+   "stimulus": "mean-median-mode-s2",
+   "why": {
+    "correct": "Multiply each value by its number of dens: $\\frac{16 + 36 + 40 + 25 + 18 + 14}{40} = \\frac{149}{40} = 3.725$ pups."
+   },
+   "setup": {
+    "answer": "(2*8 + 3*12 + 4*10 + 5*5 + 6*3 + 7*2) / 40",
+    "mistakes": [
+     {
+      "expr": "(2 + 3 + 4 + 5 + 6 + 7) / 6",
+      "why": "That treats all litter sizes as equally common. Twelve dens had 3 pups and two had 7."
+     },
+     {
+      "expr": "(2*8 + 3*12 + 4*10 + 5*5 + 6*3 + 7*2) / 6",
+      "why": "You divided by the number of litter sizes. Divide by the number of dens."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       149,
+       40
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-7",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the median number of pups?",
+   "stimulus": "mean-median-mode-s2",
+   "why": {
+    "correct": "With 40 dens the middle lies between the 20th and the 21st. The first 8 dens have 2 pups and the next 12 have 3, so the 20th den has 3 pups. The 21st has 4. The median is 3.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "median",
+     "args": [
+      [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       5,
+       5,
+       5,
+       5,
+       5,
+       6,
+       6,
+       6,
+       7,
+       7
+      ]
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That is the middle of the numbers 2 to 7. Count through the dens instead."
+     },
+     {
+      "value": 10,
+      "why": "That is a number of dens. The median is a number of pups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-8",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mode?",
+   "stimulus": "mean-median-mode-s2",
+   "options": [
+    "3 pups",
+    "12 dens",
+    "7 pups",
+    "10 dens"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mode is a value of the variable, not a frequency.",
+    "options": [
+     "Right: 12 dens, more than for any other litter size.",
+     "That is how often the mode occurs. The mode is the litter size.",
+     "That is the largest litter, seen in two dens.",
+     "That is the count for litters of 4."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-9",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean wait of all 500 patients, in minutes?",
+   "stimulus": "mean-median-mode-s3",
+   "why": {
+    "correct": "Weight each clinic by its patients: $\\frac{12 \\times 300 + 20 \\times 150 + 45 \\times 50}{500} = \\frac{8850}{500} = 17.7$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          300
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          150
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          45,
+          50
+         ]
+        }
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         12,
+         20,
+         45
+        ]
+       ]
+      },
+      "why": "You averaged the three clinic means. That lets 50 patients count as much as 300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-10",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plain average of the three clinic means is 25.7 minutes. Why is it higher than the mean of all patients?",
+   "stimulus": "mean-median-mode-s3",
+   "options": [
+    "It counts each patient more than once",
+    "It gives the small, slow clinic too much weight",
+    "It leaves out the patients who did not wait",
+    "It is a median, which is higher for skewed data"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mean of means equals the overall mean if the groups are of equal size.",
+    "options": [
+     "No patient is counted here at all, just clinics.",
+     "Right: Cove has a tenth of the patients, but a third of the say.",
+     "They are inside the mean of their clinic.",
+     "It is a mean of three numbers. The median of 12, 20 and 45 is 20."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-11",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cove hires more staff, and its mean wait falls to 21 minutes. The numbers of patients stay the same. What is the new mean wait of all patients, in minutes?",
+   "stimulus": "mean-median-mode-s3",
+   "why": {
+    "correct": "$\\frac{3600 + 3000 + 21 \\times 50}{500} = \\frac{7650}{500} = 15.3$ minutes. A fall of 24 minutes in a clinic with a tenth of the patients lowers the whole by 2.4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        3600,
+        3000,
+        {
+         "fn": "mul",
+         "args": [
+          21,
+          50
+         ]
+        }
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         12,
+         20,
+         21
+        ]
+       ]
+      },
+      "why": "Weight each clinic by its number of patients."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17.7,
+        24
+       ]
+      },
+      "why": "Cove fell by 24 minutes, but it holds just a tenth of the patients."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-12",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these numbers would hardly change if the largest value in a set of 50 were typed ten times too large? Select all that apply.",
+   "options": [
+    "The mean",
+    "The median",
+    "The sum",
+    "The mean after the top and bottom 10% are cut off"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Such numbers are called resistant. The mean is not resistant.",
+    "options": [
+     "The sum grows by a large amount, so the mean moves.",
+     "Right: the largest value stays above the middle, wherever it is.",
+     "It grows by nine times the largest value.",
+     "Right: this trimmed mean drops the largest five values, so the slip is gone."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-13",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Five newborn puppies have a mean mass of 420 g. Four of them weigh 390, 410, 430 and 440 g. What does the fifth weigh, in g?",
+   "why": {
+    "correct": "The total is $5 \\times 420 = 2100$ g. The four add to 1,670 g, so the fifth weighs $2100 - 1670 = 430$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        420
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        390,
+        410,
+        430,
+        440
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         390,
+         410,
+         430,
+         440
+        ]
+       ]
+      },
+      "why": "That is the mean of the four. Use the total for five, $5 \\times 420$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-14",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Antibody levels after a vaccine are given as titers: 20, 80 and 320. What is their geometric mean?",
+   "why": {
+    "correct": "Multiply and take the cube root: $\\sqrt[3]{20 \\times 80 \\times 320} = \\sqrt[3]{512000} = 80$. Each titer is 4 times the one before, and 80 is the middle one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        80,
+        320
+       ]
+      },
+      0.3333333333333333
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is the ordinary mean. It is pulled up by 320."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        512000,
+        3
+       ]
+      },
+      "why": "After multiplying three values, take the cube root. Do not divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-15",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a study of hospital bills the mean is \\$9,400 and the median is \\$3,100. What does this suggest?",
+   "options": [
+    "Most patients paid about \\$9,400",
+    "One of the two numbers was worked out wrongly",
+    "The bills are skewed right, with a few very high ones",
+    "The bills are skewed left, with a few very low ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Which one to report depends on the question. A patient wants the median. A hospital that has to cover all the bills needs the mean.",
+    "options": [
+     "Half of them paid \\$3,100 or less.",
+     "A large gap is common for costs.",
+     "Right: a long tail to the right pulls the mean above the median.",
+     "Low values would pull the mean below the median."
+    ]
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-16",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A histogram of age at death in a country has a long tail toward young ages. Complete the statement.",
+   "why": {
+    "correct": "The mean moves toward the tail."
+   },
+   "specific": {
+    "frame": "The distribution is skewed ___. The mean is probably ___ the median, because the few ___ ages pull it.",
+    "slots": {
+     "a": {
+      "label": "Shape",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tail points toward small values, the young ages."
+      }
+     },
+     "b": {
+      "label": "Mean",
+      "options": [
+       "below",
+       "above",
+       "equal to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tail pulls the mean toward itself, to the young ages.",
+       "2": "That would fit a symmetric shape."
+      }
+     },
+     "c": {
+      "label": "Pulled by",
+      "options": [
+       "very low",
+       "very high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The highest ages are close to the hill. The far ones are the young ages."
+      }
+     }
+    },
+    "model": "The distribution is skewed left. The mean is probably below the median, because the few very low ages pull it."
+   }
+  },
+  {
+   "id": "bst-mean-median-mode-17",
+   "unit": "graphs-summaries",
+   "topic": "mean-median-mode",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A survey records the main crop of each of 90 farms. Which summary of the center makes sense?",
+   "options": [
+    "The mode",
+    "The mean",
+    "The median",
+    "The trimmed mean"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Nominal: mode. Ordinal: mode or median. Numerical: mean or median, and the mode for a peak.",
+    "options": [
+     "Right: the most common crop can be named for any categorical variable.",
+     "Crops cannot be added.",
+     "Crops have no order, so there is no middle.",
+     "There is nothing to add up or to put in order."
+    ]
+   }
+  }
+ ]
+}

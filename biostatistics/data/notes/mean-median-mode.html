@@ -1,0 +1,62 @@
+<p>Eight patients with a cold coughed for 5, 2, 26, 3, 7, 4, 3 and 6 days. How long does a cough last? The average is 7 days. But seven of the eight patients were done within a week. The question "what is typical?" has more than one answer, and the right one depends on the shape of the data.</p>
+
+<h2>The mean</h2>
+<p>Add up the values and divide by how many there are:</p>
+<p>$$\bar{x} = \frac{\sum x}{n}$$</p>
+<p>The sign $\sum$ (sigma) means "add up all of these", and <i>n</i> is the sample size. The mean of a whole population is written μ and is worked out in the same way.</p>
+<p>Think of the values as equal weights on a beam. The mean is the point where the beam balances.</p>
+<figure id="fig-balance" data-fig="mean-as-balance-point"><figcaption>One patient with a cough of 26 days pulls the balance point to 7. The median does not feel it.</figcaption></figure>
+
+<h2>The median</h2>
+<p>Put the values in order. The <b>median</b> is the one in the middle. Its position is (<i>n</i> + 1)/2.</p>
+<div class="worked">
+<p><b>Worked problem: mean and median by hand.</b> Seven monarch butterflies fly 38, 41, 45, 47, 52, 60 and 102 km in one day. Find the mean and the median. Then find both without the butterfly of 102 km.</p>
+<p><b>1. Mean:</b> the sum is 385, so $\bar{x} = \frac{385}{7} = 55$ km.</p>
+<p><b>2. Median:</b> the position is $\frac{7 + 1}{2} = 4$, and the 4th value is 47 km.</p>
+<p><b>3. Without 102 km:</b> the mean is $\frac{283}{6} = 47.2$ km. The position of the median is 3.5, halfway between 45 and 47, so the median is 46 km.</p>
+<p><b>4. Compare:</b> one butterfly moved the mean by almost 8 km and the median by 1 km.</p>
+</div>
+<p>The median is a <b>resistant statistic</b>: a few extreme values hardly change it. The mean is not. A compromise is the <b>trimmed mean</b>, which cuts the same share, say 10%, from each end and averages the rest.</p>
+
+<h2>The mode</h2>
+<p>The <b>mode</b> is the most common value. It is the one measure of the center that works for nominal data, such as the most common blood type. For measured values, where hardly any value repeats, speak of the class with the most values, the peak of the histogram.</p>
+
+<h2>Shape decides</h2>
+<figure id="fig-skew" data-fig="mean-median-and-skew"><figcaption>The mean moves toward the long tail.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Shape</th><th>Mean and median</th><th>Report</th></tr></thead>
+<tbody>
+<tr><th>Roughly symmetric</th><td>about equal</td><td>the mean</td></tr>
+<tr><th>Skewed right</th><td>mean above median</td><td>the median, or both</td></tr>
+<tr><th>Skewed left</th><td>mean below median</td><td>the median, or both</td></tr>
+<tr><th>Two peaks</th><td>both may lie in the dip</td><td>each group apart</td></tr>
+</tbody>
+</table>
+<p>The link between skew and the order of mean and median holds for most data with one peak. With small or odd data sets it can fail, so look at the graph as well.</p>
+<p>The question matters too. A patient who asks "how long will I wait?" needs the median. A manager who asks "how many nurse hours will 500 patients take?" needs the mean, because the mean times the number of patients gives the total.</p>
+
+<h2>Means from a frequency table</h2>
+<p>If 12 dens have 3 pups each, the value 3 counts 12 times. So multiply each value by its frequency:</p>
+<p>$$\bar{x} = \frac{\sum f x}{\sum f}$$</p>
+<p>For a table with classes, such as ages 20 to 29, use the middle of each class for <i>x</i>. The answer is then approximate.</p>
+
+<h2>Weighted means</h2>
+<p>The same idea joins groups. In a <b>weighted mean</b> each value counts according to its weight <i>w</i>: $\bar{x}_w = \frac{\sum w x}{\sum w}$.</p>
+<div class="worked">
+<p><b>Worked problem: combine two group means.</b> In a study 80 women have a mean cholesterol of 185 mg/dL and 20 men have a mean of 205 mg/dL. What is the mean of all 100 people?</p>
+<p><b>1. Totals:</b> $80 \times 185 = 14800$ and $20 \times 205 = 4100$.</p>
+<p><b>2. Add and divide:</b> $\frac{14800 + 4100}{100} = 189$ mg/dL.</p>
+<p><b>3. Check:</b> the answer lies between 185 and 205, and much closer to the larger group. The plain average, 195, would be wrong here.</p>
+</div>
+
+<h2>The geometric mean</h2>
+<p>Some quantities grow by multiplying. Antibody titers go 10, 20, 40, 80, and counts of bacteria spread over powers of ten. For them, multiply the <i>n</i> values and take the <i>n</i>-th root. The <b>geometric mean</b> of 10 and 1,000 is $\sqrt{10 \times 1000} = 100$, halfway in steps of ten. The ordinary mean, 505, is close to the larger value alone. Vaccine studies report "geometric mean titers" for this reason. All values have to be above zero.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Finding the median before ordering the data.</b></li>
+<li><b>Averaging averages.</b> Weight each one by its group size.</li>
+<li><b>Giving a frequency as the mode.</b> The mode is 3 pups, not 12 dens.</li>
+<li><b>"Half the values are above the mean."</b> That is true of the median.</li>
+<li><b>Expecting the mean to be a possible value.</b> A mean of 3.7 pups is fine, though no den has 3.7 pups.</li>
+</ul>
