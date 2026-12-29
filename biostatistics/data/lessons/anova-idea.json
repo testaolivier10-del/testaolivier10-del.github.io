@@ -1,0 +1,71 @@
+{
+ "topic": "anova-idea",
+ "hook": "Gardeners swear by copper, gravel or crushed eggshell to slow slugs down. Time four slugs on each, and the three means will differ. They would differ even if all three barriers were equally useless. How can you tell?",
+ "prereq": [
+  {
+   "q": "What does the variance of a sample measure?",
+   "options": [
+    "How far the values scatter around their mean",
+    "How far the mean lies from zero",
+    "How many values there are"
+   ],
+   "correct": 0,
+   "why": "It is the sum of squared distances from the mean, divided by n − 1.",
+   "review": "standard-deviation-variance"
+  },
+  {
+   "q": "What does a two-sample t-test compare?",
+   "options": [
+    "The means of two separate groups",
+    "The variances of two separate groups",
+    "Two measurements on each unit"
+   ],
+   "correct": 0,
+   "why": "ANOVA extends this to three or more groups.",
+   "review": "two-sample-t-pooled"
+  }
+ ],
+ "figure": {
+  "figure": "anova-idea-same-means",
+  "caption": "The means are the same in both panels. Only the top one is strong evidence that the barriers differ."
+ },
+ "chain": [
+  {
+   "cause": "Units in one group differ from each other",
+   "effect": "you can see how large ordinary chance scatter is"
+  },
+  {
+   "cause": "Chance scatter also moves the group means",
+   "effect": "the means differ a little even if no treatment works"
+  },
+  {
+   "cause": "A real effect pushes some means apart",
+   "effect": "the means spread out more than the scatter predicts"
+  },
+  {
+   "cause": "You divide the spread of the means by the scatter",
+   "effect": "F is near 1 with no effect and tends to be larger with one"
+  }
+ ],
+ "ideas": [
+  "$H_0$: all population means are equal. $H_A$: at least one differs from another.",
+  "$F = \\frac{\\text{variance estimated from the group means}}{\\text{variance estimated inside the groups}}$",
+  "With equal groups of size <i>n</i>, the top is <i>n</i> times the variance of the group means, and the bottom is the average of the group variances.",
+  "One ANOVA replaces many t-tests, each with its own risk of a false alarm."
+ ],
+ "misconception": {
+  "wrong": "ANOVA tests whether the groups have different variances, as its name says.",
+  "right": "ANOVA tests <b>means</b>. It compares two estimates of variance in order to do so."
+ },
+ "check": [
+  "bst-anova-idea-1",
+  "bst-anova-idea-2",
+  "bst-anova-idea-3",
+  "bst-anova-idea-4",
+  "bst-anova-idea-12",
+  "bst-anova-idea-14",
+  "bst-anova-idea-16",
+  "bst-anova-idea-17"
+ ],
+ "summary": "ANOVA asks one question about several means: are they all equal in the population? It compares the spread of the group means with the scatter inside the groups. If the ratio F is near 1, chance is enough to explain the gaps. If F is large, at least one mean probably differs. ANOVA does not tell you which one."
+}

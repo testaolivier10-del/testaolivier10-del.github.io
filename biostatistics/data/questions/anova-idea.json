@@ -1,0 +1,827 @@
+{
+ "stimuli": {
+  "anova-idea-s1": {
+   "kind": "quantitative",
+   "title": "Goats and three kinds of hay",
+   "text": "Nine goats are assigned at random to three kinds of hay, three goats for each kind. An observer counts how many times each goat chews in a minute.",
+   "invented": true,
+   "table": {
+    "caption": "Goats and three kinds of hay (invented data for practice)",
+    "cols": [
+     "Hay",
+     "Chews per minute",
+     "Mean",
+     "Variance"
+    ],
+    "rows": [
+     [
+      "Clover",
+      "12, 14, 16",
+      "14",
+      "4"
+     ],
+     [
+      "Straw",
+      "17, 20, 23",
+      "20",
+      "9"
+     ],
+     [
+      "Meadow",
+      "15, 17, 19",
+      "17",
+      "4"
+     ]
+    ]
+   }
+  },
+  "anova-idea-s2": {
+   "kind": "quantitative",
+   "title": "Mussels in two labs",
+   "text": "Two labs grow mussels in water of three salt levels, 8 mussels at each level, and measure shell growth in mm. The two labs find the same group means. Mussels in the South lab come from many different shores, and their growth varies far more.",
+   "invented": true,
+   "table": {
+    "caption": "Shell growth (invented data for practice)",
+    "cols": [
+     "Salt level",
+     "Mean, both labs (mm)",
+     "Standard deviation, North",
+     "Standard deviation, South"
+    ],
+    "rows": [
+     [
+      "Low",
+      "20",
+      "2",
+      "6"
+     ],
+     [
+      "Medium",
+      "23",
+      "2",
+      "6"
+     ],
+     [
+      "High",
+      "29",
+      "2",
+      "6"
+     ]
+    ]
+   }
+  },
+  "anova-idea-s3": {
+   "kind": "quantitative",
+   "title": "Four studies, two estimates each",
+   "text": "Four studies each compare four groups of 10 animals. For each study you see the variance estimated from the group means and the variance estimated from the scatter inside the groups. The units differ from study to study.",
+   "invented": true,
+   "table": {
+    "caption": "Two variance estimates (invented data for practice)",
+    "cols": [
+     "Study",
+     "From the group means",
+     "From the scatter inside groups"
+    ],
+    "rows": [
+     [
+      "Ants",
+      "12.0",
+      "11.5"
+     ],
+     [
+      "Beetles",
+      "3.0",
+      "0.5"
+     ],
+     [
+      "Crabs",
+      "90",
+      "60"
+     ],
+     [
+      "Mallards",
+      "0.8",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-anova-idea-1",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the variance of a single goat from the scatter inside the groups.",
+   "stimulus": "anova-idea-s1",
+   "why": {
+    "correct": "The groups have equal sizes, so average the three variances: $\\frac{4 + 9 + 4}{3} = 5.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       4,
+       9,
+       4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the sum of the three variances. Divide by the number of groups."
+     },
+     {
+      "from": {
+       "fn": "variance",
+       "args": [
+        [
+         12,
+         14,
+         16,
+         17,
+         20,
+         23,
+         15,
+         17,
+         19
+        ]
+       ]
+      },
+      "why": "That is the variance of all nine values together. It mixes in the differences between kinds of hay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-2",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now estimate the same variance from the three group means: the group size times the variance of the means. Write the setup, then give its value.",
+   "stimulus": "anova-idea-s1",
+   "why": {
+    "correct": "The grand mean is 17. The variance of the means is $\\frac{9 + 9 + 0}{2} = 9$. A mean of 3 goats varies one third as much as a single goat, so multiply by 3: 27."
+   },
+   "setup": {
+    "answer": "3 * ((14 - 17)^2 + (20 - 17)^2 + (17 - 17)^2) / 2",
+    "mistakes": [
+     {
+      "expr": "((14 - 17)^2 + (20 - 17)^2 + (17 - 17)^2) / 2",
+      "why": "That is the variance of the means. Multiply by the group size, 3, to get back to the variance of a single goat."
+     },
+     {
+      "expr": "3 * ((14 - 17)^2 + (20 - 17)^2 + (17 - 17)^2) / 3",
+      "why": "There are three means, so a variance divides by 3 − 1 = 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "variance",
+        "args": [
+         [
+          14,
+          20,
+          17
+         ]
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "bst-anova-idea-3",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the F ratio?",
+   "stimulus": "anova-idea-s1",
+   "why": {
+    "correct": "$F = \\frac{27}{5.67} = 4.76$. The means are more spread out than the scatter inside the groups predicts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anova",
+     "args": [
+      [
+       [
+        12,
+        14,
+        16
+       ],
+       [
+        17,
+        20,
+        23
+       ],
+       [
+        15,
+        17,
+        19
+       ]
+      ]
+     ],
+     "pick": "f"
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mean",
+         "args": [
+          [
+           4,
+           9,
+           4
+          ]
+         ]
+        },
+        27
+       ]
+      },
+      "why": "That is upside down. The estimate from the group means goes on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        {
+         "fn": "mean",
+         "args": [
+          [
+           4,
+           9,
+           4
+          ]
+         ]
+        }
+       ]
+      },
+      "why": "The top is 3 times the variance of the means, not the variance of the means itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-4",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that hay has no effect on chewing at all. What value of F would you expect, roughly?",
+   "stimulus": "anova-idea-s1",
+   "options": [
+    "About 0, because then the three sample means would be equal",
+    "About 1, because both estimates would then show plain chance scatter",
+    "About 3, because there are three kinds of hay in the study",
+    "About 4.76 again, because F does not depend on the hypothesis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the null hypothesis is true, top and bottom estimate the same variance, so their ratio lands near 1.",
+    "options": [
+     "Sample means differ by chance even when the population means are the same.",
+     "Right: with no effect, the means and the single goats both tell you about the same variance.",
+     "The number of groups does not set the typical value.",
+     "A value this large is unusual if hay has no effect."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-5",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The variance of the three means is 21. Find the F ratio for the North lab.",
+   "stimulus": "anova-idea-s2",
+   "why": {
+    "correct": "Top: $8 \\times 21 = 168$. Bottom: $2^2 = 4$. So $F = \\frac{168}{4} = 42$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        {
+         "fn": "variance",
+         "args": [
+          [
+           20,
+           23,
+           29
+          ]
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        168,
+        2
+       ]
+      },
+      "why": "The bottom is a variance. Square the standard deviation: 2² = 4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        21,
+        4
+       ]
+      },
+      "why": "Multiply the variance of the means by the group size, 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-6",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the F ratio for the South lab.",
+   "stimulus": "anova-idea-s2",
+   "why": {
+    "correct": "The top is the same, 168. The bottom is $6^2 = 36$. So $F = \\frac{168}{36} = 4.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        {
+         "fn": "variance",
+         "args": [
+          [
+           20,
+           23,
+           29
+          ]
+         ]
+        }
+       ]
+      },
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        168,
+        6
+       ]
+      },
+      "why": "Square the standard deviation before you divide."
+     },
+     {
+      "value": 42,
+      "why": "That is the North lab. Only the scatter differs, and it changes the bottom of the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-7",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The means are the same in both labs. Why is the North lab's evidence for an effect of salt stronger?",
+   "stimulus": "anova-idea-s2",
+   "options": [
+    "Its three means lie farther from the grand mean than in the South lab",
+    "It measured more mussels at each salt level than the South lab did",
+    "Its larger F shows that salt has a bigger effect on growth there",
+    "Its mussels scatter little, so chance alone rarely spreads means that far"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "F compares gaps with scatter. The same gaps count for more when the scatter is small.",
+    "options": [
+     "The table shows the same three means for both labs.",
+     "Both used 8 mussels at each level.",
+     "The gaps between means are equal. F measures evidence, not the size of an effect.",
+     "Right: gaps of 3 to 9 mm are large next to a scatter of 2 mm."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-8",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The South lab repeats its study with 16 mussels at each level and finds the same means and standard deviations. What is the new F ratio?",
+   "stimulus": "anova-idea-s2",
+   "why": {
+    "correct": "The top is the group size times 21, so it doubles: $\\frac{16 \\times 21}{36} = 9.33$. More mussels make the means steadier, so the same gaps are harder to blame on chance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        16,
+        {
+         "fn": "variance",
+         "args": [
+          [
+           20,
+           23,
+           29
+          ]
+         ]
+        }
+       ]
+      },
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          21
+         ]
+        },
+        36
+       ]
+      },
+      "why": "The group size went from 8 to 16, and it multiplies the top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          16,
+          21
+         ]
+        },
+        18
+       ]
+      },
+      "why": "The variance of single mussels does not shrink when you measure more of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-9",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the F ratio for the crabs?",
+   "stimulus": "anova-idea-s3",
+   "why": {
+    "correct": "$F = \\frac{90}{60} = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        90
+       ]
+      },
+      "why": "The estimate from the group means goes on top."
+     },
+     {
+      "value": 30,
+      "why": "Divide. An F ratio is a ratio, not a difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-10",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which study gives the strongest evidence that the population means differ?",
+   "stimulus": "anova-idea-s3",
+   "options": [
+    "Ants",
+    "Beetles",
+    "Crabs",
+    "Mallards"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With the same number of groups and animals, compare the ratios. The raw sizes depend on the units.",
+    "options": [
+     "F is 1.04, just what chance would give.",
+     "Right: F is 6, the largest of the four.",
+     "The numbers are large only because of the units. F is 1.5.",
+     "F is 0.2. The means are closer together than chance scatter predicts."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-11",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which studies are the group means <i>closer together</i> than the scatter inside the groups would predict? Select all that apply.",
+   "stimulus": "anova-idea-s3",
+   "options": [
+    "Ants",
+    "Beetles",
+    "Crabs",
+    "Mallards"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "F below 1 means that the top is smaller than the bottom. Chance does this quite often when the population means are equal.",
+    "options": [
+     "F is slightly above 1.",
+     "F is 6, so the means are far apart.",
+     "F is 1.5, above 1.",
+     "Right: F is 0.2, below 1. This is no evidence of a difference."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-12",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A study compares the mean sleep of patients on four hospital wards. What is the null hypothesis of the ANOVA?",
+   "options": [
+    "The four sample means are equal",
+    "At least one ward has a different population mean",
+    "The four population means are equal",
+    "The four population variances are different"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One-way ANOVA tests whether all population means are equal.",
+    "options": [
+     "Hypotheses are about populations, not samples.",
+     "That is the alternative hypothesis.",
+     "Right: $\\mu_1 = \\mu_2 = \\mu_3 = \\mu_4$.",
+     "ANOVA uses variances, but its question is about means."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-13",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You want to compare six groups with a separate t-test for each pair. How many tests is that?",
+   "why": {
+    "correct": "Each of 6 groups pairs with 5 others, and each pair is counted twice: $\\frac{6 \\times 5}{2} = 15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That counts each pair twice."
+     },
+     {
+      "value": 6,
+      "why": "Six is the number of groups. Count the pairs of groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-14",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that 15 tests are independent, all null hypotheses are true, and each test uses α = 0.05. What is the probability of at least one false alarm?",
+   "why": {
+    "correct": "Use the at-least-one rule: $1 - 0.95^{15} = 0.54$. The 15 pairs of six groups share data, so they are not quite independent, but the risk is still far above 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "familyError",
+     "args": [
+      0.05,
+      15
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "Adding 15 × 0.05 counts studies with two false alarms twice."
+     },
+     {
+      "value": 0.05,
+      "why": "That is the risk for one test. Fifteen tests give fifteen chances."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-15",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A technician finds that every value in <i>one</i> of three groups is 10 units too low and corrects it. Which part of the F ratio can change?",
+   "options": [
+    "The top alone, because one mean moves",
+    "The bottom alone, because the values move",
+    "Both parts, because three values depend on it",
+    "Neither part, because a constant was added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Shifting one group changes the gaps between means, not the scatter inside groups.",
+    "options": [
+     "Right: the whole group shifts, so the distances to its own mean stay the same.",
+     "Each value and its group mean move together, so the scatter is the same.",
+     "The scatter inside the group has not changed.",
+     "That would be true if all groups moved by the same amount."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-16",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lengths in an ANOVA are changed from cm to mm, so every value is multiplied by 10. What happens to F?",
+   "options": [
+    "It is multiplied by 10",
+    "It is multiplied by 100",
+    "It stays the same",
+    "It is divided by 10"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "F has no units, so it does not depend on the units of the data.",
+    "options": [
+     "Both variances change, and in the same way.",
+     "Each variance is multiplied by 100, but F is their ratio.",
+     "Right: both variances are multiplied by 100, which cancels.",
+     "The top and the bottom grow by the same factor."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-idea-17",
+   "unit": "anova-one-way",
+   "topic": "anova-idea",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ANOVA of five groups of wild bees gives a small p-value. Complete the conclusion.",
+   "why": {
+    "correct": "A one-way ANOVA answers one broad question: are all the means equal? Which ones differ is a second step."
+   },
+   "specific": {
+    "frame": "The data are evidence that {a}. The test {b}.",
+    "slots": {
+     "a": {
+      "label": "What the data support",
+      "options": [
+       "at least one population mean differs from another",
+       "all five population means differ",
+       "the five population variances differ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One group that stands apart is enough for a small p-value.",
+       "2": "The test compares means. Variances are only its tools."
+      }
+     },
+     "b": {
+      "label": "What it leaves open",
+      "options": [
+       "does not say which means differ",
+       "shows that the first mean is the largest",
+       "proves that chance played no part"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ANOVA does not rank the groups.",
+       "2": "A small p-value makes chance an unlikely explanation. It is not a proof."
+      }
+     }
+    },
+    "model": "The data are evidence that at least one population mean differs from another. The test does not say which means differ."
+   }
+  }
+ ]
+}
