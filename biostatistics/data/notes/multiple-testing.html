@@ -1,0 +1,63 @@
+<p>A team compares ten blood markers between people with and without migraine. Six of the ten p-values are below 0.05 (invented data). Six findings! Or is it? If no marker had anything to do with migraine, ten tests would still give at least one p-value below 0.05 about 40% of the time.</p>
+
+<h2>More tests, more false alarms</h2>
+<p>For one test, α is the risk of a Type I error when the null hypothesis is true. For a set of tests, called a <b>family</b>, you can ask for the chance of <i>at least one</i> false alarm. This is the <b>family-wise error rate</b>. If all <i>m</i> null hypotheses are true and the tests are independent, the at-least-one rule gives</p>
+<p>$$1 - (1 - \alpha)^m$$</p>
+<figure id="fig-family" data-fig="multiple-testing-family-error"><figcaption>Each test keeps its 5% risk. The family does not.</figcaption></figure>
+<p>This is the problem of <b>multiple testing</b>, also called multiple comparisons. It comes up whenever one study has many groups to compare, many outcomes, many subgroups or thousands of genes.</p>
+
+<h2>Guard the whole family: Bonferroni and Holm</h2>
+<p>The <b>Bonferroni correction</b> splits α evenly among the tests. With <i>m</i> tests, a result is significant if $p \le \frac{\alpha}{m}$. Or multiply each p-value by <i>m</i> (stopping at 1) and compare it with α. That product is an <b>adjusted p-value</b>, and many programs print it. The correction works whether or not the tests are independent. But it is strict, so it misses more real effects.</p>
+<p>The <b>Holm method</b> is a better deal. It gives the same protection and never finds less.</p>
+<ol>
+<li>Put the p-values in order, smallest first.</li>
+<li>Compare the smallest with $\frac{\alpha}{m}$, the next with $\frac{\alpha}{m - 1}$, then $\frac{\alpha}{m - 2}$, and so on. The last one meets plain α.</li>
+<li>Stop at the first p-value that fails. It and all larger ones are not significant.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: four tests.</b> A trial of a skin cream tests itch, redness, sleep and dryness. The p-values are 0.013, 0.002, 0.030 and 0.016. What is significant at a family-wise α of 0.05?</p>
+<p><b>1. Bonferroni.</b> The cutoff is $\frac{0.05}{4} = 0.0125$. Redness (0.002) passes, and nothing else does.</p>
+<p><b>2. Holm, in order.</b> 0.002 against 0.0125: pass. 0.013 against $\frac{0.05}{3} = 0.0167$: pass. 0.016 against $\frac{0.05}{2} = 0.025$: pass. 0.030 against 0.05: pass.</p>
+<p><b>3. Result.</b> Holm finds all four, with the same guarantee: the chance of even one false alarm is at most 5%.</p>
+</div>
+
+<h2>Guard the list: the false discovery rate</h2>
+<p>Suppose that you screen 6,000 proteins. Bonferroni asks for a p-value below 0.0000083, and most real changes will not reach that. Often you can live with a few wrong names on your list, as long as most are right. Then control another quantity. The <b>false discovery rate</b> is the expected share of false alarms among the results that you call significant.</p>
+<p>The <b>Benjamini-Hochberg procedure</b> (1995) does this. Choose the rate <i>q</i> that you accept, such as 0.05.</p>
+<ol>
+<li>Order the p-values, smallest first, and number them $i = 1, 2, ..., m$.</li>
+<li>Give each rank its own cutoff, $\frac{i}{m} \times q$.</li>
+<li>Find the <i>largest</i> rank whose p-value meets its cutoff. That result and all those with smaller p-values are significant.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: ten markers.</b> The p-values are 0.0004, 0.0075, 0.012, 0.021, 0.026, 0.048, 0.19, 0.41, 0.55 and 0.83. Use <i>q</i> = 0.05.</p>
+<p><b>1. Cutoffs.</b> $\frac{i}{10} \times 0.05$ gives 0.005, 0.010, 0.015, 0.020, 0.025, 0.030 and so on.</p>
+<p><b>2. Compare.</b> Rank 6: 0.048 against 0.030, no. Rank 5: 0.026 against 0.025, no. Rank 4: 0.021 against 0.020, no. Rank 3: 0.012 against 0.015, yes. (Ranks 7 to 10 fail too.)</p>
+<p><b>3. Result.</b> Ranks 1, 2 and 3 are significant.</p>
+<p><b>4. Compare methods.</b> With no correction there are six results. Bonferroni and Holm keep one.</p>
+</div>
+<figure id="fig-bh" data-fig="multiple-testing-bh-line"><figcaption>The Bonferroni cutoff is flat. The Benjamini-Hochberg cutoff rises with the rank. Filled dots are significant with Benjamini-Hochberg.</figcaption></figure>
+<p>The procedure is proven for independent tests and for tests that rise and fall together, which covers many real cases.</p>
+
+<h2>Which one should you use?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Bonferroni</th><th>Holm</th><th>Benjamini-Hochberg</th></tr></thead>
+<tbody>
+<tr><th>Controls</th><td colspan="2">the chance of any false alarm</td><td>the expected share of false alarms on the list</td></tr>
+<tr><th>Smallest p-value meets</th><td>α/m</td><td>α/m</td><td>q/m</td></tr>
+<tr><th>Largest p-value meets</th><td>α/m</td><td>α</td><td>q</td></tr>
+<tr><th>Power</th><td>lowest</td><td>a little higher</td><td>highest</td></tr>
+<tr><th>Good for</th><td>a few tests, quick by hand</td><td>a few tests where each claim matters</td><td>long lists that will be checked again</td></tr>
+</tbody>
+</table>
+<p>What belongs to one family is a judgment. A good question is: which tests could each have led to the claim I am making? Decide before you see the data. Some researchers do not adjust when a study is openly a first look, but then they must report every test. All agree on one thing: do not hide how many tests you ran.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting just the tests that you report.</b> <i>m</i> includes all the ones that you ran in the family.</li>
+<li><b>Correcting twice.</b> An adjusted p-value is compared with α, not with α/m.</li>
+<li><b>Stopping too early in Benjamini-Hochberg.</b> Look for the <i>largest</i> rank that passes, even if a smaller rank fails.</li>
+<li><b>Going on after a failure in Holm.</b> There you do stop.</li>
+<li><b>Mixing up α and the false discovery rate.</b> α is a share of the true null hypotheses. The false discovery rate is a share of your findings.</li>
+<li><b>Reading "not significant after correction" as "no effect".</b> A strict cutoff misses real effects.</li>
+</ul>

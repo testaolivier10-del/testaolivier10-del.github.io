@@ -1,0 +1,23 @@
+{
+ "multiple-testing-problem": {
+  "def": "The more hypotheses you test, the more likely it is that some small p-values come from chance alone."
+ },
+ "family-wise-error-rate": {
+  "def": "The probability of at least one Type I error in a whole set (a \"family\") of tests."
+ },
+ "bonferroni-correction": {
+  "def": "A simple way to control the family-wise error rate: compare each p-value with α divided by the number of tests, m."
+ },
+ "holm-method": {
+  "def": "A stepwise version of Bonferroni. Order the p-values, compare the smallest with α/m, the next with α/(m − 1), and so on, and stop at the first failure. It never rejects less than Bonferroni."
+ },
+ "false-discovery-rate": {
+  "def": "The expected share of false alarms among the results that you call significant."
+ },
+ "benjamini-hochberg": {
+  "def": "A way to control the false discovery rate. Find the largest rank i whose p-value is at or below i × q/m, and call that result and all smaller p-values significant."
+ },
+ "adjusted-p-value": {
+  "def": "A p-value that already includes the correction for the number of tests, so that you can compare it with α directly."
+ }
+}

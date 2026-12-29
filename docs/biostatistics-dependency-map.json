@@ -5168,6 +5168,53 @@
    ]
   },
   {
+   "id": "normal-quantile-plot",
+   "term": "normal quantile plot",
+   "aliases": [
+    "Q-Q plot",
+    "QQ plot",
+    "normal probability plot",
+    "quantile plot"
+   ],
+   "taughtIn": "checking-assumptions",
+   "dependsOn": [
+    "z-score"
+   ]
+  },
+  {
+   "id": "normality-test",
+   "term": "normality test",
+   "aliases": [
+    "Shapiro-Wilk test",
+    "Shapiro-Wilk",
+    "test of normality"
+   ],
+   "taughtIn": "checking-assumptions",
+   "dependsOn": [
+    "p-value"
+   ]
+  },
+  {
+   "id": "clustered-data",
+   "term": "clustered data",
+   "aliases": [
+    "clustered measurements"
+   ],
+   "taughtIn": "checking-assumptions",
+   "dependsOn": [
+    "pseudoreplication"
+   ]
+  },
+  {
+   "id": "sensitivity-analysis",
+   "term": "sensitivity analysis",
+   "aliases": [],
+   "taughtIn": "checking-assumptions",
+   "dependsOn": [
+    "outlier"
+   ]
+  },
+  {
    "id": "goodness-of-fit-test",
    "term": "goodness-of-fit test",
    "aliases": [
@@ -5341,6 +5388,41 @@
    "dependsOn": [
     "chi-square-independence",
     "continuity-correction"
+   ]
+  },
+  {
+   "id": "fishers-exact-test",
+   "term": "Fisher's exact test",
+   "aliases": [
+    "Fisher exact test",
+    "Fisher's test"
+   ],
+   "taughtIn": "fisher-small-counts",
+   "dependsOn": [
+    "two-by-two-table",
+    "null-distribution"
+   ]
+  },
+  {
+   "id": "fixed-margins",
+   "term": "fixed margins",
+   "aliases": [
+    "margins of a table"
+   ],
+   "taughtIn": "fisher-small-counts",
+   "dependsOn": [
+    "contingency-table"
+   ]
+  },
+  {
+   "id": "small-expected-rule",
+   "term": "rule for small expected counts",
+   "aliases": [
+    "Cochran's rule"
+   ],
+   "taughtIn": "fisher-small-counts",
+   "dependsOn": [
+    "chi-square-independence"
    ]
   },
   {
@@ -5524,6 +5606,95 @@
    "taughtIn": "anova-assumptions",
    "dependsOn": [
     "eta-squared"
+   ]
+  },
+  {
+   "id": "multiple-testing-problem",
+   "term": "multiple testing",
+   "aliases": [
+    "multiple comparisons",
+    "multiple testing problem"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "type-i-error",
+    "p-value"
+   ]
+  },
+  {
+   "id": "family-wise-error-rate",
+   "term": "family-wise error rate",
+   "aliases": [
+    "familywise error rate",
+    "FWER",
+    "experiment-wise error rate"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "multiple-testing-problem",
+    "type-i-error-rate"
+   ]
+  },
+  {
+   "id": "bonferroni-correction",
+   "term": "Bonferroni correction",
+   "aliases": [
+    "Bonferroni"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "family-wise-error-rate",
+    "significance-level"
+   ]
+  },
+  {
+   "id": "holm-method",
+   "term": "Holm method",
+   "aliases": [
+    "Holm correction",
+    "Holm-Bonferroni",
+    "Holm"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "bonferroni-correction"
+   ]
+  },
+  {
+   "id": "false-discovery-rate",
+   "term": "false discovery rate",
+   "aliases": [
+    "FDR",
+    "false discovery",
+    "false discoveries"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "multiple-testing-problem"
+   ]
+  },
+  {
+   "id": "benjamini-hochberg",
+   "term": "Benjamini-Hochberg procedure",
+   "aliases": [
+    "Benjamini-Hochberg",
+    "Benjamini-Hochberg method"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "false-discovery-rate"
+   ]
+  },
+  {
+   "id": "adjusted-p-value",
+   "term": "adjusted p-value",
+   "aliases": [
+    "corrected p-value"
+   ],
+   "taughtIn": "multiple-testing",
+   "dependsOn": [
+    "p-value",
+    "multiple-testing-problem"
    ]
   }
  ],

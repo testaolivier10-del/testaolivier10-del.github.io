@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "multiple-testing-s1": {
+   "kind": "quantitative",
+   "title": "Five signs of frog health",
+   "text": "A pond is cleaned. Ecologists compare frogs before and after on five measures, chosen in advance, with one test for each. They want α = 0.05 for the whole family of tests.",
+   "invented": true,
+   "table": {
+    "caption": "Five tests, smallest p-value first (invented data for practice)",
+    "cols": [
+     "Rank",
+     "Measure",
+     "p-value"
+    ],
+    "rows": [
+     [
+      "1",
+      "Jump length",
+      "0.004"
+     ],
+     [
+      "2",
+      "Skin mucus",
+      "0.011"
+     ],
+     [
+      "3",
+      "Body mass",
+      "0.020"
+     ],
+     [
+      "4",
+      "Call rate",
+      "0.040"
+     ],
+     [
+      "5",
+      "Eye color",
+      "0.300"
+     ]
+    ]
+   }
+  },
+  "multiple-testing-s2": {
+   "kind": "quantitative",
+   "title": "Screening 2,000 genes",
+   "text": "A lab tests 2,000 genes for a change in activity after a cold night. In this example we know the truth: 100 genes really change and 1,900 do not. The table counts the genes called significant by two rules.",
+   "invented": true,
+   "table": {
+    "caption": "Genes called significant (invented data for practice)",
+    "cols": [
+     "Rule",
+     "Truly changed (of 100)",
+     "Not changed (of 1,900)"
+    ],
+    "rows": [
+     [
+      "p at or below 0.05, no correction",
+      "80",
+      "95"
+     ],
+     [
+      "Benjamini-Hochberg at 0.05",
+      "58",
+      "3"
+     ]
+    ]
+   }
+  },
+  "multiple-testing-s3": {
+   "kind": "quantitative",
+   "title": "Four plans",
+   "text": "Four teams describe their plans before they collect data.",
+   "invented": true,
+   "table": {
+    "caption": "Plans for testing (invented data for practice)",
+    "cols": [
+     "Team",
+     "Plan"
+    ],
+    "rows": [
+     [
+      "A",
+      "One trial, one main outcome, one test"
+     ],
+     [
+      "B",
+      "One trial of a new drug, three main outcomes. Any one of them would lead to approval."
+     ],
+     [
+      "C",
+      "A first screen of 6,000 proteins. The best candidates go on to a second study."
+     ],
+     [
+      "D",
+      "Compare the patients of one hospital with the rest of the country on 25 measures, and report the ones with p below 0.05"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-multiple-testing-1",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "With the Bonferroni correction, what cutoff does each p-value have to meet?",
+   "stimulus": "multiple-testing-s1",
+   "why": {
+    "correct": "$\\frac{0.05}{5} = 0.01$. Of the five p-values, 0.004 alone meets it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bonferroni",
+     "args": [
+      0.05,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05,
+        5
+       ]
+      },
+      "why": "Divide by the number of tests. The cutoff has to get stricter."
+     },
+     {
+      "value": 0.05,
+      "why": "That is the cutoff for a single test."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-2",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the five results are significant with the Holm method?",
+   "stimulus": "multiple-testing-s1",
+   "why": {
+    "correct": "Compare 0.004 with $\\frac{0.05}{5} = 0.01$: pass. Compare 0.011 with $\\frac{0.05}{4} = 0.0125$: pass. Compare 0.020 with $\\frac{0.05}{3} = 0.0167$: fail, so stop. Two results are significant."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the Bonferroni count. Holm uses a milder cutoff at each step."
+     },
+     {
+      "value": 4,
+      "why": "That is the count of p-values below 0.05, with no correction for five tests."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-3",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many are significant with the Benjamini-Hochberg procedure at a false discovery rate of 0.05?",
+   "stimulus": "multiple-testing-s1",
+   "why": {
+    "correct": "The cutoffs $\\frac{i}{5} \\times 0.05$ are 0.01, 0.02, 0.03, 0.04 and 0.05. The largest rank that meets its cutoff is 4, since $0.040 \\le 0.04$. So ranks 1 to 4 count."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the Holm count. Here the cutoff at rank i is i × 0.05/5."
+     },
+     {
+      "value": 3,
+      "why": "Check rank 4 as well: 0.040 is at its cutoff of 0.04, which is enough."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-4",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the Bonferroni adjusted p-value for skin mucus?",
+   "stimulus": "multiple-testing-s1",
+   "why": {
+    "correct": "Multiply by the number of tests: $5 \\times 0.011 = 0.055$. This is above 0.05, so the result is not significant after the correction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      0.011
+     ]
+    },
+    "prob": true,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.011,
+        5
+       ]
+      },
+      "why": "Divide α, or multiply the p-value. Dividing the p-value makes it look stronger."
+     },
+     {
+      "value": 0.011,
+      "why": "That is the p-value before any adjustment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-5",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the three methods give three different counts?",
+   "stimulus": "multiple-testing-s1",
+   "options": [
+    "They use different data from the same frogs",
+    "They differ in what they assume about the shape of the data",
+    "They set different cutoffs, and one of them has another goal",
+    "They make different slips, so just one count can be right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bonferroni and Holm guard against even one false alarm. Benjamini-Hochberg accepts a few, as a small share of what you report.",
+    "options": [
+     "All three start from the same five p-values.",
+     "They work on the p-values, not on the measurements.",
+     "Right: Holm is milder than Bonferroni, and Benjamini-Hochberg limits the share of false results and not the chance of any.",
+     "Each count is right for its method. You choose the method before you look."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-6",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "With no correction, how many false alarms would you expect among the 1,900 genes that do not change?",
+   "stimulus": "multiple-testing-s2",
+   "why": {
+    "correct": "Each has a 5% chance: $1900 \\times 0.05 = 95$, just what the table shows."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1900,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        0.05
+       ]
+      },
+      "why": "A false alarm needs a true null hypothesis. There are 1,900 of those."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-7",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With no correction, what share of the genes called significant are false discoveries?",
+   "stimulus": "multiple-testing-s2",
+   "why": {
+    "correct": "$\\frac{95}{80 + 95} = 0.54$. More than half of the list is wrong."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      95,
+      175
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        95,
+        1900
+       ]
+      },
+      "why": "That is the share of unchanged genes that raise an alarm. The question is about the list of significant genes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        95,
+        80
+       ]
+      },
+      "why": "Divide by the whole list, 80 + 95."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-8",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the genes called significant by Benjamini-Hochberg are false discoveries?",
+   "stimulus": "multiple-testing-s2",
+   "why": {
+    "correct": "$\\frac{3}{58 + 3} = 0.049$, close to the target of 0.05."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      61
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        1900
+       ]
+      },
+      "why": "Divide by the number of genes on the list, not by all unchanged genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-9",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the correction cost?",
+   "stimulus": "multiple-testing-s2",
+   "options": [
+    "It missed 22 truly changed genes that the plain rule had found",
+    "It missed 92 truly changed genes that the plain rule had found",
+    "It missed no gene that matters, since the rate is held at 5%",
+    "It missed 1,939 genes, the ones that did not make it onto the new list"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A stricter cutoff lowers the risk of Type I errors and raises the risk of Type II errors.",
+    "options": [
+     "Right: 80 − 58 = 22. Fewer false alarms come at the price of some power.",
+     "The list lost 92 genes that do not change. That is the gain, not the cost.",
+     "The false discovery rate says nothing about the genes that are missed.",
+     "Most genes off the list did not change, and belong off it."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-10",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which team needs no correction for multiple testing?",
+   "stimulus": "multiple-testing-s3",
+   "options": [
+    "Team A",
+    "Team B",
+    "Team C",
+    "Team D"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count the tests that could each lead to a claim.",
+    "options": [
+     "Right: one test has the 5% risk that was planned.",
+     "Three chances at approval raise the risk of a false approval.",
+     "Thousands of tests give hundreds of false alarms.",
+     "With 25 tests, one or two false alarms are expected."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-11",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan is the best fit for controlling the <i>false discovery rate</i>?",
+   "stimulus": "multiple-testing-s3",
+   "options": [
+    "Team A, with one test",
+    "Team B, with three outcomes",
+    "Team C, with 6,000 proteins",
+    "Team D, with one hospital"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use the false discovery rate for long lists of leads. Use the family-wise error rate when one false alarm does harm.",
+    "options": [
+     "With one test there is no list of results to control.",
+     "A single false approval is serious, so guard the whole family.",
+     "Right: a few false leads are fine, since a second study checks them.",
+     "Team D does need a correction. But 25 measures that name a hospital as different call for more caution than a list of leads that a second study will check."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-12",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that team D's hospital is just like the rest of the country on all 25 measures. How many p-values below 0.05 should the team expect?",
+   "stimulus": "multiple-testing-s3",
+   "why": {
+    "correct": "$25 \\times 0.05 = 1.25$ on average. One or two \"findings\" are no surprise."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "familyError",
+       "args": [
+        0.05,
+        25
+       ]
+      },
+      "why": "That is the chance of at least one, if the tests are independent. The expected number is 25 × 0.05."
+     },
+     {
+      "value": 0,
+      "why": "Chance alone gives p-values below 0.05 in 5% of tests."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-13",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Ten independent tests are run at α = 0.05, and all ten null hypotheses are true. What is the family-wise error rate?",
+   "why": {
+    "correct": "$1 - 0.95^{10} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "familyError",
+     "args": [
+      0.05,
+      10
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Adding the ten risks counts studies with two false alarms twice."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.95,
+        10
+       ]
+      },
+      "why": "That is the chance of no false alarm at all. Take 1 minus it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-14",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the family-wise error rate measure?",
+   "options": [
+    "The share of significant results that are false",
+    "The share of true null hypotheses in the family",
+    "The chance of missing at least one real effect",
+    "The chance of at least one false alarm in the family"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Family-wise\" means for the set as a whole.",
+    "options": [
+     "That is the idea of the false discovery rate.",
+     "Nobody knows that share in a real study.",
+     "Missed effects are Type II errors.",
+     "Right: it treats the whole set of tests as one unit."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-15",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Four p-values are 0.001, 0.028, 0.029 and 0.036. The Benjamini-Hochberg cutoffs at 0.05 are 0.0125, 0.025, 0.0375 and 0.05. Which results are significant?",
+   "options": [
+    "The one at rank 1, because rank 2 fails and you stop there",
+    "The four of them, because rank 4 meets its own cutoff",
+    "Ranks 1, 3 and 4, because those three meet their cutoffs",
+    "Not one, because rank 2 fails and the list is broken"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start from the bottom of the list, at the largest p-value, and work up to the first one that passes.",
+    "options": [
+     "Holm stops at the first failure. Benjamini-Hochberg looks for the largest rank that passes.",
+     "Right: 0.036 is below 0.05, so rank 4 and everything smaller count.",
+     "Once rank 4 passes, all smaller p-values are included, rank 2 too.",
+     "A failure in the middle does not undo the others."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-16",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the Bonferroni correction are true? Select all that apply.",
+   "options": [
+    "It works for independent tests and for no others",
+    "It gets very strict when there are many tests",
+    "It rejects no more than the Holm method does",
+    "It lowers the risk of missing real effects"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Bonferroni is safe and simple. Its price is power.",
+    "options": [
+     "It holds the family-wise error rate at or below α for any kind of dependence.",
+     "Right: with 1,000 tests the cutoff is 0.00005.",
+     "Right: each cutoff of Holm is at least as mild.",
+     "A stricter cutoff raises that risk."
+    ]
+   }
+  },
+  {
+   "id": "bst-multiple-testing-17",
+   "unit": "anova-one-way",
+   "topic": "multiple-testing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team runs 14 tests and finds one with p = 0.03. The paper reports that one test and does not mention the others. What is the main problem?",
+   "options": [
+    "A p-value of 0.03 is too close to the cutoff of 0.05 to be reported",
+    "Fourteen tests are more than one study is allowed to run",
+    "Readers cannot see that one low p-value in 14 may be chance",
+    "The other 13 tests prove that the null hypothesis is true"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$1 - 0.95^{14} = 0.51$. Report every test, and correct for the whole family.",
+    "options": [
+     "For a single planned test, 0.03 is a fair result to report.",
+     "There is no such limit. Many tests are fine if all are reported.",
+     "Right: with 14 true null hypotheses, a p-value below 0.05 turns up about half the time.",
+     "Large p-values are not proof of no effect."
+    ]
+   }
+  }
+ ]
+}
