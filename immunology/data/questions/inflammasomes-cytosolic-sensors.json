@@ -1,0 +1,619 @@
+{
+ "stimuli": {
+  "inflammasomes-cytosolic-sensors-s1": {
+   "kind": "quantitative",
+   "title": "Two signals",
+   "text": "Invented data. Macrophages get LPS for 4 hours, ATP outside the cell for 30 minutes, or both. Released IL-1β, its precursor inside the cells, and dead cells are measured.",
+   "invented": true,
+   "table": {
+    "caption": "IL-1β needs two steps (invented data for practice)",
+    "cols": [
+     "Cells and treatment",
+     "IL-1β released (pg/mL)",
+     "Precursor inside (units)",
+     "Dead cells"
+    ],
+    "rows": [
+     [
+      "Ordinary, nothing",
+      "0",
+      "0",
+      "3%"
+     ],
+     [
+      "Ordinary, LPS alone",
+      "5",
+      "900",
+      "4%"
+     ],
+     [
+      "Ordinary, ATP alone",
+      "2",
+      "0",
+      "5%"
+     ],
+     [
+      "Ordinary, LPS then ATP",
+      "1,200",
+      "150",
+      "62%"
+     ],
+     [
+      "No NLRP3, LPS then ATP",
+      "8",
+      "910",
+      "6%"
+     ],
+     [
+      "No gasdermin D, LPS then ATP",
+      "110",
+      "170",
+      "8%"
+     ]
+    ]
+   }
+  },
+  "inflammasomes-cytosolic-sensors-s2": {
+   "kind": "quantitative",
+   "title": "RNA virus or DNA virus?",
+   "text": "Invented data. Lining cells that lack one protein are infected with a virus whose genome is RNA or a virus whose genome is DNA. Type I interferon is given as a percent of ordinary cells.",
+   "invented": true,
+   "table": {
+    "caption": "Type I interferon (invented data for practice)",
+    "cols": [
+     "Missing protein",
+     "RNA virus",
+     "DNA virus"
+    ],
+    "rows": [
+     [
+      "RIG-I",
+      "9%",
+      "96%"
+     ],
+     [
+      "MAVS",
+      "3%",
+      "98%"
+     ],
+     [
+      "cGAS",
+      "97%",
+      "8%"
+     ],
+     [
+      "STING",
+      "99%",
+      "4%"
+     ],
+     [
+      "IRF3",
+      "6%",
+      "7%"
+     ]
+    ]
+   }
+  },
+  "inflammasomes-cytosolic-sensors-s3": {
+   "kind": "quantitative",
+   "title": "Warning the neighbors",
+   "text": "Invented data. Type A cells have cGAS but no STING. Type B cells have STING but no cGAS. DNA is put into the cytoplasm of type A cells. Interferon is measured after 12 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of cells together (invented data for practice)",
+    "cols": [
+     "Culture",
+     "Interferon (units)"
+    ],
+    "rows": [
+     [
+      "A cells with DNA, alone",
+      "2"
+     ],
+     [
+      "B cells with DNA, alone",
+      "3"
+     ],
+     [
+      "A cells with DNA, touching B cells",
+      "70"
+     ],
+     [
+      "A cells with DNA, B cells behind a fine filter",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-1",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an inflammasome activate?",
+   "options": [
+    "Caspase-1",
+    "MyD88",
+    "Lysozyme",
+    "TLR4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Caspase-1 then cuts two things: the IL-1β precursor and gasdermin D.",
+    "options": [
+     "Right: it brings copies of the enzyme together, and they switch one another on.",
+     "That adaptor works with Toll-like receptors.",
+     "Lysozyme needs no activation by an inflammasome.",
+     "TLR4 is a membrane receptor that acts earlier."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-2",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does cGAS detect?",
+   "options": [
+    "Lipopolysaccharide on the cell surface",
+    "Double-stranded DNA in the cytoplasm",
+    "Short RNA with three phosphates",
+    "Sugars of the yeast wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The name helps: cGAS makes cGAMP, a small ring-shaped messenger.",
+    "options": [
+     "TLR4 does that.",
+     "Right: DNA should be in the nucleus and mitochondria, so DNA here is a warning.",
+     "RIG-I does that.",
+     "Dectin-1 does that."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-3",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does LPS alone do?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s1",
+   "options": [
+    "It kills the macrophages",
+    "It activates the inflammasome fully",
+    "It makes cells build the precursor",
+    "It cuts the precursor into IL-1β"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is called priming, or signal 1.",
+    "options": [
+     "Only 4% are dead, close to the 3% without treatment.",
+     "Then IL-1β would be released.",
+     "Right: LPS acts through TLR4 and NF-κB, which switches on the gene.",
+     "The precursor stays whole inside the cells: 900 units, with almost no release."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-4",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row without NLRP3 show?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s1",
+   "options": [
+    "NLRP3 is needed to make the precursor",
+    "NLRP3 forms the pores in the membrane",
+    "Cells without NLRP3 fail to detect LPS",
+    "NLRP3 is needed for the second step"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "NLRP3 senses trouble caused by ATP: potassium leaving the cell.",
+    "options": [
+     "The precursor is there: 910 units.",
+     "Gasdermin D does that.",
+     "They made the precursor after LPS, so they detected it.",
+     "Right: the precursor is neither cut nor released."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-5",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In cells without gasdermin D the precursor falls, but little IL-1β is released. What is the best explanation?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s1",
+   "options": [
+    "Caspase-1 is missing in these cells",
+    "IL-1β is cut but has no good way out",
+    "The cells died before IL-1β could be made",
+    "LPS did not reach the cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cutting and release are separate steps, and caspase-1 starts both.",
+    "options": [
+     "Then the precursor would stay high, as without NLRP3.",
+     "Right: caspase-1 works, and the pores that let IL-1β leave do not form.",
+     "8% are dead, far fewer than the 62% in ordinary cells.",
+     "The rest of the precursor shows that priming took place."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-6",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more IL-1β is released after LPS then ATP than after LPS alone?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s1",
+   "why": {
+    "correct": "1,200/5 = 240 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1200,
+        5
+       ]
+      },
+      "why": "That is the difference in pg/mL. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-7",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which proteins belong to the pathway for the RNA virus?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s2",
+   "options": [
+    "RIG-I, MAVS, IRF3",
+    "RIG-I, cGAS and STING",
+    "MAVS and STING",
+    "IRF3 alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read down one column and mark each protein whose loss matters.",
+    "options": [
+     "Right: loss of any of the three removes the response to this virus.",
+     "Loss of cGAS or STING leaves the response at 97 to 99%.",
+     "STING is not needed for the RNA virus.",
+     "RIG-I and MAVS are needed as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-8",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where do the two pathways meet?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s2",
+   "options": [
+    "At RIG-I",
+    "At MAVS",
+    "At STING",
+    "At or before IRF3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Different sensors, one shared output: type I interferon.",
+    "options": [
+     "The DNA virus is sensed without it.",
+     "MAVS serves the RNA pathway.",
+     "STING serves the DNA pathway.",
+     "Right: loss of IRF3 removes the response to both."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-9",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the response to the DNA virus depends on STING?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s2",
+   "why": {
+    "correct": "Without STING 4% is left, so 96% depends on it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is what is left without STING."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-10",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A virus with an RNA genome copies it into DNA in the cytoplasm. Which sensor could detect this DNA?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s2",
+   "options": [
+    "RIG-I, because the genome is RNA",
+    "TLR9, because it detects DNA",
+    "cGAS, because it scans the cytoplasm",
+    "NLRP3, because the virus harms the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what molecule is present, and where. The type of genome is only the first hint.",
+    "options": [
+     "RIG-I detects RNA. The question is about the DNA copy.",
+     "TLR9 looks into vesicles, not into the cytoplasm.",
+     "Right: cGAS detects double-stranded DNA there, whatever its origin.",
+     "NLRP3 responds to stress in the cell and does not bind DNA."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-11",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which cells make the interferon in the third culture?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s3",
+   "options": [
+    "A cells, because they hold the DNA",
+    "B cells, after a signal from A cells",
+    "Both kinds, each on its own",
+    "Neither: it came with the culture medium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each kind supplies the step that the other lacks.",
+    "options": [
+     "They lack STING, so they cannot finish the pathway.",
+     "Right: A cells make cGAMP, and B cells have the STING that responds to it.",
+     "Each kind alone gave 2 or 3 units.",
+     "The other cultures had the same medium and little interferon."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-12",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the filter show?",
+   "stimulus": "inflammasomes-cytosolic-sensors-s3",
+   "options": [
+    "The filter hides interferon from the test",
+    "cGAMP is too small to act on B cells",
+    "The messenger needs cells that touch",
+    "B cells need the DNA itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "cGAMP can pass through the channels that join neighboring cells. It may reach cells in other ways too.",
+    "options": [
+     "Interferon is measured in the whole culture, on both sides.",
+     "It is small, and it acts when the cells touch.",
+     "Right: contact gives 70 units, and separation gives 6.",
+     "B cells given DNA alone made 3 units, since they lack cGAS."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-13",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more interferon is made when the cells touch than when a filter separates them? Give one decimal place.",
+   "stimulus": "inflammasomes-cytosolic-sensors-s3",
+   "why": {
+    "correct": "70/6 = 11.7 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      70,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        70,
+        6
+       ]
+      },
+      "why": "That is the difference in units. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-14",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps to pyroptosis in order.",
+   "options": [
+    "LPS switches on the gene for the IL-1β precursor",
+    "Potassium leaves the cell after a second signal",
+    "NLRP3 and its partners form an inflammasome",
+    "Caspase-1 cuts gasdermin D and the precursor",
+    "Pores open, IL-1β leaves and the cell swells and bursts"
+   ],
+   "why": {
+    "correct": "Priming, trigger, assembly, cutting, release."
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-15",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gasdermin pore is about 12 nm wide inside, and a finished IL-1β molecule is about 4.5 nm across. How many times wider is the pore? Give one decimal place.",
+   "why": {
+    "correct": "12/4.5 = 2.7 times. The molecule fits through easily, while large structures such as ribosomes, over 20 nm, stay in until the cell bursts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.5,
+        12
+       ]
+      },
+      "why": "That is upside down. Divide the pore by the molecule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-16",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some people inherit an NLRP3 that is active without a trigger. What do you expect? Select all that apply.",
+   "options": [
+    "Fevers and rashes without infection",
+    "No response to vaccines",
+    "Relief from a drug that blocks IL-1β",
+    "Loss of the thymus"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The fault is in innate immunity. The attack does not need B or T cells that fit the body.",
+    "options": [
+     "Right: IL-1β is released for no good reason.",
+     "Adaptive responses do not depend on this fault in that way.",
+     "Right: such drugs work well in this rare condition.",
+     "NLRP3 has no such role."
+    ]
+   }
+  },
+  {
+   "id": "imm-inflammasomes-cytosolic-sensors-17",
+   "unit": "innate-immune-recognition",
+   "topic": "inflammasomes-cytosolic-sensors",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about pyroptosis is right? Select all that apply.",
+   "options": [
+    "It is quiet, and phagocytes remove the cell with its membrane whole",
+    "It happens when a cell runs out of glucose",
+    "It helps bacteria that live in the cytoplasm",
+    "It releases contents that act as DAMPs"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Apoptosis is silent. Pyroptosis is loud on purpose.",
+    "options": [
+     "That describes apoptosis.",
+     "The trigger is an inflammasome or a related enzyme.",
+     "They lose their shelter and are exposed.",
+     "Right: the burst cell alarms its neighbors."
+    ]
+   }
+  }
+ ]
+}

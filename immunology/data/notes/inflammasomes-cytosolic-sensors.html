@@ -1,0 +1,57 @@
+<p>A gout attack can wake a person at night with a joint so sore that a bedsheet hurts. No microbe is involved. Tiny crystals of uric acid have been swallowed by macrophages, and a sensor <i>inside</i> these cells has raised the alarm. The same sensor helps against bacteria. This topic is about the detectors in the cytoplasm.</p>
+
+<h2>NOD-like receptors</h2>
+<p>The <b>NOD-like receptors</b> (NLRs) are proteins in the cytoplasm. Two groups matter most.</p>
+<ul>
+<li><b>NOD1 and NOD2</b> detect small pieces of peptidoglycan. They activate NF-κB, much as Toll-like receptors do. Some inherited forms of NOD2 raise the risk of Crohn disease, an illness of the gut.</li>
+<li><b>NLRP3 and its relatives</b> build a machine called an <b>inflammasome</b>.</li>
+</ul>
+
+<h2>The inflammasome: two signals</h2>
+<p>IL-1β is a strong cytokine. It causes fever, opens blood vessels and calls in neutrophils. The cell therefore guards its release with two steps.</p>
+<p><b>Signal 1, priming.</b> A Toll-like receptor activates NF-κB. The cell makes the IL-1β precursor, which is inactive, and more NLRP3.</p>
+<p><b>Signal 2, trigger.</b> Something shows that the cell itself is in trouble: ATP outside the cell, a toxin that makes holes, or crystals that tear a vesicle. Many of these make potassium leave the cell. NLRP3 senses the change. Many copies of NLRP3, a linker protein (ASC) and the enzyme <b>caspase-1</b> assemble.</p>
+<figure id="fig-inflammasome" data-fig="inflammasome-two-signals"><figcaption>One sensor, one linker, one enzyme. Drawn as a wheel; the real structures vary with the sensor.</figcaption></figure>
+<p>Active caspase-1 cuts two proteins. It cuts the precursor into working IL-1β (and does the same for a relative, IL-18). It also cuts <b>gasdermin D</b>. The freed end of gasdermin D forms pores in the outer membrane. IL-1β leaves through them. If there are many pores, water flows in and the cell swells and bursts. This death is called <b>pyroptosis</b>, from the Greek for fire.</p>
+<p>Other sensors start inflammasomes too. One group detects flagellin in the cytoplasm, and AIM2 detects DNA there. In people, the enzymes caspase-4 and caspase-5 bind LPS in the cytoplasm themselves and cut gasdermin D directly.</p>
+<table class="compare">
+<thead><tr><th></th><th>Apoptosis</th><th>Pyroptosis</th></tr></thead>
+<tbody>
+<tr><th>Membrane</th><td>Stays closed; the cell breaks into small packets</td><td>Pores open; the cell bursts</td></tr>
+<tr><th>Alarm</th><td>Quiet</td><td>Loud: IL-1β and DAMPs come out</td></tr>
+<tr><th>Use</th><td>Normal turnover, removal of single cells</td><td>Exposing microbes inside cells</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: which step does the drug block?</b> Macrophages get LPS and then ATP. With drug D the cells hold plenty of IL-1β precursor, release none, and 5% die. Without the drug 60% die. Where does D act?</p>
+<p><b>1. Signal 1:</b> the precursor is made, so TLR4 and NF-κB work.</p>
+<p><b>2. Cutting:</b> the precursor stays whole, so caspase-1 is not active.</p>
+<p><b>3. Pores:</b> few cells die, which fits: gasdermin D is not cut either.</p>
+<p><b>4. Conclude:</b> D blocks something between the second signal and active caspase-1: NLRP3, the linker, or the enzyme. To narrow it down, test D with a trigger that uses another sensor, such as AIM2. If that still works, D acts on NLRP3.</p>
+</div>
+
+<h2>RIG-I and MDA5: viral RNA</h2>
+<p>Our own mRNA in the cytoplasm has a cap at its 5′ end. Many viruses make RNA that starts with three bare phosphates instead. <b>RIG-I</b> detects this feature on short, paired RNA. Its relative MDA5 detects long double-stranded RNA. Both signal through a protein on the outside of mitochondria, called MAVS. Kinases then activate IRF3 and NF-κB, and the cell makes type I interferon. Most cells of the body have this system, not only immune cells.</p>
+
+<h2>cGAS and STING: DNA in the wrong place</h2>
+<p>DNA belongs in the nucleus and in mitochondria. The enzyme <b>cGAS</b> binds double-stranded DNA in the cytoplasm. It joins ATP and GTP into a small ring, <b>cGAMP</b>. This messenger binds <b>STING</b> on the endoplasmic reticulum. STING moves toward the Golgi and activates a kinase and IRF3.</p>
+<figure id="fig-sensors" data-fig="rna-dna-sensors"><figcaption>Two sensors, two platforms, one outcome.</figcaption></figure>
+<p>cGAMP can also slip through channels into neighboring cells and warn them. The sensor does not ask where DNA came from. DNA from a virus, a bacterium, a damaged mitochondrion or a tumor cell’s broken chromosomes can all set it off.</p>
+<div class="worked">
+<p><b>Worked problem: place the defect.</b> Cells from a patient make no interferon after infection with a DNA virus. They respond normally to an RNA virus. When cGAMP is added directly, they make interferon. Which protein fails?</p>
+<p><b>1. RNA virus works:</b> the shared end of the pathway (kinase, IRF3) is fine.</p>
+<p><b>2. cGAMP works:</b> STING and everything after it is fine.</p>
+<p><b>3. What is left:</b> the step that makes cGAMP. The fault is in cGAS.</p>
+<p>Adding a middle product is a standard way to find a broken step.</p>
+</div>
+
+<h2>When sensors misfire</h2>
+<p>A sensor that is always on causes illness without infection. Overactive NLRP3 causes repeated fevers, rashes and joint pain from early childhood, and drugs that block IL-1 help. Overactive STING, or DNA that is not cleared from the cytoplasm, leads to too much interferon. In gout, crystals provide signal 2 again and again.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting NOD2 as an inflammasome sensor.</b> Its main route is NF-κB.</li>
+<li><b>Forgetting signal 1.</b> Without priming there is hardly any precursor to cut.</li>
+<li><b>Swapping TLR9 and cGAS.</b> Both detect DNA. TLR9 looks into vesicles, and cGAS looks into the cytoplasm.</li>
+<li><b>Swapping MAVS and STING.</b> MAVS sits on mitochondria and serves RNA sensors. STING sits on the ER and serves cGAS.</li>
+</ul>
