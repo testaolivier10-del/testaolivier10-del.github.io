@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "brain-learning-memory-s1": {
+   "kind": "quantitative",
+   "title": "Four people after a stroke",
+   "text": "A stroke cuts off the blood supply of one small part of the brain. The four people are invented. Use the map of the brain.",
+   "invented": true,
+   "table": {
+    "caption": "Changes after a stroke (invented data for practice)",
+    "cols": [
+     "Person",
+     "What changed"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "Speaks smoothly, but the words make little sense, and she does not understand others well"
+     ],
+     [
+      "Ben",
+      "Understands others, but each word costs great effort"
+     ],
+     [
+      "Chidi",
+      "Cannot see things on one side, though both eyes are healthy"
+     ],
+     [
+      "Dee",
+      "Walks with wide, unsteady steps and misses the cup she reaches for"
+     ]
+    ]
+   },
+   "figure": "brain-learning-memory-map"
+  },
+  "brain-learning-memory-s2": {
+   "kind": "quantitative",
+   "title": "Gerbils and a buried cup",
+   "text": "Gerbils learn where a cup of seeds is buried in a sandbox. One group gets a drug that blocks NMDA receptors, a kind of glutamate receptor, in the hippocampus. In slices of the same brain region, the lab also measures how strongly a synapse responds one hour after a burst of strong signals.",
+   "invented": true,
+   "table": {
+    "caption": "Synapses and learning (invented data for practice)",
+    "cols": [
+     "Group",
+     "Response one hour after the burst (% of before)",
+     "Search time on day 1 (s)",
+     "Search time on day 6 (s)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "165",
+      "92",
+      "14"
+     ],
+     [
+      "Drug",
+      "103",
+      "95",
+      "71"
+     ]
+    ]
+   }
+  },
+  "brain-learning-memory-s3": {
+   "kind": "quantitative",
+   "title": "Trimming whiskers",
+   "text": "A mouse feels its way with its whiskers. Each whisker has its own patch in the touch area of the cortex. A lab trims all whiskers but one, number 5, for six weeks and measures the patches.",
+   "invented": true,
+   "table": {
+    "caption": "Cortex area per whisker (invented data for practice)",
+    "cols": [
+     "Whisker",
+     "Patch before (mm²)",
+     "Patch after six weeks (mm²)"
+    ],
+    "rows": [
+     [
+      "5 (left long)",
+      "0.12",
+      "0.21"
+     ],
+     [
+      "4 (trimmed)",
+      "0.11",
+      "0.06"
+     ],
+     [
+      "6 (trimmed)",
+      "0.12",
+      "0.08"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-brain-learning-memory-1",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of the brain keeps you breathing while you sleep?",
+   "options": [
+    "The cerebellum",
+    "The brainstem",
+    "The occipital lobe",
+    "The hippocampus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The oldest and lowest part looks after the basics.",
+    "options": [
+     "It times and corrects movements.",
+     "Right: its medulla sets the rhythm of breathing.",
+     "It handles vision.",
+     "It is needed to form new memories."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-2",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is Ben’s damage most likely?",
+   "stimulus": "brain-learning-memory-s1",
+   "options": [
+    "In Broca’s area, in the frontal lobe",
+    "In Wernicke’s area, in the temporal lobe",
+    "In the occipital lobe",
+    "In the cerebellum"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Producing speech and understanding it depend on different areas.",
+    "options": [
+     "Right: he understands, but cannot easily produce speech.",
+     "That fits Ana, whose speech flows but lacks meaning.",
+     "Vision would be affected.",
+     "His movements in general would be clumsy. The table names speech alone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-3",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose damage lies in the cerebellum?",
+   "stimulus": "brain-learning-memory-s1",
+   "options": [
+    "Ana’s",
+    "Ben’s",
+    "Chidi’s",
+    "Dee’s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cerebellum does not start movements. It smooths and corrects them.",
+    "options": [
+     "Her problem is the meaning of words.",
+     "His problem is producing words.",
+     "Chidi’s problem is seeing.",
+     "Right: she can move, but her movements are badly timed and aimed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-4",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chidi cannot see things on the left. Which side of the brain is damaged, and why?",
+   "stimulus": "brain-learning-memory-s1",
+   "options": [
+    "The left side, since each eye reports to its own side",
+    "Both sides, since both eyes are affected",
+    "The right side, since it handles the left half of the scene",
+    "Neither side, since the eyes are healthy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For sight, touch and movement, each hemisphere handles the opposite side.",
+    "options": [
+     "Each eye reports to both sides. What is split is the scene, not the eyes.",
+     "Then the right half of the scene would be lost too.",
+     "Right: signals from the left half of what you see end in the right occipital lobe.",
+     "Healthy eyes are not enough. The brain does the seeing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-5",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the search time of the group without the drug fall from day 1 to day 6?",
+   "stimulus": "brain-learning-memory-s2",
+   "why": {
+    "correct": "It fell by $92 - 14 = 78$ s. $\\frac{78}{92} = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          92,
+          14
+         ]
+        },
+        92
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          14,
+          92
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. Subtract it from 100%."
+     },
+     {
+      "value": 78,
+      "why": "That is the fall in seconds. Divide it by the time on day 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-6",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the drug do to the synapse?",
+   "stimulus": "brain-learning-memory-s2",
+   "options": [
+    "It keeps the synapse from working",
+    "It blocks long-term potentiation",
+    "It makes the synapse stronger for good",
+    "It stops the axon from firing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The synapse still passes signals. It just does not learn.",
+    "options": [
+     "The response stays at 103% of before, so the synapse works.",
+     "Right: the burst no longer makes the response stronger.",
+     "That happened without the drug: 165%.",
+     "Then no response would be left."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-7",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion do these data support?",
+   "stimulus": "brain-learning-memory-s2",
+   "options": [
+    "Long-term potentiation is the same thing as memory",
+    "Gerbils without a hippocampus are unable to learn",
+    "The drug makes gerbils slow runners",
+    "Learning the place needs the receptors LTP needs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Day 1 is the control: the drug did not harm sight, legs or appetite.",
+    "options": [
+     "The two go together here. That does not make them the same.",
+     "None was removed, and the drug group did improve a little.",
+     "On day 1 both groups needed about the same time.",
+     "Right: blocking them stops both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-8",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the patch of whisker 5 grow?",
+   "stimulus": "brain-learning-memory-s3",
+   "why": {
+    "correct": "$\\frac{0.21 - 0.12}{0.12} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.21,
+          0.12
+         ]
+        },
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.21,
+          0.12
+         ]
+        }
+       ]
+      },
+      "why": "That is the new size as a percent of the old. Take away 100%."
+     },
+     {
+      "value": 9,
+      "why": "That is the difference times 100. Divide by the old area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-9",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best name for what happened, and what is the likely cause?",
+   "stimulus": "brain-learning-memory-s3",
+   "options": [
+    "Damage, since trimming kills neurons of the cortex",
+    "Growth, since the mouse made many new neurons",
+    "Plasticity, since busy inputs win connections",
+    "Reflex, since the response is automatic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The map in the cortex follows use.",
+    "options": [
+     "A whisker is dead hair. Cutting it does not kill neurons in the brain.",
+     "The total area hardly changed. The borders moved.",
+     "Right: signals from whisker 5 strengthen its synapses, while silent neighbors lose theirs.",
+     "A reflex is a quick response, not a change in wiring."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-10",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The whiskers grow back and are used again. What do you predict after some months?",
+   "stimulus": "brain-learning-memory-s3",
+   "options": [
+    "The patches shift back toward their old sizes",
+    "Patch 5 keeps growing until it fills the cortex",
+    "The patches of whiskers 4 and 6 disappear",
+    "Each whisker gets a patch in the occipital lobe"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Use shapes connections, and use has changed again.",
+    "options": [
+     "Right: plasticity works in both directions, though it is weaker in old animals.",
+     "Its neighbors are active again and compete for space.",
+     "They are now in use, so they should regain area.",
+     "Touch stays in the touch area, in the parietal lobe."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-11",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After brain surgery for epilepsy in 1953, Henry Molaison could hold a talk but forgot it minutes later. He could still learn a new hand skill, day by day. What does this show?",
+   "options": [
+    "Memories of facts are stored in the cerebellum",
+    "Facts and skills rely on different brain parts",
+    "The hippocampus is the store for old memories",
+    "People with epilepsy are unable to form new memories"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The hippocampus forms new memories of facts and events. It does not keep them all.",
+    "options": [
+     "His old memories were largely intact, and his cerebellum had not been removed.",
+     "Right: his hippocampus on both sides was mostly gone. Skills need other areas.",
+     "He remembered much of his life before the operation.",
+     "The change came with the operation, not with epilepsy."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-12",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rat’s cortex is smooth, and yours is deeply folded. What do the folds achieve?",
+   "options": [
+    "They shorten the spinal cord",
+    "They make each neuron larger",
+    "They keep the two hemispheres of the brain apart",
+    "They fit more cortex in the same skull"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More surface in the same volume: the same idea as in the gut and in mitochondria.",
+    "options": [
+     "The spinal cord lies outside the skull and has nothing to do with it.",
+     "Folding a sheet does not change its cells.",
+     "A single deep groove does that.",
+     "Right: about two thirds of the sheet are hidden in the grooves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-13",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the sleeping brain are right? Select all that apply.",
+   "options": [
+    "It stays active, with changing patterns through the night",
+    "It switches its neurons off to save energy",
+    "It hands control of breathing to the lungs",
+    "It stops working on what was learned in the day"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Sleep is a state that the brain makes.",
+    "options": [
+     "Right: electrodes on the scalp show several stages, one of them with vivid dreams.",
+     "Not right: it uses nearly as much energy as in waking hours.",
+     "Not right: the brainstem keeps the rhythm.",
+     "Not right: sleep helps to make new memories last."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-14",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You burn your finger on a pan and avoid that pan for years. Which parts of the brain took a leading role in this memory? Select all that apply.",
+   "options": [
+    "The occipital lobe, which handles pain",
+    "The amygdala, which ties events to fear",
+    "The cerebellum, which stores faces and places",
+    "The hippocampus, which forms memories of events"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Emotion and event are stored through different paths.",
+    "options": [
+     "Not right: it handles vision.",
+     "Right: strong emotion makes a memory stick.",
+     "Not right: it is needed for skills and timing.",
+     "Right: it links what, where and when."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-15",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a few people with severe epilepsy, surgeons have cut the corpus callosum, the band of axons between the hemispheres. Such a person looks straight ahead, and the word “key” flashes on the far left for an instant. What happens?",
+   "options": [
+    "The person reads “key” aloud, as anyone would",
+    "The person sees nothing, because the eyes no longer work together",
+    "The person cannot name the word, but the left hand can pick out a key",
+    "The person names the word, but the right hand picks out a wrong thing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each hemisphere knows what reached it. Without the band of axons, it cannot tell the other.",
+    "options": [
+     "The word reaches the right hemisphere, and speech usually comes from the left one.",
+     "The eyes and their nerves are untouched.",
+     "Right: the right hemisphere saw it and controls the left hand.",
+     "To name it, the left hemisphere would need the news from the right."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-16",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An NMDA receptor opens when glutamate is bound and the receiving cell is already depolarized. Why is that useful for learning?",
+   "options": [
+    "It strengthens inputs that are active together",
+    "It strengthens each input of the cell by the same amount",
+    "It lets the cell fire without any input",
+    "It keeps calcium out while the cell is busy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "“Cells that fire together wire together” is a short way to say it.",
+    "options": [
+     "Right: one input delivers glutamate while others depolarize the cell, so events that occur together become linked.",
+     "Inputs that are silent release no glutamate, so they do not change.",
+     "The receptor needs input: glutamate has to be bound.",
+     "It does the reverse: calcium flows in when both conditions are met."
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-17",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A brain weighs 1.4 kg in a person of 70 kg. The body uses 80 W at rest, and the brain 16 W of that. How many times more power does the brain use per kilogram than the body as a whole?",
+   "why": {
+    "correct": "Brain: $\\frac{16}{1.4} = 11.4$ W per kg. Body: $\\frac{80}{70} = 1.14$ W per kg. The ratio is 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        16,
+        1.4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        80,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        80,
+        16
+       ]
+      },
+      "why": "That compares total power, upside down. Work out the power per kilogram first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          16,
+          80
+         ]
+        }
+       ]
+      },
+      "why": "That is the brain’s share of the power, in percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-brain-learning-memory-18",
+   "unit": "nervous-system",
+   "topic": "brain-learning-memory",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of LTP.",
+   "why": {
+    "correct": "A synapse that is used strongly becomes easier to use."
+   },
+   "specific": {
+    "frame": "Strong signals open NMDA receptors, and ___ flows into the receiving cell. The cell then puts ___ glutamate channels into its membrane, so the same signal later gives a ___ response.",
+    "slots": {
+     "a": {
+      "label": "Ion",
+      "options": [
+       "Ca<sup>2+</sup>",
+       "Cl<sup>−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Chloride would inhibit the cell. NMDA receptors let calcium in."
+      }
+     },
+     "b": {
+      "label": "Channels",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would make the synapse weaker."
+      }
+     },
+     "c": {
+      "label": "Response",
+      "options": [
+       "larger",
+       "smaller",
+       "opposite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More channels let more positive charge in.",
+       "2": "The type of response stays the same. Its size changes."
+      }
+     }
+    },
+    "model": "Strong signals open NMDA receptors, and Ca<sup>2+</sup> flows into the receiving cell. The cell puts more glutamate channels into its membrane, so the same signal later gives a larger response."
+   }
+  }
+ ]
+}
