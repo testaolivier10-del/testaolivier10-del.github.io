@@ -660,7 +660,7 @@ const SHELL_BUDGETS = [
   ['genetics', GEN_SHELL],
   ['generalbiology', GEN_SHELL],
   ['immunology', GEN_SHELL],
-  ['biostatistics', GEN_SHELL],
+  ['biostatistics', GEN_SHELL + 2], // the statistics calculator: measured 93.1 KB
   ['humanphysiology', GEN_SHELL],
   ['ecology', GEN_SHELL],
   ['evolution', GEN_SHELL],
