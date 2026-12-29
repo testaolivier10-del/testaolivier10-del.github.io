@@ -87,7 +87,7 @@ COURSES = {
          'In a population problem, write the genotype frequencies, state the assumptions, and check that they add to 1.',
          'Speak of people and human variation accurately and with respect; most human genetic variation is within populations.']),
  'generalbiology': dict(name='General Biology', px='gbi', G='Gbi', order=23, short='Gen Bio', aliases=['genbio', 'gen-bio', 'gbi'],
-  ink='#2F6B3A', tint='#E7F3E8', dink='#B5E3B4', dtint='rgba(130,210,140,0.12)', bg='#1F4A2B', ac='#FFD75E',
+  ink='#2C5A14', tint='#E7F3E8', dink='#B5E3B4', dtint='rgba(130,210,140,0.12)', bg='#1F4A2B', ac='#FFD75E',
   hand='from atoms to ecosystems', h1b='one living thing at a time.', first='What life is',
   ranks=['Seed Planter', 'Slide Looker', 'Cell Explorer', 'Gene Reader', 'Species Sorter', 'Ecosystem Mapper', 'General Biology Legend'],
   lede='Both semesters of college general biology in one course, each topic taught from scratch before it is used: Part 1 from molecules to genes, Part 2 from evolution to ecosystems.',

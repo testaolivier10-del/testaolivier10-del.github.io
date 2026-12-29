@@ -282,7 +282,7 @@ const SHELL_BUDGETS = [
      today); measured 364.6 KB. */
   /* 366 -> 366.5 for registering General Chemistry, College Physics and Evolution (docs/college-science-courses.md):
      their rows in each shared course list and their color rules. Measured 366.9 KB live, with their Premium entries. */
-  ['site', 367], // Student test fixes (2026-12-23, docs/open-work.md).
+  ['site', 369 /* 367 -> 369: five more college courses in the registry copies (367.9 KB) */], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on

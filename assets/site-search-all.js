@@ -46,6 +46,11 @@
     { key: 'generalchemistry', searchLabel: 'General Chemistry', name: 'General Chemistry', dir: 'generalchemistry', aliases: ['genchem', 'gen-chem', 'gch'], status: 'live' },
     { key: 'collegephysics', searchLabel: 'College Physics', name: 'College Physics', dir: 'collegephysics', aliases: ['college-physics', 'physics2', 'cph'], status: 'live' },
     { key: 'evolution', searchLabel: 'Evolution', name: 'Evolution', dir: 'evolution', aliases: ['evolutionary-biology', 'evo'], status: 'live' },
+    { key: 'generalbiology', searchLabel: 'General Biology', name: 'General Biology', dir: 'generalbiology', aliases: ['genbio', 'gen-bio', 'gbi'], status: 'hidden' },
+    { key: 'biostatistics', searchLabel: 'Biostatistics', name: 'Biostatistics', dir: 'biostatistics', aliases: ['biostats', 'bst'], status: 'hidden' },
+    { key: 'humanphysiology', searchLabel: 'Human Physiology', name: 'Human Physiology', dir: 'humanphysiology', aliases: ['physiology', 'human-phys', 'hph'], status: 'hidden' },
+    { key: 'ecology', searchLabel: 'Ecology', name: 'Ecology', dir: 'ecology', aliases: ['general-ecology', 'eco'], status: 'hidden' },
+    { key: 'immunology', searchLabel: 'Immunology', name: 'Immunology', dir: 'immunology', aliases: ['immuno', 'immunobiology', 'imm'], status: 'hidden' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {

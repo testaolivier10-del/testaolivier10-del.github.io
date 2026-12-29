@@ -149,6 +149,11 @@
     { key: 'generalchemistry', short: 'Gen Chem', dir: 'generalchemistry' },
     { key: 'collegephysics', short: 'College Physics', dir: 'collegephysics' },
     { key: 'evolution', short: 'Evolution', dir: 'evolution' },
+    { key: 'generalbiology', short: 'Gen Bio', dir: 'generalbiology' },
+    { key: 'biostatistics', short: 'Biostats', dir: 'biostatistics' },
+    { key: 'humanphysiology', short: 'Physiology', dir: 'humanphysiology' },
+    { key: 'ecology', short: 'Ecology', dir: 'ecology' },
+    { key: 'immunology', short: 'Immunology', dir: 'immunology' },
   ];
   // courses:end
   var COURSE_SHORT = {};

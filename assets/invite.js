@@ -47,6 +47,11 @@
     { key: 'generalchemistry', path: '/generalchemistry/', productName: 'General Chemistry' },
     { key: 'collegephysics', path: '/collegephysics/', productName: 'College Physics' },
     { key: 'evolution', path: '/evolution/', productName: 'Evolution' },
+    { key: 'generalbiology', path: '/generalbiology/', productName: 'General Biology' },
+    { key: 'biostatistics', path: '/biostatistics/', productName: 'Biostatistics' },
+    { key: 'humanphysiology', path: '/humanphysiology/', productName: 'Human Physiology' },
+    { key: 'ecology', path: '/ecology/', productName: 'Ecology' },
+    { key: 'immunology', path: '/immunology/', productName: 'Immunology' },
   ];
   // courses:end
 

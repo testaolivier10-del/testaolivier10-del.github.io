@@ -91,6 +91,11 @@
     { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', storagePrefix: 'generalchemistry_' },
     { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', storagePrefix: 'collegephysics_' },
     { key: 'evolution', name: 'Evolution', path: '/evolution/', storagePrefix: 'evolution_' },
+    { key: 'generalbiology', name: 'General Biology', path: '/generalbiology/', storagePrefix: 'generalbiology_' },
+    { key: 'biostatistics', name: 'Biostatistics', path: '/biostatistics/', storagePrefix: 'biostatistics_' },
+    { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/', storagePrefix: 'humanphysiology_' },
+    { key: 'ecology', name: 'Ecology', path: '/ecology/', storagePrefix: 'ecology_' },
+    { key: 'immunology', name: 'Immunology', path: '/immunology/', storagePrefix: 'immunology_' },
   ];
   // courses:end
 

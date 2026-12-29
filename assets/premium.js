@@ -984,6 +984,11 @@
     { key: 'generalchemistry', path: '/generalchemistry/' },
     { key: 'collegephysics', path: '/collegephysics/' },
     { key: 'evolution', path: '/evolution/' },
+    { key: 'generalbiology', path: '/generalbiology/' },
+    { key: 'biostatistics', path: '/biostatistics/' },
+    { key: 'humanphysiology', path: '/humanphysiology/' },
+    { key: 'ecology', path: '/ecology/' },
+    { key: 'immunology', path: '/immunology/' },
   ];
   // courses:end
 

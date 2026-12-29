@@ -388,6 +388,11 @@
     { key: 'generalchemistry', rankLabel: 'General Chemistry rank' },
     { key: 'collegephysics', rankLabel: 'College Physics rank' },
     { key: 'evolution', rankLabel: 'Evolution rank' },
+    { key: 'generalbiology', rankLabel: 'General Biology rank' },
+    { key: 'biostatistics', rankLabel: 'Biostatistics rank' },
+    { key: 'humanphysiology', rankLabel: 'Human Physiology rank' },
+    { key: 'ecology', rankLabel: 'Ecology rank' },
+    { key: 'immunology', rankLabel: 'Immunology rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

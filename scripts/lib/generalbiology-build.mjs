@@ -42,7 +42,7 @@ export const COURSE_ID = `${SITE}${BASE}#course`;
 export const IDENTITY = {
   headline: 'one living thing at a time.',
   // Provisional until Olivier has seen it.
-  accent: { ink: '#2F6B3A', tint: '#E7F3E8', darkInk: '#B5E3B4', darkTint: 'rgba(130,210,140,0.12)', soft: '#B5E3B4' },
+  accent: { ink: '#2C5A14', tint: '#E7F3E8', darkInk: '#B5E3B4', darkTint: 'rgba(130,210,140,0.12)', soft: '#B5E3B4' },
   // 24-px stroke paths, as every course card.
   iconPaths: '<path d="M12 21V11"/><path d="M12 14c0-4 2.500-7 8-7 0 5-3 7-8 7z"/><path d="M12 11c0-3-2-6-7-6 0 4 2.500 6 7 6z" stroke-opacity=".55"/>',
   firstRank: 'Seed Planter',
