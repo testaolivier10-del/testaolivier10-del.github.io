@@ -1,0 +1,72 @@
+{
+ "topic": "scid-t-cell-defects",
+ "hook": "David Vetter was born in Texas in 1971 and spent nearly all of his 12 years inside sterile plastic rooms. He had no T cells. The first doctors knew what he lacked, but not why. The gene was found nine years after his death. Today a drop of dried blood finds babies like him in the first weeks of life.",
+ "prereq": [
+  {
+   "q": "Which cytokines need the common gamma chain?",
+   "options": [
+    "IL-2, IL-7 and IL-15, among others",
+    "IL-1, IL-6 and TNF",
+    "The interferons"
+   ],
+   "correct": 0,
+   "why": "The chain is shared by a family of receptors.",
+   "review": "cytokines-receptors"
+  },
+  {
+   "q": "What are the leftover circles of DNA made by RAG in a young T cell good for?",
+   "options": [
+    "They show that the cell is new from the thymus",
+    "They make the T cell receptor protein",
+    "They hold the memory of an infection"
+   ],
+   "correct": 0,
+   "why": "You met them in the topic on RAG.",
+   "review": "rag-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "scid-tree",
+  "caption": "Find the block, then read which cells are missing."
+ },
+ "chain": [
+  {
+   "cause": "One gene needed for lymphocyte development does not work",
+   "effect": "T cells are missing, sometimes with B cells or NK cells"
+  },
+  {
+   "cause": "Without T cells, B cells get no help",
+   "effect": "cells and antibody fail together"
+  },
+  {
+   "cause": "Weak microbes and living vaccines multiply",
+   "effect": "severe infections begin in the first months"
+  },
+  {
+   "cause": "Newborn screening finds that TRECs are missing",
+   "effect": "new stem cells or a corrected gene can build an immune system"
+  }
+ ],
+ "ideas": [
+  "T cells are missing in every form of SCID. B cells and NK cells tell you the form.",
+  "<b>No T, no NK, B present:</b> common gamma chain (X-linked) or JAK3.",
+  "<b>No T, no B, NK present:</b> RAG or the enzymes that join DNA.",
+  "<b>None of the three:</b> adenosine deaminase deficiency.",
+  "<b>DiGeorge syndrome:</b> the thymus is the problem, not the stem cells."
+ ],
+ "misconception": {
+  "wrong": "A baby with B cells in the blood cannot have SCID.",
+  "right": "B cells can be present in full number and still do little, because no helper T cells support them."
+ },
+ "check": [
+  "imm-scid-t-cell-defects-1",
+  "imm-scid-t-cell-defects-2",
+  "imm-scid-t-cell-defects-3",
+  "imm-scid-t-cell-defects-6",
+  "imm-scid-t-cell-defects-7",
+  "imm-scid-t-cell-defects-9",
+  "imm-scid-t-cell-defects-12",
+  "imm-scid-t-cell-defects-13"
+ ],
+ "summary": "Severe combined immunodeficiency means that T cells are missing, and with them the help that B cells need. The set of missing cells points to the gene: the common gamma chain, JAK3, the IL-7 receptor, RAG or adenosine deaminase. TRECs show whether the thymus releases new T cells, so they are used to screen newborns. New stem cells or gene-corrected ones can cure. In DiGeorge syndrome the thymus itself is missing or small."
+}

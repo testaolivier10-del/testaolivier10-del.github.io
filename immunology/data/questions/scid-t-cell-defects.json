@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "scid-t-cell-defects-s1": {
+   "kind": "quantitative",
+   "title": "Which lymphocytes are missing?",
+   "text": "Four babies with severe infections have their lymphocytes counted. The first row gives usual values for babies of 3 months in this lab.",
+   "invented": true,
+   "table": {
+    "caption": "Lymphocyte counts in four babies (invented data for practice)",
+    "cols": [
+     "Baby",
+     "T cells per µL",
+     "B cells per µL",
+     "NK cells per µL"
+    ],
+    "rows": [
+     [
+      "usual",
+      "2,500 to 5,500",
+      "300 to 2,000",
+      "170 to 1,100"
+     ],
+     [
+      "A",
+      "20",
+      "1,400",
+      "5"
+     ],
+     [
+      "B",
+      "30",
+      "10",
+      "420"
+     ],
+     [
+      "C",
+      "10",
+      "6",
+      "8"
+     ],
+     [
+      "D",
+      "25",
+      "1,100",
+      "390"
+     ]
+    ]
+   }
+  },
+  "scid-t-cell-defects-s2": {
+   "kind": "quantitative",
+   "title": "Three million heel pricks",
+   "text": "Between 2010 and 2013, 11 newborn screening programs in the United States counted T cell receptor circles (TRECs) in dried blood spots.",
+   "source": "Kwan and colleagues, JAMA, 2014 (abstract)",
+   "table": {
+    "caption": "Newborn screening for SCID",
+    "cols": [
+     "Finding",
+     "Number"
+    ],
+    "rows": [
+     [
+      "babies tested",
+      "3,030,083"
+     ],
+     [
+      "babies found with SCID, including leaky forms",
+      "52"
+     ],
+     [
+      "babies with SCID who got a transplant, enzyme or gene treatment",
+      "49"
+     ],
+     [
+      "of these, babies who survived",
+      "45"
+     ]
+    ]
+   }
+  },
+  "scid-t-cell-defects-s3": {
+   "kind": "quantitative",
+   "title": "Circles that are not copied",
+   "text": "When a T cell receptor gene is rearranged, a small circle of DNA (TREC) is left over in the cell. It is not copied when the cell divides. The lab reports TRECs per 1,000 T cells.",
+   "invented": true,
+   "table": {
+    "caption": "T cells and TRECs in three newborns (invented data for practice)",
+    "cols": [
+     "Baby",
+     "T cells per µL",
+     "TRECs per 1,000 T cells"
+    ],
+    "rows": [
+     [
+      "healthy newborn",
+      "3,600",
+      "90"
+     ],
+     [
+      "E",
+      "40",
+      "0"
+     ],
+     [
+      "F",
+      "1,900",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-scid-t-cell-defects-1",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are babies without T cells usually short of useful antibody as well?",
+   "options": [
+    "T cells carry antibody from plasma cells to the blood",
+    "T cells make the light chains for the B cells",
+    "B cells arise from T cells in the thymus",
+    "Most B cells need help from T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the disease is called combined: cells and antibody both fail.",
+    "options": [
+     "Plasma cells release antibody by themselves.",
+     "Each B cell makes both chains itself.",
+     "B cells arise in the bone marrow from the same early cells, not from T cells.",
+     "Right: without helper T cells there is hardly any class switching, affinity maturation or memory."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-2",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which baby has the pattern of X-linked SCID?",
+   "stimulus": "scid-t-cell-defects-s1",
+   "options": [
+    "Baby D",
+    "Baby C",
+    "Baby A",
+    "Baby B"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IL-7 is the signal for T cells, IL-15 the signal for NK cells. Both receptors use the common gamma chain.",
+    "options": [
+     "Only T cells are missing. This fits a lack of the IL-7 receptor.",
+     "All three kinds are missing. This fits adenosine deaminase deficiency.",
+     "Right: no T cells, B cells present, no NK cells. The common gamma chain is needed for IL-7 and IL-15.",
+     "T and B cells are missing and NK cells are there. This fits a lack of RAG."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-3",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does baby B still have NK cells?",
+   "stimulus": "scid-t-cell-defects-s1",
+   "options": [
+    "NK cells were passed on by the mother during birth",
+    "NK cells develop without rearranging receptor genes",
+    "NK cells come from the thymus, which works in this baby",
+    "NK cells need a gene that is active in B cells alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The kinds that share a step are lost together.",
+    "options": [
+     "Cells of the mother may cross, but they do not fill the blood with 420 NK cells per µL.",
+     "Right: RAG is needed for T and B cell receptors, not for NK cells.",
+     "NK cells develop mainly in the bone marrow.",
+     "B cells are missing in this baby as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-4",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In baby C, dATP and other waste products are high in the red blood cells. What does this suggest?",
+   "stimulus": "scid-t-cell-defects-s1",
+   "options": [
+    "The thymus did not form before birth",
+    "A cytokine receptor has lost one of its chains",
+    "A poison harms all kinds of lymphocyte",
+    "The baby lacks the enzyme that cuts receptor genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adenosine deaminase works in many tissues. Lymphocytes suffer most.",
+    "options": [
+     "Then B cells and NK cells would be present.",
+     "That would not change the breakdown of DNA building blocks.",
+     "Right: without adenosine deaminase, products of DNA breakdown build up and kill young lymphocytes.",
+     "That would leave NK cells untouched and would not raise dATP."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-5",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Baby D gets B cells from no one and has 1,100 of her own per µL. Would IgG from donors still help her?",
+   "stimulus": "scid-t-cell-defects-s1",
+   "options": [
+    "Yes, since her B cells lack T cell help and make little IgG",
+    "No, since B cells in usual numbers make enough IgG by themselves",
+    "Yes, since IgG turns into T cells once it is in the blood",
+    "No, since donor IgG would destroy her B cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "IgG is a bridge. It does not replace T cells.",
+    "options": [
+     "Right: it protects her until new stem cells can build T cells.",
+     "Numbers are not function. Without help, most antigens lead to no lasting IgG.",
+     "IgG is a protein. It cannot become a cell.",
+     "Donor IgG does not destroy B cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-6",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many babies were tested for each baby found with SCID?",
+   "stimulus": "scid-t-cell-defects-s2",
+   "why": {
+    "correct": "$\\frac{3{,}030{,}083}{52} = 58{,}000$. So about 1 baby in 58,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3030083,
+      52
+     ]
+    },
+    "prob": false,
+    "tol": 600,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3030083,
+        49
+       ]
+      },
+      "why": "49 is the number treated. 52 babies were found."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-7",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the treated babies survived?",
+   "stimulus": "scid-t-cell-defects-s2",
+   "why": {
+    "correct": "$\\frac{45}{49} = 92\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45,
+      49
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        52
+       ]
+      },
+      "why": "That is the share of all babies found, 87%. The question asks about those treated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-8",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it so important to find SCID before the first infection?",
+   "stimulus": "scid-t-cell-defects-s2",
+   "options": [
+    "The gene can be repaired by antibiotics during the first weeks",
+    "A transplant works far better in a baby without an infection",
+    "TRECs show up in blood later than the first infection",
+    "After the first infection the baby no longer has any stem cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Babies with SCID look healthy at birth. Without a test, the first sign is often a severe infection.",
+    "options": [
+     "Antibiotics act on bacteria and do not change genes.",
+     "Right: an active infection when the treatment starts lowers survival.",
+     "In SCID they are missing from birth, so the test works in the first days.",
+     "Stem cells remain. The infection itself is the danger."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-9",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Baby F has many T cells and no TRECs. Which explanation fits?",
+   "stimulus": "scid-t-cell-defects-s3",
+   "options": [
+    "The test counted B cells instead of T cells",
+    "The thymus of the baby releases large numbers of new T cells",
+    "The T cells have lost their T cell receptor genes",
+    "The T cells came from few cells that divided many times"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "TRECs report new cells from the thymus. A plain count of T cells would have missed baby F.",
+    "options": [
+     "B cells do not carry these circles, but the count of T cells was done separately.",
+     "New T cells would carry circles.",
+     "T cells keep the rearranged gene. Only the cut out piece is lost by dilution.",
+     "Right: they may be cells of the mother, or a few leaky ones. The circles were thinned out by division."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-10",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose T cells with 90 TRECs per 1,000 cells divide 5 times, and no new cells arrive. How many TRECs per 1,000 cells remain?",
+   "stimulus": "scid-t-cell-defects-s3",
+   "why": {
+    "correct": "Each division doubles the cells and leaves the circles as they are: $\\frac{90}{2^5} = \\frac{90}{32} = 2.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Dividing by 5 treats division as sharing among 5 cells. Five divisions give 2 × 2 × 2 × 2 × 2 = 32 cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-11",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best reason to test TRECs in a drop of dried blood instead of counting T cells?",
+   "stimulus": "scid-t-cell-defects-s3",
+   "options": [
+    "TRECs are the antibodies that the baby has made before birth",
+    "DNA survives drying, and it shows whether the thymus works",
+    "Dried T cells still respond to antigens in the laboratory",
+    "The circles are found in red blood cells, which are easy to get"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The dried spot was already collected from every baby for other diseases.",
+    "options": [
+     "They are pieces of DNA, not proteins.",
+     "Right: DNA in dried spots can be copied by PCR in the same sample used for other newborn tests.",
+     "Dried cells are dead and cannot respond.",
+     "Mature red blood cells have no nucleus and no such circles."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-12",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby has a heart defect, low calcium and no thymus. Her blood stem cells are healthy. Which treatment goes to the cause of her missing T cells?",
+   "options": [
+    "Adding a working gene for RAG to her stem cells",
+    "Giving IL-15 to raise her NK cells",
+    "Giving the enzyme adenosine deaminase",
+    "Implanting thymus tissue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the rare complete form of DiGeorge syndrome.",
+    "options": [
+     "Her RAG genes work. The cells have nowhere to mature.",
+     "NK cells do not need the thymus, and IL-15 does not build one.",
+     "Her enzyme works. That treatment is for another cause.",
+     "Right: her own precursors can then mature. The problem is the school, not the pupils."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-13",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After autologous gene therapy for X-linked SCID, 97% of the T cells carry the added gene, but only 2% of the monocytes do. Why?",
+   "options": [
+    "T cells pass the gene on to each other in the thymus",
+    "Monocytes lose the gene each time they divide",
+    "T cell precursors with the gene survive, those without die",
+    "The added gene can enter T cells and is kept out of monocytes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Few corrected stem cells can be enough when the cells you need have an advantage.",
+    "options": [
+     "Genes are passed on by cell division, not by contact.",
+     "The gene sits in a chromosome and is copied with it.",
+     "Right: IL-7 signals keep corrected cells alive. Monocytes do not need the gene, so there is no selection.",
+     "The gene was added to stem cells, which give rise to both."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-14",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are dangerous for a baby with SCID? Select all that apply.",
+   "options": [
+    "An antibiotic that prevents <i>Pneumocystis</i> pneumonia",
+    "A living rotavirus vaccine",
+    "Regular doses of IgG from donors",
+    "Blood for transfusion that still contains living T cells"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Anything alive that a T cell would normally stop is a danger.",
+    "options": [
+     "This is part of the usual care.",
+     "A weakened virus can multiply without limit when T cells are missing.",
+     "This protects the baby until T cells are there.",
+     "Donor T cells would not be rejected and could attack the baby."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-15",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which gene fault is matched to the right group of missing cells? Select all that apply.",
+   "options": [
+    "<i>AIRE</i>: T cells and B cells",
+    "RAG1: T cells alone",
+    "IL-7 receptor: NK cells alone",
+    "JAK3: T cells and NK cells"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask which step needs the gene, and which cells take that step.",
+    "options": [
+     "AIRE is needed for tolerance. Lymphocytes are present without it.",
+     "B cells need RAG as well, so they are missing too.",
+     "IL-7 is the signal for T cells. NK cells use IL-15.",
+     "JAK3 passes on the signal of the common gamma chain, so the pattern is the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-16",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby of two months has 600 lymphocytes per µL, and 5% of them are T cells. A healthy baby of this age in the same lab has 3,000 T cells per µL. By what factor is the T cell count of the baby too low?",
+   "why": {
+    "correct": "The baby has $600 \\times 0.05 = 30$ T cells per µL. $\\frac{3000}{30} = 100$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      3000,
+      {
+       "fn": "cellCount",
+       "args": [
+        600,
+        [
+         5
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You divided 3,000 by 600, all lymphocytes. Work out the T cells first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-scid-t-cell-defects-17",
+   "unit": "immunodeficiency-hiv",
+   "topic": "scid-t-cell-defects",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A boy has repeated infections, eczema, and bleeds easily.",
+   "why": {
+    "correct": "The gene is on the X chromosome, so mostly boys have it."
+   },
+   "specific": {
+    "frame": "The doctor finds few and ___ platelets. This points to ___ syndrome. The missing protein helps to arrange ___ in blood cells, so T cells build poor contacts with other cells.",
+    "slots": {
+     "a": {
+      "label": "Size",
+      "options": [
+       "small",
+       "giant",
+       "dark"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Giant platelets belong to other conditions.",
+       "2": "Platelets are not sorted by color."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "Wiskott-Aldrich",
+       "DiGeorge",
+       "Chédiak-Higashi"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DiGeorge syndrome goes with heart defects and low calcium.",
+       "2": "That goes with pale hair and giant granules."
+      }
+     },
+     "c": {
+      "label": "Part of the cell",
+      "options": [
+       "actin",
+       "DNA",
+       "MHC class II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA repair is not the fault here.",
+       "2": "A lack of class II is the bare lymphocyte syndrome."
+      }
+     }
+    },
+    "model": "Small platelets, Wiskott-Aldrich syndrome, actin."
+   }
+  }
+ ]
+}

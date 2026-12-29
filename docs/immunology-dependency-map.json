@@ -7038,6 +7038,76 @@
    ]
   },
   {
+   "id": "peripheral-tolerance",
+   "term": "peripheral tolerance",
+   "aliases": [
+    "tolerance in the periphery"
+   ],
+   "taughtIn": "peripheral-tolerance",
+   "dependsOn": [
+    "central-tolerance",
+    "anergy"
+   ]
+  },
+  {
+   "id": "immunological-ignorance",
+   "term": "immunological ignorance",
+   "aliases": [
+    "ignorance",
+    "ignorant"
+   ],
+   "taughtIn": "peripheral-tolerance",
+   "dependsOn": [
+    "peripheral-tolerance"
+   ]
+  },
+  {
+   "id": "activation-induced-cell-death",
+   "term": "activation-induced cell death",
+   "aliases": [
+    "AICD"
+   ],
+   "taughtIn": "peripheral-tolerance",
+   "dependsOn": [
+    "fas-ligand",
+    "peripheral-tolerance"
+   ]
+  },
+  {
+   "id": "immune-privilege",
+   "term": "immune privilege",
+   "aliases": [
+    "immunologically privileged site",
+    "privileged site"
+   ],
+   "taughtIn": "peripheral-tolerance",
+   "dependsOn": [
+    "peripheral-tolerance"
+   ]
+  },
+  {
+   "id": "sympathetic-ophthalmia",
+   "term": "sympathetic ophthalmia",
+   "aliases": [],
+   "taughtIn": "peripheral-tolerance",
+   "dependsOn": [
+    "immune-privilege"
+   ]
+  },
+  {
+   "id": "tolerogenic-presentation",
+   "term": "tolerogenic presentation",
+   "aliases": [
+    "steady-state presentation",
+    "tolerogenic dendritic cell"
+   ],
+   "taughtIn": "peripheral-tolerance",
+   "dependsOn": [
+    "costimulation",
+    "dendritic-cell-maturation"
+   ]
+  },
+  {
    "id": "gut-associated-lymphoid-tissue",
    "term": "gut-associated lymphoid tissue",
    "aliases": [
@@ -7536,6 +7606,78 @@
    ]
   },
   {
+   "id": "viremia",
+   "term": "viremia",
+   "aliases": [
+    "viraemia"
+   ],
+   "taughtIn": "antiviral-immunity",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "cytopathic-virus",
+   "term": "cytopathic virus",
+   "aliases": [
+    "cytopathic",
+    "cytopathic effect"
+   ],
+   "taughtIn": "antiviral-immunity",
+   "dependsOn": [
+    "viremia"
+   ]
+  },
+  {
+   "id": "immunopathology",
+   "term": "immunopathology",
+   "aliases": [
+    "immune-mediated damage"
+   ],
+   "taughtIn": "antiviral-immunity",
+   "dependsOn": [
+    "cytotoxic-t-cell",
+    "cytopathic-virus"
+   ]
+  },
+  {
+   "id": "viral-latency",
+   "term": "viral latency",
+   "aliases": [
+    "latent virus",
+    "latent viral infection"
+   ],
+   "taughtIn": "antiviral-immunity",
+   "dependsOn": [
+    "reactivation",
+    "class-i-presentation-free"
+   ]
+  },
+  {
+   "id": "sterilizing-immunity",
+   "term": "sterilizing immunity",
+   "aliases": [
+    "sterilising immunity"
+   ],
+   "taughtIn": "antiviral-immunity",
+   "dependsOn": [
+    "neutralization",
+    "immunological-memory"
+   ]
+  },
+  {
+   "id": "chronic-viral-infection",
+   "term": "chronic viral infection",
+   "aliases": [
+    "persistent viral infection"
+   ],
+   "taughtIn": "antiviral-immunity",
+   "dependsOn": [
+    "viremia",
+    "immunopathology"
+   ]
+  },
+  {
    "id": "hypersensitivity",
    "term": "hypersensitivity",
    "aliases": [
@@ -7875,6 +8017,89 @@
    ]
   },
   {
+   "id": "scid-phenotype",
+   "term": "SCID phenotype",
+   "aliases": [
+    "T−B+NK−",
+    "T−B−NK+",
+    "T−B−NK−",
+    "T−B+NK+"
+   ],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "immunodeficiency",
+    "natural-killer-cell"
+   ]
+  },
+  {
+   "id": "x-linked-scid",
+   "term": "X-linked SCID",
+   "aliases": [
+    "X-linked severe combined immunodeficiency"
+   ],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "common-gamma-chain"
+   ]
+  },
+  {
+   "id": "ada-deficiency",
+   "term": "adenosine deaminase deficiency",
+   "aliases": [
+    "ADA deficiency",
+    "ADA-SCID"
+   ],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "lymphocyte"
+   ]
+  },
+  {
+   "id": "leaky-scid",
+   "term": "leaky SCID",
+   "aliases": [
+    "Omenn syndrome"
+   ],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "rag-recombinase"
+   ]
+  },
+  {
+   "id": "digeorge-syndrome",
+   "term": "DiGeorge syndrome",
+   "aliases": [
+    "22q11.2 deletion syndrome",
+    "22q11.2 deletion"
+   ],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "thymus",
+    "thymic-epithelial-cell"
+   ]
+  },
+  {
+   "id": "wiskott-aldrich-syndrome",
+   "term": "Wiskott-Aldrich syndrome",
+   "aliases": [],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "immunodeficiency"
+   ]
+  },
+  {
+   "id": "autologous-gene-therapy",
+   "term": "autologous gene therapy",
+   "aliases": [
+    "gene-corrected stem cells",
+    "gene therapy with the patient’s own stem cells"
+   ],
+   "taughtIn": "scid-t-cell-defects",
+   "dependsOn": [
+    "hematopoietic-stem-cell"
+   ]
+  },
+  {
    "id": "tumor-antigen",
    "term": "tumor antigen",
    "aliases": [
@@ -8048,6 +8273,83 @@
    "taughtIn": "tumor-immune-evasion",
    "dependsOn": [
     "tumor-infiltrating-lymphocyte"
+   ]
+  },
+  {
+   "id": "chimeric-antibody",
+   "term": "chimeric antibody",
+   "aliases": [
+    "chimeric antibodies"
+   ],
+   "taughtIn": "therapeutic-antibodies",
+   "dependsOn": [
+    "monoclonal-antibody",
+    "variable-region"
+   ]
+  },
+  {
+   "id": "humanized-antibody",
+   "term": "humanized antibody",
+   "aliases": [
+    "humanized antibodies",
+    "humanized"
+   ],
+   "taughtIn": "therapeutic-antibodies",
+   "dependsOn": [
+    "chimeric-antibody",
+    "complementarity-determining-region"
+   ]
+  },
+  {
+   "id": "anti-drug-antibody",
+   "term": "anti-drug antibody",
+   "aliases": [
+    "anti-drug antibodies",
+    "human anti-mouse antibody"
+   ],
+   "taughtIn": "therapeutic-antibodies",
+   "dependsOn": [
+    "monoclonal-antibody"
+   ]
+  },
+  {
+   "id": "antibody-drug-conjugate",
+   "term": "antibody-drug conjugate",
+   "aliases": [
+    "antibody-drug conjugates",
+    "antibody drug conjugate",
+    "ADC",
+    "ADCs"
+   ],
+   "taughtIn": "therapeutic-antibodies",
+   "dependsOn": [
+    "monoclonal-antibody"
+   ]
+  },
+  {
+   "id": "bispecific-antibody",
+   "term": "bispecific antibody",
+   "aliases": [
+    "bispecific antibodies",
+    "bispecific",
+    "T cell engager",
+    "bispecific T cell engager"
+   ],
+   "taughtIn": "therapeutic-antibodies",
+   "dependsOn": [
+    "monoclonal-antibody",
+    "cd3-complex"
+   ]
+  },
+  {
+   "id": "biosimilar",
+   "term": "biosimilar",
+   "aliases": [
+    "biosimilars"
+   ],
+   "taughtIn": "therapeutic-antibodies",
+   "dependsOn": [
+    "monoclonal-antibody"
    ]
   }
  ],
