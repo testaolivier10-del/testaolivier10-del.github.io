@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "mutualism-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Pumpkins without visitors",
+   "text": "Pumpkin plants have male and female flowers, and their pollen is heavy and sticky. A grower treats the female flowers in three ways.",
+   "invented": true,
+   "table": {
+    "caption": "Fruits and seeds (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Flowers that make a fruit",
+     "Seeds per fruit"
+    ],
+    "rows": [
+     [
+      "Covered with a fine net",
+      "0%",
+      "0"
+     ],
+     [
+      "Open to bees",
+      "45%",
+      "180"
+     ],
+     [
+      "Open, plus pollen added by hand",
+      "75%",
+      "240"
+     ]
+    ]
+   }
+  },
+  "mutualism-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Leeks with and without fungi",
+   "text": "Leeks grow in pots with sterilized soil. Half of the pots get mycorrhizal fungi. The soil has little or much phosphorus. After ten weeks the plants are dried and weighed.",
+   "invented": true,
+   "table": {
+    "caption": "Dry mass per plant (invented data for practice)",
+    "cols": [
+     "Soil",
+     "No fungi (g)",
+     "With fungi (g)"
+    ],
+    "rows": [
+     [
+      "Little phosphorus",
+      "4.0",
+      "10.0"
+     ],
+     [
+      "Much phosphorus",
+      "12.0",
+      "11.0"
+     ]
+    ]
+   }
+  },
+  "mutualism-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Cleaning stations on a reef",
+   "text": "Small cleaner fish pick parasites from the skin of larger fish. On some reefs, divers remove the cleaners and keep them away. At sunset they count parasites on one species of client fish.",
+   "invented": true,
+   "table": {
+    "caption": "Parasites on client fish (invented data for practice)",
+    "cols": [
+     "Reef",
+     "Parasites per fish at dawn",
+     "Parasites per fish at sunset"
+    ],
+    "rows": [
+     [
+      "With cleaners",
+      "6",
+      "3"
+     ],
+     [
+      "Cleaners removed",
+      "6",
+      "12"
+     ]
+    ]
+   }
+  },
+  "mutualism-ecology-s4": {
+   "kind": "quantitative",
+   "title": "Bodyguards",
+   "text": "In a dry forest, ants live in the hollow thorns of a small tree and drink its nectar. Researchers remove the ants from 40 trees and leave them on 40 others. A year later they measure the trees.",
+   "invented": true,
+   "table": {
+    "caption": "Trees with and without ants (invented data for practice)",
+    "cols": [
+     "Trees",
+     "Leaf area lost to insects and goats",
+     "Growth in height (cm)"
+    ],
+    "rows": [
+     [
+      "With ants",
+      "12%",
+      "30"
+     ],
+     [
+      "Ants removed",
+      "58%",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-mutualism-ecology-1",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between mutualism and symbiosis?",
+   "options": [
+    "There is no difference, and the two words mean the same thing",
+    "Mutualism is between animals, symbiosis between plants",
+    "One is about gain, the other about living together",
+    "Mutualism lasts for a life, symbiosis for a short time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two questions: do both gain? And do they live together?",
+    "options": [
+     "Some books used them that way, but most now keep them apart.",
+     "Both words are used for all kinds of organisms.",
+     "Right: a tapeworm is a symbiont without being a mutualist, and a bee is a mutualist without living in the flower.",
+     "It is nearly the reverse: symbiosis means a long, close life together."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-2",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 1,
+   "q": "What do the flowers under the net show?",
+   "stimulus": "mutualism-ecology-s1",
+   "options": [
+    "Pumpkins need animals to carry their pollen",
+    "Pumpkins are pollinated by the wind",
+    "The net poisoned the flowers",
+    "Female flowers make no seeds in any treatment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For the plant this mutualism is obligate, at least for making seeds.",
+    "options": [
+     "Right: without visitors, not one flower made a fruit.",
+     "Wind and air pass through a net, yet there were no fruits.",
+     "Nothing suggests that. A better test of the net would be to net flowers and pollinate them by hand.",
+     "The open ones made seeds."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-3",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seeds do 100 female flowers make when they are open to bees?",
+   "stimulus": "mutualism-ecology-s1",
+   "why": {
+    "correct": "$100 \\times 0.45 = 45$ fruits, and $45 \\times 180 = 8{,}100$ seeds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.45,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "seeds",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 18000,
+      "why": "Not every flower makes a fruit. Multiply by 0.45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-4",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With added pollen, 100 flowers make 18,000 seeds. What percent of the possible seeds is missing because the bees bring too little pollen?",
+   "stimulus": "mutualism-ecology-s1",
+   "why": {
+    "correct": "$\\frac{18{,}000 - 8{,}100}{18{,}000} = 0.55$, or 55%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        18000,
+        8100
+       ]
+      },
+      18000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the share they do make."
+     },
+     {
+      "value": 40,
+      "why": "You compared 45% and 75% of fruits. Seeds per fruit differ as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-5",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In poor soil, how many times as heavy are plants with fungi?",
+   "stimulus": "mutualism-ecology-s2",
+   "why": {
+    "correct": "$\\frac{10.0}{4.0} = 2.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-6",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the fungi bring no gain in rich soil?",
+   "stimulus": "mutualism-ecology-s2",
+   "options": [
+    "The fungi die when there is much phosphorus",
+    "Plants in rich soil make no sugar for the fungi",
+    "Phosphorus is a poison for leeks",
+    "The fungi still cost sugar but add little"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Whether a partner is worth its price depends on the conditions.",
+    "options": [
+     "The table does not show it, and a dead fungus would not make plants lighter.",
+     "They are large and make much sugar.",
+     "Without fungi the plants in rich soil are the heaviest.",
+     "Right: roots find enough phosphorus by themselves. The benefit shrinks and the price stays."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-7",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do the fungi get phosphorus that roots miss?",
+   "stimulus": "mutualism-ecology-s2",
+   "options": [
+    "They make phosphorus out of nitrogen",
+    "Their fine threads reach soil that roots do not",
+    "They take it from the leaves of the plant",
+    "They turn phosphorus gas from the air into minerals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Phosphorus moves very slowly in soil. It has to be fetched.",
+    "options": [
+     "One element is not turned into another by living things.",
+     "Right: the threads are far thinner than roots and explore a much larger volume.",
+     "It has to come from outside to be a gain.",
+     "Phosphorus is hardly present in the air."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-8",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At sunset, how many times as many parasites do fish have on reefs without cleaners?",
+   "stimulus": "mutualism-ecology-s3",
+   "why": {
+    "correct": "$\\frac{12}{3} = 4$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the difference. The question asks how many times."
+     },
+     {
+      "value": 2,
+      "why": "That compares dawn and sunset on the reefs without cleaners."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-9",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Alexandra Grutter (1999) did such a test on the Great Barrier Reef and found a 4.5-fold difference within 12 hours. What else must be shown before you call it a mutualism?",
+   "stimulus": "mutualism-ecology-s3",
+   "options": [
+    "That the cleaners live in the mouth of the clients",
+    "That no client has ever eaten a cleaner",
+    "That the cleaners gain too",
+    "That the parasites suffer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cleaners eat many parasites a day, so the second half is well supported.",
+    "options": [
+     "Living together is symbiosis. It is not needed here.",
+     "Even if it happens now and then, both can gain on average.",
+     "Right: a mutualism needs a benefit on both sides, such as food for the cleaners.",
+     "They do, but they are not one of the two partners."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-10",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cleaners sometimes bite off mucus and skin, which they like better than parasites. Clients then swim away or chase them. What does this show?",
+   "stimulus": "mutualism-ecology-s3",
+   "options": [
+    "Partners can both gain and still have a conflict",
+    "The two species are really competitors",
+    "The cleaner is a parasite, and the client has no gain at all",
+    "Clients clean themselves better than cleaners do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The next topic is about this conflict.",
+    "options": [
+     "Right: each does best by getting more and giving less.",
+     "They do not use the same food.",
+     "Clients lose most of their parasites and keep coming back.",
+     "The counts show the opposite."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-11",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the loss of the ants lower growth in height?",
+   "stimulus": "mutualism-ecology-s4",
+   "why": {
+    "correct": "$\\frac{30 - 11}{30} = 0.63$, or 63%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        11
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        30
+       ]
+      },
+      "why": "That is what is left."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        11
+       ]
+      },
+      "why": "Compare with the trees that kept their ants, 30 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-12",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does each partner give and get?",
+   "stimulus": "mutualism-ecology-s4",
+   "options": [
+    "The tree gives defense and gets food",
+    "The tree gives food and shelter and gets defense",
+    "Both give food and get food",
+    "The tree gives food and gets its pollen moved"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Different goods are traded. That is typical: each gives what is cheap for it and gets what is hard to come by.",
+    "options": [
+     "It is the ants that defend.",
+     "Right: nectar and hollow thorns for guards that bite.",
+     "Ants bring the tree little food. They keep eaters away.",
+     "Ants are poor carriers of pollen, and nothing here is about flowers."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-13",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nectar for the ants costs the tree 15% of its growth. A tree without ants and without any leaf eaters grows 36 cm a year. How many cm would a tree with ants grow if there were no leaf eaters?",
+   "stimulus": "mutualism-ecology-s4",
+   "why": {
+    "correct": "$36 \\times (1 - 0.15) = 30.6$ cm. Without enemies, the guards are just a cost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      36,
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5.4,
+      "why": "That is the cost in cm. Subtract it from 36."
+     },
+     {
+      "value": 42.4,
+      "why": "You divided by 0.85. A cost makes growth smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-14",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clover field gains 140 kg of nitrogen per hectare in a year from the bacteria in its roots. The plants pay about 6 g of carbon for each gram of nitrogen. How many kg of carbon per hectare is that?",
+   "why": {
+    "correct": "$140 \\times 6 = 840$ kg of carbon per hectare. Making nitrogen usable is expensive, so plants cut back on nodules in soil that is already rich in nitrogen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      140,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        6
+       ]
+      },
+      "why": "Carbon is paid for each gram of nitrogen, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-15",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Seeds of a forest tree sprout equally well with or without passing through a toucan. Under the parent tree 1% of the seedlings live for two years. Where toucans drop them, 9% do. What does the tree gain from the toucans?",
+   "options": [
+    "Better sprouting",
+    "Fertilizer, since droppings contain nitrogen",
+    "Protection of its fruits from other animals",
+    "Transport to better places"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Under the parent, seedlings meet shade, seed eaters and diseases of their own kind. The gain is distance.",
+    "options": [
+     "It is the same with and without the birds.",
+     "They may help, but no test of that is given here.",
+     "Toucans eat the fruits. They do not guard them.",
+     "Right: away from the parent, nine times as many seedlings live."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-16",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Reef corals of many kinds get most of their sugar from algae in their tissues and starve within weeks or months if they lose them. The algae can also live in open water. Complete the statement.",
+   "why": {
+    "correct": "The two partners need not depend on each other to the same degree."
+   },
+   "specific": {
+    "frame": "For the coral the mutualism is ___. For the algae it is ___. Since the algae live inside the coral, it is also a ___.",
+    "slots": {
+     "a": {
+      "label": "Coral",
+      "options": [
+       "obligate",
+       "facultative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The coral does not last without its partner."
+      }
+     },
+     "b": {
+      "label": "Algae",
+      "options": [
+       "facultative",
+       "obligate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They can live alone."
+      }
+     },
+     "c": {
+      "label": "Close life together",
+      "options": [
+       "symbiosis",
+       "predation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neither partner kills the other for food."
+      }
+     }
+    },
+    "model": "For the coral the mutualism is obligate. For the algae it is facultative. Since the algae live inside the coral, it is also a symbiosis."
+   }
+  },
+  {
+   "id": "eco-mutualism-ecology-17",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are mutualisms? Select all that apply.",
+   "options": [
+    "A thrush eats berries and drops the seeds far from the shrub",
+    "A tapeworm absorbs food in the gut of a cat",
+    "Two kinds of finches eat the same seeds",
+    "Microbes in the gut of a cow break down grass and get food and a warm home"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Write a plus or minus for each partner. A mutualism has two plus signs.",
+    "options": [
+     "Right: food for the bird, transport for the seeds.",
+     "The cat loses. This is parasitism.",
+     "Both lose. This is competition.",
+     "Right: cows cannot digest the tough fiber by themselves."
+    ]
+   }
+  }
+ ]
+}
