@@ -2501,6 +2501,87 @@
    ]
   },
   {
+   "id": "parent-material",
+   "term": "parent material",
+   "aliases": [],
+   "taughtIn": "soil-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "weathering",
+   "term": "weathering",
+   "aliases": [],
+   "taughtIn": "soil-ecology",
+   "dependsOn": [
+    "parent-material"
+   ]
+  },
+  {
+   "id": "soil-horizon",
+   "term": "soil horizon",
+   "aliases": [
+    "horizon",
+    "soil profile"
+   ],
+   "taughtIn": "soil-ecology",
+   "dependsOn": [
+    "parent-material"
+   ]
+  },
+  {
+   "id": "soil-texture",
+   "term": "soil texture",
+   "aliases": [
+    "loam"
+   ],
+   "taughtIn": "soil-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "humus",
+   "term": "humus",
+   "aliases": [
+    "soil organic matter"
+   ],
+   "taughtIn": "soil-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "leaching",
+   "term": "leaching",
+   "aliases": [
+    "leached"
+   ],
+   "taughtIn": "soil-ecology",
+   "dependsOn": [
+    "soil-horizon"
+   ]
+  },
+  {
+   "id": "cation-exchange-capacity",
+   "term": "cation exchange capacity",
+   "aliases": [
+    "CEC"
+   ],
+   "taughtIn": "soil-ecology",
+   "dependsOn": [
+    "soil-texture",
+    "humus"
+   ]
+  },
+  {
+   "id": "available-water",
+   "term": "available water",
+   "aliases": [
+    "field capacity",
+    "wilting point"
+   ],
+   "taughtIn": "soil-ecology",
+   "dependsOn": [
+    "soil-texture"
+   ]
+  },
+  {
    "id": "biome",
    "term": "biome",
    "aliases": [],
@@ -2614,6 +2695,69 @@
    "taughtIn": "tropical-biomes",
    "dependsOn": [
     "biome"
+   ]
+  },
+  {
+   "id": "desert",
+   "term": "desert (biome)",
+   "aliases": [],
+   "taughtIn": "dry-biomes",
+   "dependsOn": [
+    "biome"
+   ]
+  },
+  {
+   "id": "desert-annual",
+   "term": "desert annual",
+   "aliases": [
+    "ephemeral plant"
+   ],
+   "taughtIn": "dry-biomes",
+   "dependsOn": [
+    "desert"
+   ]
+  },
+  {
+   "id": "seed-bank",
+   "term": "seed bank",
+   "aliases": [
+    "soil seed bank"
+   ],
+   "taughtIn": "dry-biomes",
+   "dependsOn": [
+    "desert-annual"
+   ]
+  },
+  {
+   "id": "temperate-grassland",
+   "term": "temperate grassland (biome)",
+   "aliases": [],
+   "taughtIn": "dry-biomes",
+   "dependsOn": [
+    "biome"
+   ]
+  },
+  {
+   "id": "mediterranean-shrubland",
+   "term": "Mediterranean shrubland",
+   "aliases": [
+    "chaparral"
+   ],
+   "taughtIn": "dry-biomes",
+   "dependsOn": [
+    "biome"
+   ]
+  },
+  {
+   "id": "resprouter",
+   "term": "resprouter",
+   "aliases": [
+    "resprouters",
+    "resprouting"
+   ],
+   "taughtIn": "dry-biomes",
+   "dependsOn": [
+    "mediterranean-shrubland"
    ]
   },
   {
@@ -3319,6 +3463,69 @@
    "taughtIn": "leslie-matrix",
    "dependsOn": [
     "age-specific-fecundity"
+   ]
+  },
+  {
+   "id": "life-history",
+   "term": "life history",
+   "aliases": [
+    "life histories"
+   ],
+   "taughtIn": "life-history-trade-offs",
+   "dependsOn": [
+    "life-table"
+   ]
+  },
+  {
+   "id": "allocation-principle",
+   "term": "principle of allocation",
+   "aliases": [
+    "allocation principle"
+   ],
+   "taughtIn": "life-history-trade-offs",
+   "dependsOn": [
+    "life-history"
+   ]
+  },
+  {
+   "id": "life-history-trade-off",
+   "term": "life history trade-off",
+   "aliases": [
+    "trade-off",
+    "trade-offs"
+   ],
+   "taughtIn": "life-history-trade-offs",
+   "dependsOn": [
+    "allocation-principle"
+   ]
+  },
+  {
+   "id": "cost-of-reproduction",
+   "term": "cost of reproduction",
+   "aliases": [],
+   "taughtIn": "life-history-trade-offs",
+   "dependsOn": [
+    "life-history-trade-off"
+   ]
+  },
+  {
+   "id": "clutch-size",
+   "term": "clutch size",
+   "aliases": [
+    "Lack clutch"
+   ],
+   "taughtIn": "life-history-trade-offs",
+   "dependsOn": [
+    "life-history"
+   ]
+  },
+  {
+   "id": "parental-investment-offspring",
+   "term": "parental care",
+   "aliases": [],
+   "taughtIn": "life-history-trade-offs",
+   "dependsOn": [
+    "life-history"
    ]
   }
  ],

@@ -1,0 +1,813 @@
+{
+ "stimuli": {
+  "leslie-matrix-s1": {
+   "kind": "quantitative",
+   "title": "Water vole females",
+   "text": "The matrix gives yearly rates for females in classes 0, 1 and 2. This year there are 200, 80 and 30 of them.",
+   "invented": true,
+   "table": {
+    "caption": "Leslie matrix of the voles (invented data for practice)",
+    "cols": [
+     "To class (next year)",
+     "From class 0",
+     "From class 1",
+     "From class 2"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "1.5",
+      "2.0"
+     ],
+     [
+      "1",
+      "0.4",
+      "0",
+      "0"
+     ],
+     [
+      "2",
+      "0",
+      "0.5",
+      "0"
+     ]
+    ]
+   }
+  },
+  "leslie-matrix-s2": {
+   "kind": "quantitative",
+   "title": "Two stages of a tortoise",
+   "text": "Females are juveniles (J) or adults (A). Each step is one long time interval. 30% of juveniles become adults in a step. The rest die. 70% of adults live on as adults, and each adult adds 2.0 juveniles.",
+   "invented": true,
+   "table": {
+    "caption": "Stage matrix of the tortoise (invented data for practice)",
+    "cols": [
+     "To (next step)",
+     "From J",
+     "From A"
+    ],
+    "rows": [
+     [
+      "J",
+      "0",
+      "2.0"
+     ],
+     [
+      "A",
+      "0.3",
+      "0.7"
+     ]
+    ]
+   }
+  },
+  "leslie-matrix-s3": {
+   "kind": "quantitative",
+   "title": "Loggerhead sea turtles",
+   "text": "Deborah Crouse, Larry Crowder and Hal Caswell (1987) built a stage matrix for loggerheads of the southeastern United States. With the rates known then, λ was 0.945 per year. They then changed one rate at a time.",
+   "source": "Crouse, Crowder and Caswell 1987, Ecology 68: 1412 to 1423",
+   "table": {
+    "caption": "Loggerhead model",
+    "cols": [
+     "Change",
+     "Result in the model"
+    ],
+    "rows": [
+     [
+      "None",
+      "λ = 0.945"
+     ],
+     [
+      "Survival of eggs and hatchlings raised from 0.67 to 1.00",
+      "Numbers still fall"
+     ],
+     [
+      "Yearly survival of large juveniles raised from 0.68 to 0.77",
+      "Numbers hold steady"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-leslie-matrix-1",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What stands in the top row of a Leslie matrix?",
+   "options": [
+    "The number of individuals now in each age class",
+    "The daughters each class adds to the youngest one",
+    "The chance of living from each class to the next",
+    "The total size of the population in each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Top row: births. Below the diagonal: survival from one age to the next.",
+    "options": [
+     "Those are in the column of numbers that the matrix multiplies.",
+     "Right: the top row holds births per female.",
+     "Those are just below the diagonal.",
+     "That is the sum of the numbers after each step."
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-2",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of females in class 0 next year. Then give the number.",
+   "stimulus": "leslie-matrix-s1",
+   "why": {
+    "correct": "Go along the top row: $0 \\times 200 + 1.5 \\times 80 + 2.0 \\times 30 = 120 + 60 = 180$."
+   },
+   "setup": {
+    "answer": "0*200+1.5*80+2.0*30",
+    "mistakes": [
+     {
+      "expr": "1.5*200+2.0*80",
+      "why": "You shifted by one class. Match each rate with the class it comes from."
+     },
+     {
+      "expr": "(1.5+2.0)*(80+30)",
+      "why": "Each class has its own rate. Multiply first and then add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "project",
+      "args": [
+       [
+        [
+         0,
+         1.5,
+         2
+        ],
+        [
+         0.4,
+         0,
+         0
+        ],
+        [
+         0,
+         0.5,
+         0
+        ]
+       ],
+       [
+        200,
+        80,
+        30
+       ],
+       1,
+       0
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-3",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total number of females next year?",
+   "stimulus": "leslie-matrix-s1",
+   "why": {
+    "correct": "Class 0 is 180, class 1 is $0.4 \\times 200 = 80$ and class 2 is $0.5 \\times 80 = 40$. The total is 300."
+   },
+   "numeric": {
+    "from": {
+     "fn": "project",
+     "args": [
+      [
+       [
+        0,
+        1.5,
+        2
+       ],
+       [
+        0.4,
+        0,
+        0
+       ],
+       [
+        0,
+        0.5,
+        0
+       ]
+      ],
+      [
+       200,
+       80,
+       30
+      ],
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "females",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 310,
+      "why": "That is this year's total."
+     },
+     {
+      "value": 330,
+      "why": "The 30 in class 2 now do not live to another year. The 40 are new arrivals from class 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-4",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With stable shares, this matrix has λ = 1. What does that say about a female born now?",
+   "stimulus": "leslie-matrix-s1",
+   "options": [
+    "She will have one daughter in her lifetime",
+    "She will live for just about one year, on average",
+    "She will have one daughter in each year",
+    "She has a chance of 1 of reaching class 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "λ = 1, <i>R</i><sub>0</sub> = 1 and <i>r</i> = 0 all mean that births just replace deaths.",
+    "options": [
+     "Right: $R_0 = 0.4 \\times 1.5 + 0.4 \\times 0.5 \\times 2.0 = 1.0$.",
+     "λ says nothing direct about length of life.",
+     "Rates by age are 0, 1.5 and 2.0.",
+     "That chance is 0.4."
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-5",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mink are removed, and survival from class 0 to class 1 rises from 0.4 to 0.6. Start again with 200, 80 and 30. What is the total <i>two</i> years from now?",
+   "stimulus": "leslie-matrix-s1",
+   "why": {
+    "correct": "Year 1: 180, 120 and 40. Year 2: class 0 = $1.5 \\times 120 + 2.0 \\times 40 = 260$, class 1 = $0.6 \\times 180 = 108$, class 2 = $0.5 \\times 120 = 60$. The total is 428."
+   },
+   "numeric": {
+    "from": {
+     "fn": "project",
+     "args": [
+      [
+       [
+        0,
+        1.5,
+        2
+       ],
+       [
+        0.6,
+        0,
+        0
+       ],
+       [
+        0,
+        0.5,
+        0
+       ]
+      ],
+      [
+       200,
+       80,
+       30
+      ],
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "females",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 340,
+      "why": "That is after one year. Multiply by the matrix once more."
+     },
+     {
+      "from": {
+       "fn": "project",
+       "args": [
+        [
+         [
+          0,
+          1.5,
+          2
+         ],
+         [
+          0.4,
+          0,
+          0
+         ],
+         [
+          0,
+          0.5,
+          0
+         ]
+        ],
+        [
+         200,
+         80,
+         30
+        ],
+        2
+       ]
+      },
+      "why": "That uses the old survival of 0.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-6",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "There are 50 juveniles and 40 adults. How many adults are there after one step?",
+   "stimulus": "leslie-matrix-s2",
+   "why": {
+    "correct": "$0.3 \\times 50 + 0.7 \\times 40 = 15 + 28 = 43$ adults."
+   },
+   "numeric": {
+    "from": {
+     "fn": "project",
+     "args": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        0.3,
+        0.7
+       ]
+      ],
+      [
+       50,
+       40
+      ],
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "adults",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That counts the adults that lived on. Add the juveniles that grew up."
+     },
+     {
+      "value": 15,
+      "why": "That counts the new adults only. Add the ones that lived on."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-7",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a matrix with these zeros, λ solves λ² − 0.7λ − 2.0 × 0.3 = 0. What is λ?",
+   "stimulus": "leslie-matrix-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{0.7 + \\sqrt{0.49 + 2.4}}{2} = \\frac{0.7 + 1.7}{2} = 1.20$. The population grows by 20% a step once its shares are stable."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lambdaMatrix",
+     "args": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        0.3,
+        0.7
+       ]
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.7,
+        0.6
+       ]
+      },
+      "why": "You added the terms. λ solves an equation with a square in it."
+     },
+     {
+      "value": 0.7,
+      "why": "That is adult survival alone, without any births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-8",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 10% rise in the birth rate lifts λ from 1.20 to 1.235. A 10% rise in adult survival lifts it to 1.250. A 10% rise in juvenile survival lifts it to 1.235. What follows?",
+   "stimulus": "leslie-matrix-s2",
+   "options": [
+    "Births matter most, since 2.0 is the largest number in the matrix",
+    "The three matter equally, since each was raised by 10%",
+    "λ responds most to adult survival",
+    "Juvenile survival does not matter for λ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change each rate by the same small percent and see which moves λ the most. That is an elasticity analysis.",
+    "options": [
+     "The size of a rate is not its effect. Births gain 0.035, adult survival 0.050.",
+     "Equal percent changes had unequal effects.",
+     "Right: it has the highest elasticity of the three.",
+     "It has the same effect as births here, 0.035."
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-9",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a drier climate the birth rate falls to 1.0 juvenile per adult, and nothing else changes. Use λ² − 0.7λ − 1.0 × 0.3 = 0. What is λ?",
+   "stimulus": "leslie-matrix-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{0.7 + \\sqrt{0.49 + 1.2}}{2} = \\frac{0.7 + 1.3}{2} = 1.00$. Growth stops, but the population holds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lambdaMatrix",
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0.3,
+        0.7
+       ]
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "Halving births does not halve λ. Adults also live on."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-10",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With λ = 0.945, what percent of the turtles would be left after 20 years?",
+   "stimulus": "leslie-matrix-s3",
+   "why": {
+    "correct": "$0.945^{20} = 0.32$, so about 32% are left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.945,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": -10,
+      "why": "You took away 5.5% of the first number each year. The loss is 5.5% of what is left."
+     },
+     {
+      "value": 94.5,
+      "why": "That is after one year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-11",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At the time, most effort went into guarding nests on beaches. What did the model suggest?",
+   "stimulus": "leslie-matrix-s3",
+   "options": [
+    "Guarding nests does harm, so it should stop",
+    "Guarding nests is enough, if each egg can be saved",
+    "Nothing can stop the decline of the turtles",
+    "Saving older turtles at sea should come first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many of the larger turtles were drowning in shrimp nets. The United States later required nets with an escape opening, the turtle excluder device.",
+    "options": [
+     "More hatchlings help a little. They are not enough.",
+     "Even perfect egg survival left numbers falling.",
+     "Better survival of large juveniles did.",
+     "Right: a modest gain for large juveniles stopped the decline."
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-12",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the survival of a large juvenile matter more to λ than that of an egg?",
+   "stimulus": "leslie-matrix-s3",
+   "options": [
+    "It is past the risky years and near breeding",
+    "There are more large juveniles than eggs",
+    "A large juvenile lays more eggs per year than an adult",
+    "Eggs do not count as members of the population"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An egg must live through some 20 years to breed, so one more egg adds little. A large juvenile has most of that behind it.",
+    "options": [
+     "Right: its reproductive value is high.",
+     "There are far more eggs.",
+     "Juveniles do not lay.",
+     "They are the first stage in the matrix."
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-13",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about multiplying by the same Leslie matrix year after year.",
+   "why": {
+    "correct": "The starting ages are forgotten. The rates decide where it ends."
+   },
+   "specific": {
+    "frame": "At first λ of the total ___. Later the shares of the ages are ___, and λ ___.",
+    "slots": {
+     "a": {
+      "label": "At first",
+      "options": [
+       "may change from year to year",
+       "is steady from the first step"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That holds only if the starting ages are already the stable ones."
+      }
+     },
+     "b": {
+      "label": "Shares later",
+      "options": [
+       "steady",
+       "all equal",
+       "the same as at the start"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Young classes are usually larger.",
+       "2": "The matrix, not the start, decides them."
+      }
+     },
+     "c": {
+      "label": "λ later",
+      "options": [
+       "is steady",
+       "goes to 1",
+       "goes to 0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It settles at the value set by the rates, which may be above or below 1.",
+       "2": "That would be the end of the population in one step."
+      }
+     }
+    },
+    "model": "At first λ of the total may change from year to year. Later the shares of the ages are steady, and λ is steady."
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-14",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a basic Leslie matrix leave out? Select all that apply.",
+   "options": [
+    "The effect of crowding on births and survival",
+    "Differences in survival between ages",
+    "Differences in births between ages",
+    "Good and bad years"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It answers \"what if these rates went on?\" More advanced versions let the rates change.",
+    "options": [
+     "Right: the rates stay the same at any density.",
+     "These are in it, below the diagonal.",
+     "These are in it, in the top row.",
+     "Right: the same matrix is used each year."
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-15",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A toad has stable shares of 60% tadpoles, 25% juveniles and 15% adults, and its matrix has λ = 1.10. There are 4,000 toads of all stages now. How many adults will there be in 2 years?",
+   "why": {
+    "correct": "All stages grow by λ: $4000 \\times 1.10^2 = 4840$, and 15% of that is 726 adults."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "geoGrow",
+       "args": [
+        4000,
+        1.1,
+        2
+       ]
+      },
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "adults",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the number of adults now. The population grows for 2 years."
+     },
+     {
+      "value": 4840,
+      "why": "That is the total. Take the adult share, 15%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-16",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Raising adult survival of an albatross from 0.90 to 0.918 (a 2% rise) lifts λ from 1.000 to 1.017. What is the elasticity of λ to adult survival?",
+   "why": {
+    "correct": "Elasticity is the percent change in λ over the percent change in the rate: $\\frac{1.7\\%}{2\\%} = 0.85$. A 1% rise in adult survival lifts λ by 0.85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.7,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.017,
+        0.018
+       ]
+      },
+      "why": "That is the sensitivity, a ratio of plain changes. Elasticity uses percent changes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        1.7
+       ]
+      },
+      "why": "That is upside down. The change in λ goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-leslie-matrix-17",
+   "unit": "life-tables-histories",
+   "topic": "leslie-matrix",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Adults of a rare orchid are hard to find in years when they stay underground, so many are recorded as dead. What does this do to the model?",
+   "options": [
+    "It makes λ too high, since adults are missed in the count",
+    "It makes adult survival, and so λ, too low",
+    "It has no effect, since the matrix uses rates and not counts",
+    "It makes the birth rate too low and leaves survival as it is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A matrix is as good as its rates. Look for ways in which the living can be missed.",
+    "options": [
+     "Lower recorded survival gives a lower λ.",
+     "Right: living plants are counted as deaths.",
+     "The rates are worked out from the counts.",
+     "The mistake is in who is counted as dead."
+    ]
+   }
+  }
+ ]
+}
