@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "trophic-levels-food-webs-s1": {
+   "kind": "quantitative",
+   "title": "Life on a bare mud creek",
+   "text": "In this creek no dead leaves reach the mud. The table shows what each animal eats, as shares of its diet. Diatoms are tiny algae on the mud. They make their own food and count as level 1.",
+   "invented": true,
+   "table": {
+    "caption": "Diets in a creek without leaves (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Diet"
+    ],
+    "rows": [
+     [
+      "Worm",
+      "diatoms 100%"
+     ],
+     [
+      "Snail",
+      "diatoms 100%"
+     ],
+     [
+      "Shrimp",
+      "diatoms 50%, worms 50%"
+     ],
+     [
+      "Goby (a small fish)",
+      "shrimp 60%, snails 40%"
+     ],
+     [
+      "Heron",
+      "gobies 100%"
+     ]
+    ]
+   }
+  },
+  "trophic-levels-food-webs-s2": {
+   "kind": "quantitative",
+   "title": "Pike in two lakes",
+   "text": "Animals carry a little more of the heavy nitrogen isotope than their food. The value, δ<sup>15</sup>N, rises by about 3.4‰ (parts per thousand) per trophic level. Mussels, which filter algae, stand for level 2.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrogen isotopes in two lakes (invented data for practice)",
+    "cols": [
+     "Lake",
+     "δ<sup>15</sup>N of mussels (‰)",
+     "δ<sup>15</sup>N of pike (‰)"
+    ],
+    "rows": [
+     [
+      "Forest lake",
+      "3.1",
+      "11.6"
+     ],
+     [
+      "Farm lake",
+      "8.2",
+      "13.3"
+     ]
+    ]
+   }
+  },
+  "trophic-levels-food-webs-s3": {
+   "kind": "quantitative",
+   "title": "Eaten alive or eaten dead?",
+   "text": "For three ecosystems, the table shows the plant matter that grows in a year and the part that is eaten alive. The rest dies uneaten.",
+   "invented": true,
+   "table": {
+    "caption": "What happens to plant growth (invented data for practice)",
+    "cols": [
+     "Ecosystem",
+     "Growth (g per m² per year)",
+     "Eaten alive (g per m² per year)"
+    ],
+    "rows": [
+     [
+      "Beech forest",
+      "1,200",
+      "60"
+     ],
+     [
+      "Pasture",
+      "600",
+      "150"
+     ],
+     [
+      "Lake algae",
+      "400",
+      "220"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-trophic-levels-food-webs-1",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a food web, an arrow runs from a grasshopper to a shrike. What does it mean?",
+   "options": [
+    "The grasshopper eats the shrike",
+    "Energy passes from the grasshopper to the shrike",
+    "The grasshopper lives where the shrike lives",
+    "There are more grasshoppers in the field than shrikes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the arrow as \"is eaten by\".",
+    "options": [
+     "The arrow follows the food, not the hunt.",
+     "Right: the arrow points at the one that eats.",
+     "Food webs show feeding, not places.",
+     "That may be so, but the arrow gives no numbers."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-2",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the trophic position of the shrimp? Take 1 plus the average position of its food.",
+   "stimulus": "trophic-levels-food-webs-s1",
+   "why": {
+    "correct": "Diatoms are at 1 and worms at 2. $1 + 0.5 \\times 1 + 0.5 \\times 2 = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the average position of its food. The shrimp is one step above it."
+     },
+     {
+      "value": 3,
+      "why": "That would be right if it ate nothing but worms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-3",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the trophic position of the goby?",
+   "stimulus": "trophic-levels-food-webs-s1",
+   "why": {
+    "correct": "Shrimp are at 2.5 and snails at 2. $1 + 0.6 \\times 2.5 + 0.4 \\times 2 = 3.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          {
+           "fn": "add",
+           "args": [
+            2.5,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You gave both foods the same weight. Shrimp make up 60%."
+     },
+     {
+      "value": 2.3,
+      "why": "That is the average position of its food. Add 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-4",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many links does the longest chain from diatoms to heron have?",
+   "stimulus": "trophic-levels-food-webs-s1",
+   "why": {
+    "correct": "Diatoms → worm → shrimp → goby → heron: four arrows, so four links and five species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "links",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You counted the species. Links are the arrows between them."
+     },
+     {
+      "value": 3,
+      "why": "There is a longer way: through the worm and the shrimp."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-5",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which animals feed on more than one trophic level?",
+   "stimulus": "trophic-levels-food-webs-s1",
+   "options": [
+    "The shrimp and the goby",
+    "The worm and the snail",
+    "The heron alone",
+    "The goby and the heron"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such animals are called omnivores in food web studies, even if they eat no plants.",
+    "options": [
+     "Right: the shrimp eats levels 1 and 2. The goby eats snails at 2 and shrimp at 2.5.",
+     "Both eat diatoms and nothing else.",
+     "It eats gobies, a single kind of food.",
+     "The heron has one kind of food."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-6",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the trophic position of the pike in the forest lake?",
+   "stimulus": "trophic-levels-food-webs-s2",
+   "why": {
+    "correct": "$2 + \\frac{11.6 - 3.1}{3.4} = 2 + 2.5 = 4.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          11.6,
+          3.1
+         ]
+        },
+        3.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the number of steps above the mussels. The mussels are already at level 2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11.6,
+        3.4
+       ]
+      },
+      "why": "You left out the mussels. The base of each lake has its own value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-7",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the trophic position of the pike in the farm lake?",
+   "stimulus": "trophic-levels-food-webs-s2",
+   "why": {
+    "correct": "$2 + \\frac{13.3 - 8.2}{3.4} = 2 + 1.5 = 3.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          13.3,
+          8.2
+         ]
+        },
+        3.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the number of steps above the mussels. Add the 2 of the mussels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-8",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The farm lake pike have more <sup>15</sup>N, yet a lower trophic position. Why?",
+   "stimulus": "trophic-levels-food-webs-s2",
+   "options": [
+    "They eat more, so they collect more of the isotope",
+    "They are older than the pike of the forest lake",
+    "The whole web starts from a higher value there",
+    "Their food chain has more steps"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always measure the base of the web in the same place.",
+    "options": [
+     "The amount eaten does not set the ratio.",
+     "Nothing is said about age, and mussels show another reason.",
+     "Right: the mussels are at 8.2‰ and not at 3.1‰. Manure and sewage often raise the base.",
+     "It has fewer: 3.5 against 4.5."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-9",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the growth of the beech forest goes to detritus?",
+   "stimulus": "trophic-levels-food-webs-s3",
+   "why": {
+    "correct": "$\\frac{1200 - 60}{1200} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1200,
+        60
+       ]
+      },
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the share eaten alive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-10",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the table?",
+   "stimulus": "trophic-levels-food-webs-s3",
+   "options": [
+    "Most plant matter is eaten alive on land",
+    "Little of the algae is eaten, since algae are so small",
+    "The forest feeds few animals, since most growth is not eaten",
+    "On land most energy goes into the detritus food chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wood and tough leaves are hard to eat. Algae have neither.",
+    "options": [
+     "In the forest it is 5%, in the pasture 25%.",
+     "More than half is eaten.",
+     "Dead leaves feed a rich life in the soil.",
+     "Right: 95% in the forest and 75% in the pasture."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-11",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose all fungi and bacteria in the soil of the beech forest stopped working. What would you see first?",
+   "stimulus": "trophic-levels-food-webs-s3",
+   "options": [
+    "Leaf eaters would starve, since they live on fungi",
+    "Dead leaves would pile up, and plants would run short of nutrients",
+    "The trees would grow faster, since fewer nutrients are used up",
+    "Nothing for a long time, since decomposers are at the end of the chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Decomposers are easy to leave out of a drawing, but not out of a forest.",
+    "options": [
+     "They eat living leaves.",
+     "Right: decomposers set nutrients free for the roots.",
+     "The nutrients would stay locked in dead leaves.",
+     "They are at the start of the detritus chain and handle 95% of the growth."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-12",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a primary consumer?",
+   "options": [
+    "A caterpillar that eats oak leaves",
+    "A beetle that eats caterpillars",
+    "An oak that takes up carbon dioxide",
+    "A fungus that grows on a fallen oak"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Primary\" counts from the first animal, so the numbers of consumer and level differ by one.",
+    "options": [
+     "Right: it eats a producer, so it is at level 2.",
+     "It eats a primary consumer. That makes it a secondary consumer.",
+     "It makes its own food, so it is a producer.",
+     "It lives on dead wood, so it is a decomposer."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-13",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which organisms get their energy from detritus? Select all that apply.",
+   "options": [
+    "A cow in a field",
+    "A mushroom on a dead log",
+    "An earthworm that eats fallen leaves",
+    "A hawk that catches a living vole"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Fungi and bacteria digest dead matter outside their cells. Detritivores swallow it.",
+    "options": [
+     "It eats living grass.",
+     "Right: it breaks down dead wood.",
+     "Right: it is a detritivore.",
+     "It eats living prey."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-14",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team cuts open the stomachs of 40 fish in July to draw a food web. What is the main weakness of this plan?",
+   "options": [
+    "Stomachs hold prey that the fish did not eat",
+    "Forty fish are too many to compare",
+    "It shows a few meals in one month, and soft prey vanish fast",
+    "It fails to show whether the fish eat other animals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many teams use both: stomachs tell who is eaten, isotopes tell the average position.",
+    "options": [
+     "What is in the stomach was eaten.",
+     "More fish give a better picture.",
+     "Right: diets change with the season and with age. Isotopes give an average over weeks or months.",
+     "This is what stomachs show best."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-15",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about lakes.",
+   "why": {
+    "correct": "Larger lakes have room for more kinds of fish and for larger hunters."
+   },
+   "specific": {
+    "frame": "David Post and colleagues (2000) asked what sets the length of food chains in lakes. They worked out the trophic position of the top fish from ___. Chains were longer in ___ lakes. Whether a lake was rich in algae ___.",
+    "slots": {
+     "a": {
+      "label": "Method",
+      "options": [
+       "nitrogen isotopes",
+       "the weight of the fish"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Weight does not tell what a fish has eaten."
+      }
+     },
+     "b": {
+      "label": "Longer chains",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It was the other way round."
+      }
+     },
+     "c": {
+      "label": "Productivity",
+      "options": [
+       "made little difference",
+       "decided the result"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The size of the lake did, not its algae."
+      }
+     }
+    },
+    "model": "They used nitrogen isotopes. Chains were longer in larger lakes. Whether a lake was rich in algae made little difference."
+   }
+  },
+  {
+   "id": "eco-trophic-levels-food-webs-16",
+   "unit": "food-webs-energy",
+   "topic": "trophic-levels-food-webs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tuna caught by people are at trophic position 4.4. Sardines are at 3.0. If people eat sardines in place of tuna, what happens to their own trophic position for this meal?",
+   "options": [
+    "It stays the same, since both are fish",
+    "It rises, since sardines are smaller",
+    "It falls from 4.4 to 3.0",
+    "It falls from 5.4 to 4.0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The next topics show why eating lower in the web feeds more people from the same sea.",
+    "options": [
+     "The position depends on the food of the fish.",
+     "Size does not count. Feeding steps do.",
+     "These are the positions of the fish. People are one step above.",
+     "Right: one step above the food in each case."
+    ]
+   }
+  }
+ ]
+}
