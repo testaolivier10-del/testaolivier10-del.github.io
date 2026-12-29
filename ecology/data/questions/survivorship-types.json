@@ -2,47 +2,47 @@
  "stimuli": {
   "survivorship-types-s1": {
    "kind": "quantitative",
-   "title": "Three animals, one table",
-   "text": "Researchers followed 1,000 newborns of each of three species. The ages are given as a percent of the longest life seen in that species.",
+   "title": "Risk in five steps",
+   "text": "Three species were followed from birth to the last death. Each life is cut into five equal steps. The table gives the chance that an animal alive at the start of a step dies in it.",
    "invented": true,
    "table": {
-    "caption": "Number alive out of 1,000 (invented data for practice)",
+    "caption": "Chance of dying in each step (invented data for practice)",
     "cols": [
-     "Age (% of longest life)",
+     "Part of the longest life",
      "Species F",
      "Species G",
      "Species H"
     ],
     "rows": [
      [
-      "0",
-      "1,000",
-      "1,000",
-      "1,000"
+      "First fifth",
+      "0.05",
+      "0.70",
+      "0.98"
      ],
      [
-      "20",
-      "950",
-      "316",
-      "20"
+      "Second fifth",
+      "0.05",
+      "0.70",
+      "0.40"
      ],
      [
-      "40",
-      "900",
-      "100",
-      "12"
+      "Third fifth",
+      "0.10",
+      "0.70",
+      "0.30"
      ],
      [
-      "60",
-      "800",
-      "32",
-      "8"
+      "Fourth fifth",
+      "0.50",
+      "0.70",
+      "0.40"
      ],
      [
-      "80",
-      "400",
-      "10",
-      "5"
+      "Last fifth",
+      "1.00",
+      "1.00",
+      "1.00"
      ]
     ]
    }
@@ -165,29 +165,29 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What share of the species G animals alive at 20% of the longest life are still alive at 40%? Give a decimal.",
+   "q": "What share of newborns of species G lives through the first two steps? Give a decimal.",
    "stimulus": "survivorship-types-s1",
    "why": {
-    "correct": "$100/316 = 0.316$. The same share lives through each of the other steps."
+    "correct": "A share of $1 - 0.70 = 0.30$ lives through each step: $0.30 \\times 0.30 = 0.09$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      100,
-      316
+      0.3,
+      0.3
      ]
     },
     "prob": false,
-    "tol": 0.004,
+    "tol": 0.003,
     "mistakes": [
      {
-      "value": 0.1,
-      "why": "That is survival from birth to 40%. The question starts at 20%."
+      "value": 0.49,
+      "why": "That multiplies the chances of dying. Turn each into a chance of living first."
      },
      {
-      "value": 216,
-      "why": "That is the number that died. Divide the number alive later by the number alive earlier."
+      "value": 0.3,
+      "why": "That is one step. The question asks for two."
      }
     ]
    }
@@ -203,19 +203,19 @@
    "q": "Which species has a Type III curve, and what is the evidence?",
    "stimulus": "survivorship-types-s1",
    "options": [
-    "F, because 95% of its newborns reach the first age listed",
-    "G, because its number falls by about the same share in each step",
-    "H, because 98% are gone at 20% and few of the rest die soon",
-    "H, because it has the fewest animals left at 80%"
+    "F, because its risk climbs steeply in the last two steps",
+    "G, because its risk stays at 0.70 for step after step",
+    "H, because the risk is highest at the start and then drops",
+    "H, because its risk changes from one step to the next"
    ],
    "correct": 2,
    "why": {
-    "correct": "Ask when the deaths happen, not how many are left at the end.",
+    "correct": "Ask when the risk is highest.",
     "options": [
-     "Few early deaths are the mark of Type I.",
-     "A steady share is Type II.",
+     "A late rise in risk is the mark of Type I.",
+     "A steady risk is Type II.",
      "Right: huge early losses, then far better odds.",
-     "The end point does not decide the type. The shape does."
+     "The risk of F changes too. What counts is that H has its worst step first."
     ]
    }
   },
@@ -227,29 +227,43 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "For species H, what share of those alive at 20% die before 40%? Give a decimal.",
+   "q": "Of 1,000 newborns of species F, how many are alive after the third step? Give the nearest whole number.",
    "stimulus": "survivorship-types-s1",
    "why": {
-    "correct": "$\\frac{20 - 12}{20} = 0.40$. Compare that with 0.98 for the first step."
+    "correct": "$1000 \\times 0.95 \\times 0.95 \\times 0.90 = 812$. Four of five are still alive after 60% of the longest life."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      8,
-      20
+      1000,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.95,
+          0.95
+         ]
+        },
+        0.9
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.005,
+    "unit": "animals",
+    "askUnit": false,
+    "tol": 1.5,
     "mistakes": [
      {
-      "value": 0.6,
-      "why": "That is the share that lives through the step."
+      "value": 900,
+      "why": "That uses the third step alone. The first two take their share as well."
      },
      {
-      "value": 0.008,
-      "why": "You divided by the 1,000 newborns. Only 20 were left to run this risk."
+      "value": 800,
+      "why": "You added the risks. Multiply the chances of living."
      }
     ]
    }
@@ -262,22 +276,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "A wildlife fund can protect one age group of species H and can halve its deaths. Which gives the most animals at 40%?",
+   "q": "Species G and H both lose most of their newborns in the first step. Why is G not Type III?",
    "stimulus": "survivorship-types-s1",
    "options": [
-    "The newborns, whose survival to 20% could go from 2% to 51%",
-    "Those from 20% to 40%, since they have shown that they can live",
-    "The oldest, since there are so few of them",
-    "Any group, since each death counts the same"
+    "Its risk stays just as high later, while the risk of H drops",
+    "It loses 70% in the first step, and Type III needs a loss of 90%",
+    "Its survivors live longer than the survivors of H do",
+    "The same number of G animals dies in each of the first four steps"
    ],
    "correct": 0,
    "why": {
-    "correct": "This looks at numbers reaching one age. Whether it also raises population growth depends on births, which come in the next topic.",
+    "correct": "The type is about how the risk changes with age, not about the size of the first loss.",
     "options": [
-     "Right: halving a loss of 98% leaves 51%, more than 25 times as many.",
-     "Halving their risk from 0.40 to 0.20 raises the number from 12 to 16.",
-     "They are past 40% already.",
-     "Early losses are far larger here."
+     "Right: a steady risk is Type II, even when it is a high one.",
+     "There is no such limit. The shape decides.",
+     "Both are followed to the end of the longest life, and G is thinned out faster after the first step.",
+     "The share is the same. The numbers fall: 700, 210, 63 and 19 of 1,000."
     ]
    }
   },
@@ -529,10 +543,10 @@
     "correct": "Match the type to the age at which most deaths happen."
    },
    "specific": {
-    "frame": "An oyster releases millions of eggs, and nearly all die as larvae. Its curve is ___. An elephant calf is guarded for years, and most adults die old. Its curve is ___. On a log scale, only a ___ curve is a straight line.",
+    "frame": "A sea urchin sheds clouds of eggs into the water, and hardly any grow up. Its curve is ___. An elephant calf is guarded for years, and most adults die old. Its curve is ___. On a log scale, only a ___ curve is a straight line.",
     "slots": {
      "a": {
-      "label": "Oyster",
+      "label": "Sea urchin",
       "options": [
        "Type III",
        "Type I",
@@ -541,7 +555,7 @@
       "correct": 0,
       "why": {
        "1": "Type I has few early deaths.",
-       "2": "A steady risk would not remove nearly all larvae at once."
+       "2": "A steady risk would not remove nearly all the young at once."
       }
      },
      "b": {
@@ -571,7 +585,7 @@
       }
      }
     },
-    "model": "An oyster has a Type III curve. An elephant has a Type I curve. On a log scale, only a Type II curve is a straight line."
+    "model": "A sea urchin has a Type III curve. An elephant has a Type I curve. On a log scale, only a Type II curve is a straight line."
    }
   },
   {

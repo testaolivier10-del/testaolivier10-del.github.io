@@ -25,31 +25,31 @@
   },
   "life-history-trade-offs-s2": {
    "kind": "quantitative",
-   "title": "Eggs in a tit nest",
-   "text": "A small bird can lay 5 to 11 eggs. The table shows the chance that a chick lives to the next spring, for each clutch.",
+   "title": "A wasp and its caterpillars",
+   "text": "A small wasp lays a batch of eggs in a caterpillar and flies on. The larvae share the caterpillar as their food, so in a large batch many starve.",
    "invented": true,
    "table": {
-    "caption": "Clutch and survival (invented data for practice)",
+    "caption": "Batch size and survival (invented data for practice)",
     "cols": [
-     "Eggs",
-     "Chance that each lives"
+     "Eggs in one caterpillar",
+     "Chance that each becomes an adult wasp"
     ],
     "rows": [
      [
-      "5",
-      "0.30"
+      "4",
+      "0.90"
      ],
      [
-      "7",
-      "0.28"
+      "8",
+      "0.70"
      ],
      [
-      "9",
-      "0.20"
+      "12",
+      "0.40"
      ],
      [
-      "11",
-      "0.12"
+      "16",
+      "0.15"
      ]
     ]
    }
@@ -206,28 +206,30 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "How many young live to the next spring from a clutch of 9, on average?",
+   "q": "How many adult wasps come out of a caterpillar with 12 eggs, on average?",
    "stimulus": "life-history-trade-offs-s2",
    "why": {
-    "correct": "$9 \\times 0.20 = 1.8$ young."
+    "correct": "$12 \\times 0.40 = 4.8$ wasps."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      9,
-      0.2
+      12,
+      0.4
      ]
     },
     "prob": false,
-    "tol": 0.02,
+    "unit": "wasps",
+    "askUnit": false,
+    "tol": 0.05,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        9,
-        0.2
+        12,
+        0.4
        ]
       },
       "why": "Multiply the eggs by the chance for each one."
@@ -243,22 +245,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Which clutch size is the most productive in this one attempt?",
+   "q": "Which batch gives the most adult wasps from one caterpillar?",
    "stimulus": "life-history-trade-offs-s2",
    "options": [
-    "5 eggs",
-    "7 eggs",
-    "9 eggs",
-    "11 eggs"
+    "4 eggs",
+    "8 eggs",
+    "12 eggs",
+    "16 eggs"
    ],
    "correct": 1,
    "why": {
-    "correct": "The best clutch is where eggs times survival peaks. This is the Lack clutch, after David Lack (1947).",
+    "correct": "The best batch for one attempt is where eggs times survival peaks. For birds this number is called the Lack clutch, after David Lack (1947).",
     "options": [
-     "$5 \\times 0.30 = 1.5$.",
-     "Right: $7 \\times 0.28 = 1.96$, more than 1.5, 1.8 or 1.32.",
-     "$9 \\times 0.20 = 1.8$.",
-     "$11 \\times 0.12 = 1.32$."
+     "$4 \\times 0.90 = 3.6$.",
+     "Right: $8 \\times 0.70 = 5.6$, more than 3.6, 4.8 or 2.4.",
+     "$12 \\times 0.40 = 4.8$.",
+     "$16 \\times 0.15 = 2.4$."
     ]
    }
   },
@@ -270,35 +272,31 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "Parents also have a future. A parent with 5 eggs lives to breed again with a chance of 0.60, and one with 7 eggs with 0.40. A parent that lives has 3.0 more surviving young in later years. What is the total for 5 eggs?",
+   "q": "In a field full of caterpillars, a wasp runs out of eggs first. She has 48. How many adult wasps does she leave if she puts 4 in each caterpillar?",
    "stimulus": "life-history-trade-offs-s2",
    "why": {
-    "correct": "$1.5 + 0.60 \\times 3.0 = 3.3$ young. For 7 eggs it is $1.96 + 0.40 \\times 3.0 = 3.16$. Counting the future, the smaller clutch wins."
+    "correct": "48 eggs fill 12 caterpillars, and each gives 3.6 wasps: $12 \\times 3.6 = 43.2$. With 8 per caterpillar it would be $6 \\times 5.6 = 33.6$. When eggs run short, the smaller batch wins."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "mul",
      "args": [
-      1.5,
-      {
-       "fn": "mul",
-       "args": [
-        0.6,
-        3
-       ]
-      }
+      48,
+      0.9
      ]
     },
     "prob": false,
-    "tol": 0.03,
+    "unit": "wasps",
+    "askUnit": false,
+    "tol": 0.4,
     "mistakes": [
      {
-      "value": 1.5,
-      "why": "That is this year alone. Add the chance to live times the later young."
+      "value": 3.6,
+      "why": "That is one caterpillar. She fills 48/4 = 12 of them."
      },
      {
-      "value": 4.5,
-      "why": "The parent has a 0.60 chance to get the later young, not a certain one."
+      "value": 33.6,
+      "why": "That is for batches of 8."
      }
     ]
    }
@@ -311,22 +309,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "In a rich year each parent finds twice as much food. How is the best clutch likely to change?",
+   "q": "In another field, caterpillars are so rare that a wasp finds just one in her life. Which batch leaves the most young there?",
    "stimulus": "life-history-trade-offs-s2",
    "options": [
-    "It gets smaller, since fewer chicks are needed",
-    "It stays the same, since clutch size is fixed",
-    "It falls to one, since that chick would be very strong",
-    "It gets larger, since more chicks can be fed"
+    "4 eggs, since each egg then has the best chance to live",
+    "16 eggs, since eggs that she keeps are of no use to her",
+    "12 eggs, since she has plenty of eggs to spare",
+    "8 eggs, since that gets the most wasps out of one caterpillar"
    ],
    "correct": 3,
    "why": {
-    "correct": "The trade-off is set by what the parents can bring. Change that and the best answer moves.",
+    "correct": "Ask what is in short supply. Get the most out of that.",
     "options": [
-     "The aim is not a set number of chicks.",
-     "In many birds it varies with food and place.",
-     "One very strong chick is still one chick.",
-     "Right: the chance to live falls less steeply as eggs are added."
+     "Eggs are not short here. Caterpillars are.",
+     "Extra eggs take food from the others: 16 eggs give 2.4 wasps.",
+     "Having spare eggs does not make a crowded caterpillar feed more larvae.",
+     "Right: 5.6 wasps, the peak of the table. With many caterpillars and few eggs, the best batch is smaller."
     ]
    }
   },
@@ -584,9 +582,9 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "On an island 200 tagged female gulls bred and 100 others were kept from breeding by replacing their eggs with wooden ones for one season. Next year 150 of the breeders and 90 of the others were alive. By how many percentage points did breeding lower survival?",
+   "q": "On an island, 200 tagged female gulls raised chicks. 100 others, picked by lot, were kept from it: their eggs were swapped for wooden ones for one season. Next year 150 of the first group and 90 of the second were alive. By how many percentage points did raising chicks lower survival?",
    "why": {
-    "correct": "Breeders: 150/200 = 75%. Others: 90/100 = 90%. The cost is 15 percentage points."
+    "correct": "With chicks: 150/200 = 75%. With wooden eggs: 90/100 = 90%. The cost is 15 percentage points."
    },
    "numeric": {
     "from": {

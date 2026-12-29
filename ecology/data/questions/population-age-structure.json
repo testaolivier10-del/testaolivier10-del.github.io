@@ -2,41 +2,41 @@
  "stimuli": {
   "population-age-structure-s1": {
    "kind": "quantitative",
-   "title": "Three populations of a clam",
-   "text": "Clams were aged by the rings on their shells at three beaches.",
+   "title": "Whitefish in a mountain lake",
+   "text": "Every five years, biologists count the whitefish of one closed lake with the same nets and read ages from rings on the scales.",
    "invented": true,
    "table": {
-    "caption": "Clams per beach by age (invented data for practice)",
+    "caption": "Whitefish by age (invented data for practice)",
     "cols": [
-     "Age class (years)",
-     "Beach R",
-     "Beach S",
-     "Beach T"
+     "Age (years)",
+     "2000",
+     "2005",
+     "2010"
     ],
     "rows": [
      [
-      "0 to 1",
-      "620",
-      "300",
-      "90"
-     ],
-     [
-      "2 to 3",
-      "230",
-      "250",
-      "150"
-     ],
-     [
-      "4 to 5",
-      "100",
-      "220",
-      "240"
-     ],
-     [
-      "6 and older",
+      "0 to 4",
+      "640",
       "50",
-      "230",
-      "520"
+      "45"
+     ],
+     [
+      "5 to 9",
+      "80",
+      "448",
+      "36"
+     ],
+     [
+      "10 to 14",
+      "60",
+      "50",
+      "300"
+     ],
+     [
+      "15 and older",
+      "40",
+      "55",
+      "60"
      ]
     ]
    }
@@ -139,33 +139,37 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the clams on beach R are in the youngest class?",
+   "q": "What percent of the fish aged 0 to 4 in 2000 were still alive in 2005?",
    "stimulus": "population-age-structure-s1",
    "why": {
-    "correct": "The total is $620 + 230 + 100 + 50 = 1{,}000$, so 62% are 0 to 1 years old."
+    "correct": "In 2005 they are 5 to 9 years old: $\\frac{448}{640} = 70\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      620,
-      1000
+      448,
+      640
      ]
     },
     "prob": false,
     "unit": "%",
     "askUnit": false,
-    "tol": 0.3,
+    "tol": 0.4,
     "mistakes": [
      {
       "from": {
        "fn": "pct",
        "args": [
-        620,
-        1010
+        50,
+        640
        ]
       },
-      "why": "Check the sum. The four classes add up to 1,000."
+      "why": "Those are fish born since 2000. Go up one age class when you go on five years."
+     },
+     {
+      "value": 30,
+      "why": "That is the percent that died."
      }
     ]
    }
@@ -178,22 +182,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Which beach is most likely to lose clams in the coming years, and why?",
+   "q": "What do the three counts show?",
    "stimulus": "population-age-structure-s1",
    "options": [
-    "R, since most of its clams are young and may die",
-    "S, since its classes are nearly equal",
-    "T, since it has the fewest clams",
-    "T, since few young follow the old"
+    "The lake gains a strong class of young fish every five years",
+    "The fish stay in the same age class from one count to the next",
+    "The shares of the age classes are the same in each count",
+    "One strong class grows older, with weak classes behind it"
    ],
    "correct": 3,
    "why": {
-    "correct": "The young of today are the breeders of tomorrow.",
+    "correct": "Follow one group along the diagonal: 640, then 448, then 300.",
     "options": [
-     "Many young ones suggest that births have been going well.",
-     "Its youngest class is still the largest, so new clams do arrive.",
-     "T has 1,000 clams, the same as the others.",
-     "Right: 9% are young and 52% are old."
+     "The youngest class falls from 640 to 50 and 45.",
+     "Fish that were 0 to 4 in 2000 are 5 to 9 in 2005.",
+     "The largest class is a different one each time.",
+     "Right: young born just before 2000 did well, and those born later did badly."
     ]
    }
   },
@@ -205,22 +209,22 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "What else could explain the few young clams on beach T?",
+   "q": "Suppose that the young go on doing as badly as they have since 2000. What will happen to the number of whitefish?",
    "stimulus": "population-age-structure-s1",
    "options": [
-    "The old clams have eaten the young ones",
-    "Young clams settled badly in the last two or three years",
-    "The clams on T have grown younger over time",
-    "More old clams than young ones is normal in a steady population"
+    "It will hold, since the strong class goes on breeding",
+    "It will fall, since few fish follow when the strong class dies",
+    "It will rise, since older females lay the most eggs",
+    "It will return to 640 young, since the lake has held them before"
    ],
    "correct": 1,
    "why": {
-    "correct": "One look at the ages cannot tell a bad spell from a lasting decline. Repeat the count.",
+    "correct": "The number today hides what comes next. Look at who will replace the old.",
     "options": [
-     "Clams filter water for tiny food. They do not hunt.",
-     "Right: one or two poor years leave a gap that says little about the long run.",
-     "Animals do not grow younger.",
-     "In a steady population there are at least as many young as old, since some die on the way."
+     "Its members grow old and die, whatever they lay.",
+     "Right: 45 and 36 fish cannot fill the place of 300.",
+     "The eggs count when the young live, and here few do.",
+     "That needs a good year for the young, which the question rules out."
     ]
    }
   },

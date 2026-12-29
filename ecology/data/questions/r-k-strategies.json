@@ -2,53 +2,46 @@
  "stimuli": {
   "r-k-strategies-s1": {
    "kind": "quantitative",
-   "title": "Six mammals",
-   "text": "The table gives typical values for six invented mammals of a savanna.",
+   "title": "Six birds of one coast",
+   "text": "The numbers of six birds have been steady for years. The table gives mean values for each.",
    "invented": true,
    "table": {
-    "caption": "Mammals from small to large (invented data for practice)",
+    "caption": "Birds from small to large (invented data for practice)",
     "cols": [
      "Species",
-     "Age at first breeding (years)",
-     "Young per year",
-     "Longest life (years)"
+     "Share of adults that live through a year",
+     "Young per pair per year"
     ],
     "rows": [
      [
       "1",
-      "0.2",
-      "24",
-      "2"
+      "0.40",
+      "9.0"
      ],
      [
       "2",
-      "1",
-      "6",
-      "8"
+      "0.60",
+      "5.0"
      ],
      [
       "3",
-      "2",
-      "2",
-      "15"
+      "0.75",
+      "3.0"
      ],
      [
       "4",
-      "4",
-      "1",
-      "25"
+      "0.85",
+      "1.6"
      ],
      [
       "5",
-      "7",
-      "0.5",
-      "45"
+      "0.92",
+      "0.9"
      ],
      [
       "6",
-      "12",
-      "0.25",
-      "65"
+      "0.95",
+      "0.6"
      ]
     ]
    }
@@ -170,16 +163,16 @@
     "Two groups with a clear gap between them",
     "No pattern, since each species differs",
     "A line from fast to slow lives",
-    "Large litters go with long lives"
+    "Large broods go with adults that live long"
    ],
    "correct": 2,
    "why": {
-    "correct": "This is the fast-slow continuum. Species 1 and 6 are ends of a line, not two kinds of animal.",
+    "correct": "This is the fast-slow continuum. Species 1 and 6 are ends of a line, not two kinds of bird.",
     "options": [
      "The values change step by step.",
-     "All three columns change in order.",
-     "Right: later breeding goes with fewer young per year and a longer life.",
-     "The largest litters are in the shortest lives."
+     "Both columns change in order.",
+     "Right: fewer young per year go with adults that live longer.",
+     "The largest broods belong to the adults that die soonest."
     ]
    }
   },
@@ -191,33 +184,37 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "A female of species 5 breeds from age 7 until she dies at age 45. How many young does she have, at most?",
+   "q": "Of 200 adults of species 6, how many must be replaced by new adults each year to keep the number steady?",
    "stimulus": "r-k-strategies-s1",
    "why": {
-    "correct": "$45 - 7 = 38$ years, and $38 \\times 0.5 = 19$ young."
+    "correct": "A share of $1 - 0.95 = 0.05$ dies each year: $200 \\times 0.05 = 10$ birds. For species 1 it would be 120."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      38,
-      0.5
+      200,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.95
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "young",
+    "unit": "birds",
     "askUnit": false,
     "tol": 0.3,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        45,
-        0.5
-       ]
-      },
-      "why": "She does not breed in her first 7 years."
+      "value": 190,
+      "why": "That is the number that lives on. The rest have to be replaced."
+     },
+     {
+      "value": 60,
+      "why": "That is the number of young that 100 pairs have. The question asks how many adults are lost."
      }
     ]
    }
@@ -230,22 +227,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Hunters begin to take 10% of the adults of species 1 and of species 6 each year. Which is in more danger?",
+   "q": "Fishing lines begin to drown an extra 10% of the adults of species 1 and of species 6 each year. Which is in more danger?",
    "stimulus": "r-k-strategies-s1",
    "options": [
-    "Species 6, since it replaces few adults a year",
-    "Species 1, since its members live for just 2 years each",
-    "Both alike, since the share taken is the same",
-    "Species 1, since it is small and easy to kill"
+    "Species 6, since its adult losses triple and it has few young",
+    "Species 1, since it loses 60% of its adults each year already",
+    "Both alike, since the extra share drowned is the same",
+    "Species 1, since it has far more young to lose each year"
    ],
    "correct": 0,
    "why": {
     "correct": "Slow species are the first to suffer from extra adult deaths, as with whales, sharks and great apes.",
     "options": [
-     "Right: with 0.25 young a year, extra adult deaths outrun births.",
-     "It has 24 young a year and can make up the loss.",
-     "The share is the same. The ability to replace it is not.",
-     "The share killed is given. Replacement is what differs."
+     "Right: losses go from 5% to 15%, and 0.6 young per pair cannot make up for that.",
+     "From 60% to 70% is a small step, and 9 young per pair can fill the gap.",
+     "10% is much for a species that loses 5% and little for one that loses 60%.",
+     "Its many young are what lets it replace the loss."
     ]
    }
   },
@@ -579,9 +576,9 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "For six bird species, mean yearly adult survival is 0.50 in the fast ones and 0.95 in the slow ones. Mean further life of an adult is about 1/(1 − survival). How many times as long do the slow ones live as adults?",
+   "q": "For six lizard species, mean yearly adult survival is 0.40 in the fast ones and 0.90 in the slow ones. Mean further life of an adult is about 1/(1 − survival). How many times as long do the slow ones live as adults?",
    "why": {
-    "correct": "Fast: $\\frac{1}{0.50} = 2$ years. Slow: $\\frac{1}{0.05} = 20$ years. That is 10 times as long."
+    "correct": "Fast: $\\frac{1}{0.60} = 1.67$ years. Slow: $\\frac{1}{0.10} = 10$ years. That is 6 times as long."
    },
    "numeric": {
     "from": {
@@ -591,14 +588,14 @@
        "fn": "div",
        "args": [
         1,
-        0.05
+        0.1
        ]
       },
       {
        "fn": "div",
        "args": [
         1,
-        0.5
+        0.6
        ]
       }
      ]
@@ -609,11 +606,11 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 1.9,
+      "value": 2.25,
       "why": "You divided the survival values. Turn each into a length of life first."
      },
      {
-      "value": 18,
+      "value": 8.33,
       "why": "That is the difference in years. The question asks how many times."
      }
     ]
