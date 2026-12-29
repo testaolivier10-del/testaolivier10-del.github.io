@@ -2,36 +2,35 @@
  "stimuli": {
   "somatic-hypermutation-s1": {
    "kind": "quantitative",
-   "title": "Better and better",
-   "text": "Mice get a protein vaccine once. At four times the lab takes single B cells that bind the protein, reads their heavy chain V exons and measures the affinity of each antibody.",
+   "title": "Much antigen, little antigen",
+   "text": "Three groups of mice get a protein once, each group at another dose. In week 3 and in week 10 the lab measures the antibodies against it in the blood.",
    "invented": true,
    "table": {
-    "caption": "B cells that bind the vaccine protein (invented data for practice)",
+    "caption": "One protein, three doses (invented data for practice)",
     "cols": [
-     "Day",
-     "Mutations per V exon (mean)",
-     "Kd (nM, typical)"
+     "Dose (µg)",
+     "Antibody, week 3 (units)",
+     "Kd, week 3 (nM, typical)",
+     "Kd, week 10 (nM, typical)"
     ],
     "rows": [
      [
-      "7",
-      "0.1",
-      "900"
+      "2",
+      "30",
+      "45",
+      "3"
      ],
      [
-      "14",
-      "1.8",
-      "240"
+      "50",
+      "160",
+      "110",
+      "28"
      ],
      [
-      "28",
-      "5.2",
-      "36"
-     ],
-     [
-      "60",
-      "8.0",
-      "6"
+      "2,000",
+      "420",
+      "300",
+      "210"
      ]
     ]
    }
@@ -116,34 +115,34 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what factor does affinity rise from day 7 to day 60?",
+   "q": "By what factor does affinity rise from week 3 to week 10 in the mice with the lowest dose?",
    "stimulus": "somatic-hypermutation-s1",
    "why": {
-    "correct": "A lower $K_d$ means a higher affinity. $\\frac{900}{6} = 150$ times."
+    "correct": "A lower $K_d$ means a higher affinity. $\\frac{45}{3} = 15$ times."
    },
    "numeric": {
     "from": {
      "fn": "fold",
      "args": [
-      900,
-      6
+      45,
+      3
      ]
     },
     "prob": false,
-    "tol": 1,
+    "tol": 0.2,
     "mistakes": [
      {
       "from": {
        "fn": "fold",
        "args": [
-        900,
-        36
+        300,
+        210
        ]
       },
-      "why": "You stopped at day 28."
+      "why": "That is the group with the highest dose."
      },
      {
-      "value": 894,
+      "value": 42,
       "why": "That is a difference in nM. A factor is a ratio."
      }
     ]
@@ -160,19 +159,19 @@
    "q": "Which statement goes beyond what the table shows?",
    "stimulus": "somatic-hypermutation-s1",
    "options": [
-    "Affinity still rises after day 28",
-    "Mutations and affinity rise in the same weeks",
-    "B cells of day 7 are close to their inherited sequence",
-    "Each mutation lowers the Kd"
+    "Affinity rises with time in each of the three groups",
+    "The highest dose gives the most antibody in week 3",
+    "The lowest dose gives the best antibody in week 10",
+    "A dose of 0.01 µg would give even better antibody"
    ],
    "correct": 3,
    "why": {
-    "correct": "You see the winners. The B cells that lost are no longer there to be counted.",
+    "correct": "A trend holds for the range that was tested. Outside it, something else may set the limit.",
     "options": [
-     "The Kd falls from 36 to 6 nM.",
-     "Both columns change step by step from day 7 to day 60.",
-     "They have 0.1 mutations per V exon.",
-     "Right: the table gives means. Many mutations do nothing or do harm, and those B cells are often lost."
+     "The Kd falls in each row: 45 to 3, 110 to 28, and 300 to 210 nM.",
+     "It gives 420 units, against 30 and 160.",
+     "Its Kd of 3 nM is the lowest in the last column.",
+     "Right: this dose was not tested. With too little antigen there may be no response at all."
     ]
    }
   },
@@ -184,61 +183,41 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The protein is present at 6 nM. What percentage of the sites of a day 60 antibody is filled? Use share = L/(L + Kd).",
+   "q": "How much free protein, in nM, fills 75% of the sites of the week 10 antibody in the group with 50 µg? Use share = L/(L + Kd).",
    "stimulus": "somatic-hypermutation-s1",
    "why": {
-    "correct": "$\\frac{6}{6 + 6} = 0.50$, so 50%."
+    "correct": "$0.75 = \\frac{L}{L + 28}$, so $0.25\\,L = 0.75 \\times 28 = 21$ and $L = 84$ nM. That is three times the $K_d$."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      100,
       {
-       "fn": "bound",
+       "fn": "mul",
        "args": [
-        6,
-        6
+        0.75,
+        28
        ]
-      }
+      },
+      0.25
      ]
     },
     "prob": false,
-    "unit": "%",
+    "unit": "nM",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 1,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "bound",
-         "args": [
-          6,
-          900
-         ]
-        }
-       ]
-      },
-      "why": "That is the share for a day 7 antibody."
+      "value": 28,
+      "why": "At the Kd half of the sites are filled, not 75%."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "bound",
-         "args": [
-          6,
-          36
-         ]
-        }
-       ]
-      },
-      "why": "That is the share for a day 28 antibody."
+      "value": 21,
+      "why": "You took 75% of the Kd. Put 0.75 in as the share and solve for L."
+     },
+     {
+      "value": 9,
+      "why": "You used the Kd of the group with the lowest dose."
      }
     ]
    }
@@ -251,7 +230,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "In a second group the dose of vaccine is 50 times higher. Their antibodies reach a typical Kd of 60 nM on day 28 instead of 36. Why?",
+   "q": "Affinity hardly improves in the mice with the highest dose. Why?",
    "stimulus": "somatic-hypermutation-s1",
    "options": [
     "With plenty of antigen, AID stops making mutations",
@@ -265,7 +244,7 @@
     "options": [
      "The dose does not switch AID off. What changes is the choice among the cells.",
      "Right: competition is softer, so weaker cells are kept.",
-     "Nothing in the data points to this, and it would not explain a middle value.",
+     "Nothing in the data points to this, and it would not explain the middle group.",
      "The Kd is a property of the site and does not depend on the dose."
     ]
    }
