@@ -1,0 +1,206 @@
+{
+ "id": "frq-metabolism-low-glucose-three",
+ "type": "problem",
+ "points": 9,
+ "title": "Low glucose in three people",
+ "units": [
+  "metabolism-temperature"
+ ],
+ "topics": [
+  "insulin-glucagon",
+  "fed-fasted-states",
+  "diabetes-hypoglycemia"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A supervised fast",
+  "invented": true,
+  "text": "Three invented adults had spells of confusion before breakfast. Each fasted in a clinic under supervision. Blood was taken when glucose had fallen below 50 mg/dL, and glucose was then given at once. One has a small growth of beta cells. One had injected insulin from a relative's pen by mistake. One has a liver that cannot make new glucose.",
+  "table": {
+   "caption": "Blood at the time of low glucose (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Dora",
+    "Emil",
+    "Fay",
+    "Healthy person after the same fast"
+   ],
+   "rows": [
+    [
+     "Glucose (mg/dL)",
+     "44",
+     "41",
+     "45",
+     "72"
+    ],
+    [
+     "Insulin (pmol/L)",
+     "96",
+     "620",
+     "6",
+     "12"
+    ],
+    [
+     "C-peptide (pmol/L)",
+     "980",
+     "30",
+     "70",
+     "150"
+    ],
+    [
+     "Ketone bodies (mM)",
+     "0.1",
+     "0.1",
+     "4.2",
+     "1.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Match each person with a cause. Give the evidence for each.",
+   "rubric": [
+    {
+     "point": "Emil injected insulin: insulin is very high and C-peptide is low.",
+     "accept": [
+      "high insulin without C-peptide"
+     ]
+    },
+    {
+     "point": "Dora has the growth of beta cells: insulin and C-peptide are both high although glucose is low.",
+     "accept": [
+      "beta cells that do not stop"
+     ]
+    },
+    {
+     "point": "Fay has the liver condition: insulin is low, as it should be, and glucose still falls.",
+     "accept": [
+      "low insulin, so insulin is not the cause"
+     ]
+    }
+   ],
+   "sample": "Emil: insulin is very high and C-peptide is very low, so the insulin did not come from his beta cells. He injected it. Dora: insulin and C-peptide are both high at a glucose of 44 mg/dL, when beta cells should be quiet. Her growth of beta cells goes on releasing it. Fay: insulin is almost zero, which is right for a low glucose. Her glucose falls because the liver does not make enough."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why ketone bodies are low in Dora and Emil but high in Fay.",
+   "rubric": [
+    {
+     "point": "Insulin holds back lipolysis, so the liver of Dora and of Emil gets few fatty acids.",
+     "accept": [
+      "insulin blocks the release of fatty acids"
+     ]
+    },
+    {
+     "point": "In Fay insulin is low, fat is released, and the liver turns the fatty acids into ketone bodies.",
+     "accept": [
+      "low insulin allows lipolysis and ketone production"
+     ]
+    }
+   ],
+   "sample": "Insulin switches off the release of fatty acids from fat cells. Dora and Emil have too much of it, so little reaches the liver and few ketone bodies are made. In Fay insulin is low. Fatty acids flow to the liver, and it makes ketone bodies from them. This part of her liver works."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "In whom is the brain worst off at the same low glucose? Explain.",
+   "rubric": [
+    {
+     "point": "Dora and Emil, because the brain lacks glucose and ketone bodies at the same time.",
+     "accept": [
+      "no second fuel for the brain"
+     ]
+    }
+   ],
+   "sample": "Dora and Emil. The brain can use ketone bodies as a second fuel, and they have almost none. Fay has 4.2 mM, which covers part of what is missing."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Emil weighs 75 kg. Before treatment his tissues took up 5.0 mg of glucose per kg each minute, and his liver released 1.2. The glucose is spread through 15 L of fluid. How fast was his glucose falling, in mg/dL per minute?",
+   "rubric": [
+    {
+     "point": "The gap is 5.0 − 1.2 = 3.8 mg/kg/min, or 3.8 × 75 = 285 mg/min.",
+     "accept": [
+      "285 mg/min"
+     ]
+    },
+    {
+     "point": "Spread through 150 dL: 285/150 = 1.9 mg/dL per minute.",
+     "accept": [
+      "1.9"
+     ]
+    }
+   ],
+   "sample": "Uptake is larger than release by 3.8 mg/kg/min. For 75 kg that is 285 mg/min. In 15 L, or 150 dL, the level falls by 285/150 = 1.9 mg/dL each minute.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           5,
+           1.2
+          ]
+         },
+         75
+        ]
+       },
+       150
+      ]
+     },
+     "prob": false,
+     "unit": "mg/dL/min",
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           5,
+           75
+          ]
+         },
+         150
+        ]
+       },
+       "why": "The liver still adds some glucose. Subtract its 1.2 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "An injection of glucagon helps Dora but hardly helps Fay. She had fasted long enough to empty the glycogen of her liver. Explain why it does not help her.",
+   "rubric": [
+    {
+     "point": "Glucagon acts by having the liver break down glycogen and make new glucose. Fay has no glycogen left and cannot make new glucose.",
+     "accept": [
+      "neither source is open to her"
+     ]
+    }
+   ],
+   "sample": "Glucagon can only open the sources of the liver. In Dora the high insulin has kept glycogen in store, so glucagon sets glucose free. In Fay the glycogen is used up, and gluconeogenesis does not work. There is nothing for glucagon to turn on."
+  }
+ ]
+}

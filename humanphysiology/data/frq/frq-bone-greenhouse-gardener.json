@@ -1,0 +1,201 @@
+{
+ "id": "frq-bone-greenhouse-gardener",
+ "type": "problem",
+ "points": 9,
+ "title": "A gardener with a new kidney problem",
+ "units": [
+  "growth-calcium-bone"
+ ],
+ "topics": [
+  "calcium-phosphate-pth",
+  "bone-remodeling"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three visits",
+  "invented": true,
+  "text": "An invented 58 year old gardener has slowly failing kidneys. Blood was tested at three visits over six years. Albumin is normal, and the gardener spends much time in the sun. Usual ranges: calcium 8.5 to 10.5 mg/dL, phosphate 2.5 to 4.5 mg/dL, PTH 15 to 65 pg/mL.",
+  "table": {
+   "caption": "Three visits (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Year 0",
+    "Year 3",
+    "Year 6"
+   ],
+   "rows": [
+    [
+     "GFR (L/day)",
+     "170",
+     "65",
+     "22"
+    ],
+    [
+     "25-hydroxyvitamin D (ng/mL, usual above 20)",
+     "36",
+     "35",
+     "37"
+    ],
+    [
+     "Calcitriol (pg/mL, usual 20 to 60)",
+     "42",
+     "22",
+     "8"
+    ],
+    [
+     "Phosphate (mg/dL)",
+     "3.4",
+     "4.2",
+     "6.3"
+    ],
+    [
+     "Calcium (mg/dL)",
+     "9.4",
+     "9.1",
+     "8.0"
+    ],
+    [
+     "PTH (pg/mL)",
+     "40",
+     "110",
+     "460"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "The gardener has plenty of sun and still too little calcitriol at year 6. Use two rows to explain why.",
+   "rubric": [
+    {
+     "point": "25-hydroxyvitamin D is normal, so skin and liver have done their steps.",
+     "accept": [
+      "the storage form is not lacking"
+     ]
+    },
+    {
+     "point": "The last step takes place in the kidney, and little working kidney is left.",
+     "accept": [
+      "the kidney cannot make the active form"
+     ]
+    }
+   ],
+   "sample": "The storage form, 25-hydroxyvitamin D, is 37 ng/mL, so there is no lack of vitamin D from sun or food, and the liver works. The active form is made from it in the kidney. With most nephrons gone, that step is too slow, and calcitriol falls to 8 pg/mL."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the filtered load of phosphate in years 0 and 6, in mg per day. Then explain why plasma phosphate climbs.",
+   "rubric": [
+    {
+     "point": "Year 0: 34 mg/L × 170 L = 5780 mg/day. Year 6: 63 × 22 = 1390 mg/day.",
+     "accept": [
+      "5780 and 1390"
+     ]
+    },
+    {
+     "point": "So little is filtered that the intake cannot be excreted until the plasma level is higher.",
+     "accept": [
+      "the level rises until excretion matches intake"
+     ]
+    }
+   ],
+   "sample": "3.4 mg/dL is 34 mg/L. Year 0: 34 × 170 = 5780 mg/day. Year 6: 63 × 22 = 1390 mg/day. Phosphate from food keeps coming in. With so little filtered, the kidney cannot get rid of it at the usual level. The level climbs until the amount excreted matches the intake again.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       63,
+       22
+      ]
+     },
+     "prob": false,
+     "unit": "mg/day",
+     "tol": 10,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         6.3,
+         22
+        ]
+       },
+       "why": "Change dL to L first: 6.3 mg/dL is 63 mg/L."
+      },
+      {
+       "value": 5780,
+       "why": "That is year 0. Use the values of year 6."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Is the parathyroid gland the cause of the trouble or is it responding? Give your evidence.",
+   "rubric": [
+    {
+     "point": "It is responding: calcium is low, which should raise PTH.",
+     "accept": [
+      "secondary hyperparathyroidism",
+      "if the gland were at fault, calcium would be high"
+     ]
+    }
+   ],
+   "sample": "It is responding. Calcium is 8.0 mg/dL, below the usual range, and low calcium should make PTH rise. If the gland were the cause, calcium would be high. This is secondary hyperparathyroidism."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Trace the path from the high PTH to thin bones.",
+   "rubric": [
+    {
+     "point": "PTH acts on cells of the osteoblast line, which send more RANKL.",
+     "accept": [
+      "RANKL goes up"
+     ]
+    },
+    {
+     "point": "More osteoclasts form, and more bone is taken away than is put back.",
+     "accept": [
+      "resorption is faster than formation"
+     ]
+    }
+   ],
+   "sample": "PTH binds to cells of the osteoblast line. They put out more RANKL, and more osteoclasts form. These dissolve bone faster than osteoblasts can fill it in, so the bones get thin and weak."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Before year 6, the gardener is offered calcium alone or calcitriol. Give one gain and one risk of calcitriol.",
+   "rubric": [
+    {
+     "point": "Gain: more calcium is absorbed from the gut, so PTH comes down.",
+     "accept": [
+      "raises calcium and lowers PTH"
+     ]
+    },
+    {
+     "point": "Risk: it raises the absorption of phosphate too, or it can push calcium too high.",
+     "accept": [
+      "more phosphate",
+      "hypercalcemia",
+      "deposits of calcium phosphate in vessels"
+     ]
+    }
+   ],
+   "sample": "Gain: calcitriol replaces what the kidney cannot make. The gut absorbs more calcium, and PTH falls. Risk: the gut absorbs more phosphate as well, which the kidney cannot excrete. Calcium can also go too high, and the two can form deposits in vessels. This is why blood tests are repeated."
+  }
+ ]
+}
