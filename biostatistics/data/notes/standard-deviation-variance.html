@@ -1,0 +1,62 @@
+<p>Two brands of pill contain 50 mg of a drug on average. In brand A the pills hold 49 to 51 mg. In brand B they hold 20 to 80 mg. The means are equal, and brand B is dangerous. To describe data you need the center <i>and</i> the spread.</p>
+
+<h2>The range</h2>
+<p>The simplest measure is the <b>range</b>, the largest value minus the smallest: 2 mg for brand A, 60 mg for brand B. It is quick, but it uses just two values. One odd pill changes it, and it tends to grow as more pills are tested.</p>
+
+<h2>From deviations to the standard deviation</h2>
+<p>A better idea uses each value. Ask how far it lies from the mean: its <b>deviation</b>, $x - \bar{x}$. We cannot simply average the deviations, because the positive and negative ones always cancel to zero. So we square them first.</p>
+<figure id="fig-squares" data-fig="deviations-as-squares"><figcaption>Nectar in five flowers. Each deviation becomes the side of a square. The value 14 makes by far the largest square, so outliers have a strong effect.</figcaption></figure>
+<p>The <b>sum of squares</b> is the area of all the squares together. Divide it by $n - 1$ and you have the <b>variance</b>. Take the square root and you have the <b>standard deviation</b>, often written SD:</p>
+<p>$$s^2 = \frac{\sum (x - \bar{x})^2}{n - 1} \qquad s = \sqrt{s^2}$$</p>
+<div class="worked">
+<p><b>Worked problem: a standard deviation by hand.</b> Four newborn bats weigh 11, 13, 14 and 18 g. Find the variance and the standard deviation.</p>
+<p><b>1. Mean:</b> $\frac{56}{4} = 14$ g.</p>
+<p><b>2. Deviations:</b> −3, −1, 0 and 4. They add to 0. Good.</p>
+<p><b>3. Squares:</b> 9, 1, 0 and 16, which add to 26.</p>
+<p><b>4. Variance:</b> $s^2 = \frac{26}{4 - 1} = 8.67$ g<sup>2</sup>.</p>
+<p><b>5. Standard deviation:</b> $s = \sqrt{8.67} = 2.94$ g.</p>
+<p><b>6. In words:</b> a typical newborn weighs about 3 g more or less than the mean of 14 g.</p>
+</div>
+<p>Report the standard deviation, since its unit is the unit of the data. The variance is in squared units, which are hard to picture, but it is the quantity that later methods add and compare.</p>
+
+<h2>Why n − 1?</h2>
+<p>The deviations are measured from the <i>sample</i> mean, and the sample mean always sits right in the middle of its own sample. That makes the squares a little too small. Dividing by $n - 1$ and not by <i>n</i> makes up for it.</p>
+<p>Another way to say it: the deviations must add to zero. In a sample of 4, once you know three of them, the fourth is fixed. So just 3 are free. This number, $n - 1$, is called the <b>degrees of freedom</b>.</p>
+<p>If you measured the whole population, use μ, divide by <i>N</i>, and write σ. Calculators have both keys: look for <i>s</i> or <i>s</i><sub>x</sub> for a sample and σ or σ<sub>x</sub> for a population. For data from a sample, which is almost always, use <i>s</i>.</p>
+
+<h2>What changes it and what does not</h2>
+<table class="compare">
+<thead><tr><th>Change</th><th>Mean</th><th>Standard deviation</th></tr></thead>
+<tbody>
+<tr><th>Add 3 to each value</th><td>goes up by 3</td><td>stays the same</td></tr>
+<tr><th>Multiply each value by 10</th><td>10 times as large</td><td>10 times as large</td></tr>
+<tr><th>One value becomes extreme</th><td>moves</td><td>grows, often a lot</td></tr>
+<tr><th>Measure more individuals</th><td>closer to μ</td><td>closer to σ, not smaller</td></tr>
+</tbody>
+</table>
+<p>The last row surprises people. The standard deviation describes how much individuals differ. Measuring more of them does not make them more alike.</p>
+
+<h2>The coefficient of variation</h2>
+<p>Is a standard deviation of 2 g large? For mice, yes. For horses, no. The <b>coefficient of variation</b> puts the spread next to the mean:</p>
+<p>$$CV = \frac{s}{\bar{x}} \times 100\%$$</p>
+<div class="worked">
+<p><b>Worked problem: which varies more?</b> Acorns have a mean mass of 3.2 g with a standard deviation of 0.8 g. The oaks they fell from have a mean height of 18 m with a standard deviation of 2.7 m. Which varies more for its size?</p>
+<p><b>1. The units differ,</b> so 0.8 and 2.7 cannot be compared directly.</p>
+<p><b>2. Acorns:</b> $\frac{0.8}{3.2} = 25\%$. <b>Oaks:</b> $\frac{2.7}{18} = 15\%$.</p>
+<p><b>3. Answer:</b> acorn mass varies more for its size than oak height does.</p>
+</div>
+<p>Use the CV just for amounts with a true zero, such as mass or concentration. For temperatures in °C or °F it means nothing. Labs use it to show how well a test repeats.</p>
+
+<h2>Reading a standard deviation</h2>
+<p>If the histogram is roughly bell-shaped, a handy rule tells you what to expect. It is the <b>68-95-99.7 rule</b>, also called the empirical rule.</p>
+<figure id="fig-rule" data-fig="empirical-rule-finches"><figcaption>Wings of finches, mean 72 mm and standard deviation 2 mm. Steps of 2 mm mark the bands.</figcaption></figure>
+<p>So a finch with wings of 73 mm is ordinary, one of 77 mm is rare, and one of 80 mm makes you check the ruler. The rule fails for skewed data. Hospital stays with a mean of 5 days and a standard deviation of 4 would have to go below zero. For any shape at all there is a weaker promise, Chebyshev's rule: at least 75% of the values lie within 2 standard deviations and at least 89% within 3.</p>
+<p>With skewed data or outliers, the standard deviation is a poor summary. The next topic has a resistant one, to go with the median.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping at the variance.</b> Take the root.</li>
+<li><b>Dividing by <i>n</i> for a sample.</b> Use $n - 1$.</li>
+<li><b>Comparing standard deviations across different units or sizes.</b> Use the CV.</li>
+<li><b>Using the 68-95-99.7 rule without looking at the shape.</b></li>
+</ul>
