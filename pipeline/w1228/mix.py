@@ -1,6 +1,6 @@
 """python3 mix.py <gecko|frog>   needs <id>/out/voice.mp3 ; optional <id>/out/music.mp3 (music_v1, instrumental)
 Voice leads and keeps its own timing. Music about 20 dB under with a 4 dB duck, ambience about 26 dB under,
-3 to 5 real sounds about 10 dB under, no whooshes. Two pass loudnorm to -14 LUFS, peak under -1.5 dBTP.
+3 to 5 real sounds about 10 dB under, no whooshes. Gain plus limiter to -14 LUFS, true peak under -1.5 dBTP.
 Writes out/final.mp4 (music) and out/final_nomusic.mp4 from out/silent.mp4."""
 import sys,subprocess,json,os,re
 import numpy as np
@@ -8,7 +8,7 @@ from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 v=sys.argv[1]; O=f'/home/claude/w1228/{v}/out'; S='/tmp/m/sfx/'; SR=44100
 VO=sys.argv[2] if len(sys.argv)>2 else O+'/voice.mp3'; TEST=len(sys.argv)>2
-DUR={'gecko':43.95,'frog':46.95}[v]; N=int(DUR*SR)
+DUR={'gecko':43.95,'frog':47.1}[v]; N=int(DUR*SR)
 def load(p):
     subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-ac','1','-ar',str(SR),'/tmp/_l.wav'],check=True); return wavfile.read('/tmp/_l.wav')[1].astype(np.float32)/32768
 rms=lambda x:float(np.sqrt(np.mean(x**2))+1e-9)
@@ -31,7 +31,11 @@ if os.path.exists(O+'/music.mp3'):
 for tag,x in (('final_nomusic',vo+bed),('final',vo+bed+mus)):
     if tag=='final' and not mus.any() and not TEST: print('NO MUSIC FILE: final.mp4 not written'); continue
     wavfile.write('/tmp/_x.wav',SR,(np.clip(x,-1,1)*32767).astype(np.int16))
-    L='loudnorm=I=-14:TP=-1.6:LRA=11'; e=subprocess.run(['ffmpeg','-i','/tmp/_x.wav','-af',L+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr
-    j=json.loads(e[e.rindex('{'):e.rindex('}')+1]); M=f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+    def lufs(af): 
+        e=subprocess.run(['ffmpeg','-hide_banner','-i','/tmp/_x.wav','-af',af+'ebur128','-f','null','-'],capture_output=True,text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',e)[-1])
+    lim=lambda g:f'volume={g:.2f}dB,aresample=176400,alimiter=limit=0.80:attack=3:release=60:level=false,aresample=44100'
+    g=-14-lufs(''); 
+    for _ in range(4): g+=(-14-lufs(lim(g)+','))
+    AF=lim(g)
     out=f"{O}/{'TEST_' if TEST else ''}{tag}.mp4"
-    subprocess.run(['ffmpeg','-v','error','-y','-i',O+'/silent.mp4','-i','/tmp/_x.wav','-af',L+M,'-c:v','copy','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart','-shortest',out],check=True); print('wrote',out)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',O+'/silent.mp4','-i','/tmp/_x.wav','-af',AF,'-c:v','copy','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart','-shortest',out],check=True); print('wrote',out)

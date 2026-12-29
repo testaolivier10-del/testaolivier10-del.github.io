@@ -17,10 +17,10 @@ function kitchen(t,o={}){duskSky(t);glassFx(t);tiles(FX+44);
 function lampWarm(){add(()=>{soft(1130,470,980,'#FFB45E',.42);soft(1130,470,420,'#FFE0A6',.34)})}
 const LG={a:-PI/4,kc:'#FFD9A0',ks:.85,sh:'rgba(24,14,66,.56)',far:.12};
 /* ---- 1: the run ---- */
-const PX=862,PY=1010,PR=150;
+const PX=862,PY=932,PR=150;
 const P1=D=>{const x0=235,y0=1440,u=D/900;const f=q=>[x0+190*q+60*Math.sin(q*3.2),y0-900*q],a=f(u-.01),b=f(u+.01),p=f(u);return{x:p[0],y:p[1],a:Math.atan2(b[1]-a[1],b[0]-a[0])}};
-const D1=t=>KF(t,[[0,110,x=>x],[1.0,350,out],[1.45,350],[2.3,540,sm],[2.9,540],[3.5,590,sm],[9,590]]);
-function mothP(t){const h=[L(300,430,S(t,2.2,4))+80*Math.sin(t*2.1)+24*Math.sin(t*5.3),L(740,545,S(t,1.2,2.6))+30*Math.sin(t*3.1+1)];const u=S(t,4.35,5.95),e=[PX+6,PY-6],arc=[L(h[0],e[0],u)+30*Math.sin(t*6)*(1-u),L(h[1],e[1],u)-150*Math.sin(u*PI)+18*Math.sin(t*9)*(1-u)];return{x:arc[0],y:arc[1],r:L(.35*Math.sin(t*2.6),.35,u),fl:t<6.0,z:L(.42,.46,u)}}
+const D1=t=>KF(t,[[0,110,x=>x],[1.0,350,out],[1.45,350],[2.3,480,sm],[2.9,480],[3.5,510,sm],[9,510]]);
+function mothP(t){const h=[L(300,560,S(t,1.6,2.9))+L(80,34,S(t,1.6,2.9))*Math.sin(t*2.1)+24*Math.sin(t*5.3),L(740,610,S(t,1.2,2.6))+24*Math.sin(t*3.1+1)];const u=S(t,4.35,5.95),e=[PX+6,PY-6],arc=[L(h[0],e[0],u)+30*Math.sin(t*6)*(1-u),L(h[1],e[1],u)-150*Math.sin(u*PI)+18*Math.sin(t*9)*(1-u)];return{x:arc[0],y:arc[1],r:L(.35*Math.sin(t*2.6),.35,u),fl:t<6.0,z:L(.42,.46,u)}}
 function g1(t){const z=1.0+.055*sm(t/8)+.04*S(t,4.4,7.6);c.save();c.translate(560,1050);c.scale(z,z);c.translate(-560-40*S(t,4.4,7),-1050);kitchen(t);
  // redraw glass sky softly is done in kitchen; gecko on the glass
  lampWarm();const d=D1(t),p=P1(d),gz=.68,sp=(D1(t+.04)-D1(t-.04))/.08,run=cl(Math.abs(sp)/260),tn=S(t,4.75,5.5),s=spine(p.x,p.y,p.a,gz,{amp:34+95*run,ph:d/150*TA/2,tail:.18*Math.sin(t*1.6)+.22*Math.sin(t*5)*S(t,5.6,6.4),turn:.95*tn}),G=()=>gek({S:s,z:gz,t,f:gait(P1,d,gz),look:[.2,.55*tn-.1],wide:.35*S(t,5.6,6.1),breath:Math.sin(t*9)});
