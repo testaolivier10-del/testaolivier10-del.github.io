@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "chromosomes-cell-cycle-s1": {
+   "kind": "quantitative",
+   "title": "How many chromosomes?",
+   "text": "The table gives the number of chromosomes in a body cell that has not yet copied its DNA.",
+   "source": "Standard chromosome counts; the fern count is the usual textbook value",
+   "table": {
+    "caption": "Chromosome numbers of five organisms",
+    "cols": [
+     "Organism",
+     "Chromosomes in a body cell"
+    ],
+    "rows": [
+     [
+      "Fruit fly",
+      "8"
+     ],
+     [
+      "Garden pea",
+      "14"
+     ],
+     [
+      "Human",
+      "46"
+     ],
+     [
+      "Dog",
+      "78"
+     ],
+     [
+      "Adder’s-tongue fern (<i>Ophioglossum reticulatum</i>)",
+      "about 1,260"
+     ]
+    ]
+   }
+  },
+  "chromosomes-cell-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Three clocks",
+   "text": "A lab timed the phases of the cell cycle in three kinds of animal cells, in hours. In the very early frog embryo, cells go straight from copying to dividing and back.",
+   "invented": true,
+   "table": {
+    "caption": "Hours in each phase (invented data for practice)",
+    "cols": [
+     "Cell",
+     "G1",
+     "S",
+     "G2",
+     "M"
+    ],
+    "rows": [
+     [
+      "Skin cell in a dish",
+      "12",
+      "7",
+      "4",
+      "1"
+     ],
+     [
+      "Cell of the gut lining",
+      "2",
+      "6",
+      "1.5",
+      "0.5"
+     ],
+     [
+      "Early frog embryo",
+      "0",
+      "0.25",
+      "0",
+      "0.25"
+     ]
+    ]
+   }
+  },
+  "chromosomes-cell-cycle-s3": {
+   "kind": "quantitative",
+   "title": "Four cells of a water plant",
+   "text": "A lab measured the DNA in the nuclei of four cells from the tip of a growing root. A cell that has just been formed has 3.4 picograms (pg) of DNA.",
+   "invented": true,
+   "table": {
+    "caption": "DNA in four root cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "DNA in the nucleus (pg)",
+     "Separate thick chromosomes visible?"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.4",
+      "no"
+     ],
+     [
+      "2",
+      "5.1",
+      "no"
+     ],
+     [
+      "3",
+      "6.8",
+      "no"
+     ],
+     [
+      "4",
+      "6.8",
+      "yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-chromosomes-cell-cycle-1",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are sister chromatids?",
+   "options": [
+    "Two copies of one chromosome, still joined",
+    "One chromosome from each parent",
+    "Two halves of one DNA molecule, one with each strand",
+    "Two chromosomes that sit side by side in the nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Copying makes sisters. Division pulls them apart.",
+    "options": [
+     "Right: they are made when the cell copies its DNA.",
+     "Those two are alike, but they are not copies of each other.",
+     "Each chromatid has a whole DNA molecule with two strands.",
+     "Sisters are copies held together. They do not just happen to be neighbors."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-2",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A skin cell of a dog has just finished copying its DNA. How many chromatids does it have?",
+   "stimulus": "chromosomes-cell-cycle-s1",
+   "why": {
+    "correct": "Each of the 78 chromosomes now has two chromatids: $78 \\times 2 = 156$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      78,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "That is the number of chromosomes, which did not change. Each one now has two chromatids."
+     },
+     {
+      "value": 39,
+      "why": "Copying doubles the DNA. It does not halve anything."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-3",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromosomes does that same dog cell have, after copying and before it divides?",
+   "stimulus": "chromosomes-cell-cycle-s1",
+   "why": {
+    "correct": "Still 78. Joined sister chromatids count as one chromosome, because they share a centromere region."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      78,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 156,
+      "why": "That is the number of chromatids. While the two copies are joined, they count as one chromosome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-4",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell in the root of a pea divides. How many chromosomes does each new cell get?",
+   "stimulus": "chromosomes-cell-cycle-s1",
+   "why": {
+    "correct": "The sisters separate, and each new cell gets one copy of all 14."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "Growth does not halve the number. The DNA was copied before the division."
+     },
+     {
+      "value": 28,
+      "why": "The dividing cell holds 28 separate chromosomes for a moment, and they are shared between two cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-5",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers show about chromosomes?",
+   "stimulus": "chromosomes-cell-cycle-s1",
+   "options": [
+    "Larger organisms have more chromosomes",
+    "A fern has more kinds of tissue than a human",
+    "The number does not tell you how complex an organism is",
+    "Organisms with more chromosomes copy them more than once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chromosome number is fixed within a species, but it is a poor guide to anything else.",
+    "options": [
+     "A dog has more than a human, and a fern has far more than either.",
+     "The table counts chromosomes, not tissues.",
+     "Right: the same kind of information can be packed in a few large pieces or in many small ones.",
+     "Every chromosome is copied once in each cycle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-6",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its cycle does the gut lining cell spend copying DNA?",
+   "stimulus": "chromosomes-cell-cycle-s2",
+   "why": {
+    "correct": "The cycle takes $2 + 6 + 1.5 + 0.5 = 10$ hours. $\\frac{6}{10} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That uses the 24 hours of the skin cell. Add up the gut cell’s own phases."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of hours. Divide it by the whole cycle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-7",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which phase accounts for most of the difference between the skin cell and the gut cell?",
+   "stimulus": "chromosomes-cell-cycle-s2",
+   "options": [
+    "S, because DNA takes longest to copy",
+    "G1, because it differs by 10 hours",
+    "G2, because it comes just before division",
+    "M, because it is the shortest phase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In many animals G1 is the phase that varies most. It is when a cell “decides” whether to go on.",
+    "options": [
+     "S takes 7 and 6 hours, nearly the same.",
+     "Right: 12 hours against 2.",
+     "G2 differs by 2.5 hours.",
+     "M differs by half an hour."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-8",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A frog egg is huge for a cell. What happens to cell size as the early embryo divides?",
+   "stimulus": "chromosomes-cell-cycle-s2",
+   "options": [
+    "The cells stay the same size, because each one grows before it divides",
+    "The cells get larger, because DNA is copied in each cycle",
+    "The size changes at random from one division to the next",
+    "The cells get smaller, because they divide without growing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leaving out the growth phases makes division very fast. It works only because the egg starts out so large.",
+    "options": [
+     "The table shows no G1 and no G2, so there is little time to grow.",
+     "DNA is a tiny part of a cell’s volume.",
+     "Each division cuts the volume in two.",
+     "Right: the egg is cut into many small cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-9",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Skin cells in a dish are at random points of their cycle. About how many of 600 cells would you expect to be in M at one moment?",
+   "stimulus": "chromosomes-cell-cycle-s2",
+   "why": {
+    "correct": "M takes 1 of 24 hours, so about 1 cell in 24 is in it: $\\frac{600}{24} = 25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the share in G2, 4 of 24 hours. M takes 1 hour."
+     },
+     {
+      "value": 6,
+      "why": "M is 1 hour out of 24, not 1%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-10",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which phase is cell 2?",
+   "stimulus": "chromosomes-cell-cycle-s3",
+   "options": [
+    "G1",
+    "S",
+    "G2",
+    "M"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An amount between one and two times the starting value means that the cell is in the middle of S.",
+    "options": [
+     "A G1 cell has 3.4 pg, like cell 1.",
+     "Right: its amount lies between 3.4 and 6.8, so copying is under way.",
+     "A G2 cell has finished copying and has 6.8 pg.",
+     "In M the chromosomes are thick and visible, and the DNA is 6.8 pg."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-11",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of its DNA has cell 2 copied so far?",
+   "stimulus": "chromosomes-cell-cycle-s3",
+   "why": {
+    "correct": "It has gained $5.1 - 3.4 = 1.7$ pg. The full copy is 3.4 pg: $\\frac{1.7}{3.4} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5.1,
+          3.4
+         ]
+        },
+        3.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is 5.1 out of 6.8. It counts the old DNA too. Look at the new DNA only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-12",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells 3 and 4 have the same amount of DNA. What is different?",
+   "stimulus": "chromosomes-cell-cycle-s3",
+   "options": [
+    "Cell 4 has more chromosomes",
+    "Cell 3 has not started to copy its DNA",
+    "Cell 3 is in G2, and cell 4 has started to divide",
+    "Cell 3 is dead, and cell 4 is alive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "DNA amount tells you whether copying is done. The look of the chromosomes tells you whether division has begun.",
+    "options": [
+     "The DNA is the same. It is just packed more tightly.",
+     "It has twice the starting amount, so it has finished.",
+     "Right: thick, visible chromosomes are the sign of M.",
+     "Nothing here points to dead cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-13",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under ideal conditions some <i>E. coli</i> cells divide every 20 minutes. Write the setup for the number of cells that 300 cells become in 2 hours. Then give the number.",
+   "why": {
+    "correct": "2 hours is 120 minutes, which is 6 divisions. $300 \\times 2^6 = 300 \\times 64 = 19{,}200$."
+   },
+   "setup": {
+    "answer": "300*2^(120/20)",
+    "mistakes": [
+     {
+      "expr": "300*2*6",
+      "why": "Each round doubles the last number. Raise 2 to the 6th power."
+     },
+     {
+      "expr": "300*2^2",
+      "why": "There are 6 divisions in 2 hours, not 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       300,
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 20
+    }
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-14",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the order of the cell cycle.",
+   "why": {
+    "correct": "S stands for synthesis, the making of new DNA. The two gaps stand on either side of it."
+   },
+   "specific": {
+    "frame": "After division a cell grows in ___. It copies its DNA in ___. It checks and prepares in ___. Then it divides.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "G1",
+       "G2",
+       "S"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "G2 comes after the DNA has been copied.",
+       "2": "S is the phase of copying."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "S",
+       "G1",
+       "M"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "G1 is the growth before copying.",
+       "2": "In M the copies are pulled apart."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "G2",
+       "G1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "G1 comes before copying."
+      }
+     }
+    },
+    "model": "After division a cell grows in G1. It copies its DNA in S. It checks and prepares in G2. Then it divides."
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-15",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps do binary fission and the division of a eukaryotic cell have in common? Select all that apply.",
+   "options": [
+    "The DNA is copied before the cell divides",
+    "A nuclear envelope breaks down",
+    "Each new cell gets a copy of the DNA",
+    "Sister chromatids line up in the middle of the cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The task is the same. Eukaryotes need more machinery because they have many long chromosomes in a nucleus.",
+    "options": [
+     "Right: otherwise one cell would get none.",
+     "Not shared: bacteria have no nucleus.",
+     "Right: that is the point of both.",
+     "Not shared: bacteria usually have one circular chromosome and no mitosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-16",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug stops the copying of DNA and has no other effect. In which phase do growing cells pile up? Select all that apply.",
+   "options": [
+    "G1",
+    "S",
+    "G2",
+    "M"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Cells pile up at the step they cannot complete.",
+    "options": [
+     "Not here: cells pass through G1 and then get stuck at the next step.",
+     "Right: they start to copy and cannot finish.",
+     "Not here: a cell reaches G2 after it has finished copying.",
+     "Not here: cells do not get this far."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-17",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a cell pack its DNA tightly before it divides?",
+   "options": [
+    "Long loose threads would tangle and break when pulled apart",
+    "Tight packing lets the cell read its genes faster",
+    "Tight packing makes the DNA copy itself",
+    "The cell needs the space for more mitochondria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A human cell has about 2 meters of DNA. It has to be sorted inside a space a few micrometers wide.",
+    "options": [
+     "Right: short thick chromosomes can be moved safely.",
+     "Packing makes genes harder to read. Most are quiet during division.",
+     "Copying was finished in S, while the DNA was loose.",
+     "Packing is about moving the DNA, not about making room."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromosomes-cell-cycle-18",
+   "unit": "signaling-division",
+   "topic": "chromosomes-cell-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell divides without copying its DNA first. What is wrong with the two new cells?",
+   "options": [
+    "They have twice as much DNA as they need",
+    "They have the usual DNA but are too small",
+    "They have the usual DNA but no centromeres",
+    "Each is missing chromosomes that the other one has"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Copy first, then divide. That order is the core of the cell cycle.",
+    "options": [
+     "That could happen if a cell copied and did not divide.",
+     "With no copy made, the DNA had to be shared out.",
+     "The problem is missing DNA. The chromosomes that remain have their centromeres.",
+     "Right: without copies, there is one of each to go around."
+    ]
+   }
+  }
+ ]
+}
