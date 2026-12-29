@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "hypothalamus-pituitary-axes-s1": {
+   "kind": "quantitative",
+   "title": "One axis, four patients",
+   "text": "ACTH from the pituitary makes the adrenal glands release cortisol, and cortisol holds ACTH back. Blood was taken at 8 in the morning from four people with too much or too little cortisol.",
+   "invented": true,
+   "table": {
+    "caption": "Morning values in four people (invented data for practice)",
+    "cols": [
+     "Person",
+     "ACTH (pM)",
+     "Cortisol (nM)"
+    ],
+    "rows": [
+     [
+      "Usual range",
+      "2 to 11",
+      "140 to 690"
+     ],
+     [
+      "Aldo",
+      "62",
+      "55"
+     ],
+     [
+      "Berta",
+      "1",
+      "70"
+     ],
+     [
+      "Chen",
+      "24",
+      "1100"
+     ],
+     [
+      "Dora",
+      "Below 1",
+      "980"
+     ]
+    ]
+   }
+  },
+  "hypothalamus-pituitary-axes-s2": {
+   "kind": "quantitative",
+   "title": "Cutting the stalk",
+   "text": "The pituitary hangs from the hypothalamus on a thin stalk. In an experiment on animals the stalk was cut and a plate was put between the ends, so that vessels could not grow back. Hormones in the blood were measured.",
+   "invented": true,
+   "table": {
+    "caption": "Hormone levels in percent of the values before (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "After 3 days",
+     "After 2 months"
+    ],
+    "rows": [
+     [
+      "Growth hormone",
+      "20",
+      "15"
+     ],
+     [
+      "LH",
+      "30",
+      "4"
+     ],
+     [
+      "Cortisol",
+      "35",
+      "30"
+     ],
+     [
+      "Prolactin",
+      "350",
+      "400"
+     ],
+     [
+      "Vasopressin",
+      "10",
+      "75"
+     ]
+    ]
+   }
+  },
+  "hypothalamus-pituitary-axes-s3": {
+   "kind": "quantitative",
+   "title": "The value of a private road",
+   "text": "Neurons at the base of the hypothalamus release 3.0 pmol of a releasing hormone per minute. The portal vessels carry 0.60 mL of blood per minute. The whole circulation carries 5.0 L per minute. The receptors in the pituitary have a <i>K</i><sub>d</sub> of 2.0 nM.",
+   "invented": true,
+   "table": {
+    "caption": "Two routes for a releasing hormone (invented data for practice)",
+    "cols": [
+     "Route",
+     "Blood that mixes with it each minute"
+    ],
+    "rows": [
+     [
+      "Portal vessels",
+      "0.60 mL"
+     ],
+     [
+      "Whole circulation",
+      "5.0 L"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-hypothalamus-pituitary-axes-1",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a disorder of the adrenal glands themselves that leaves too little cortisol?",
+   "stimulus": "hypothalamus-pituitary-axes-s1",
+   "options": [
+    "Berta",
+    "Aldo",
+    "Chen",
+    "Dora"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low final hormone with a high pituitary hormone: the last gland does not answer.",
+    "options": [
+     "Her ACTH is low, so her glands are not being told to work.",
+     "Right: the pituitary shouts, with ACTH of 62 pM, and the gland does not answer.",
+     "Chen has too much cortisol.",
+     "Dora has too much cortisol."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-2",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the most likely fault in Berta?",
+   "stimulus": "hypothalamus-pituitary-axes-s1",
+   "options": [
+    "In the adrenal glands",
+    "In the target cells for cortisol",
+    "In the liver, which removes too much cortisol",
+    "In the pituitary or the hypothalamus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low final hormone should drive the pituitary hormone up. If it is low too, the fault is higher up.",
+    "options": [
+     "Then ACTH would be high, as in Aldo.",
+     "Cells that ignore cortisol would not lower its level.",
+     "The pituitary would answer with more ACTH and make up for it.",
+     "Right: low cortisol should have driven ACTH up, and it did not."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-3",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chen has a high ACTH together with a high cortisol. What does this pattern point to?",
+   "stimulus": "hypothalamus-pituitary-axes-s1",
+   "options": [
+    "A tumor that makes ACTH without a break",
+    "A tumor in one adrenal gland that makes cortisol",
+    "Adrenal glands that no longer respond to ACTH",
+    "A healthy axis early in the morning"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High cortisol should switch ACTH off. If it does not, the source of ACTH ignores feedback.",
+    "options": [
+     "Right: the adrenal glands do as they are told, and they are told too much.",
+     "Then ACTH would be very low, as in Dora.",
+     "Then cortisol would be low.",
+     "Both values are far above the morning range."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-4",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dora has a tumor in the left adrenal gland that makes cortisol on its own. What do you expect of her healthy right gland?",
+   "stimulus": "hypothalamus-pituitary-axes-s1",
+   "options": [
+    "It has grown to help the left one",
+    "It is unchanged in size and activity",
+    "It has shrunk",
+    "It makes ACTH in place of the pituitary"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A trophic hormone feeds its gland. Without it the gland shrinks.",
+    "options": [
+     "Growth needs ACTH, and hers is below 1 pM.",
+     "A gland without its trophic hormone does not stay the same.",
+     "Right: the extra cortisol has shut off ACTH, and without ACTH the healthy gland wastes.",
+     "Adrenal glands do not make ACTH."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-5",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do most hormones of the anterior pituitary fall?",
+   "stimulus": "hypothalamus-pituitary-axes-s2",
+   "options": [
+    "The axons of the anterior pituitary have been cut",
+    "The anterior pituitary has died from lack of blood",
+    "Releasing hormones no longer arrive in portal blood",
+    "The target glands send stronger negative feedback"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The anterior lobe lives, but the orders do not reach it.",
+    "options": [
+     "The anterior lobe is made of gland cells and has no such axons.",
+     "Then prolactin would fall as well.",
+     "Right: its cells get no order to release, although they are alive.",
+     "Their hormones have fallen, so feedback is weaker."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-6",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Prolactin does the opposite and rises. What does this tell you about its control?",
+   "stimulus": "hypothalamus-pituitary-axes-s2",
+   "options": [
+    "The hypothalamus mostly holds prolactin back",
+    "The hypothalamus drives prolactin with a strong releasing hormone",
+    "Prolactin is made in the hypothalamus",
+    "Prolactin is removed by the other hormones of the pituitary"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Remove the control and see which way the hormone goes.",
+    "options": [
+     "Right: dopamine in the portal blood inhibits it, and the cut removes this brake.",
+     "Then the cut would lower prolactin.",
+     "Then it would no longer reach the blood in the usual way, and the level would fall.",
+     "These hormones do not clear prolactin from the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-7",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Vasopressin almost vanishes and then comes back. Why can it recover?",
+   "stimulus": "hypothalamus-pituitary-axes-s2",
+   "options": [
+    "The anterior pituitary takes over its production",
+    "The posterior pituitary makes it with its own cells",
+    "The kidneys save it and give it back to the blood",
+    "The cut axons of its neurons release it from the stump"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The posterior lobe is a harbor. The factory is higher up.",
+    "options": [
+     "Its cells do not make vasopressin.",
+     "It stores and releases what arrives along the axons.",
+     "The kidneys respond to it and break it down.",
+     "Right: the cell bodies survive and go on making the hormone."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-8",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the level of the releasing hormone in the portal blood, in nM? (1 pmol per mL is 1 nM.)",
+   "stimulus": "hypothalamus-pituitary-axes-s3",
+   "why": {
+    "correct": "3.0 pmol in 0.60 mL is 5.0 pmol per mL, or 5.0 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.6
+       ]
+      },
+      "why": "Divide the amount by the volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-9",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the pituitary receptors does this level fill, in percent?",
+   "stimulus": "hypothalamus-pituitary-axes-s3",
+   "why": {
+    "correct": "5.0/(5.0 + 2.0) = 71%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          2,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "The ligand goes on top: 5.0/(5.0 + 2.0)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-10",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the same amount were released into the whole circulation. By what factor would the level be lower?",
+   "stimulus": "hypothalamus-pituitary-axes-s3",
+   "why": {
+    "correct": "The same amount is spread in 5000 mL and not in 0.60 mL. 5000/0.60 = 8300 times lower, about 0.0006 nM. Hardly a receptor would be filled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 60,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        0.6
+       ]
+      },
+      "why": "Use the same unit for both volumes: 5.0 L is 5000 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-11",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small dose of 0.10 μg of a releasing hormone leads to the release of 1.2 μg of a pituitary hormone. This in turn makes a gland release 48 μg of its hormone. By what factor has the signal been amplified in all?",
+   "why": {
+    "correct": "48 ÷ 0.10 = 480 times by weight. The steps multiply: 12 times, then 40 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        1.2
+       ]
+      },
+      "why": "That is the second step alone."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        12,
+        40
+       ]
+      },
+      "why": "The factors of two steps in a row are multiplied, not added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-12",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do the two lobes of the pituitary differ?",
+   "options": [
+    "The front stores hormones of the hypothalamus; the back makes six hormones",
+    "The front makes its own hormones; the back releases those of hypothalamic neurons",
+    "Both are made of nerve tissue, but they release different hormones",
+    "The front is under nervous control; the back is under the control of portal blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Front: gland cells that take orders from the blood. Back: axon endings.",
+    "options": [
+     "It is the reverse.",
+     "Right: vasopressin and oxytocin travel down axons to the back lobe.",
+     "The front lobe is made of gland cells.",
+     "The portal vessels lead to the front lobe."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-13",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "GnRH in bursts every 60 to 90 minutes keeps LH and FSH up. Given without a break as a long-acting drug, it lowers them after about two weeks. Why?",
+   "options": [
+    "The steady drug uses up the GnRH of the hypothalamus",
+    "The pituitary cells withdraw their receptors when GnRH never lets go",
+    "LH and FSH are broken down faster in the blood",
+    "The ovaries and testes release GnRH as negative feedback"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is receptor desensitization. The drug is used when sex hormones have to be kept low.",
+    "options": [
+     "The drug adds to GnRH. It does not consume it.",
+     "Right: they need pauses to stay sensitive.",
+     "Their release falls. Nothing changes in the way they are removed.",
+     "They answer with sex steroids and other signals, not with GnRH."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-14",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the events in order after the body loses thyroid hormone.",
+   "options": [
+    "The level of thyroid hormone falls",
+    "The hypothalamus and the pituitary are inhibited less",
+    "TRH and TSH are released more",
+    "TSH drives the thyroid",
+    "The level of thyroid hormone rises again"
+   ],
+   "why": {
+    "correct": "This is a three-step axis with negative feedback at two levels."
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-15",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about releasing and inhibiting hormones of the hypothalamus are right? Select all that apply.",
+   "options": [
+    "They reach the anterior pituitary in portal blood before they are diluted",
+    "They travel along axons into the anterior pituitary",
+    "Somatostatin lowers the release of growth hormone",
+    "One of them acts on each organ of the body"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "They act nearby, in tiny amounts, and mostly in bursts.",
+    "options": [
+     "Right: this is why tiny amounts are enough.",
+     "Not so: that describes the posterior lobe.",
+     "Right: it is one of the inhibiting ones.",
+     "Not so: their target is the pituitary next door."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-16",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One of two healthy adrenal glands is removed. Weeks later the cortisol level is normal. What has happened? Select all that apply.",
+   "options": [
+    "For a time cortisol was low, so ACTH rose",
+    "The remaining gland has grown",
+    "The remaining gland has shrunk, because it is overworked",
+    "The pituitary makes cortisol to fill the gap"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The loop restores the level by building up the gland that is left.",
+    "options": [
+     "Right: less cortisol means less inhibition.",
+     "Right: ACTH makes its gland grow.",
+     "Not so: ACTH makes it larger.",
+     "Not so: it makes ACTH, not cortisol."
+    ]
+   }
+  },
+  {
+   "id": "hph-hypothalamus-pituitary-axes-17",
+   "unit": "endocrine-control",
+   "topic": "hypothalamus-pituitary-axes",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the rule for reading an axis.",
+   "why": {
+    "correct": "Ask whether the pituitary hormone makes sense for the level of the final hormone."
+   },
+   "specific": {
+    "frame": "If the final hormone is low and the pituitary hormone is ___, the disorder is primary. If both are low, it is ___. If the final hormone is high and the pituitary hormone is ___, the last gland works on its own.",
+    "slots": {
+     "a": {
+      "label": "Pituitary hormone",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the pituitary would be the one that fails."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "secondary",
+       "primary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Primary means that the last gland is at fault."
+      }
+     },
+     "c": {
+      "label": "Pituitary hormone",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A high pituitary hormone would mean that the drive comes from above."
+      }
+     }
+    },
+    "model": "If the final hormone is low and the pituitary hormone is high, the disorder is primary. If both are low, it is secondary. If the final hormone is high and the pituitary hormone is low, the last gland works on its own."
+   }
+  }
+ ]
+}
