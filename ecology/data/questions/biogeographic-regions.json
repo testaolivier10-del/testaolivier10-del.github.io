@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "biogeographic-regions-s1": {
+   "kind": "quantitative",
+   "title": "Four islands in a row",
+   "text": "Four islands lie between two continents. Biologists list the land birds of each island and count how many have their nearest relatives on the western continent and how many on the eastern one.",
+   "invented": true,
+   "table": {
+    "caption": "Land birds by nearest relatives (invented data for practice)",
+    "cols": [
+     "Island",
+     "West",
+     "East",
+     "Distance to the next island (km)",
+     "Depth of the sea in between (m)"
+    ],
+    "rows": [
+     [
+      "Aru",
+      "63",
+      "7",
+      "28",
+      "45"
+     ],
+     [
+      "Beko",
+      "48",
+      "12",
+      "32",
+      "1,300"
+     ],
+     [
+      "Cira",
+      "14",
+      "36",
+      "30",
+      "60"
+     ],
+     [
+      "Dalo",
+      "6",
+      "44",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  "biogeographic-regions-s2": {
+   "kind": "quantitative",
+   "title": "Mud from a lake",
+   "text": "A core of mud is taken from a lake in the northern United States. The pollen in each layer is counted.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of the pollen (invented data for practice)",
+    "cols": [
+     "Age (years ago)",
+     "Spruce",
+     "Oak",
+     "Grasses and herbs",
+     "Other"
+    ],
+    "rows": [
+     [
+      "13,000",
+      "62",
+      "2",
+      "25",
+      "11"
+     ],
+     [
+      "10,000",
+      "14",
+      "38",
+      "12",
+      "36"
+     ],
+     [
+      "6,000",
+      "1",
+      "47",
+      "40",
+      "12"
+     ],
+     [
+      "1,000",
+      "4",
+      "49",
+      "17",
+      "30"
+     ]
+    ]
+   }
+  },
+  "biogeographic-regions-s3": {
+   "kind": "quantitative",
+   "title": "When two continents meet",
+   "text": "A land bridge joins a northern and a southern continent. The table follows the genera of land mammals. A genus is a group of closely related species.",
+   "invented": true,
+   "table": {
+    "caption": "Traffic over a land bridge (invented data for practice)",
+    "cols": [
+     "",
+     "From the north",
+     "From the south"
+    ],
+    "rows": [
+     [
+      "Genera before the bridge",
+      "80",
+      "60"
+     ],
+     [
+      "Genera that crossed it",
+      "20",
+      "15"
+     ],
+     [
+      "Genera today that descend from those that crossed",
+      "85",
+      "18"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-biogeographic-regions-1",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Tropical rainforest in the Amazon and in the Congo has a similar climate. Why do so few species live in both?",
+   "options": [
+    "The soils differ so much that few species could grow in both",
+    "Rainforest species do not move even within their own forest",
+    "An ocean has kept their living things apart for a long time",
+    "The two forests grow at different latitudes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Climate shapes how the plants look. History decides which families are there.",
+    "options": [
+     "Soils vary within each region as well. Many species planted on the other side do well.",
+     "They do disperse, but not across an ocean.",
+     "Right: similar conditions, separate histories.",
+     "Both lie on the equator."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-2",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the birds on Beko have western relatives?",
+   "stimulus": "biogeographic-regions-s1",
+   "why": {
+    "correct": "$\\frac{48}{48 + 12} = 0.80$, or 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      48,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        60
+       ]
+      },
+      "why": "That is the eastern share."
+     },
+     {
+      "value": 48,
+      "why": "That is the number of species. Divide by all 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-3",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between which two islands does the bird life change most?",
+   "stimulus": "biogeographic-regions-s1",
+   "options": [
+    "Aru and Beko",
+    "Beko and Cira",
+    "Cira and Dalo",
+    "The change is equal at each step"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work out the western share for each island first. Counts alone mislead, since the islands hold different numbers of species.",
+    "options": [
+     "The western share goes from 90% to 80%.",
+     "Right: it drops from 80% to 28%.",
+     "It goes from 28% to 12%.",
+     "The steps are 10, 52 and 16 percentage points."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-4",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The gaps between the islands are all about 30 km. What explains the big step best?",
+   "stimulus": "biogeographic-regions-s1",
+   "options": [
+    "The climate changes from west to east",
+    "Birds from the west do not manage a flight of 30 km",
+    "Beko is the largest island of the row",
+    "The deep strait stayed wet when the sea fell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wallace's line in Indonesia follows deep water in the same way. Ice ages lowered the sea by about 125 m.",
+    "options": [
+     "Neighboring islands 30 km apart have nearly the same climate.",
+     "They reached Beko and even Dalo.",
+     "Size affects how many species there are, not where they come from.",
+     "Right: the shallow straits were dry in ice ages, and animals could walk or hop across."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-5",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which group would you expect an even sharper change at the deep strait?",
+   "stimulus": "biogeographic-regions-s1",
+   "options": [
+    "Ground squirrels",
+    "Bats",
+    "Ferns, with spores as fine as dust",
+    "Seabirds that nest on cliffs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "How strong a barrier is depends on who has to cross it.",
+    "options": [
+     "Right: they can cross a dry strait, but rarely open sea.",
+     "They fly, so water stops them less.",
+     "Wind carries spores far.",
+     "They cross open sea every day."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-6",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What grew around the lake 13,000 years ago?",
+   "stimulus": "biogeographic-regions-s2",
+   "options": [
+    "Oak forest",
+    "Dense grassland in which hardly a tree could be seen",
+    "Spruce, with open patches of grasses and herbs",
+    "No plants, since ice covered the lake"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Today such vegetation grows much farther north, near the edge of the tundra.",
+    "options": [
+     "Oak made up just 2% of the pollen.",
+     "Grasses and herbs made up a quarter. Spruce made up 62%.",
+     "Right: these two make up 87% of the pollen.",
+     "Pollen in the mud shows that plants grew near an open lake."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-7",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 6,000 years ago grasses and herbs reach 40% again. What is the best reading?",
+   "stimulus": "biogeographic-regions-s2",
+   "options": [
+    "The ice had come back, since grass follows the ice",
+    "It was drier than before, so trees stood wider apart",
+    "Farmers had cleared the land to grow their wheat",
+    "Oak trees died out for a time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One kind of pollen can have two readings. Look at the company it keeps.",
+    "options": [
+     "Spruce would rise as well. It is at 1%.",
+     "Right: open oak land with grass fits a warm, dry time.",
+     "That came much later in this region.",
+     "Oak is at 47%."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-8",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Oak pollen becomes common at this lake 10,500 years ago and at a lake 420 km farther north 8,400 years ago. How fast did the oaks spread, in meters per year? Write the setup, then give the number.",
+   "stimulus": "biogeographic-regions-s2",
+   "why": {
+    "correct": "$\\frac{420{,}000 \\text{ m}}{2{,}100 \\text{ years}} = 200$ m per year."
+   },
+   "setup": {
+    "answer": "420000 / (10500 - 8400)",
+    "mistakes": [
+     {
+      "expr": "420000 / (10500 + 8400)",
+      "why": "Subtract the two dates. The spread took the time between them."
+     },
+     {
+      "expr": "420 / (10500 - 8400)",
+      "why": "That is in km a year. The question asks for meters."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       420000,
+       2100
+      ]
+     },
+     "prob": false,
+     "unit": "m/yr",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-9",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later, traces show that a few oaks had survived the ice age in a sheltered valley only 60 km from the northern lake. How does this change the estimate?",
+   "stimulus": "biogeographic-regions-s2",
+   "options": [
+    "The spread was slower than 200 m a year",
+    "The spread was faster than 200 m a year",
+    "The speed stays the same, since the dates are the same",
+    "The pollen dates are wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hidden refugia near the ice are one reason why older estimates of tree migration are seen as too high.",
+    "options": [
+     "Right: some of the trees came from close by and had less far to go.",
+     "A shorter way in the same time means a lower speed.",
+     "The distance is not the same any more.",
+     "They can be right. The starting point was wrong."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-10",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In other cores of the region elm arrives long before beech, although the two often grow together today. What does this suggest about communities?",
+   "stimulus": "biogeographic-regions-s2",
+   "options": [
+    "Beech and elm depend on each other to survive",
+    "Whole forests moved north as units",
+    "Each species moved at its own pace",
+    "Beech forests are older than elm forests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is evidence for open communities, the view that Gleason held.",
+    "options": [
+     "Then they would have arrived together.",
+     "Then their trees would show up at the same time.",
+     "Right: the mixtures of today are recent meetings.",
+     "The cores show elm first."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-11",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the northern genera crossed?",
+   "stimulus": "biogeographic-regions-s3",
+   "why": {
+    "correct": "$\\frac{20}{80} = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        35
+       ]
+      },
+      "why": "That is the share of all genera that crossed. Divide by the northern ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-12",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many genera today go back to each crossing genus from the north, on average?",
+   "stimulus": "biogeographic-regions-s3",
+   "why": {
+    "correct": "$\\frac{85}{20} = 4.25$. For the southern ones it is $\\frac{18}{15} = 1.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      85,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        85,
+        80
+       ]
+      },
+      "why": "Divide by the genera that crossed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-13",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement do the data support?",
+   "stimulus": "biogeographic-regions-s3",
+   "options": [
+    "Northern mammals crossed in a much larger share",
+    "Southern mammals did not cross",
+    "The bridge let mammals pass in one direction",
+    "Northern genera did much better after crossing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The real exchange between the Americas was also uneven. Almost half of today's South American mammals descend from northern immigrants, but about 10% of North American ones from southern immigrants (Carrillo and others, 2020).",
+    "options": [
+     "25% crossed from each side.",
+     "15 genera did.",
+     "They went both ways.",
+     "Right: the shares that crossed are equal, and the later growth is not."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-14",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose half of the southern genera had died out just before the bridge formed. What would you predict, if the share that crosses stays at 25%?",
+   "stimulus": "biogeographic-regions-s3",
+   "options": [
+    "Fewer southern genera cross, about 7 or 8",
+    "More southern genera cross, to replace the lost ones",
+    "The same 15 genera cross as before",
+    "Fewer northern genera cross, about 10"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So an uneven exchange need not mean that one side was better at crossing. The pool it draws from counts as well.",
+    "options": [
+     "Right: 25% of 30 is 7.5.",
+     "Crossing is not a plan. Fewer genera are there to do it.",
+     "That would be half of the 30 that are left.",
+     "The northern ones were not affected."
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-15",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two continents drift apart at 4 cm a year. How many kilometers of ocean open in 90 million years?",
+   "why": {
+    "correct": "$4 \\text{ cm} \\times 90{,}000{,}000 = 360{,}000{,}000$ cm. There are 100,000 cm in a km, so this is 3,600 km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        90000000
+       ]
+      },
+      100000
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "Check the units: 1 km is 100,000 cm."
+     },
+     {
+      "value": 36000,
+      "why": "Check the units: 1 km is 100,000 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-16",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Southern beech trees grow in South America, New Zealand and Australia. Complete the statement.",
+   "why": {
+    "correct": "Many southern groups show a mixture of both."
+   },
+   "specific": {
+    "frame": "These lands were once parts of ___. When the land broke apart, the range of the trees was split, which is ___. Later finds suggest that a few seeds also crossed the sea, which is ___.",
+    "slots": {
+     "a": {
+      "label": "Old land",
+      "options": [
+       "one southern continent",
+       "a chain of volcanic islands"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They were joined as one large block of land."
+      }
+     },
+     "b": {
+      "label": "Split",
+      "options": [
+       "vicariance",
+       "dispersal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Here the land moved, not the trees."
+      }
+     },
+     "c": {
+      "label": "Crossing",
+      "options": [
+       "long-distance dispersal",
+       "vicariance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sea was already there when the seeds crossed."
+      }
+     }
+    },
+    "model": "These lands were once parts of one southern continent. When the land broke apart, the range of the trees was split, which is vicariance. Later finds suggest that a few seeds also crossed the sea, which is long-distance dispersal."
+   }
+  },
+  {
+   "id": "eco-biogeographic-regions-17",
+   "unit": "biogeography-landscapes",
+   "topic": "biogeographic-regions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations are explained better by history than by today's climate? Select all that apply.",
+   "options": [
+    "Few trees grow where the summers are short and cold",
+    "Penguins live around the Antarctic but not in the Arctic",
+    "Cacti have thick stems that store water",
+    "Hummingbirds are found in the Americas and nowhere else today"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask: could it live there if it were brought there? If so, history is the reason.",
+    "options": [
+     "That is a direct effect of climate.",
+     "Right: the Arctic has fit conditions, but they did not get there.",
+     "That fits a dry climate.",
+     "Right: Africa and Asia have nectar flowers too, but other birds visit them."
+    ]
+   }
+  }
+ ]
+}
