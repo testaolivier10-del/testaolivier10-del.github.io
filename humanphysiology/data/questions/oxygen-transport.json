@@ -10,7 +10,7 @@
   "oxygen-transport-s2": {
    "kind": "quantitative",
    "title": "Three people with the same P<sub>O2</sub>",
-   "text": "Three invented adults have an arterial P<sub>O2</sub> of 95 mmHg. Viv has been near a stove that burned badly, and 34% of her hemoglobin sites hold carbon monoxide.",
+   "text": "Three invented adults have an arterial P<sub>O2</sub> of 95 mmHg. Viv has been near a stove that burned badly, and 32% of her hemoglobin sites hold carbon monoxide.",
    "invented": true,
    "table": {
     "caption": "Arterial blood (invented data for practice)",
@@ -23,21 +23,21 @@
     "rows": [
      [
       "Tess",
-      "15",
+      "16",
       "97",
       "0"
      ],
      [
       "Ulf",
-      "9.0",
+      "10.0",
       "97",
       "0"
      ],
      [
       "Viv",
-      "15",
-      "64",
-      "34"
+      "16",
+      "66",
+      "32"
      ]
     ]
    }
@@ -293,17 +293,17 @@
    "q": "Write the setup for the arterial oxygen content of Ulf. Then give the number, in mL/dL.",
    "stimulus": "oxygen-transport-s2",
    "why": {
-    "correct": "Bound: 1.34 × 9.0 × 0.97 = 11.7. Dissolved: 0.003 × 95 = 0.3. Together 12.0 mL per dL."
+    "correct": "Bound: 1.34 × 10.0 × 0.97 = 13.0. Dissolved: 0.003 × 95 = 0.3. Together 13.3 mL per dL."
    },
    "setup": {
-    "answer": "1.34 * 9.0 * 0.97 + 0.003 * 95",
+    "answer": "1.34 * 10.0 * 0.97 + 0.003 * 95",
     "mistakes": [
      {
-      "expr": "1.34 * 9.0 * 97 + 0.003 * 95",
+      "expr": "1.34 * 10.0 * 97 + 0.003 * 95",
       "why": "Use the saturation as a fraction, 0.97."
      },
      {
-      "expr": "1.34 * 9.0 * 95 + 0.003 * 0.97",
+      "expr": "1.34 * 10.0 * 95 + 0.003 * 0.97",
       "why": "Saturation goes with hemoglobin and P_O2 with the dissolved part."
      }
     ],
@@ -311,7 +311,7 @@
      "from": {
       "fn": "o2content",
       "args": [
-       9,
+       10,
        0.97,
        95
       ]
@@ -336,7 +336,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "Viv has more oxygen in her blood than Ulf, 13.1 against 12.0 mL/dL. Why are her tissues in greater danger?",
+   "q": "Viv has more oxygen in her blood than Ulf, 14.4 against 13.3 mL/dL. Why are her tissues in greater danger?",
    "stimulus": "oxygen-transport-s2",
    "options": [
     "Her P<sub>O2</sub> is lower, so less oxygen dissolves in plasma",
@@ -376,7 +376,7 @@
     "correct": "P<sub>O2</sub>, saturation and content are three different things. A disease can hit one and spare the others.",
     "options": [
      "Right: it gives a share and not an amount, and it takes carbon monoxide hemoglobin for oxygen hemoglobin.",
-     "Their contents are 19.8, 12.0 and 13.1 mL/dL.",
+     "Their contents are 21.1, 13.3 and 14.4 mL/dL.",
      "His saturation is 97%. He is short of hemoglobin, not of saturation.",
      "It measures color, which follows saturation."
     ]
