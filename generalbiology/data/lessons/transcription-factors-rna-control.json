@@ -1,0 +1,72 @@
+{
+ "topic": "transcription-factors-rna-control",
+ "hook": "In 1990 plant scientists wanted a petunia of a deeper purple, so they gave it an extra copy of a color gene. Many of the new flowers came out white. The extra gene had silenced itself and the plant’s own copy too. It took eight more years, and a tiny worm, to find out why.",
+ "prereq": [
+  {
+   "q": "What does a transcription factor do?",
+   "options": [
+    "It attaches to DNA and helps to control transcription",
+    "It joins amino acids in the ribosome",
+    "It cuts introns out of pre-mRNA"
+   ],
+   "correct": 0,
+   "why": "Some sit at the promoter, and others sit far away.",
+   "review": "transcription-basics"
+  },
+  {
+   "q": "What happens to genes in tightly packed chromatin?",
+   "options": [
+    "They are mostly silent",
+    "They are copied faster",
+    "They are lost"
+   ],
+   "correct": 0,
+   "why": "RNA polymerase cannot easily reach them.",
+   "review": "chromatin-epigenetics"
+  }
+ ],
+ "figure": {
+  "figure": "transcription-factors-rna-control-enhancer",
+  "caption": "Green: enhancer and activators. Gold: promoter."
+ },
+ "chain": [
+  {
+   "cause": "Activators attach to an enhancer",
+   "effect": "the DNA bends, and they reach the promoter through the mediator"
+  },
+  {
+   "cause": "RNA polymerase starts more often",
+   "effect": "the cell has more mRNA of this gene"
+  },
+  {
+   "cause": "A small RNA pairs with the mRNA",
+   "effect": "the mRNA is cut, or it is not translated"
+  },
+  {
+   "cause": "A protein is tagged with ubiquitin",
+   "effect": "the proteasome breaks it down, and its effect ends"
+  }
+ ],
+ "ideas": [
+  "<b>Enhancer</b> = DNA. <b>Activator</b> = protein that sits on it.",
+  "A gene is on when the cell has the right <b>combination</b> of factors.",
+  "Genes with the same enhancer elements are switched on together, even on different chromosomes.",
+  "<b>miRNA</b>: from the cell’s own genes. <b>siRNA</b>: cut from long double-stranded RNA. Both act on mRNA.",
+  "Amount left = 100% halved once for each half-life."
+ ],
+ "misconception": {
+  "wrong": "Small RNAs switch off the gene in the DNA.",
+  "right": "Most of them act on the mRNA. The gene goes on being copied, but its message is cut or blocked."
+ },
+ "check": [
+  "gbi-transcription-factors-rna-control-1",
+  "gbi-transcription-factors-rna-control-2",
+  "gbi-transcription-factors-rna-control-3",
+  "gbi-transcription-factors-rna-control-5",
+  "gbi-transcription-factors-rna-control-7",
+  "gbi-transcription-factors-rna-control-8",
+  "gbi-transcription-factors-rna-control-13",
+  "gbi-transcription-factors-rna-control-16"
+ ],
+ "summary": "Eukaryotes control genes at each step. Activators on enhancers, which may lie far away, work through mediator proteins to raise transcription, and the combination of factors in a cell decides which genes are on. After transcription, small RNAs can cut or block an mRNA. After translation, proteins tagged with ubiquitin are broken down by the proteasome."
+}

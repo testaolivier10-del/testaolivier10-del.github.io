@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "transcription-factors-rna-control-s1": {
+   "kind": "quantitative",
+   "title": "Three genes, three kinds of cells",
+   "text": "Each gene of a moth needs two activators at its enhancer. The table shows which activators each kind of cell contains. All cells have the same genes and the same RNA polymerase.",
+   "invented": true,
+   "table": {
+    "caption": "Enhancers and activators (invented data for practice)",
+    "cols": [
+     "",
+     "Contents"
+    ],
+    "rows": [
+     [
+      "Enhancer of the silk gene",
+      "places for activators 1 and 2"
+     ],
+     [
+      "Enhancer of the wing color gene",
+      "places for activators 2 and 3"
+     ],
+     [
+      "Enhancer of the scent gene",
+      "places for activators 1 and 4"
+     ],
+     [
+      "Cell type P",
+      "activators 1, 2 and 5"
+     ],
+     [
+      "Cell type Q",
+      "activators 2, 3 and 4"
+     ],
+     [
+      "Cell type R",
+      "activators 1, 4 and 5"
+     ]
+    ]
+   }
+  },
+  "transcription-factors-rna-control-s2": {
+   "kind": "quantitative",
+   "title": "Silencing one gene of a beetle",
+   "text": "A lab wants to know what a gene in a leaf beetle does. It injects different RNAs into adult beetles and measures the mRNA of the gene three days later. The plan follows a famous study of roundworms (Fire and others, 1998).",
+   "invented": true,
+   "table": {
+    "caption": "mRNA left after three days (invented data for practice)",
+    "cols": [
+     "What was injected",
+     "mRNA of the gene (percent)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "100"
+     ],
+     [
+      "RNA with the same bases as the mRNA",
+      "96"
+     ],
+     [
+      "RNA that pairs with the mRNA",
+      "74"
+     ],
+     [
+      "Both, joined as double-stranded RNA",
+      "6"
+     ],
+     [
+      "Double-stranded RNA of a jellyfish gene",
+      "99"
+     ]
+    ]
+   }
+  },
+  "transcription-factors-rna-control-s3": {
+   "kind": "quantitative",
+   "title": "How long do proteins last?",
+   "text": "A lab stops translation in cells and follows three proteins. In a second test it also blocks the proteasome.",
+   "invented": true,
+   "table": {
+    "caption": "Lifetimes of three proteins (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Time for half to break down",
+     "After 2 hours, with the proteasome blocked"
+    ],
+    "rows": [
+     [
+      "Cell cycle protein",
+      "30 minutes",
+      "95% left"
+     ],
+     [
+      "Enzyme of glycolysis",
+      "40 hours",
+      "98% left"
+     ],
+     [
+      "Transcription factor",
+      "20 minutes",
+      "93% left"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-transcription-factors-rna-control-1",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an enhancer?",
+   "options": [
+    "A protein that joins RNA polymerase at the promoter",
+    "A small RNA that attaches to an mRNA and blocks it",
+    "A signal at the end of a gene that stops the copying",
+    "A stretch of DNA where activators attach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Keep DNA and proteins apart: enhancers and promoters are DNA, and activators and other transcription factors are proteins.",
+    "options": [
+     "Proteins attach to an enhancer. The enhancer itself is DNA.",
+     "That is a microRNA.",
+     "That would be a terminator.",
+     "Right: from there they raise the transcription of a gene, often from far away."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-2",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cell type is the silk gland?",
+   "stimulus": "transcription-factors-rna-control-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "P and Q together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take the gene’s list and look for a cell that has everything on it.",
+    "options": [
+     "Right: it has both activators 1 and 2, which the silk gene needs.",
+     "It has activator 2 but lacks activator 1.",
+     "It has activator 1 but lacks activator 2.",
+     "Q lacks activator 1, so its silk gene is off."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-3",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell of type Q is made to produce activator 1 as well. Which of the three genes will it now use?",
+   "stimulus": "transcription-factors-rna-control-s1",
+   "options": [
+    "Wing color, as before",
+    "Silk and wing color",
+    "Silk, wing color and scent",
+    "Silk and scent, and wing color goes off"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One new activator can turn on several genes at once. This is how a small number of proteins can change what a cell is.",
+    "options": [
+     "It now also has the pair 1 and 2 and the pair 1 and 4.",
+     "It has activator 4 too, so the scent gene is on as well.",
+     "Right: with 1, 2, 3 and 4 all three pairs are complete.",
+     "Activators 2 and 3 are still there, so the color gene stays on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-4",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that a gene is controlled by exactly 3 different kinds of activators, chosen from 10 kinds. The order does not matter. Write the setup for the number of different combinations. Then give the number.",
+   "stimulus": "transcription-factors-rna-control-s1",
+   "why": {
+    "correct": "There are 10 × 9 × 8 = 720 ordered choices. Each set of 3 was counted 3 × 2 × 1 = 6 times: 720 ÷ 6 = 120."
+   },
+   "setup": {
+    "answer": "(10 * 9 * 8) / (3 * 2 * 1)",
+    "mistakes": [
+     {
+      "expr": "10 * 9 * 8",
+      "why": "This counts each set of three 6 times, once for each order."
+     },
+     {
+      "expr": "10 * 3 / 1",
+      "why": "Count the choices for each place, 10, 9 and 8, and divide by the number of orders."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "choose",
+      "args": [
+       10,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-5",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why was RNA of a jellyfish gene injected?",
+   "stimulus": "transcription-factors-rna-control-s2",
+   "options": [
+    "To see whether beetles can use a jellyfish gene",
+    "To see whether any double-stranded RNA has the effect",
+    "To see whether injection with a needle harms the beetle",
+    "To see whether the beetle gene is found in a jellyfish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good control keeps the kind of molecule the same and changes the one thing that should matter, here the sequence.",
+    "options": [
+     "RNA was injected, not a gene, and it was not tested for a protein.",
+     "Right: it has no match in the beetle and it does nothing. So the effect depends on the order of bases.",
+     "Water serves as the control for that.",
+     "That would be answered by comparing DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-6",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare double-stranded RNA with the best single strand. How many times more mRNA is left with the single strand?",
+   "stimulus": "transcription-factors-rna-control-s2",
+   "why": {
+    "correct": "74 ÷ 6 = 12.3 times more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      74,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "That is the difference in percent points. Divide to get “how many times”."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        6
+       ]
+      },
+      "why": "The best single strand is the one that leaves the least mRNA, 74%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-7",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The beetle gene itself is unchanged. How does the double-stranded RNA lower its mRNA?",
+   "stimulus": "transcription-factors-rna-control-s2",
+   "options": [
+    "It attaches to the enhancer and keeps activators away",
+    "It is translated into a protein that breaks down RNA",
+    "It pairs with the two DNA strands and cuts the gene",
+    "Short pieces of it lead a protein to the mRNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is RNA interference. Cells probably use it against viruses, many of which have double-stranded RNA at some stage.",
+    "options": [
+     "It matches the mRNA, and the matching mRNA is what disappears.",
+     "RNA that is double-stranded is not translated.",
+     "The question says that the gene is unchanged.",
+     "Right: one strand of each piece stays with the protein and pairs with the mRNA, which is then cut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-8",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The treated beetles stop eating. What is the best next step before saying that the gene is needed for eating?",
+   "stimulus": "transcription-factors-rna-control-s2",
+   "options": [
+    "Silence it with RNA from another part of it",
+    "Repeat the test and leave out the beetles with water",
+    "Inject much more of the RNA into the same beetles",
+    "Test whether the gene is found in the jellyfish too"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Removing something and watching what fails is a strong test, if you make sure that you removed only that.",
+    "options": [
+     "Right: if a second RNA has the same effect, it is unlikely that the first one hit some other gene by mistake.",
+     "Without controls you could not tell what the injection does.",
+     "A higher dose makes side effects more likely and does not rule them out.",
+     "That does not tell what the gene does in beetles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-9",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the cell cycle protein is left after 2 hours if the proteasome works?",
+   "stimulus": "transcription-factors-rna-control-s3",
+   "why": {
+    "correct": "2 hours are 4 halvings: 100 → 50 → 25 → 12.5 → 6.25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          120,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is after two halvings, or one hour."
+     },
+     {
+      "value": 95,
+      "why": "That is the value with the proteasome blocked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-10",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And what percent of the transcription factor is left after 2 hours?",
+   "stimulus": "transcription-factors-rna-control-s3",
+   "why": {
+    "correct": "2 hours are 120 ÷ 20 = 6 halvings: 100 ÷ 64 = 1.6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          120,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        6
+       ]
+      },
+      "why": "Six halvings mean dividing by 2 six times, which is 64."
+     },
+     {
+      "value": 6.25,
+      "why": "That is four halvings. In 120 minutes there are six halvings of 20 minutes each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-11",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is it useful that control proteins have short lives and enzymes of glycolysis have long ones?",
+   "stimulus": "transcription-factors-rna-control-s3",
+   "options": [
+    "Control proteins are poisonous, so they have to go",
+    "Control proteins are larger, so they break more easily",
+    "Signals can end quickly, and steady work goes on",
+    "Enzymes of glycolysis are not made from genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Making and breaking all the time costs energy. The gain is speed: the amount can change fast in both directions.",
+    "options": [
+     "They do harm mainly when they are there at the wrong time.",
+     "Size is not given here and does not set the lifetime.",
+     "Right: when a cell stops making a short-lived protein, it is gone within hours.",
+     "They are proteins and come from genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-12",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enhancer lies 60,000 bases from the promoter of its gene. How can it have an effect?",
+   "options": [
+    "Its bases are copied into the mRNA and guide the ribosome",
+    "The DNA between them bends, so that they come close",
+    "The activator moves along the DNA and pushes RNA polymerase",
+    "The enhancer moves to the promoter when it is needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Because the DNA is bent, an enhancer can lie before the gene, after it, or inside an intron.",
+    "options": [
+     "It lies outside the copied stretch or within an intron, and it works on transcription.",
+     "Right: activators at the enhancer touch mediator proteins at the promoter.",
+     "Activators stay at their place, and the DNA forms a loop.",
+     "The order of the DNA does not change."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-13",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One microRNA lowers the output of about 200 genes. What do these genes have in common?",
+   "options": [
+    "Their mRNAs have a short stretch that pairs with it",
+    "Their promoters have a place where it attaches",
+    "Their proteins have a shape that fits the microRNA",
+    "Their introns are cut out by the same spliceosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The place is usually in the untranslated part after the stop codon. With a partial match translation is blocked and the mRNA wears down sooner.",
+    "options": [
+     "Right: about 7 matching bases are enough in animals, so many mRNAs fit.",
+     "Most microRNAs act on mRNA in the cytoplasm, not on promoters.",
+     "It pairs with bases of RNA, not with proteins.",
+     "That holds for nearly all genes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-14",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put each control in its place.",
+   "why": {
+    "correct": "Control can happen at each step from gene to protein. The start of transcription is the most common one."
+   },
+   "specific": {
+    "frame": "Closing the chromatin acts before ___. MicroRNAs act on ___. Ubiquitin marks ___ for breakdown.",
+    "slots": {
+     "a": {
+      "label": "Before",
+      "options": [
+       "transcription",
+       "replication",
+       "translation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Closed chromatin is still copied once in each cell cycle.",
+       "2": "It does act before translation too, but its direct effect is on transcription."
+      }
+     },
+     "b": {
+      "label": "Target of microRNA",
+      "options": [
+       "mRNA",
+       "DNA",
+       "lipids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They pair with mRNA in the cytoplasm.",
+       "2": "Bases pair with bases, and lipids have none."
+      }
+     },
+     "c": {
+      "label": "Target of ubiquitin",
+      "options": [
+       "proteins",
+       "ribosomes on the ER",
+       "introns"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ubiquitin is attached to single proteins that are to be broken down.",
+       "2": "Introns are RNA and are cut out by the spliceosome."
+      }
+     }
+    },
+    "model": "Closing the chromatin acts before transcription. MicroRNAs act on mRNA. Ubiquitin marks proteins for breakdown."
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-15",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the control of genes in eukaryotes differ from that in bacteria? Select all that apply.",
+   "options": [
+    "Eukaryotes control genes, and bacteria leave theirs switched on",
+    "Genes that work together are usually spread over chromosomes",
+    "Eukaryotes have repressors, and bacteria work without them",
+    "Control elements can be very far from the gene"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Bacteria put related genes in one operon. Eukaryotes give related genes the same address.",
+    "options": [
+     "Not right: operons are switched on and off.",
+     "Right: they are switched on together because they share the same kinds of enhancers.",
+     "Not right: the lac repressor is one in bacteria.",
+     "Right: in bacteria they are mostly close to the promoter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-transcription-factors-rna-control-16",
+   "unit": "gene-regulation",
+   "topic": "transcription-factors-rna-control",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A steroid hormone enters a liver cell and attaches to its receptor. The pair goes to the nucleus and attaches to enhancers. Which prediction fits? Select all that apply.",
+   "options": [
+    "One gene near one promoter is switched on",
+    "The same genes are switched on in each cell of the body",
+    "A set of genes on several chromosomes is switched on",
+    "The genes are switched on for good, even without hormone"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The receptor is a transcription factor that is activated by the hormone (from Cell signals and receptors).",
+    "options": [
+     "Not right: the same kind of enhancer sits near many genes.",
+     "Not right: some cells lack the receptor, and in others the genes are packed away or need other activators.",
+     "Right: all genes with an enhancer for this receptor can respond together.",
+     "Not right: when the hormone is gone, the receptor lets go."
+    ]
+   }
+  }
+ ]
+}
