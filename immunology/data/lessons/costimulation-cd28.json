@@ -1,0 +1,76 @@
+{
+ "topic": "costimulation-cd28",
+ "hook": "Inject a mouse with a pure foreign protein and its T cells hardly stir. Add dead bacteria to the same protein and they respond in force. In 1989 Charles Janeway called this trick his field's \"dirty little secret\". What the bacteria add is a second signal.",
+ "prereq": [
+  {
+   "q": "What changes on a dendritic cell that has sensed a microbe?",
+   "options": [
+    "It shows more MHC and moves to the lymph node",
+    "It loses its MHC and stays in the tissue",
+    "It starts to join receptor genes"
+   ],
+   "correct": 0,
+   "why": "That is maturation.",
+   "review": "dendritic-cells-cross-presentation"
+  },
+  {
+   "q": "What does the T cell receptor signal lead to?",
+   "options": [
+    "Calcium, NFAT and other gene switches",
+    "Release of antibody",
+    "A new alpha chain"
+   ],
+   "correct": 0,
+   "why": "It is the first signal.",
+   "review": "t-cell-receptor-signaling"
+  }
+ ],
+ "figure": {
+  "figure": "costimulation-cd28-three-meetings",
+  "caption": "The same T cell meets three kinds of cell."
+ },
+ "chain": [
+  {
+   "cause": "A dendritic cell senses a microbe",
+   "effect": "it raises CD80 and CD86 along with MHC"
+  },
+  {
+   "cause": "A naive T cell finds its peptide",
+   "effect": "its receptor gives signal 1"
+  },
+  {
+   "cause": "CD28 grips CD80 or CD86 in the same contact",
+   "effect": "signal 2: much more IL-2, survival and growth"
+  },
+  {
+   "cause": "Cytokines arrive as signal 3",
+   "effect": "the T cell becomes a certain kind of effector"
+  },
+  {
+   "cause": "Signal 1 comes without signal 2",
+   "effect": "the T cell is silenced"
+  }
+ ],
+ "ideas": [
+  "Signal 1: peptide and MHC. Signal 2: CD28 with CD80 or CD86. Signal 3: cytokines.",
+  "Both first signals must come from the same cell.",
+  "CD80 and CD86 mean \"danger was sensed here\".",
+  "Naive cells need signal 2. Effector cells mostly do not.",
+  "Signal 1 alone is worse than nothing for the T cell."
+ ],
+ "misconception": {
+  "wrong": "Signal 2 tells the T cell which antigen it has found.",
+  "right": "CD80 and CD86 are the same for each antigen. They say that the peptide was found together with danger. The peptide itself is signal 1."
+ },
+ "check": [
+  "imm-costimulation-cd28-1",
+  "imm-costimulation-cd28-2",
+  "imm-costimulation-cd28-3",
+  "imm-costimulation-cd28-5",
+  "imm-costimulation-cd28-6",
+  "imm-costimulation-cd28-8",
+  "imm-costimulation-cd28-9",
+  "imm-costimulation-cd28-15"
+ ],
+ "summary": "A naive T cell needs two signals from the same cell: its peptide on MHC, and CD80 or CD86 read by CD28. Dendritic cells raise CD80 and CD86 when they sense a microbe, so the second signal means danger. It multiplies IL-2 and helps the cell survive. Cytokines act as a third signal and set the type of response. A peptide without costimulation silences the T cell. Effector cells no longer need the second signal."
+}
