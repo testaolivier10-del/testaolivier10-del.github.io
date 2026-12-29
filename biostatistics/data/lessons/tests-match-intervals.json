@@ -1,0 +1,71 @@
+{
+ "topic": "tests-match-intervals",
+ "hook": "One paper says \"p = 0.03\". Another says \"95% confidence interval 0.4 to 5.6\". They may be telling you the same thing, and one of them is telling you more.",
+ "prereq": [
+  {
+   "q": "What is the null value for a risk ratio?",
+   "options": [
+    "1",
+    "0",
+    "0.05"
+   ],
+   "correct": 0,
+   "why": "Equal risks divide to 1.",
+   "review": "null-alternative"
+  },
+  {
+   "q": "What does a 95% confidence level describe?",
+   "options": [
+    "How often the method captures the true value",
+    "The chance that the null hypothesis is wrong",
+    "The share of the data inside the interval"
+   ],
+   "correct": 0,
+   "why": "In the long run, 95% of such intervals contain the parameter.",
+   "review": "confidence-interval-meaning"
+  }
+ ],
+ "figure": {
+  "figure": "tests-intervals-p-curve",
+  "caption": "Mean 41.3 minutes, standard error 1.5. Where the curve drops below 0.05, the interval ends."
+ },
+ "chain": [
+  {
+   "cause": "You test one null value",
+   "effect": "you learn whether it fits the data"
+  },
+  {
+   "cause": "You test every possible null value",
+   "effect": "they split into those that fit and those that do not"
+  },
+  {
+   "cause": "You collect the ones that a test at 0.05 does not reject",
+   "effect": "you have the 95% confidence interval"
+  },
+  {
+   "cause": "The null value of your study lies outside",
+   "effect": "the test rejects it"
+  }
+ ],
+ "ideas": [
+  "Outside the 95% interval: p is below 0.05. Inside: p is above 0.05.",
+  "The null value is 0 for a difference and 1 for a ratio.",
+  "The levels add up to 1: 95% goes with α = 0.05, and 99% with 0.01.",
+  "To compare two groups, use the interval for the difference, not the overlap of two intervals."
+ ],
+ "misconception": {
+  "wrong": "Two 95% intervals overlap, so the groups do not differ significantly.",
+  "right": "Look at one interval, the one for the difference. If it leaves out 0, the difference is significant."
+ },
+ "check": [
+  "bst-tests-match-intervals-1",
+  "bst-tests-match-intervals-2",
+  "bst-tests-match-intervals-3",
+  "bst-tests-match-intervals-4",
+  "bst-tests-match-intervals-10",
+  "bst-tests-match-intervals-11",
+  "bst-tests-match-intervals-15",
+  "bst-tests-match-intervals-18"
+ ],
+ "summary": "A two-sided test at level α and a confidence interval at level 1 − α carry the same decision. The interval holds every null value that the test would not reject. So you can read a test off an interval, and you also see how large the effect could be. Check 0 for differences and 1 for ratios."
+}

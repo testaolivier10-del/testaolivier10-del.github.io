@@ -1,0 +1,796 @@
+{
+ "stimuli": {
+  "tests-match-intervals-s1": {
+   "kind": "quantitative",
+   "title": "Four plans to prevent a rash",
+   "text": "Four large trials each compare a new plan with usual care. The outcome is a rash within a year. A risk ratio below 1 means fewer rashes with the new plan. The matching tests are two-sided.",
+   "invented": true,
+   "table": {
+    "caption": "Risk of a rash, new plan against usual care (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Risk ratio",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "Cream",
+      "0.82",
+      "0.70 to 0.96"
+     ],
+     [
+      "Diet",
+      "0.60",
+      "0.31 to 1.16"
+     ],
+     [
+      "Lamp",
+      "1.04",
+      "0.98 to 1.10"
+     ],
+     [
+      "Gloves",
+      "0.98",
+      "0.965 to 0.995"
+     ]
+    ]
+   }
+  },
+  "tests-match-intervals-s2": {
+   "kind": "quantitative",
+   "title": "How large are the sea urchins?",
+   "text": "A random sample of 100 sea urchins from a bay has a mean width of 52.4 mm. The standard deviation is known from long records: 8 mm. Four old sources each claim a different mean for the bay.",
+   "invented": true,
+   "table": {
+    "caption": "Claims about the mean width (invented data for practice)",
+    "cols": [
+     "Source",
+     "Claimed mean (mm)"
+    ],
+    "rows": [
+     [
+      "Harbor log",
+      "50.0"
+     ],
+     [
+      "Field guide",
+      "51.0"
+     ],
+     [
+      "Fishing report",
+      "53.5"
+     ],
+     [
+      "Museum label",
+      "54.5"
+     ]
+    ]
+   }
+  },
+  "tests-match-intervals-s3": {
+   "kind": "quantitative",
+   "title": "Nectar in sun and shade",
+   "text": "A student measures nectar in flowers from two separate groups of plants. The last row is for the difference between the two means.",
+   "invented": true,
+   "table": {
+    "caption": "Nectar per flower (invented data for practice)",
+    "cols": [
+     "",
+     "Mean (µL)",
+     "Standard error",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "Shade",
+      "21.0",
+      "0.90",
+      "19.2 to 22.8"
+     ],
+     [
+      "Sun",
+      "24.0",
+      "1.00",
+      "22.0 to 26.0"
+     ],
+     [
+      "Sun minus shade",
+      "3.0",
+      "1.35",
+      "0.4 to 5.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-tests-match-intervals-1",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A 95% confidence interval for a mean leaves out the null value. What does the matching two-sided test at α = 0.05 do?",
+   "options": [
+    "It rejects the null hypothesis",
+    "It fails to reject the null hypothesis",
+    "It accepts the value in the middle of the interval",
+    "It depends on the p-value, which is not given here"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Outside the 95% interval means p below 0.05.",
+    "options": [
+     "Right: values outside the interval are the ones that the test rejects.",
+     "That happens when the null value lies inside the interval.",
+     "A test does not accept a value as true.",
+     "The interval already tells you that p is below 0.05."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-2",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which plans is the p-value below 0.05? Select all that apply.",
+   "stimulus": "tests-match-intervals-s1",
+   "options": [
+    "Cream",
+    "Diet",
+    "Lamp",
+    "Gloves"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The null value of a risk ratio is 1. Check whether 1 lies inside each interval.",
+    "options": [
+     "Right: the interval from 0.70 to 0.96 leaves out 1.",
+     "Its interval contains 1.",
+     "Its interval contains 1.",
+     "Right: the interval from 0.965 to 0.995 leaves out 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-3",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the fairest reading of the Diet trial?",
+   "stimulus": "tests-match-intervals-s1",
+   "options": [
+    "The diet has no effect on the rash",
+    "The diet works better than the cream does",
+    "The diet may help a lot, or not at all",
+    "The diet lowers the risk by exactly 40%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Not significant\" hides the difference between \"no effect\" and \"we cannot tell\". The interval shows it.",
+    "options": [
+     "The interval also contains large benefits, such as a risk ratio of 0.4.",
+     "Its estimate is lower, but the interval is so wide that this is not shown.",
+     "Right: values from 0.31 to 1.16 all fit the data.",
+     "0.60 is an estimate with a wide interval around it."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-4",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the interval for Gloves add to \"the result is significant\"?",
+   "stimulus": "tests-match-intervals-s1",
+   "options": [
+    "It shows that gloves are the best of the four plans",
+    "It shows that the effect is real but small, at most 3.5%",
+    "It shows that the trial was too small to be trusted",
+    "It shows that the p-value was just above the 0.05 level"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test says whether an effect stands out from chance. The interval says how large it could be.",
+    "options": [
+     "The risk hardly changes with gloves.",
+     "Right: a risk ratio of 0.965 is a drop in risk of 3.5%.",
+     "A narrow interval comes from a lot of data.",
+     "1 lies outside the interval, so p is below 0.05."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-5",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "According to its interval, what is the largest drop in risk, in percent, that fits the data for Cream?",
+   "stimulus": "tests-match-intervals-s1",
+   "why": {
+    "correct": "The lower end of the interval is 0.70, a drop of $1 - 0.70 = 0.30$, or 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "A risk ratio of 0.70 means that 70% of the risk is left. The drop is the rest."
+     },
+     {
+      "value": 18,
+      "why": "That is the estimate, from 0.82. The question asks for the far end of the interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-6",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the lower end of the 95% confidence interval for the mean width, in mm.",
+   "stimulus": "tests-match-intervals-s2",
+   "why": {
+    "correct": "The standard error is $\\frac{8}{\\sqrt{100}} = 0.8$ mm. So $52.4 - 1.96 \\times 0.8 = 50.83$ mm. The upper end is 53.97 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      52.4,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52.4,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          8
+         ]
+        }
+       ]
+      },
+      "why": "That uses the standard deviation of single urchins. Use the standard error, 0.8 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-7",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which claims would a two-sided test at α = 0.05 reject? Select all that apply.",
+   "stimulus": "tests-match-intervals-s2",
+   "options": [
+    "Harbor log, 50.0 mm",
+    "Field guide, 51.0 mm",
+    "Fishing report, 53.5 mm",
+    "Museum label, 54.5 mm"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "One interval answers four tests at once.",
+    "options": [
+     "Right: it lies below the interval from 50.83 to 53.97.",
+     "It lies inside the interval.",
+     "It lies inside the interval.",
+     "Right: it lies above the interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-8",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Test the Field guide claim directly. What is the two-sided p-value?",
+   "stimulus": "tests-match-intervals-s2",
+   "why": {
+    "correct": "$z = \\frac{52.4 - 51.0}{0.8} = 1.75$, and two tails give 0.080. That is above 0.05, which agrees with the interval."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          52.4,
+          51
+         ]
+        },
+        0.8
+       ]
+      },
+      "two"
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            52.4,
+            51
+           ]
+          },
+          0.8
+         ]
+        },
+        "greater"
+       ]
+      },
+      "why": "That is one tail. Double it for a two-sided test."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-9",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 99% interval runs from 50.34 to 54.46 mm. Which test does it match?",
+   "stimulus": "tests-match-intervals-s2",
+   "options": [
+    "A two-sided test at α = 0.05",
+    "A two-sided test at α = 0.99",
+    "A one-sided test at α = 0.01",
+    "A two-sided test at α = 0.01"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A higher confidence level gives a wider interval, and so a test that rejects fewer values.",
+    "options": [
+     "That one matches the 95% interval.",
+     "α is what is left over: 1 − 0.99.",
+     "A 99% interval leaves 0.5% on each side, so it matches a two-sided test.",
+     "Right: the confidence level and α add up to 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-10",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The intervals for sun and shade overlap. The student says, \"So the means do not differ significantly.\" What is the best reply?",
+   "stimulus": "tests-match-intervals-s3",
+   "options": [
+    "That is right, since overlapping intervals mean that p is above 0.05",
+    "That is wrong, since the interval for the difference leaves out 0",
+    "That is right, since the two standard errors are nearly the same",
+    "That is wrong, since the sun mean lies well above the shade mean"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare groups with the interval for their difference.",
+    "options": [
+     "Overlap of two separate intervals is not the test. The interval for the difference is.",
+     "Right: from 0.4 to 5.6 is all above 0, so p is below 0.05.",
+     "The size of the standard errors relative to each other does not settle it.",
+     "A higher sample mean alone could be chance."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-11",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the test statistic <i>z</i> for \"no difference between sun and shade\"?",
+   "stimulus": "tests-match-intervals-s3",
+   "why": {
+    "correct": "The null value is 0: $z = \\frac{3.0 - 0}{1.35} = 2.22$. That is beyond 1.96, in line with the interval."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      1.35
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        {
+         "fn": "add",
+         "args": [
+          0.9,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Standard errors of separate groups do not simply add. The table gives 1.35 for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-12",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can two intervals overlap a little while the difference is still significant?",
+   "stimulus": "tests-match-intervals-s3",
+   "options": [
+    "The standard error of the difference is less than the two standard errors added",
+    "The interval for each group is drawn at a lower level of confidence than the one below",
+    "The difference between two means has no scatter, so its interval is narrower",
+    "The student chose the wrong null value, which should be 21.0 and not 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If two 95% intervals do not overlap at all, the difference is significant. If they overlap somewhat, look at the interval for the difference.",
+    "options": [
+     "Right: 1.35 is less than 0.90 + 1.00 = 1.90. Two estimates seldom miss by a lot in opposite directions at once.",
+     "All three are 95% intervals.",
+     "It has scatter from both groups. Its standard error is larger than either one.",
+     "No difference between the means is a difference of 0."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-13",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A one-sided test at α = 0.05 matches a two-sided confidence interval with a different level. What is that level, in percent?",
+   "why": {
+    "correct": "A one-sided test keeps 5% in one tail. An interval with 5% in <i>each</i> tail holds 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "A 95% interval leaves 2.5% in each tail. The one-sided test has 5% in its tail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-14",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Bottles are supposed to hold more than 38.0 mL of a syrup. A sample has a mean of 41.3 mL with a standard error of 1.5 mL. Find the lower 95% confidence bound for the true mean, in mL, using the normal curve.",
+   "why": {
+    "correct": "A bound puts all 5% on one side: $41.3 - 1.645 \\times 1.5 = 38.83$ mL. It lies above 38.0, so a one-sided test at 0.05 rejects 38.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      41.3,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "invNorm",
+         "args": [
+          0.95,
+          0,
+          1
+         ]
+        },
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        41.3,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          1.5
+         ]
+        }
+       ]
+      },
+      "why": "1.96 is for an interval with two ends. For one end, use 1.645."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        41.3,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "invNorm",
+           "args": [
+            0.95,
+            0,
+            1
+           ]
+          },
+          1.5
+         ]
+        }
+       ]
+      },
+      "why": "That is an upper bound. To show \"more than\", you need the lower one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-15",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 95% confidence interval for a mean difference in weight runs from −1.2 to 0.3 kg. Complete the reading.",
+   "why": {
+    "correct": "Null value, place, p-value."
+   },
+   "specific": {
+    "frame": "The null value is ___. It lies ___ the interval, so the p-value is ___.",
+    "slots": {
+     "a": {
+      "label": "Null value",
+      "options": [
+       "0",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1 is the null value for a ratio. This is a difference."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "inside",
+       "outside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0 lies between −1.2 and 0.3."
+      }
+     },
+     "c": {
+      "label": "p-value",
+      "options": [
+       "above 0.05",
+       "below 0.05"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That goes with a null value outside the interval."
+      }
+     }
+    },
+    "model": "The null value is 0. It lies inside the interval, so the p-value is above 0.05."
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-16",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper gives an odds ratio of 1.9 with a 95% interval from 1.0 to 3.6, rounded. What can you say about p?",
+   "options": [
+    "It is far below 0.05, since 1.9 is so far away from 1",
+    "It is far above 0.05, since the interval is wide",
+    "It is close to 0.05, since 1 is at the end of the interval",
+    "It is equal to 0.95, which is the confidence level"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At the edge of a 95% interval, p is 0.05.",
+    "options": [
+     "The interval shows how uncertain the 1.9 is.",
+     "Width alone does not decide. The place of the null value does.",
+     "Right: the null value 1 sits right at the edge.",
+     "The confidence level is not a p-value."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-17",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a sample of 100, 16 people have a trait. The z-test of \"10% have it\" gives p = 0.046, but the usual 95% interval runs from 0.09 to 0.23 and contains 0.10. Why do they disagree?",
+   "options": [
+    "One of the two has to be a mistake in the arithmetic",
+    "The sample is too large for a confidence interval",
+    "The test is one-sided, while the interval here is two-sided",
+    "They use different standard errors for the proportion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For proportions the match is close but not exact, so it can fail near the edge. For a mean, the test and the interval use the same standard error and match exactly.",
+    "options": [
+     "Both are worked out correctly.",
+     "Large samples suit both methods.",
+     "This p-value counts both tails.",
+     "Right: the test uses the null value, 0.10, and the interval uses the sample, 0.16."
+    ]
+   }
+  },
+  {
+   "id": "bst-tests-match-intervals-18",
+   "unit": "hypothesis-tests",
+   "topic": "tests-match-intervals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do many journals ask for confidence intervals and not just p-values?",
+   "options": [
+    "An interval shows the size of the effect and how uncertain it is",
+    "An interval gives the chance that the null hypothesis is really true",
+    "An interval removes the bias that a poor sample brings in",
+    "An interval is significant more often than a p-value is"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The interval holds what the test says and more.",
+    "options": [
+     "Right: from it you can also read off whether p is below 0.05.",
+     "Neither an interval nor a p-value does that.",
+     "Bias from bad sampling stays in both.",
+     "A matching test and interval agree."
+    ]
+   }
+  }
+ ]
+}
