@@ -1,0 +1,753 @@
+{
+ "stimuli": {
+  "type-i-hypersensitivity-s1": {
+   "kind": "quantitative",
+   "title": "Cleaning the cage",
+   "text": "A woman has kept two hamsters for two years. For six months she has been short of breath and itchy about twenty minutes after she cleans the cage, and the next morning her eyes are swollen again. Her blood is tested for IgE against hamster proteins and against three other sources.",
+   "invented": true,
+   "table": {
+    "caption": "Blood IgE and skin test (invented data for practice)",
+    "cols": [
+     "Source",
+     "IgE against it (kU/L)",
+     "Skin swelling at 15 minutes (mm)"
+    ],
+    "rows": [
+     [
+      "hamster urine protein",
+      "42",
+      "11"
+     ],
+     [
+      "cat",
+      "0.1",
+      "0"
+     ],
+     [
+      "grass pollen",
+      "3.6",
+      "4"
+     ],
+     [
+      "salt water (control)",
+      "not done",
+      "0"
+     ]
+    ]
+   }
+  },
+  "type-i-hypersensitivity-s2": {
+   "kind": "quantitative",
+   "title": "Basophils in a tube",
+   "text": "Basophils from one sensitized donor are washed and put into tubes. Each tube gets a different concentration of the allergen. After 30 minutes the lab measures the histamine in the fluid and gives it as a percentage of all the histamine in the cells.",
+   "invented": true,
+   "table": {
+    "caption": "Histamine release at six concentrations (invented data for practice)",
+    "cols": [
+     "Allergen (µg/mL)",
+     "Histamine released (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2"
+     ],
+     [
+      "0.001",
+      "7"
+     ],
+     [
+      "0.01",
+      "24"
+     ],
+     [
+      "0.1",
+      "61"
+     ],
+     [
+      "1",
+      "52"
+     ],
+     [
+      "10",
+      "9"
+     ]
+    ]
+   }
+  },
+  "type-i-hypersensitivity-s3": {
+   "kind": "quantitative",
+   "title": "Two swellings, one spot",
+   "text": "An allergen is placed on the skin of the forearm of a sensitized volunteer. The raised bump and the firm area are measured for a day. A second spot gets salt water.",
+   "invented": true,
+   "table": {
+    "caption": "One skin test followed for two days (invented data for practice)",
+    "cols": [
+     "Time after the prick",
+     "Raised bump (mm)",
+     "Firm area (mm)",
+     "What is felt"
+    ],
+    "rows": [
+     [
+      "15 minutes",
+      "12",
+      "0",
+      "itch"
+     ],
+     [
+      "1 hour",
+      "4",
+      "0",
+      "mild itch"
+     ],
+     [
+      "6 hours",
+      "2",
+      "26",
+      "ache, warmth"
+     ],
+     [
+      "24 hours",
+      "0",
+      "9",
+      "little"
+     ],
+     [
+      "48 hours",
+      "0",
+      "0",
+      "nothing"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-type-i-hypersensitivity-1",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result fits the story best?",
+   "stimulus": "type-i-hypersensitivity-s1",
+   "options": [
+    "The grass pollen: a value above zero shows the cause",
+    "The salt water control, since it gave no swelling",
+    "The hamster protein: high IgE and the largest swelling",
+    "The cat: she has no cat, so the low value proves the allergy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A test result means something only beside the history. Sensitization without symptoms is common.",
+    "options": [
+     "3.6 kU/L is modest, and grass does not explain a reaction at the cage.",
+     "The control shows the skin does not swell from the prick itself.",
+     "Right: it matches the exposure, and the two measures agree.",
+     "A value of 0.1 kU/L is the usual background. It shows no sensitization."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-2",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why did her first two years with the hamsters pass without trouble?",
+   "stimulus": "type-i-hypersensitivity-s1",
+   "options": [
+    "Her mast cells had not yet grown their granules",
+    "Her thymus needed that time to make helper T cells",
+    "The hamsters made no allergen in the first two years",
+    "Those years built IgE and armed her mast cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A first exposure arms. A later one is felt.",
+    "options": [
+     "Mast cells in tissue are full of granules before any allergen arrives.",
+     "Her thymus made T cells long before, in childhood.",
+     "The animals made the same urine proteins throughout.",
+     "Right: sensitization is silent, and it can take months or years."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-3",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is her IgE against hamster protein higher than her IgE against grass pollen?",
+   "stimulus": "type-i-hypersensitivity-s1",
+   "why": {
+    "correct": "$\\frac{42}{3.6} = 11.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      42,
+      3.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 38.4,
+      "why": "That is the difference. A factor is one value divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-4",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She gives the hamsters away, and after a year her IgE against their protein is 9 kU/L. What do you expect if she visits a friend who keeps hamsters?",
+   "stimulus": "type-i-hypersensitivity-s1",
+   "options": [
+    "A reaction once she has visited the friend for two years",
+    "No reaction, as the IgE in her blood has since fallen away",
+    "A reaction on the second day of the visit, not the first",
+    "A reaction, since loaded mast cells remain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Falling IgE in blood is not the same as an empty mast cell.",
+    "options": [
+     "She is already sensitized. A second sensitization is not needed.",
+     "The free IgE in blood is short lived. The IgE on the mast cells is not.",
+     "The immediate part of such a reaction takes minutes.",
+     "Right: IgE sits on mast cells for weeks, and 9 kU/L is still well above background."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-5",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The cells hold 1,400 ng of histamine per million cells. How many nanograms per million cells came out at 0.1 µg/mL of allergen?",
+   "stimulus": "type-i-hypersensitivity-s2",
+   "why": {
+    "correct": "$0.61 \\times 1{,}400 = 854$ ng per million cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1400,
+      0.61
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That is the percentage. Take that share of the 1,400 ng."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1400,
+        0.59
+       ]
+      },
+      "why": "Subtract nothing here. The 2% from the tube without allergen is the background, and the question asks for the measured release."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-6",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does release fall between 1 and 10 µg/mL?",
+   "stimulus": "type-i-hypersensitivity-s2",
+   "options": [
+    "Each IgE holds its own molecule, so few are bridged",
+    "The receptors fall off the cell above 1 µg/mL",
+    "The histamine is destroyed by the allergen",
+    "The allergen poisons the basophils at the highest concentrations"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Picture rungs of a ladder: two hands per rung. Give every hand its own rung and nothing is joined.",
+    "options": [
+     "Right: this is high-dose inhibition. Cross-linking needs one allergen bridging two IgE molecules.",
+     "Nothing removes the receptors in half an hour, and the cells still hold their granules.",
+     "Allergens are proteins of pollen, mites and animals. They do not break down histamine.",
+     "Then the cells would also fail to respond to other triggers, and the histamine would still leak out."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-7",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The test is repeated with Fab fragments of the allergen-specific IgE added first, in large excess. What do you expect at 0.1 µg/mL?",
+   "stimulus": "type-i-hypersensitivity-s2",
+   "options": [
+    "Less release: the fragments cover the allergen",
+    "No change until the fragments are washed out",
+    "More release, since there is now more IgE in the tube",
+    "The same release, since a Fab piece does not bind its antigen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how a blocking antibody works, and part of why allergen shots help.",
+    "options": [
+     "Right: a covered allergen is unable to bridge two IgE molecules on the cell.",
+     "Blocking happens at once, while the allergen is still in the fluid.",
+     "These fragments are free in the fluid. They cannot sit on a receptor and they have no stem.",
+     "The Fab piece is the part that binds, as you saw in Antibody structure."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-8",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A protein with a single copy of one epitope is used as the allergen instead. What follows?",
+   "stimulus": "type-i-hypersensitivity-s2",
+   "options": [
+    "Stronger release, because each molecule binds cleanly",
+    "Release at the lower concentrations alone",
+    "Almost no release at any concentration",
+    "Release that starts after several hours"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most real allergens are proteins with several epitopes, so one molecule can bridge.",
+    "options": [
+     "A clean single bond gives no signal. The signal comes from receptors pulled together.",
+     "The problem is not the amount. One binding site forms no bridge at any amount.",
+     "Right: one epitope per molecule cannot bridge two IgE molecules of the same specificity.",
+     "The granules are ready. Nothing would begin later either."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-9",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the bump at 15 minutes?",
+   "stimulus": "type-i-hypersensitivity-s3",
+   "options": [
+    "Granule contents make small vessels leak",
+    "Dead skin cells piling up at the prick",
+    "Eosinophils arriving from the blood",
+    "New antibody made in the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Everything the first minutes need was already in the granules.",
+    "options": [
+     "Right: fluid enters the tissue within minutes, and nerve endings give the itch.",
+     "A prick that small does not kill enough cells to raise a bump.",
+     "Leaving the blood and crawling in takes hours, not minutes.",
+     "Making and releasing antibody takes days."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-10",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the firm area at 6 hours?",
+   "stimulus": "type-i-hypersensitivity-s3",
+   "options": [
+    "Scar tissue left in the skin by the needle prick",
+    "The same leaked fluid, now thicker and slower to drain",
+    "A second mast cell release set off by the first one",
+    "A late-phase reaction from cells called in earlier"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Granule contents act in minutes. The cytokines released with them act over hours.",
+    "options": [
+     "A prick leaves no scar, and nothing hardens at the control spot.",
+     "Leaked fluid drains away over an hour or two. It does not harden.",
+     "The late swelling is from arriving cells, and it needs no new allergen or new release.",
+     "Right: eosinophils, neutrophils and helper T cells arrive and keep the tissue inflamed."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-11",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between 15 minutes and 6 hours, by what percentage did the raised bump shrink?",
+   "stimulus": "type-i-hypersensitivity-s3",
+   "why": {
+    "correct": "It fell from 12 mm to 2 mm, a fall of 10 mm: $\\frac{10}{12} = 83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        12
+       ]
+      },
+      "why": "That is what is left, not the fall."
+     },
+     {
+      "value": 10,
+      "why": "That is the fall in millimeters. The question asks for a percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-12",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The volunteer takes an antihistamine two hours before the test. What is the most likely result?",
+   "stimulus": "type-i-hypersensitivity-s3",
+   "options": [
+    "No reaction at either time, since histamine does the damage",
+    "A larger bump than usual, and no itch with it",
+    "A bump of the usual size, with no firm area later",
+    "A smaller bump, with the 6 hour swelling as before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Useful for sneezing and itch, weak against a late reaction. Asthma drugs work in other ways.",
+    "options": [
+     "Histamine is one of many mediators, and the late phase is built by cells.",
+     "Blocking the receptor does nothing to make the bump larger.",
+     "The bump is the part histamine makes most of.",
+     "Right: the drug blocks the histamine receptor, and little else of the late phase."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-13",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which receptor holds IgE on a mast cell before any allergen arrives?",
+   "options": [
+    "FcγRIII, which natural killer cells use",
+    "CR1, the complement receptor",
+    "FcεRI, which binds the IgE stem very tightly",
+    "The B cell receptor, which the mast cell has borrowed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From Neutralization, opsonization, ADCC and Fc receptors: the class decides which receptor fits.",
+    "options": [
+     "That one holds IgG and serves killing of coated cells.",
+     "CR1 holds C3b on a target, not an antibody stem.",
+     "Right: its dissociation constant is about 0.1 nM, so the IgE stays for weeks.",
+     "A mast cell makes no antigen receptor of its own."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-14",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does free IgE in blood not set mast cells off all the time?",
+   "options": [
+    "Mast cells sit inside vessels, away from blood IgE",
+    "Blood IgE is a different class from the IgE on cells",
+    "The receptor takes up IgE after an antigen is bound to it",
+    "One bound IgE sends no signal; receptors must be bridged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Arming and triggering are two steps.",
+    "options": [
+     "Mast cells sit in tissue, next to small vessels, and get their IgE from blood.",
+     "There is one IgE class. The same molecules are in both places.",
+     "The receptor loads empty IgE, and that is how the cell is armed.",
+     "Right: the signal needs at least two receptors brought close by one antigen."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-15",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are stored in the granules of a resting mast cell, ready to go? Select all that apply.",
+   "options": [
+    "Tryptase",
+    "IL-5",
+    "Leukotrienes",
+    "Histamine"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ready-made first, newly made lipids right behind, cytokines hours later.",
+    "options": [
+     "It is stored in the same granules and is released with the histamine.",
+     "It has to be transcribed and translated first, so it works on the late phase.",
+     "They are cut from a membrane lipid on demand, within minutes, and are not stored.",
+     "It is ready-made and leaves as the granules open."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-16",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient had a severe reaction an hour ago. Which blood result would be evidence that mast cells degranulated? Select all that apply.",
+   "options": [
+    "A fall in total IgE",
+    "A rise in tryptase",
+    "A rise in the number of basophils",
+    "A rise in IgG against the allergen"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A marker from inside the granule is the direct evidence.",
+    "options": [
+     "Release of granules does not consume the IgE on the cell surface.",
+     "Tryptase is stored in mast cell granules and appears in blood soon after a large release.",
+     "Basophil numbers do not jump within an hour of a reaction.",
+     "That would take days, and it says nothing about granules."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-17",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Free IgE in blood has a half-life of about 2 days. If her liver and plasma cells stopped making it, after how many days would one eighth be left?",
+   "why": {
+    "correct": "One eighth is three halvings: $3 \\times 2 = 6$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "timeToLevel",
+     "args": [
+      1,
+      0.125,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "d",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is one halving, which leaves one half."
+     },
+     {
+      "value": 16,
+      "why": "You multiplied 8 by 2. Count halvings instead: 1/2, 1/4, 1/8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-18",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which features are typical of the proteins that often become allergens? Select all that apply.",
+   "options": [
+    "They are large and insoluble, so they stay in place",
+    "They reach the body in tiny amounts at a moist lining",
+    "They are toxic to cells at the doses breathed in",
+    "Many of them cut other proteins, which damages the lining",
+    "They are soluble and survive drying in dust or pollen"
+   ],
+   "correct": [
+    1,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Nothing marks a protein as an allergen by itself. The dose, the route and the person all take part.",
+    "options": [
+     "Large insoluble material is swallowed by phagocytes instead.",
+     "A small dose at a mucosa favors IgE over other classes.",
+     "Allergens are harmless at these doses. The damage comes from the response.",
+     "Protease activity helps start the alarm that leads to a type 2 response.",
+     "The protein must still be intact when it lands on a lining."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-19",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the four kinds of hypersensitivity by what does the damage.",
+   "why": {
+    "correct": "The four types answer one question: what does the damage?"
+   },
+   "specific": {
+    "frame": "IgE on mast cells is ___. Antibody bound to the surface of a cell is ___. Antibody with soluble antigen in the blood is ___. T cells alone are ___.",
+    "slots": {
+     "a": {
+      "label": "Minutes",
+      "options": [
+       "type I",
+       "type IV"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type IV needs no antibody at all."
+      }
+     },
+     "b": {
+      "label": "On a cell",
+      "options": [
+       "type II",
+       "type III"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In type III the antigen is dissolved, not part of a cell."
+      }
+     },
+     "c": {
+      "label": "Soluble antigen",
+      "options": [
+       "type III",
+       "type I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type I works through IgE, whatever the antigen."
+      }
+     },
+     "d": {
+      "label": "No antibody",
+      "options": [
+       "type IV",
+       "type II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type II is an antibody on a cell surface."
+      }
+     }
+    },
+    "model": "Type I, type II, type III, type IV."
+   }
+  },
+  {
+   "id": "imm-type-i-hypersensitivity-20",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-i-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student says that a person with atopy is allergic to everything. What is wrong?",
+   "options": [
+    "Atopy is a readiness to make IgE, with specific targets",
+    "Atopy means that the mast cells release without any antigen",
+    "Atopy has nothing to do with IgE",
+    "Nothing is wrong, because the word covers reactions to most proteins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Atopy is about how readily IgE is made, not about how many targets there are.",
+    "options": [
+     "Right: it raises the chance of eczema, hay fever and asthma, but the targets stay specific.",
+     "That happens in other conditions, not in atopy.",
+     "Raised IgE against common environmental antigens is what the word describes.",
+     "IgE is made by B cell clones against particular epitopes, as for any antibody."
+    ]
+   }
+  }
+ ]
+}
