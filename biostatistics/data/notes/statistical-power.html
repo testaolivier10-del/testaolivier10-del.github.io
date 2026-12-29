@@ -1,0 +1,60 @@
+<p>Adults in one age group can hold their breath for a mean of 60 seconds, with a standard deviation of 12 seconds (invented numbers). A coach believes that a week of breathing exercises raises the mean. How many people should take part? With too few, the exercises may work and the coach may never notice.</p>
+<p>From the last topic you know that miss as a Type II error, with rate β. This topic turns it around.</p>
+
+<h2>The chance of finding what is there</h2>
+<p><b>Statistical power</b> is the chance that a test rejects the null hypothesis when an effect of a stated size is real.</p>
+<p>$$\text{power} = 1 - \beta$$</p>
+<p>A power of 0.80 means: if the effect is this large, 80 of 100 such studies would find it, and 20 would miss it. Many plans aim for 0.80 or 0.90. Like α = 0.05, these are customs.</p>
+<p>Power is always for a <i>stated</i> effect. "This study has a power of 0.80" is incomplete. "It has a power of 0.80 for a gain of 5 seconds" is complete.</p>
+
+<h2>Working it out in two steps</h2>
+<p>First stand in the world of the null hypothesis and find the cutoff. Then move to the world of the true effect and ask how often you pass it.</p>
+<div class="worked">
+<p><b>Worked problem: 36 people.</b> The coach plans a one-sided z-test at α = 0.05 with 36 people. What is the power if the true mean is 65 seconds?</p>
+<p><b>1. Standard error.</b> $\frac{12}{\sqrt{36}} = 2$ seconds.</p>
+<p><b>2. Cutoff, from the null value 60.</b> $60 + 1.645 \times 2 = 63.29$ seconds. The test rejects if the sample mean is at least this.</p>
+<p><b>3. Area beyond the cutoff, from the true mean 65.</b> $z = \frac{63.29 - 65}{2} = -0.855$. The area above it is 0.80.</p>
+<p><b>4. Read it.</b> If the exercises add 5 seconds, a study like this has about an 80% chance to show it, and a 20% chance to miss it.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: only 16 people.</b> What if only 16 people take part?</p>
+<p><b>1. Standard error.</b> $\frac{12}{\sqrt{16}} = 3$ seconds.</p>
+<p><b>2. Cutoff.</b> $60 + 1.645 \times 3 = 64.93$ seconds. It moved up, close to the true mean.</p>
+<p><b>3. Area beyond it.</b> $z = \frac{64.93 - 65}{3} = -0.02$, so the power is 0.51.</p>
+<p><b>4. Read it.</b> The study is now no better than a coin toss at finding a gain of 5 seconds.</p>
+</div>
+<figure id="fig-n" data-fig="statistical-power-sample-size"><figcaption>The black curve is the world with no effect, the green one the world with a true mean of 65 seconds. The green area is the power, and the red area is α.</figcaption></figure>
+<p>For a two-sided test the steps are the same, with 1.96 in place of 1.645. The cutoff lies farther out, so the power is lower: 0.71 for the 36 people. (The chance of rejecting in the wrong direction is so tiny that you can ignore it.)</p>
+
+<h2>What raises power</h2>
+<table class="compare">
+<thead><tr><th>Change</th><th>Why it helps</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><th>More data</th><td>smaller standard error, narrower curves</td><td>cost, time, more animals or patients</td></tr>
+<tr><th>Less scatter</th><td>smaller standard error</td><td>needs better instruments or a design with matching or blocks</td></tr>
+<tr><th>A larger true effect</th><td>the curves stand farther apart</td><td>nature decides, though a stronger dose can help</td></tr>
+<tr><th>A larger α</th><td>the cutoff moves closer</td><td>more false alarms</td></tr>
+<tr><th>A one-sided test</th><td>the cutoff moves closer</td><td>blind to effects in the other direction</td></tr>
+</tbody>
+</table>
+<p>A <b>power curve</b> shows the trade at a glance.</p>
+<figure id="fig-curve" data-fig="statistical-power-curves"><figcaption>A one-sided test at α = 0.05, when the standard deviation is 15 units. The dashed line marks a power of 0.80. Small effects need far more people.</figcaption></figure>
+<p>Look at how costly small effects are. To keep the same power for half the effect, you must halve the standard error. That takes <i>four times</i> the data.</p>
+
+<h2>Why low power hurts</h2>
+<p>An <b>underpowered study</b> has too little data for the effect it is after. It does harm in two ways.</p>
+<ul>
+<li><b>It misses real effects.</b> And then people read "not significant" as "does not work". With a power of 0.35, a real effect is missed 65% of the time.</li>
+<li><b>It exaggerates the effects that it finds.</b> With 16 people, the coach's sample mean must reach 64.93 to be significant. If the true gain is 2 seconds, the test can succeed only when the sample shows a gain of almost 5.</li>
+</ul>
+<p>It also uses animals, patients and money for an answer that is unlikely to be clear.</p>
+<p>So power belongs in the planning. Choose the smallest effect that would matter, and then find the sample size that gives a good chance of seeing it. The topic Planning a study, in the next chapter, does that calculation for two groups.</p>
+<p>After the study, do not work out the power from the effect that you happened to observe. It adds nothing to the p-value. A confidence interval tells you more.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the true mean for the cutoff.</b> The cutoff comes from the null value.</li>
+<li><b>Reporting β as the power.</b> Check which side of the cutoff you found.</li>
+<li><b>Using σ in place of the standard error.</b></li>
+<li><b>Reading power as the chance that the effect is real.</b> It is worked out by taking the effect as real.</li>
+</ul>
