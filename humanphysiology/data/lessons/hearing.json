@@ -1,0 +1,71 @@
+{
+ "topic": "hearing",
+ "hook": "At the quietest sound you can hear, the hair bundles in your ear move by less than the width of a small protein. At a rock concert the pressure is a hundred thousand times higher, and the same cells still have to tell you the tune.",
+ "prereq": [
+  {
+   "q": "A channel for K⁺ opens in most cells of the body. Which way does K⁺ flow?",
+   "options": [
+    "Out",
+    "In",
+    "Neither way"
+   ],
+   "correct": 0,
+   "why": "Potassium is concentrated inside, and the resting potential is above its equilibrium potential.",
+   "review": "resting-potential-ghk"
+  },
+  {
+   "q": "What does the receptor potential of a receptor cell without an axon change?",
+   "options": [
+    "How much transmitter it releases",
+    "How tall its action potentials are",
+    "How fast its axon conducts"
+   ],
+   "correct": 0,
+   "why": "The next neuron makes the action potentials.",
+   "review": "sensory-receptors-coding"
+  }
+ ],
+ "figure": {
+  "figure": "hearing-path",
+  "caption": "The pitch decides where the membrane swings most."
+ },
+ "chain": [
+  {
+   "cause": "Sound waves push the eardrum in and out",
+   "effect": "the ossicles press on the oval window with more pressure"
+  },
+  {
+   "cause": "Fluid in the cochlea moves",
+   "effect": "the basilar membrane swings, each pitch at its own place"
+  },
+  {
+   "cause": "Hair bundles bend",
+   "effect": "tip links open channels, K<sup>+</sup> enters, the cell depolarizes"
+  },
+  {
+   "cause": "The hair cell releases more transmitter",
+   "effect": "axons of the auditory nerve fire"
+  }
+ ],
+ "ideas": [
+  "Level in dB = 20 × log(<i>P</i> / 20 µPa). Every 20 dB is 10 times the pressure.",
+  "Pitch is coded by place: base for high, far end for low.",
+  "Endolymph is rich in K<sup>+</sup> and positive, so K<sup>+</sup> <i>enters</i> hair cells.",
+  "Inner hair cells report. Outer hair cells amplify."
+ ],
+ "misconception": {
+  "wrong": "A sound of 100 dB has twice the pressure of a sound of 50 dB.",
+  "right": "Decibels are logs. 50 dB more is about 316 times the pressure."
+ },
+ "check": [
+  "hph-hearing-1",
+  "hph-hearing-2",
+  "hph-hearing-4",
+  "hph-hearing-6",
+  "hph-hearing-8",
+  "hph-hearing-9",
+  "hph-hearing-11",
+  "hph-hearing-16"
+ ],
+ "summary": "The outer ear collects sound, the ossicles raise its pressure, and the fluid of the cochlea moves the basilar membrane. Its place of largest motion stands for pitch. Hair cells there bend their stereocilia, K<sup>+</sup> enters from the endolymph, and transmitter excites the auditory nerve. A fault before the cochlea causes conductive loss, and a fault in the cochlea or nerve sensorineural loss."
+}

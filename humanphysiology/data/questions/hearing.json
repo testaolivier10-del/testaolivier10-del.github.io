@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "hearing-s1": {
+   "kind": "quantitative",
+   "title": "How loud is loud?",
+   "text": "Sound pressure is measured in micropascals (µPa). The level in decibels is 20 × log(pressure / 20 µPa). The quietest sound that a healthy young ear can hear at 1000 Hz is close to 20 µPa.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure and level (invented data for practice)",
+    "cols": [
+     "Sound",
+     "Pressure (µPa)",
+     "Level (dB)"
+    ],
+    "rows": [
+     [
+      "Quiet library",
+      "200",
+      "20"
+     ],
+     [
+      "Talking at a table",
+      "20,000",
+      "?"
+     ],
+     [
+      "Leaf blower at the ear",
+      "632,000",
+      "90"
+     ],
+     [
+      "Front row of a concert",
+      "2,000,000",
+      "100"
+     ]
+    ]
+   }
+  },
+  "hearing-s2": {
+   "kind": "quantitative",
+   "title": "Two hearing tests",
+   "text": "A sound can be given through the air, by headphones, or straight to the skull by a small vibrator. Bone vibration reaches the cochlea without the eardrum and the ossicles. The table lists the lowest level that each person can hear. Up to about 20 dB counts as normal.",
+   "invented": true,
+   "table": {
+    "caption": "Hearing thresholds (invented data for practice)",
+    "cols": [
+     "Pitch (Hz)",
+     "Ana, air (dB)",
+     "Ana, bone (dB)",
+     "Ben, air (dB)",
+     "Ben, bone (dB)"
+    ],
+    "rows": [
+     [
+      "250",
+      "45",
+      "5",
+      "10",
+      "10"
+     ],
+     [
+      "1000",
+      "40",
+      "5",
+      "20",
+      "15"
+     ],
+     [
+      "4000",
+      "45",
+      "10",
+      "60",
+      "60"
+     ]
+    ]
+   }
+  },
+  "hearing-s3": {
+   "kind": "quantitative",
+   "title": "Voltages around a hair cell",
+   "text": "The tips of a hair cell stand in endolymph, and its base in perilymph. Voltages are given relative to perilymph.",
+   "invented": true,
+   "table": {
+    "caption": "Potassium and voltage (invented data for practice)",
+    "cols": [
+     "Place",
+     "K<sup>+</sup> (mM)",
+     "Voltage (mV)"
+    ],
+    "rows": [
+     [
+      "Endolymph, at the tips",
+      "150",
+      "+80"
+     ],
+     [
+      "Inside the cell",
+      "140",
+      "−55"
+     ],
+     [
+      "Perilymph, at the base",
+      "5",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-hearing-1",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the level of talking at a table, in dB?",
+   "stimulus": "hearing-s1",
+   "why": {
+    "correct": "20,000/20 = 1000, and log 1000 = 3. So the level is 20 × 3 = 60 dB."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          20000,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dB",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the log. Multiply it by 20."
+     },
+     {
+      "value": 30,
+      "why": "Sound pressure uses the factor 20. The factor 10 belongs to intensity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-2",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger is the sound pressure in the front row than at the table?",
+   "stimulus": "hearing-s1",
+   "why": {
+    "correct": "2,000,000/20,000 = 100. The level is 40 dB higher, and each 20 dB is a factor of 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2000000.0,
+      20000.0
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the difference in dB. Each 20 dB means 10 times the pressure."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        60
+       ]
+      },
+      "why": "Levels in dB cannot be divided. Compare the pressures."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-3",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Foam earplugs let through one tenth of the pressure of the leaf blower. Write the setup for the level at the eardrum. Then give the number in dB.",
+   "stimulus": "hearing-s1",
+   "why": {
+    "correct": "63,200/20 = 3160, whose log is 3.5. 20 × 3.5 = 70 dB. One tenth of the pressure is always 20 dB less."
+   },
+   "setup": {
+    "answer": "20 * log(63200 / 20)",
+    "mistakes": [
+     {
+      "expr": "20 * log(632000 / 20) / 10",
+      "why": "Take one tenth of the pressure, not of the level."
+     },
+     {
+      "expr": "10 * log(63200 / 20)",
+      "why": "Use 20 for pressure. The factor 10 belongs to intensity."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20,
+       {
+        "fn": "log10",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           63200,
+           20
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "hph-hearing-4",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is Ana’s problem?",
+   "stimulus": "hearing-s2",
+   "options": [
+    "In the hair cells near the far end of the cochlea",
+    "In the outer or middle ear",
+    "In the auditory nerve",
+    "In the auditory cortex"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Air is poor and bone is normal, so the fault lies before the cochlea: conductive hearing loss.",
+    "options": [
+     "Then bone vibration would be heard poorly as well.",
+     "Right: her cochlea works well when the sound reaches it through bone.",
+     "A damaged nerve would affect both ways of testing.",
+     "Then both tests would be abnormal too."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-5",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the gap between air and bone for Ana at 1000 Hz, in dB?",
+   "stimulus": "hearing-s2",
+   "why": {
+    "correct": "40 − 5 = 35 dB. That is the part of the sound that is lost on its way to the cochlea."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "dB",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the difference in Ben’s results. Read the columns for Ana."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-6",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells has Ben most likely lost?",
+   "stimulus": "hearing-s2",
+   "options": [
+    "Hair cells near the base of the cochlea",
+    "Hair cells near the far end (apex) of the cochlea",
+    "Cells that make wax in the ear canal",
+    "Cells that join the ossicles together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Loss of high pitches first is typical of aging and of noise.",
+    "options": [
+     "Right: high pitches are detected at the base, next to the oval window. Air and bone are equally poor, so the loss lies in the cochlea or nerve.",
+     "That end detects low pitches, and he hears 250 Hz well.",
+     "Wax would block air conduction and leave bone conduction normal.",
+     "Bone conduction does not need the ossicles, and it is poor."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-7",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will Ben notice most in daily life?",
+   "stimulus": "hearing-s2",
+   "options": [
+    "Voices are heard as a deep hum without any gaps",
+    "Voices are quiet, but each word is clear once they are louder",
+    "Voices are heard, but s, f and t are hard to tell apart",
+    "Voices sound fine, but thunder is hard to hear"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Making things louder helps conductive loss more than it helps a gap in the pitches.",
+    "options": [
+     "Low pitches are normal, and so is their timing.",
+     "That fits Ana, whose whole signal is just weaker.",
+     "Right: these sounds have most of their energy at high pitches.",
+     "Thunder is low in pitch."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-8",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage inside the cell compared with the endolymph, in mV?",
+   "stimulus": "hearing-s3",
+   "why": {
+    "correct": "−55 − 80 = −135 mV. The inside of the cell is 135 mV more negative than the fluid at its tips."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -55,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -55,
+        80
+       ]
+      },
+      "why": "Subtract the voltage of the endolymph. The two differences add up."
+     },
+     {
+      "value": -55,
+      "why": "That is the voltage compared with perilymph."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-9",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Channels at the tips open. Why does K<sup>+</sup> flow <i>into</i> the cell?",
+   "stimulus": "hearing-s3",
+   "options": [
+    "The K<sup>+</sup> concentration is much higher outside the tips",
+    "A pump at the tips uses ATP to move it in",
+    "K<sup>+</sup> follows Na<sup>+</sup>, which enters first",
+    "The voltage pulls it in, and concentrations are nearly equal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The equilibrium potential for K<sup>+</sup> at the tips is near 0 mV, so K<sup>+</sup> entry depolarizes the cell.",
+    "options": [
+     "150 and 140 mM are nearly equal, so the concentrations hardly push at all.",
+     "The channels are passive. The pumping is done by other cells, in the wall of the cochlea.",
+     "Endolymph has very little Na<sup>+</sup>.",
+     "Right: with −135 mV across the tips, positive ions are pulled inward."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-10",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug stops the pumps of the cochlea wall, and the endolymph falls from +80 to +20 mV. By what percentage does the voltage across the tips get smaller, if the inside of the cell stays at −55 mV?",
+   "stimulus": "hearing-s3",
+   "why": {
+    "correct": "It goes from 135 to 75 mV. (135 − 75)/135 = 0.44, a loss of 44%. The current falls in step, and hearing gets worse."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          135,
+          75
+         ]
+        },
+        135
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "60/80 is the fall in the endolymph alone. Compare the voltages across the tips, 135 and 75 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-11",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of the ossicles?",
+   "options": [
+    "To turn vibration into action potentials",
+    "To pass vibration on with a higher pressure",
+    "To sort sounds by their pitch",
+    "To keep the pressure equal on both sides of the eardrum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They collect force from the large eardrum and press on the small oval window.",
+    "options": [
+     "That happens in the cochlea.",
+     "Right: air moves easily and fluid does not. Without the extra pressure nearly all of the sound would bounce off.",
+     "The basilar membrane does that.",
+     "That is the job of the tube from the middle ear to the throat."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-12",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a small mammal the eardrum has an area of 42 mm² and the oval window 2.0 mm². The ossicles act as a lever that multiplies force by 1.5. By how many times is the pressure raised?",
+   "why": {
+    "correct": "The areas give 42/2.0 = 21, and the lever gives 1.5 more: 21 × 1.5 = 31.5 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        42,
+        2
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the effect of the areas. The lever multiplies it by 1.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-13",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Outer hair cells are damaged and inner hair cells are spared. What do you expect? Select all that apply.",
+   "options": [
+    "Quiet sounds are no longer heard",
+    "No signals reach the auditory nerve at any level",
+    "Pitches close together are harder to tell apart",
+    "The ossicles stop vibrating"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Outer hair cells are the amplifier, and inner hair cells are the microphone.",
+    "options": [
+     "Right: outer hair cells change length and amplify weak vibrations.",
+     "Loud sounds still move the inner hair cells, which feed the nerve.",
+     "Right: the amplifier also makes the peak on the basilar membrane sharp.",
+     "They are moved by the eardrum."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-14",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the ear tell the brain that a tone has a high pitch? Select all that apply.",
+   "options": [
+    "Hair cells give larger action potentials",
+    "Axons from the base of the cochlea are the active ones",
+    "The basilar membrane vibrates along its whole length equally",
+    "Many axons are active at once"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "For low pitches the timing of the action potentials helps as well.",
+    "options": [
+     "Hair cells release transmitter. The nerve’s action potentials do not vary in size.",
+     "Right: place stands for pitch. It is a labeled line for each frequency.",
+     "Each pitch has its own peak.",
+     "That stands for loudness."
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-15",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sound comes from straight to the left. It has to travel 0.21 m farther to the right ear. At 343 m/s, how much later does it arrive there, in milliseconds?",
+   "why": {
+    "correct": "0.21/343 = 0.00061 s = 0.61 ms. The brainstem works with differences far smaller than this one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        0.21,
+        343
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.21,
+        343
+       ]
+      },
+      "why": "That is in seconds. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-hearing-16",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain in a hair cell.",
+   "why": {
+    "correct": "In nearly all other cells K<sup>+</sup> leaves when its channels open. The endolymph makes the difference."
+   },
+   "specific": {
+    "frame": "The bundle bends toward its tallest stereocilia. The tip links ___, and ___ enters. The cell ___ and releases more transmitter.",
+    "slots": {
+     "a": {
+      "label": "Tip links",
+      "options": [
+       "pull channels open",
+       "go slack and let channels close"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens when the bundle bends the other way."
+      }
+     },
+     "b": {
+      "label": "Ion",
+      "options": [
+       "K⁺",
+       "Na⁺",
+       "Cl⁻"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Endolymph holds almost no Na⁺.",
+       "2": "A negative ion entering would not depolarize the cell."
+      }
+     },
+     "c": {
+      "label": "Voltage",
+      "options": [
+       "depolarizes",
+       "hyperpolarizes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive charge enters, so the inside gets less negative."
+      }
+     }
+    },
+    "model": "The bundle bends toward its tallest stereocilia. The tip links pull channels open, and K⁺ enters. The cell depolarizes and releases more transmitter."
+   }
+  },
+  {
+   "id": "hph-hearing-17",
+   "unit": "sensory-physiology",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cochlear implant has a row of electrodes along the cochlea. Which electrode should fire for the sound of a whistle?",
+   "options": [
+    "The one that is nearest to the eardrum",
+    "The one deepest in the cochlea, near the far end",
+    "Any of them, as long as it fires at a high rate",
+    "One close to the base"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The implant relies on the labeled lines of the nerve. The brain does not need the hair cells for that.",
+    "options": [
+     "The electrodes lie in the cochlea. The eardrum is bypassed.",
+     "That place stands for low pitch.",
+     "The place of the active axons says which pitch it is.",
+     "Right: a whistle is high, and axons from the base are read as high pitch."
+    ]
+   }
+  }
+ ]
+}

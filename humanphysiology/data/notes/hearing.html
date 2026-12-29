@@ -1,0 +1,67 @@
+<p>Knock on a table. The wood pushes on the air, the air on your eardrum, and a few milliseconds later a message leaves your ear. On the way the signal is a wave in air, then a movement of bones, then a wave in fluid, then a voltage.</p>
+
+<h2>Sound in numbers</h2>
+<p>Sound is a wave of higher and lower pressure. Its <b>frequency</b>, in hertz (Hz), is what we hear as pitch. A young person hears from about 20 to 20,000 Hz. Its <b>amplitude</b>, the size of the pressure change, is what we hear as loudness.</p>
+<p>The range of pressures is so wide that we use a log scale, the <b>decibel</b> (dB):</p>
+<p>$$L = 20 \times \log\frac{P}{P_0} \qquad P_0 = 20 \text{ µPa}$$</p>
+<div class="worked">
+<p><b>Worked problem: from pressure to decibels and back.</b> A vacuum cleaner gives 112,000 µPa. What is its level? What pressure belongs to 114 dB?</p>
+<p><b>1. Ratio:</b> 112,000/20 = 5600.</p>
+<p><b>2. Level:</b> log 5600 = 3.75, and 20 × 3.75 = 75 dB.</p>
+<p><b>3. Backward:</b> 114/20 = 5.7, and 10<sup>5.7</sup> = 501,000. Times 20 µPa, that is about 10,000,000 µPa.</p>
+<p><b>4. Compare:</b> 39 dB more is about 90 times the pressure.</p>
+</div>
+
+<h2>Outer and middle ear: from air to fluid</h2>
+<figure id="fig-path" data-fig="hearing-path"><figcaption>The real cochlea is coiled two and a half times, like a snail shell. Each tone also moves the membrane a little on the way to its peak.</figcaption></figure>
+<p>Air is easy to move and fluid is hard to move. If sound hit the fluid of the inner ear directly, nearly all of it would bounce back. The three <b>ossicles</b> (malleus, incus, stapes) solve this. They gather the force on the large eardrum and press it onto the small oval window, with some help from a lever effect. In humans the pressure rises about 20 times. This is called impedance matching. Two tiny muscles can stiffen the chain and protect the ear a little from loud, lasting sounds.</p>
+
+<h2>Cochlea: sorting by pitch</h2>
+<p>The <b>cochlea</b> has three fluid-filled chambers. Between them runs the <b>basilar membrane</b>. At its base, near the oval window, it is narrow and stiff. At the far end (the apex) it is wide and soft. So each frequency makes it swing most at one place: high at the base, low at the far end. This map of pitch by place is called <b>tonotopy</b>, and it is kept all the way to the auditory cortex.</p>
+
+<h2>Hair cells: from motion to voltage</h2>
+<p>On the basilar membrane sit the <b>hair cells</b>. Each carries a bundle of stiff rods, the <b>stereocilia</b>, in rows of rising height. Fine threads, the <b>tip links</b>, join each rod to its taller neighbor.</p>
+<figure id="fig-hair" data-fig="hearing-hair-cell"><figcaption>Some channels are open even at rest. That lets the cell answer in both directions. The voltages are typical examples.</figcaption></figure>
+<ol>
+<li>The membrane moves up, and the bundle bends toward the tallest rods.</li>
+<li>The tip links pull channels open.</li>
+<li>K<sup>+</sup> <b>enters</b>, and the cell depolarizes.</li>
+<li>Voltage-gated Ca<sup>2+</sup> channels at the base open, and glutamate is released.</li>
+<li>Axons of the auditory nerve fire.</li>
+</ol>
+<p>Why does K<sup>+</sup> enter, when it leaves nearly every other cell? The bundle stands in <b>endolymph</b>, a special fluid with 150 mM K<sup>+</sup> and a voltage of about +80 mV. Concentrations at the tips are almost equal, and the voltage across them is more than 130 mV. Cells in the wall of the cochlea pump K<sup>+</sup> into the endolymph and so pay for the current. At its base the hair cell stands in <b>perilymph</b>, with 5 mM K<sup>+</sup>. There K<sup>+</sup> flows out again, downhill as usual.</p>
+<p><b>Inner hair cells</b> (about 3500) report to the brain. <b>Outer hair cells</b> (about 12,000) are motors. They shorten and lengthen with each swing and so amplify quiet sounds. Lost human hair cells do not grow back.</p>
+
+<h2>What the nerve tells the brain</h2>
+<ul>
+<li><b>Pitch:</b> which place on the membrane is active. Below a few thousand Hz the timing of the action potentials helps.</li>
+<li><b>Loudness:</b> how often the axons fire and how many of them do.</li>
+<li><b>Direction:</b> the brainstem compares the two ears. Sound from the left reaches the left ear a fraction of a millisecond earlier, and louder.</li>
+</ul>
+<p>The route runs from the brainstem through the midbrain and thalamus to the auditory cortex in the temporal lobe. Signals cross early, so damage to one side of the brain rarely makes one ear deaf.</p>
+
+<h2>Two kinds of hearing loss</h2>
+<table class="compare">
+<thead><tr><th></th><th>Conductive</th><th>Sensorineural</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>Outer or middle ear</td><td>Cochlea or auditory nerve</td></tr>
+<tr><th>Examples</th><td>Wax, fluid behind the eardrum, stiff ossicles</td><td>Noise, aging, some drugs, some gene variants</td></tr>
+<tr><th>Hearing through air</th><td>Poor</td><td>Poor</td></tr>
+<tr><th>Hearing through bone</th><td>Normal</td><td>As poor as through air</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: read a hearing test.</b> At 2000 Hz a person needs 55 dB through headphones and 30 dB through a vibrator on the skull. What kind of loss is this?</p>
+<p><b>1. Bone:</b> 30 dB is worse than the normal limit of about 20. So part of the loss is in the cochlea or nerve.</p>
+<p><b>2. Gap:</b> 55 − 30 = 25 dB. So another part is lost before the cochlea.</p>
+<p><b>3. Answer:</b> Both at once, a mixed loss.</p>
+</div>
+<p>A cochlear implant replaces missing hair cells. It stimulates the nerve with a row of electrodes along the cochlea, and the brain reads each electrode by its place.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the pitch map around.</b> High pitch belongs to the base, next to the oval window.</li>
+<li><b>Letting Na<sup>+</sup> or an outward K<sup>+</sup> current do the work.</b> It is K<sup>+</sup>, and it enters.</li>
+<li><b>Dividing decibels.</b> Turn them back into pressures first.</li>
+<li><b>Mixing up the hair cells.</b> Inner ones send the message. Outer ones make it louder.</li>
+</ul>

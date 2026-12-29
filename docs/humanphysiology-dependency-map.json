@@ -5781,6 +5781,89 @@
    "dependsOn": [
     "nitric-oxide"
    ]
+  },
+  {
+   "id": "continuous-capillary",
+   "term": "continuous capillary",
+   "aliases": [
+    "continuous capillaries"
+   ],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": []
+  },
+  {
+   "id": "fenestrated-capillary",
+   "term": "fenestrated capillary",
+   "aliases": [
+    "fenestrated capillaries"
+   ],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": [
+    "continuous-capillary"
+   ]
+  },
+  {
+   "id": "sinusoid-capillary",
+   "term": "sinusoid",
+   "aliases": [
+    "sinusoids",
+    "discontinuous capillary"
+   ],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": [
+    "continuous-capillary"
+   ]
+  },
+  {
+   "id": "capillary-hydrostatic-pressure",
+   "term": "capillary hydrostatic pressure",
+   "aliases": [
+    "capillary pressure"
+   ],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": []
+  },
+  {
+   "id": "colloid-osmotic-pressure",
+   "term": "colloid osmotic pressure",
+   "aliases": [
+    "oncotic pressure"
+   ],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": [
+    "osmotic-pressure",
+    "blood-plasma"
+   ]
+  },
+  {
+   "id": "starling-forces",
+   "term": "Starling forces",
+   "aliases": [
+    "Starling equation"
+   ],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": [
+    "capillary-hydrostatic-pressure",
+    "colloid-osmotic-pressure"
+   ]
+  },
+  {
+   "id": "net-filtration-pressure",
+   "term": "net filtration pressure",
+   "aliases": [],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": [
+    "starling-forces"
+   ]
+  },
+  {
+   "id": "filtration-coefficient",
+   "term": "filtration coefficient",
+   "aliases": [],
+   "taughtIn": "capillary-exchange-starling",
+   "dependsOn": [
+    "starling-forces"
+   ]
   }
  ],
  "circularDependencies": []
