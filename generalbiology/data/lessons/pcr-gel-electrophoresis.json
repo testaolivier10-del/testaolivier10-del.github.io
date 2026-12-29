@@ -1,0 +1,71 @@
+{
+ "topic": "pcr-gel-electrophoresis",
+ "hook": "A cup of pond water can tell you that a rare newt lives there, even if nobody has seen it. The water holds a few traces of its DNA. A machine that does little more than heat and cool a tube turns those traces into billions of copies.",
+ "prereq": [
+  {
+   "q": "What does a DNA polymerase need before it can add nucleotides?",
+   "options": [
+    "A primer with a free 3′ end",
+    "A promoter",
+    "A stop codon"
+   ],
+   "correct": 0,
+   "why": "It can only lengthen a strand that is already paired with the template.",
+   "review": "how-dna-replicates"
+  },
+  {
+   "q": "Which part of DNA carries a negative charge?",
+   "options": [
+    "The phosphate groups",
+    "The bases",
+    "The hydrogen bonds"
+   ],
+   "correct": 0,
+   "why": "Each nucleotide has one phosphate, so long and short pieces have the same charge per length.",
+   "review": "dna-double-helix"
+  }
+ ],
+ "figure": {
+  "figure": "pcr-gel-electrophoresis-cycle",
+  "caption": "Heat opens the DNA, cooling lets the primers pair, and the enzyme does the rest."
+ },
+ "chain": [
+  {
+   "cause": "Heat separates the strands",
+   "effect": "each one can serve as a template"
+  },
+  {
+   "cause": "Cooling lets two primers pair with the ends of the target",
+   "effect": "the polymerase knows where to start"
+  },
+  {
+   "cause": "The polymerase extends both primers",
+   "effect": "the target has doubled"
+  },
+  {
+   "cause": "Repeat 30 times",
+   "effect": "a trace becomes enough DNA to see on a gel"
+  }
+ ],
+ "ideas": [
+  "Copies = start × 2<sup>cycles</sup>, if each cycle doubles.",
+  "Primers choose the target. Heat opens the strands.",
+  "On a gel, DNA moves to the plus end, and short pieces go farther.",
+  "One band can mean two alleles of the same length. An empty lane can mean a failed reaction."
+ ],
+ "misconception": {
+  "wrong": "The biggest DNA piece runs farthest, because it has the most charge.",
+  "right": "All pieces have the same charge for their length. The gel holds long pieces back, so the shortest run farthest."
+ },
+ "check": [
+  "gbi-pcr-gel-electrophoresis-1",
+  "gbi-pcr-gel-electrophoresis-2",
+  "gbi-pcr-gel-electrophoresis-3",
+  "gbi-pcr-gel-electrophoresis-6",
+  "gbi-pcr-gel-electrophoresis-7",
+  "gbi-pcr-gel-electrophoresis-8",
+  "gbi-pcr-gel-electrophoresis-14",
+  "gbi-pcr-gel-electrophoresis-17"
+ ],
+ "summary": "PCR copies one stretch of DNA in a tube. Heat separates the strands, two primers pair with the ends of the target, and a heat-proof polymerase extends them. Each cycle can double the target. Gel electrophoresis then sorts DNA by length, and a ladder tells you the sizes."
+}

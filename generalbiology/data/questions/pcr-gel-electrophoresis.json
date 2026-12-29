@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "pcr-gel-electrophoresis-s1": {
+   "kind": "quantitative",
+   "title": "A newt that nobody saw",
+   "text": "The great crested newt is protected in Britain, and it hides well. It leaves traces of its DNA in the water. Researchers surveyed 38 ponds by hand, with traps, flashlights and egg searches. They also took water from each pond and ran a PCR with primers that match newt DNA.",
+   "source": "Rees and others, Ecology and Evolution, 2014",
+   "table": {
+    "caption": "Ponds sorted by two methods",
+    "cols": [
+     "Survey by hand",
+     "PCR finds newt DNA",
+     "PCR finds none"
+    ],
+    "rows": [
+     [
+      "Newts found (19 ponds)",
+      "16",
+      "3"
+     ],
+     [
+      "No newts found (19 ponds)",
+      "1",
+      "18"
+     ]
+    ]
+   }
+  },
+  "pcr-gel-electrophoresis-s2": {
+   "kind": "visual",
+   "title": "Five foxes on a gel",
+   "text": "A gene of the fox comes in two alleles. The long allele gives a PCR product of 500 base pairs. The short allele lacks a stretch and gives 300. Lanes 1 to 5 hold the PCR products of five foxes, made with the same primers. (Invented data for practice.)",
+   "invented": true,
+   "figure": "pcr-gel-electrophoresis-fox-gel"
+  },
+  "pcr-gel-electrophoresis-s3": {
+   "kind": "quantitative",
+   "title": "What went wrong?",
+   "text": "A student runs the same PCR five times and changes one thing at a time. The usual program is 95 °C, then 55 °C, then 72 °C, repeated 30 times.",
+   "invented": true,
+   "table": {
+    "caption": "Five runs (invented data for practice)",
+    "cols": [
+     "Run",
+     "Change",
+     "Bands on the gel"
+    ],
+    "rows": [
+     [
+      "1",
+      "none",
+      "one strong band"
+     ],
+     [
+      "2",
+      "no primers",
+      "none"
+     ],
+     [
+      "3",
+      "second step at 72 °C",
+      "none"
+     ],
+     [
+      "4",
+      "second step at 40 °C",
+      "six bands, five of them unwanted"
+     ],
+     [
+      "5",
+      "a polymerase from <i>E. coli</i>, added once",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-pcr-gel-electrophoresis-1",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What decides which stretch of DNA is copied in a PCR?",
+   "options": [
+    "The kind of polymerase that is added",
+    "The number of cycles",
+    "The sequences of the two primers",
+    "The size of the whole genome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two primers, one for each strand, frame the target.",
+    "options": [
+     "The polymerase copies whatever a primer starts.",
+     "That decides how many copies you get, not of what.",
+     "Right: copying starts at each primer, so the primers mark the two ends of the target.",
+     "The primers find their place in a small or a large genome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-2",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the ponds with newts found by hand did the PCR find newt DNA?",
+   "stimulus": "pcr-gel-electrophoresis-s1",
+   "why": {
+    "correct": "$\\frac{16}{19} \\times 100 = 84\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        38
+       ]
+      },
+      "why": "You divided by all ponds. The question is about the 19 with newts."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        17
+       ]
+      },
+      "why": "You divided by the ponds with a positive PCR."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-3",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what percent of all 38 ponds did the two methods agree?",
+   "stimulus": "pcr-gel-electrophoresis-s1",
+   "why": {
+    "correct": "They agree when both say yes (16) or both say no (18): $\\frac{34}{38} \\times 100 = 89\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      34,
+      38
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        38
+       ]
+      },
+      "why": "You counted just the ponds where both say yes. Both saying no is agreement too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-4",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one pond the PCR found newt DNA, but nobody found a newt. Which explanation fits without assuming a lab error?",
+   "stimulus": "pcr-gel-electrophoresis-s1",
+   "options": [
+    "Newts live there, and the survey missed them",
+    "The primers matched the DNA of a frog",
+    "PCR makes newt DNA out of water",
+    "The pond has too much newt DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sensitive test can beat a search by eye. That is also why clean tools matter so much.",
+    "options": [
+     "Right: the PCR copies tiny traces, and newts hide well.",
+     "That would be an error of the test. The researchers had checked their primers on related species.",
+     "Without a matching template there is nothing to copy.",
+     "Too much DNA would come with many newts, which are easier to find."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-5",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team also ran the PCR on water from a garden pond known to have no newts. Why?",
+   "stimulus": "pcr-gel-electrophoresis-s1",
+   "options": [
+    "To give the polymerase time to warm up",
+    "To catch false positives from stray DNA",
+    "To measure how fast the newt DNA breaks down",
+    "To raise the number of ponds in the study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "PCR can copy a few stray molecules millions of times, so a blank sample belongs in every run.",
+    "options": [
+     "A sample is not needed for that.",
+     "Right: this is a negative control. A band here would mean that something is contaminated.",
+     "There is no newt DNA to follow here.",
+     "This pond was not one of the 38. It tests the method."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-6",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which foxes are heterozygous?",
+   "stimulus": "pcr-gel-electrophoresis-s2",
+   "options": [
+    "Fox 1 and fox 3",
+    "Fox 3 and fox 5",
+    "Fox 1 and fox 2",
+    "Fox 2 and fox 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two bands, two different alleles.",
+    "options": [
+     "Each has one band, so both of its alleles have the same length.",
+     "Fox 3 has one band. Fox 5 has none, so its genotype is unknown.",
+     "Fox 1 has one band.",
+     "Right: they show both products, one from each allele."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-7",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fox 2 and fox 4 have a litter. What is the chance that a pup shows a single band at 300 base pairs?",
+   "stimulus": "pcr-gel-electrophoresis-s2",
+   "why": {
+    "correct": "Both parents are heterozygous. A pup with two short alleles has a chance of $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa",
+      "Aa",
+      "aa"
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance of two bands, or of one parent passing the short allele. The pup needs it from both."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the chance of at least one short allele. Most of those pups show two bands."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-8",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you say about fox 5?",
+   "stimulus": "pcr-gel-electrophoresis-s2",
+   "options": [
+    "It lacks this gene",
+    "The PCR may have failed",
+    "It is homozygous for the short allele",
+    "Its product is too short to be cut by the gel"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test needs a sign that it worked. Many labs add primers for a second gene that each animal has.",
+    "options": [
+     "The lane is empty, but a failed reaction would look the same.",
+     "Right: with no band at all you cannot tell an absent target from a bad sample.",
+     "Then there would be a band at 300, as in lane 3.",
+     "A gel does not cut DNA. It sorts it by size."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-9",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is the 300 band farther from the wells than the 500 band?",
+   "stimulus": "pcr-gel-electrophoresis-s2",
+   "options": [
+    "It carries a stronger negative charge for its length",
+    "It was loaded into the well first",
+    "Shorter pieces slip through the gel more easily",
+    "It is drawn to the minus end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "All DNA is pulled the same way. The mesh sorts it by length.",
+    "options": [
+     "The charge per nucleotide is the same. What differs is the length.",
+     "All lanes are loaded before the power is switched on.",
+     "Right: the gel is a mesh, and long pieces are held back more.",
+     "DNA is negative, so it is drawn to the plus end."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-10",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does run 3 give no band?",
+   "stimulus": "pcr-gel-electrophoresis-s3",
+   "options": [
+    "The primers do not stay paired",
+    "The template strands do not separate",
+    "The polymerase is destroyed at 72 °C",
+    "The new strands are too long for the gel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The middle step is set a few degrees below the point where the primers come off.",
+    "options": [
+     "Right: 72 °C is too hot for these short primers, so the polymerase has no place to start.",
+     "They separate in the first step, at 95 °C, which was not changed.",
+     "That is its working temperature in this program.",
+     "No new strands are made without primers in place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-11",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the five unwanted bands in run 4?",
+   "stimulus": "pcr-gel-electrophoresis-s3",
+   "options": [
+    "Heat broke the product into pieces",
+    "The polymerase added wrong nucleotides",
+    "The gel was run for too long",
+    "The primers also paired with sites that match in part"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Warmer means pickier. Cooler lets in partial matches.",
+    "options": [
+     "The step was cooler than usual.",
+     "That gives products with small errors but of the same length.",
+     "That changes how far bands move, not how many there are.",
+     "Right: at 40 °C a poor match is stable enough, so other stretches are copied too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-12",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the <i>E. coli</i> enzyme in run 5 fail?",
+   "stimulus": "pcr-gel-electrophoresis-s3",
+   "options": [
+    "It copies RNA instead of DNA",
+    "It does not need primers",
+    "Heating to 95 °C ruins it",
+    "It is made by a bacterium, and the DNA is not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before Taq was used, people had to add fresh enzyme in each cycle.",
+    "options": [
+     "A DNA polymerase of <i>E. coli</i> copies DNA in the living cell.",
+     "It does need them, as all DNA polymerases do.",
+     "Right: near 95 °C it unfolds for good. Taq polymerase comes from a hot-spring bacterium and survives.",
+     "Taq is from a bacterium too. DNA is the same material everywhere."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-13",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A PCR starts with 5 copies of the target. How many copies are there after 12 cycles, if each cycle doubles them?",
+   "why": {
+    "correct": "$5 \\times 2^{12} = 5 \\times 4{,}096 = 20{,}480$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pcrCopies",
+     "args": [
+      5,
+      12
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        2,
+        12
+       ]
+      },
+      "why": "You multiplied by 2 × 12. Doubling 12 times is 2 to the power 12."
+     },
+     {
+      "value": 4096,
+      "why": "That is for a start of 1 copy. Multiply by 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-14",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a real run each cycle multiplies the target by 1.9, not 2. Write the setup for how many copies one molecule gives after 20 cycles. Then give the number.",
+   "why": {
+    "correct": "$1.9^{20} = 3.8 \\times 10^5$. Perfect doubling would give $2^{20} = 1.05 \\times 10^6$, almost three times as many."
+   },
+   "setup": {
+    "answer": "1.9^20",
+    "mistakes": [
+     {
+      "expr": "1.9 * 20",
+      "why": "Each cycle multiplies, so use a power."
+     },
+     {
+      "expr": "2^20",
+      "why": "That is perfect doubling. Here the factor is 1.9."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       1.9,
+       20
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-15",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One strand of a target reads 5′-ATTGCACC … TTCAGGCA-3′, with 300 letters in between. Which pair of primers copies the whole stretch? Each is written 5′ to 3′.",
+   "options": [
+    "ATTGCACC with TTCAGGCA",
+    "ATTGCACC with TGCCTGAA",
+    "TAACGTGG with AAGTCCGT",
+    "GGTGCAAT with TTCAGGCA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One primer looks like the start of the strand. The other is the reverse complement of its end.",
+    "options": [
+     "The second is a copy of the strand shown. It would point the same way as the first primer.",
+     "Right: the first starts the copy of one strand, and the second pairs with the end of the strand shown and points back.",
+     "These are complements written in the wrong direction. Strands pair antiparallel.",
+     "These point away from each other, so the middle is not copied."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-16",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about PCR and copying DNA in a cell are right? Select all that apply.",
+   "options": [
+    "Both need primers",
+    "Both use helicase to open the strands",
+    "Both copy the whole genome",
+    "Both build new strands from 5′ to 3′"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "PCR borrows the cell’s copying enzyme and replaces the helpers with heat.",
+    "options": [
+     "Right: DNA polymerase can only add to an existing 3′ end.",
+     "Not right: in the tube heat does this job.",
+     "Not right: a PCR copies the stretch between the primers.",
+     "Right: that is how the polymerase works, in a cell or a tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pcr-gel-electrophoresis-17",
+   "unit": "biotechnology-genomes",
+   "topic": "pcr-gel-electrophoresis",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gel shows one bright band for a PCR product, at the same height as the 400 band of the ladder. Which conclusion is supported? Select all that apply.",
+   "options": [
+    "The product is the gene you were looking for",
+    "The product has 400 nucleotides in both strands together",
+    "The product is about 400 base pairs long",
+    "The animal has one copy of the gene"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A gel measures length. It does not read letters.",
+    "options": [
+     "Not shown: another stretch could have the same length. Sequencing would settle it.",
+     "Not right: 400 base pairs means 400 on each strand.",
+     "Right: that is what the position tells you.",
+     "Not right: two alleles of one length share a band."
+    ]
+   }
+  }
+ ]
+}

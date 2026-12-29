@@ -1,0 +1,64 @@
+<p>The great crested newt spends the day under leaves at the bottom of a pond. Counting newts takes traps, flashlights and many wet evenings. But a newt sheds skin cells and slime, and these hold DNA. Take a cup of the water, copy any newt DNA in it a billion times, and look for the result. That is what PCR makes possible.</p>
+
+<h2>PCR: copying one stretch of DNA</h2>
+<p>The <b>polymerase chain reaction</b>, or PCR, was invented by Kary Mullis in the 1980s. It is replication in a tube, limited to one target. You need four things:</p>
+<ul>
+<li>the <b>template</b>: a trace of DNA with the target in it;</li>
+<li>two <b>primers</b>: short single strands of DNA, each matching one end of the target, one for each strand;</li>
+<li>the four DNA nucleotides;</li>
+<li>a DNA polymerase that stands heat. <b>Taq polymerase</b> comes from <i>Thermus aquaticus</i>, a bacterium of hot springs.</li>
+</ul>
+<p>Then a machine changes the temperature in cycles of three steps:</p>
+<ol>
+<li><b>Denaturation, about 95 °C.</b> The hydrogen bonds break, and the strands separate. No helicase is needed.</li>
+<li><b>Annealing, about 50 to 65 °C.</b> The primers pair with their matching sequences. The best temperature depends on the primers.</li>
+<li><b>Extension, about 72 °C.</b> The polymerase adds nucleotides to the 3′ end of each primer.</li>
+</ol>
+<figure id="fig-cycle" data-fig="pcr-gel-electrophoresis-cycle"><figcaption>Red marks the primers. They point toward each other, so the stretch between them is copied.</figcaption></figure>
+<p>In the next cycle the new strands serve as templates too. So the target doubles again and again: 1, 2, 4, 8, 16.</p>
+<p>$$\text{copies} = \text{start} \times 2^{\text{cycles}}$$</p>
+
+<div class="worked">
+<p><b>Worked problem: how many cycles?</b> A sample holds 3 copies of a target. You want at least 100,000. How many cycles do you need?</p>
+<p><b>1. Set it up.</b> $3 \times 2^n$ must reach 100,000, so $2^n$ must reach 33,333.</p>
+<p><b>2. Count doublings.</b> $2^{10} = 1{,}024$. $2^{15} = 32{,}768$, a bit too small. $2^{16} = 65{,}536$.</p>
+<p><b>3. Answer.</b> 16 cycles. They give $3 \times 65{,}536 = 196{,}608$ copies.</p>
+<p>In real tubes the last cycles do less than double, because primers and nucleotides run low.</p>
+</div>
+
+<h2>What PCR can and cannot do</h2>
+<p>It needs only a trace of DNA, even from a hair or an old bone. That strength is also its weakness: a stray skin cell can be copied too. So each run includes a <b>negative control</b> with no template. A band there means contamination.</p>
+<p>You must also know the sequence at both ends of the target, or you cannot make primers. And PCR copies DNA. To detect RNA, for example the RNA of the virus that causes COVID-19, you first turn it into cDNA with reverse transcriptase (from Recombinant DNA and gene cloning). That is RT-PCR. When the machine measures the amount of DNA after every cycle, it can tell how much there was at the start. That is called quantitative PCR, or qPCR.</p>
+
+<h2>Gel electrophoresis: sorting by size</h2>
+<p>To see the result, put the DNA into a slab of gel in salt water and switch on an electric field. Each phosphate group is negative, so DNA moves toward the plus end. The gel is a mesh. Short pieces slip through faster and get farther. After a dye is added, all pieces of one length show up as a <b>band</b>.</p>
+<p>One lane holds a <b>DNA ladder</b> of known sizes. Compare your band with it to read the length.</p>
+<figure id="fig-gel" data-fig="pcr-gel-electrophoresis-fox-gel"><figcaption>PCR products of one gene from five foxes. The first lane is the ladder, with sizes in base pairs.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: read genotypes from a gel.</b> One allele of a gene in goats has a restriction site in the middle of a PCR product of 800 base pairs. The enzyme cuts it into 550 and 250. The other allele has no such site. After cutting, goat 1 shows bands at 800, 550 and 250. Goat 2 shows 550 and 250. What are their genotypes?</p>
+<p><b>1. What each allele gives.</b> With the site: 550 and 250. Without: 800.</p>
+<p><b>2. Goat 1.</b> It shows both patterns, so it has one allele of each kind. It is heterozygous.</p>
+<p><b>3. Goat 2.</b> No band at 800, so there is no uncut allele. It is homozygous for the allele with the site.</p>
+<p><b>4. Check sizes.</b> 550 + 250 = 800. The pieces of a cut product must add up to the whole.</p>
+</div>
+
+<h2>Finding one sequence among many</h2>
+<p>If you cut a whole genome and run it on a gel, you get a smear of a million pieces. A <b>DNA probe</b> finds the one you want. It is a short single strand with a label, and it pairs with the matching sequence. In a <b>Southern blot</b> the DNA is moved from the gel to a sheet and then probed. The same idea works on RNA (a northern blot). A western blot finds a protein, with antibodies in place of a probe. PCR has replaced many of these tests, but the principle of finding by pairing is everywhere in biology.</p>
+<table class="compare">
+<thead><tr><th></th><th>PCR</th><th>Cloning in bacteria</th></tr></thead>
+<tbody>
+<tr><th>Who copies</th><td>Taq polymerase in a tube</td><td>A living cell</td></tr>
+<tr><th>Time</th><td>Hours</td><td>Days</td></tr>
+<tr><th>What you must know</th><td>The sequence at both ends</td><td>No sequence is needed</td></tr>
+<tr><th>Protein from the gene</th><td>No</td><td>Yes, with the right promoter</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying by 2 × cycles.</b> Twenty cycles give 2<sup>20</sup>, about a million, not 40.</li>
+<li><b>Reading a gel upside down.</b> Small pieces are far from the wells.</li>
+<li><b>Calling an empty lane a result.</b> The reaction may have failed.</li>
+<li><b>Expecting two bands from each animal.</b> A homozygote has two alleles of one length, so it shows one band.</li>
+</ul>
