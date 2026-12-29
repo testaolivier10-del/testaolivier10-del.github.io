@@ -3914,6 +3914,86 @@
    "dependsOn": []
   },
   {
+   "id": "population-density",
+   "term": "population density",
+   "aliases": [
+    "population densities"
+   ],
+   "taughtIn": "density-dispersion",
+   "dependsOn": []
+  },
+  {
+   "id": "ecological-density",
+   "term": "ecological density",
+   "aliases": [],
+   "taughtIn": "density-dispersion",
+   "dependsOn": [
+    "population-density"
+   ]
+  },
+  {
+   "id": "dispersion-pattern",
+   "term": "dispersion pattern",
+   "aliases": [
+    "dispersion"
+   ],
+   "taughtIn": "density-dispersion",
+   "dependsOn": []
+  },
+  {
+   "id": "clumped-dispersion",
+   "term": "clumped dispersion",
+   "aliases": [
+    "clumped",
+    "clumping"
+   ],
+   "taughtIn": "density-dispersion",
+   "dependsOn": [
+    "dispersion-pattern"
+   ]
+  },
+  {
+   "id": "uniform-dispersion",
+   "term": "uniform dispersion",
+   "aliases": [
+    "regular dispersion"
+   ],
+   "taughtIn": "density-dispersion",
+   "dependsOn": [
+    "dispersion-pattern"
+   ]
+  },
+  {
+   "id": "random-dispersion",
+   "term": "random dispersion",
+   "aliases": [],
+   "taughtIn": "density-dispersion",
+   "dependsOn": [
+    "dispersion-pattern"
+   ]
+  },
+  {
+   "id": "variance-to-mean-ratio",
+   "term": "variance-to-mean ratio",
+   "aliases": [
+    "variance to mean ratio"
+   ],
+   "taughtIn": "density-dispersion",
+   "dependsOn": [
+    "dispersion-pattern"
+   ]
+  },
+  {
+   "id": "modular-organism",
+   "term": "modular organism",
+   "aliases": [
+    "genet",
+    "ramet"
+   ],
+   "taughtIn": "density-dispersion",
+   "dependsOn": []
+  },
+  {
    "id": "geometric-growth",
    "term": "geometric growth",
    "aliases": [
@@ -4579,6 +4659,60 @@
    "taughtIn": "allee-effects-chance",
    "dependsOn": [
     "stochastic-model"
+   ]
+  },
+  {
+   "id": "predation",
+   "term": "predation",
+   "aliases": [],
+   "taughtIn": "predator-prey-populations",
+   "dependsOn": []
+  },
+  {
+   "id": "predator-exclosure",
+   "term": "exclosure",
+   "aliases": [],
+   "taughtIn": "predator-prey-populations",
+   "dependsOn": [
+    "predation",
+    "control-group"
+   ]
+  },
+  {
+   "id": "compensatory-mortality",
+   "term": "compensatory mortality",
+   "aliases": [
+    "compensatory death",
+    "compensatory deaths"
+   ],
+   "taughtIn": "predator-prey-populations",
+   "dependsOn": [
+    "predation",
+    "density-dependence"
+   ]
+  },
+  {
+   "id": "additive-mortality",
+   "term": "additive mortality",
+   "aliases": [
+    "additive death",
+    "additive deaths"
+   ],
+   "taughtIn": "predator-prey-populations",
+   "dependsOn": [
+    "predation"
+   ]
+  },
+  {
+   "id": "predation-risk-effect",
+   "term": "risk effect",
+   "aliases": [
+    "nonconsumptive effect",
+    "landscape of fear"
+   ],
+   "taughtIn": "predator-prey-populations",
+   "dependsOn": [
+    "predation"
    ]
   }
  ],

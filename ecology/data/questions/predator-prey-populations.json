@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "predator-prey-populations-s1": {
+   "kind": "quantitative",
+   "title": "Cages on a mudflat",
+   "text": "Shorebirds feed on clams in the mud of a bay. In spring, 30 plots get one of three treatments, picked by lot: no cage, a full cage that keeps birds out, or a cage with two open sides that birds can walk through. After three months the clams are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Clams and shorebirds (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Clams per m² at the start",
+     "Clams per m² after three months"
+    ],
+    "rows": [
+     [
+      "No cage",
+      "410",
+      "120"
+     ],
+     [
+      "Full cage",
+      "405",
+      "300"
+     ],
+     [
+      "Cage with open sides",
+      "408",
+      "126"
+     ]
+    ]
+   }
+  },
+  "predator-prey-populations-s2": {
+   "kind": "quantitative",
+   "title": "Rabbits in two valleys",
+   "text": "In each valley, half of the land is kept free of foxes with a fence. Every autumn starts with 1,000 young rabbits on each half. On the open half, foxes kill 300 of them before winter.",
+   "invented": true,
+   "table": {
+    "caption": "Rabbits that live through the winter (invented data for practice)",
+    "cols": [
+     "Valley",
+     "Alive in spring, no foxes",
+     "Alive in spring, foxes present"
+    ],
+    "rows": [
+     [
+      "Stony valley (little winter food)",
+      "400",
+      "392"
+     ],
+     [
+      "Green valley (much winter food)",
+      "800",
+      "560"
+     ]
+    ]
+   }
+  },
+  "predator-prey-populations-s3": {
+   "kind": "quantitative",
+   "title": "Owl calls over a meadow",
+   "text": "Sixteen meadow plots are fenced and covered with nets, so that no predator can reach the voles inside. From speakers, half of the plots (picked by lot) hear owl calls at night. The others hear doves at the same loudness.",
+   "invented": true,
+   "table": {
+    "caption": "Voles that hear owls or doves (invented data for practice)",
+    "cols": [
+     "Sound",
+     "Feeding time per night (hours)",
+     "Young per female",
+     "Adults alive after the season"
+    ],
+    "rows": [
+     [
+      "Owls",
+      "3.1",
+      "8.4",
+      "81%"
+     ],
+     [
+      "Doves",
+      "4.6",
+      "12.0",
+      "82%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-predator-prey-populations-1",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a risk effect of a predator?",
+   "options": [
+    "The share of the prey that it kills in one year",
+    "The chance that the predator itself is hurt in a hunt",
+    "A cost to living prey of trying not to be eaten",
+    "The rise in predators when prey are easy to find"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Predators change prey in two ways: they remove some, and they frighten the rest.",
+    "options": [
+     "That is the direct effect, by killing.",
+     "That is a risk to the predator.",
+     "Right: hiding and watching take time away from feeding and breeding.",
+     "That is an effect of the prey on the predator."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-2",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the full cage with the open plots after three months. By what percent do the birds lower the number of clams?",
+   "stimulus": "predator-prey-populations-s1",
+   "why": {
+    "correct": "Without birds there are 300 clams. With birds there are 120. That is $\\frac{300 - 120}{300} = 0.60$, or 60% fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        300,
+        120
+       ]
+      },
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "You divided by 120. The plot without birds is the starting point, so divide by 300."
+     },
+     {
+      "value": 40,
+      "why": "That is the share that is left. The question asks how much is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-3",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the team add cages with open sides?",
+   "stimulus": "predator-prey-populations-s1",
+   "options": [
+    "To see whether the cage itself changes the clams",
+    "To let in just a few birds and so get a medium effect",
+    "To have more replicates of the full cage",
+    "To protect the clams from the sun at low tide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Its result, 126, is close to that of the open plots, 120. So the cage alone does little, and the difference comes from the birds.",
+    "options": [
+     "Right: a cage slows the water and gives shade. The open-sided cage has these, but lets birds in.",
+     "Birds could walk in freely. A medium effect was not the aim.",
+     "It is a different treatment, so it adds no replicate to the full cage.",
+     "Any shade is a side effect. The team wants to measure it, not to use it."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-4",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the cages with open sides had ended with 285 clams per m² instead of 126. What would you conclude?",
+   "stimulus": "predator-prey-populations-s1",
+   "options": [
+    "Birds eat even more clams than was thought",
+    "Birds and cages have effects of about the same size",
+    "The clams in open plots starved",
+    "Most of the gain comes from the cage itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why a good exclosure study has a control for the cage.",
+    "options": [
+     "Birds could walk into these cages, yet the clams lived.",
+     "The bird effect would nearly vanish.",
+     "Nothing in the table says so.",
+     "Right: clams would do well under a cage even where birds can feed."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-5",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In Green valley, what percent fewer rabbits are alive in spring where foxes hunt?",
+   "stimulus": "predator-prey-populations-s2",
+   "why": {
+    "correct": "$\\frac{800 - 560}{800} = 0.30$, so 30% fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        560
+       ]
+      },
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        240,
+        560
+       ]
+      },
+      "why": "Divide by the number without foxes, 800."
+     },
+     {
+      "value": 240,
+      "why": "That is the number of rabbits. The question asks for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-6",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which valley are the deaths from foxes compensatory?",
+   "stimulus": "predator-prey-populations-s2",
+   "options": [
+    "In Green valley, since food is rich there in winter",
+    "In Stony valley, since just as many live to spring",
+    "In both, since foxes kill 300 in each",
+    "In neither, since foxes kill rabbits in both"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare survivors with and without the predator. The number of kills does not tell you.",
+    "options": [
+     "There the kills lower the spring number by 30%.",
+     "Right: winter food is enough for about 400. Most of the rabbits that the foxes killed would have starved.",
+     "The same kill has different results.",
+     "Killing alone does not decide it. Look at the survivors."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-7",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Green valley, 80% of the rabbits live through winter when there are no foxes. If the 300 kills are fully additive, how many of the 1,000 should be alive in spring? Write the setup, then give the number.",
+   "stimulus": "predator-prey-populations-s2",
+   "why": {
+    "correct": "First the foxes take 300, then winter takes its usual 20% of the rest: $(1000 - 300) \\times 0.80 = 560$. The table shows 560, so the kills are fully additive here."
+   },
+   "setup": {
+    "answer": "(1000 - 300) * 0.80",
+    "mistakes": [
+     {
+      "expr": "1000 * 0.80",
+      "why": "That is the spring number without foxes. Take away the kills first."
+     },
+     {
+      "expr": "1000 * 0.80 - 300",
+      "why": "Some of the 300 would have died in winter anyway. Remove the kills first, and then apply the winter survival."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1000,
+         300
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-8",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent do owl calls lower the number of young per female?",
+   "stimulus": "predator-prey-populations-s3",
+   "why": {
+    "correct": "$\\frac{12.0 - 8.4}{12.0} = 0.30$, or 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        8.4
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is the difference in young. Divide it by 12.0."
+     },
+     {
+      "value": 70,
+      "why": "That is what is left. The drop is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-9",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the smaller number of young best?",
+   "stimulus": "predator-prey-populations-s3",
+   "options": [
+    "Owls caught the females with the most young",
+    "More adults died in the owl plots",
+    "Frightened females fed less",
+    "The plots with owl calls had poorer grass"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a pure risk effect. No predator ever touched the voles.",
+    "options": [
+     "Nets kept all owls out.",
+     "Adult survival is almost the same, 81% and 82%.",
+     "Right: feeding time fell by a third, and no vole was eaten.",
+     "The plots were picked by lot, so such differences should even out."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-10",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the other plots hear doves, and not silence?",
+   "stimulus": "predator-prey-populations-s3",
+   "options": [
+    "Doves calm the voles so that they breed at their best",
+    "To rule out an effect of noise as such",
+    "Silent plots would not have had the same number of voles",
+    "Dove calls draw owls to the plots that need them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Now the two groups differ in one thing: the sound of a predator.",
+    "options": [
+     "Doves were picked because they mean nothing to voles.",
+     "Right: both groups hear noise. They differ just in what the noise means.",
+     "The number of voles does not depend on the speaker.",
+     "Nets keep owls out, and that is not the plan."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-11",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Outside the nets, owls also kill 25% of the females before they breed. Start with 100 females. By what percent does the presence of owls lower the total number of young, by killing and fear together?",
+   "stimulus": "predator-prey-populations-s3",
+   "why": {
+    "correct": "Without owls: $100 \\times 12.0 = 1{,}200$ young. With owls: $75 \\times 8.4 = 630$. The drop is $\\frac{1200 - 630}{1200} = 0.475$, or 47.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.75,
+          0.7
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "You added 25% and 30%. The 30% applies to the 75 females that are left."
+     },
+     {
+      "value": 25,
+      "why": "That is the killing alone. The living females also have fewer young."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-12",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fox needs 500 g of food a day, and 70% of it is voles of 25 g each. How many voles does one fox eat in 365 days?",
+   "why": {
+    "correct": "Voles make up $500 \\times 0.70 = 350$ g a day, or $\\frac{350}{25} = 14$ voles. In a year that is $14 \\times 365 = 5{,}110$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          500,
+          0.7
+         ]
+        },
+        25
+       ]
+      },
+      365
+     ]
+    },
+    "prob": false,
+    "unit": "voles",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        365
+       ]
+      },
+      "why": "You let voles make up the whole diet. They are 70% of it."
+     },
+     {
+      "value": 14,
+      "why": "That is the number per day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-13",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Stoats are removed from island A, and ground birds there go from 40 to 90 pairs in five years. On island B stoats stay, and the birds go from 42 to 60 pairs. How many extra pairs does the removal explain, if the islands would otherwise have changed alike?",
+   "why": {
+    "correct": "Island A gained 50 pairs and island B gained 18. The removal explains the difference: $50 - 18 = 32$ pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        40
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        42
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pairs",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Island B gained pairs too, without any removal. Take that away."
+     },
+     {
+      "value": 30,
+      "why": "That compares the islands at the end only. They did not start alike."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-14",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Across 20 forests, there are more wolves where there are more deer. A student says that this shows that wolves do not reduce deer. What is wrong?",
+   "options": [
+    "Nothing: if wolves reduced deer, the line would have to go down",
+    "Wolves are too hard to count for such a graph to be of any use",
+    "The graph shows that wolves help deer",
+    "More deer can feed more wolves, so cause may run the other way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Prey affect predators as well. A survey mixes both directions.",
+    "options": [
+     "Good forests can support many of both, which hides any effect of the wolves.",
+     "Counting errors exist, but they are not the main flaw.",
+     "A pattern across forests does not show cause.",
+     "Right: to see what wolves do, add or remove wolves and watch the deer."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-15",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about hunting by pumas.",
+   "why": {
+    "correct": "Compare the survivors with what the food allows."
+   },
+   "specific": {
+    "frame": "If winter food can feed just 200 deer, and 300 are alive in autumn, the first 100 deaths from pumas are mostly ___. Beyond that, each extra kill is ___, and the spring number ___.",
+    "slots": {
+     "a": {
+      "label": "First deaths",
+      "options": [
+       "compensatory",
+       "additive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those 100 deer would have starved in winter anyway."
+      }
+     },
+     "b": {
+      "label": "Later kills",
+      "options": [
+       "additive",
+       "compensatory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Below 200 deer there is food for all, so a killed deer would have lived."
+      }
+     },
+     "c": {
+      "label": "Spring number",
+      "options": [
+       "falls",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no surplus left to replace the kill."
+      }
+     }
+    },
+    "model": "The first 100 deaths from pumas are mostly compensatory. Beyond that, each extra kill is additive, and the spring number falls."
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-16",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings are good evidence that a predator limits its prey? Select all that apply.",
+   "options": [
+    "Prey rise after the predator is removed, and not on a similar site where it stays",
+    "Prey remains are found in most of the predator's droppings",
+    "The predator kills 200 prey in a year",
+    "Prey are three times as common inside exclosures as outside, and cages alone have no effect"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Diet and kill counts show that predation happens. An experiment shows that it matters.",
+    "options": [
+     "Right: this compares before with after and has a control site.",
+     "This shows what it eats, not whether prey numbers would be higher without it.",
+     "These deaths may be compensatory.",
+     "Right: the predator is the difference."
+    ]
+   }
+  },
+  {
+   "id": "eco-predator-prey-populations-17",
+   "unit": "predation-herbivory",
+   "topic": "predator-prey-populations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Serengeti National Park, zebra-sized and smaller grazers are killed mostly by predators. Adult elephants, rhinos and hippos almost never are. What probably limits the number of the largest grazers?",
+   "options": [
+    "Food, since few predators can kill them",
+    "Lions, since they need the most meat",
+    "Risk effects, since large animals are easy to see",
+    "Nothing, since their numbers can rise forever"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The question \"food or enemies?\" can have different answers for species that share the same plain.",
+    "options": [
+     "Right: Sinclair and colleagues (2003) found the change at a body weight of about 150 kg.",
+     "Lions seldom kill healthy adults of this size.",
+     "They have little to fear, so risk changes little for them.",
+     "Without predators, food runs short in the end."
+    ]
+   }
+  }
+ ]
+}
