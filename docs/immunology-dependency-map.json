@@ -7750,6 +7750,80 @@
    ]
   },
   {
+   "id": "fungal-cell-wall",
+   "term": "fungal cell wall",
+   "aliases": [
+    "fungal wall",
+    "chitin"
+   ],
+   "taughtIn": "fungal-immunity",
+   "dependsOn": [
+    "pamp",
+    "c-type-lectin-receptor"
+   ]
+  },
+  {
+   "id": "card9",
+   "term": "CARD9",
+   "aliases": [],
+   "taughtIn": "fungal-immunity",
+   "dependsOn": [
+    "c-type-lectin-receptor",
+    "nf-kb"
+   ]
+  },
+  {
+   "id": "dimorphic-fungus",
+   "term": "dimorphic fungus",
+   "aliases": [
+    "dimorphic fungi",
+    "thermal switch"
+   ],
+   "taughtIn": "fungal-immunity",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "opportunistic-fungal-infection",
+   "term": "opportunistic fungal infection",
+   "aliases": [
+    "opportunistic infection",
+    "opportunistic fungus"
+   ],
+   "taughtIn": "fungal-immunity",
+   "dependsOn": [
+    "immunodeficiency",
+    "fungal-cell-wall"
+   ]
+  },
+  {
+   "id": "invasive-fungal-disease",
+   "term": "invasive fungal disease",
+   "aliases": [
+    "invasive infection",
+    "invasive aspergillosis",
+    "invasive candidiasis"
+   ],
+   "taughtIn": "fungal-immunity",
+   "dependsOn": [
+    "opportunistic-fungal-infection",
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "cryptococcal-capsule",
+   "term": "cryptococcal capsule",
+   "aliases": [
+    "polysaccharide capsule of Cryptococcus"
+   ],
+   "taughtIn": "fungal-immunity",
+   "dependsOn": [
+    "opsonin",
+    "macrophage"
+   ]
+  },
+  {
    "id": "hypersensitivity",
    "term": "hypersensitivity",
    "aliases": [
@@ -8257,19 +8331,6 @@
    ]
   },
   {
-   "id": "opportunistic-infection",
-   "term": "opportunistic infection",
-   "aliases": [
-    "opportunistic infections",
-    "opportunistic microbe",
-    "opportunistic pathogen"
-   ],
-   "taughtIn": "secondary-immunodeficiency",
-   "dependsOn": [
-    "immunodeficiency"
-   ]
-  },
-  {
    "id": "protein-energy-malnutrition",
    "term": "protein-energy malnutrition",
    "aliases": [
@@ -8310,6 +8371,96 @@
    "taughtIn": "secondary-immunodeficiency",
    "dependsOn": [
     "memory-cell"
+   ]
+  },
+  {
+   "id": "human-immunodeficiency-virus",
+   "term": "human immunodeficiency virus",
+   "aliases": [
+    "HIV-1",
+    "HIV-2"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "immunodeficiency"
+   ]
+  },
+  {
+   "id": "retrovirus",
+   "term": "retrovirus",
+   "aliases": [
+    "retroviruses"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "human-immunodeficiency-virus"
+   ]
+  },
+  {
+   "id": "reverse-transcriptase",
+   "term": "reverse transcriptase",
+   "aliases": [
+    "reverse transcription"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "retrovirus"
+   ]
+  },
+  {
+   "id": "gp120-gp41",
+   "term": "gp120",
+   "aliases": [
+    "gp41",
+    "envelope glycoprotein"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "human-immunodeficiency-virus",
+    "coreceptor"
+   ]
+  },
+  {
+   "id": "ccr5",
+   "term": "CCR5",
+   "aliases": [
+    "CCR5-Δ32",
+    "HIV coreceptor"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "chemokine"
+   ]
+  },
+  {
+   "id": "integrase",
+   "term": "integrase",
+   "aliases": [],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "retrovirus"
+   ]
+  },
+  {
+   "id": "provirus",
+   "term": "provirus",
+   "aliases": [
+    "integrated viral DNA"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "integrase"
+   ]
+  },
+  {
+   "id": "hiv-protease",
+   "term": "HIV protease",
+   "aliases": [
+    "viral protease"
+   ],
+   "taughtIn": "hiv-infection",
+   "dependsOn": [
+    "human-immunodeficiency-virus"
    ]
   },
   {
