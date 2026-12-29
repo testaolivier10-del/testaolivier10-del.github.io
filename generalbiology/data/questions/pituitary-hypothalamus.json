@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "pituitary-hypothalamus-s1": {
+   "kind": "quantitative",
+   "title": "Four blood tests",
+   "text": "The thyroid axis is tested in four people. The levels are given in units in which the usual value is 1.0.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests (usual value = 1.0) (invented data for practice)",
+    "cols": [
+     "Person",
+     "TSH from the pituitary",
+     "Thyroid hormone"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "2",
+      "15",
+      "0.3"
+     ],
+     [
+      "3",
+      "0.1",
+      "0.3"
+     ],
+     [
+      "4",
+      "0.02",
+      "3.1"
+     ]
+    ]
+   }
+  },
+  "pituitary-hypothalamus-s2": {
+   "kind": "quantitative",
+   "title": "A cut stalk",
+   "text": "In rats the stalk between hypothalamus and pituitary is cut, so that the small vessels no longer connect them. The pituitary still gets blood from other vessels. Hormone levels are measured one week later.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones of the anterior pituitary (units) (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Growth hormone",
+      "20",
+      "5"
+     ],
+     [
+      "TSH",
+      "8",
+      "2"
+     ],
+     [
+      "Prolactin",
+      "10",
+      "32"
+     ]
+    ]
+   }
+  },
+  "pituitary-hypothalamus-s3": {
+   "kind": "quantitative",
+   "title": "Water in, water out",
+   "text": "Blood and urine of a healthy adult are measured in three situations. The unit mOsm/L gives the amount of dissolved particles.",
+   "invented": true,
+   "table": {
+    "caption": "Blood and urine (invented data for practice)",
+    "cols": [
+     "Situation",
+     "Blood (mOsm/L)",
+     "ADH (units)",
+     "Urine (mL per hour)"
+    ],
+    "rows": [
+     [
+      "Usual day",
+      "290",
+      "3",
+      "60"
+     ],
+     [
+      "After drinking 1 L of water",
+      "285",
+      "0.5",
+      "420"
+     ],
+     [
+      "After a long hike without water",
+      "297",
+      "9",
+      "25"
+     ]
+    ]
+   }
+  },
+  "pituitary-hypothalamus-s4": {
+   "kind": "quantitative",
+   "title": "A night in the sleep lab",
+   "text": "Blood is taken from a sleeping volunteer every 90 minutes. Growth hormone and IGF-1, a hormone that the liver makes in response to it, are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Two hormones in one night (invented data for practice)",
+    "cols": [
+     "Time",
+     "Growth hormone (µg/L)",
+     "IGF-1 (µg/L)"
+    ],
+    "rows": [
+     [
+      "22:00",
+      "0.4",
+      "210"
+     ],
+     [
+      "23:30",
+      "14.0",
+      "206"
+     ],
+     [
+      "1:00",
+      "2.2",
+      "208"
+     ],
+     [
+      "2:30",
+      "8.0",
+      "212"
+     ],
+     [
+      "4:00",
+      "1.0",
+      "207"
+     ],
+     [
+      "5:30",
+      "0.4",
+      "211"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-pituitary-hypothalamus-1",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the fault most likely lie in person 2?",
+   "stimulus": "pituitary-hypothalamus-s1",
+   "options": [
+    "In the hypothalamus, which sends no signal",
+    "In the pituitary, which makes too little",
+    "In the thyroid, which responds poorly",
+    "In the body cells, which use up the hormone too fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High order, low product: look at the last gland.",
+    "options": [
+     "Then TSH would be low as well.",
+     "Its hormone is 15 times the usual level.",
+     "Right: little thyroid hormone means a weak brake, so the pituitary calls louder and louder.",
+     "Use by cells does not lead to such a high TSH with such a low hormone level."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-2",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "And in person 3?",
+   "stimulus": "pituitary-hypothalamus-s1",
+   "options": [
+    "In the thyroid",
+    "In the pituitary or above it",
+    "In the receptors of the body cells for thyroid hormone",
+    "There is no fault"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low order, low product: look higher up in the chain.",
+    "options": [
+     "A failing thyroid would drive TSH up.",
+     "Right: with so little thyroid hormone, TSH should be high. The order is missing.",
+     "Then the hormone level itself would not be low.",
+     "0.3 is far below the usual value."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-3",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Person 3 gets an injection of TSH. What happens?",
+   "stimulus": "pituitary-hypothalamus-s1",
+   "options": [
+    "The thyroid releases more hormone",
+    "Nothing, since the thyroid is broken",
+    "The pituitary makes more TSH",
+    "The hypothalamus grows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doctors use this logic to find the weak link of an axis.",
+    "options": [
+     "Right: this gland is healthy and was waiting for a signal.",
+     "The low TSH explains the low hormone level. There is no sign of a broken thyroid.",
+     "More thyroid hormone brakes the pituitary.",
+     "A single injection has no such effect."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-4",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In person 4 the thyroid works without orders. Why is TSH almost zero?",
+   "stimulus": "pituitary-hypothalamus-s1",
+   "options": [
+    "TSH is used up by the thyroid",
+    "The pituitary has been destroyed",
+    "Thyroid hormone turns into TSH",
+    "Thyroid hormone is a brake"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In Graves disease, proteins of the immune system imitate TSH and keep the thyroid running.",
+    "options": [
+     "Glands do not empty the blood of a hormone in this way.",
+     "It is healthy. It is held back.",
+     "The two are made in different glands from different parts.",
+     "Right: much of it is a strong one, and negative feedback shuts down TRH and TSH."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-5",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does growth hormone fall?",
+   "stimulus": "pituitary-hypothalamus-s2",
+   "why": {
+    "correct": "$\\frac{20 - 5}{20} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      15,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-6",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the row for prolactin show?",
+   "stimulus": "pituitary-hypothalamus-s2",
+   "options": [
+    "The hypothalamus mostly holds prolactin back",
+    "The hypothalamus drives the release of prolactin",
+    "Prolactin is made in the hypothalamus",
+    "The cut has turned other cells into prolactin cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The brake is a small molecule called dopamine. Drugs that block dopamine can cause a flow of milk.",
+    "options": [
+     "Right: without its signal, the pituitary releases more.",
+     "Then it would fall like the other two.",
+     "It goes on, and even rises, without any link to it.",
+     "One week and one cut do not call for such an idea. A lost brake is simpler."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-7",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to ADH if the nerve cells that run through the stalk were cut as well?",
+   "stimulus": "pituitary-hypothalamus-s2",
+   "options": [
+    "It would rise, as prolactin does",
+    "It would stay the same, since the pituitary makes it",
+    "It would fall, since its path is cut",
+    "It would turn into oxytocin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two parts of the pituitary are wired in different ways.",
+    "options": [
+     "ADH is not made by the pituitary, so no brake is lost there.",
+     "The posterior part stores and releases it. The hypothalamus makes it.",
+     "Right: ADH is made in the hypothalamus and travels inside the nerve cells.",
+     "They are two separate peptides."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-8",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much urine per hour is made after drinking as after the hike?",
+   "stimulus": "pituitary-hypothalamus-s3",
+   "why": {
+    "correct": "$\\frac{420}{25} = 16.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      420,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 395,
+      "why": "That is the difference. Divide."
+     },
+     {
+      "value": 7,
+      "why": "That compares with the usual day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-9",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does ADH do, judging from the table?",
+   "stimulus": "pituitary-hypothalamus-s3",
+   "options": [
+    "It makes the kidneys release more water",
+    "It makes the kidneys keep water",
+    "It makes the blood more concentrated",
+    "It makes a person drink"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Diuresis means a strong flow of urine. The hormone is <i>anti</i>-diuretic.",
+    "options": [
+     "The most ADH goes with the least urine.",
+     "Right: more ADH, less urine.",
+     "It rises when the blood is concentrated and works against that.",
+     "Thirst is a separate response. The table does not show it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-10",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person’s posterior pituitary was destroyed in an accident. What do you expect without treatment?",
+   "stimulus": "pituitary-hypothalamus-s3",
+   "options": [
+    "Very little urine and swollen legs",
+    "No change, since the kidneys control themselves",
+    "A stop of growth",
+    "Many liters of dilute urine and strong thirst"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The condition is called arginine vasopressin deficiency, formerly diabetes insipidus. It has nothing to do with sugar.",
+    "options": [
+     "This would come from too much ADH, not from too little.",
+     "They wait for ADH to tell them how much water to keep.",
+     "Growth hormone comes from the anterior part.",
+     "Right: without ADH the kidneys let the water go. The person has to drink all the time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-11",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean level of growth hormone over the six samples, in µg/L?",
+   "stimulus": "pituitary-hypothalamus-s4",
+   "why": {
+    "correct": "The sum is 26.0, and $\\frac{26.0}{6} = 4.3$ µg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       0.4,
+       14,
+       2.2,
+       8,
+       1,
+       0.4
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "µg/L",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the sum. Divide by the number of samples."
+     },
+     {
+      "value": 1.6,
+      "why": "That is the median. The question asks for the mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-12",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high as the lowest value is the highest value of growth hormone?",
+   "stimulus": "pituitary-hypothalamus-s4",
+   "why": {
+    "correct": "$\\frac{14.0}{0.4} = 35$ times, within an hour and a half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 13.6,
+      "why": "That is the difference. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-13",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor wants to know from one blood sample whether a child makes enough growth hormone. Why is IGF-1 the better one to measure?",
+   "stimulus": "pituitary-hypothalamus-s4",
+   "options": [
+    "Its level hardly changes from hour to hour",
+    "Its level is higher, so it is the more important hormone",
+    "It is made by the pituitary, just like growth hormone",
+    "It is released in pulses, just like growth hormone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The liver evens out the pulses. IGF-1 reflects the growth hormone of the past day or so.",
+    "options": [
+     "Right: a single value of growth hormone can be low by chance, between two pulses.",
+     "A larger number does not mean more importance.",
+     "It is made by the liver.",
+     "The column shows almost steady values."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-14",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a tropic hormone?",
+   "options": [
+    "A hormone of animals in warm countries",
+    "A hormone that acts on another gland",
+    "A hormone that makes plants bend",
+    "A hormone that is released into a duct"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tropic hormones are the middle link of an axis.",
+    "options": [
+     "The word comes from Greek “trophe” or “tropos”, not from the tropics.",
+     "Right: TSH acts on the thyroid, for example.",
+     "Tropisms in plants have a similar name but another meaning.",
+     "Hormones are released into the blood."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-15",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby begins to suck. About half a minute later milk flows. Then the mother stops nursing, and the flow stops. Which chain fits?",
+   "options": [
+    "Sucking, prolactin from the pancreas, milk",
+    "Sucking, TSH, thyroid hormone, milk",
+    "Sucking, nerves to the brain, oxytocin, milk",
+    "Sucking, ADH, kidneys, milk"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Prolactin makes the milk. Oxytocin lets it down.",
+    "options": [
+     "The pancreas makes no prolactin, and prolactin acts over hours.",
+     "This axis sets the metabolic rate.",
+     "Right: oxytocin makes tiny muscle-like cells squeeze the milk out.",
+     "ADH acts on the balance of water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-16",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tumor of the anterior pituitary releases too much growth hormone. Which effects can follow? Select all that apply.",
+   "options": [
+    "A child grows unusually tall",
+    "An adult grows taller again",
+    "In an adult, hands, feet and jaw become larger",
+    "The kidneys lose large amounts of water"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The same hormone has different effects before and after the bones have stopped lengthening.",
+    "options": [
+     "Right: the long bones can still lengthen.",
+     "Not right: in adults the growth zones of the long bones have closed.",
+     "Right: this is acromegaly. Other tissues and bones still thicken.",
+     "Not right: this comes from a lack of ADH."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pituitary-hypothalamus-17",
+   "unit": "animal-body-hormones",
+   "topic": "pituitary-hypothalamus",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two parts of the pituitary.",
+   "why": {
+    "correct": "Nerve cells reach the back part. Blood vessels reach the front part."
+   },
+   "specific": {
+    "frame": "The posterior part releases hormones that were made in the ___. The anterior part makes its own hormones. It gets its orders through ___. ADH comes from the ___ part.",
+    "slots": {
+     "a": {
+      "label": "Made in",
+      "options": [
+       "hypothalamus",
+       "thyroid",
+       "kidney"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The thyroid makes its own hormones in the neck.",
+       "2": "The kidney is a target of ADH."
+      }
+     },
+     "b": {
+      "label": "Orders come through",
+      "options": [
+       "small blood vessels",
+       "a duct",
+       "the spinal cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Endocrine glands have no ducts.",
+       "2": "The hypothalamus lies right above the gland. No detour is needed."
+      }
+     },
+     "c": {
+      "label": "ADH",
+      "options": [
+       "posterior",
+       "anterior"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That part makes growth hormone, prolactin and tropic hormones."
+      }
+     }
+    },
+    "model": "The posterior part releases hormones made in the hypothalamus. The anterior part gets its orders through small blood vessels. ADH comes from the posterior part."
+   }
+  }
+ ]
+}
