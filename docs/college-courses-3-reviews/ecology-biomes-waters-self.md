@@ -1,6 +1,6 @@
 # Ecology, chapter 3 (Biomes and aquatic systems): self report, 2026-12-28
 
-8 topics, 18 items each (144), 19 figures, 2 written problems (`frq-cisco-summer-squeeze`, 9 points; `frq-two-towns-one-rainfall`, 8 points).
+8 topics, 18 items each (144), 18 figures, 2 written problems (`frq-cisco-summer-squeeze`, 9 points; `frq-two-towns-one-rainfall`, 8 points).
 All topics pass the content check and the map check. Every figure was looked at as a PNG.
 
 ## Facts and where they were checked
