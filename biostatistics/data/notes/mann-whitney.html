@@ -1,0 +1,67 @@
+<p>A wildlife clinic treats 11 birds with a broken wing. Chance decides which birds get a soft wrap and which a splint. The days until each bird can fly again (invented data):</p>
+<table class="compare">
+<thead><tr><th>Bandage</th><th>Days until flying</th><th>Median</th></tr></thead>
+<tbody>
+<tr><th>Soft wrap</th><td>19, 24, 31, 38, 47, 160</td><td>34.5</td></tr>
+<tr><th>Splint</th><td>11, 13, 16, 22, 27</td><td>16</td></tr>
+</tbody>
+</table>
+<p>The splint looks faster. But the bird with 160 days inflates the standard deviation, and the Welch test gives p = 0.17. There are too few birds for the central limit theorem to help. The birds are not paired, so the signed-rank test does not fit either.</p>
+
+<h2>Rank everything together</h2>
+<p>If the bandage made no difference, the low and high values would be spread over both groups by luck. So put all 11 values in one line and give them ranks. Then add up the ranks of each group, its rank sum.</p>
+<figure id="fig-ranks" data-fig="mann-whitney-ranks"><figcaption>The bird with 160 days gets rank 11. It would get the same rank with 48 days.</figcaption></figure>
+<p>A group with more birds has a larger rank sum just because of its size. To correct for that, subtract the smallest sum it could have:</p>
+<p>$$U_1 = R_1 - \frac{n_1(n_1 + 1)}{2}$$</p>
+<p>This is the <b>U statistic</b>, and the test is the <b>Mann-Whitney U test</b>. Wilcoxon had the same idea with the rank sum itself, so it is also called the Wilcoxon rank-sum test. Both give the same p-value. Do not confuse it with the Wilcoxon <i>signed</i>-rank test, which is for pairs.</p>
+<div class="worked">
+<p><b>Worked problem: wrap or splint.</b> Test at α = 0.05 whether healing times differ.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: healing times have the same distribution with both bandages. <i>H</i><sub>A</sub>: one bandage tends to give longer times.</p>
+<p><b>2. Rank sums.</b> Splint: 1 + 2 + 3 + 5 + 7 = 18. Wrap: 48. Check: 18 + 48 = 66, and $\frac{11 \times 12}{2} = 66$.</p>
+<p><b>3. U for the splint.</b> $18 - \frac{5 \times 6}{2} = 3$.</p>
+<p><b>4. U for the wrap.</b> $48 - \frac{6 \times 7}{2} = 27$. Check: 3 + 27 = 30 = 5 × 6.</p>
+<p><b>5. Decision.</b> The smaller U is 3. For groups of 5 and 6, a two-sided test at 0.05 rejects if it is 3 or less. Reject. Software gives p = 0.030.</p>
+<p><b>6. Conclusion.</b> Birds with a splint tend to fly again sooner. The medians are 16 and 34.5 days.</p>
+</div>
+
+<h2>What U means</h2>
+<p>U has a simple meaning. Take each splint bird and compare it with each wrap bird. That makes 5 × 6 = 30 pairs. U counts the pairs in which the splint bird took longer.</p>
+<figure id="fig-pairs" data-fig="mann-whitney-pairs"><figcaption>The splint "loses" just 3 of 30 pairs. A tie would count as half a pair.</figcaption></figure>
+<p>So $\frac{27}{30} = 0.90$ is the chance that a randomly picked wrap bird takes longer than a randomly picked splint bird. This is the <b>probability of superiority</b>, a natural effect size for this test. A value of 0.5 means no tendency either way, and 1 means no overlap at all.</p>
+
+<h2>Larger groups</h2>
+<p>With more than about 20 values in a group, use a normal approximation. If the null hypothesis is true, U has</p>
+<p>$$\text{mean} = \frac{n_1 n_2}{2}, \qquad SD = \sqrt{\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}$$</p>
+<div class="worked">
+<p><b>Worked problem: appetite after an operation.</b> Patients rate their appetite from 0 to 10. For 22 patients with ginger tea and 24 with plain tea, U for ginger is 358. Is there a difference?</p>
+<p><b>1. Expected U.</b> $\frac{22 \times 24}{2} = 264$.</p>
+<p><b>2. Standard deviation.</b> $\sqrt{\frac{22 \times 24 \times 47}{12}} = \sqrt{2068} = 45.5$.</p>
+<p><b>3. z.</b> $\frac{358 - 264}{45.5} = 2.07$, and the two-sided p-value is 0.039.</p>
+<p><b>4. Share of pairs.</b> $\frac{358}{528} = 0.68$.</p>
+<p><b>5. Conclusion.</b> Appetite ratings tend to be higher with ginger tea. In about 2 of 3 pairs the ginger patient has the higher rating.</p>
+</div>
+<p>With many ties, software makes this standard deviation a little smaller. It may also use a half-step correction, so its p-value can differ slightly from yours.</p>
+
+<h2>Is it a test of medians?</h2>
+<p>Many books say so, and it is right under one condition: both groups have the same shape and spread, so that one is a shifted copy of the other. If the shapes differ, two groups with equal medians can still give a small p-value. The safe wording is "values in one group tend to be larger".</p>
+
+<h2>t-test or ranks?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Two-sample t</th><th>Mann-Whitney U</th></tr></thead>
+<tbody>
+<tr><th>Compares</th><td>Means</td><td>Which group tends to be larger</td></tr>
+<tr><th>Data</th><td>Numbers</td><td>Numbers or ordered categories</td></tr>
+<tr><th>Outliers</th><td>Can ruin it</td><td>Little effect</td></tr>
+<tr><th>Gives an interval in units</th><td>Yes</td><td>Not directly</td></tr>
+<tr><th>Independent units</th><td>Needed</td><td>Needed</td></tr>
+</tbody>
+</table>
+<p>With normal data the U test loses about as little power as the signed-rank test does. With heavy tails it can be much stronger than the t-test. In very small groups it has a floor: with 3 against 3, the smallest two-sided p-value is 0.10.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Ranking each group on its own.</b> Rank all values in one line.</li>
+<li><b>Forgetting that a small U is the strong result.</b></li>
+<li><b>Using it for pairs.</b> Before and after data need a signed-rank or sign test.</li>
+<li><b>Reporting means.</b> Give medians, or the share of pairs.</li>
+</ul>

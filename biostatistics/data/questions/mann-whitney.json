@@ -1,0 +1,747 @@
+{
+ "stimuli": {
+  "mann-whitney-s1": {
+   "kind": "quantitative",
+   "title": "Voles and the call of an owl",
+   "text": "Ten bank voles sit in ten separate shelters. Five, picked at random, hear a recorded owl call, and five hear a recorded songbird. The table gives the minutes until each vole comes out.",
+   "invented": true,
+   "table": {
+    "caption": "Time in the shelter (invented data for practice)",
+    "cols": [
+     "Sound",
+     "Minutes until the vole comes out"
+    ],
+    "rows": [
+     [
+      "Songbird",
+      "4, 7, 9, 12, 17"
+     ],
+     [
+      "Owl",
+      "15, 18, 21, 26, 44"
+     ]
+    ]
+   }
+  },
+  "mann-whitney-s2": {
+   "kind": "quantitative",
+   "title": "Itching after two sprays",
+   "text": "Fifty-five people with insect bites are assigned at random to two sprays. After an hour they rate the itch from 0 to 10. Many ratings are 0 or 1, and a few are 9 or 10.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a Mann-Whitney U test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "People",
+      "25 (spray A), 30 (spray B)"
+     ],
+     [
+      "Median itch",
+      "2 (A), 4 (B)"
+     ],
+     [
+      "U for spray A",
+      "245"
+     ],
+     [
+      "Expected U if there is no difference",
+      "375"
+     ],
+     [
+      "Standard deviation of U",
+      "59.2"
+     ],
+     [
+      "z",
+      "−2.20"
+     ],
+     [
+      "p, two-sided",
+      "0.028"
+     ]
+    ]
+   }
+  },
+  "mann-whitney-s3": {
+   "kind": "quantitative",
+   "title": "Choose the test",
+   "text": "Four studies are ready to be analyzed.",
+   "invented": true,
+   "table": {
+    "caption": "Four studies (invented data for practice)",
+    "cols": [
+     "Study",
+     "Design and data"
+    ],
+    "rows": [
+     [
+      "1",
+      "Weight of 40 kittens on food A and 40 on food B; both groups look normal"
+     ],
+     [
+      "2",
+      "Days until a cut heals in 9 patients with honey gel and 9 other patients with plain gel; two values are extremely long"
+     ],
+     [
+      "3",
+      "Sleep quality (\"poor\", \"fair\", \"good\", \"very good\") of 20 people before and after a course"
+     ],
+     [
+      "4",
+      "Noise at 12 nests in a city and 14 in a forest; strong right skew, no zeros"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-mann-whitney-1",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rank all ten times together, from 1 for the shortest. What is the sum of the ranks in the songbird group?",
+   "stimulus": "mann-whitney-s1",
+   "why": {
+    "correct": "In order: 4, 7, 9, 12, <b>15</b>, 17, <b>18, 21, 26, 44</b> (owl in bold). The songbird voles have ranks 1, 2, 3, 4 and 6, and the sum is 16."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mannU",
+     "args": [
+      [
+       4,
+       7,
+       9,
+       12,
+       17
+      ],
+      [
+       15,
+       18,
+       21,
+       26,
+       44
+      ]
+     ],
+     "pick": "R1"
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "The 17 comes after the 15 of the owl group, so it has rank 6 and not 5."
+     },
+     {
+      "value": 39,
+      "why": "That is the rank sum of the owl group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-2",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find U for the songbird group with $U = R - \\frac{n(n + 1)}{2}$.",
+   "stimulus": "mann-whitney-s1",
+   "why": {
+    "correct": "$U = 16 - \\frac{5 \\times 6}{2} = 16 - 15 = 1$. Of the 25 pairs, just one has the songbird vole staying longer: 17 against 15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mannU",
+     "args": [
+      [
+       4,
+       7,
+       9,
+       12,
+       17
+      ],
+      [
+       15,
+       18,
+       21,
+       26,
+       44
+      ]
+     ],
+     "pick": "U1"
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "16 is the rank sum. Subtract the smallest value it can have, 15."
+     },
+     {
+      "value": 24,
+      "why": "24 is U for the owl group. The two values add up to 5 × 5 = 25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-3",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For two groups of 5, a two-sided test at α = 0.05 rejects if the smaller U is 2 or less. Which conclusion fits?",
+   "stimulus": "mann-whitney-s1",
+   "options": [
+    "Fail to reject, since U = 1 is small",
+    "Reject: the mean time is 1 minute longer with the owl call",
+    "Reject: each vole with the owl call stays longer than each other vole",
+    "Reject: voles tend to stay in longer after an owl call"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "State the direction in words such as \"tend to be longer\".",
+    "options": [
+     "Small values of the smaller U are the extreme ones.",
+     "U counts pairs. It is not a time.",
+     "One songbird vole (17) stayed longer than one owl vole (15).",
+     "Right: p = 0.016."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-4",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A typing error is found: the 44 should have been 144. What happens to U and its p-value?",
+   "stimulus": "mann-whitney-s1",
+   "options": [
+    "Nothing, since 144 still has the highest rank",
+    "U falls to 0, since the groups lie further apart",
+    "The p-value rises, since the owl group now has more scatter",
+    "The p-value falls, since the difference between the means grows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why the test handles outliers so well.",
+    "options": [
+     "Right: ranks do not see how far away the largest value is.",
+     "The one pair with 17 against 15 is still there.",
+     "That would happen with a t-test.",
+     "The test does not use the means."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-5",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the team choose this test and not a t-test?",
+   "stimulus": "mann-whitney-s2",
+   "options": [
+    "The groups have different sizes",
+    "The people were assigned at random",
+    "The ratings are skewed, and the steps from 0 to 10 may not be equal",
+    "The team wanted to compare the two spreads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With an ordered scale you know which rating is higher, but not that 8 is twice as bad as 4.",
+    "options": [
+     "A t-test handles that too.",
+     "Random assignment is good for any test.",
+     "Right: ranks need just an order.",
+     "This test is about which group tends to have larger values."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-6",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pairs, one person from each group, does U look at?",
+   "stimulus": "mann-whitney-s2",
+   "why": {
+    "correct": "$25 \\times 30 = 750$ pairs. If there is no difference, half of them, 375, should go each way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "55 is the number of people. Each person with A is compared with each person with B."
+     },
+     {
+      "value": 375,
+      "why": "375 is half of the pairs, the expected U."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-7",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what share of the pairs does the person with spray <i>A</i> have the higher itch rating? (Ties count one half.)",
+   "stimulus": "mann-whitney-s2",
+   "why": {
+    "correct": "$\\frac{245}{750} = 0.33$. So in about 2 of 3 pairs the person with spray B itches more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      245,
+      750
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        245,
+        375
+       ]
+      },
+      "why": "Divide by all 750 pairs, not by the expected U."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        505,
+        750
+       ]
+      },
+      "why": "That is the share of pairs in which B is higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-8",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements fit the output? Select all that apply.",
+   "stimulus": "mann-whitney-s2",
+   "options": [
+    "The mean rating is 2 points lower with spray A",
+    "Ratings tend to be lower with spray A",
+    "Spray A works for 67% of the people",
+    "Without a placebo group, nothing can be said about A against B"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The result says which spray tends to give lower ratings. It does not say how much lower.",
+    "options": [
+     "2 and 4 are medians. The test does not compare means.",
+     "Right: U for A is well below its expected value, and p = 0.028.",
+     "0.67 is a share of pairs, not of people who got better.",
+     "The two sprays are compared with each other. What is missing is how each does against no treatment."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-9",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which study is the Mann-Whitney U test the clearest choice?",
+   "stimulus": "mann-whitney-s3",
+   "options": [
+    "Study 1",
+    "Study 2",
+    "Study 3",
+    "Study 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Independent groups, small samples and outliers: use ranks.",
+    "options": [
+     "A two-sample t-test fits, and it gives a difference in grams.",
+     "Right: two independent groups, few values and outliers.",
+     "These data are paired.",
+     "The test would work, but logs and a t-test are just as good and give a ratio."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-10",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fits study 3?",
+   "stimulus": "mann-whitney-s3",
+   "options": [
+    "A Mann-Whitney U test",
+    "A paired t-test",
+    "A sign test",
+    "A two-sample t-test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Paired and ordered: count the signs of the changes.",
+    "options": [
+     "The two ratings of one person belong together. This test needs separate groups.",
+     "Words such as \"fair\" and \"good\" cannot be averaged.",
+     "Right: count who got better and who got worse.",
+     "The data are neither independent nor numerical."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-11",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In study 4, a student runs the Mann-Whitney U test on the raw values and again on their logs. What will the student see?",
+   "stimulus": "mann-whitney-s3",
+   "options": [
+    "The same U and the same p-value",
+    "A smaller p-value for the logs",
+    "A larger U for the logs, but the same p-value",
+    "No result for the logs, since ranks need whole numbers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rank tests do not care about the scale, as long as the order is kept.",
+    "options": [
+     "Right: logs keep the order, so the ranks do not change.",
+     "That can happen with a t-test, not with ranks.",
+     "U depends just on the order.",
+     "Ranks can be given to any values that can be ordered."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-12",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two groups have 8 and 11 values. U for the first group is 60. What is U for the second group?",
+   "why": {
+    "correct": "The two values add up to $8 \\times 11 = 88$, so the other is 28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        11
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          8,
+          11
+         ]
+        },
+        0
+       ]
+      },
+      "why": "19 is the number of values. The two U values add up to the number of pairs, 88."
+     },
+     {
+      "value": 60,
+      "why": "They are equal just when both are 44."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-13",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "For groups of 20 and 20 with U = 118, the expected U is $\\frac{n_1 n_2}{2}$ and the standard deviation is $\\sqrt{\\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}$. Write the setup for <i>z</i>. Then give its value.",
+   "why": {
+    "correct": "$z = \\frac{118 - 200}{\\sqrt{1366.7}} = \\frac{-82}{36.97} = -2.22$. The two-sided p-value is 0.027."
+   },
+   "setup": {
+    "answer": "(118 - 20 * 20 / 2) / sqrt(20 * 20 * 41 / 12)",
+    "mistakes": [
+     {
+      "expr": "(118 - 20 * 20) / sqrt(20 * 20 * 41 / 12)",
+      "why": "The expected U is half of the 400 pairs."
+     },
+     {
+      "expr": "(118 - 20 * 20 / 2) / (20 * 20 * 41 / 12)",
+      "why": "Take the square root of the variance."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         118,
+         200
+        ]
+       },
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             400,
+             41
+            ]
+           },
+           12
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-mann-whitney-14",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When may you read a significant Mann-Whitney result as a difference between two <i>medians</i>?",
+   "options": [
+    "In each case, since the test compares medians",
+    "When both of the samples have the same number of values",
+    "When the p-value is below 0.01",
+    "When both groups have about the same shape and spread"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without equal shapes, say \"values tend to be larger in one group\".",
+    "options": [
+     "It compares ranks. Two groups with equal medians can give a small p-value.",
+     "The sizes do not matter for this.",
+     "A smaller p-value does not change the question.",
+     "Right: then one group is just a shifted copy of the other."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-15",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trout in 11 shaded pools and 13 sunny pools are compared, one fish per pool. For length, U = 30 for shade, out of 143 pairs, and p = 0.02. Complete the report.",
+   "why": {
+    "correct": "$\\frac{30}{143} = 0.21$. If shade made no difference, it would be 0.5."
+   },
+   "specific": {
+    "frame": "Trout in shaded pools tend to be ___. In about ___ of the pairs the shaded trout was the longer one. The study ___ that shade is the cause.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "shorter",
+       "longer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "U for shade is far below the expected 71.5."
+      }
+     },
+     "b": {
+      "label": "Share",
+      "options": [
+       "21%",
+       "30%",
+       "79%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "30 is a number of pairs. Divide it by 143.",
+       "2": "That is the share in which the sunny trout was longer."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "does not show",
+       "shows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody assigned the shade. Shaded pools may differ in food or depth."
+      }
+     }
+    },
+    "model": "Trout in shaded pools tend to be shorter. In about 21% of the pairs the shaded trout was the longer one. The study does not show that shade is the cause."
+   }
+  },
+  {
+   "id": "bst-mann-whitney-16",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the Mann-Whitney U test still need? Select all that apply.",
+   "options": [
+    "Independent values within each group",
+    "A normal shape in each group",
+    "Two groups with no tie between their units",
+    "At least 30 values in each group"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Dropping the normal shape does not drop independence.",
+    "options": [
+     "Right: ten readings from one animal are still one animal.",
+     "That is what the test does without.",
+     "Right: for pairs, use a sign test or a signed-rank test.",
+     "It works with small groups. With 3 against 3, though, it can never reach 0.05."
+    ]
+   }
+  },
+  {
+   "id": "bst-mann-whitney-17",
+   "unit": "assumptions-nonparametric",
+   "topic": "mann-whitney",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight frogs and seven toads are ranked together by jump length. The rank sum of the frogs is 80. What is the rank sum of the toads?",
+   "why": {
+    "correct": "All 15 ranks add up to $\\frac{15 \\times 16}{2} = 120$, so the toads have $120 - 80 = 40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          15,
+          16
+         ]
+        },
+        2
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          7
+         ]
+        },
+        80
+       ]
+      },
+      "why": "8 × 7 = 56 is the number of pairs. The two U values add up to that, not the rank sums."
+     }
+    ]
+   }
+  }
+ ]
+}
