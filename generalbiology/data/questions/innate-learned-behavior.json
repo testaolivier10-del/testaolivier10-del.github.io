@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "innate-learned-behavior-s1": {
+   "kind": "quantitative",
+   "title": "Raised alone",
+   "text": "Young animals of four species grow up either with others of their kind or alone, with food and shelter but no one to copy. As adults they are tested for one behavior.",
+   "invented": true,
+   "table": {
+    "caption": "Who shows the behavior as an adult? (invented data for practice)",
+    "cols": [
+     "Behavior",
+     "Raised with others: animals that show it",
+     "Raised alone: animals that show it"
+    ],
+    "rows": [
+     [
+      "An orb-weaving spider builds a complete web",
+      "38 of 40",
+      "37 of 40"
+     ],
+     [
+      "A finch sings the full song of its species",
+      "36 of 40",
+      "3 of 40"
+     ],
+     [
+      "A hamster fills its cheeks and hides seeds",
+      "39 of 40",
+      "38 of 40"
+     ],
+     [
+      "A young ape opens hard nuts with a stone",
+      "24 of 40",
+      "1 of 40"
+     ]
+    ]
+   }
+  },
+  "innate-learned-behavior-s2": {
+   "kind": "quantitative",
+   "title": "A shadow over the fan worms",
+   "text": "Fan worms live in tubes on the sea floor and spread a crown of feathery arms to feed. If a shadow falls on them, they snap back into the tube. A team passes a card over 30 worms once a minute and times how long they stay hidden. After the 20th shadow, they tap the tube instead.",
+   "invented": true,
+   "table": {
+    "caption": "How long do the worms hide? (invented data for practice)",
+    "cols": [
+     "Stimulus",
+     "Mean time hidden (seconds)"
+    ],
+    "rows": [
+     [
+      "Shadow 1",
+      "50"
+     ],
+     [
+      "Shadow 5",
+      "34"
+     ],
+     [
+      "Shadow 10",
+      "18"
+     ],
+     [
+      "Shadow 20",
+      "6"
+     ],
+     [
+      "Tap on the tube, right after shadow 20",
+      "48"
+     ]
+    ]
+   }
+  },
+  "innate-learned-behavior-s3": {
+   "kind": "quantitative",
+   "title": "The orange beetles",
+   "text": "Twenty toads that have never met insects in the wild get one beetle a day. Orange beetles release a burning fluid. Black beetles are harmless. Each toad gets an orange one and, an hour later, a black one.",
+   "invented": true,
+   "table": {
+    "caption": "Snaps by 20 toads (invented data for practice)",
+    "cols": [
+     "Day",
+     "Toads that snapped at the orange beetle",
+     "Toads that snapped at the black beetle"
+    ],
+    "rows": [
+     [
+      "1",
+      "20 of 20",
+      "20 of 20"
+     ],
+     [
+      "2",
+      "6 of 20",
+      "19 of 20"
+     ],
+     [
+      "3",
+      "3 of 20",
+      "20 of 20"
+     ],
+     [
+      "10, after a week without beetles",
+      "4 of 20",
+      "19 of 20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-innate-learned-behavior-1",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a behavior innate?",
+   "options": [
+    "It appears on the first day of life",
+    "It develops without practice or a model",
+    "It stays the same for life, whatever happens",
+    "It is found in simple animals but not in mammals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Innate is about how a behavior develops, not about its age or how rigid it is.",
+    "options": [
+     "Many innate behaviors, such as courtship, appear only in adults.",
+     "Right: animals of the species show it even if they grow up alone.",
+     "Many innate behaviors are later polished by practice.",
+     "A human baby sucks and grasps without lessons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-2",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which behaviors look innate in this test? Select all that apply.",
+   "stimulus": "innate-learned-behavior-s1",
+   "options": [
+    "Web building in the spider",
+    "The full song of the finch",
+    "Seed hiding in the hamster",
+    "Nut cracking in the ape"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Compare the two columns. If the share stays the same without a model, no model was needed.",
+    "options": [
+     "Right: 37 of 40 did it without ever seeing a web being built.",
+     "Not right: 3 of 40 managed it alone, so it needs a model.",
+     "Right: growing up alone made no real difference.",
+     "Not right: only 1 of 40 did it alone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-3",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the finches raised alone sang the full song?",
+   "stimulus": "innate-learned-behavior-s1",
+   "why": {
+    "correct": "$\\frac{3}{40} = 0.075$, or 7.5%. With others it was 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of finches. Divide by 40."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        36
+       ]
+      },
+      "why": "Divide by all 40 finches raised alone, not by the singers in the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-4",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The finches raised alone did sing, but a short, plain song with a few right notes. What does this suggest?",
+   "stimulus": "innate-learned-behavior-s1",
+   "options": [
+    "Song in this species is learned from start to end",
+    "Song in this species is innate from start to end",
+    "The birds raised alone could not hear",
+    "Part is inborn, part is heard"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most behavior is built from both. “Innate or learned?” is often better asked as “which part needs what?”",
+    "options": [
+     "Then birds raised alone would have no reason to sing any of the right notes.",
+     "Then birds raised alone would sing the full song.",
+     "Nothing in the test harmed their hearing.",
+     "Right: part of the song develops alone, and the rest needs a model."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-5",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says the hamsters might have learned to hide seeds by trial and error while alone. Which test answers that best?",
+   "stimulus": "innate-learned-behavior-s1",
+   "options": [
+    "Give their first seeds to some raised on powder",
+    "Raise more hamsters together, then count again",
+    "Give the hamsters larger seeds",
+    "Test the hamsters when they are older"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair test of “innate” takes away the model and the practice.",
+    "options": [
+     "Right: if they hide seeds at the first chance, no practice was possible.",
+     "That repeats a group that already had models and practice.",
+     "Seed size does not remove the chance to practice.",
+     "Older animals have had more practice, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-6",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the hiding time fall from shadow 1 to shadow 20?",
+   "stimulus": "innate-learned-behavior-s2",
+   "why": {
+    "correct": "It fell by $50 - 6 = 44$ s. $\\frac{44}{50} = 0.88$, or 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      44,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        50
+       ]
+      },
+      "why": "That is the share that was left. Ask how much was lost."
+     },
+     {
+      "value": 44,
+      "why": "That is the fall in seconds. Divide by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-7",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of learning do the worms show?",
+   "stimulus": "innate-learned-behavior-s2",
+   "options": [
+    "Imprinting",
+    "Operant conditioning",
+    "Habituation",
+    "Social learning"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Habituation is the simplest kind of learning, and animals without a brain can do it too.",
+    "options": [
+     "Imprinting is a lasting bond formed early in life.",
+     "No action of the worm is rewarded or punished.",
+     "Right: a repeated stimulus that brings no harm gets less and less response.",
+     "The worms do not copy one another."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-8",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the team add the tap at the end?",
+   "stimulus": "innate-learned-behavior-s2",
+   "options": [
+    "To help the worms recover",
+    "To rule out tired muscles",
+    "To teach the worms to link shadow and tap",
+    "To measure how long the tube is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A falling response can mean learning or fatigue. A strong response to something new points to learning.",
+    "options": [
+     "The tap is a second alarm, not a rest.",
+     "Right: worms that hide for 48 s after a tap could still hide. They had stopped reacting to the shadow.",
+     "One tap after the last shadow teaches no link.",
+     "The table is about time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-9",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could ignoring harmless shadows raise a worm’s fitness?",
+   "stimulus": "innate-learned-behavior-s2",
+   "options": [
+    "It gains feeding time",
+    "It makes the worm invisible to fish",
+    "It passes the memory on to its young",
+    "It keeps the worm’s muscles from growing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ability to habituate can evolve, because it saves time and energy.",
+    "options": [
+     "Right: a worm in its tube eats nothing, so needless hiding costs food.",
+     "A worm that stays out is easier to see, not harder.",
+     "What one worm has learned is not inherited.",
+     "Growth of muscles is not the issue here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-10",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What did the toads learn?",
+   "stimulus": "innate-learned-behavior-s3",
+   "options": [
+    "To avoid beetles of both colors",
+    "To avoid food that is new",
+    "To link orange with a burning mouth",
+    "To hide when a beetle is near"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The toads linked a cue (orange) with a result (pain).",
+    "options": [
+     "They kept eating the black ones.",
+     "Black beetles were just as new on day 1.",
+     "Right: a color became a signal for what follows. That is associative learning.",
+     "The table shows snaps, and nothing about hiding."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-11",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you doubt without the column for black beetles?",
+   "stimulus": "innate-learned-behavior-s3",
+   "options": [
+    "Whether toads can tell orange from black",
+    "Whether the toads were still hungry",
+    "Whether the orange beetles were insects",
+    "Whether twenty toads were tested"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The black beetles are the control. They show that the change belongs to the orange ones.",
+    "options": [
+     "That is a fair question, but the falling snaps at orange already answer part of it.",
+     "Right: they snapped at black beetles all along, so their appetite had not gone.",
+     "That does not depend on a control.",
+     "The first column shows that already."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-12",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does day 10 add?",
+   "stimulus": "innate-learned-behavior-s3",
+   "options": [
+    "The toads had forgotten the beetles",
+    "The toads had become adults",
+    "The burning fluid had lost its effect",
+    "The memory lasts at least a week"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Learning is a change that lasts. That is why it was worth testing after a break.",
+    "options": [
+     "Then nearly all would have snapped again.",
+     "Age is not in the table.",
+     "Most toads never touched the beetle, so its fluid was not tested.",
+     "Right: only 4 of 20 snapped after seven days without practice."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-13",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Woodlice dry out easily. In dry air they walk fast and turn often. In damp air they slow down or stop. Most end up under damp logs, although none of them heads straight for one. What is this?",
+   "options": [
+    "A taxis",
+    "A kinesis",
+    "Imprinting",
+    "A migration"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the path. Aimed: taxis. Aimless but faster or slower: kinesis.",
+    "options": [
+     "A taxis has a direction: straight toward or away from the stimulus.",
+     "Right: only speed and turning change. The animals collect where they move least.",
+     "Nothing here is learned early and kept for life.",
+     "A migration is a regular long trip, not a random walk."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-14",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A male stickleback fish has a red belly in spring. Other males attack red models, even crude blocks of wood with a red underside, and ignore exact copies of a fish without red. Complete the statement.",
+   "why": {
+    "correct": "Niko Tinbergen worked this out in the 1930s and 1940s. In nature, red below nearly always means a rival, so the simple rule works."
+   },
+   "specific": {
+    "frame": "The red underside is the ___. The attack is a ___. The model works because the males respond to ___.",
+    "slots": {
+     "a": {
+      "label": "Red",
+      "options": [
+       "sign stimulus",
+       "ultimate cause"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An ultimate cause explains why the behavior evolved. Red is the cue that starts it."
+      }
+     },
+     "b": {
+      "label": "Attack",
+      "options": [
+       "fixed action pattern",
+       "conditioned habit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The males attack without training."
+      }
+     },
+     "c": {
+      "label": "Why it works",
+      "options": [
+       "one simple cue",
+       "the whole shape of a fish"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Exact copies without red were ignored."
+      }
+     }
+    },
+    "model": "The red underside is the sign stimulus. The attack is a fixed action pattern. The model works because the males respond to one simple cue."
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-15",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement gives an <i>ultimate</i> cause of singing in male birds in spring?",
+   "options": [
+    "Longer days raise the level of testosterone",
+    "Certain groups of brain cells control the song",
+    "The young male heard his father sing",
+    "Singers left more young than silent males"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Proximate: how does it work in this animal? Ultimate: why did it spread in its ancestors?",
+    "options": [
+     "That is a hormone at work: a proximate cause.",
+     "That is how the song is made: a proximate cause.",
+     "That is how the song developed: a proximate cause.",
+     "Right: this says why the behavior spread."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-16",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chicks of the northern bald ibis are taken from the nest at a few days old and raised by two human foster parents. Later they follow a light aircraft with a foster parent in it over the Alps. Which statements fit imprinting? Select all that apply.",
+   "options": [
+    "The chicks inherited their liking for these two people",
+    "The birds follow what they met as chicks",
+    "Older wild birds would follow just as well",
+    "The bond fades within a day, as in habituation"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Imprinting mixes both: an inborn tendency to follow, and a learned object to follow.",
+    "options": [
+     "Not right: the tendency to follow is inherited. Whom to follow is learned.",
+     "Right: they treat the foster parent as a parent.",
+     "Not right: their sensitive period is over, and they are attached to other ibises.",
+     "Not right: they still follow the person weeks later, on the trip."
+    ]
+   }
+  },
+  {
+   "id": "gbi-innate-learned-behavior-17",
+   "unit": "animal-behavior",
+   "topic": "innate-learned-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A young monkey sees older ones wash sandy roots in a stream. Within weeks it washes its own roots. A troop on the next hill, with the same roots and a stream, never does this. What is the best explanation?",
+   "options": [
+    "Social learning",
+    "A fixed action pattern",
+    "Imprinting",
+    "Habituation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Behavior that differs between groups with the same surroundings, and is copied by the young, is often called culture.",
+    "options": [
+     "Right: the habit spreads by watching, so it can differ between troops.",
+     "Then the troop on the next hill would do it too.",
+     "No lasting bond to a parent, mate or place is formed.",
+     "Nothing is being ignored. A new action is added."
+    ]
+   }
+  }
+ ]
+}
