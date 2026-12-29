@@ -58,26 +58,26 @@
   },
   "game-theory-behavior-s3": {
    "kind": "quantitative",
-   "title": "Two spiders, one web site",
-   "text": "Spiders meet in pairs at good web sites. A site is worth 5 units of fitness, and losing a fight costs 20. Hawks fight. Doves display and leave when attacked. Two doves share: each gets the site half of the time.",
+   "title": "Fights over burrows",
+   "text": "Shrimp of one species live in burrows on two shores. A burrow is worth 6 units of fitness on both. On the mud the armor of the shrimp is thin, so losing a fight costs more there. Hawks attack. Doves display and leave when attacked. Two doves share: each gets the burrow half of the time. Observers count how many shrimp behave as hawks.",
    "invented": true,
    "table": {
-    "caption": "What you gain, on average (invented data for practice)",
+    "caption": "Costs and behavior on two shores (invented data for practice)",
     "cols": [
-     "You play",
-     "Rival is a hawk",
-     "Rival is a dove"
+     "Shore",
+     "Cost of losing a fight",
+     "Share of hawks seen"
     ],
     "rows": [
      [
-      "Hawk",
-      "?",
-      "5"
+      "Rocky",
+      "24",
+      "0.26"
      ],
      [
-      "Dove",
-      "0",
-      "2.5"
+      "Mud",
+      "60",
+      "0.24"
      ]
     ]
    }
@@ -449,47 +449,29 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "What is the missing number, for a hawk that meets a hawk?",
+   "q": "What share of hawks does the hawk-dove model predict for the rocky shore?",
    "stimulus": "game-theory-behavior-s3",
    "why": {
-    "correct": "Half of the time it wins 5, half of the time it loses 20: $\\frac{5 - 20}{2} = -7.5$."
+    "correct": "At balance hawks and doves gain the same. That happens at $\\frac{V}{C} = \\frac{6}{24} = 0.25$, close to the 0.26 seen."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "hawkDove",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        5,
-        20
-       ]
-      },
-      2
+      6,
+      24
      ]
     },
     "prob": false,
-    "tol": 0.05,
+    "tol": 0.005,
     "mistakes": [
      {
-      "from": {
-       "fn": "sub",
-       "args": [
-        5,
-        20
-       ]
-      },
-      "why": "It wins half of the fights. Take the average."
+      "value": 4,
+      "why": "You turned the fraction over. A share lies between 0 and 1."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        5,
-        2
-       ]
-      },
-      "why": "That leaves out the cost of losing."
+      "value": 0.75,
+      "why": "That is the share of doves."
      }
     ]
    }
@@ -502,11 +484,11 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "All spiders are doves. One hawk appears. What happens?",
+   "q": "Suppose that all shrimp on a third shore are doves. One hawk arrives. What happens?",
    "stimulus": "game-theory-behavior-s3",
    "options": [
     "It does badly, since hawks get hurt",
-    "It gains 5 a meeting to 2.5 for doves, and spreads",
+    "It gains 6 a meeting to 3 for doves, and spreads",
     "It does as well as the doves",
     "It drives the doves out, and a population of hawks is left"
    ],
@@ -529,29 +511,49 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "What share of hawks is stable?",
+   "q": "On the mud a team watches 150 shrimp. How many of them should behave as hawks, if the model is right?",
    "stimulus": "game-theory-behavior-s3",
    "why": {
-    "correct": "With hawks at share <i>p</i>: $-7.5p + 5(1 - p) = 2.5(1 - p)$, so $2.5 = 10p$ and $p = 0.25$. This equals $\\frac{V}{C} = \\frac{5}{20}$."
+    "correct": "The stable share there is $\\frac{6}{60} = 0.10$, and $150 \\times 0.10 = 15$. Costly fights should be rare."
    },
    "numeric": {
     "from": {
-     "fn": "hawkDove",
+     "fn": "mul",
      "args": [
-      5,
-      20
+      150,
+      {
+       "fn": "hawkDove",
+       "args": [
+        6,
+        60
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.005,
+    "unit": "shrimp",
+    "askUnit": false,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 4,
-      "why": "You turned the fraction over. A share lies between 0 and 1."
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        0.24
+       ]
+      },
+      "why": "That uses the share that was seen. The question asks what the model predicts."
      },
      {
-      "value": 0.75,
-      "why": "That is the share of doves."
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        0.25
+       ]
+      },
+      "why": "That uses the cost on the rocky shore. On the mud losing costs 60."
      }
     ]
    }
@@ -564,25 +566,43 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "In a dry year good sites are rare, and one is worth 15. The cost of losing stays at 20. What share of hawks is stable now?",
+   "q": "The mud shore has far more hawks than the model predicts. Perhaps a burrow is worth more there. What would it have to be worth, for a share of 0.24 to be stable?",
    "stimulus": "game-theory-behavior-s3",
    "why": {
-    "correct": "$\\frac{15}{20} = 0.75$. When more is at stake, more fighting is stable."
+    "correct": "Solve $\\frac{V}{60} = 0.24$: $V = 0.24 \\times 60 = 14.4$ units. That is a new guess to test, for example by counting how many shrimp without a burrow get eaten."
    },
    "numeric": {
     "from": {
-     "fn": "hawkDove",
+     "fn": "mul",
      "args": [
-      15,
-      20
+      0.24,
+      60
      ]
     },
     "prob": false,
-    "tol": 0.005,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 0.25,
-      "why": "That is for a site worth 5."
+      "from": {
+       "fn": "div",
+       "args": [
+        0.24,
+        60
+       ]
+      },
+      "why": "The share is value over cost, so the value is share times cost."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.24,
+        24
+       ]
+      },
+      "why": "That is the cost on the rocky shore. Use 60."
      }
     ]
    }

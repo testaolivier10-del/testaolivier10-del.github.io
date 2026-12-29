@@ -74,11 +74,11 @@
   },
   "drift-gene-flow-speciation-s3": {
    "kind": "quantitative",
-   "title": "Salt grass beside a road",
-   "text": "Salt is spread on a road in winter. A strip of grass beside it is mostly salt tolerant. Pollen blows in from a wide pasture. The tolerance allele has a frequency of 0.80 in the strip and 0.10 in the pasture. In each generation, 15% of the gene copies in the new seeds of the strip come from the pasture.",
+   "title": "Plantains beside a salted road",
+   "text": "Salt is spread on a road in winter. Plantains, low weeds, grow in a strip beside it and are mostly salt tolerant. Wind brings pollen from the plantains of a wide meadow. The tolerance allele has a frequency of 0.80 in the strip and 0.10 in the meadow. In each generation, 15% of the gene copies in the new seeds of the strip come from the meadow.",
    "invented": true,
    "table": {
-    "caption": "Grass and salt (invented data for practice)",
+    "caption": "Plantains and salt (invented data for practice)",
     "cols": [
      "Place",
      "Frequency of the tolerance allele"
@@ -89,7 +89,7 @@
       "0.80"
      ],
      [
-      "Pasture",
+      "Meadow",
       "0.10"
      ]
     ]
@@ -162,7 +162,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "For one gene, what is the largest number of different variants that a new island can start with? Each lizard has two copies of the gene.",
+   "q": "For one gene, what is the largest number of different variants that a new island can start with? Each lizard has two copies of the gene. Leave aside sperm that a female may have stored from an earlier mating.",
    "stimulus": "drift-gene-flow-speciation-s1",
    "why": {
     "correct": "Two lizards with two copies each carry $2 \\times 2 = 4$ copies, so at most 4 different variants."
@@ -432,14 +432,14 @@
    "q": "Write the setup for the allele frequency among the new seeds of the strip, before any seed is killed by salt. Then give the number.",
    "stimulus": "drift-gene-flow-speciation-s3",
    "why": {
-    "correct": "85% of the copies come from the strip and 15% from the pasture: $0.85 \\times 0.80 + 0.15 \\times 0.10 = 0.680 + 0.015 = 0.695$."
+    "correct": "85% of the copies come from the strip and 15% from the meadow: $0.85 \\times 0.80 + 0.15 \\times 0.10 = 0.680 + 0.015 = 0.695$."
    },
    "setup": {
     "answer": "0.85*0.80 + 0.15*0.10",
     "mistakes": [
      {
       "expr": "0.15*0.80 + 0.85*0.10",
-      "why": "You swapped the shares. Only 15% comes from the pasture."
+      "why": "You swapped the shares. Only 15% comes from the meadow."
      },
      {
       "expr": "(0.80 + 0.10)/2",
@@ -483,7 +483,7 @@
    "stimulus": "drift-gene-flow-speciation-s3",
    "options": [
     "Salt kills many of the seedlings without the allele",
-    "The pasture stops sending pollen once the strip is full",
+    "The meadow stops sending pollen once the strip is full",
     "Drift brings the frequency back to its earlier value",
     "Plants gain the allele when they meet salt"
    ],
@@ -506,12 +506,12 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "A hedge is planted that blocks most of the pollen from the pasture. What do you expect in the strip?",
+   "q": "A hedge is planted that blocks most of the pollen from the meadow. What do you expect in the strip?",
    "stimulus": "drift-gene-flow-speciation-s3",
    "options": [
     "The allele becomes rarer, since the strip is now small and alone",
     "No change, since the salt is the same as before",
-    "The allele spreads into the pasture",
+    "The allele spreads into the meadow",
     "The allele becomes more common than 0.80"
    ],
    "correct": 3,
@@ -521,7 +521,7 @@
      "Drift could act, but strong selection for tolerance goes on.",
      "The balance depends on both forces, and one of them has become weaker.",
      "The hedge reduces exchange, and the allele does not help there.",
-     "Right: selection is as strong as before, and fewer pasture genes arrive."
+     "Right: selection is as strong as before, and fewer meadow genes arrive."
     ]
    }
   },
