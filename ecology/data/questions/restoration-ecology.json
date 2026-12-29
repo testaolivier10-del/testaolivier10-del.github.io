@@ -1,0 +1,724 @@
+{
+ "stimuli": {
+  "restoration-ecology-s1": {
+   "kind": "quantitative",
+   "title": "A salt marsh comes back",
+   "text": "A dike was opened and the sea returned to an old pasture. The table compares the new marsh with a natural marsh next to it.",
+   "invented": true,
+   "table": {
+    "caption": "Recovery of a marsh (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Year 5",
+     "Year 15",
+     "Natural marsh"
+    ],
+    "rows": [
+     [
+      "Grass stems per m²",
+      "180",
+      "285",
+      "300"
+     ],
+     [
+      "Bird species",
+      "9",
+      "17",
+      "18"
+     ],
+     [
+      "Carbon in the soil (kg per m²)",
+      "1.0",
+      "2.2",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "restoration-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Wetland for wetland",
+   "text": "David Moreno-Mateos and coworkers compared 621 restored or created wetlands with natural ones. Even after a century the average restored wetland stayed behind.",
+   "source": "Moreno-Mateos and others 2012, PLoS Biology 10:e1001247",
+   "table": {
+    "caption": "Restored wetlands",
+    "cols": [
+     "Measure",
+     "Average gap to natural wetlands"
+    ],
+    "rows": [
+     [
+      "Biological structure (mostly plants)",
+      "26% lower"
+     ],
+     [
+      "Chemical functions (mostly carbon stored in soil)",
+      "23% lower"
+     ],
+     [
+      "Large sites (over 100 ha), warm climates, sites with moving water",
+      "recovered faster"
+     ]
+    ]
+   }
+  },
+  "restoration-ecology-s3": {
+   "kind": "quantitative",
+   "title": "A dam comes out",
+   "text": "A dam on the Alder River was removed. Adult salmon were counted for five years before and five years after, and on the similar Birch River, where nothing was changed.",
+   "invented": true,
+   "table": {
+    "caption": "Salmon on two rivers (invented data for practice)",
+    "cols": [
+     "Average salmon per year",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Alder River (dam removed)",
+      "120",
+      "540"
+     ],
+     [
+      "Birch River (no change)",
+      "400",
+      "600"
+     ]
+    ]
+   }
+  },
+  "restoration-ecology-s4": {
+   "kind": "quantitative",
+   "title": "Will the forest come back alone?",
+   "text": "Three pastures were fenced so that cattle stay out. Nothing was planted. The goal is 1,000 young trees per hectare after 5 years.",
+   "invented": true,
+   "table": {
+    "caption": "Three pastures (invented data for practice)",
+    "cols": [
+     "Pasture",
+     "Distance to old forest",
+     "Young trees per ha after 5 years"
+    ],
+    "rows": [
+     [
+      "North",
+      "50 m",
+      "2,400"
+     ],
+     [
+      "Middle",
+      "250 m",
+      "1,100"
+     ],
+     [
+      "South",
+      "1,500 m",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-restoration-ecology-1",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a reference ecosystem used for in a restoration project?",
+   "options": [
+    "As the place from which the damage started to spread",
+    "As the place where poisons are taken for cleaning",
+    "As a goal against which recovery is measured",
+    "As the part of the site where people can still build"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without a reference nobody can say whether a project has worked.",
+    "options": [
+     "It is a healthy example, not a source of harm.",
+     "That would be a treatment site.",
+     "Right: it shows which species, structure and processes to aim for.",
+     "It has nothing to do with building rights."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-2",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In year 15, how many percent of the natural value had the grass stems reached?",
+   "stimulus": "restoration-ecology-s1",
+   "why": {
+    "correct": "$\\frac{285}{300} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      285,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        180,
+        300
+       ]
+      },
+      "why": "That is the value for year 5. Read the column for year 15."
+     },
+     {
+      "value": 5,
+      "why": "That is the share that is still missing. Divide the 285 stems by 300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-3",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "From year 5 to year 15 soil carbon rose at a steady pace. At this pace, how many years after year 15 would it take to reach the natural value?",
+   "stimulus": "restoration-ecology-s1",
+   "why": {
+    "correct": "The pace is $\\frac{2.2 - 1.0}{10} = 0.12$ kg per m² per year. What is missing is $8.0 - 2.2 = 5.8$. So $\\frac{5.8}{0.12} = 48$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        2.2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.2,
+          1
+         ]
+        },
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        0.12
+       ]
+      },
+      "why": "The soil is at 2.2 already. Divide what is missing by the pace."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.8,
+        1.2
+       ]
+      },
+      "why": "1.2 is the gain in ten years. The gain per year is 0.12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-4",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper writes in year 15: \"Marsh fully restored.\" What is the best comment?",
+   "stimulus": "restoration-ecology-s1",
+   "options": [
+    "It is right, since the birds and the grass are back",
+    "It overlooks the soil, which lags far behind",
+    "It is wrong, since a dike that is opened brings salt but no birds",
+    "It is too early to compare the marsh with a natural one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What you can see from the road comes back first. Soils take much longer.",
+    "options": [
+     "They nearly are. The soil has little more than a quarter of the natural carbon.",
+     "Right: grass reached 95%, soil carbon 28%.",
+     "The table shows 17 bird species, close to the natural marsh.",
+     "Comparing is useful at any time, and it shows what lags behind."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-5",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team wants to know whether the marsh recovered because the dike was opened. Which data would help most?",
+   "stimulus": "restoration-ecology-s1",
+   "options": [
+    "More bird counts in the new marsh in summer",
+    "A photo of the pasture from before the dike was built",
+    "The number of visitors to the marsh in each year",
+    "The same measures in pastures whose dikes stayed closed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare a treated site with untreated ones, before and after.",
+    "options": [
+     "They would describe the marsh better and leave the cause open.",
+     "It shows the goal, not the cause of the change.",
+     "Visitors did not bring the grass.",
+     "Right: they show what would have happened anyway."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-6",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A road will destroy 10 ha of natural wetland. If a new wetland reaches 77% of the natural function per hectare, how many hectares must be created to replace the lost function?",
+   "stimulus": "restoration-ecology-s2",
+   "why": {
+    "correct": "$\\frac{10}{0.77} = 13.0$ ha. This holds in the long run. During the first decades far more would be needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      0.77
+     ]
+    },
+    "prob": false,
+    "unit": "ha",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        0.77
+       ]
+      },
+      "why": "That is less than was lost, and each new hectare does less. Divide."
+     },
+     {
+      "value": 10,
+      "why": "Hectare for hectare leaves a gap of 23%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-7",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A builder may pay for a new wetland elsewhere in return for destroying an old one. What does the study say about this deal?",
+   "stimulus": "restoration-ecology-s2",
+   "options": [
+    "There is a loss for decades, even if the new one is larger",
+    "It is fair as long as the new wetland has the same area",
+    "It is useless, since restored wetlands stay as they were",
+    "It is best if many small wetlands replace one large one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Avoiding damage beats repairing it. Repair is for what cannot be avoided, and for damage already done.",
+    "options": [
+     "Right: function comes back slowly, and on average not in full.",
+     "Area is equal, function is not.",
+     "They reach around three quarters of the natural values.",
+     "Large sites recovered faster."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-8",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which project would you expect to recover fastest?",
+   "stimulus": "restoration-ecology-s2",
+   "options": [
+    "A 2 ha pond in a cold region with no stream",
+    "A 2 ha pond in a warm region with no stream",
+    "A 300 ha tidal marsh in a warm region",
+    "A 300 ha bog in a cold region with no stream"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Moving water brings seeds, animals, mud and nutrients.",
+    "options": [
+     "Small, cold and cut off: slow on all counts.",
+     "Warm helps, but it is small and has no moving water.",
+     "Right: it is large, warm and flushed twice a day.",
+     "Large, but cold and without moving water."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-9",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many salmon did the Alder River rise beyond what the change on the Birch River would lead you to expect?",
+   "stimulus": "restoration-ecology-s3",
+   "why": {
+    "correct": "The Alder gained 420 and the Birch 200. The difference is 220 salmon a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        540,
+        120
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        600,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "salmon",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 420,
+      "why": "Part of this rise came from good years at sea, which helped the Birch River as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-10",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the Birch River in the study at all?",
+   "stimulus": "restoration-ecology-s3",
+   "options": [
+    "It shows how many salmon the Alder River should have in the end",
+    "It shows changes that have nothing to do with the dam",
+    "It sends salmon to the Alder River after the dam is gone",
+    "It makes the average of the two rivers more exact"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a before-after-control-impact design.",
+    "options": [
+     "The rivers are similar, but the Birch is here for another reason.",
+     "Right: food and temperature at sea change for both rivers.",
+     "It may, but this is not what the comparison is for.",
+     "The two are not averaged. They are compared."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-11",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After the dam came out, mud covered the gravel downstream for two years, and fewer eggs survived there. What follows for planning?",
+   "stimulus": "restoration-ecology-s3",
+   "options": [
+    "Dams should stay, since their removal harms salmon",
+    "The mud shows that the river was polluted by the dam",
+    "Mud does not matter, since salmon do not eat it",
+    "Expect harm at first and time the work with care"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Repair can hurt at first. Say so beforehand, or people will lose trust.",
+    "options": [
+     "The count after five years is more than four times that before.",
+     "Mud had collected behind the dam. It is not a poison.",
+     "It smothers eggs in the gravel.",
+     "Right: for example outside the spawning season, or in steps."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-12",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where did passive restoration meet the goal?",
+   "stimulus": "restoration-ecology-s4",
+   "options": [
+    "In the north pasture and nowhere else",
+    "In the middle and the south pasture",
+    "In the north and the middle pasture",
+    "In the three pastures together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Taking away the cows was enough where seeds could arrive.",
+    "options": [
+     "The middle one has 1,100, which is above the goal too.",
+     "The south one has 60.",
+     "Right: seeds arrive in number from the forest nearby.",
+     "The south one is far below 1,000."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-13",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the south pasture trees will be planted. Four of five planted trees survive. How many must be planted per hectare to reach the goal, counting the 60 that are there?",
+   "stimulus": "restoration-ecology-s4",
+   "why": {
+    "correct": "Missing are 1,000 − 60 = 940 trees. $\\frac{940}{0.8} = 1{,}175$ trees per hectare."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        60
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "trees",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 940,
+      "why": "One of five dies. Divide by 0.8."
+     },
+     {
+      "value": 1250,
+      "why": "Count the 60 trees that are already there."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        940,
+        0.8
+       ]
+      },
+      "why": "More must be planted than should survive. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-14",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Planting trees all over the south pasture costs too much. What is the best cheaper plan?",
+   "stimulus": "restoration-ecology-s4",
+   "options": [
+    "Plant small groups of trees that attract seed-carrying birds",
+    "Take down the fence, so that cattle bring in seeds of forest trees",
+    "Wait another five years, because the number will double",
+    "Sow pasture grass, so that the soil is covered"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find out what holds recovery back. Here it is seeds.",
+    "options": [
+     "Right: birds rest there and drop seeds, and the groups spread. This is called applied nucleation.",
+     "Cattle eat and trample young trees, and they do not come from the forest.",
+     "At 12 trees a year the goal is far away.",
+     "Thick grass holds back tree seedlings."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-15",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two tools.",
+   "why": {
+    "correct": "Ask what is wrong: too much of something, or too little."
+   },
+   "specific": {
+    "frame": "Lead has built up in the soil of an old yard. Growing plants that take up the lead, then removing them, is ___. Another field has lost its nitrogen. Sowing lupines, whose root bacteria fix nitrogen, is ___. The first tool ___, the second adds.",
+    "slots": {
+     "a": {
+      "label": "Plants against lead",
+      "options": [
+       "bioremediation",
+       "biological augmentation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Something harmful is taken out here."
+      }
+     },
+     "b": {
+      "label": "Lupines",
+      "options": [
+       "biological augmentation",
+       "bioremediation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is cleaned. The soil gains nitrogen."
+      }
+     },
+     "c": {
+      "label": "The first tool",
+      "options": [
+       "removes",
+       "waits"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The plants are sown and harvested on purpose."
+      }
+     }
+    },
+    "model": "Lead has built up in the soil of an old yard. Growing plants that take up the lead, then removing them, is bioremediation. Another field has lost its nitrogen. Sowing lupines, whose root bacteria fix nitrogen, is biological augmentation. The first tool removes, the second adds."
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-16",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team wants to restore a drained upland bog. Which site makes the best reference?",
+   "options": [
+    "The same bog as it is today, ten years after it was drained",
+    "An undrained bog at like height with the same rainfall",
+    "A lowland marsh by the sea that is rich in plants and birds",
+    "A bog in another country that is famous for its many species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The reference should show what this site would look like without the damage.",
+    "options": [
+     "That is the starting point. It is useful too, but not as the goal.",
+     "Right: it differs from the site mainly in not having been drained.",
+     "It is a different ecosystem, with other water and other species.",
+     "Its climate and history may differ. Fame is no reason."
+    ]
+   }
+  },
+  {
+   "id": "eco-restoration-ecology-17",
+   "unit": "conservation-ecology",
+   "topic": "restoration-ecology",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On an island, planted trees from three continents have formed a forest over old mine land. Native birds nest in it. The native plants no longer grow on this soil. Which statements are sound? Select all that apply.",
+   "options": [
+    "It is a restored forest, since birds nest in it",
+    "It has no value, since its trees come from elsewhere",
+    "It may be a novel ecosystem, worth managing for what it does",
+    "It shows that native forests can be cleared without loss"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Biologists disagree on how freely the term should be used. Some fear that it becomes an excuse not to try.",
+    "options": [
+     "The species mixture was never there before.",
+     "Native birds use it, and it covers the soil.",
+     "Right: a return to the old state is hardly possible here.",
+     "The native plants are missing. A replacement does not undo that loss."
+    ]
+   }
+  }
+ ]
+}
