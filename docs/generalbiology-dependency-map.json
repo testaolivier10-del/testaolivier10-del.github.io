@@ -13377,18 +13377,6 @@
    ]
   },
   {
-   "id": "gonadotropins",
-   "term": "gonadotropins",
-   "aliases": [
-    "FSH",
-    "LH"
-   ],
-   "taughtIn": "pituitary-hypothalamus",
-   "dependsOn": [
-    "tropic-hormone"
-   ]
-  },
-  {
    "id": "insulin-hormone",
    "term": "insulin (hormone)",
    "aliases": [
@@ -15087,25 +15075,21 @@
    ]
   },
   {
-   "id": "lh-fsh",
-   "term": "luteinizing hormone (LH) and follicle-stimulating hormone (FSH)",
+   "id": "lh-surge",
+   "term": "LH surge",
    "aliases": [
-    "LH",
-    "FSH",
-    "luteinizing hormone",
-    "follicle-stimulating hormone",
     "GnRH"
    ],
    "taughtIn": "menstrual-cycle",
    "dependsOn": [
-    "ovarian-follicle"
+    "ovarian-follicle",
+    "gonadotropins"
    ]
   },
   {
    "id": "estrogen",
-   "term": "estrogen",
+   "term": "estrogen (hormone)",
    "aliases": [
-    "estrogens",
     "estradiol"
    ],
    "taughtIn": "menstrual-cycle",
@@ -15132,7 +15116,7 @@
    "taughtIn": "menstrual-cycle",
    "dependsOn": [
     "ovarian-follicle",
-    "lh-fsh"
+    "lh-surge"
    ]
   },
   {
@@ -15859,6 +15843,108 @@
    "taughtIn": "ears-hearing-balance",
    "dependsOn": [
     "mechanoreceptor"
+   ]
+  },
+  {
+   "id": "photoreceptor",
+   "term": "photoreceptor",
+   "aliases": [
+    "photoreceptors"
+   ],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "sensory-receptor"
+   ]
+  },
+  {
+   "id": "compound-eye",
+   "term": "compound eye",
+   "aliases": [
+    "compound eyes",
+    "ommatidium",
+    "ommatidia"
+   ],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "photoreceptor"
+   ]
+  },
+  {
+   "id": "camera-eye",
+   "term": "single-lens eye",
+   "aliases": [
+    "single-lens eyes",
+    "camera eye"
+   ],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "photoreceptor"
+   ]
+  },
+  {
+   "id": "retina",
+   "term": "retina",
+   "aliases": [],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "photoreceptor"
+   ]
+  },
+  {
+   "id": "rod-cone-cells",
+   "term": "rod cell",
+   "aliases": [
+    "rod cells",
+    "cone cell",
+    "cone cells"
+   ],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "photoreceptor"
+   ]
+  },
+  {
+   "id": "rhodopsin",
+   "term": "rhodopsin",
+   "aliases": [
+    "retinal (molecule)",
+    "opsin",
+    "opsins"
+   ],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "rod-cone-cells"
+   ]
+  },
+  {
+   "id": "fovea",
+   "term": "fovea",
+   "aliases": [],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "retina"
+   ]
+  },
+  {
+   "id": "accommodation-eye",
+   "term": "accommodation (of the eye)",
+   "aliases": [],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "camera-eye"
+   ]
+  },
+  {
+   "id": "optic-nerve",
+   "term": "optic nerve",
+   "aliases": [
+    "optic nerves",
+    "optic chiasm",
+    "blind spot"
+   ],
+   "taughtIn": "vision-eyes",
+   "dependsOn": [
+    "retina"
    ]
   },
   {
