@@ -1,0 +1,72 @@
+{
+ "topic": "active-transport",
+ "hook": "Lying still, you spend something like a fifth of your energy on one protein. It sits in nearly every cell and swaps sodium for potassium, over and over. Stop it, and nerves fall silent, the gut stops taking up sugar and cells begin to swell.",
+ "prereq": [
+  {
+   "q": "A carrier with no energy source moves glucose. Which way can it go?",
+   "options": [
+    "Down the gradient, in either direction",
+    "Into the cell, whatever the gradient",
+    "Up the gradient, if there are enough carriers"
+   ],
+   "correct": 0,
+   "why": "Facilitated diffusion follows the gradient.",
+   "review": "channels-carriers"
+  },
+  {
+   "q": "Where is Na<sup>+</sup> more concentrated?",
+   "options": [
+    "Outside cells",
+    "Inside cells",
+    "Equal on both sides"
+   ],
+   "correct": 0,
+   "why": "About 142 mM outside and 12 mM inside. Something has to keep it that way.",
+   "review": "body-fluid-compartments"
+  }
+ ],
+ "figure": {
+  "figure": "active-transport-coupling",
+  "caption": "Follow the energy: ATP to the pump, the pump to the Na<sup>+</sup> gradient, the gradient to everything else."
+ },
+ "chain": [
+  {
+   "cause": "The pump splits ATP",
+   "effect": "3 Na<sup>+</sup> go out and 2 K<sup>+</sup> come in"
+  },
+  {
+   "cause": "Na<sup>+</sup> stays low inside",
+   "effect": "Na<sup>+</sup> has a steep gradient into the cell"
+  },
+  {
+   "cause": "Na<sup>+</sup> flows in on a carrier",
+   "effect": "its fall pays for another solute to go uphill"
+  },
+  {
+   "cause": "The pump sends the Na<sup>+</sup> back out",
+   "effect": "the gradient stays charged"
+  }
+ ],
+ "ideas": [
+  "<b>Primary:</b> the protein splits ATP. Examples: the sodium-potassium pump and the calcium pumps.",
+  "<b>Secondary:</b> the protein uses the gradient of another solute, usually Na<sup>+</sup>. No ATP is split at that carrier.",
+  "<b>Symporter:</b> same direction (Na<sup>+</sup> with glucose). <b>Antiporter:</b> opposite directions (Na<sup>+</sup> for Ca<sup>2+</sup>).",
+  "The sodium-potassium pump moves one more charge out than in, so it is electrogenic.",
+  "Blocking the pump hits the secondary carriers later, as the Na<sup>+</sup> gradient runs down."
+ ],
+ "misconception": {
+  "wrong": "Secondary active transport needs no energy, because the carrier splits no ATP.",
+  "right": "It needs energy and takes it from a gradient. That gradient was built with ATP, so the cost is paid elsewhere."
+ },
+ "check": [
+  "hph-active-transport-1",
+  "hph-active-transport-3",
+  "hph-active-transport-4",
+  "hph-active-transport-5",
+  "hph-active-transport-6",
+  "hph-active-transport-7",
+  "hph-active-transport-11",
+  "hph-active-transport-13"
+ ],
+ "summary": "Active transport moves solutes uphill. Pumps use ATP directly. Symporters and antiporters use the Na<sup>+</sup> gradient that the sodium-potassium pump keeps up. The pump runs all the time because ions leak all the time, and the balance is a steady state that costs energy."
+}

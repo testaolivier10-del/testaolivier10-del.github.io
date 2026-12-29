@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "active-transport-s1": {
+   "kind": "quantitative",
+   "title": "Potassium leaking from stored blood",
+   "text": "Donated red cells are kept in a bag at 4 °C. The K<sup>+</sup> in the fluid around them is followed for five weeks. Then a sample is warmed to 37 °C with fresh glucose for a day.",
+   "invented": true,
+   "table": {
+    "caption": "Potassium leaking from stored blood (invented data for practice)",
+    "cols": [
+     "Time",
+     "K<sup>+</sup> in the fluid (mM)",
+     "Na<sup>+</sup> inside the cells (mM)"
+    ],
+    "rows": [
+     [
+      "Day 0",
+      "4",
+      "10"
+     ],
+     [
+      "Day 14",
+      "23",
+      "24"
+     ],
+     [
+      "Day 35",
+      "44",
+      "41"
+     ],
+     [
+      "After warming with glucose",
+      "12",
+      "15"
+     ]
+    ]
+   }
+  },
+  "active-transport-s2": {
+   "kind": "quantitative",
+   "title": "Which kind of transport?",
+   "text": "Cells take up three solutes, each against its own gradient or down it. Uptake is measured over one minute, as a percent of normal. Ouabain is a plant toxin that blocks the sodium-potassium pump.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of three solutes (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Revene",
+     "Dolan",
+     "Kestrin"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "No Na<sup>+</sup> outside",
+      "4",
+      "99",
+      "97"
+     ],
+     [
+      "Ouabain, 1 minute",
+      "96",
+      "101",
+      "98"
+     ],
+     [
+      "Ouabain, 1 hour",
+      "15",
+      "98",
+      "90"
+     ],
+     [
+      "No ATP, Na<sup>+</sup> gradient still in place",
+      "93",
+      "100",
+      "3"
+     ]
+    ]
+   }
+  },
+  "active-transport-s3": {
+   "kind": "quantitative",
+   "title": "Getting calcium out of a heart cell",
+   "text": "Heart cells push Ca<sup>2+</sup> out with an exchanger. Each turn lets 3 Na<sup>+</sup> in and moves 1 Ca<sup>2+</sup> out. In this model, a drug partly blocks the sodium-potassium pump.",
+   "invented": true,
+   "table": {
+    "caption": "Getting calcium out of a heart cell (invented data for practice)",
+    "cols": [
+     "State",
+     "Na<sup>+</sup> outside (mM)",
+     "Na<sup>+</sup> inside (mM)",
+     "Ca<sup>2+</sup> stored in the cell (% of start)"
+    ],
+    "rows": [
+     [
+      "Before the drug",
+      "142",
+      "8",
+      "100"
+     ],
+     [
+      "After the drug",
+      "142",
+      "14",
+      "135"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-active-transport-1",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does K<sup>+</sup> rise in the fluid during cold storage?",
+   "stimulus": "active-transport-s1",
+   "options": [
+    "The cold makes the pumps run backward and push K<sup>+</sup> out",
+    "The cold slows the pumps far more than it slows the leak",
+    "The cold opens gates that make cells pump K<sup>+</sup> outward",
+    "The cells make new K<sup>+</sup> while they are in storage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pump is an enzyme, and enzymes are very slow at 4 °C. Leaks slow much less.",
+    "options": [
+     "The pumps slow down in the cold. They do not need to reverse to explain this.",
+     "Right: K<sup>+</sup> goes on leaking down its gradient, and little is brought back.",
+     "K<sup>+</sup> moves out down its gradient, so nothing has to pump it.",
+     "Cells cannot make an element."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-2",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the sample need glucose as well as warmth to recover?",
+   "stimulus": "active-transport-s1",
+   "options": [
+    "Glucose carries K<sup>+</sup> back in through a shared carrier",
+    "Glucose draws K<sup>+</sup> in by its opposite charge",
+    "Glucose is the fuel for the ATP that the pumps split",
+    "Glucose plugs the leaks and so traps the K<sup>+</sup> inside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Moving K<sup>+</sup> back in is uphill, so it costs ATP.",
+    "options": [
+     "There is no such carrier for K<sup>+</sup>.",
+     "Glucose has no charge.",
+     "Right: red cells make their ATP from glucose alone.",
+     "The leaks stay open. The pumps outrun them."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-3",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "While they warm up, the cells pump 30 mmol of K<sup>+</sup> back in. How much ATP do the pumps split? Write the setup, then the number, in mmol.",
+   "stimulus": "active-transport-s1",
+   "why": {
+    "correct": "Each cycle brings in 2 K<sup>+</sup> and splits 1 ATP: 30 ÷ 2 = 15 mmol of ATP."
+   },
+   "setup": {
+    "answer": "30 / 2",
+    "mistakes": [
+     {
+      "expr": "30 / 3",
+      "why": "3 is the number of Na⁺ moved out in each cycle. K⁺ moves 2 at a time."
+     },
+     {
+      "expr": "30 * 2",
+      "why": "Each ATP moves two K⁺, so fewer ATP are needed than K⁺."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       30,
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "mmol",
+     "askUnit": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "hph-active-transport-4",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much Na<sup>+</sup> do the pumps move out while they bring in that 30 mmol of K<sup>+</sup>? Answer in mmol.",
+   "stimulus": "active-transport-s1",
+   "why": {
+    "correct": "3 Na<sup>+</sup> go out for every 2 K<sup>+</sup> that come in: 30 × 3/2 = 45 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "The ratio is upside down. More Na⁺ leaves than K⁺ enters."
+     },
+     {
+      "value": 30,
+      "why": "The exchange is 3 for 2, not one for one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-5",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solute is moved by a pump that splits ATP itself?",
+   "stimulus": "active-transport-s2",
+   "options": [
+    "Revene",
+    "Dolan",
+    "Both Revene and Kestrin",
+    "Kestrin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what the uptake needs right now. Kestrin needs ATP itself.",
+    "options": [
+     "It hardly notices a sudden loss of ATP while the Na<sup>+</sup> gradient lasts.",
+     "It keeps going without ATP or Na<sup>+</sup>, so it moves downhill.",
+     "Only one of these two falls when ATP is missing.",
+     "Right: it stops at once without ATP and does not need Na<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-6",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ouabain leaves Revene uptake at 96% after a minute but at 15% after an hour. Why the delay?",
+   "stimulus": "active-transport-s2",
+   "options": [
+    "The Na<sup>+</sup> gradient that drives it runs down slowly",
+    "Ouabain takes an hour to cross the membrane and reach the Revene carrier",
+    "The cells need an hour to use up the Revene they had stored",
+    "Ouabain blocks the Revene carrier, though much more weakly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The carrier runs on the gradient. The pump only keeps the gradient charged, like a battery.",
+    "options": [
+     "Right: with the pump off, Na<sup>+</sup> leaks in and builds up over many minutes.",
+     "Ouabain acts on the pump, and it binds from the outside.",
+     "The test measures entry into the cell, not use.",
+     "If it did, uptake would be low in the first minute too."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-7",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does Dolan most likely enter?",
+   "stimulus": "active-transport-s2",
+   "options": [
+    "By a symporter with Na<sup>+</sup>",
+    "By a pump that uses ATP",
+    "By facilitated diffusion",
+    "By an exchanger that lets Na<sup>+</sup> out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No energy source is needed, so the movement must be downhill.",
+    "options": [
+     "Then removing Na<sup>+</sup> would stop it.",
+     "Then removing ATP would stop it.",
+     "Right: it needs no Na<sup>+</sup>, no ATP and no pump.",
+     "The Na<sup>+</sup> changes do not affect it."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-8",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net charge moved into the cell in one turn of the exchanger? Answer as a signed number of elementary charges.",
+   "stimulus": "active-transport-s3",
+   "why": {
+    "correct": "3 Na<sup>+</sup> bring in +3 and 1 Ca<sup>2+</sup> takes out +2. Net: +1 inward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Count the charge on calcium: it is +2, not +1."
+     },
+     {
+      "value": 5,
+      "why": "The ions go opposite ways, so subtract the charges."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-9",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does Ca<sup>2+</sup> build up when the drug blocks a pump that does not carry Ca<sup>2+</sup>?",
+   "stimulus": "active-transport-s3",
+   "options": [
+    "The pump now takes Ca<sup>2+</sup> in where K<sup>+</sup> would go",
+    "Na<sup>+</sup> builds up inside, so the exchanger has less drive",
+    "K<sup>+</sup> builds up inside the cell, and Ca<sup>2+</sup> then follows its charge",
+    "ATP builds up, and it opens the channels for Ca<sup>2+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pump slows, Na<sup>+</sup> inside rises, the inward pull on Na<sup>+</sup> weakens, less Ca<sup>2+</sup> leaves. The heart drug digoxin acts by this chain.",
+    "options": [
+     "The blocked pump carries less of everything.",
+     "Right: the gradient for Na<sup>+</sup> entry shrinks, and that entry pays for Ca<sup>2+</sup> exit.",
+     "Blocking the pump lowers K<sup>+</sup> inside.",
+     "Nothing in the table points to that, and the data fit the change in Na<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-10",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The exchanger moves 40 million Ca<sup>2+</sup> out of the cell. How many ATP must the sodium-potassium pump split to send back the Na<sup>+</sup> that came in? Answer in millions.",
+   "stimulus": "active-transport-s3",
+   "why": {
+    "correct": "40 million Ca<sup>2+</sup> let in 120 million Na<sup>+</sup>. The pump moves 3 Na<sup>+</sup> for each ATP: 40 million ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        3
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the number of Na⁺. Each ATP moves three of them."
+     },
+     {
+      "value": 13.3333333,
+      "why": "You left out the 3 Na⁺ that enter for each Ca²⁺."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-11",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does one cycle of the sodium-potassium pump do?",
+   "options": [
+    "Moves 2 Na<sup>+</sup> out and 3 K<sup>+</sup> in, for 1 ATP",
+    "Moves 3 Na<sup>+</sup> in and 2 K<sup>+</sup> out, for 1 ATP",
+    "Moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in, for 1 ATP",
+    "Moves 3 Na<sup>+</sup> out and 3 K<sup>+</sup> in, for 2 ATP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three out, two in, one ATP.",
+    "options": [
+     "The numbers are swapped.",
+     "That is downhill for both, and would need no ATP.",
+     "Right: both ions go against their gradients.",
+     "The exchange is uneven, and it costs one ATP."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-12",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has 800,000 pumps, and each runs 50 cycles per second. How many more positive charges leave than enter each second? Answer in millions.",
+   "why": {
+    "correct": "Each cycle takes out one more charge than it brings in. 800,000 × 50 = 4.0 × 10<sup>7</sup>, or 40 million per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        800000,
+        50
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That counts the Na⁺ out. Take away the 2 K⁺ that come in with each cycle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-13",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A resting cell pumps Na<sup>+</sup> out all day, yet its Na<sup>+</sup> stays at 12 mM. How?",
+   "options": [
+    "The pump works in short bursts and rests at other times",
+    "The pump stops as soon as the level gets to 12 mM",
+    "The cell uses up the Na<sup>+</sup> that comes in",
+    "Na<sup>+</sup> leaks in as fast as it is pumped out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a balance of two flows, as in Mass balance. It is not an equilibrium, because ATP is being spent.",
+    "options": [
+     "It runs steadily in a resting cell.",
+     "Then Na<sup>+</sup> would leak in and rise.",
+     "Cells do not use up an element.",
+     "Right: this is a steady state, and it costs energy to hold."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-14",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A kidney carrier brings in 1 Na<sup>+</sup> with each glucose. It takes up 60 mmol of glucose. How much ATP does the sodium-potassium pump need to send that Na<sup>+</sup> back out, in mmol?",
+   "why": {
+    "correct": "60 mmol of Na<sup>+</sup> came in. The pump moves 3 for each ATP: 60 ÷ 3 = 20 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the Na⁺. One ATP moves three of them."
+     },
+     {
+      "value": 30,
+      "why": "2 is the number of K⁺ in each cycle. Na⁺ moves 3 at a time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-15",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of secondary active transport? Select all that apply.",
+   "options": [
+    "Splitting ATP to move Ca<sup>2+</sup> into a store",
+    "Na<sup>+</sup> flowing in and pulling glucose in with it",
+    "Na<sup>+</sup> flowing in and driving H<sup>+</sup> out",
+    "Glucose moving into a muscle cell down its gradient"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look for one solute going downhill that pays for another going uphill.",
+    "options": [
+     "ATP is used directly, so this is primary.",
+     "Right: the Na<sup>+</sup> gradient pays for the glucose.",
+     "Right: the solutes go opposite ways, on an antiporter.",
+     "That is facilitated diffusion. Nothing goes uphill."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-16",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell runs out of ATP and stays that way. Which changes follow? Select all that apply.",
+   "options": [
+    "Na<sup>+</sup> inside rises",
+    "K<sup>+</sup> inside rises",
+    "Uptake by Na<sup>+</sup> symporters speeds up",
+    "Oxygen can no longer cross the membrane"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The gradients run down, and all that depended on them slows.",
+    "options": [
+     "Right: the leak goes on with no pump to match it.",
+     "K<sup>+</sup> leaks out and is not brought back, so it falls.",
+     "Their driving gradient fades, so they slow down.",
+     "Oxygen crosses the lipid by diffusion, with no ATP."
+    ]
+   }
+  },
+  {
+   "id": "hph-active-transport-17",
+   "unit": "membrane-transport",
+   "topic": "active-transport",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for a gut cell that takes up an amino acid with Na<sup>+</sup>.",
+   "why": {
+    "correct": "ATP pays for the gradient, and the gradient pays for the amino acid."
+   },
+   "specific": {
+    "frame": "ATP is split by the ___. This keeps Na<sup>+</sup> ___ inside the cell. Na<sup>+</sup> then flows in on a ___, which brings the amino acid in against its gradient.",
+    "slots": {
+     "a": {
+      "label": "Splits ATP",
+      "options": [
+       "sodium-potassium pump",
+       "amino acid carrier",
+       "sodium channel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The amino acid carrier splits no ATP. It runs on the Na⁺ gradient.",
+       "2": "A channel lets ions run downhill and splits no ATP."
+      }
+     },
+     "b": {
+      "label": "Na<sup>+</sup> level",
+      "options": [
+       "low",
+       "high",
+       "equal to outside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A high level inside would remove the inward gradient.",
+       "2": "With no gradient there would be nothing to drive uptake."
+      }
+     },
+     "c": {
+      "label": "Carrier",
+      "options": [
+       "symporter",
+       "antiporter",
+       "uniporter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An antiporter moves its two solutes in opposite directions.",
+       "2": "A carrier for one solute cannot link two gradients."
+      }
+     }
+    },
+    "model": "ATP is split by the sodium-potassium pump. This keeps sodium low inside the cell. Sodium then flows in on a symporter, which brings the amino acid in against its gradient."
+   }
+  }
+ ]
+}
