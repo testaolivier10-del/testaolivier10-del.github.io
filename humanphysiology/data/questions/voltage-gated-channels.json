@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "voltage-gated-channels-s1": {
+   "kind": "visual",
+   "title": "Taking a current apart",
+   "text": "An axon is held at −70 mV and then stepped to 0 mV under voltage clamp. Trace 1 is without drugs. Drug X was added for trace 2. It was washed out, and drug Y was added for trace 3. Downward is inward current.",
+   "invented": true,
+   "figure": "voltage-gated-channels-traces"
+  },
+  "voltage-gated-channels-s2": {
+   "kind": "quantitative",
+   "title": "Sodium current at many voltages",
+   "text": "A cell is stepped from −90 mV to different voltages. K<sup>+</sup> channels are blocked. The peak Na<sup>+</sup> current is recorded each time. <i>E</i><sub>Na</sub> is +50 mV.",
+   "invented": true,
+   "table": {
+    "caption": "Peak sodium current (invented data for practice)",
+    "cols": [
+     "Step to (mV)",
+     "Peak current (nA)"
+    ],
+    "rows": [
+     [
+      "−60",
+      "0"
+     ],
+     [
+      "−40",
+      "−1.5"
+     ],
+     [
+      "−20",
+      "−6.0"
+     ],
+     [
+      "0",
+      "−5.0"
+     ],
+     [
+      "+20",
+      "−3.0"
+     ],
+     [
+      "+60",
+      "+1.0"
+     ]
+    ]
+   }
+  },
+  "voltage-gated-channels-s3": {
+   "kind": "quantitative",
+   "title": "A second pulse",
+   "text": "An axon is given one pulse that makes it fire. A second pulse follows after a delay. The table shows how strong the second pulse has to be, compared with normal, to make the axon fire again.",
+   "invented": true,
+   "table": {
+    "caption": "Firing twice (invented data for practice)",
+    "cols": [
+     "Delay (ms)",
+     "Strength needed"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "does not fire at any strength"
+     ],
+     [
+      "1.0",
+      "does not fire at any strength"
+     ],
+     [
+      "1.5",
+      "5.0 times normal"
+     ],
+     [
+      "2.5",
+      "2.2 times normal"
+     ],
+     [
+      "5",
+      "1.2 times normal"
+     ],
+     [
+      "10",
+      "normal"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-voltage-gated-channels-1",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does drug X block?",
+   "stimulus": "voltage-gated-channels-s1",
+   "options": [
+    "Voltage-gated K<sup>+</sup> channels",
+    "Voltage-gated Na<sup>+</sup> channels",
+    "The sodium-potassium pump",
+    "Both kinds of channel"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tetrodotoxin acts like this. Compare each trace with the first one and ask what is missing.",
+    "options": [
+     "The late outward K<sup>+</sup> current is still there in trace 2.",
+     "Right: the early inward current is gone, and the late outward one is left.",
+     "Its current is far too small to see here.",
+     "Then the trace would be flat."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-2",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace 3 goes back to zero although the voltage is still held at 0 mV. Why?",
+   "stimulus": "voltage-gated-channels-s1",
+   "options": [
+    "Na<sup>+</sup> has reached the same level on both sides",
+    "The driving force on Na<sup>+</sup> fades away",
+    "The Na<sup>+</sup> channels have inactivated",
+    "Drug Y has begun to block Na<sup>+</sup> channels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Holding the voltage is what makes this visible: the push is constant, so any change must be in the channels.",
+    "options": [
+     "Far too little Na<sup>+</sup> has moved for that.",
+     "The voltage is held at 0 mV, so the driving force stays the same.",
+     "Right: the path closes by itself, even while the membrane stays depolarized.",
+     "It let the full Na<sup>+</sup> current through at the start."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-3",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Traces 2 and 3 are added together, point by point. What does the sum look like?",
+   "stimulus": "voltage-gated-channels-s1",
+   "options": [
+    "Trace 1",
+    "A flat line at zero",
+    "Trace 1 upside down",
+    "Twice trace 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how the two currents were first separated: remove one, and find the other by subtraction.",
+    "options": [
+     "Right: the total current is the Na<sup>+</sup> current plus the K<sup>+</sup> current.",
+     "They cancel only where they are equal and opposite, for an instant.",
+     "Adding does not change the signs.",
+     "Each part appears once in the sum."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-4",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The step is made to +50 mV, which is <i>E</i><sub>Na</sub> here, with no drug. What does the early part of the trace look like?",
+   "stimulus": "voltage-gated-channels-s1",
+   "options": [
+    "A larger inward current than at 0 mV",
+    "An outward Na<sup>+</sup> current",
+    "No channels open, so nothing flows at any time",
+    "No Na<sup>+</sup> current, although the channels open"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From \"Driving force\": the current vanishes at the equilibrium potential of the ion.",
+    "options": [
+     "The driving force on Na<sup>+</sup> would be zero.",
+     "That needs a step beyond <i>E</i><sub>Na</sub>.",
+     "The Na<sup>+</sup> channels open widely, and K<sup>+</sup> flows out later.",
+     "Right: there is a path and no push."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-5",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the peak Na<sup>+</sup> conductance at −20 mV, in nS? (1 nA is 1000 pA.)",
+   "stimulus": "voltage-gated-channels-s2",
+   "why": {
+    "correct": "<i>g</i> = <i>I</i>/(<i>V</i><sub>m</sub> − <i>E</i>) = −6000 pA / (−70 mV) = 86 nS."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -6000,
+      {
+       "fn": "sub",
+       "args": [
+        -20,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nS",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "You divided by −20 mV. Divide by the driving force, −20 − 50 = −70 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-6",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "And at 0 mV, in nS?",
+   "stimulus": "voltage-gated-channels-s2",
+   "why": {
+    "correct": "−5000 pA / (0 − 50) mV = 100 nS."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -5000,
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nS",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 86,
+      "why": "That is the conductance at −20 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-7",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The conductance is higher at 0 mV than at −20 mV, yet the current is smaller. Why?",
+   "stimulus": "voltage-gated-channels-s2",
+   "options": [
+    "Fewer of the Na<sup>+</sup> channels open at 0 mV",
+    "The driving force has shrunk by more",
+    "Na<sup>+</sup> begins to flow out at 0 mV",
+    "K<sup>+</sup> current cancels a part of it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Current is path times push. The two change in opposite directions here.",
+    "options": [
+     "Then the conductance would be lower.",
+     "Right: it went from 70 to 50 mV, while the conductance rose from 86 to 100 nS.",
+     "That starts above +50 mV.",
+     "K<sup>+</sup> channels are blocked."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-8",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The conductance levels off at 100 nS. What percent of that is open at the peak at −40 mV?",
+   "stimulus": "voltage-gated-channels-s2",
+   "why": {
+    "correct": "−1500/(−90) = 16.7 nS, which is 17% of 100 nS."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        -1500,
+        {
+         "fn": "sub",
+         "args": [
+          -40,
+          50
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "You compared the currents, 1.5 and 6.0 nA. Take out the driving force first."
+     },
+     {
+      "value": 30,
+      "why": "You compared the current with that at 0 mV. The driving forces differ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-9",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "When does the absolute refractory period end?",
+   "stimulus": "voltage-gated-channels-s3",
+   "options": [
+    "Some time before 0.5 ms",
+    "At about 5 ms",
+    "Between 1 and 1.5 ms",
+    "At 10 ms"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Absolute means that nothing works. Relative means that a stronger push does.",
+    "options": [
+     "At 0.5 and at 1.0 ms no pulse works.",
+     "A second action potential is possible well before this.",
+     "Right: from there on a strong enough pulse works.",
+     "That is where the relative refractory period ends."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-10",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the axon need a stronger pulse at 2.5 ms?",
+   "stimulus": "voltage-gated-channels-s3",
+   "options": [
+    "Some Na<sup>+</sup> channels are inactivated, and extra K<sup>+</sup> ones are open",
+    "The pump has not yet put back the Na<sup>+</sup> and K<sup>+</sup> that crossed the membrane",
+    "The Na<sup>+</sup> channels are still open, so few are left to add",
+    "The axon has used up its supply of ATP"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things raise the threshold, and both wear off within a few milliseconds.",
+    "options": [
+     "Right: there is less inward current to win with, and more outward current to beat.",
+     "The ions that crossed are too few to matter.",
+     "They have closed or inactivated by now.",
+     "Firing uses stored gradients, and ATP is not short."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-11",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the shortest time between two action potentials were 1.25 ms, how many could the axon fire in one second?",
+   "stimulus": "voltage-gated-channels-s3",
+   "why": {
+    "correct": "1000 ms / 1.25 ms = 800."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      1.25
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1250,
+      "why": "You multiplied. Ask how many times 1.25 ms fits into 1000 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-12",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A normal, steady stimulus keeps acting on this axon. What limits how fast it fires?",
+   "stimulus": "voltage-gated-channels-s3",
+   "options": [
+    "Each action potential gets smaller until they stop",
+    "The absolute refractory period alone",
+    "The time that Na<sup>+</sup> needs to be pumped out",
+    "How soon the threshold falls low enough"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is how a stronger stimulus is turned into a higher firing rate.",
+    "options": [
+     "They are all-or-none, so they keep their size.",
+     "That sets the upper limit. A normal stimulus is not strong enough to reach it.",
+     "Pumping is not needed between action potentials.",
+     "Right: a weak stimulus must wait longer, and a strong one can fire the axon sooner."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-13",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A voltage-gated Na<sup>+</sup> channel is inactivated. What does it need to be ready again?",
+   "options": [
+    "A stronger depolarization",
+    "A negative membrane potential",
+    "A molecule of ATP",
+    "More Na<sup>+</sup> on the outside of the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Closed, open, inactivated, and back to closed. It does not go straight from inactivated to open.",
+    "options": [
+     "That would keep it inactivated.",
+     "Right: repolarization clears the inactivation gate and closes the activation gate.",
+     "No ATP is used in the gating.",
+     "That changes the driving force, not the gate."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-14",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nerve cell is held at −45 mV for a while instead of −70 mV. It then fires poorly, although −45 mV is above its usual threshold. Why?",
+   "options": [
+    "Its K<sup>+</sup> channels are blocked at a voltage of −45 mV",
+    "Its Na<sup>+</sup> gradient has been lost",
+    "Many of its Na<sup>+</sup> channels have inactivated",
+    "Its threshold has fallen below −70 mV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A lasting depolarization silences a cell. High K<sup>+</sup> outside weakens muscle in this way.",
+    "options": [
+     "They are partly open there, which also works against firing.",
+     "The gradients last for hours.",
+     "Right: they never got back to a negative voltage, so few are ready to open.",
+     "It has risen, since fewer Na<sup>+</sup> channels are ready."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-15",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make it harder to start a second action potential 2 ms after the first? Select all that apply.",
+   "options": [
+    "A high level of Na<sup>+</sup> outside",
+    "Na<sup>+</sup> channels that are still inactivated",
+    "A graded potential that is still depolarizing",
+    "K<sup>+</sup> channels that are still open"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Less inward current and more outward current.",
+    "options": [
+     "That gives more inward current, so it helps.",
+     "Right: fewer are ready to open.",
+     "It brings the axon closer to threshold.",
+     "Right: K<sup>+</sup> leaving works against any depolarization."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-16",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a voltage clamp hold constant? Select all that apply.",
+   "options": [
+    "The membrane potential",
+    "The current through the membrane",
+    "The number of open channels",
+    "The concentration of Na<sup>+</sup> in the bath"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "With the voltage fixed, a change in current means a change in conductance.",
+    "options": [
+     "Right: a circuit feeds in just the current needed to keep it there.",
+     "That is what is measured, and it changes.",
+     "That changes with time, and the current shows it.",
+     "The scientist chooses the bath. The clamp does not control it."
+    ]
+   }
+  },
+  {
+   "id": "hph-voltage-gated-channels-17",
+   "unit": "electrical-signals",
+   "topic": "voltage-gated-channels",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Local anesthetics such as lidocaine block voltage-gated Na⁺ channels. Complete the chain.",
+   "why": {
+    "correct": "The nerve is not harmed. It just cannot fire where the drug sits."
+   },
+   "specific": {
+    "frame": "Fewer Na⁺ channels can ___. The inward current cannot outrun the ___ current, so threshold is not reached. The resting potential ___, and no pain signal reaches the brain.",
+    "slots": {
+     "a": {
+      "label": "Na⁺ channels",
+      "options": [
+       "open",
+       "inactivate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The block keeps Na⁺ from passing. Inactivation is a normal step that comes after opening."
+      }
+     },
+     "b": {
+      "label": "Other current",
+      "options": [
+       "outward K⁺",
+       "inward Ca²⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An inward current would help to reach threshold."
+      }
+     },
+     "c": {
+      "label": "Rest",
+      "options": [
+       "hardly changes",
+       "goes to 0 mV"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rest depends on leak channels, and mostly on K⁺."
+      }
+     }
+    },
+    "model": "Fewer Na⁺ channels can open. The inward current cannot outrun the outward K⁺ current, so threshold is not reached. The resting potential hardly changes, and no pain signal reaches the brain."
+   }
+  }
+ ]
+}

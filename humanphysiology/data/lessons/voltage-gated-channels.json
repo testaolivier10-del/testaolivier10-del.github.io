@@ -1,0 +1,72 @@
+{
+ "topic": "voltage-gated-channels",
+ "hook": "In the late 1940s two scientists threaded a wire down the giant axon of a squid and took control of its voltage. In a few weeks of work they had taken the action potential apart. Alan Hodgkin and Andrew Huxley shared a Nobel Prize for it in 1963.",
+ "prereq": [
+  {
+   "q": "What ends the upstroke of an action potential?",
+   "options": [
+    "Na<sup>+</sup> channels inactivate and K<sup>+</sup> channels open",
+    "The pump sends Na<sup>+</sup> back out",
+    "Na<sup>+</sup> reaches the same level inside and outside"
+   ],
+   "correct": 0,
+   "why": "The inward path closes by itself while an outward one opens.",
+   "review": "action-potential-phases"
+  },
+  {
+   "q": "Voltage is held constant and the current through a membrane falls. What has changed?",
+   "options": [
+    "The conductance",
+    "The equilibrium potential",
+    "The voltage"
+   ],
+   "correct": 0,
+   "why": "<i>I</i> = <i>g</i> × (<i>V</i><sub>m</sub> − <i>E</i>). With a constant driving force only <i>g</i> can change.",
+   "review": "driving-force-conductance"
+  }
+ ],
+ "figure": {
+  "figure": "voltage-gated-channels-states",
+  "caption": "The ball swings in from the inside. While it sits in the pore, no depolarization can reopen the channel."
+ },
+ "chain": [
+  {
+   "cause": "The membrane depolarizes",
+   "effect": "the activation gate opens within a fraction of a millisecond"
+  },
+  {
+   "cause": "About a millisecond later",
+   "effect": "the inactivation gate plugs the pore"
+  },
+  {
+   "cause": "While the pore is plugged",
+   "effect": "no stimulus can start another action potential: absolute refractory period"
+  },
+  {
+   "cause": "The membrane repolarizes",
+   "effect": "the channels reset one by one, while extra K<sup>+</sup> channels are still open: relative refractory period"
+  }
+ ],
+ "ideas": [
+  "A voltage-gated Na<sup>+</sup> channel has three states: <b>closed</b>, <b>open</b>, <b>inactivated</b>. Only a negative voltage resets it.",
+  "<b>Voltage clamp</b> holds the voltage, so a change in current is a change in conductance.",
+  "Early inward current: Na<sup>+</sup>, blocked by tetrodotoxin. Late outward current: K<sup>+</sup>, blocked by TEA.",
+  "Absolute refractory period: no second action potential. Relative: only with a stronger stimulus.",
+  "Refractory periods limit the firing rate and keep action potentials apart."
+ ],
+ "misconception": {
+  "wrong": "Closed and inactivated are two words for the same thing.",
+  "right": "A closed channel is ready to open. An inactivated one is plugged and will not open until the membrane has been negative for a moment."
+ },
+ "check": [
+  "hph-voltage-gated-channels-1",
+  "hph-voltage-gated-channels-2",
+  "hph-voltage-gated-channels-4",
+  "hph-voltage-gated-channels-9",
+  "hph-voltage-gated-channels-10",
+  "hph-voltage-gated-channels-13",
+  "hph-voltage-gated-channels-14",
+  "hph-voltage-gated-channels-15"
+ ],
+ "summary": "Voltage-gated Na<sup>+</sup> channels open fast and then plug themselves. K<sup>+</sup> channels open more slowly and stay open while the membrane is depolarized. Voltage clamp showed this by holding the voltage and reading the current. Until Na<sup>+</sup> channels reset, the axon is refractory: first absolutely, and then relatively, while K<sup>+</sup> channels are still open."
+}

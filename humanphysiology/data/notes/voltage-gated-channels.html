@@ -1,0 +1,60 @@
+<p>During an action potential, the voltage changes the channels and the channels change the voltage. Everything happens at once, in about a millisecond. To find out what each channel does, you have to break the loop. The trick is to take charge of the voltage yourself.</p>
+
+<h2>Voltage clamp: hold one thing still</h2>
+<p>In a <b>voltage clamp</b>, one electrode reads the membrane potential. A circuit compares it with the value you chose and feeds in just enough current to keep it there. That current is equal and opposite to what flows through the channels, so you can read the channel current directly.</p>
+<p>The voltage is constant, so the driving force is too. From <i>I</i> = <i>g</i> × (<i>V</i><sub>m</sub> − <i>E</i>), any change in current must be a change in conductance.</p>
+<figure id="fig-traces" data-fig="voltage-gated-channels-traces"><figcaption>Computed from the Hodgkin-Huxley model. Two drugs split the total current into its two parts.</figcaption></figure>
+<p>Step the axon from −70 to 0 mV and two currents appear:</p>
+<ul>
+<li><b>Early and inward: Na<sup>+</sup>.</b> It is gone after 1 to 2 ms, although the voltage is still 0. The channels have closed by themselves. <b>Tetrodotoxin</b> (TTX), the pufferfish poison, removes it.</li>
+<li><b>Late and outward: K<sup>+</sup>.</b> It builds up slowly and stays as long as the step lasts. The drug tetraethylammonium (TEA) removes it.</li>
+</ul>
+<p>A newer version, the <b>patch clamp</b>, does this on a tiny patch of membrane and can show a single channel flicking open and shut.</p>
+
+<h2>Two gates on one channel</h2>
+<figure id="fig-states" data-fig="voltage-gated-channels-states"><figcaption>A simple picture of the Na<sup>+</sup> channel. The ball stands for a short piece of the protein.</figcaption></figure>
+<p>The <b>activation gate</b> is worked by a voltage sensor, a segment of the protein with positive charges. When the inside becomes less negative, the segment moves outward and the pore opens. The <b>inactivation gate</b> is slower. It plugs the open pore from the inside.</p>
+<table class="compare">
+<thead><tr><th>State</th><th>Activation gate</th><th>Inactivation gate</th><th>Can it open?</th></tr></thead>
+<tbody>
+<tr><th>Closed</th><td>Shut</td><td>Clear of the pore</td><td>Yes, on depolarization</td></tr>
+<tr><th>Open</th><td>Open</td><td>Clear of the pore</td><td>It is open</td></tr>
+<tr><th>Inactivated</th><td>Open</td><td>In the pore</td><td>No. It must first return to closed.</td></tr>
+</tbody>
+</table>
+<p>The voltage-gated K<sup>+</sup> channel that ends the action potential is simpler. It opens slowly on depolarization and closes slowly after it. (Some other K<sup>+</sup> channels do inactivate.)</p>
+<div class="worked">
+<p><b>Worked problem: how many channels are open?</b> A cell is stepped to −10 mV, and its peak Na<sup>+</sup> current is −9.0 nA. <i>E</i><sub>Na</sub> is +50 mV and one open channel has 15 pS. How many channels are open at the peak?</p>
+<p><b>1. Driving force.</b> −10 − 50 = −60 mV.</p>
+<p><b>2. Total conductance.</b> −9000 pA / −60 mV = 150 nS.</p>
+<p><b>3. Divide by one channel.</b> 15 pS = 0.015 nS. 150/0.015 = 10,000 channels.</p>
+<p><b>4. Remember what it means.</b> That is how many are open <i>at that moment</i>. The cell has more.</p>
+</div>
+
+<h2>Refractory periods</h2>
+<p>Straight after firing, an axon cannot fire again. The reason is the state of its Na<sup>+</sup> channels.</p>
+<ul>
+<li><b>Absolute refractory period.</b> From the start of the action potential until most of the way through repolarization, about 1 ms in a fast axon. The Na<sup>+</sup> channels are open or inactivated. No stimulus works.</li>
+<li><b>Relative refractory period.</b> For a few more milliseconds. Some Na<sup>+</sup> channels have reset, and extra K<sup>+</sup> channels are still open. A stronger stimulus can work.</li>
+</ul>
+<p>This has three results. Action potentials stay separate and do not add up. The firing rate has a ceiling. And, as the next topic shows, a signal started at one end of an axon does not turn back.</p>
+<div class="worked">
+<p><b>Worked problem: firing rate and stimulus.</b> After each action potential, the threshold of an axon falls back over time. A weak stimulus can fire it again after 20 ms, a medium one after 5 ms and a very strong one after 2 ms. The absolute refractory period is 1 ms. Find the firing rates and the ceiling.</p>
+<p><b>1. Weak.</b> 1000/20 = 50 per second.</p>
+<p><b>2. Medium.</b> 1000/5 = 200 per second.</p>
+<p><b>3. Very strong.</b> 1000/2 = 500 per second.</p>
+<p><b>4. Ceiling.</b> 1000/1 = 1000 per second. No stimulus can beat it.</p>
+<p>Strength has turned into rate. That is how a set of equal pulses can still say "gentle" or "hard".</p>
+</div>
+
+<h2>When channels stay inactivated</h2>
+<p>A cell that is depolarized for a long time does not fire more and more. After a first burst it often falls silent, because its Na<sup>+</sup> channels inactivate and never get the negative voltage they need to reset. High K<sup>+</sup> outside does this to muscle, and the result is weakness.</p>
+<p>Drugs use these channels too. Local anesthetics block Na<sup>+</sup> channels and silence a nerve where they are injected. Several drugs for epilepsy hold Na<sup>+</sup> channels in the inactivated state a little longer, and this mostly slows cells that fire very fast.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up closed and inactivated.</b> Closed is ready. Inactivated is not.</li>
+<li><b>Reading a peak current as a peak conductance.</b> Divide by the driving force first.</li>
+<li><b>"In the refractory period the ions must be pumped back."</b> It is about gates, not about ions.</li>
+<li><b>"In the relative refractory period the action potential is impossible."</b> It is possible with a stronger stimulus.</li>
+</ul>
