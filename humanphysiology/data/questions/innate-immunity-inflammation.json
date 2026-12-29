@@ -2,11 +2,11 @@
  "stimuli": {
   "innate-immunity-inflammation-s1": {
    "kind": "quantitative",
-   "title": "A thorn in the palm",
-   "text": "A gardener has a thorn in the palm. Cells in the tissue around it are counted at different times.",
+   "title": "A blister without a microbe",
+   "text": "New boots rub a blister on the heel of a hiker. The skin on top stays closed, and no bacteria grow from the fluid. Cells in the tissue below are counted.",
    "invented": true,
    "table": {
-    "caption": "Cells around the thorn (invented data for practice)",
+    "caption": "Cells below the blister (invented data for practice)",
     "cols": [
      "Hours",
      "Neutrophils per field",
@@ -43,77 +43,82 @@
   },
   "innate-immunity-inflammation-s2": {
    "kind": "quantitative",
-   "title": "Serum against bacteria",
-   "text": "A harmless strain of bacteria, 2.0 × 10<sup>6</sup> cells per mL, is mixed with different kinds of serum from people who never met this strain. After one hour the survivors are counted, without and with neutrophils in the tube. Heating serum to 56 °C destroys complement.",
+   "title": "Where the neutrophils are",
+   "text": "The table gives the neutrophils of a healthy adult with 5.0 L of blood. In small vessels about half of the neutrophils in the blood stick loosely to the wall, and a blood sample misses these.",
    "invented": true,
    "table": {
-    "caption": "Survivors after one hour (invented data for practice)",
+    "caption": "A neutrophil budget (invented data for practice)",
     "cols": [
-     "Serum",
-     "Alone (per mL)",
-     "With neutrophils (per mL)"
+     "Place",
+     "Neutrophils"
     ],
     "rows": [
      [
-      "None",
-      "2.1 × 10<sup>6</sup>",
-      "1.6 × 10<sup>6</sup>"
+      "Flowing in the blood",
+      "2.0 × 10<sup>10</sup>"
      ],
      [
-      "Fresh",
-      "4.0 × 10<sup>3</sup>",
-      "1.0 × 10<sup>2</sup>"
+      "Holding on to vessel walls",
+      "2.0 × 10<sup>10</sup>"
      ],
      [
-      "Heated",
-      "2.0 × 10<sup>6</sup>",
-      "1.5 × 10<sup>6</sup>"
+      "Finished cells waiting in the marrow",
+      "6.0 × 10<sup>11</sup>"
      ],
      [
-      "Fresh, without C3",
-      "1.9 × 10<sup>6</sup>",
-      "1.5 × 10<sup>6</sup>"
-     ],
-     [
-      "Fresh, without C5",
-      "1.9 × 10<sup>6</sup>",
-      "6.0 × 10<sup>4</sup>"
+      "Released from the marrow each day",
+      "1.0 × 10<sup>11</sup>"
      ]
     ]
    }
   },
   "innate-immunity-inflammation-s3": {
    "kind": "quantitative",
-   "title": "Cells, a virus and interferon",
-   "text": "Cultured cells are infected with a mild cold virus. Virus in the medium is measured a day later. JAK is the kinase that is attached to the interferon receptor.",
+   "title": "Four blood counts",
+   "text": "Four adults come to a clinic. White cells are counted and sorted. CRP is C-reactive protein from the liver.",
    "invented": true,
    "table": {
-    "caption": "Virus made in one day (invented data for practice)",
+    "caption": "Blood counts (invented data for practice)",
     "cols": [
-     "Cells",
-     "Interferon",
-     "Virus particles per mL"
+     "Person",
+     "White cells per µL",
+     "Neutrophils",
+     "Lymphocytes",
+     "Eosinophils",
+     "CRP (mg/L)"
     ],
     "rows": [
      [
       "Usual",
-      "None",
-      "6.4 × 10<sup>7</sup>"
+      "4,500 to 11,000",
+      "40 to 60%",
+      "20 to 40%",
+      "1 to 4%",
+      "below 5"
      ],
      [
-      "Usual",
-      "12 h before the virus",
-      "2.0 × 10<sup>4</sup>"
+      "Hugo",
+      "17,500",
+      "86%",
+      "9%",
+      "0%",
+      "180"
      ],
      [
-      "Usual",
-      "12 h after the virus",
-      "3.2 × 10<sup>7</sup>"
+      "Iris",
+      "5,200",
+      "31%",
+      "58%",
+      "2%",
+      "8"
      ],
      [
-      "Without JAK",
-      "12 h before the virus",
-      "6.0 × 10<sup>7</sup>"
+      "Jon",
+      "9,000",
+      "48%",
+      "30%",
+      "16%",
+      "3"
      ]
     ]
    }
@@ -184,7 +189,7 @@
    "q": "By what factor does the ratio of macrophages to neutrophils rise from 24 to 96 hours?",
    "stimulus": "innate-immunity-inflammation-s1",
    "why": {
-    "correct": "At 24 hours: 15/90 = 0.167. At 96 hours: 60/4 = 15. The ratio rises 15/0.167 = 90 times."
+    "correct": "The ratio at 24 hours: 15/90 = 0.167. At 96 hours: 60/4 = 15. The ratio rises 15/0.167 = 90 times."
    },
    "numeric": {
     "from": {
@@ -282,34 +287,25 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "By how many powers of ten did fresh serum alone lower the count from the start value?",
+   "q": "What neutrophil count per µL does a blood sample show? (5.0 L = 5.0 × 10<sup>6</sup> µL.)",
    "stimulus": "innate-immunity-inflammation-s2",
    "why": {
-    "correct": "2.0 × 10<sup>6</sup> / 4.0 × 10<sup>3</sup> = 500, and log 500 = 2.7. Only 1 cell in 500 survived."
+    "correct": "A sample holds just the flowing cells: 2.0 × 10<sup>10</sup> / 5.0 × 10<sup>6</sup> = 4,000 per µL."
    },
    "numeric": {
     "from": {
-     "fn": "log10",
+     "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        2000000.0,
-        4000.0
-       ]
-      }
+      20000000000.0,
+      5000000.0
      ]
     },
     "prob": false,
-    "tol": 0.05,
+    "tol": 40,
     "mistakes": [
      {
-      "value": 500,
-      "why": "That is the fold change. Take its logarithm."
-     },
-     {
-      "value": 3,
-      "why": "That compares the exponents alone. The 2.0 and the 4.0 count too."
+      "value": 8000,
+      "why": "That includes the cells on the walls, and a sample misses them."
      }
     ]
    }
@@ -318,26 +314,47 @@
    "id": "hph-innate-immunity-inflammation-7",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
-   "type": "single",
-   "practice": "5",
-   "level": "analyze",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
    "diff": 2,
-   "q": "Serum without C5 cannot kill alone, yet neutrophils do well in it. Why?",
+   "q": "How many hours does a neutrophil spend in the blood on average, flowing or on the wall? Use turnover time = amount / flow.",
    "stimulus": "innate-immunity-inflammation-s2",
-   "options": [
-    "Neutrophils carry their own supply of C5",
-    "C3b still coats the bacteria, and neutrophils grip it",
-    "Bacteria grow more slowly when C5 is missing",
-    "C5 usually protects bacteria from neutrophils"
-   ],
-   "correct": 1,
    "why": {
-    "correct": "Marking and punching holes are two separate results of the same chain.",
-    "options": [
-     "Then the row without C3 would look the same.",
-     "Right: C3 comes before C5. The coat is there, but the hole in the membrane is not.",
-     "The counts without neutrophils are the same as at the start.",
-     "With C5 even fewer bacteria survive."
+    "correct": "(2.0 + 2.0) × 10<sup>10</sup> / 1.0 × 10<sup>11</sup> a day = 0.40 day = 9.6 hours. Then it moves into a tissue."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          20000000000.0,
+          20000000000.0
+         ]
+        },
+        100000000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "Count both groups in the blood, not just the flowing cells."
+     },
+     {
+      "value": 0.4,
+      "why": "That is in days. Multiply by 24."
+     }
     ]
    }
   },
@@ -347,24 +364,24 @@
    "topic": "innate-immunity-inflammation",
    "type": "single",
    "practice": "6",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "People who lack C3 have more severe bacterial infections than people who lack C5. Which row pair explains this?",
+   "q": "After a hard sprint of two minutes the count is 7,500 per µL. The person is well. What explains it best?",
    "stimulus": "innate-immunity-inflammation-s2",
    "options": [
-    "No serum and heated serum",
-    "Fresh and heated serum",
-    "Without C3 and without C5",
-    "Fresh serum and no serum"
+    "The marrow has made new neutrophils during the run",
+    "Neutrophils on the vessel walls were swept into the flow",
+    "Bacteria have entered the blood through the lungs",
+    "Water has left the plasma, so the cells are packed"
    ],
-   "correct": 2,
+   "correct": 1,
    "why": {
-    "correct": "Every path of complement goes through C3, so losing it stops all three effects.",
+    "correct": "A high count is not proof of infection. It can come from a shift between two places.",
     "options": [
-     "Neither row tells you which protein matters.",
-     "That shows that complement matters, not which part of it.",
-     "Right: with neutrophils, 1.5 million survive without C3 but 60,000 without C5.",
-     "That shows the effect of serum as a whole."
+     "Making one takes about a week or more.",
+     "Right: faster blood and epinephrine loosen them, and now the sample catches them.",
+     "The person is well, and a response to infection takes hours.",
+     "Two minutes of running change the plasma volume by some percent, not by half."
     ]
    }
   },
@@ -376,31 +393,36 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "In fresh serum, by what factor do the added neutrophils lower the number of survivors?",
+   "q": "In a severe infection release from the marrow rises to 5 times the usual rate. If no new cells were finished, how many hours would the waiting cells last?",
    "stimulus": "innate-immunity-inflammation-s2",
    "why": {
-    "correct": "4.0 × 10<sup>3</sup> / 1.0 × 10<sup>2</sup> = 40 times fewer. Without serum the same neutrophils lower the count just 1.3 times."
+    "correct": "Release is 5.0 × 10<sup>11</sup> a day. 6.0 × 10<sup>11</sup> / 5.0 × 10<sup>11</sup> = 1.2 days = 29 hours. After that young forms are sent out."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      4000.0,
-      100.0
+      24,
+      {
+       "fn": "div",
+       "args": [
+        600000000000.0,
+        500000000000.0
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.5,
+    "unit": "h",
+    "tol": 0.6,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        2000000.0,
-        100.0
-       ]
-      },
-      "why": "That is the effect of serum and neutrophils together. Compare the two values in the row for fresh serum."
+      "value": 144,
+      "why": "That is at the usual rate. Release is 5 times faster."
+     },
+     {
+      "value": 1.2,
+      "why": "That is in days. Multiply by 24."
      }
     ]
    }
@@ -409,30 +431,26 @@
    "id": "hph-innate-immunity-inflammation-10",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
-   "type": "numeric",
-   "practice": "3",
+   "type": "single",
+   "practice": "5",
    "level": "apply",
-   "diff": 1,
-   "q": "How many times less virus was made when interferon came 12 hours early?",
+   "diff": 2,
+   "q": "Who most likely has a bacterial pneumonia?",
    "stimulus": "innate-immunity-inflammation-s3",
+   "options": [
+    "Hugo",
+    "Iris",
+    "Jon",
+    "Iris and Jon"
+   ],
+   "correct": 0,
    "why": {
-    "correct": "6.4 × 10<sup>7</sup> / 2.0 × 10<sup>4</sup> = 3,200 times."
-   },
-   "numeric": {
-    "from": {
-     "fn": "div",
-     "args": [
-      64000000.0,
-      20000.0
-     ]
-    },
-    "prob": false,
-    "rel": 0.02,
-    "mistakes": [
-     {
-      "value": 2,
-      "why": "That is the factor for interferon given 12 hours late."
-     }
+    "correct": "Counts are clues, not proof. A doctor puts them together with the story and other tests.",
+    "options": [
+     "Right: many neutrophils and a very high CRP are typical of a serious bacterial infection.",
+     "Her neutrophils are few and her CRP is low. A viral infection fits better.",
+     "Many eosinophils point to an allergy or a worm.",
+     "Neither has the pattern of many neutrophils and a high CRP."
     ]
    }
   },
@@ -440,27 +458,38 @@
    "id": "hph-innate-immunity-inflammation-11",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
-   "type": "single",
-   "practice": "5",
-   "level": "analyze",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
    "diff": 2,
-   "q": "What do the first three rows say about how interferon protects?",
+   "q": "The usual number of lymphocytes is about 1,000 to 4,800 per µL. Write the setup for the lymphocytes per µL of Hugo. Then give the number.",
    "stimulus": "innate-immunity-inflammation-s3",
-   "options": [
-    "It destroys virus particles outside the cell",
-    "It cures a cell after the virus has copied itself",
-    "It keeps the virus from binding neutrophils",
-    "It prepares cells that are not yet infected"
-   ],
-   "correct": 3,
    "why": {
-    "correct": "In the body, infected cells send interferon to their neighbors. The sender is often lost. The neighbors gain time.",
-    "options": [
-     "Then giving it late would help much more.",
-     "Late treatment only halved the amount.",
-     "There are no neutrophils in the dish.",
-     "Right: the cell needs time to make proteins that block the copying of a virus."
-    ]
+    "correct": "17,500 × 0.09 = 1,575 per µL. The share is low, but the number is in the usual range. It looks low because neutrophils were added."
+   },
+   "setup": {
+    "answer": "17500*0.09",
+    "mistakes": [
+     {
+      "expr": "17500*(1-0.09)",
+      "why": "That is the number of all the other white cells."
+     },
+     {
+      "expr": "17500*0.86",
+      "why": "That is the number of neutrophils."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       17500,
+       0.09
+      ]
+     },
+     "prob": false,
+     "tol": 10
+    }
    }
   },
   {
@@ -471,22 +500,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "Cells without JAK are not protected. What does this tell you about the route of the signal?",
+   "q": "Eating less iron does not explain why the plasma iron of Hugo is low during his illness. What does?",
    "stimulus": "innate-immunity-inflammation-s3",
    "options": [
-    "The receptor needs JAK to change which genes are read",
-    "Interferon has to enter the cell through a JAK pore",
-    "JAK is the enzyme that copies the virus in the cell",
-    "Interferon is made by JAK inside the infected cell"
+    "Neutrophils use up the iron when they multiply",
+    "Bacteria have taken the iron out of the whole body",
+    "A fever breaks down the transferrin in the plasma",
+    "Interleukin-6 raises the release of hepcidin"
    ],
-   "correct": 0,
+   "correct": 3,
    "why": {
-    "correct": "This is the JAK-STAT pathway from the topic on receptor kinases. Many cytokines share it, which is why drugs that block JAK calm inflammation.",
+    "correct": "The same signal raises CRP and hepcidin. In the short run hiding iron helps. Over months it causes anemia.",
     "options": [
-     "Right: the route is receptor, JAK, STAT, nucleus.",
-     "JAK is a kinase, not a channel.",
-     "Then cells without it would make little virus.",
-     "Interferon was added from outside in this experiment."
+     "They do not multiply in the tissue, and the marrow recycles iron.",
+     "Their number is far too small to hold several grams.",
+     "A temperature of 39 or 40 °C does not destroy it.",
+     "Right: ferroportin is removed, and iron stays in macrophages, away from bacteria."
     ]
    }
   },
@@ -494,47 +523,56 @@
    "id": "hph-innate-immunity-inflammation-13",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
-   "type": "setup",
-   "practice": "3",
-   "level": "apply",
-   "diff": 2,
-   "q": "A patient with pneumonia has 14,000 white cells per µL. Of these 78% are mature neutrophils and 6% are young ones (bands). Write the setup for the number of neutrophils of both kinds per µL. Then give the number.",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People who lack complement protein C3 have more severe bacterial infections than people who lack C5. Why?",
+   "options": [
+    "C3 is made in the marrow and C5 in the liver",
+    "C5 marks bacteria, which matters less than a pore",
+    "Without C5 bacteria can still be marked for phagocytes",
+    "Without C5 the liver makes more antibodies instead"
+   ],
+   "correct": 2,
    "why": {
-    "correct": "0.78 + 0.06 = 0.84. 14,000 × 0.84 = 11,760 per µL. The many young cells show that the marrow is sending out its reserve."
-   },
-   "setup": {
-    "answer": "14000*(0.78+0.06)",
-    "mistakes": [
-     {
-      "expr": "14000*0.78",
-      "why": "Bands are neutrophils too. Add the 6%."
-     },
-     {
-      "expr": "14000*(0.78-0.06)",
-      "why": "Both kinds count, so add the shares."
-     }
-    ],
-    "then": {
-     "from": {
-      "fn": "mul",
-      "args": [
-       14000,
-       {
-        "fn": "add",
-        "args": [
-         0.78,
-         0.06
-        ]
-       }
-      ]
-     },
-     "prob": false,
-     "tol": 60
-    }
+    "correct": "Marking is the most useful of the three effects against most bacteria.",
+    "options": [
+     "Both come mostly from the liver, and the place does not matter here.",
+     "It is the other way around. C3b marks, and C5b starts the pore.",
+     "Right: C3b forms before C5 is needed. Without C3 there is no mark, no call and no pore.",
+     "The liver does not make antibodies."
+    ]
    }
   },
   {
    "id": "hph-innate-immunity-inflammation-14",
+   "unit": "blood-immunity",
+   "topic": "innate-immunity-inflammation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell in the airway is infected with a virus and releases interferon. What is the main effect?",
+   "options": [
+    "The virus in that cell is cut into pieces",
+    "Cells next to it get ready to block the virus",
+    "Neutrophils take up the virus from the blood",
+    "The infected cell pumps out the virus and heals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sender gains little. The neighbors gain time.",
+    "options": [
+     "Interferon acts through receptors on cells. It does not cut virus.",
+     "Right: by way of JAK and STAT they make proteins that stop viral copying.",
+     "The signal is local, and neutrophils mainly fight bacteria.",
+     "Most infected cells are lost."
+    ]
+   }
+  },
+  {
+   "id": "hph-innate-immunity-inflammation-15",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
    "type": "numeric",
@@ -572,7 +610,7 @@
    }
   },
   {
-   "id": "hph-innate-immunity-inflammation-15",
+   "id": "hph-innate-immunity-inflammation-16",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
    "type": "single",
@@ -591,14 +629,14 @@
     "correct": "Pain and redness ease as well, because prostaglandins widen vessels and make pain fibers more sensitive.",
     "options": [
      "Interferon is a protein made from a gene. This drug does not touch it.",
-     "Right: prostaglandin E<sub>2</sub> raises the set point in the hypothalamus. Less of it, less fever.",
+     "Right: a prostaglandin raises the set point in the hypothalamus. Less of it, less fever.",
      "Complement is a set of plasma proteins that activate each other.",
      "The receptors still work. A signal further down the line is weaker."
     ]
    }
   },
   {
-   "id": "hph-innate-immunity-inflammation-16",
+   "id": "hph-innate-immunity-inflammation-17",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
    "type": "multi",
@@ -608,27 +646,26 @@
    "q": "Which signs of inflammation come from vessels that widen and leak? Select all that apply.",
    "options": [
     "Redness",
-    "Heat",
+    "Shivering",
     "Pus",
     "Swelling"
    ],
    "correct": [
     0,
-    1,
     3
    ],
    "why": {
-    "correct": "The fourth classic sign, pain, comes from signals such as bradykinin and prostaglandins, and from pressure on nerve endings.",
+    "correct": "Heat belongs here too, since more warm blood reaches the skin. The fourth classic sign, pain, comes from signals such as bradykinin and prostaglandins, and from pressure on nerve endings.",
     "options": [
      "Right: more blood fills the small vessels.",
-     "Right: more warm blood reaches the skin.",
+     "Not right: muscles shiver when the set point for temperature rises.",
      "Not right: pus is mostly dead neutrophils and debris.",
      "Right: plasma and its proteins move into the tissue."
     ]
    }
   },
   {
-   "id": "hph-innate-immunity-inflammation-17",
+   "id": "hph-innate-immunity-inflammation-18",
    "unit": "blood-immunity",
    "topic": "innate-immunity-inflammation",
    "type": "multi",

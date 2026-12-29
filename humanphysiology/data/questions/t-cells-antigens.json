@@ -41,47 +41,31 @@
   },
   "t-cells-antigens-s2": {
    "kind": "quantitative",
-   "title": "Which cells are killed?",
-   "text": "Cytotoxic T cells come from Ina, who has recovered from virus V. They are mixed with target cells for 4 hours. Letters name the MHC class I type. Ina has type a.",
+   "title": "Traffic in a lymph node",
+   "text": "T cells enter a lymph node from the blood, stay for some hours and leave again. When dendritic cells arrive with a microbe, more T cells enter, and for about a day hardly any can leave.",
    "invented": true,
    "table": {
-    "caption": "Killing by T cells of Ina (invented data for practice)",
+    "caption": "T cells in one node (invented data for practice)",
     "cols": [
-     "Target cells",
-     "MHC class I",
-     "Virus",
-     "Killed (%)"
+     "",
+     "Quiet node",
+     "First day of an infection"
     ],
     "rows": [
      [
-      "1",
-      "a",
-      "V",
-      "64"
+      "T cells entering per hour",
+      "4.0 × 10<sup>7</sup>",
+      "9.0 × 10<sup>7</sup>"
      ],
      [
-      "2",
-      "a",
-      "none",
-      "3"
+      "T cells leaving per hour",
+      "4.0 × 10<sup>7</sup>",
+      "about 0"
      ],
      [
-      "3",
-      "b",
-      "V",
-      "4"
-     ],
-     [
-      "4",
-      "a",
-      "W",
-      "3"
-     ],
-     [
-      "5",
-      "none on the surface",
-      "V",
-      "3"
+      "Mean stay (h)",
+      "15",
+      ""
      ]
     ]
    }
@@ -277,26 +261,36 @@
    "id": "hph-t-cells-antigens-6",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
-   "type": "single",
-   "practice": "5",
-   "level": "analyze",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
    "diff": 2,
-   "q": "Compare targets 1, 3 and 4. What does a T cell of Ina recognize?",
+   "q": "How many T cells does the quiet node hold? Use amount = flow × mean stay.",
    "stimulus": "t-cells-antigens-s2",
-   "options": [
-    "Any peptide of virus V, on any MHC type",
-    "A peptide of virus V, on MHC type a",
-    "Any virus peptide that sits on MHC type a",
-    "MHC type b, because it is foreign to Ina"
-   ],
-   "correct": 1,
    "why": {
-    "correct": "The receptor fits the pair. This double condition is called MHC restriction.",
-    "options": [
-     "Target 3 has the virus and was spared.",
-     "Right: change either the virus or the MHC type, and the killing stops.",
-     "Target 4 has type a with virus W and was spared.",
-     "Target 3 has type b and was not attacked in 4 hours."
+    "correct": "In a steady state 4.0 × 10<sup>7</sup> per hour × 15 hours = 6.0 × 10<sup>8</sup> cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000000.0,
+      15
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000000.0,
+        24
+       ]
+      },
+      "why": "Use the time that a cell stays, 15 hours, not a whole day."
+     }
     ]
    }
   },
@@ -306,56 +300,39 @@
    "topic": "t-cells-antigens",
    "type": "numeric",
    "practice": "3",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "Killing is measured by a dye that leaks from dying cells. For one target the signal is 830 units with T cells, 120 without them, and 1,220 when all cells are broken open. What percent did the T cells kill?",
+   "q": "How many times larger is the number of T cells in the node after the first 24 hours of the infection, counting the traffic alone?",
    "stimulus": "t-cells-antigens-s2",
    "why": {
-    "correct": "(830 − 120)/(1,220 − 120) = 710/1,100 = 65%. The 120 units leak out without any T cell, so they are taken off both numbers."
+    "correct": "Added: 9.0 × 10<sup>7</sup> × 24 = 2.16 × 10<sup>9</sup>. Total: 2.76 × 10<sup>9</sup>. Divided by 6.0 × 10<sup>8</sup>: 4.6 times."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "div",
      "args": [
       {
-       "fn": "sub",
+       "fn": "add",
        "args": [
-        830,
-        120
+        600000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          90000000.0,
+          24
+         ]
+        }
        ]
       },
-      {
-       "fn": "sub",
-       "args": [
-        1220,
-        120
-       ]
-      }
+      600000000.0
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.8,
+    "tol": 0.1,
     "mistakes": [
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        830,
-        1220
-       ]
-      },
-      "why": "Subtract the leak without T cells from both values."
-     },
-     {
-      "from": {
-       "fn": "pct",
-       "args": [
-        710,
-        1220
-       ]
-      },
-      "why": "Subtract the leak from the maximum as well."
+      "value": 3.6,
+      "why": "That compares the added cells with the start. The first cells are still there."
      }
     ]
    }
@@ -364,31 +341,70 @@
    "id": "hph-t-cells-antigens-8",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
-   "type": "single",
-   "practice": "6",
-   "level": "analyze",
-   "diff": 3,
-   "q": "Some viruses keep MHC class I off the cell surface, as in target 5. Which defense is best placed to kill such a cell?",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One T cell fills about 2.0 × 10<sup>−10</sup> mL. How many mL do the added cells take up?",
    "stimulus": "t-cells-antigens-s2",
-   "options": [
-    "Helper T cells, which read MHC class II",
-    "Cytotoxic T cells of another person",
-    "Neutrophils, which swallow whole cells",
-    "Natural killer cells, which notice what is missing"
-   ],
-   "correct": 3,
    "why": {
-    "correct": "Hiding from one layer of defense exposes the cell to the other.",
-    "options": [
-     "Most body cells do not carry class II.",
-     "They also need MHC class I to see a peptide.",
-     "Neutrophils take up microbes and debris, not living body cells.",
-     "Right: a lack of MHC class I removes a brake on them."
+    "correct": "2.16 × 10<sup>9</sup> cells × 2.0 × 10<sup>−10</sup> mL = 0.43 mL. For a node the size of a bean that is a lot."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90000000.0,
+      24,
+      2e-10
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90000000.0,
+        2e-10
+       ]
+      },
+      "why": "That is the volume added in one hour. Multiply by 24."
+     }
     ]
    }
   },
   {
    "id": "hph-t-cells-antigens-9",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers explain about a sore throat?",
+   "stimulus": "t-cells-antigens-s2",
+   "options": [
+    "Why the throat itself is red and warm",
+    "Why the nodes in the neck swell within a day or two",
+    "Why red blood cells are trapped in the neck",
+    "Why T cells stop looking for antigen when a person is ill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rare T cell and its antigen have to meet. Closing the exit raises the odds.",
+    "options": [
+     "That comes from vessels in the throat that widen.",
+     "Right: cells keep coming and cannot leave. Later the dividing clones add to it.",
+     "The nodes hold back lymphocytes, not red cells.",
+     "They look harder: more of them pass the dendritic cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-10",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "single",
@@ -415,7 +431,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-10",
+   "id": "hph-t-cells-antigens-11",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "numeric",
@@ -453,7 +469,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-11",
+   "id": "hph-t-cells-antigens-12",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "single",
@@ -480,7 +496,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-12",
+   "id": "hph-t-cells-antigens-13",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "numeric",
@@ -516,7 +532,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-13",
+   "id": "hph-t-cells-antigens-14",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "setup",
@@ -566,7 +582,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-14",
+   "id": "hph-t-cells-antigens-15",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "single",
@@ -592,7 +608,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-15",
+   "id": "hph-t-cells-antigens-16",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "multi",
@@ -621,7 +637,7 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-16",
+   "id": "hph-t-cells-antigens-17",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "multi",
@@ -649,57 +665,55 @@
    }
   },
   {
-   "id": "hph-t-cells-antigens-17",
+   "id": "hph-t-cells-antigens-18",
    "unit": "blood-immunity",
    "topic": "t-cells-antigens",
    "type": "specific",
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "Complete the comparison of the two T cell types.",
+   "q": "Two cells show a piece of a protein. Complete the statement.",
    "why": {
-    "correct": "A trick for memory: 4 × 2 = 8 and 8 × 1 = 8."
+    "correct": "A trick for memory: 4 × 2 = 8 and 8 × 1 = 8. (Some dendritic cells can also put swallowed material on class I, which helps to start CD8 cells.)"
    },
    "specific": {
-    "frame": "Helper T cells carry CD4 and read MHC class ___. Cytotoxic T cells carry CD8 and read MHC class ___. The cytotoxic cells ___ the cell that shows the peptide.",
+    "frame": "A lung cell that makes viral protein shows a piece on MHC class ___, and a T cell with ___ can kill it. A dendritic cell that swallowed a bacterium shows a piece on MHC class ___.",
     "slots": {
      "a": {
-      "label": "Class for CD4",
-      "options": [
-       "II",
-       "I"
-      ],
-      "correct": 0,
-      "why": {
-       "1": "Class I goes with CD8. Check with the product rule: 4 × 2 = 8 and 8 × 1 = 8."
-      }
-     },
-     "b": {
-      "label": "Class for CD8",
+      "label": "Lung cell",
       "options": [
        "I",
        "II"
       ],
       "correct": 0,
       "why": {
-       "1": "Class II goes with CD4. Check: 8 × 1 = 8."
+       "1": "Class II is for antigen-presenting cells. A lung lining cell shows its own products on class I."
       }
      },
-     "c": {
-      "label": "Action",
+     "b": {
+      "label": "T cell",
       "options": [
-       "kill",
-       "feed",
-       "swallow"
+       "CD8",
+       "CD4"
       ],
       "correct": 0,
       "why": {
-       "1": "They release perforin and enzymes that start cell death.",
-       "2": "Taking up whole particles is the work of phagocytes."
+       "1": "CD4 goes with class II. Check: 8 × 1 = 8."
+      }
+     },
+     "c": {
+      "label": "Dendritic cell",
+      "options": [
+       "II",
+       "I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Swallowed material goes mostly to class II. Class I shows what a cell makes itself."
       }
      }
     },
-    "model": "Helper T cells carry CD4 and read MHC class II. Cytotoxic T cells carry CD8 and read MHC class I. The cytotoxic cells kill the cell that shows the peptide."
+    "model": "A lung cell that makes viral protein shows a piece on MHC class I, and a T cell with CD8 can kill it. A dendritic cell that swallowed a bacterium shows a piece on MHC class II."
    }
   }
  ]

@@ -1,11 +1,45 @@
 {
  "stimuli": {
   "antibodies-vaccines-s1": {
-   "kind": "visual",
-   "title": "Two doses of one antigen",
-   "text": "A volunteer gets the same harmless protein on day 0 and on day 60. IgM (dashed) and IgG (solid) against it are measured in serum. The data are invented.",
+   "kind": "quantitative",
+   "title": "Is the protection gone?",
+   "text": "Before they start work in a hospital, four people get one dose of hepatitis B vaccine. IgG against it is measured on that day and later. Ama had the full vaccine series 20 years ago. Ben never had it. Cruz finished the series last year. Dee was never vaccinated, but got IgG from donors a week ago.",
    "invented": true,
-   "figure": "antibodies-vaccines-curve"
+   "table": {
+    "caption": "IgG in units per liter (invented data for practice)",
+    "cols": [
+     "Person",
+     "Day 0",
+     "Day 6",
+     "Day 14"
+    ],
+    "rows": [
+     [
+      "Ama",
+      "2",
+      "130",
+      "2,600"
+     ],
+     [
+      "Ben",
+      "0",
+      "0",
+      "5"
+     ],
+     [
+      "Cruz",
+      "480",
+      "1,100",
+      "3,100"
+     ],
+     [
+      "Dee",
+      "120",
+      "98",
+      "77"
+     ]
+    ]
+   }
   },
   "antibodies-vaccines-s2": {
    "kind": "quantitative",
@@ -106,34 +140,26 @@
    "id": "hph-antibodies-vaccines-2",
    "unit": "blood-immunity",
    "topic": "antibodies-vaccines",
-   "type": "numeric",
-   "practice": "4",
-   "level": "apply",
-   "diff": 1,
-   "q": "How many times higher is the IgG peak after the second dose than after the first?",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results of Ama show?",
    "stimulus": "antibodies-vaccines-s1",
+   "options": [
+    "Her protection had ended and began anew like that of Ben",
+    "Her old antibodies multiplied when the new dose came",
+    "Her memory cells had lasted, although her IgG had not",
+    "Her plasma cells had worked at full speed for 20 years"
+   ],
+   "correct": 2,
    "why": {
-    "correct": "The dots are at 100 units (day 28) and 10,000 units (day 74): 100 times."
-   },
-   "numeric": {
-    "from": {
-     "fn": "div",
-     "args": [
-      10000.0,
-      100.0
-     ]
-    },
-    "prob": false,
-    "tol": 2,
-    "mistakes": [
-     {
-      "value": 2,
-      "why": "Two steps on this axis are two factors of ten."
-     },
-     {
-      "value": 9900,
-      "why": "That is the difference. The question asks how many times."
-     }
+    "correct": "Little antibody in the blood does not mean no memory.",
+    "options": [
+     "Ben has 5 units on day 14. She has 2,600.",
+     "Antibodies do not multiply. Cells make them.",
+     "Right: the rise within days is a secondary response.",
+     "Then her IgG on day 0 would have been high."
     ]
    }
   },
@@ -142,35 +168,28 @@
    "unit": "blood-immunity",
    "topic": "antibodies-vaccines",
    "type": "numeric",
-   "practice": "4",
+   "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "How many days sooner after its own dose does the IgG peak come the second time?",
+   "q": "By what factor did the IgG of Ama rise from day 6 to day 14?",
    "stimulus": "antibodies-vaccines-s1",
    "why": {
-    "correct": "First time: 28 days after the dose. Second time: 74 − 60 = 14 days. That is 14 days sooner."
+    "correct": "2,600/130 = 20 times in 8 days."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "div",
      "args": [
-      28,
-      {
-       "fn": "sub",
-       "args": [
-        74,
-        60
-       ]
-      }
+      2600,
+      130
      ]
     },
     "prob": false,
-    "unit": "days",
-    "tol": 1,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 46,
-      "why": "That compares calendar days. Count each peak from its own dose."
+      "value": 1300,
+      "why": "That compares with day 0. The question starts on day 6."
      }
     ]
    }
@@ -179,26 +198,33 @@
    "id": "hph-antibodies-vaccines-4",
    "unit": "blood-immunity",
    "topic": "antibodies-vaccines",
-   "type": "single",
-   "practice": "1",
-   "level": "analyze",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
    "diff": 2,
-   "q": "What is the main reason for the fast second response?",
+   "q": "The IgG of Dee comes from donors and has a half-life of 22 days. What level do you expect on day 44, in units per liter, if she makes none herself?",
    "stimulus": "antibodies-vaccines-s1",
-   "options": [
-    "Antibodies from the first dose multiply in the serum",
-    "The second dose has a stronger form of the protein",
-    "Many memory B cells that bind well are waiting",
-    "The IgM left over from the first dose turns into IgG"
-   ],
-   "correct": 2,
    "why": {
-    "correct": "Memory is in cells, not in the antibodies that happen to be left.",
-    "options": [
-     "Proteins do not multiply. Cells make them.",
-     "Both doses are the same.",
-     "Right: more cells start, most have switched to IgG, and their antibodies bind more tightly.",
-     "A cell can switch class. A finished antibody cannot."
+    "correct": "44 days are two half-lives: 120 to 60 to 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      120,
+      44,
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "units/L",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is after one half-life, on day 22."
+     }
     ]
    }
   },
@@ -208,24 +234,24 @@
    "topic": "antibodies-vaccines",
    "type": "single",
    "practice": "6",
-   "level": "apply",
-   "diff": 2,
-   "q": "On day 60 the volunteer also gets a different protein for the first time. How will IgG against this new protein behave?",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ben gets two more doses over six months. Why is a series better than a single dose?",
    "stimulus": "antibodies-vaccines-s1",
    "options": [
-    "Like the second curve, since the immune system is already active",
-    "Like the first curve, with a slow and small rise",
-    "It will not rise, since the B cells are busy with the other protein",
-    "It will rise at once, carried by antibodies against the first protein"
+    "Each dose calls up the memory cells of the one before",
+    "The doses add up until the blood is full of vaccine",
+    "The first dose turns immunity off and later ones turn it on",
+    "Later doses bring antibodies that the first one lacks"
    ],
-   "correct": 1,
+   "correct": 0,
    "why": {
-    "correct": "The same rule explains why having had measles does not protect against mumps.",
+    "correct": "The figure in the notes shows the same thing for two doses.",
     "options": [
-     "Memory belongs to one antigen. The new one meets cells that have never been used.",
-     "Right: this is a first contact, so it takes about two weeks to get going.",
-     "Other clones are free. Many responses can run side by side.",
-     "Those antibodies do not fit the new protein."
+     "Right: every round gives more cells and lets those with better binding win.",
+     "The antigen is cleared within days to weeks.",
+     "The first dose starts the response, though a slow one.",
+     "A vaccine brings antigen, not antibodies."
     ]
    }
   },

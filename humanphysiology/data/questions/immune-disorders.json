@@ -2,41 +2,35 @@
  "stimuli": {
   "immune-disorders-s1": {
    "kind": "quantitative",
-   "title": "Skin tests",
-   "text": "A volunteer is tested on the arm. Pollen, histamine and salt water are pricked into the skin and read after 15 minutes. A patch with nickel stays on the skin and is read after 48 hours. The tests are repeated on a day when the volunteer has taken an antihistamine.",
+   "title": "A wasp sting",
+   "text": "A beekeeper with a known allergy is stung by a wasp. Minutes later there is itching all over, a hoarse voice and dizziness. Epinephrine is given at 12 minutes. Assume that no red cells are lost.",
    "invented": true,
    "table": {
-    "caption": "Size of the skin reaction (invented data for practice)",
+    "caption": "Values during the reaction (invented data for practice)",
     "cols": [
-     "Test",
-     "Read after",
-     "Swelling (mm)",
-     "Swelling with antihistamine (mm)"
+     "Time",
+     "Mean blood pressure (mmHg)",
+     "Heart rate (per min)",
+     "Hematocrit (%)"
     ],
     "rows": [
      [
-      "Salt water",
-      "15 min",
-      "0",
-      "0"
+      "Usual",
+      "92",
+      "68",
+      "42"
      ],
      [
-      "Histamine",
-      "15 min",
-      "6",
-      "1"
+      "10 min",
+      "48",
+      "134",
+      "50"
      ],
      [
-      "Pollen",
-      "15 min",
-      "9",
-      "2"
-     ],
-     [
-      "Nickel patch",
-      "48 h",
-      "14",
-      "14"
+      "30 min",
+      "80",
+      "104",
+      "46"
      ]
     ]
    }
@@ -74,46 +68,46 @@
   },
   "immune-disorders-s3": {
    "kind": "quantitative",
-   "title": "An infection with HIV",
-   "text": "A person is infected with HIV at time 0 and starts treatment at year 8. The usual CD4 count is about 500 to 1,500 cells per µL.",
+   "title": "The first weeks of treatment",
+   "text": "A person with a long untreated HIV infection starts a treatment that stops the virus from entering new cells. Virus in the plasma is measured. In the third year the person stops the tablets for a month.",
    "invented": true,
    "table": {
-    "caption": "CD4 cells and virus (invented data for practice)",
+    "caption": "Virus and CD4 cells (invented data for practice)",
     "cols": [
      "Time",
-     "CD4 cells per µL",
-     "Virus copies per mL of plasma"
+     "Virus copies per mL",
+     "CD4 cells per µL"
     ],
     "rows": [
      [
-      "Before",
-      "950",
-      "0"
+      "Start",
+      "320,000",
+      "150"
      ],
      [
-      "4 weeks",
-      "480",
-      "2,500,000"
+      "Day 3",
+      "80,000",
+      ""
      ],
      [
-      "1 year",
-      "680",
-      "15,000"
+      "Day 6",
+      "20,000",
+      ""
      ],
      [
-      "5 years",
-      "390",
-      "40,000"
+      "Year 2",
+      "below 50",
+      "420"
      ],
      [
-      "8 years",
-      "180",
-      "260,000"
+      "Year 3, before the break",
+      "below 50",
+      "450"
      ],
      [
-      "9 years, treated",
-      "310",
-      "below 50"
+      "Four weeks into the break",
+      "95,000",
+      "390"
      ]
     ]
    }
@@ -151,25 +145,25 @@
    "unit": "blood-immunity",
    "topic": "immune-disorders",
    "type": "single",
-   "practice": "5",
+   "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Which cells cause the reaction to the nickel patch?",
+   "q": "Why does the hematocrit rise from 42 to 50% within minutes?",
    "stimulus": "immune-disorders-s1",
    "options": [
-    "Mast cells that carry IgE",
-    "T cells that call in macrophages",
-    "Plasma cells that release IgM",
-    "Platelets that stick to collagen"
+    "The marrow releases a large reserve of red cells",
+    "Red cells swell when histamine binds to them",
+    "Blood is lost through many small wounds in the skin",
+    "Plasma leaks out, and red cells stay behind"
    ],
-   "correct": 1,
+   "correct": 3,
    "why": {
-    "correct": "Memory T cells have to arrive, recognize the antigen and release cytokines. That takes one to three days.",
+    "correct": "The same leak makes the skin and the throat swell.",
     "options": [
-     "That reaction shows within minutes and is weakened by an antihistamine.",
-     "Right: the two day delay and the failure of the antihistamine both point to T cells.",
-     "Antibodies play no large part in a nickel rash.",
-     "A patch causes no injury to a vessel."
+     "It takes days to add a noticeable number of red cells.",
+     "Histamine acts on vessels, nerves and muscle, and not on the size of red cells.",
+     "Losing whole blood does not raise the hematocrit.",
+     "Right: the gaps let water and proteins through and hold the cells back."
     ]
    }
   },
@@ -177,26 +171,47 @@
    "id": "hph-immune-disorders-3",
    "unit": "blood-immunity",
    "topic": "immune-disorders",
-   "type": "single",
-   "practice": "4",
-   "level": "apply",
-   "diff": 2,
-   "q": "Why is pure histamine part of the test?",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The blood volume was 5.0 L before the sting. How many liters of plasma had left the vessels at 10 minutes?",
    "stimulus": "immune-disorders-s1",
-   "options": [
-    "It makes the skin more sensitive to pollen",
-    "It stops a reaction that gets too strong",
-    "It shows how a person without allergy reacts to pollen",
-    "It shows that the skin can react at all"
-   ],
-   "correct": 3,
    "why": {
-    "correct": "Salt water is the opposite control. It shows that the prick alone gives no bump.",
-    "options": [
-     "Each prick is on its own spot of skin.",
-     "Histamine causes a reaction. It does not stop one.",
-     "It does not contain pollen.",
-     "Right: if it gives no bump, a flat pollen test proves nothing."
+    "correct": "Red cells: 0.42 × 5.0 = 2.1 L, and they are all still there. New blood volume: 2.1/0.50 = 4.2 L. So 5.0 − 4.2 = 0.8 L of plasma has left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          0.42
+         ]
+        },
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "The hematocrit is a ratio. Find the red cell volume first, then the new blood volume."
+     },
+     {
+      "value": 4.2,
+      "why": "That is the blood volume at 10 minutes. The question asks for the loss."
+     }
     ]
    }
   },
@@ -204,43 +219,26 @@
    "id": "hph-immune-disorders-4",
    "unit": "blood-immunity",
    "topic": "immune-disorders",
-   "type": "numeric",
-   "practice": "5",
-   "level": "apply",
-   "diff": 1,
-   "q": "By what percent did the antihistamine lower the pollen reaction?",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The blood pressure fell by almost half, but just 16% of the blood volume was lost. What else lowered it?",
    "stimulus": "immune-disorders-s1",
+   "options": [
+    "Vessels widened, so resistance fell",
+    "The heart slowed down, so less blood was pumped",
+    "Red cells clumped and blocked the large arteries",
+    "The kidneys sent more than a liter into the urine"
+   ],
+   "correct": 0,
    "why": {
-    "correct": "(9 − 2)/9 = 78%."
-   },
-   "numeric": {
-    "from": {
-     "fn": "pct",
-     "args": [
-      {
-       "fn": "sub",
-       "args": [
-        9,
-        2
-       ]
-      },
-      9
-     ]
-    },
-    "prob": false,
-    "unit": "%",
-    "tol": 1,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "pct",
-       "args": [
-        2,
-        9
-       ]
-      },
-      "why": "That is what is left. The question asks for the drop."
-     }
+    "correct": "Two changes at once, wide vessels and lost plasma, make this reaction so dangerous.",
+    "options": [
+     "Right: flow = pressure difference/resistance. When resistance is low and flow cannot make up for it, pressure falls.",
+     "The heart rate doubled to 134 per minute.",
+     "Clumps are not part of this reaction, and a block would act on one region.",
+     "That cannot happen within minutes."
     ]
    }
   },
@@ -249,25 +247,25 @@
    "unit": "blood-immunity",
    "topic": "immune-disorders",
    "type": "single",
-   "practice": "6",
-   "level": "analyze",
-   "diff": 3,
-   "q": "Even with an antihistamine the pollen still gave 2 mm. What is a good explanation?",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which action of epinephrine helps the blood pressure most?",
    "stimulus": "immune-disorders-s1",
    "options": [
-    "Mast cells release other signals besides histamine",
-    "The drug removed the IgE from half of the mast cells",
-    "The pollen turned into histamine when it reached the skin",
-    "T cells had already moved into the skin after 15 minutes"
+    "It blocks the histamine receptors on nerve endings",
+    "It breaks down the IgE that sits on mast cells",
+    "It narrows small vessels through alpha receptors",
+    "It makes the marrow release more red cells"
    ],
-   "correct": 0,
+   "correct": 2,
    "why": {
-    "correct": "One mast cell, many messages. Blocking one of them helps but does not stop the rest.",
+    "correct": "Through beta receptors it also opens the airways, drives the heart and calms mast cells.",
     "options": [
-     "Right: leukotrienes and prostaglandins also open vessels, and the drug does not block their receptors.",
-     "The drug blocks a histamine receptor. It leaves IgE in place.",
-     "Pollen is an antigen. The histamine comes from the mast cells.",
-     "They need a day or more."
+     "That would be an antihistamine, which acts more slowly and does less.",
+     "No quick drug does that.",
+     "Right: resistance rises, and less plasma leaks out.",
+     "This would take days and is not the problem."
     ]
    }
   },
@@ -429,41 +427,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What was the mean loss of CD4 cells per µL in each year, from year 1 to year 8?",
+   "q": "What is the half-life of the virus level over the first 6 days, in days?",
    "stimulus": "immune-disorders-s3",
    "why": {
-    "correct": "(680 − 180)/7 years = 500/7 = 71 cells per µL each year."
+    "correct": "320,000 to 20,000 is a factor of 16, or four halvings, in 6 days: 6/4 = 1.5 days."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "generationTime",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        680,
-        180
-       ]
-      },
-      7
+      6,
+      20000,
+      320000
      ]
     },
     "prob": false,
-    "tol": 1,
+    "unit": "days",
+    "tol": 0.05,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        500,
-        8
-       ]
-      },
-      "why": "From year 1 to year 8 is 7 years."
+      "value": 3,
+      "why": "In 3 days the level falls to a quarter, which is two halvings."
      },
      {
-      "value": 500,
-      "why": "That is the loss over all 7 years. Divide by 7."
+      "value": 0.375,
+      "why": "You divided by the fold change of 16. Divide by the number of halvings, 4."
      }
     ]
    }
@@ -473,25 +461,25 @@
    "unit": "blood-immunity",
    "topic": "immune-disorders",
    "type": "single",
-   "practice": "5",
-   "level": "apply",
-   "diff": 2,
-   "q": "Why does the amount of virus fall between week 4 and year 1, although there is no treatment?",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the level fall so fast when no new cells are infected?",
    "stimulus": "immune-disorders-s3",
    "options": [
-    "The virus has used up the cells that it can infect",
-    "Cytotoxic T cells and antibodies have developed",
-    "Interferon has removed the virus from the body",
-    "The virus has lost its genes through mutation"
+    "The tablets break virus particles in the plasma",
+    "Most virus comes from cells that die within days",
+    "The CD4 cells have learned to digest the virus",
+    "The virus leaves the body quickly in the urine"
    ],
    "correct": 1,
    "why": {
-    "correct": "The virus also copies itself into the DNA of long-lived cells, where no immune cell can see it.",
+    "correct": "Before treatment the level was steady, although billions of particles were made and lost each day. A steady state can hide a fast turnover.",
     "options": [
-     "There are still hundreds of CD4 cells per µL.",
-     "Right: adaptive immunity takes a few weeks and then holds the virus down, but does not remove it.",
-     "Then the count would not stay at 15,000 and rise again.",
-     "It mutates often, which helps it to escape."
+     "The drug keeps the virus out of new cells. It does not touch free particles.",
+     "Right: they are not replaced by newly infected ones, so the source dries up.",
+     "They are the target, not the cure.",
+     "Clearing from the plasma goes on all the time. The change is in production."
     ]
    }
   },
@@ -500,25 +488,25 @@
    "unit": "blood-immunity",
    "topic": "immune-disorders",
    "type": "single",
-   "practice": "6",
+   "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "At year 8 the person gets a lung infection from a fungus that rarely harms others. Why?",
+   "q": "In year 3 no virus could be found, yet it was back within four weeks of the break. Where had it been?",
    "stimulus": "immune-disorders-s3",
    "options": [
-    "HIV has destroyed the neutrophils and the skin",
-    "The fungus has become more dangerous over the years",
-    "HIV makes toxins that feed the fungus in the lung",
-    "Macrophages get too little help from CD4 T cells"
+    "In red blood cells, which live for 120 days",
+    "Outside the body, and the person was infected again",
+    "In the tablets, which contain a weak virus",
+    "In the DNA of resting cells that live for years"
    ],
    "correct": 3,
    "why": {
-    "correct": "An infection that needs a weak host is called opportunistic. Below 200 cells per µL, or with certain infections of this kind, the condition is called AIDS.",
+    "correct": "This is why treatment has to go on, and why it controls the infection but does not cure it.",
     "options": [
-     "HIV infects cells with CD4. Neutrophils are not its main target.",
-     "The fungus is the same one that most people breathe in without harm.",
-     "The virus makes no such toxin.",
-     "Right: with fewer than 200 CD4 cells per µL, defense against such microbes fails."
+     "Red cells have no nucleus and make no virus.",
+     "The table fits a return from inside, which is what usually happens.",
+     "The tablets hold small molecules, not virus.",
+     "Right: the drugs cannot reach a copy that is silent, and it can wake up."
     ]
    }
   },
@@ -527,24 +515,24 @@
    "unit": "blood-immunity",
    "topic": "immune-disorders",
    "type": "single",
-   "practice": "6",
+   "practice": "5",
    "level": "apply",
-   "diff": 3,
-   "q": "In anaphylaxis blood pressure can collapse within minutes, with no bleeding. What is the chain?",
+   "diff": 2,
+   "q": "A violinist gets an itchy rash under the chin rest, which has nickel screws. It starts two days after each concert, and an antihistamine does not help. What causes it?",
    "options": [
-    "Histamine widens vessels and opens gaps, so resistance and plasma volume fall",
-    "IgE blocks the heart muscle, so that less blood is pumped with each beat",
-    "Airways narrow, so blood is stopped in the lungs on its way to the left heart",
-    "Antibodies use up the plasma proteins, so that water leaves the vessels and does not return"
+    "T cells that react to nickel in the skin",
+    "Mast cells that carry IgE against nickel",
+    "Antibodies that bind to platelets in the skin",
+    "Lumps of antigen and antibody in the vessels"
    ],
    "correct": 0,
    "why": {
-    "correct": "Epinephrine works against each step: it narrows vessels, opens airways and quiets mast cells. Anaphylaxis is an emergency.",
+    "correct": "Time is the best clue: minutes for IgE, days for T cells.",
     "options": [
-     "Right: both changes lower the pressure, and both come from the same signals all over the body.",
-     "IgE sits on mast cells. The heart gets less blood back, but not through a block by IgE.",
-     "Airways do narrow, and this is dangerous for breathing. Blood still flows.",
-     "Protein leaks out with plasma through the gaps. It is not used up."
+     "Right: the delay of days and the useless antihistamine both speak for T cells.",
+     "They would act within minutes, and the drug would help.",
+     "That would cause bleeding spots, not an itchy rash.",
+     "They would settle in many places, not just under the chin."
     ]
    }
   },
@@ -644,7 +632,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "Complete the comparison.",
+   "q": "Three reactions differ in time and in what does the harm. Name the type of each.",
    "why": {
     "correct": "Type III is the one left: immune complexes that settle in small vessels, for example in the kidneys."
    },

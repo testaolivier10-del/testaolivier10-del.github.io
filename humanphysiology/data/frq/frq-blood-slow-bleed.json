@@ -1,0 +1,255 @@
+{
+ "id": "frq-blood-slow-bleed",
+ "type": "problem",
+ "points": 9,
+ "title": "A slow bleed and a drug that slows clotting",
+ "units": [
+  "blood-immunity"
+ ],
+ "topics": [
+  "blood-red-cells",
+  "hemostasis-clotting"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Blood results of Ivo",
+  "invented": true,
+  "text": "Ivo, an invented adult, takes warfarin after a clot in a leg vein. For two months he has lost a little blood from a stomach ulcer each day. He feels tired. He also took an antibiotic for ten days.",
+  "table": {
+   "caption": "Results (invented data for practice)",
+   "cols": [
+    "Test",
+    "Ivo",
+    "Usual"
+   ],
+   "rows": [
+    [
+     "Hemoglobin (g/L)",
+     "84",
+     "130 to 170"
+    ],
+    [
+     "Hematocrit (%)",
+     "28",
+     "41 to 50"
+    ],
+    [
+     "Red cell count (per L)",
+     "4.0 × 10<sup>12</sup>",
+     "4.5 to 5.9 × 10<sup>12</sup>"
+    ],
+    [
+     "Reticulocytes (%)",
+     "1.1",
+     "0.5 to 2"
+    ],
+    [
+     "Ferritin (µg/L)",
+     "5",
+     "20 to 250"
+    ],
+    [
+     "PT (s)",
+     "38",
+     "11 to 13.5"
+    ],
+    [
+     "aPTT (s)",
+     "49",
+     "25 to 35"
+    ],
+    [
+     "Platelets (per µL)",
+     "340,000",
+     "150,000 to 450,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the mean cell volume in fL (1 L = 10<sup>15</sup> fL). Name the cause of the anemia, and explain the cell size.",
+   "rubric": [
+    {
+     "point": "0.28 × 10<sup>15</sup> / 4.0 × 10<sup>12</sup> = 70 fL, which is below 80 to 100.",
+     "accept": [
+      "70 fL"
+     ]
+    },
+    {
+     "point": "Too little iron: the ferritin shows that the stores are empty.",
+     "accept": [
+      "iron deficiency"
+     ]
+    },
+    {
+     "point": "With little iron each cell gets little hemoglobin and turns out small.",
+     "accept": [
+      "cells are not filled with hemoglobin"
+     ]
+    }
+   ],
+   "sample": "One liter holds 0.28 L of red cells. 0.28 × 10<sup>15</sup> fL shared by 4.0 × 10<sup>12</sup> cells is 70 fL. The cells are small, and the ferritin of 5 µg/L shows empty stores, so iron is missing. Heme needs iron. Without it each cell gets little hemoglobin and stays small.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.28,
+         1000000000000000.0
+        ]
+       },
+       4000000000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "fL",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.72,
+           1000000000000000.0
+          ]
+         },
+         4000000000000.0
+        ]
+       },
+       "why": "That uses the plasma. Red cells fill 0.28 of the volume."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           84,
+           1000000000000.0
+          ]
+         },
+         4000000000000.0
+        ]
+       },
+       "why": "That is hemoglobin per cell, in pg. Use the hematocrit for the volume."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "At first Ivo lost 25 mL of blood a day, with 150 g of hemoglobin in each liter. One gram of hemoglobin holds 3.4 mg of iron. Food can supply up to 4 mg of iron a day. Show that the stores must shrink.",
+   "rubric": [
+    {
+     "point": "Hemoglobin lost: 0.025 × 150 = 3.75 g a day.",
+     "accept": [
+      "3.75 g",
+      "3.8 g"
+     ]
+    },
+    {
+     "point": "Iron lost: 3.75 × 3.4 = 12.8 mg a day, more than three times what food can supply, so the difference comes from the stores.",
+     "accept": [
+      "about 13 mg",
+      "loss is greater than uptake"
+     ]
+    }
+   ],
+   "sample": "0.025 L × 150 g/L = 3.75 g of hemoglobin a day. 3.75 × 3.4 = 12.8 mg of iron. Even with the largest uptake of 4 mg, about 9 mg a day has to come from the stores. By mass balance they shrink, and in time they are empty.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.025,
+       150,
+       3.4
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 3.75,
+       "why": "That is the hemoglobin in grams. Multiply by 3.4 mg of iron for each gram."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         25,
+         150,
+         3.4
+        ]
+       },
+       "why": "Turn 25 mL into liters first: 0.025 L."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Both PT and aPTT are long. Explain this with the action of warfarin, and say how the antibiotic could make it stronger.",
+   "rubric": [
+    {
+     "point": "Warfarin blocks the recycling of vitamin K, so the liver makes factors II, VII, IX and X that do not work.",
+     "accept": [
+      "fewer working vitamin K dependent factors"
+     ]
+    },
+    {
+     "point": "VII belongs to the PT, IX to the aPTT, and X and II to both, so both are long.",
+     "accept": [
+      "factors in both paths"
+     ]
+    },
+    {
+     "point": "The antibiotic kills gut bacteria that make some vitamin K, so even less is there (or it slows the breakdown of warfarin).",
+     "accept": [
+      "less vitamin K from the gut",
+      "raises the warfarin level"
+     ]
+    }
+   ],
+   "sample": "The liver needs vitamin K to finish factors II, VII, IX and X. Warfarin blocks its recycling. Factor VII is used in the PT, factor IX in the aPTT, and X and II in both, so both tests take longer. Gut bacteria make some vitamin K. An antibiotic kills many of them, so less vitamin K is left. Some antibiotics also slow the breakdown of warfarin."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "In a severe bleed doctors may give plasma concentrates with ready-made factors as well as vitamin K. Why is vitamin K alone too slow?",
+   "rubric": [
+    {
+     "point": "Vitamin K lets the liver make working factors again, and this takes hours. The given factors work at once.",
+     "accept": [
+      "new proteins take time"
+     ]
+    }
+   ],
+   "sample": "Vitamin K does not clot blood. It lets the liver make working factors again, and it takes many hours until enough of them are in the plasma. Factors that are given work right away."
+  }
+ ]
+}

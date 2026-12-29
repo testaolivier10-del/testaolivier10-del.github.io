@@ -1,0 +1,192 @@
+{
+ "id": "frq-immunity-kidney-offers",
+ "type": "problem",
+ "points": 9,
+ "title": "Four offers of a kidney",
+ "units": [
+  "blood-immunity"
+ ],
+ "topics": [
+  "blood-groups",
+  "t-cells-antigens",
+  "immune-disorders"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One recipient, four possible donors",
+  "invented": true,
+  "text": "Noor, an invented adult with blood group B, needs a kidney. Four people offer one. HLA differences are counted out of 6. In the crossmatch, serum of Noor is mixed with lymphocytes of the donor, and a positive result means that antibodies in the serum bind them. Noor has had several transfusions and two pregnancies.",
+  "table": {
+   "caption": "Donors (invented data for practice)",
+   "cols": [
+    "Donor",
+    "Relation",
+    "ABO group",
+    "HLA differences",
+    "Crossmatch"
+   ],
+   "rows": [
+    [
+     "1",
+     "Sister",
+     "B",
+     "0",
+     "Negative"
+    ],
+    [
+     "2",
+     "Brother",
+     "A",
+     "3",
+     "Negative"
+    ],
+    [
+     "3",
+     "Friend",
+     "O",
+     "5",
+     "Negative"
+    ],
+    [
+     "4",
+     "Husband",
+     "B",
+     "6",
+     "Positive"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Which kidney is the best match? Name one donor who does not fit for ABO and explain why. Say why donor 3 fits for ABO.",
+   "rubric": [
+    {
+     "point": "Donor 1: the ABO group fits, there is no HLA difference, and the crossmatch is negative.",
+     "accept": [
+      "the sister"
+     ]
+    },
+    {
+     "point": "Donor 2 has A antigens, also on the vessels of the kidney, and Noor has anti-A.",
+     "accept": [
+      "the brother, group A"
+     ]
+    },
+    {
+     "point": "Donor 3 has group O, so there is no A or B antigen for antibodies to bind.",
+     "accept": [
+      "O cells carry neither antigen"
+     ]
+    }
+   ],
+   "sample": "Donor 1 is the best: same ABO group, no HLA difference, negative crossmatch. Donor 2 has group A. Noor has group B and so has anti-A, which would bind the vessels of that kidney. Donor 3 has group O. That kidney carries neither antigen, so the ABO antibodies of Noor find nothing."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The kidney of donor 4 would fit for ABO. What would happen to it within hours, and how could Noor have made these antibodies?",
+   "rubric": [
+    {
+     "point": "Antibodies bind HLA on the vessel lining, complement and clotting start, and the vessels close: hyperacute rejection.",
+     "accept": [
+      "hyperacute rejection",
+      "vessels clot"
+     ]
+    },
+    {
+     "point": "Earlier contact with foreign HLA, in a transfusion or in pregnancy, led to antibodies and memory.",
+     "accept": [
+      "pregnancy with cells of the husband",
+      "transfusions"
+     ]
+    }
+   ],
+   "sample": "The antibodies are already there. They bind HLA proteins on the vessel lining of the new kidney and start complement. Platelets and fibrin close the vessels, and the kidney dies within hours. Noor met foreign HLA in transfusions and in pregnancies. A baby carries HLA proteins from its father."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Noor has three siblings in all who could be tested. Each sibling has a chance of 1/4 to have the same HLA types. Before any test, what was the chance that at least one of the three matched?",
+   "rubric": [
+    {
+     "point": "None matches: (3/4)<sup>3</sup> = 27/64 = 0.42.",
+     "accept": [
+      "0.42"
+     ]
+    },
+    {
+     "point": "At least one: 1 − 0.42 = 0.58.",
+     "accept": [
+      "58%",
+      "37/64"
+     ]
+    }
+   ],
+   "sample": "Each sibling fails to match with a chance of 3/4. All three fail with (3/4)<sup>3</sup> = 0.42. So at least one matches with a chance of 1 − 0.42 = 0.58, or 58%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "pow",
+        "args": [
+         0.75,
+         3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "value": 0.75,
+       "why": "Adding 1/4 three times counts families with two matches twice. Use 1 minus the chance of none."
+      },
+      {
+       "from": {
+        "fn": "pow",
+        "args": [
+         0.75,
+         3
+        ]
+       },
+       "why": "That is the chance that none matches. Subtract it from 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Suppose the kidney of donor 3 is used. Noor takes a drug that blocks the signal for interleukin-2. Explain how it protects the kidney and why infections with viruses become more likely.",
+   "rubric": [
+    {
+     "point": "T cells that recognize the foreign HLA need interleukin-2 to multiply. With the drug the clone stays small.",
+     "accept": [
+      "fewer T cells attack the graft"
+     ]
+    },
+    {
+     "point": "T cells against viruses need the same signal, so infected cells are killed less well.",
+     "accept": [
+      "the drug is not specific"
+     ]
+    }
+   ],
+   "sample": "T cells of Noor that fit the foreign HLA would multiply and attack the kidney. They need interleukin-2 for that, and the drug stops its production, so few killer cells form. The drug does not know which T cells are harmful. Those that fit a virus are held back as well, and infected cells survive longer."
+  }
+ ]
+}
