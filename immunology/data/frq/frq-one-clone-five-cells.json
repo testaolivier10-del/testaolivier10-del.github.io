@@ -1,0 +1,180 @@
+{
+ "id": "frq-one-clone-five-cells",
+ "type": "problem",
+ "points": 9,
+ "title": "One clone, five cells",
+ "units": [
+  "b-cell-responses"
+ ],
+ "topics": [
+  "somatic-hypermutation",
+  "class-switch-recombination",
+  "germinal-centers"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A family tree inside a lymph node",
+  "invented": true,
+  "text": "Hana takes five B cells from one human lymph node, 25 days after a vaccine. All five have the same V, D and J segments and the same joints, so they come from one naive B cell. She reads their mutations, their class and the Kd of their antibody for the vaccine protein. Mutation d does not change an amino acid.",
+  "table": {
+   "caption": "Five B cells of one clone (invented data for practice)",
+   "cols": [
+    "Cell",
+    "Mutations",
+    "Class",
+    "Kd (nM)"
+   ],
+   "rows": [
+    [
+     "1",
+     "none",
+     "IgM",
+     "320"
+    ],
+    [
+     "2",
+     "a",
+     "IgM",
+     "80"
+    ],
+    [
+     "3",
+     "a, b",
+     "IgG1",
+     "4"
+    ],
+    [
+     "4",
+     "a, b, d",
+     "IgA2",
+     "4"
+    ],
+    [
+     "5",
+     "a, c",
+     "IgG1",
+     "no binding"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "In which order did mutations a, b and d arise? Explain how you can tell.",
+   "rubric": [
+    {
+     "point": "a first, then b, then d.",
+     "accept": [
+      "a, b, d"
+     ]
+    },
+    {
+     "point": "A mutation shared by more cells of the clone is older: a is in four cells, b in two, d in one.",
+     "accept": [
+      "shared mutations are inherited from a common ancestor"
+     ]
+    }
+   ],
+   "sample": "The order is a, b, d. All cells with b also have a, and the cell with d has a and b as well. Daughter cells inherit mutations, so the most widely shared one is the oldest."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what factor did mutation b raise the affinity? Which enzyme started mutations a to d?",
+   "rubric": [
+    {
+     "point": "80/4 = 20 times.",
+     "accept": [
+      "20-fold"
+     ]
+    },
+    {
+     "point": "AID, which turns C into U in the V exon.",
+     "accept": [
+      "activation-induced cytidine deaminase"
+     ]
+    }
+   ],
+   "sample": "Cell 2 has a alone and a Kd of 80 nM. Cell 3 has a and b and a Kd of 4 nM. 80/4 = 20, so b raised the affinity 20 times. AID started all of these mutations by turning C into U.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       80,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "fold",
+        "args": [
+         320,
+         4
+        ]
+       },
+       "why": "That is the effect of a and b together. Compare cell 3 with cell 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Predict what happens to cell 5 in the next day, and explain why.",
+   "rubric": [
+    {
+     "point": "It will most likely die by apoptosis in the light zone.",
+     "accept": [
+      "it is lost"
+     ]
+    },
+    {
+     "point": "It cannot take up the antigen, so it shows no peptide of it and gets no help from Tfh cells.",
+     "accept": [
+      "no antigen, no T cell help"
+     ]
+    }
+   ],
+   "sample": "Cell 5 will most likely die by apoptosis. Its receptor no longer binds the protein, so it takes none up from follicular dendritic cells, has no peptides of it on MHC class II and gets no help from Tfh cells."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The order of the constant region genes is μ, δ, γ3, γ1, α1, γ2, γ4, ε, α2. Could cell 4 be a daughter of cell 3? Could cell 3 be a daughter of a cell like cell 4? Use mutations and class. Then say whether cells 3 and 4 bind different epitopes.",
+   "rubric": [
+    {
+     "point": "Yes, 4 may come from 3: it has the mutations of 3 plus d, and α2 lies behind γ1, so the switch is possible.",
+     "accept": [
+      "IgG1 to IgA2 is allowed"
+     ]
+    },
+    {
+     "point": "No for the reverse: γ1 was cut out in a cell that makes IgA2, and d would have to be lost.",
+     "accept": [
+      "switching cannot go back"
+     ]
+    },
+    {
+     "point": "They bind the same epitope: d is silent, so their V regions have the same amino acids.",
+     "accept": [
+      "same arms, different class"
+     ]
+    }
+   ],
+   "sample": "Cell 4 may be a daughter of cell 3. It has a and b plus the newer d, and α2 lies behind γ1 in the row, so it is still there after a switch to IgG1. The reverse is not possible. A cell that makes IgA2 has lost γ1, and it would also have to lose d. Cells 3 and 4 bind the same epitope with the same Kd, because d is silent and switching does not touch the V exon."
+  }
+ ]
+}
