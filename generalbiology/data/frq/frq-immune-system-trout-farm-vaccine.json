@@ -1,0 +1,214 @@
+{
+ "id": "frq-immune-system-trout-farm-vaccine",
+ "type": "problem",
+ "points": 10,
+ "title": "A vaccine for young trout",
+ "units": [
+  "immune-system"
+ ],
+ "topics": [
+  "antigens-b-t-cells",
+  "adaptive-immune-response",
+  "vaccines-immune-disorders"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four tanks of trout",
+  "text": "A farm tests a vaccine against virus V, which kills young trout. The vaccine is one protein from the surface of the virus. Each tank holds 200 fish. They are injected on day 0 and again on day 60. On day 80 virus V is added to all four tanks, and deaths are counted for a month.",
+  "table": {
+   "caption": "Antibodies against virus V and deaths (invented data for practice)",
+   "cols": [
+    "Tank",
+    "Injection on day 0",
+    "Injection on day 60",
+    "Antibodies, day 30 (units)",
+    "Antibodies, day 75 (units)",
+    "Fish that died"
+   ],
+   "rows": [
+    [
+     "1",
+     "salt water",
+     "salt water",
+     "1",
+     "1",
+     "120"
+    ],
+    [
+     "2",
+     "vaccine V",
+     "salt water",
+     "40",
+     "18",
+     "36"
+    ],
+    [
+     "3",
+     "vaccine V",
+     "vaccine V",
+     "40",
+     "760",
+     "6"
+    ],
+    [
+     "4",
+     "vaccine for microbe W",
+     "vaccine for microbe W",
+     "1",
+     "1",
+     "118"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why tank 3 has far more antibodies on day 75 than on day 30.",
+   "rubric": [
+    {
+     "point": "The first injection left memory cells for the virus protein.",
+     "accept": [
+      "memory B cells",
+      "more cells that fit the antigen"
+     ]
+    },
+    {
+     "point": "On the second meeting these divide sooner and in greater number, so the secondary response is faster and stronger.",
+     "accept": [
+      "secondary response is stronger",
+      "more plasma cells"
+     ]
+    }
+   ],
+   "sample": "The first injection selected the few lymphocytes that fit the protein, and some of their descendants stayed as memory cells. The second injection met many more fitting cells, which divided quickly into plasma cells. This is a secondary response."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent did two injections of vaccine V lower the risk of death, compared with tank 1? Show your work.",
+   "rubric": [
+    {
+     "point": "Finds both risks: 120/200 = 60% and 6/200 = 3%.",
+     "accept": [
+      "0.60 and 0.03"
+     ]
+    },
+    {
+     "point": "Divides the difference by the risk without the vaccine: (60 − 3)/60 = 95%.",
+     "accept": [
+      "95%"
+     ]
+    }
+   ],
+   "sample": "Risk in tank 1: 120/200 = 0.60. Risk in tank 3: 6/200 = 0.03. $\\frac{0.60 - 0.03}{0.60} = 0.95$. The risk fell by 95%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         120,
+         6
+        ]
+       },
+       120
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 57,
+       "why": "That is the difference in percentage points. Divide it by the risk in tank 1, 60%."
+      },
+      {
+       "value": 3,
+       "why": "That is the risk in tank 3. The question asks how much lower it is than in tank 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What is the purpose of tank 4, and what does its result show?",
+   "rubric": [
+    {
+     "point": "It tests whether any vaccine, or a general effect of the injections on the immune system, protects the fish.",
+     "accept": [
+      "control for the vaccine itself",
+      "tests specificity"
+     ]
+    },
+    {
+     "point": "It died like tank 1 (118 and 120), so protection is specific for the antigen of virus V.",
+     "accept": [
+      "the response is specific",
+      "a vaccine for W gives no protection against V"
+     ]
+    }
+   ],
+   "sample": "Tank 4 is a control: its fish were vaccinated too, but against something else. They died about as often as the fish that got salt water. So the protection in tanks 2 and 3 comes from a specific response to the protein of virus V."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe what antibodies can do to the viruses in the blood of a fish, and which cells deal with viruses that are already inside its cells.",
+   "rubric": [
+    {
+     "point": "Antibodies bind the surface protein, so the virus cannot attach to cells, or they mark it for phagocytes.",
+     "accept": [
+      "neutralization",
+      "opsonization",
+      "switch on complement"
+     ]
+    },
+    {
+     "point": "Cytotoxic T cells recognize pieces of virus protein on MHC class I and kill the infected cells.",
+     "accept": [
+      "CD8 T cells",
+      "natural killer cells, if the reason is given"
+     ]
+    }
+   ],
+   "sample": "Antibodies cover the surface protein that the virus needs to attach to cells. They also mark it for phagocytes. Antibodies do not reach viruses inside cells. Cytotoxic T cells do that job: they find pieces of virus protein on MHC class I and make the infected cell go through apoptosis."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Blood serum from tank 3 is injected into trout that have never been vaccinated. Predict how well they are protected against virus V one day later and one year later. Explain.",
+   "rubric": [
+    {
+     "point": "One day later they are protected, because the antibodies work at once.",
+     "accept": [
+      "passive immunity",
+      "antibodies are already there"
+     ]
+    },
+    {
+     "point": "One year later they are not, because the antibodies have broken down and the fish made no memory cells.",
+     "accept": [
+      "passive immunity fades",
+      "no memory"
+     ]
+    }
+   ],
+   "sample": "One day later the fish are protected, since the serum brings ready antibodies. One year later these have broken down. The fish never made their own response to the virus, so they have no memory cells. This is passive immunity."
+  }
+ ]
+}

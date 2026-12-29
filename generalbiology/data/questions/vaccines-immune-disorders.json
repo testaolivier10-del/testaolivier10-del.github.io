@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "vaccines-immune-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Two antigens, one llama",
+   "text": "A llama gets antigen A on day 0 and again on day 40. On day 40 it also gets antigen B, for the first time. Researchers measure the antibodies against each.",
+   "invented": true,
+   "table": {
+    "caption": "Antibodies in the blood (invented data for practice)",
+    "cols": [
+     "Day",
+     "Antibodies against A (units)",
+     "Antibodies against B (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "14",
+      "36",
+      "1"
+     ],
+     [
+      "40",
+      "15",
+      "1"
+     ],
+     [
+      "45",
+      "420",
+      "2"
+     ],
+     [
+      "54",
+      "900",
+      "30"
+     ],
+     [
+      "200",
+      "300",
+      "4"
+     ]
+    ]
+   }
+  },
+  "vaccines-immune-disorders-s2": {
+   "kind": "quantitative",
+   "title": "An outbreak at a boarding school",
+   "text": "A disease passes through a school. All pupils had contact with it.",
+   "invented": true,
+   "table": {
+    "caption": "Cases by vaccination (invented data for practice)",
+    "cols": [
+     "Group",
+     "Pupils",
+     "Fell ill"
+    ],
+    "rows": [
+     [
+      "Vaccinated",
+      "800",
+      "16"
+     ],
+     [
+      "Not vaccinated",
+      "25",
+      "10"
+     ]
+    ]
+   }
+  },
+  "vaccines-immune-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Four patients",
+   "text": "Four people (invented) see a doctor. The table shows the main findings.",
+   "invented": true,
+   "table": {
+    "caption": "Findings (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What happened",
+     "Blood test"
+    ],
+    "rows": [
+     [
+      "1",
+      "hives and trouble breathing minutes after eating shrimp",
+      "much IgE against a shrimp protein"
+     ],
+     [
+      "2",
+      "muscles that tire quickly",
+      "antibodies against a receptor on the person’s own muscle cells"
+     ],
+     [
+      "3",
+      "lung infections again and again since the first year of life",
+      "almost no antibodies; T cells are normal"
+     ],
+     [
+      "4",
+      "a transplanted kidney that is failing",
+      "T cells that respond to the MHC molecules of the kidney"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-vaccines-immune-disorders-1",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the level against A on day 54 as on day 14?",
+   "stimulus": "vaccines-immune-disorders-s1",
+   "why": {
+    "correct": "$\\frac{900}{36} = 25$ times. Both days are 14 days after an injection."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "You compared with day 40. The question asks about day 14."
+     },
+     {
+      "value": 864,
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-2",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers give antigen B on day 40?",
+   "stimulus": "vaccines-immune-disorders-s1",
+   "options": [
+    "To make the response to A stronger",
+    "To test if memory is specific",
+    "To replace the antibodies that were lost",
+    "To find out if B is a pathogen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the whole immune system had simply become stronger, B would have shot up as well.",
+    "options": [
+     "A is given again by itself for that.",
+     "Right: on the same day, in the same animal, a new antigen gets just a first response.",
+     "Antigens do not replace antibodies.",
+     "No infection is studied here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-3",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Five days after its second injection, A is already at 420. Which cells explain this speed?",
+   "stimulus": "vaccines-immune-disorders-s1",
+   "options": [
+    "Neutrophils waiting in the skin",
+    "Red blood cells carrying antigen A",
+    "B cells that had not met antigen A before",
+    "Memory cells from the first response"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More cells that fit, and each one quicker: that is immune memory.",
+    "options": [
+     "They do not make antibodies.",
+     "They play no part here.",
+     "Those gave the slow rise after day 0.",
+     "Right: there are more of them, and they need less time to start."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-4",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you expect if antigen B is injected again on day 200?",
+   "stimulus": "vaccines-immune-disorders-s1",
+   "options": [
+    "A fast rise well above 30",
+    "A slow rise to about 30",
+    "A slow fall to about 1",
+    "A fast rise against A as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each antigen has its own first and second time.",
+    "options": [
+     "Right: day 40 was the first meeting, so day 200 brings a secondary response.",
+     "That was the first response.",
+     "An injection raises the level.",
+     "Memory for A does not respond to B."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-5",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the pupils who were not vaccinated fell ill?",
+   "stimulus": "vaccines-immune-disorders-s2",
+   "why": {
+    "correct": "$\\frac{10}{25} = 0.40$, or 40%. For the vaccinated it was $\\frac{16}{800}$, or 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        26
+       ]
+      },
+      "why": "You divided by all who fell ill. Divide by the 25 pupils in the group."
+     },
+     {
+      "value": 2,
+      "why": "That is the vaccinated group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-6",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The effectiveness of a vaccine is the percent by which it lowers the risk of falling ill. Write the setup, using the two risks as decimals. Then give the percent.",
+   "stimulus": "vaccines-immune-disorders-s2",
+   "why": {
+    "correct": "$\\frac{0.40 - 0.02}{0.40} = 0.95$. The vaccine cut the risk by 95%."
+   },
+   "setup": {
+    "answer": "(0.40-0.02)/0.40*100",
+    "mistakes": [
+     {
+      "expr": "(0.40-0.02)*100",
+      "why": "That is the difference in percentage points. Compare it with the risk without the vaccine, 0.40."
+     },
+     {
+      "expr": "0.02/0.40*100",
+      "why": "That is the share of the risk that is left. The vaccine removed the rest."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         0.4,
+         0.02
+        ]
+       },
+       0.4
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-7",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A pupil says: “More vaccinated pupils fell ill, 16 against 10, so the vaccine is useless.” What is wrong?",
+   "stimulus": "vaccines-immune-disorders-s2",
+   "options": [
+    "The numbers were counted in the wrong way",
+    "Vaccinated pupils do not fall ill with this disease",
+    "The two groups differ in size",
+    "Ten is a larger number than sixteen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When most people are vaccinated, many of the few cases will be vaccinated people. The risk tells the story.",
+    "options": [
+     "Nothing points to that.",
+     "No vaccine protects each person. Here 16 vaccinated pupils fell ill.",
+     "Right: there are 32 times as many vaccinated pupils. Compare the risks, 2% and 40%, not the counts.",
+     "It is smaller. The point is the size of the groups."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-8",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which patient has an autoimmune disease?",
+   "stimulus": "vaccines-immune-disorders-s3",
+   "options": [
+    "Patient 1",
+    "Patient 2",
+    "Patient 3",
+    "Patient 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what is being attacked: self, food, a graft, or nothing at all.",
+    "options": [
+     "The target is a protein from food, so this is an allergy.",
+     "Right: the antibodies bind a protein of the person’s own body.",
+     "Here a part of the defense is missing.",
+     "The target is tissue from another person."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-9",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient 3 receives antibodies collected from many healthy donors. What must happen for lasting protection?",
+   "stimulus": "vaccines-immune-disorders-s3",
+   "options": [
+    "One dose is enough for life",
+    "The patient makes memory cells from them",
+    "The antibodies turn into B cells",
+    "The antibodies are given again and again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Borrowed antibodies work at once but do not last.",
+    "options": [
+     "The donated antibodies break down within weeks to months.",
+     "Memory cells come from the body’s own lymphocytes, not from antibodies.",
+     "A protein does not become a cell.",
+     "Right: this is passive immunity, and it fades."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-10",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patient 1 had eaten shrimp before without trouble. How does that fit?",
+   "stimulus": "vaccines-immune-disorders-s3",
+   "options": [
+    "The first contact put IgE on the mast cells",
+    "An allergy needs no earlier contact",
+    "The first shrimp held no protein",
+    "The shrimp protein is an enzyme for hives"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first contact prepares, a later one sets it off.",
+    "options": [
+     "Right: the later contact links this IgE, and histamine pours out.",
+     "For this kind of allergy the IgE has to be made first.",
+     "All shrimp have this muscle protein.",
+     "The reaction comes from the person’s own mast cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-11",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drugs that slow T cells help patient 4 keep the kidney. What is the price?",
+   "stimulus": "vaccines-immune-disorders-s3",
+   "options": [
+    "More allergies to shrimp",
+    "Loss of the antibodies within a day or two",
+    "More infections and some cancers",
+    "A change in the MHC of the kidney"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You cannot weaken the attack on the graft without weakening the rest.",
+    "options": [
+     "That has to do with IgE and mast cells.",
+     "Antibodies last for weeks, and T cells do not store them.",
+     "Right: T cells also guard against viruses and altered cells.",
+     "The genes of the kidney stay as they are."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-12",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do most vaccines give the body?",
+   "options": [
+    "Antibodies from another person",
+    "A harmless form of a pathogen",
+    "A drug that kills bacteria on contact",
+    "White blood cells from a donor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A vaccine is a rehearsal: memory without the disease.",
+    "options": [
+     "That is passive immunity.",
+     "Right: a weakened or killed one, a part of it, or the instructions for a part. The body then makes its own response.",
+     "That would be an antibiotic or a disinfectant.",
+     "Vaccines hold antigens or their instructions, not cells of another person."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-13",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One case of a disease infects 12 others when nobody is immune. To stop its spread, a share of 1 − 1/12 of the people must be immune. The vaccine protects 95% of those who get it. What percent of the people must be vaccinated?",
+   "why": {
+    "correct": "Immune share: $1 - \\frac{1}{12} = 0.917$. Since 95 of 100 vaccinated people become immune, divide: $\\frac{0.917}{0.95} = 0.965$, or about 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          12
+         ]
+        }
+       ]
+      },
+      0.95
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that must be immune. Not everyone who is vaccinated becomes immune, so more must get it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        95,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by 0.95. That gives a lower number, but more people are needed, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-14",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Active or passive?",
+   "why": {
+    "correct": "Who made the antibodies? If your own cells did, it is active."
+   },
+   "specific": {
+    "frame": "A baby is protected by IgG that crossed the placenta. This is ___ immunity. A child gets a vaccine and makes memory cells. This is ___ immunity. A person bitten by a snake gets antibodies against the venom. This is ___ immunity.",
+    "slots": {
+     "a": {
+      "label": "Baby",
+      "options": [
+       "passive",
+       "active"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The baby did not make these antibodies."
+      }
+     },
+     "b": {
+      "label": "Child",
+      "options": [
+       "active",
+       "passive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The child’s own cells respond."
+      }
+     },
+     "c": {
+      "label": "Snakebite",
+      "options": [
+       "passive",
+       "active"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The antibodies come from another animal, ready to use."
+      }
+     }
+    },
+    "model": "Passive for the baby, active for the child, passive after the snakebite."
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-15",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does an mRNA vaccine work? Select all that apply.",
+   "options": [
+    "Cells read the mRNA and make one viral protein",
+    "The mRNA joins the chromosomes of the cell",
+    "It makes whole viruses that can spread",
+    "The mRNA is broken down after a short time"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It delivers the recipe for an antigen instead of the antigen.",
+    "options": [
+     "Right: ribosomes translate it, and the immune system responds to the protein.",
+     "Not right: it stays in the cytoplasm, and it is not turned into DNA.",
+     "Not right: it codes for one protein.",
+     "Right: like other mRNA, it does not last. The memory cells do."
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-16",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The MHC genes lie close together and are passed on as a block. Brothers and sisters have a 1 in 4 chance of the same two blocks. A patient has 3 siblings. What is the chance that at least one is a match?",
+   "why": {
+    "correct": "No match among three: $(\\frac{3}{4})^3 = 0.42$. At least one: $1 - 0.42 = 0.58$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.25,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "You added the chances. Find the chance of no match at all and subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.25,
+        3
+       ]
+      },
+      "why": "That is the chance that all three match."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-vaccines-immune-disorders-17",
+   "unit": "immune-system",
+   "topic": "vaccines-immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The proteins on the surface of flu viruses change from year to year. What follows for a person who had the flu two years ago?",
+   "options": [
+    "The memory cells have changed along with the virus",
+    "The old antibodies turn the new virus into the old one",
+    "The memory cells may fit the new virus poorly",
+    "The immune system has used up its cells for flu"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Memory is for an epitope. If the epitope changes, the memory no longer fits.",
+    "options": [
+     "Memory cells keep the receptor they have.",
+     "Antibodies bind. They do not change a virus.",
+     "Right: so the flu can strike again, and the vaccine is renewed each year.",
+     "Memory cells and new lymphocytes are still there."
+    ]
+   }
+  }
+ ]
+}
