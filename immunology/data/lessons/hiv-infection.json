@@ -1,0 +1,72 @@
+{
+ "topic": "hiv-infection",
+ "hook": "Of all the cells it could have chosen, this virus enters the ones that give the orders. It then writes itself into their DNA. One of its enzymes copies so badly that no two viruses in a person are quite the same. Each of these facts is also a place to attack it.",
+ "prereq": [
+  {
+   "q": "What does CD4 bind on another cell?",
+   "options": [
+    "MHC class II",
+    "MHC class I",
+    "An antibody"
+   ],
+   "correct": 0,
+   "why": "CD4 is the coreceptor of helper T cells.",
+   "review": "mhc-class-i-ii-structure"
+  },
+  {
+   "q": "What are CCR5 and similar receptors normally for?",
+   "options": [
+    "They let cells follow chemokines",
+    "They cut foreign DNA",
+    "They present peptides"
+   ],
+   "correct": 0,
+   "why": "The virus uses a receptor that has another job.",
+   "review": "leukocyte-extravasation"
+  }
+ ],
+ "figure": {
+  "figure": "hiv-infection-cycle",
+  "caption": "Name the viral protein at each step."
+ },
+ "chain": [
+  {
+   "cause": "gp120 binds CD4 and then a chemokine receptor",
+   "effect": "gp41 fuses the membranes, and the capsid enters"
+  },
+  {
+   "cause": "Reverse transcriptase copies RNA into DNA",
+   "effect": "many mistakes are made, so variants arise"
+  },
+  {
+   "cause": "Integrase joins the DNA to a chromosome",
+   "effect": "the cell now carries a provirus for life"
+  },
+  {
+   "cause": "The active cell reads the provirus",
+   "effect": "new particles bud and become ripe when the protease cuts their proteins"
+  }
+ ],
+ "ideas": [
+  "<b>First receptor:</b> CD4. <b>Second:</b> CCR5 for most strains, CXCR4 for some.",
+  "HIV is a <b>retrovirus</b>: RNA to DNA, then into a chromosome.",
+  "The <b>provirus</b> can be silent. A silent cell shows no viral peptide.",
+  "The enzymes of the virus are the targets of drugs: reverse transcriptase, integrase and protease.",
+  "Fast copying with many mistakes is why drugs are combined."
+ ],
+ "misconception": {
+  "wrong": "HIV infects every cell in the body.",
+  "right": "It needs CD4 and a chemokine receptor. Most cells have no CD4, so they are not infected."
+ },
+ "check": [
+  "imm-hiv-infection-1",
+  "imm-hiv-infection-2",
+  "imm-hiv-infection-3",
+  "imm-hiv-infection-5",
+  "imm-hiv-infection-6",
+  "imm-hiv-infection-7",
+  "imm-hiv-infection-9",
+  "imm-hiv-infection-12"
+ ],
+ "summary": "HIV binds CD4 and then CCR5 or CXCR4, and it fuses with the cell. Reverse transcriptase copies its RNA into DNA with many mistakes. Integrase joins the DNA to a chromosome, where it stays as a provirus. The cell then makes viral RNA and proteins, and new particles bud. The viral protease makes them ripe. Drugs exist against nearly all these steps, and they are combined because the virus changes fast."
+}

@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "hiv-infection-s1": {
+   "kind": "quantitative",
+   "title": "Two receptors on the door",
+   "text": "Cells of one line lack CD4 and chemokine receptors. A lab adds genes for them in different combinations and then adds one of two strains of HIV. The table gives the share of cells that is infected after two days.",
+   "invented": true,
+   "table": {
+    "caption": "Infection of cells with different receptors (invented data for practice)",
+    "cols": [
+     "Cells carry",
+     "Strain 1 (%)",
+     "Strain 2 (%)"
+    ],
+    "rows": [
+     [
+      "CD4 alone",
+      "0",
+      "0"
+     ],
+     [
+      "CCR5 alone",
+      "0",
+      "0"
+     ],
+     [
+      "CD4 and CCR5",
+      "34",
+      "1"
+     ],
+     [
+      "CD4 and CXCR4",
+      "1",
+      "29"
+     ],
+     [
+      "CD4, CCR5 and CXCR4",
+      "35",
+      "30"
+     ]
+    ]
+   }
+  },
+  "hiv-infection-s2": {
+   "kind": "quantitative",
+   "title": "Where does each drug stop the virus?",
+   "text": "Helper T cells are infected with HIV. Each dish gets one drug at the start. After three days the lab measures several things, each as a percentage of the dish without a drug.",
+   "invented": true,
+   "table": {
+    "caption": "Steps of infection with four drugs (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Viral RNA inside cells after 1 h",
+     "Viral DNA",
+     "Viral DNA in chromosomes",
+     "Particles released",
+     "Particles that can infect"
+    ],
+    "rows": [
+     [
+      "no drug",
+      "100",
+      "100",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "drug P",
+      "3",
+      "2",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "drug Q",
+      "98",
+      "4",
+      "3",
+      "2",
+      "2"
+     ],
+     [
+      "drug R",
+      "101",
+      "160",
+      "2",
+      "3",
+      "3"
+     ],
+     [
+      "drug S",
+      "99",
+      "97",
+      "102",
+      "95",
+      "1"
+     ]
+    ]
+   }
+  },
+  "hiv-infection-s3": {
+   "kind": "quantitative",
+   "title": "A copying machine without a proofreader",
+   "text": "The numbers are rounded estimates for a person who has had HIV for months and takes no treatment.",
+   "source": "Rounded estimates widely quoted since Perelson and colleagues, Science, 1996, and Mansky and Temin, J Virol, 1995",
+   "table": {
+    "caption": "Copying of HIV",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "length of the HIV genome",
+      "9,700 bases"
+     ],
+     [
+      "mistakes of reverse transcriptase",
+      "about 1 in 30,000 bases copied"
+     ],
+     [
+      "cells newly infected per day",
+      "about 10 million"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-hiv-infection-1",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cells does HIV infect most?",
+   "options": [
+    "Cells that carry CD4",
+    "Cells that carry CD8",
+    "Cells that carry CD19",
+    "Cells that have no nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CD4 is the first receptor. A chemokine receptor is the second.",
+    "options": [
+     "Right: helper T cells above all, and also macrophages and some dendritic cells.",
+     "Cytotoxic T cells fight infected cells. Most of them do not have the receptor for the virus.",
+     "These are B cells, which lack CD4.",
+     "The virus needs a nucleus with chromosomes to build itself in."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-2",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does strain 1 need to infect a cell?",
+   "stimulus": "hiv-infection-s1",
+   "options": [
+    "CCR5, whatever else is there",
+    "CD4 together with CCR5",
+    "CD4 together with CXCR4",
+    "CD4, whatever else is there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strains that use CCR5 are called R5. They cause most new infections.",
+    "options": [
+     "CCR5 alone gives 0%.",
+     "Right: either one alone gives 0%.",
+     "That pair gives 1% with strain 1. It suits strain 2.",
+     "CD4 alone gives 0%."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-3",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has two copies of CCR5-Δ32, so there is no CCR5 on the cells. What do the data predict?",
+   "stimulus": "hiv-infection-s1",
+   "options": [
+    "Both strains get in as well as before",
+    "Both strains fail, since CCR5 is part of CD4",
+    "Strain 1 fails, and strain 2 still gets in",
+    "Strain 2 fails, and strain 1 still gets in as before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "About 1% of people with roots in northern Europe have two copies. People with two copies are generally healthy.",
+    "options": [
+     "Strain 1 depends on CCR5.",
+     "They are separate proteins. Strain 2 does not need CCR5.",
+     "Right: strain 2 uses CXCR4. The protection is strong but not complete.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-4",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the virus need a second receptor after it has bound CD4?",
+   "stimulus": "hiv-infection-s1",
+   "options": [
+    "Binding CD4 opens a hidden site on gp120",
+    "The second receptor brings the viral RNA into the nucleus",
+    "The second receptor cuts the viral proteins into pieces",
+    "CD4 falls off the cell as soon as the virus touches it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two locks in a row: the site for the second appears after the first has been opened.",
+    "options": [
+     "Right: the site binds the chemokine receptor, and then gp41 can fuse the membranes.",
+     "It acts at the surface of the cell.",
+     "The viral protease does this, much later.",
+     "CD4 stays and holds the virus."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-5",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug blocks reverse transcriptase?",
+   "stimulus": "hiv-infection-s2",
+   "options": [
+    "Drug Q",
+    "Drug S",
+    "Drug P",
+    "Drug R"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the last step that is normal. The drug acts on the next one.",
+    "options": [
+     "Right: the RNA gets in, but hardly any DNA is made.",
+     "DNA is made and built in. The fault comes later.",
+     "Here the RNA does not get in, so entry is blocked.",
+     "DNA is made in this dish. It does not get into the chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-6",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug blocks the viral protease?",
+   "stimulus": "hiv-infection-s2",
+   "options": [
+    "Drug Q",
+    "Drug S",
+    "Drug P",
+    "Drug R"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without the protease the long proteins are not cut, and the particle stays unripe.",
+    "options": [
+     "This drug stops the making of DNA.",
+     "Right: particles are released in usual numbers, but they cannot infect.",
+     "This drug keeps the virus out of the cell.",
+     "This drug stops the DNA from getting into the chromosomes, so it blocks integrase."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-7",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With drug R, viral DNA rises to 160% although infection fails. Which explanation fits?",
+   "stimulus": "hiv-infection-s2",
+   "options": [
+    "DNA that cannot be built in piles up in the cell",
+    "The drug speeds up reverse transcriptase for a while",
+    "The cells copy the viral DNA each time that they divide",
+    "More viruses enter each cell when the drug is present"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a step is blocked, its starting material builds up. The same logic works for any pathway.",
+    "options": [
+     "Right: the step after it is blocked, so the product waits, partly as useless circles.",
+     "Nothing suggests that. The block lies one step later.",
+     "Free viral DNA is not copied with the chromosomes.",
+     "The RNA inside the cells is 101%, the same as without the drug."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-8",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell already carries the virus in a chromosome. Which drug would stop it from releasing infectious particles?",
+   "stimulus": "hiv-infection-s2",
+   "options": [
+    "Drug R",
+    "Drug Q",
+    "Drug P",
+    "Drug S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why treatment protects new cells but does not remove the virus from cells that carry it.",
+    "options": [
+     "The viral DNA is already in the chromosome.",
+     "No reverse transcription is needed any more. The cell makes viral RNA from the DNA.",
+     "It blocks entry into new cells. This cell is already infected.",
+     "Right: it acts after integration. The others act on steps that this cell has already passed."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-9",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many new mutations does one round of copying put into a genome?",
+   "stimulus": "hiv-infection-s3",
+   "why": {
+    "correct": "$9700 \\times \\frac{1}{30{,}000} = 0.32$, about one mutation in every three copies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9700,
+      30000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30000,
+        9700
+       ]
+      },
+      "why": "That is the number of copies per mutation. The question asks for mutations per copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-10",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many new mutations arise in all newly infected cells together in one day?",
+   "stimulus": "hiv-infection-s3",
+   "why": {
+    "correct": "$10^7 \\times 0.32 = 3.2 \\times 10^6$, about 3 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10000000.0,
+      {
+       "fn": "div",
+       "args": [
+        9700,
+        30000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9700,
+        30000
+       ]
+      },
+      "why": "That is for one cell. Multiply by the 10 million cells infected each day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-11",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is one drug alone soon useless against HIV, while three drugs together keep working?",
+   "stimulus": "hiv-infection-s3",
+   "options": [
+    "Three drugs kill the cells that carry the virus in their chromosomes",
+    "Mutants that resist three drugs at once are very rare",
+    "One drug makes the virus mutate, and three drugs cancel this out",
+    "Three drugs repair the mistakes of the enzyme that copies the RNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take 1 in 100,000 for each resistance. For three independent ones that is 1 in 10<sup>15</sup>.",
+    "options": [
+     "Those cells survive the treatment. That is why it must go on.",
+     "Right: with millions of mutations a day, mutants that resist one drug already exist. Three right changes in one genome hardly ever meet.",
+     "Mutations arise by copying. Drugs decide which mutants are favored.",
+     "The drugs block steps. They do not correct mistakes."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-12",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of HIV infection in order.",
+   "options": [
+    "gp120 binds CD4 and then a chemokine receptor",
+    "gp41 fuses the virus with the cell",
+    "Reverse transcriptase makes DNA from the viral RNA",
+    "Integrase joins the DNA to a chromosome",
+    "New particles bud, and the protease makes them ripe"
+   ],
+   "why": {
+    "correct": "Bind, fuse, copy, join, build. Each step has its own viral protein, and nearly all have a drug."
+   }
+  },
+  {
+   "id": "imm-hiv-infection-13",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What makes HIV a retrovirus?",
+   "options": [
+    "It copies its RNA into more RNA without any DNA",
+    "It copies its RNA into DNA",
+    "It carries DNA that enters the nucleus directly",
+    "It returns again and again after it has been cleared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Retro means backward.",
+    "options": [
+     "Flu viruses and coronaviruses do this.",
+     "Right: information flows from RNA to DNA, against the usual direction.",
+     "Herpesviruses do this.",
+     "The name refers to the direction of copying, not to the course of the illness."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-14",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which ways can HIV pass from one person to another? Select all that apply.",
+   "options": [
+    "By sharing needles",
+    "By the bite of a mosquito",
+    "By swimming in the same pool",
+    "By hugging or sharing a glass"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It also passes by sex without protection, and from mother to child during pregnancy, birth or breastfeeding. Treatment makes this rare.",
+    "options": [
+     "Blood in the needle passes directly into the body.",
+     "The virus does not multiply in mosquitoes and is not passed on by them.",
+     "The virus does not survive in the water of a pool, and water does not carry it into the body.",
+     "Saliva, sweat and touch do not pass on HIV."
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-15",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample holds 2,000,000 helper T cells. One in 400 carries HIV DNA, and 3% of those cells are making virus. How many cells are making virus?",
+   "why": {
+    "correct": "$\\frac{2{,}000{,}000}{400} = 5000$ cells carry the DNA. $5000 \\times 0.03 = 150$ make virus."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2000000,
+        0.03
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 5000,
+      "why": "These cells carry the DNA. Few of them are making virus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hiv-infection-16",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A helper T cell is making HIV. How can the immune system notice it?",
+   "why": {
+    "correct": "All of this needs a cell that makes viral proteins. A cell with a silent provirus shows none of these signs."
+   },
+   "specific": {
+    "frame": "Viral peptides appear on ___, and ___ T cells can kill the cell. Spikes on the surface can be bound by ___.",
+    "slots": {
+     "a": {
+      "label": "Molecule",
+      "options": [
+       "MHC class I",
+       "CD4",
+       "gp41"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD4 is a coreceptor and does not hold peptides.",
+       "2": "gp41 is part of the viral spike."
+      }
+     },
+     "b": {
+      "label": "Killers",
+      "options": [
+       "CD8",
+       "naive CD4",
+       "regulatory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Naive helper T cells do not kill.",
+       "2": "These hold responses back."
+      }
+     },
+     "c": {
+      "label": "Protein",
+      "options": [
+       "antibody",
+       "integrase",
+       "perforin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Integrase is a viral enzyme inside the particle.",
+       "2": "Perforin works at the synapse of a killer cell."
+      }
+     }
+    },
+    "model": "MHC class I, CD8 T cells, antibody."
+   }
+  },
+  {
+   "id": "imm-hiv-infection-17",
+   "unit": "immunodeficiency-hiv",
+   "topic": "hiv-infection",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A resting memory helper T cell carries a silent provirus. Which statements are right? Select all that apply.",
+   "options": [
+    "Antibodies against gp120 bind to its surface",
+    "Cytotoxic T cells do not notice it",
+    "If the cell divides, each daughter cell carries the provirus",
+    "A drug against reverse transcriptase removes the provirus"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The virus hides as a gene among genes.",
+    "options": [
+     "A silent cell shows no gp120.",
+     "No viral protein is made, so no viral peptide is shown on class I.",
+     "It is copied with the chromosome.",
+     "The drug blocks new copying. It does not touch DNA that is already built in."
+    ]
+   }
+  }
+ ]
+}
