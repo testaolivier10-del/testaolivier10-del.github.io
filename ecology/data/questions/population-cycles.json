@@ -1,0 +1,802 @@
+{
+ "stimuli": {
+  "population-cycles-s1": {
+   "kind": "quantitative",
+   "title": "A moth that breeds once a year",
+   "text": "A moth has one generation a year. The next count depends on this one: $N_{t+1} = N_t + RN_t(1 - N_t/K)$, with <i>R</i> = 1.8 and <i>K</i> = 500 per tree. The first counts are in the table.",
+   "invented": true,
+   "table": {
+    "caption": "Moth counts from the model (invented data for practice)",
+    "cols": [
+     "Year",
+     "Moths per tree"
+    ],
+    "rows": [
+     [
+      "0",
+      "250"
+     ],
+     [
+      "1",
+      "475"
+     ],
+     [
+      "2",
+      "?"
+     ],
+     [
+      "3",
+      "?"
+     ]
+    ]
+   }
+  },
+  "population-cycles-s2": {
+   "kind": "quantitative",
+   "title": "Turning up the growth rate",
+   "text": "The same yearly rule is run with four values of <i>R</i>, all with <i>K</i> = 1,000. The table shows the numbers in six years long after the start.",
+   "invented": true,
+   "table": {
+    "caption": "Late years of the yearly model (invented data for practice)",
+    "cols": [
+     "<i>R</i>",
+     "Year 101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106"
+    ],
+    "rows": [
+     [
+      "0.7",
+      "1,000",
+      "1,000",
+      "1,000",
+      "1,000",
+      "1,000",
+      "1,000"
+     ],
+     [
+      "2.2",
+      "746",
+      "1,163",
+      "746",
+      "1,163",
+      "746",
+      "1,163"
+     ],
+     [
+      "2.5",
+      "701",
+      "1,225",
+      "536",
+      "1,158",
+      "701",
+      "1,225"
+     ],
+     [
+      "2.8",
+      "1,087",
+      "823",
+      "1,231",
+      "435",
+      "1,123",
+      "737"
+     ]
+    ]
+   }
+  },
+  "population-cycles-s3": {
+   "kind": "quantitative",
+   "title": "How long is the delay?",
+   "text": "In a model with smooth growth, the brake depends on the number τ years ago: $\\frac{dN}{dt} = rN\\left(1 - \\frac{N_{t-\\tau}}{K}\\right)$. The product <i>rτ</i> decides what happens.",
+   "source": "Theory of the delayed logistic equation (Hutchinson 1948 and later work)",
+   "table": {
+    "caption": "What the delay does (a result of the model)",
+    "cols": [
+     "<i>rτ</i>",
+     "Path of the population"
+    ],
+    "rows": [
+     [
+      "below 0.37",
+      "Smooth rise to <i>K</i>"
+     ],
+     [
+      "0.37 to 1.57",
+      "Damped oscillation"
+     ],
+     [
+      "above 1.57",
+      "Stable limit cycle"
+     ]
+    ]
+   }
+  },
+  "population-cycles-s4": {
+   "kind": "quantitative",
+   "title": "Voles in autumn",
+   "text": "Voles were trapped each autumn in the same northern forest.",
+   "invented": true,
+   "table": {
+    "caption": "Autumn vole counts (invented data for practice)",
+    "cols": [
+     "Year",
+     "Voles per hectare"
+    ],
+    "rows": [
+     [
+      "1",
+      "42"
+     ],
+     [
+      "2",
+      "15"
+     ],
+     [
+      "3",
+      "2"
+     ],
+     [
+      "4",
+      "18"
+     ],
+     [
+      "5",
+      "47"
+     ],
+     [
+      "6",
+      "12"
+     ],
+     [
+      "7",
+      "1"
+     ],
+     [
+      "8",
+      "21"
+     ],
+     [
+      "9",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-population-cycles-1",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a delay in density dependence make a population overshoot <i>K</i>?",
+   "options": [
+    "The delay makes <i>K</i> itself higher for a while",
+    "Births still reflect the lower density of an earlier time",
+    "The animals do not compete with one another until <i>K</i> has been passed",
+    "Deaths fall as the population gets close to <i>K</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A late brake is like a shower with a slow tap: by the time you feel the heat, you have turned it too far.",
+    "options": [
+     "<i>K</i> is set by resources. The delay changes the response, not <i>K</i>.",
+     "Right: at <i>K</i> the population goes on growing, because the brake comes late.",
+     "They compete all along. The effect on numbers comes later.",
+     "Crowding raises deaths. It does so late."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-2",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the number in year 2? Round to the nearest whole number.",
+   "stimulus": "population-cycles-s1",
+   "why": {
+    "correct": "$475 + 1.8 \\times 475 \\times (1 - 0.95) = 475 + 42.75 = 518$. The moths pass <i>K</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      475,
+      {
+       "fn": "logisticRate",
+       "args": [
+        1.8,
+        475,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 42.75,
+      "why": "That is the number added. Add it to the 475 already there."
+     },
+     {
+      "value": 500,
+      "why": "The number does not stop at <i>K</i>. A whole year of growth is added in one step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-3",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use 518 for year 2. What is the number in year 3? Round to the nearest whole number.",
+   "stimulus": "population-cycles-s1",
+   "why": {
+    "correct": "$518 + 1.8 \\times 518 \\times (1 - 1.036) = 518 - 33.6 = 484$. Now the number is below <i>K</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      518,
+      {
+       "fn": "logisticRate",
+       "args": [
+        1.8,
+        518,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 552,
+      "why": "The bracket is negative above <i>K</i>, so the number falls."
+     },
+     {
+      "value": 500,
+      "why": "It passes <i>K</i> on the way down as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-4",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The counts are 250, 475, 518, 484, and then 512 and 490. What kind of path is this?",
+   "stimulus": "population-cycles-s1",
+   "options": [
+    "Swings that shrink, so the number settles near 500",
+    "Swings of a steady size that go on year after year",
+    "A smooth rise that levels off without passing 500",
+    "Irregular jumps without any pattern"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at the distance from <i>K</i>, step by step.",
+    "options": [
+     "Right: the gaps from 500 are 25, 18, 16, 12, 10. This is a damped oscillation.",
+     "The gaps from 500 get smaller each time.",
+     "It passes 500 in year 2.",
+     "High and low years take turns, and the gaps shrink."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-5",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years does one full cycle take at <i>R</i> = 2.5?",
+   "stimulus": "population-cycles-s2",
+   "why": {
+    "correct": "The values 701, 1,225, 536, 1,158 come back in the fifth year, so the cycle takes 4 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "High and low take turns every 2 years, but the first low is 701 and the next is 536."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-6",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for <i>R</i> = 2.8 show?",
+   "stimulus": "population-cycles-s2",
+   "options": [
+    "Random weather that shakes the population",
+    "A cycle of 6 years, since six values are shown",
+    "A population that is on its way to dying out",
+    "Chaos, from a rule with no chance in it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Irregular data do not prove that chance is at work. A simple rule can make them.",
+    "options": [
+     "The rule holds no weather and no chance.",
+     "For a cycle the values would have to come back in the same order.",
+     "It keeps moving above and below 1,000.",
+     "Right: the same rule, with a larger <i>R</i>, does not settle or repeat."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-7",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a larger <i>R</i> make this population less steady?",
+   "stimulus": "population-cycles-s2",
+   "options": [
+    "A larger <i>R</i> lowers <i>K</i>, so there is less room for the animals",
+    "A larger <i>R</i> means that the animals live longer",
+    "More growth is packed into each step before crowding acts",
+    "A larger <i>R</i> removes the density dependence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The brake comes once per step. A fast population can go a long way between two uses of the brake.",
+    "options": [
+     "<i>K</i> is 1,000 in all four rows.",
+     "<i>R</i> says how much is added per step, not how long an animal lives.",
+     "Right: the number leaps far past <i>K</i>, and then crashes far below it.",
+     "The bracket (1 − <i>N/K</i>) is still in the rule."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-8",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grazer has <i>r</i> = 0.9 per year. Its food plants need 2 years to respond, so τ = 2. What is <i>rτ</i>?",
+   "stimulus": "population-cycles-s3",
+   "why": {
+    "correct": "$r\\tau = 0.9 \\times 2 = 1.8$. That is above 1.57, so the model predicts a cycle that goes on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.45,
+      "why": "Multiply the rate by the delay. Do not divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-9",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A large mammal has a delay of 4 years. What is the highest <i>r</i>, per year, that still gives a smooth rise to <i>K</i>? Use the first limit in the table.",
+   "stimulus": "population-cycles-s3",
+   "why": {
+    "correct": "$r = \\frac{0.37}{4} = 0.093$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.37,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.57,
+        4
+       ]
+      },
+      "why": "That is the limit for cycles that go on. A smooth rise needs <i>rτ</i> below 0.37."
+     },
+     {
+      "value": 1.48,
+      "why": "Divide the limit by the delay. A long delay demands a slow rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-10",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For <i>K</i> = 1,000 and <i>r</i> = 0.5 per year, <i>N</i> is now 1,100 and was 700 one delay ago. What is <i>dN/dt</i> now, in animals per year?",
+   "stimulus": "population-cycles-s3",
+   "why": {
+    "correct": "The brake uses the old number: $0.5 \\times 1100 \\times (1 - 0.70) = 165$ per year. The population is above <i>K</i> and still growing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        1100
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "animals/year",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "logisticRate",
+       "args": [
+        0.5,
+        1100,
+        1000
+       ]
+      },
+      "why": "That uses the number now in the bracket. The brake depends on the number one delay ago."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          700
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "The animals breeding now number 1,100. Only the bracket looks back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-11",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years lie between one peak and the next?",
+   "stimulus": "population-cycles-s4",
+   "why": {
+    "correct": "The peaks are in years 1, 5 and 9: 4 years apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is from a peak to a low. A full cycle runs from peak to peak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-12",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is λ from year 7 to year 8?",
+   "stimulus": "population-cycles-s4",
+   "why": {
+    "correct": "$\\lambda = 21/1 = 21$. Voles can have several litters in one summer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the number added per hectare. λ is the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-13",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From year 1 to 2 the voles drop from 42 to 15, and from year 4 to 5 they rise from 18 to 47. Years 2 and 4 hold about the same number, yet after year 2 numbers fall and after year 4 they rise. What does this suggest?",
+   "stimulus": "population-cycles-s4",
+   "options": [
+    "Growth depends on the density of that autumn and nothing else",
+    "Growth depends on what density was a year or more earlier",
+    "The number of voles has no effect on their growth",
+    "The trapping killed the voles and made the cycle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When the same density leads to different futures, look for a delayed effect.",
+    "options": [
+     "Then 15 and 18 voles should be followed by about the same change.",
+     "Right: after a peak, something such as eaten plants or many enemies still holds the voles down.",
+     "Peaks are followed by falls each time, so it does.",
+     "The same trapping was done in the years when numbers rose."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-14",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each path to its description.",
+   "why": {
+    "correct": "Ask two questions: do the swings fade, and do the values repeat?"
+   },
+   "specific": {
+    "frame": "Swings that shrink until numbers settle: ___. Swings of steady size: ___. No repeats, although no chance is involved: ___.",
+    "slots": {
+     "a": {
+      "label": "Shrinking swings",
+      "options": [
+       "damped oscillation",
+       "stable limit cycle",
+       "chaos"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its swings keep their size.",
+       "2": "It does not settle."
+      }
+     },
+     "b": {
+      "label": "Steady swings",
+      "options": [
+       "stable limit cycle",
+       "damped oscillation",
+       "chaos"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its swings fade out.",
+       "2": "Its swings differ in size and do not repeat."
+      }
+     },
+     "c": {
+      "label": "No repeats",
+      "options": [
+       "chaos",
+       "stable limit cycle",
+       "damped oscillation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It repeats the same values.",
+       "2": "It ends at a steady level."
+      }
+     }
+    },
+    "model": "Swings that shrink until numbers settle: damped oscillation. Swings of steady size: stable limit cycle. No repeats, although no chance is involved: chaos."
+   }
+  },
+  {
+   "id": "eco-population-cycles-15",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make regular cycles more likely? Select all that apply.",
+   "options": [
+    "A longer delay before crowding lowers births",
+    "A steady supply of new food each day",
+    "A higher growth rate, with the same delay",
+    "Animals that stop breeding as soon as food runs low"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Speed times delay is what matters.",
+    "options": [
+     "Right: a late brake lets numbers go further past <i>K</i>.",
+     "Not likely: food that does not get used up brings no delay.",
+     "Right: numbers go further in the time before the brake acts.",
+     "Not likely: a quick response steadies the population."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-16",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two runs of a computer model use the same rule, once starting with 300 animals and once with 301. After 20 years they are far apart. What does this tell a manager?",
+   "options": [
+    "The computer has made a rounding error in one run",
+    "One animal more or less decides whether the species lives",
+    "Long forecasts may be impossible here",
+    "The rule has no density dependence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a chaotic system you can know the rule and still be unable to look far ahead.",
+    "options": [
+     "A chaotic rule does this even with perfect arithmetic.",
+     "The runs differ in timing. It does not mean that one of them dies out.",
+     "Right: no count is exact, and small errors grow quickly.",
+     "Density dependence with a strong response is what makes the chaos."
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-17",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A yearly model has <i>R</i> = 1.5 and <i>K</i> = 400. There are 600 locusts per hectare this year, far above <i>K</i>. How many will there be next year?",
+   "why": {
+    "correct": "$600 + 1.5 \\times 600 \\times (1 - 1.5) = 600 - 450 = 150$. One crowded year sends the number far below <i>K</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      600,
+      {
+       "fn": "logisticRate",
+       "args": [
+        1.5,
+        600,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "The number does not stop at <i>K</i> on the way down. A whole year of loss comes in one step."
+     },
+     {
+      "value": 1050,
+      "why": "The bracket is negative above <i>K</i>, so subtract the 450."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-population-cycles-18",
+   "unit": "population-growth",
+   "topic": "population-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Biologists feed one of two deer herds all winter. The fed herd stops swinging and stays near one level. The other goes on as before. What is the best reading?",
+   "options": [
+    "A late shortage of winter food helps drive the swings",
+    "Winter food has raised the growth rate, and faster growth steadies a herd",
+    "The fed herd no longer has a carrying capacity of any kind",
+    "The swings came from random weather, and feeding does not change that"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Changing one suspected cause while a second herd serves as a control is the strongest test.",
+    "options": [
+     "Right: take the shortage away and the swings stop.",
+     "Faster growth makes swings more likely, not less.",
+     "It stays near a level, so something still limits it.",
+     "Both herds had the same weather, yet only one still swings."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+<p>Wild Soay sheep live on Hirta, an island far off the coast of Scotland. No wolves hunt them and nobody feeds them. In summer there is plenty of grass and the flock grows fast. But the winter island can feed only so many. After some winters with many sheep and bad storms, up to 70% of the flock is dead by spring. Then the grass is rich for the few that are left, and numbers climb again. This has gone on for as long as people have counted.</p>
+
+<h2>A brake that comes late</h2>
+<p>In the logistic model, crowding acts at once. In nature it takes time. Lambs conceived in a good autumn are hungry mouths in the next one. A grazed shrub needs years to grow back. Such a delay is a <b>time lag</b>, and its result is called delayed density dependence.</p>
+<p>Now follow a population that reaches <i>K</i>. The births of today reflect the lower density of the past, so growth goes on. The population makes an <b>overshoot</b>. When the full effect of crowding arrives, there are too many, and numbers fall below <i>K</i>.</p>
+<figure id="fig-late" data-fig="population-cycles-late-brake"><figcaption>Computed from the delayed logistic equation with <i>r</i> = 0.9 per year and a delay of 1.5 years.</figcaption></figure>
+<p>The equation is the logistic one with a single change. The bracket looks back by τ (tau), the length of the delay:</p>
+<p>$$\frac{dN}{dt} = rN\left(1 - \frac{N_{t-\tau}}{K}\right)$$</p>
+<p>What happens depends on <i>rτ</i>, the growth rate times the delay:</p>
+<ul>
+<li>below about 0.37: a smooth rise to <i>K</i>;</li>
+<li>from 0.37 to about 1.57: a <b>damped oscillation</b>, with swings that fade;</li>
+<li>above 1.57: a <b>stable limit cycle</b>, with swings that go on at a steady size.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: will these lemmings cycle?</b> In a model, lemmings have <i>r</i> = 2.4 per year, and their food takes 9 months to respond. A larger grazer nearby has <i>r</i> = 0.25 per year with the same delay. What do you expect for each?</p>
+<p><b>1. Put the delay in years:</b> 9 months = 0.75 years.</p>
+<p><b>2. Lemmings:</b> <i>rτ</i> = 2.4 × 0.75 = 1.8. This is above 1.57: a lasting cycle.</p>
+<p><b>3. Large grazer:</b> <i>rτ</i> = 0.25 × 0.75 = 0.19. This is below 0.37: a smooth approach to <i>K</i>.</p>
+<p><b>4. The lesson:</b> the same delay is harmless for a slow population and upsets a fast one.</p>
+</div>
+
+<h2>When growth comes in yearly steps</h2>
+<p>Many insects have one generation a year. This summer's crowding decides next summer's number, so the delay is built in. A common yearly model is</p>
+<p>$$N_{t+1} = N_t + RN_t\left(1 - \frac{N_t}{K}\right)$$</p>
+<p>Here <i>R</i> is the share added per year when there is no crowding, so <i>R</i> = λ − 1. Some classes write <i>r</i><sub>d</sub> for <i>R</i>, and others use a slightly different curve with other limits. The pattern is the same.</p>
+<figure id="fig-four" data-fig="population-cycles-four-growth-rates"><figcaption>The yearly model with four values of <i>R</i>. Nothing else differs.</figcaption></figure>
+<table class="compare">
+<thead><tr><th><i>R</i></th><th>Path</th></tr></thead>
+<tbody>
+<tr><td>0 to 1</td><td>Smooth rise to <i>K</i></td></tr>
+<tr><td>1 to 2</td><td>Damped oscillation</td></tr>
+<tr><td>2 to 2.57</td><td>Cycles of 2 years, then 4, then 8 and more</td></tr>
+<tr><td>2.57 to 3</td><td>Mostly chaos</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: three years by hand.</b> A beetle has <i>R</i> = 2.0 and <i>K</i> = 800. There are 600 this year. Find the next three counts.</p>
+<p><b>1. Year 1:</b> 600 + 2.0 × 600 × (1 − 0.75) = 600 + 300 = 900.</p>
+<p><b>2. Year 2:</b> 900 + 2.0 × 900 × (1 − 1.125) = 900 − 225 = 675.</p>
+<p><b>3. Year 3:</b> 675 + 2.0 × 675 × (1 − 0.844) = 675 + 211 = 886.</p>
+<p><b>4. Read it:</b> high, low, high. The gaps from 800 are 100, 125 and 86. At <i>R</i> = 2 the swings are on the edge between fading and lasting.</p>
+</div>
+
+<h2>Chaos is not chance</h2>
+<p>At high <i>R</i> the model never settles and never repeats, although the rule has no chance in it. This is <b>deterministic chaos</b>. Start one run at 300 and another at 301, and after some years they have nothing in common. Since no field count is exact, long forecasts fail even if you know the rule.</p>
+<p>Can living populations do this? In a well known test, R. F. Costantino and colleagues (1997) changed how many flour beetles survived to become adults in lab cultures for 80 weeks. As their model predicted, some cultures held steady, some cycled and some were chaotic. In the wild, clear cases of chaos are hard to prove, because weather adds noise to every record.</p>
+
+<h2>Cycles in nature</h2>
+<p>Some species rise and fall on a regular beat. Such a <b>population cycle</b> takes about 3 to 5 years in many northern voles and lemmings and about 10 years in snowshoe hares. In the 1950s A. J. Nicholson kept blowflies in cages with a fixed amount of meat for the maggots. When adults were many, they laid so many eggs that nearly all maggots starved. Weeks later there were few adults, and the cycle began again. When he limited the food of the adults as well, the large swings became much smaller.</p>
+<p>In the field, the delay can come from plants that grow back slowly, or from enemies whose own numbers rise late. Often several causes act together, and ecologists still debate their shares. Later chapters return to predators and disease.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the current number in the delayed bracket.</b> Only the bracket looks back. The <i>N</i> in front is the number now.</li>
+<li><b>Stopping at <i>K</i>.</b> With a delay or a yearly step, the number can jump past it.</li>
+<li><b>Calling any irregular record chaos.</b> Weather alone can make one.</li>
+<li><b>Calling a crash proof that density dependence is absent.</b> A crash is often density dependence arriving late.</li>
+</ul>
