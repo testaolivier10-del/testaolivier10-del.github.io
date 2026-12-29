@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "autonomic-nervous-system-s1": {
+   "kind": "quantitative",
+   "title": "The pupil in light and dark",
+   "text": "The iris has a ring muscle around the pupil and spokes of radial muscle. One of them is driven by parasympathetic nerves, the other by sympathetic nerves. The width of the pupil was measured in an animal in light and in dark, before and after nerves were cut.",
+   "invented": true,
+   "table": {
+    "caption": "Width of the pupil (invented data for practice)",
+    "cols": [
+     "Nerves",
+     "Bright light (mm)",
+     "Dark (mm)"
+    ],
+    "rows": [
+     [
+      "Both intact",
+      "2.5",
+      "7.0"
+     ],
+     [
+      "Parasympathetic cut",
+      "6.5",
+      "7.0"
+     ],
+     [
+      "Sympathetic cut",
+      "2.3",
+      "5.0"
+     ],
+     [
+      "Both cut",
+      "5.0",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  "autonomic-nervous-system-s2": {
+   "kind": "quantitative",
+   "title": "Why cold sweat comes late",
+   "text": "The table gives the two neurons in a row that carry a command from the central nervous system to a sweat gland of the foot and to the pacemaker of the heart. Crossing the ganglion takes 5 ms in both.",
+   "invented": true,
+   "table": {
+    "caption": "Two autonomic paths (invented data for practice)",
+    "cols": [
+     "",
+     "Sympathetic, to the foot",
+     "Parasympathetic, to the heart"
+    ],
+    "rows": [
+     [
+      "First axon: length",
+      "0.25 m",
+      "0.40 m"
+     ],
+     [
+      "First axon: speed",
+      "5.0 m/s",
+      "8.0 m/s"
+     ],
+     [
+      "Second axon: length",
+      "1.1 m",
+      "0.010 m"
+     ],
+     [
+      "Second axon: speed",
+      "1.0 m/s",
+      "1.0 m/s"
+     ]
+    ]
+   }
+  },
+  "autonomic-nervous-system-s3": {
+   "kind": "quantitative",
+   "title": "A dog barks behind the fence",
+   "text": "Nadia walks past a fence, and a dog barks close to her ear. Heart rate and epinephrine in the blood are recorded.",
+   "invented": true,
+   "table": {
+    "caption": "A short fright (invented data for practice)",
+    "cols": [
+     "Time after the bark",
+     "Heart rate (beats/min)",
+     "Epinephrine (nM)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "64",
+      "0.2"
+     ],
+     [
+      "2 s",
+      "92",
+      "0.2"
+     ],
+     [
+      "20 s",
+      "108",
+      "1.4"
+     ],
+     [
+      "2 min",
+      "90",
+      "0.7"
+     ],
+     [
+      "10 min",
+      "66",
+      "0.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-autonomic-nervous-system-1",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which nerves narrow the pupil in bright light, and with which muscle?",
+   "stimulus": "autonomic-nervous-system-s1",
+   "options": [
+    "Parasympathetic nerves, with the radial muscle",
+    "Parasympathetic nerves, with the ring muscle",
+    "Sympathetic nerves, with the ring muscle",
+    "Sympathetic nerves, with the radial muscle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cut one supply and see what is lost.",
+    "options": [
+     "Radial spokes pull the edge outward, so they widen the pupil.",
+     "Right: with these nerves cut, light hardly narrows the pupil, and a ring closes when it shortens.",
+     "With the sympathetic nerves cut, the pupil still narrows to 2.3 mm.",
+     "These nerves and this muscle belong together, but they widen the pupil."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-2",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With all nerves intact, how many times more light does the pupil let in at 7.0 mm than at 2.5 mm? The light goes with the area.",
+   "stimulus": "autonomic-nervous-system-s1",
+   "why": {
+    "correct": "The area goes with the square of the width: (7.0/2.5)<sup>2</sup> = 2.8<sup>2</sup> = 7.8 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7,
+        2.5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2.8,
+      "why": "That is the ratio of the widths. Square it for the area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-3",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With both supplies cut, the pupil is 5.0 mm wide in light and in dark. What does this show about the two supplies?",
+   "stimulus": "autonomic-nervous-system-s1",
+   "options": [
+    "The iris senses light by itself",
+    "The muscles of the iris are dead without nerves",
+    "The parasympathetic nerves work in the dark, and the sympathetic nerves work in light",
+    "Both pull on the pupil from this middle width"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An organ without its nerves shows what it does alone. The nerves move it both ways from there.",
+    "options": [
+     "Then the width would still differ between light and dark.",
+     "A smooth muscle without nerves survives. It rests at a middle width.",
+     "It is the reverse, as the rows with one supply cut show.",
+     "Right: light makes one side win and dark the other. Without nerves neither pulls."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-4",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With the sympathetic nerves cut, the pupil still widens from 2.3 to 5.0 mm in the dark. How is that possible?",
+   "stimulus": "autonomic-nervous-system-s1",
+   "options": [
+    "The parasympathetic nerves fire less, so the ring muscle relaxes",
+    "The sympathetic nerves grow back within minutes when it is dark",
+    "The parasympathetic nerves excite the radial muscle in the dark",
+    "Dark air relaxes both muscles directly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Letting go of the brake is a change too.",
+    "options": [
+     "Right: a nerve can act by firing less, because it was firing before.",
+     "Axons need weeks to months to grow, and they grow about a millimeter a day.",
+     "Then cutting them would make the pupil narrower in the dark, and it stays at 7.0 mm.",
+     "With all nerves cut, dark does nothing."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-5",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does the command need to reach the sweat gland, in ms?",
+   "stimulus": "autonomic-nervous-system-s2",
+   "why": {
+    "correct": "First axon 0.25/5.0 = 50 ms, ganglion 5 ms, second axon 1.1/1.0 = 1100 ms. The sum is 1155 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          0.25,
+          5
+         ]
+        }
+       ]
+      },
+      5,
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          1.1,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1150,
+      "why": "Add the 5 ms for the ganglion."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          1.35,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "The second axon conducts at 1.0 m/s, not at 5.0 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-6",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the time the command needs to reach the heart, in ms. Then give the number.",
+   "stimulus": "autonomic-nervous-system-s2",
+   "why": {
+    "correct": "50 + 5 + 10 = 65 ms. The vagus can act within a single heartbeat."
+   },
+   "setup": {
+    "answer": "0.40/8.0*1000 + 5 + 0.010/1.0*1000",
+    "mistakes": [
+     {
+      "expr": "(0.40 + 0.010)/8.0*1000 + 5",
+      "why": "The second axon has its own speed of 1.0 m/s."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.4,
+           8
+          ]
+         }
+        ]
+       },
+       5,
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.01,
+           1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-7",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the path to the foot so much slower?",
+   "stimulus": "autonomic-nervous-system-s2",
+   "options": [
+    "The ganglion holds the signal back",
+    "The first axon is much longer",
+    "The long second axon has no myelin",
+    "The signal travels in the blood for part of the way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the slowest part of each path. It is the thin axon without myelin.",
+    "options": [
+     "It takes 5 ms in both paths.",
+     "It is shorter than the one to the heart, 0.25 against 0.40 m.",
+     "Right: 1100 of the 1155 ms go into it. On the way to the heart it is just 1 cm long.",
+     "Both paths consist of two neurons in a row."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-8",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What raised the heart rate during the first 2 seconds?",
+   "stimulus": "autonomic-nervous-system-s3",
+   "options": [
+    "Epinephrine from the adrenal gland",
+    "A lack of oxygen in the blood",
+    "Nerves to the heart changed their firing",
+    "Warmer blood from the working muscles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two columns. The heart sped up before the hormone arrived.",
+    "options": [
+     "Its level had not changed yet at 2 s.",
+     "Two seconds of standing still do not use up the oxygen.",
+     "Right: the vagus fired less and the sympathetic nerves more, and nerves act within a second or so.",
+     "A bark does not warm the blood within 2 s."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-9",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did epinephrine rise from its value before the bark to its peak?",
+   "stimulus": "autonomic-nervous-system-s3",
+   "why": {
+    "correct": "1.4 ÷ 0.2 = 7 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.4,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the difference in nM. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-10",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Tom has a transplanted heart, whose nerves were cut and have not grown back. What would his record look like?",
+   "stimulus": "autonomic-nervous-system-s3",
+   "options": [
+    "A faster rate at rest, and a rise that begins only after the epinephrine",
+    "A slower rate at rest, and no rise at any time",
+    "The same rate at rest, with a quicker rise",
+    "A faster rate at rest, and a quick fall after the bark"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No nerves: no brake at rest and no quick rise. The blood still carries epinephrine.",
+    "options": [
+     "Right: the vagal brake is gone, and the hormone still reaches the heart.",
+     "Without the vagal brake the rate at rest is higher, near 100. Epinephrine still acts.",
+     "The quick rise needs nerves.",
+     "Nothing in the bark slows a heart without nerves."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-11",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does an autonomic path differ from the path to a skeletal muscle?",
+   "options": [
+    "It has one neuron, which is longer",
+    "It has three neurons in a row, which meet inside the spinal cord",
+    "It has no synapse on the way to the organ",
+    "It has two neurons in a row, which meet in a ganglion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One motor neuron runs from the cord to a skeletal muscle. An autonomic command changes neurons on the way.",
+    "options": [
+     "That describes the path to a skeletal muscle better.",
+     "The second neuron lies outside the central nervous system.",
+     "There is a synapse in the ganglion.",
+     "Right: the first starts in the brainstem or cord, and the second runs to the organ."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-12",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On the left side of the face, a person has a slightly drooping lid, a narrow pupil and dry skin. The right side is normal. What is the best explanation?",
+   "options": [
+    "The parasympathetic path to the left side of the head is damaged",
+    "The sympathetic path to the left side of the head is damaged",
+    "The sympathetic path to the left side is too active",
+    "The motor cortex on the right side is damaged"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All three are jobs of one supply: it widens the pupil, helps to hold up the lid and makes sweat.",
+    "options": [
+     "Then the left pupil would be wide.",
+     "Right: without it the ring muscle wins, and the skin stays dry.",
+     "Then the pupil would be wide and the skin damp.",
+     "That affects movement, not the pupil or the sweat."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-13",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The spinal cord is cut in the neck. The brain can no longer reach the sympathetic neurons in the cord. What happens to heart rate in the next hours?",
+   "options": [
+    "It rises, because the vagus is cut too",
+    "It falls, because the vagus still reaches the heart",
+    "It stays the same, because the heart makes its own beat",
+    "The heart stops, because it gets no signal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The vagus leaves from the brainstem and does not run in the cord.",
+    "options": [
+     "The vagus runs through the neck outside the spinal cord.",
+     "Right: the brake works, and the sympathetic drive is lost.",
+     "The heart does, but at rest nerves set the rate.",
+     "A heart without any nerves goes on beating."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-14",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In another fright, epinephrine rises to 1.6 nM above its resting value. Its half-life in the blood is 2.5 min. If no more is released, how much of the extra is left after 10 min, in nM?",
+   "why": {
+    "correct": "10 min is four half-lives: 1.6 → 0.8 → 0.4 → 0.2 → 0.1 nM. The signal ends soon after the gland stops."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.6,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          2.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That divides by 4. Halve it four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-15",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are controlled almost only by sympathetic nerves, with little or no parasympathetic supply? Select all that apply.",
+   "options": [
+    "Sweat glands of the skin",
+    "Pacemaker of the heart",
+    "Most small arteries",
+    "Salivary glands",
+    "Smooth muscle of the airways"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "These organs are turned up and down by one supply firing more or less.",
+    "options": [
+     "Right: more firing means more sweat.",
+     "Not so: it has a strong supply from both.",
+     "Right: they tighten with more firing and widen with less.",
+     "Not so: both supplies act on them.",
+     "Not so: the parasympathetic nerves are the main ones here."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-16",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the cells of the adrenal medulla similar to sympathetic neurons beyond the ganglion? Select all that apply.",
+   "options": [
+    "They are excited by the first neuron of a sympathetic path",
+    "They have long axons that reach the heart",
+    "They sit in the brainstem",
+    "They release mostly norepinephrine, like the nerves"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "They are the second neuron of the path, without an axon.",
+    "options": [
+     "Right: an axon from the cord ends on them directly.",
+     "Not so: they have none. Their product travels in the blood.",
+     "Not so: the gland lies on top of the kidney.",
+     "Not so: most of it is epinephrine, about 80%."
+    ]
+   }
+  },
+  {
+   "id": "hph-autonomic-nervous-system-17",
+   "unit": "motor-autonomic-control",
+   "topic": "autonomic-nervous-system",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two divisions.",
+   "why": {
+    "correct": "So the second axon is short in the parasympathetic division and mostly long in the sympathetic."
+   },
+   "specific": {
+    "frame": "___ neurons leave from the brainstem and the lowest part of the cord. Their ganglia lie ___. The other division leaves from the ___ of the cord.",
+    "slots": {
+     "a": {
+      "label": "Division",
+      "options": [
+       "Parasympathetic",
+       "Sympathetic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These leave from the chest and the upper part of the lower back."
+      }
+     },
+     "b": {
+      "label": "Place of the ganglia",
+      "options": [
+       "near or in the organ",
+       "in a chain beside the spine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is typical of sympathetic ganglia."
+      }
+     },
+     "c": {
+      "label": "Part of the cord",
+      "options": [
+       "chest and upper lower back",
+       "neck"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No autonomic neurons for the organs leave from the neck part of the cord."
+      }
+     }
+    },
+    "model": "Parasympathetic neurons leave from the brainstem and the lowest part of the cord. Their ganglia lie near or in the organ. The other division leaves from the chest and upper lower back of the cord."
+   }
+  }
+ ]
+}
