@@ -1,0 +1,216 @@
+{
+ "id": "frq-ecosystems-mussels-in-a-green-bay",
+ "type": "problem",
+ "points": 10,
+ "title": "Mussel ropes in a green bay",
+ "units": [
+  "ecosystems-global-change"
+ ],
+ "topics": [
+  "energy-flow-productivity",
+  "nitrogen-phosphorus-cycles",
+  "pollution-eutrophication"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A bay with and without mussel ropes",
+  "text": "Two bays of the same size receive nitrogen from farms. In bay 1, people hang ropes on which blue mussels grow. Mussels filter algae from the water. Once a year the mussels are harvested and sold. Bay 2 has no mussels. In both bays nitrogen is the limiting nutrient.",
+  "table": {
+   "caption": "Two bays in one year (invented data for practice)",
+   "cols": [
+    "Measured",
+    "Bay 1, with mussels",
+    "Bay 2, without"
+   ],
+   "rows": [
+    [
+     "Nitrogen that flows in (tonnes)",
+     "80",
+     "80"
+    ],
+    [
+     "Net primary production of algae (kJ per m²)",
+     "18,000",
+     "30,000"
+    ],
+    [
+     "Mussel growth (kJ per m²)",
+     "1,440",
+     "0"
+    ],
+    [
+     "Nitrogen removed with the harvest (tonnes)",
+     "14",
+     "0"
+    ],
+    [
+     "Oxygen near the bottom in August (mg per L)",
+     "5.1",
+     "0.9"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the trophic efficiency from algae to mussels in bay 1, in percent. Give one reason why it is far below 100%.",
+   "rubric": [
+    {
+     "point": "1,440/18,000 = 8%.",
+     "accept": [
+      "0.08"
+     ]
+    },
+    {
+     "point": "Energy is lost, for example in the respiration of the mussels, in their wastes, or because many algae are not eaten.",
+     "accept": [
+      "heat from respiration",
+      "not all algae are eaten",
+      "feces"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1{,}440}{18{,}000} = 0.08$, or 8%. Mussels use much of the energy they take in for respiration, and it leaves as heat. They also give off wastes, and part of the algae is never eaten.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1440,
+       18000
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1440,
+         30000
+        ]
+       },
+       "why": "Use the algae of bay 1, where the mussels live."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Explain step by step why there is so little oxygen near the bottom of bay 2 in August.",
+   "rubric": [
+    {
+     "point": "Nitrogen from the farms makes algae multiply.",
+     "accept": [
+      "more nutrient, more algae",
+      "it is the limiting nutrient"
+     ]
+    },
+    {
+     "point": "The algae die and sink.",
+     "accept": [
+      "dead algae reach the bottom"
+     ]
+    },
+    {
+     "point": "Bacteria break them down, and their respiration uses up the oxygen.",
+     "accept": [
+      "decomposers use the oxygen"
+     ]
+    }
+   ],
+   "sample": "Nitrogen is limiting, so the nitrogen from the farms lets algae multiply. Many of them die and sink to the bottom. There bacteria break them down. The bacteria respire and use up the oxygen of the deep water."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percent of the nitrogen that flows into bay 1 leaves with the harvest? Explain why the mussels lower the nitrogen only if they are harvested.",
+   "rubric": [
+    {
+     "point": "14/80 = 17.5%.",
+     "accept": [
+      "about 18%"
+     ]
+    },
+    {
+     "point": "If they stay, their nitrogen goes back to the water in wastes and when they die and decay.",
+     "accept": [
+      "decomposers release it again as ammonium"
+     ]
+    }
+   ],
+   "sample": "$\\frac{14}{80} = 0.175$, or 17.5%. If the mussels stay in the bay, decomposers release the nitrogen in their wastes and dead bodies as ammonium, and algae can use it again. A harvest carries it out of the bay.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       14,
+       80
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 14,
+       "why": "That is the number of tonnes. Divide by the 80 tonnes that flow in."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Part of the nitrogen leaves both bays without any harvest. Name the process that turns nitrate into nitrogen gas, and the condition it needs.",
+   "rubric": [
+    {
+     "point": "Denitrification.",
+     "accept": [
+      "denitrifying bacteria"
+     ]
+    },
+    {
+     "point": "Little or no oxygen.",
+     "accept": [
+      "it happens without oxygen, for example in the mud"
+     ]
+    }
+   ],
+   "sample": "The process is denitrification. Bacteria do it where there is little or no oxygen, for example in the mud. They use nitrate as the final electron acceptor."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A company says that mussel ropes make it unnecessary to use less fertilizer on the farms. Use the table to answer.",
+   "rubric": [
+    {
+     "point": "No: 66 of the 80 tonnes stay in bay 1 or flow on, so most of the load is not removed.",
+     "accept": [
+      "only 17.5% is removed",
+      "the cause is still there"
+     ]
+    }
+   ],
+   "sample": "The table does not support this. The harvest removes 14 of 80 tonnes, so 66 tonnes are left. The ropes help, but the cause is the nitrogen from the farms."
+  }
+ ]
+}
