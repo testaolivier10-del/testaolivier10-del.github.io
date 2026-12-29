@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "echinoderms-first-chordates-s1": {
+   "kind": "visual",
+   "title": "Who is closest to the trout?",
+   "text": "The tree follows DNA data from many genes. An acorn worm lives in a burrow on the seafloor. It has slits in its throat but no notochord.",
+   "invented": true,
+   "figure": "echinoderms-first-chordates-tree"
+  },
+  "echinoderms-first-chordates-s2": {
+   "kind": "quantitative",
+   "title": "Before and after",
+   "text": "A biologist checks for four traits in a tunicate larva, in the adult it turns into, and in an adult lancelet.",
+   "invented": true,
+   "table": {
+    "caption": "Chordate traits (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Tunicate larva",
+     "Tunicate adult",
+     "Lancelet adult"
+    ],
+    "rows": [
+     [
+      "Notochord",
+      "yes",
+      "no",
+      "yes"
+     ],
+     [
+      "Hollow nerve cord on the back",
+      "yes",
+      "no (small nerve center)",
+      "yes"
+     ],
+     [
+      "Slits in the throat",
+      "yes",
+      "yes, very many",
+      "yes"
+     ],
+     [
+      "Tail past the anus",
+      "yes",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "echinoderms-first-chordates-s3": {
+   "kind": "quantitative",
+   "title": "A sea star opens a clam",
+   "text": "A sea star pulls on both halves of a clam with a steady 18 N. Each tube foot that is stuck on pulls with 0.15 N. The clam holds its shell shut with a muscle that tires.",
+   "invented": true,
+   "table": {
+    "caption": "A clam gets tired (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "Force the clam can hold (N)"
+    ],
+    "rows": [
+     [
+      "0",
+      "40"
+     ],
+     [
+      "1",
+      "30"
+     ],
+     [
+      "2",
+      "22"
+     ],
+     [
+      "3",
+      "15"
+     ],
+     [
+      "4",
+      "10"
+     ]
+    ]
+   }
+  },
+  "echinoderms-first-chordates-s4": {
+   "kind": "quantitative",
+   "title": "Growing a new arm",
+   "text": "Sea stars lose arms to crabs. A lab follows pieces of one species for eight months. The central disc is the middle of the body.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces of a sea star (invented data for practice)",
+    "cols": [
+     "Piece",
+     "Alive after 8 months",
+     "New arm length after 2, 4 and 8 months (mm)"
+    ],
+    "rows": [
+     [
+      "Disc with four arms",
+      "19 of 20",
+      "8, 16, 32"
+     ],
+     [
+      "One arm with a piece of the disc",
+      "13 of 20",
+      "4, 8, 16"
+     ],
+     [
+      "One arm without disc",
+      "0 of 20",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-echinoderms-first-chordates-1",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which animal in the tree is the closest relative of the trout?",
+   "stimulus": "echinoderms-first-chordates-s1",
+   "options": [
+    "The lancelet, since it is shaped like a fish",
+    "The tunicate",
+    "The sea star",
+    "The acorn worm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sac on a rock is a closer cousin of a trout than the small swimmer that looks like one.",
+    "options": [
+     "They meet at C, further back than D. Shape can mislead.",
+     "Right: their lines meet at D, the most recent point.",
+     "They meet at B, the root.",
+     "They meet at B as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-2",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lancelet, tunicate larva and trout embryo have a notochord. Sea star and acorn worm have none. Where did it most likely arise?",
+   "stimulus": "echinoderms-first-chordates-s1",
+   "options": [
+    "On the line to the trout",
+    "Before the root B",
+    "Between B and C",
+    "Between C and D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One gain on the branch to C explains it all.",
+    "options": [
+     "Then lancelet and tunicate would not have one.",
+     "Then sea stars and acorn worms would have had to lose it. That takes more steps.",
+     "Right: all groups that come from C have it, and the others do not.",
+     "The lancelet splits off at C and has one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-3",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Acorn worms, lancelets, tunicates and trout embryos have slits in the throat. Early fossil relatives of sea stars seem to have had them too. What fits best?",
+   "stimulus": "echinoderms-first-chordates-s1",
+   "options": [
+    "The ancestor at B had slits",
+    "Slits arose with the notochord",
+    "Slits arose four separate times",
+    "Acorn worms are chordates"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So slits are older than chordates. They were for feeding long before gills.",
+    "options": [
+     "Right: one origin, and a loss in the line to living sea stars.",
+     "Acorn worms have slits and no notochord.",
+     "Possible, but it needs many more changes.",
+     "The slits do not make them chordates, since the notochord is missing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-4",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which animal in the tree is the closest relative of the acorn worm?",
+   "stimulus": "echinoderms-first-chordates-s1",
+   "options": [
+    "The lancelet, which also has slits",
+    "The tunicate, which also filters water",
+    "The sea star",
+    "Each of the others, to the same degree"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Echinoderms and acorn worms are sister groups, however different they look.",
+    "options": [
+     "Slits are older than the split at B, so they do not decide.",
+     "They meet at B, the root.",
+     "Right: the two meet at A and share it with nobody else.",
+     "The sea star shares a more recent branch point with it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-5",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a long time the adult tunicate was taken for a relative of clams. What placed it among the chordates?",
+   "stimulus": "echinoderms-first-chordates-s2",
+   "options": [
+    "Its two openings for water",
+    "Its life on the seafloor",
+    "Its outer covering",
+    "Its larva has all four traits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A trait counts if it appears at any stage of life.",
+    "options": [
+     "Clams have two openings as well.",
+     "Animals of many phyla live there.",
+     "It contains cellulose, which no other animal makes. That does not point to chordates.",
+     "Right: the traits show for a short time in its life."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-6",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why may an adult tunicate do well without a notochord and a tail?",
+   "stimulus": "echinoderms-first-chordates-s2",
+   "options": [
+    "It has replaced them with a backbone",
+    "It no longer swims",
+    "It was born without them",
+    "It uses its slits to swim"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Parts that no longer pay for themselves tend to be lost.",
+    "options": [
+     "It has no backbone.",
+     "Right: both serve for swimming, and the adult sits and filters.",
+     "The larva has both.",
+     "The slits filter food."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-7",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tunicate 6 cm long pumps 1.5 mL of water per second. How many liters is that in a day?",
+   "stimulus": "echinoderms-first-chordates-s2",
+   "why": {
+    "correct": "A day has 86,400 seconds: $1.5 \\times 86{,}400 = 129{,}600$ mL, or about 130 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        86400
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 129600,
+      "why": "That is in mL. Divide by 1,000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          3600
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is for one hour. Multiply by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-8",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many tube feet must be stuck on at any moment?",
+   "stimulus": "echinoderms-first-chordates-s3",
+   "why": {
+    "correct": "$\\frac{18}{0.15} = 120$ tube feet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        18,
+        0.15
+       ]
+      },
+      "why": "You multiplied. Ask how many times 0.15 N fits into 18 N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-9",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When does the shell open?",
+   "stimulus": "echinoderms-first-chordates-s3",
+   "options": [
+    "At once",
+    "Between 1 and 2 hours",
+    "Between 2 and 3 hours",
+    "After 4 hours"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the pull with the falling limit.",
+    "options": [
+     "At the start the clam can hold 40 N, more than the 18 N of the sea star.",
+     "It can still hold 22 N after 2 hours.",
+     "Right: the limit falls from 22 to 15 N and passes 18 N on the way.",
+     "By then it holds just 10 N. It opened earlier."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-10",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can the sea star pull for hours when a single muscle tires?",
+   "stimulus": "echinoderms-first-chordates-s3",
+   "options": [
+    "Its tube feet take turns",
+    "Its arms lock like a wrench",
+    "It drinks the fluid of the clam",
+    "It glues itself on for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A small gap is enough. The sea star then pushes its stomach out of its mouth and into the shell, and digests the clam in place.",
+    "options": [
+     "Right: it has hundreds, so some rest while others hold.",
+     "The skeleton consists of small plates that move against each other.",
+     "That comes after the shell opens.",
+     "Tube feet stick and let go again within seconds to minutes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-11",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a piece need in this species to become a whole animal?",
+   "stimulus": "echinoderms-first-chordates-s4",
+   "options": [
+    "At least four arms",
+    "Some of the central disc",
+    "Its mouth and stomach alone",
+    "Nothing but a living arm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This differs between species. A few can regrow from an arm alone.",
+    "options": [
+     "One arm with some disc did it in 13 of 20 cases.",
+     "Right: with disc 19 and 13 of 20 lived, and without it none.",
+     "Pieces of disc with one arm lack parts of these and still grew.",
+     "Arms without disc all died."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-12",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A full arm of this animal is 60 mm long. How many months does a disc with four arms need to replace a lost one, at a steady rate?",
+   "stimulus": "echinoderms-first-chordates-s4",
+   "why": {
+    "correct": "It grows $\\frac{32}{8} = 4$ mm per month: $\\frac{60}{4} = 15$ months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        32,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "months",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        8
+       ]
+      },
+      "why": "You divided by the length after two months. Find mm per month first: 8/2 = 4."
+     },
+     {
+      "value": 30,
+      "why": "That is for the piece with one arm, 2 mm per month."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-13",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oyster farmers once chopped up sea stars and threw the pieces back into the sea. Why was this a poor idea?",
+   "stimulus": "echinoderms-first-chordates-s4",
+   "options": [
+    "The pieces poisoned the oysters",
+    "Dead sea stars attract more crabs",
+    "The pieces grew into one giant sea star",
+    "Pieces with some disc grew into new sea stars"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Know your animal before you fight it.",
+    "options": [
+     "The table and the text give no hint of a poison.",
+     "Crabs eat sea stars, which would help the farmer.",
+     "Pieces do not join.",
+     "Right: one animal could become two or more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-14",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You see a cross section of an unknown animal. A solid nerve cord lies below the gut, on the belly side. Which animal could it be?",
+   "options": [
+    "A lancelet",
+    "The larva of a tunicate",
+    "A trout",
+    "An earthworm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Position and hollowness of the nerve cord separate chordates from most other animals with a front end.",
+    "options": [
+     "Its nerve cord is hollow and lies above the notochord.",
+     "It is a chordate, so its nerve cord is hollow and on the back side.",
+     "Its spinal cord lies above the gut.",
+     "Right: annelids and arthropods have the cord on the belly side."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-15",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Trace the four chordate traits to what they become in an adult person.",
+   "why": {
+    "correct": "The pharyngeal pouches turn into parts of the ear, jaw and throat."
+   },
+   "specific": {
+    "frame": "The hollow nerve cord becomes ___. The notochord is mostly replaced by ___. The tail is reduced to ___.",
+    "slots": {
+     "a": {
+      "label": "Nerve cord",
+      "options": [
+       "brain and spinal cord",
+       "the backbone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The backbone surrounds the spinal cord. It is made of bone, not of nerve tissue."
+      }
+     },
+     "b": {
+      "label": "Notochord",
+      "options": [
+       "the backbone",
+       "the ribs",
+       "the spinal cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ribs are attached to the backbone.",
+       "2": "That comes from the nerve cord."
+      }
+     },
+     "c": {
+      "label": "Tail",
+      "options": [
+       "the tailbone",
+       "the hip bones",
+       "nothing at all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hips carry the legs.",
+       "2": "A few small bones are left."
+      }
+     }
+    },
+    "model": "The nerve cord becomes brain and spinal cord. The notochord is mostly replaced by the backbone. The tail is reduced to the tailbone."
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-16",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do adult echinoderms have that no other animals have?",
+   "options": [
+    "A coelom",
+    "A mouth that forms second",
+    "Water canals with tube feet",
+    "A larva with bilateral symmetry"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Their skeleton of small limestone plates under the skin is another mark.",
+    "options": [
+     "Many animals have one, mollusks and chordates among them.",
+     "That holds for all deuterostomes.",
+     "Right: the water vascular system is their mark.",
+     "Many animals have bilateral larvae."
+    ]
+   }
+  },
+  {
+   "id": "gbi-echinoderms-first-chordates-17",
+   "unit": "invertebrates",
+   "topic": "echinoderms-first-chordates",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about people as chordates are right? Select all that apply.",
+   "options": [
+    "As embryos, we have a tail that goes past the anus",
+    "Our notochord turns into the spinal cord",
+    "We breathe with pharyngeal slits before birth",
+    "Our nerve cord lies on the back side of the gut"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "You had all of the chordate traits, at least in outline, when you were a few weeks old.",
+    "options": [
+     "Right: later it is reduced to the tailbone.",
+     "Not right: the hollow nerve cord does. Remains of the notochord sit in the discs between the backbones.",
+     "Not right: we have pouches in that place, and they become parts of ear, jaw and throat.",
+     "Right: in an earthworm it lies on the belly side."
+    ]
+   }
+  }
+ ]
+}
