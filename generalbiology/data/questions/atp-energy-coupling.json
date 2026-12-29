@@ -41,17 +41,17 @@
     ],
     "rows": [
      [
-      "X + Y + joining enzyme",
+      "X + Y + joining protein",
       "0",
       "(no ATP added)"
      ],
      [
-      "X + Y + ATP + joining enzyme",
+      "X + Y + ATP + joining protein",
       "40",
       "On X at first, then free in the water"
      ],
      [
-      "X + Y + ATP + an enzyme that just splits ATP",
+      "X + Y + ATP + a protein that just splits ATP",
       "0",
       "Free in the water. The tube gets warmer"
      ]
@@ -61,7 +61,7 @@
   "atp-energy-coupling-s3": {
    "kind": "quantitative",
    "title": "Is the kitchen counter clean?",
-   "text": "Fireflies make light with an enzyme that uses ATP. Food inspectors use the same enzyme. They wipe a counter, add the enzyme, and measure the light. All living cells contain ATP.",
+   "text": "Fireflies make light with a protein that uses ATP. Food inspectors use the same protein. They wipe a counter, add the protein, and measure the light. All living cells contain ATP.",
    "invented": true,
    "table": {
     "caption": "Light from known amounts of ATP (invented data for practice)",
@@ -292,7 +292,7 @@
    "q": "The third tube splits as much ATP as the second, yet it makes no XY. Why?",
    "stimulus": "atp-energy-coupling-s2",
    "options": [
-    "The enzyme there used up the X before Y could react with it",
+    "The protein there used up the X before Y could react with it",
     "The free phosphate in the water blocks the reaction of X with Y",
     "The reaction in that tube releases less free energy per ATP",
     "The two reactions are not coupled, so the energy leaves as heat"
@@ -301,7 +301,7 @@
    "why": {
     "correct": "Coupling needs a link between the reactions. Here the link is the phosphate that is passed to X.",
     "options": [
-     "That enzyme just splits ATP. Nothing in the data shows a loss of X.",
+     "That protein just splits ATP. Nothing in the data shows a loss of X.",
      "The second tube also ends with free phosphate and makes XY.",
      "The same reaction with the same ATP releases the same amount.",
      "Right: energy released next to a reaction does not drive it. They need a shared step."
@@ -316,7 +316,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A fourth tube has X, Y, ATP and the joining enzyme, but X has been changed so that it cannot hold a phosphate. What do you predict?",
+   "q": "A fourth tube has X, Y, ATP and the joining protein, but X has been changed so that it cannot hold a phosphate. What do you predict?",
    "stimulus": "atp-energy-coupling-s2",
    "options": [
     "About 40 units of XY, since ATP is there to be split",
@@ -689,6 +689,32 @@
      }
     },
     "model": "When ATP reacts with water it becomes ADP and a phosphate. Rebuilding ATP is endergonic, so it needs energy from breaking down food."
+   }
+  },
+  {
+   "id": "gbi-atp-energy-coupling-17",
+   "unit": "energy-enzymes",
+   "topic": "atp-energy-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A poison lets a cell go on using ATP but stops it from rebuilding any. Which change comes first?",
+   "options": [
+    "Oxygen can no longer cross the membrane, since it needs ATP to enter",
+    "Na<sup>+</sup> starts to build up in the cell, since its pumps run short",
+    "The fat in the cell is used up, since it takes the place of ATP",
+    "The cell swells with ATP, since it has no way to get rid of it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The jobs that need ATP all the time fail first.",
+    "options": [
+     "Oxygen crosses by simple diffusion, with no ATP.",
+     "Right: pumps need a steady supply, and the store lasts for a minute or two at most.",
+     "Fat can help just by rebuilding ATP, and the poison stops that.",
+     "ATP falls. The cell goes on spending it."
+    ]
    }
   }
  ]
