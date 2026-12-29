@@ -1,0 +1,58 @@
+<p>In 1963 Robert Paine picked a stretch of rocky shore on the coast of Washington State and removed every ochre sea star he could reach. He kept coming back to do it again. The sea stars eat mussels. Without them, the mussels spread down the rock and crowded out barnacles, snails and algae. Where 15 species of larger animals and algae had lived, 8 were left. The sea stars had made up only a small part of the life there.</p>
+<p>To understand such results we need a way to describe a community: how many species it has, who eats whom, and which of them hold the rest together.</p>
+
+<h2>Species diversity</h2>
+<p>Look at the two meadows. Each has four kinds of flowers.</p>
+<figure id="fig-even" data-fig="food-webs-keystone-species-evenness"><figcaption>Both meadows have a richness of 4. A walk through meadow 1 feels more varied.</figcaption></figure>
+<p><b>Species diversity</b> has two parts:</p>
+<ul>
+<li><b>Species richness</b> is the number of species.</li>
+<li><b>Relative abundance</b> is the share of each species. When the shares are alike, evenness is high.</li>
+</ul>
+<p>The <b>Shannon diversity index</b> joins the two parts in one number:</p>
+<p>$$H = -(p_1 \ln p_1 + p_2 \ln p_2 + p_3 \ln p_3 + \ldots)$$</p>
+<p>Each <i>p</i> is the share of one species, and ln is the natural log. Some classes use another index, named after Simpson: $D = 1 - (p_1^2 + p_2^2 + \ldots)$. For both, a higher number means more diversity.</p>
+<div class="worked">
+<p><b>Worked problem: Shannon index.</b> A net in a stream catches 10 mayflies, 6 caddisflies and 4 stoneflies. What is <i>H</i>?</p>
+<p><b>1. Shares.</b> There are 20 insects: $p = 0.5,\ 0.3,\ 0.2$.</p>
+<p><b>2. Each term.</b> $0.5 \ln 0.5 = -0.347$, $0.3 \ln 0.3 = -0.361$, $0.2 \ln 0.2 = -0.322$.</p>
+<p><b>3. Add and change the sign.</b> $H = 0.347 + 0.361 + 0.322 = 1.03$.</p>
+<p><b>4. Check.</b> Three species can reach at most $\ln 3 = 1.10$. So this stream is fairly even.</p>
+</div>
+
+<h2>Food chains and food webs</h2>
+<p>A food chain is one path of food: grass → grasshopper → lizard → hawk. The arrows point to the eater. Each step is a <b>trophic level</b>:</p>
+<table class="compare">
+<thead><tr><th>Trophic level</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Producer</th><td>makes its own food</td><td>grass, algae</td></tr>
+<tr><th>Primary consumer</th><td>eats producers</td><td>grasshopper</td></tr>
+<tr><th>Secondary consumer</th><td>eats primary consumers</td><td>lizard</td></tr>
+<tr><th>Tertiary consumer</th><td>eats secondary consumers</td><td>hawk</td></tr>
+</tbody>
+</table>
+<p>Real animals eat more than one thing. A food web shows all the links together, and one species can stand at two levels. A bear eats berries, salmon and deer. Decomposers feed on the dead of every level.</p>
+<p>Most chains have only four or five levels. The next chapter shows why: much of the energy is lost at each step.</p>
+
+<h2>Species with a large effect</h2>
+<p>Some species matter because there is so much of them. A <b>dominant species</b> has the largest share of the mass. A <b>foundation species</b> forms the frame in which others live, as kelp or reef coral does. Books draw the line between the two words in different ways. An <b>ecosystem engineer</b> changes the place itself: beavers turn a stream into a pond.</p>
+<p>A <b>keystone species</b> is different. It has little mass and still a large effect. Often it is a predator that eats the best competitor.</p>
+<figure id="fig-impact" data-fig="food-webs-keystone-species-impact"><figcaption>Keystone species lie far above the dashed line: more effect than their mass would suggest.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: richness lost.</b> Use Paine’s numbers. What percent of the species disappeared, and what does the control plot need to look like?</p>
+<p><b>1. Lost.</b> $15 - 8 = 7$ species.</p>
+<p><b>2. Percent.</b> $\frac{7}{15} = 0.47$, or 47%.</p>
+<p><b>3. Control.</b> A stretch of the same shore where the sea stars stay. It kept about 15 species. So the loss was not caused by weather or by a bad year.</p>
+</div>
+
+<h2>Effects that run down the web</h2>
+<p>Sea otters eat sea urchins, and urchins eat kelp. In the 1700s and 1800s hunters killed most otters of the North Pacific for their fur. Where otters were gone, urchins multiplied and ate the kelp forests down to bare rock. Where otters came back, the kelp did too. Such a chain of effects from the top to the producers is a <b>trophic cascade</b>. The levels change in turn: otters up, urchins down, kelp up.</p>
+<p>This is top-down control. In bottom-up control the producers set the numbers. More nutrients mean more plants, then more herbivores, then more predators. Most communities have some of both.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Arrows the wrong way.</b> They follow the food, so they point to the eater.</li>
+<li><b>Diversity = number of species.</b> Evenness counts too.</li>
+<li><b>Forgetting the minus sign in <i>H</i>.</b> Logs of shares are negative, and <i>H</i> is never below zero.</li>
+<li><b>Calling every important species a keystone.</b> Ask how much of it there is.</li>
+</ul>

@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "food-webs-keystone-species-s1": {
+   "kind": "quantitative",
+   "title": "Frogs calling at two ponds",
+   "text": "Volunteers record frog calls at two ponds and count 50 males at each. Both ponds have the same four species.",
+   "invented": true,
+   "table": {
+    "caption": "Calling males (invented data for practice)",
+    "cols": [
+     "Species",
+     "Pond 1",
+     "Pond 2"
+    ],
+    "rows": [
+     [
+      "green frog",
+      "14",
+      "44"
+     ],
+     [
+      "tree frog",
+      "13",
+      "3"
+     ],
+     [
+      "peeper",
+      "12",
+      "2"
+     ],
+     [
+      "bullfrog",
+      "11",
+      "1"
+     ]
+    ]
+   }
+  },
+  "food-webs-keystone-species-s2": {
+   "kind": "visual",
+   "title": "A bay in winter",
+   "text": "The figure shows some of the feeding links in a cold bay.",
+   "invented": true,
+   "figure": "food-webs-keystone-species-bay-web"
+  },
+  "food-webs-keystone-species-s3": {
+   "kind": "quantitative",
+   "title": "Two sides of a long fence",
+   "text": "In Australia a fence thousands of kilometers long keeps dingoes, wild dogs, out of sheep country. Counts are made on both sides, in the same kind of land.",
+   "invented": true,
+   "table": {
+    "caption": "Both sides of the fence (invented data for practice)",
+    "cols": [
+     "",
+     "With dingoes",
+     "Without dingoes"
+    ],
+    "rows": [
+     [
+      "Red kangaroos per km²",
+      "0.9",
+      "14.4"
+     ],
+     [
+      "Foxes per km²",
+      "0.2",
+      "0.9"
+     ],
+     [
+      "Small native mammals per 100 traps",
+      "6.0",
+      "1.5"
+     ],
+     [
+      "Ground covered by grass (%)",
+      "33",
+      "12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-food-webs-keystone-species-1",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the relative abundance of the green frog at pond 2, in percent?",
+   "stimulus": "food-webs-keystone-species-s1",
+   "why": {
+    "correct": "$\\frac{44}{50} = 0.88$, or 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      44,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the green frog at pond 1."
+     },
+     {
+      "value": 44,
+      "why": "That is the count. Divide by the 50 frogs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-2",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Calculate the Shannon index of pond 2, <i>H</i> = −Σ <i>p</i> ln <i>p</i>.",
+   "stimulus": "food-webs-keystone-species-s1",
+   "why": {
+    "correct": "The shares are 0.88, 0.06, 0.04 and 0.02. $H = -(0.88 \\ln 0.88 + 0.06 \\ln 0.06 + 0.04 \\ln 0.04 + 0.02 \\ln 0.02)$ $= 0.112 + 0.169 + 0.129 + 0.078 = 0.49$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "shannon",
+     "args": [
+      [
+       44,
+       3,
+       2,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "shannon",
+         "args": [
+          [
+           44,
+           3,
+           2,
+           1
+          ]
+         ]
+        },
+        2.302585
+       ]
+      },
+      "why": "You used log base 10. Here ln is the natural log."
+     },
+     {
+      "from": {
+       "fn": "shannon",
+       "args": [
+        [
+         14,
+         13,
+         12,
+         11
+        ]
+       ]
+      },
+      "why": "That is the index of pond 1, which is far more even."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-3",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The index of pond 1 is 1.38. What does the difference between the ponds come from?",
+   "stimulus": "food-webs-keystone-species-s1",
+   "options": [
+    "Species richness, since pond 1 has more species",
+    "Evenness, since pond 2 is mostly one species",
+    "Sample size, since more frogs were counted at pond 1",
+    "Body size, since bullfrogs are the largest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For four species the index is highest when each has 25%: $\\ln 4 = 1.39$. Pond 1 is almost there.",
+    "options": [
+     "Each pond has four species.",
+     "Right: the richness is the same, but 88% of the frogs at pond 2 are green frogs.",
+     "Fifty frogs were counted at each pond.",
+     "Size plays no part in this index."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-4",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which species is a primary consumer and nothing else?",
+   "stimulus": "food-webs-keystone-species-s2",
+   "options": [
+    "snail",
+    "eider",
+    "algae",
+    "crab"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Primary consumers eat producers.",
+    "options": [
+     "Right: it feeds on eelgrass and algae, which are both producers.",
+     "It eats mussels, so it is a secondary consumer.",
+     "They are producers.",
+     "It eats snails and mussels, which are primary consumers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-5",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many trophic levels are there in the chain that ends algae → mussel → eider → eagle?",
+   "stimulus": "food-webs-keystone-species-s2",
+   "why": {
+    "correct": "Producer, primary, secondary and tertiary consumer: 4 levels. There are 3 arrows between them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You counted the arrows. Count the species, producer included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-6",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The eagle feeds on goose and on eider. At which trophic level is it?",
+   "stimulus": "food-webs-keystone-species-s2",
+   "options": [
+    "It is a producer, since it is at the top",
+    "It is a primary consumer, since the goose eats eelgrass",
+    "It is a tertiary consumer, since it is a top predator and nothing eats it",
+    "It is at two levels: secondary and tertiary consumer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a web, one species can feed at more than one level.",
+    "options": [
+     "Producers make food. They are at the base.",
+     "The goose is the primary consumer. The eagle eats the goose.",
+     "That is true for the path through the eider, but not for the goose.",
+     "Right: secondary through the goose, tertiary through the eider."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-7",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An illness kills most of the otters. Which chain of effects is most likely?",
+   "stimulus": "food-webs-keystone-species-s2",
+   "options": [
+    "More crabs, more mussels, less algae",
+    "Fewer crabs, more mussels, less algae",
+    "More crabs, fewer mussels, more algae",
+    "Fewer crabs, fewer mussels, more algae"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a trophic cascade: a change at the top reaches the producers.",
+    "options": [
+     "More crabs eat more mussels, not fewer.",
+     "Without otters there are more crabs.",
+     "Right: each step down the web changes in the opposite direction.",
+     "Otters eat crabs. Fewer otters means more crabs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-8",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many kangaroos are there on the side without dingoes?",
+   "stimulus": "food-webs-keystone-species-s3",
+   "why": {
+    "correct": "$\\frac{14.4}{0.9} = 16$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14.4,
+      0.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 13.5,
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-9",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which path explains why there is less grass without dingoes?",
+   "stimulus": "food-webs-keystone-species-s3",
+   "options": [
+    "Dingoes eat grass seeds and spread them",
+    "Dingoes eat kangaroos, and kangaroos eat grass",
+    "Foxes eat grass, and dingoes eat foxes",
+    "Small mammals eat grass, and there are more of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fewer predators, more grazers, less grass: a trophic cascade with three levels.",
+    "options": [
+     "They eat meat.",
+     "Right: without the predator the grazers multiply and eat the grass down.",
+     "Foxes eat small animals.",
+     "There are fewer of them without dingoes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-10",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dingoes hunt small mammals too. Why might these still do better on the side with dingoes?",
+   "stimulus": "food-webs-keystone-species-s3",
+   "options": [
+    "Dingoes teach the small mammals to hide",
+    "Kangaroos drive small mammals off the grass",
+    "There are fewer small mammals to share the grass",
+    "Dingoes keep foxes rare"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A large predator can protect small prey by holding down a middle-sized predator.",
+    "options": [
+     "Then more would hide, but the traps would not catch four times as many.",
+     "Kangaroos do not hunt or chase them.",
+     "The table shows more of them.",
+     "Right: there are more than four times as many foxes without dingoes. Taller grass to hide in may help as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-11",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a species a keystone species?",
+   "options": [
+    "It has the largest mass in its community",
+    "It stands at the top of the food web",
+    "Its effect is large for its small numbers",
+    "It is found in no other place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The name comes from the one stone at the top of an arch. It is small, but the arch falls without it.",
+    "options": [
+     "That is a dominant species.",
+     "Many keystone species do, but some eat plants or are plants.",
+     "Right: take it away and the community changes far more than its mass would suggest.",
+     "That is a different idea, about where a species lives."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-12",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ecologists clear one species at a time from plots of a shore with 20 species. Without the mussel, which makes up 60% of the mass, 9 species are left. Without a snail, 0.5% of the mass, 8 are left. Without a crab, 1%, 19 are left. Which is a keystone species?",
+   "options": [
+    "The mussel, since 11 species vanish without it",
+    "The snail",
+    "The crab, since it is rare",
+    "Both the mussel and the snail, since both have a large effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the effect with the mass. You can see it only when the species is gone.",
+    "options": [
+     "Its effect is large, but so is its mass. It is a dominant or foundation species.",
+     "Right: with 0.5% of the mass, it holds 12 species in the community.",
+     "Rare is not enough. The community hardly changes without it.",
+     "For a keystone species the effect is out of proportion to its mass."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-13",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A light trap holds 8 moths of one species and 2 of another. Some classes use Simpson’s index, $D = 1 - (p_1^2 + p_2^2)$. Write the setup with numbers. Then give <i>D</i>.",
+   "why": {
+    "correct": "The shares are 0.8 and 0.2. $D = 1 - (0.64 + 0.04) = 0.32$. This is the chance that two moths picked at random, with the first put back, are of different species."
+   },
+   "setup": {
+    "answer": "1 - (0.8^2 + 0.2^2)",
+    "mistakes": [
+     {
+      "expr": "0.8^2 + 0.2^2",
+      "why": "This is the chance that the two are of the same species. Subtract it from 1."
+     },
+     {
+      "expr": "1 - (8^2 + 2^2)",
+      "why": "Use the shares, 0.8 and 0.2, not the counts."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "simpsonIndex",
+      "args": [
+       [
+        8,
+        2
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-14",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heat kills most of the coral on a reef. The reef keeps its shape for a few years and then crumbles. Why do fish that never eat coral disappear as well?",
+   "options": [
+    "Their food chain began with the coral",
+    "The heat was too much for the fish in the first week",
+    "The coral was a predator that held down their rivals",
+    "They lose the holes and walls in which they hide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When a foundation species goes, the frame of the community goes with it.",
+    "options": [
+     "Most of these fish depend on algae and plankton at the base.",
+     "They were still there while the reef kept its shape.",
+     "Corals catch tiny animals. They do not hunt fish.",
+     "Right: coral is a foundation species. It builds the place where the others live."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-15",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the dry pine woods of Florida the gopher tortoise digs burrows many meters long. Frogs, snakes, mice and insects of more than 300 species use them, also when fire passes over. What is the tortoise?",
+   "options": [
+    "An ecosystem engineer",
+    "A producer",
+    "A top predator",
+    "A parasite"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many people also call it a keystone species, since few tortoises serve so many others. The terms can overlap.",
+    "options": [
+     "Right: it changes the place itself, and others live in what it makes.",
+     "It eats grass. It does not make its own food.",
+     "It eats plants.",
+     "It does not feed on the animals in its burrow."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-16",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would raise the species diversity of a community? Select all that apply.",
+   "options": [
+    "A new species of bee joins, and all others stay",
+    "The most common species becomes still more common",
+    "The shares of the species become more alike",
+    "Each species doubles in number"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Diversity depends on richness and on evenness, not on the total number of individuals.",
+    "options": [
+     "Right: the richness rises.",
+     "Not right: the evenness falls.",
+     "Right: the evenness rises.",
+     "Not right: the number of species and the shares stay the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-food-webs-keystone-species-17",
+   "unit": "community-ecology",
+   "topic": "food-webs-keystone-species",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In lake 1, more fertilizer led to more algae, more water fleas and more fish. In lake 2, adding a large predatory fish led to fewer small fish, more water fleas and fewer algae. Name the kind of control.",
+   "why": {
+    "correct": "Bottom-up: all levels tend to rise together. Top-down: the levels go up and down in turn."
+   },
+   "specific": {
+    "frame": "In lake 1 the change began at the ___ of the web, so this is ___ control. In lake 2 the change began at the ___.",
+    "slots": {
+     "a": {
+      "label": "Start in lake 1",
+      "options": [
+       "base",
+       "top"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fertilizer feeds the producers."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "bottom-up",
+       "top-down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Top-down control starts with predators, as in lake 2."
+      }
+     },
+     "c": {
+      "label": "Start in lake 2",
+      "options": [
+       "top",
+       "base",
+       "middle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A predator was added.",
+       "2": "The predatory fish eats the small fish, so it stands above them."
+      }
+     }
+    },
+    "model": "In lake 1 the change began at the base of the web, so this is bottom-up control. In lake 2 the change began at the top."
+   }
+  }
+ ]
+}
