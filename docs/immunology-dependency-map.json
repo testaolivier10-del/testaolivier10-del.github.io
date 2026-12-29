@@ -3503,6 +3503,76 @@
    "dependsOn": [
     "hla-polymorphism"
    ]
+  },
+  {
+   "id": "antigen-processing",
+   "term": "antigen processing",
+   "aliases": [],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": [
+    "peptide-mhc-complex"
+   ]
+  },
+  {
+   "id": "antigen-presentation",
+   "term": "antigen presentation",
+   "aliases": [],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": [
+    "antigen-processing"
+   ]
+  },
+  {
+   "id": "proteasome",
+   "term": "proteasome",
+   "aliases": [],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": []
+  },
+  {
+   "id": "immunoproteasome",
+   "term": "immunoproteasome",
+   "aliases": [],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": [
+    "proteasome"
+   ]
+  },
+  {
+   "id": "tap-transporter",
+   "term": "TAP",
+   "aliases": [
+    "transporter associated with antigen processing",
+    "TAP1",
+    "TAP2"
+   ],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": [
+    "proteasome"
+   ]
+  },
+  {
+   "id": "peptide-loading-complex",
+   "term": "peptide-loading complex",
+   "aliases": [
+    "tapasin"
+   ],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": [
+    "tap-transporter",
+    "mhc-class-i"
+   ]
+  },
+  {
+   "id": "erap-trimming",
+   "term": "ERAP",
+   "aliases": [
+    "ERAP1"
+   ],
+   "taughtIn": "class-i-presentation",
+   "dependsOn": [
+    "tap-transporter"
+   ]
   }
  ],
  "circularDependencies": []
