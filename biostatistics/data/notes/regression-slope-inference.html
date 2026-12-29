@@ -1,0 +1,62 @@
+<p>In The least squares line, tadpoles in five tanks were 1.7 mm shorter for each gram of salt per liter. That is the line for five tanks. With five other tanks the line would come out a little different. Could it even come out flat?</p>
+
+<h2>Two lines: sample and population</h2>
+<p>Think of a <b>population regression line</b>, $\mu_y = \alpha + \beta x$. It gives the <i>mean</i> response at each <i>x</i>. (Many books write $\beta_0 + \beta_1 x$. The letters α and β have nothing to do with error rates here.) Your slope <i>b</i> is an estimate of β. Like every statistic it has a sampling distribution and a standard error.</p>
+<figure id="fig-samples" data-fig="regression-slope-samples"><figcaption>The small bars on the axis mark the values of <i>x</i> that were measured. Both panels have the same scatter around the line.</figcaption></figure>
+<p>Two steps lead to the <b>standard error of the slope</b>. First, measure how far the points lie from the line. This is the <b>residual standard deviation</b>:</p>
+<p>$$s = \sqrt{\frac{\sum (y - \hat{y})^2}{n - 2}}$$</p>
+<p>It has <i>n</i> − 2 degrees of freedom, because the line used up two estimates, <i>a</i> and <i>b</i>. Then divide by the spread of the <i>x</i> values:</p>
+<p>$$SE_b = \frac{s}{\sqrt{\sum (x - \bar{x})^2}}$$</p>
+<p>So a slope is known well if the scatter is small, if there are many units, and if the values of <i>x</i> are far apart. When you design an experiment, you choose the values of <i>x</i>. Choose a wide range.</p>
+
+<h2>Test and interval</h2>
+<p>If β = 0, the population line is flat, and <i>x</i> does not help to predict the mean of <i>y</i>. The <b>t-test for the slope</b> uses</p>
+<p>$$t = \frac{b - 0}{SE_b} \qquad df = n - 2$$</p>
+<p>and the confidence interval is $b \pm t^* SE_b$.</p>
+<div class="worked">
+<p><b>Worked problem: salt and tadpoles.</b> The line was length = 14.4 − 1.7 × salt. The squared residuals add up to 1.10, and $\sum (x - \bar{x})^2 = 10$. Test the slope at α = 0.05 and give a 95% interval.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: β = 0. <i>H</i><sub>A</sub>: β ≠ 0.</p>
+<p><b>2. Conditions.</b> One value per tank, salt given by lot. Five points are too few to check the rest well, so say that.</p>
+<p><b>3. Residual standard deviation.</b> $s = \sqrt{\frac{1.10}{3}} = 0.606$ mm.</p>
+<p><b>4. Standard error.</b> $SE_b = \frac{0.606}{\sqrt{10}} = 0.191$ mm per g/L.</p>
+<p><b>5. Statistic.</b> $t = \frac{-1.7}{0.191} = -8.9$ with 3 degrees of freedom, and p = 0.003. Reject.</p>
+<p><b>6. Interval.</b> $-1.7 \pm 3.182 \times 0.191$ gives −2.3 to −1.1.</p>
+<p><b>7. Conclusion.</b> Mean length falls as salt rises from 0 to 4 g/L, by about 1.1 to 2.3 mm for each gram per liter. Since lots decided which tank got how much, salt is a fair explanation.</p>
+</div>
+<p>This is the same test as the one for a correlation. For the same data, both give the same <i>t</i> and the same p. A flat line and ρ = 0 are one claim.</p>
+
+<h2>The conditions</h2>
+<p>The letters of the word LINE help you to remember them. They are about the population around the line, so you check them with the residuals, as the next topic shows.</p>
+<figure id="fig-conditions" data-fig="regression-slope-conditions"><figcaption>At each <i>x</i>, the responses form a normal curve around the line, always with the same width.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Condition</th><th>Meaning</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Linear</th><td>the mean of <i>y</i> follows a straight line</td><td>the slope describes a pattern that is not there</td></tr>
+<tr><th>Independent</th><td>one unit tells nothing about another one's residual</td><td>standard errors are wrong, often far too small</td></tr>
+<tr><th>Normal</th><td>residuals are roughly normal</td><td>a problem mainly in small samples or with outliers</td></tr>
+<tr><th>Equal spread</th><td>the scatter is the same for small and large <i>x</i></td><td>standard errors are off</td></tr>
+</tbody>
+</table>
+<p>Nothing is assumed about the shape of <i>x</i>. You may choose its values yourself.</p>
+
+<h2>Reading software output</h2>
+<div class="worked">
+<p><b>Worked problem: otters and pups.</b> For 28 female otters, a program relates pup mass (g) to mother's mass (kg).</p>
+<table class="compare">
+<thead><tr><th>Term</th><th>Estimate</th><th>Standard error</th><th>t</th><th>p</th></tr></thead>
+<tbody><tr><th>Intercept</th><td>78.0</td><td>6.1</td><td>12.8</td><td>&lt; 0.001</td></tr><tr><th>Mother's mass</th><td>2.40</td><td>0.75</td><td>3.20</td><td>0.004</td></tr></tbody>
+</table>
+<p><b>1. Find the slope row.</b> It carries the name of the explanatory variable. The intercept row is rarely of interest.</p>
+<p><b>2. Check <i>t</i>.</b> $\frac{2.40}{0.75} = 3.20$ with $28 - 2 = 26$ degrees of freedom.</p>
+<p><b>3. Interval.</b> $2.40 \pm 2.056 \times 0.75$ gives 0.86 to 3.94 g per kg.</p>
+<p><b>4. Say it.</b> Heavier mothers have heavier pups on average, by roughly 0.9 to 3.9 g for each kilogram. The mothers were observed, so food or age may lie behind both.</p>
+</div>
+<p>Many programs also print an <b>ANOVA table for regression</b>. It splits the total sum of squares into a part for the line (regression) and a part for the scatter (residual). F is the ratio of the two mean squares. With a single explanatory variable, F is exactly <i>t</i>², and p is the same. For the otters, F = 3.20² = 10.24 with 1 and 26 degrees of freedom.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by <i>s</i></b> in place of the standard error of the slope.</li>
+<li><b>Using <i>n</i> − 1.</b> A line costs two degrees of freedom.</li>
+<li><b>Reading the wrong row.</b> The p-value beside the intercept says nothing about <i>x</i>.</li>
+<li><b>"No relationship" after a large p.</b> Look at the interval. It may hold slopes that matter, and the form may be a curve.</li>
+</ul>

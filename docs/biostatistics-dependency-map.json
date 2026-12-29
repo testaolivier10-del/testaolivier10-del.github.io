@@ -7845,6 +7845,100 @@
    "dependsOn": [
     "interim-analysis"
    ]
+  },
+  {
+   "id": "systematic-review",
+   "term": "systematic review",
+   "aliases": [
+    "systematic reviews"
+   ],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "reproducible-research"
+   ]
+  },
+  {
+   "id": "meta-analysis",
+   "term": "meta-analysis",
+   "aliases": [
+    "meta-analyses",
+    "pooled estimate"
+   ],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "systematic-review",
+    "weighted-mean"
+   ]
+  },
+  {
+   "id": "forest-plot",
+   "term": "forest plot (in a meta-analysis)",
+   "aliases": [],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "meta-analysis",
+    "confidence-interval"
+   ]
+  },
+  {
+   "id": "inverse-variance-weight",
+   "term": "inverse variance weight",
+   "aliases": [
+    "inverse variance weights",
+    "inverse variance weighting"
+   ],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "weighted-mean",
+    "standard-error"
+   ]
+  },
+  {
+   "id": "common-effect-model",
+   "term": "common-effect meta-analysis",
+   "aliases": [
+    "common-effect model",
+    "fixed-effect meta-analysis"
+   ],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "inverse-variance-weight"
+   ]
+  },
+  {
+   "id": "random-effects-meta-analysis",
+   "term": "random-effects meta-analysis",
+   "aliases": [],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "common-effect-model",
+    "between-study-heterogeneity"
+   ]
+  },
+  {
+   "id": "between-study-heterogeneity",
+   "term": "heterogeneity between studies",
+   "aliases": [
+    "heterogeneity",
+    "heterogeneous",
+    "I²"
+   ],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "meta-analysis"
+   ]
+  },
+  {
+   "id": "funnel-plot",
+   "term": "funnel plot",
+   "aliases": [
+    "funnel plots"
+   ],
+   "taughtIn": "meta-analysis",
+   "dependsOn": [
+    "publication-bias",
+    "standard-error"
+   ]
   }
  ],
  "circularDependencies": []

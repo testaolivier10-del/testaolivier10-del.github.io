@@ -1,0 +1,71 @@
+{
+ "topic": "regression-slope-inference",
+ "hook": "Warm snails crawl faster: 0.10 mm/s more for each degree, in five snails. Take five other snails, and you get another line. Could the true line be flat?",
+ "prereq": [
+  {
+   "q": "What is a residual?",
+   "options": [
+    "Observed minus predicted value",
+    "Predicted value minus the mean",
+    "The distance along the line"
+   ],
+   "correct": 0,
+   "why": "It is the vertical gap between a point and the line.",
+   "review": "least-squares-line"
+  },
+  {
+   "q": "How do you make a 95% confidence interval for a mean?",
+   "options": [
+    "Estimate ± <i>t</i> multiplier × standard error",
+    "Estimate ± standard deviation",
+    "Estimate × standard error"
+   ],
+   "correct": 0,
+   "why": "The same recipe works for a slope.",
+   "review": "t-distribution-interval"
+  }
+ ],
+ "figure": {
+  "figure": "regression-slope-samples",
+  "caption": "With values of <i>x</i> far apart, the slope is pinned down much better."
+ },
+ "chain": [
+  {
+   "cause": "Another sample gives another line",
+   "effect": "the slope has a sampling distribution and a standard error"
+  },
+  {
+   "cause": "Scatter around the line makes the slope uncertain, spread in <i>x</i> makes it firm",
+   "effect": "$SE_b = \\frac{s}{\\sqrt{\\sum (x - \\bar{x})^2}}$"
+  },
+  {
+   "cause": "Divide the slope by its standard error",
+   "effect": "<i>t</i> with <i>n</i> − 2 degrees of freedom"
+  },
+  {
+   "cause": "Go a <i>t</i> multiplier of standard errors to both sides",
+   "effect": "an interval of plausible slopes"
+  }
+ ],
+ "ideas": [
+  "Null hypothesis: β = 0, a flat population line. $t = \\frac{b - 0}{SE_b}$, df = <i>n</i> − 2.",
+  "Interval: $b \\pm t^* SE_b$. Report it with units.",
+  "Conditions: Linear, Independent, Normal residuals, Equal spread (LINE).",
+  "In a regression ANOVA table with one <i>x</i>, F = <i>t</i>²."
+ ],
+ "misconception": {
+  "wrong": "A significant slope means a steep line and accurate predictions.",
+  "right": "It means that the population line is probably not flat. The slope can be tiny and the scatter around the line large."
+ },
+ "check": [
+  "bst-regression-slope-inference-2",
+  "bst-regression-slope-inference-3",
+  "bst-regression-slope-inference-5",
+  "bst-regression-slope-inference-6",
+  "bst-regression-slope-inference-7",
+  "bst-regression-slope-inference-8",
+  "bst-regression-slope-inference-11",
+  "bst-regression-slope-inference-16"
+ ],
+ "summary": "The sample slope estimates the slope of the population line. Its standard error is small when the points lie close to the line and the values of <i>x</i> are spread out. A <i>t</i> test asks if the population line could be flat, and an interval shows how steep it may be."
+}
