@@ -1,0 +1,208 @@
+{
+ "id": "frq-otters-in-a-restored-delta",
+ "type": "problem",
+ "points": 10,
+ "title": "Otters in a restored delta",
+ "units": [
+  "population-growth"
+ ],
+ "topics": [
+  "density-dependence",
+  "logistic-growth",
+  "exponential-growth",
+  "population-cycles"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Birth and death rates",
+  "invented": true,
+  "text": "River otters return to a delta after its water is cleaned. Over many years, biologists estimate births and deaths per otter per year at four population sizes. No otters arrive or leave.",
+  "table": {
+   "caption": "Otter rates (invented data for practice)",
+   "cols": [
+    "Otters, N",
+    "Births per otter per year",
+    "Deaths per otter per year"
+   ],
+   "rows": [
+    [
+     "40",
+     "0.42",
+     "0.12"
+    ],
+    [
+     "100",
+     "0.36",
+     "0.15"
+    ],
+    [
+     "160",
+     "0.30",
+     "0.18"
+    ],
+    [
+     "220",
+     "0.24",
+     "0.21"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Are births, deaths or both density dependent here? Use numbers from the table.",
+   "rubric": [
+    {
+     "point": "Births are density dependent: they fall from 0.42 to 0.24 per otter as <i>N</i> rises.",
+     "accept": [
+      "births per head fall with density, with two values"
+     ]
+    },
+    {
+     "point": "Deaths are density dependent too: they rise from 0.12 to 0.21 per otter.",
+     "accept": [
+      "deaths per head rise with density, with two values"
+     ]
+    }
+   ],
+   "sample": "Both are. As the otters go from 40 to 220, births per otter fall from 0.42 to 0.24 a year and deaths per otter rise from 0.12 to 0.21 a year."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the carrying capacity <i>K</i>. Show how you got it.",
+   "rubric": [
+    {
+     "point": "Finds the growth per otter: 0.30, 0.21, 0.12 and 0.03, or a fall of 0.0015 for each added otter.",
+     "accept": [
+      "sets the two straight lines equal",
+      "extends the line of growth per head to 0"
+     ]
+    },
+    {
+     "point": "<i>K</i> = 240 otters.",
+     "accept": [
+      "any value from 235 to 245 with a correct method"
+     ]
+    }
+   ],
+   "sample": "Growth per otter is births minus deaths: 0.30, 0.21, 0.12 and 0.03. It falls by 0.09 for every 60 otters, which is 0.0015 per otter. From 220 it needs another 0.03/0.0015 = 20 otters to reach 0, so <i>K</i> = 240.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       220,
+       {
+        "fn": "div",
+        "args": [
+         0.03,
+         0.0015
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 5,
+     "mistakes": [
+      {
+       "value": 220,
+       "why": "At 220 each otter still adds 0.03 a year. Go on until the growth per otter is 0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What is <i>r</i>, and how fast is the population growing when there are 120 otters?",
+   "rubric": [
+    {
+     "point": "<i>r</i> = 0.36 per year, the growth per otter when <i>N</i> is near 0.",
+     "accept": [
+      "0.30 + 40 × 0.0015"
+     ]
+    },
+    {
+     "point": "<i>dN/dt</i> = 0.36 × 120 × (1 − 120/240) = 21.6 otters per year.",
+     "accept": [
+      "about 22 otters per year",
+      "a growth per otter of 0.18 times 120"
+     ]
+    }
+   ],
+   "sample": "Going back from 40 otters to 0 adds 40 × 0.0015 = 0.06, so <i>r</i> = 0.36 per year. At 120 otters, <i>dN/dt</i> = 0.36 × 120 × 0.5 = 21.6 otters per year.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "logisticRate",
+      "args": [
+       0.36,
+       120,
+       240
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 43.2,
+       "why": "That is <i>rN</i>, with no crowding. Multiply by the free share, 0.5."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A visitor says that 40 otters will become 80 in 0.693/0.36 = 1.9 years. Explain why it will take longer.",
+   "rubric": [
+    {
+     "point": "The doubling time formula assumes exponential growth, with a steady per capita rate.",
+     "accept": [
+      "it leaves out crowding"
+     ]
+    },
+    {
+     "point": "The per capita rate is already below 0.36 at 40 otters (0.30) and falls further on the way to 80 (0.24).",
+     "accept": [
+      "growth per otter falls as <i>N</i> rises"
+     ]
+    }
+   ],
+   "sample": "The formula holds only if every otter goes on adding 0.36 a year. With 40 otters each adds 0.30, and with 80 each adds 0.24. The rate falls all the way, so doubling takes longer than 1.9 years."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Fish, the otters' food, take two years to recover after heavy hunting. Predict how this changes the path of the population near <i>K</i>, and explain.",
+   "rubric": [
+    {
+     "point": "The population overshoots <i>K</i> and swings around it.",
+     "accept": [
+      "it goes past 240 and then falls",
+      "damped oscillation or a cycle"
+     ]
+    },
+    {
+     "point": "With a delay, births and deaths reflect the density of an earlier time, so growth goes on after <i>K</i> is reached.",
+     "accept": [
+      "the brake acts late"
+     ]
+    }
+   ],
+   "sample": "The number will probably pass 240 and then swing above and below it. The food reflects the hunting of two years before, when there were fewer otters. So births still exceed deaths at 240, and the shortage arrives later."
+  }
+ ]
+}
