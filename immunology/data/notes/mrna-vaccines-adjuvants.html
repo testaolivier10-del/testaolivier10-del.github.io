@@ -1,0 +1,61 @@
+<p>A tetanus vaccine starts with bacteria in a vat. A measles vaccine starts with a virus grown in cells. An mRNA vaccine starts with a sequence on a screen. Nothing is grown, purified or killed, because the vial holds instructions and your own cells build the antigen. That change is worth understanding in detail, because it explains both why these vaccines are fast to design and why they are stored in a freezer.</p>
+
+<h2>The message and its droplet</h2>
+<figure id="fig-steps" data-fig="mrna-vaccines-adjuvants-steps"><figcaption>Delivery, translation, and two routes of presentation.</figcaption></figure>
+<p>Bare mRNA injected into muscle does almost nothing: it hardly enters cells and is cut quickly by enzymes. The <b>lipid nanoparticle</b> solves this. Its most important part is an <b>ionizable lipid</b>, which is neutral in the vial and takes on a positive charge in the acid of an endosome. The charged lipid disturbs the endosome membrane, and the message slips out into the cytosol, where ribosomes can reach it.</p>
+<p>The droplet also supplies part of the push. Its lipids cause a mild local inflammation, so dendritic cells near the injection mature. This is one reason why these vaccines need no separate adjuvant.</p>
+
+<h2>Why the building blocks are changed</h2>
+<p>A cell treats foreign RNA as a sign of a virus. RNA sensors would detect an injected message, raise interferons and shut translation down, which is exactly what early attempts ran into. <b>Nucleoside modification</b> is the fix: replacing uridine with a modified form, most often N1-methylpseudouridine, leaves the sensors much quieter, and far more protein is made. The discovery that modified nucleosides do this was recognized with the 2023 Nobel Prize in Physiology or Medicine.</p>
+<p>What the message does not do is enter the nucleus or change DNA. It is read in the cytosol, like your own messages, and is broken down within days. Human cells have no enzyme that writes RNA back into their DNA at a vaccine site.</p>
+
+<h2>Where the antigen ends up</h2>
+<p>A protein made inside a cell is cut by the proteasome and shown on MHC class I, so CD8 T cells respond. Some of the protein is also released, taken up by dendritic cells and shown on class II, which raises helper T cells and antibody. This is the practical advantage over a purified protein, which mostly reaches class II alone.</p>
+<div class="worked">
+<p><b>Worked problem: read a delivery experiment.</b> The same antigen is given to mice four ways. Antibody at four weeks is 400 units for the protein alone, 3,100 with an adjuvant, 4,200 for mRNA in a droplet, and 60 for mRNA with no droplet. What does each comparison show?</p>
+<p><b>1. Protein alone against protein with adjuvant:</b> 7.8 times more. The missing piece for a purified antigen is the danger signal.</p>
+<p><b>2. mRNA with and without a droplet:</b> 70 times more. Delivery is the whole problem for bare mRNA.</p>
+<p><b>3. mRNA against adjuvanted protein:</b> 1.4 times more antibody, so the big difference between them is not in antibody. It is that the mRNA route also raises killer T cells.</p>
+<p><b>4. What is missing:</b> no measurement of protection, and these are mice. Antibody at four weeks is a stand-in for what matters.</p>
+</div>
+
+<h2>Vector vaccines</h2>
+<figure id="fig-three" data-fig="mrna-vaccines-adjuvants-three-ways"><figcaption>Two of the three let your own cells make the antigen.</figcaption></figure>
+<p>A <b>viral vector vaccine</b> uses a harmless virus, usually an adenovirus that has been changed so that it cannot multiply, to carry the gene for one antigen into cells. Once inside, the cell makes the antigen, with the same advantage for MHC class I. Vectors are robust, often need no freezer, and have been used against Ebola and COVID-19.</p>
+<p>Their particular problem is <b>anti-vector immunity</b>. Many people already carry antibody against common human adenoviruses, and anyone who receives one dose makes antibody against the carrier. That antibody neutralizes the next dose of the same vector. Two ways around it are in use: carriers that people rarely meet, such as an adenovirus of chimpanzees, and giving two different carriers in turn.</p>
+<div class="worked">
+<p><b>Worked problem: which effect is which?</b> In an invented trial, people with no antibody to carrier A reach 900 units after dose 1 and 5,400 after dose 2. People who already had antibody to A reach 210 and 800. People given carrier B first and then A reach 950 and 6,100. Say what each comparison shows.</p>
+<p><b>1. Boost in the first group:</b> $\frac{5{,}400}{900} = 6$ times, so a second dose of the same vector still works when the person started without antibody.</p>
+<p><b>2. Second group against first:</b> both doses are about four to seven times lower. Old antibody against the carrier is the obvious explanation.</p>
+<p><b>3. Third group:</b> changing the carrier avoids the antibody raised by the first dose.</p>
+<p><b>4. Control to ask for:</b> give the second group a vaccine with carrier B. If they answer normally, their problem is the carrier and not the people.</p>
+</div>
+
+<h2>Adjuvants</h2>
+<p>An <b>adjuvant</b> is anything added to make the response stronger or longer. The oldest are aluminum salts, used since the 1920s: they hold the antigen at the injection site and start a mild inflammation that matures dendritic cells. Newer ones are built around molecules that bind pattern recognition receptors directly. One widely used preparation pairs an aluminum salt with a changed piece of bacterial LPS that binds TLR4. Another combines that molecule with a plant saponin in a liposome, and a third uses a synthetic DNA sequence with unmethylated CpG motifs that binds TLR9. Oil-in-water emulsions built on squalene are used in some influenza vaccines for older adults.</p>
+<table class="compare">
+<thead><tr><th>Addition</th><th>What it does</th><th>What it raises</th></tr></thead>
+<tbody>
+<tr><th>Aluminum salt</th><td>holds the antigen, mild inflammation</td><td>mainly antibody</td></tr>
+<tr><th>A molecule that binds a pattern recognition receptor</th><td>a direct danger signal to dendritic cells</td><td>antibody and T cells</td></tr>
+<tr><th>Oil-in-water emulsion</th><td>recruits cells to the site and to the draining node</td><td>antibody, with some T cells</td></tr>
+<tr><th>Lipid nanoparticle (mRNA)</th><td>delivery plus a mild push of its own</td><td>antibody and killer T cells</td></tr>
+</tbody>
+</table>
+<p>Stronger adjuvants also mean more sore arms and more fever. That trade is a real part of vaccine design: a preparation that raises protection in people over 70 may be rejected by healthy young adults who would rather not lose a day.</p>
+
+<h2>Practical differences</h2>
+<ul>
+<li><b>Speed of design.</b> A new sequence can be put into an mRNA or vector vaccine in days. Growing a new microbe takes months.</li>
+<li><b>Storage.</b> RNA is fragile, so these vaccines are often kept frozen. Vector vaccines and toxoids are usually refrigerator stable.</li>
+<li><b>Safety in immunodeficiency.</b> Neither carries a microbe that can multiply, so neither is a live vaccine in the sense of the last topic.</li>
+<li><b>Doses.</b> Both usually need more than one, and the interval matters as much as the number.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking the vaccine contains the antigen.</b> It contains the instructions for it.</li>
+<li><b>Putting the message in the nucleus.</b> mRNA is read in the cytosol and does not go near DNA.</li>
+<li><b>Expecting an adjuvant for everything.</b> A live, vector or mRNA vaccine brings its own push.</li>
+<li><b>Reading anti-vector immunity as a safety problem.</b> It is a problem of strength: the carrier is neutralized before it delivers.</li>
+</ul>
