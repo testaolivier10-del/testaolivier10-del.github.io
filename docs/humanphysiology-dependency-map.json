@@ -2182,7 +2182,8 @@
    "thyroxine",
    "adrenal cortex",
    "vitamin D",
-   "diabetes"
+   "diabetes",
+   "atropine"
   ]
  },
  "concepts": [
@@ -6326,7 +6327,6 @@
    "id": "primary-motor-cortex",
    "term": "primary motor cortex",
    "aliases": [
-    "motor cortex",
     "premotor cortex",
     "supplementary motor area",
     "premotor"
@@ -11006,6 +11006,86 @@
    "taughtIn": "diuretics-kidney-disease",
    "dependsOn": [
     "chronic-kidney-disease"
+   ]
+  },
+  {
+   "id": "weak-acid",
+   "term": "weak acid",
+   "aliases": [
+    "weak acids"
+   ],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "ph-scale"
+   ]
+  },
+  {
+   "id": "acid-pka",
+   "term": "pKa",
+   "aliases": [
+    "p<i>K</i><sub>a</sub>"
+   ],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "weak-acid"
+   ]
+  },
+  {
+   "id": "buffer",
+   "term": "buffer",
+   "aliases": [
+    "buffers",
+    "buffering"
+   ],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "weak-acid"
+   ]
+  },
+  {
+   "id": "volatile-acid",
+   "term": "volatile acid",
+   "aliases": [],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "bicarbonate-reaction"
+   ]
+  },
+  {
+   "id": "nonvolatile-acid",
+   "term": "nonvolatile acid",
+   "aliases": [
+    "nonvolatile acids",
+    "fixed acid",
+    "fixed acids"
+   ],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "volatile-acid"
+   ]
+  },
+  {
+   "id": "henderson-hasselbalch",
+   "term": "Henderson-Hasselbalch equation",
+   "aliases": [
+    "Henderson-Hasselbalch"
+   ],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "acid-pka",
+    "buffer"
+   ]
+  },
+  {
+   "id": "open-buffer-system",
+   "term": "open buffer system",
+   "aliases": [
+    "open system"
+   ],
+   "taughtIn": "buffers-henderson-hasselbalch",
+   "dependsOn": [
+    "buffer",
+    "bicarbonate-reaction"
    ]
   },
   {
