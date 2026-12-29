@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "bone-remodeling-s1": {
+   "kind": "visual",
+   "title": "A slice through a growth plate",
+   "text": "The drawing shows the growth plate of a child's thigh bone. The end of the bone is at the top and the shaft is at the bottom.",
+   "invented": true,
+   "figure": "bone-remodeling-plate"
+  },
+  "bone-remodeling-s2": {
+   "kind": "quantitative",
+   "title": "Making osteoclasts in a dish",
+   "text": "Young cells of the macrophage line were grown for a week with different additions. The data are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Osteoclasts after a week (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Added",
+     "Osteoclasts counted"
+    ],
+    "rows": [
+     [
+      "1",
+      "nothing",
+      "2"
+     ],
+     [
+      "2",
+      "RANKL",
+      "184"
+     ],
+     [
+      "3",
+      "RANKL and osteoprotegerin",
+      "11"
+     ],
+     [
+      "4",
+      "osteoblasts from usual mice",
+      "96"
+     ],
+     [
+      "5",
+      "osteoblasts from mice that cannot make osteoprotegerin",
+      "212"
+     ]
+    ]
+   }
+  },
+  "bone-remodeling-s3": {
+   "kind": "quantitative",
+   "title": "A slow leak in the account",
+   "text": "In an invented adult, remodeling replaces 8.0% of the skeleton each year. The calcium in the skeleton is 1100 g. Osteoblasts put back 95% of what osteoclasts have taken.",
+   "invented": true,
+   "table": {
+    "caption": "A year of remodeling (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Calcium in the skeleton",
+      "1100 g"
+     ],
+     [
+      "Replaced each year",
+      "8.0%"
+     ],
+     [
+      "Share that is put back",
+      "95%"
+     ]
+    ]
+   }
+  },
+  "bone-remodeling-s4": {
+   "kind": "quantitative",
+   "title": "Sixty days in bed",
+   "text": "Two groups of invented healthy volunteers stayed in bed for 60 days with the head slightly low. One group pushed against a heavy sled lying down, every second day. Values are changes from the start.",
+   "invented": true,
+   "table": {
+    "caption": "Bone in bed (invented data for practice)",
+    "cols": [
+     "Change after 60 days",
+     "Bed rest",
+     "Bed rest and pushing"
+    ],
+    "rows": [
+     [
+      "Hip bone mass (%)",
+      "−4.2",
+      "−1.0"
+     ],
+     [
+      "Sign of bone being dissolved (%)",
+      "+58",
+      "+49"
+     ],
+     [
+      "Sign of bone being built (%)",
+      "−3",
+      "+38"
+     ],
+     [
+      "Sclerostin in plasma (%)",
+      "+31",
+      "+6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-bone-remodeling-1",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cell dissolves bone?",
+   "options": [
+    "The osteoblast",
+    "The osteocyte",
+    "The chondrocyte",
+    "The osteoclast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blast builds, clast clears away, cyte sits inside.",
+    "options": [
+     "It builds bone.",
+     "It sits inside the bone and senses load.",
+     "It makes cartilage.",
+     "Right: it seals off a patch and releases acid and enzymes onto it."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-2",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which layer are new cells made that lengthen the bone?",
+   "stimulus": "bone-remodeling-s1",
+   "options": [
+    "In layer 1, where cells lie singly and rest",
+    "In layer 2, where flat cells lie in stacks",
+    "In layer 3, where cells are large and round",
+    "In layer 4, where vessels have grown in"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Growth comes from two steps: more cells in the stacks, then larger cells.",
+    "options": [
+     "These are a reserve. They rarely divide.",
+     "Right: the cells divide, and the stacks get taller.",
+     "These cells have stopped dividing and swell.",
+     "Here bone replaces the dying cartilage."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-3",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two metal pins are set into the shaft of a growing bone, 30 mm apart. The bone gets 20 mm longer. How far apart are the pins then?",
+   "stimulus": "bone-remodeling-s1",
+   "options": [
+    "30 mm, since the shaft does not stretch",
+    "50 mm, since all of the new bone lies between",
+    "40 mm, since each end adds a half of the length",
+    "Less than 30 mm, since the shaft is taken away"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Experiments of this kind were done in the 1700s with metal shot in the legs of young animals.",
+    "options": [
+     "Right: length is added at the plates, near the ends.",
+     "The new bone lies between the shaft and the plates.",
+     "Both ends add length outside of the pins.",
+     "The shaft gets thicker and is remodeled, but it does not shrink."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-4",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each stack in layer 2 makes 7 new cells a day. Each cell adds 0.030 mm to the length by the time it has swelled. How much longer does the bone get at this plate in 60 days, in mm?",
+   "stimulus": "bone-remodeling-s1",
+   "why": {
+    "correct": "7 × 0.030 mm = 0.21 mm a day. Times 60 days: 12.6 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7,
+      0.03,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0.21,
+      "why": "That is for one day. Multiply by 60."
+     },
+     {
+      "value": 420,
+      "why": "That is the number of cells. Each adds 0.030 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-5",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a comparison of dishes 2 and 3 show?",
+   "stimulus": "bone-remodeling-s2",
+   "options": [
+    "Osteoprotegerin kills cells of the macrophage line",
+    "Osteoprotegerin makes osteoclasts more active",
+    "Osteoprotegerin stops the action of RANKL",
+    "Osteoprotegerin has the same effect as RANKL"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a decoy receptor: it looks like the real one but floats free and passes nothing on.",
+    "options": [
+     "Nothing here shows that the young cells died.",
+     "There are far fewer of them.",
+     "Right: it binds RANKL, so that none is left for the receptor.",
+     "The effects are opposite."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-6",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more osteoclasts form when the osteoblasts cannot make osteoprotegerin (dish 5 against dish 4)?",
+   "stimulus": "bone-remodeling-s2",
+   "why": {
+    "correct": "212/96 = 2.2 times. Usual osteoblasts release the signal and its brake together."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      212,
+      96
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 116,
+      "why": "That is the difference in cells. Divide the two counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-7",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Estrogen raises osteoprotegerin and lowers RANKL. What happens to bone in the years after estrogen falls?",
+   "stimulus": "bone-remodeling-s2",
+   "options": [
+    "Fewer osteoclasts form, and bone mass slowly rises",
+    "More osteoclasts form, and more is taken away than is filled in",
+    "More osteoblasts die at once, and all remodeling comes to a stop",
+    "More mineral is packed into the bone, which makes it stiffer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the ratio of RANKL to osteoprotegerin as the gas pedal for osteoclasts.",
+    "options": [
+     "The brake gets weaker, not stronger.",
+     "Right: this is why loss speeds up in the years around menopause.",
+     "Remodeling gets faster. Building simply does not keep up.",
+     "The makeup of the bone stays about the same. There is less of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-8",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much calcium do osteoclasts free in a year, in g?",
+   "stimulus": "bone-remodeling-s3",
+   "why": {
+    "correct": "8.0% of 1100 g = 88 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1100,
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1100,
+        0.95
+       ]
+      },
+      "why": "95% is the share that is put back. Use the 8.0% first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-9",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much calcium does the skeleton lose in the year, in g?",
+   "stimulus": "bone-remodeling-s3",
+   "why": {
+    "correct": "5% of 88 g is not put back: 4.4 g, or 0.4% of the skeleton."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      88,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        88,
+        0.95
+       ]
+      },
+      "why": "That is what is put back. The loss is the other 5%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1100,
+        0.05
+       ]
+      },
+      "why": "The 5% applies to the 88 g that were taken away, not to the whole skeleton."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-10",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Remodeling now doubles to 16% a year, and the share put back stays at 95%. What happens to the loss?",
+   "stimulus": "bone-remodeling-s3",
+   "options": [
+    "It stays the same, since the balance in each patch is the same",
+    "It falls to half, since old bone is replaced sooner than before",
+    "It turns into a gain, since the osteoblasts have twice the work",
+    "It doubles, since twice as many patches each lose a little"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Loss = turnover × the share not put back. Drugs can act on either one.",
+    "options": [
+     "Each patch loses the same, but there are twice as many patches.",
+     "Newer bone does not mean more bone.",
+     "They still put back less than was taken.",
+     "Right: 176 g × 5% = 8.8 g a year."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-11",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the bone loss at the hip did the pushing prevent?",
+   "stimulus": "bone-remodeling-s4",
+   "why": {
+    "correct": "(4.2 − 1.0)/4.2 = 76%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.2,
+        1.0
+       ]
+      },
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "That is the difference in points. Divide it by 4.2 to get the share."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        4.2
+       ]
+      },
+      "why": "That is the share that was still lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-12",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By which route did the pushing protect the bone, judging from the table?",
+   "stimulus": "bone-remodeling-s4",
+   "options": [
+    "Mostly by keeping osteoclasts from dissolving bone",
+    "Mostly by keeping osteoblasts at work",
+    "Mostly by speeding up the flow of calcium from the gut",
+    "Mostly by opening the growth plates of the hip again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the row in which the two groups differ the most.",
+    "options": [
+     "The sign of dissolving rose almost as much in both groups.",
+     "Right: building rose by 38%, while it fell slightly in the other group.",
+     "The table says nothing about the gut.",
+     "Closed plates do not open again."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-13",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the last row fit with this?",
+   "stimulus": "bone-remodeling-s4",
+   "options": [
+    "Without load, osteocytes release more of a signal that holds osteoblasts back",
+    "With load, osteocytes release more of a signal that makes the osteoclasts grow",
+    "Without load, osteoblasts turn into fat cells that release much more sclerostin",
+    "With load, the muscles take up sclerostin and burn it as a fuel for their work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how a mechanical force becomes a chemical message.",
+    "options": [
+     "Right: the push loads the bone, sclerostin stays low, and building goes on.",
+     "That signal is RANKL, and the row shows sclerostin.",
+     "Sclerostin comes from osteocytes.",
+     "It is a signal protein, not a fuel."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-14",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A T-score compares a person's bone density with the average of young adults, in standard deviations. The young average is 0.94 g/cm² with a standard deviation of 0.12. Write the setup for the T-score of a person with 0.70 g/cm². Then give the number.",
+   "why": {
+    "correct": "(0.70 − 0.94)/0.12 = −2.0. This lies between −1.0 and −2.5, the range often called low bone mass (osteopenia). At −2.5 or below it is osteoporosis."
+   },
+   "setup": {
+    "answer": "(0.70 - 0.94) / 0.12",
+    "mistakes": [
+     {
+      "expr": "(0.94 - 0.70) / 0.12",
+      "why": "The sign matters: a density below the average gives a negative score."
+     },
+     {
+      "expr": "(0.70 - 0.94) / 0.94",
+      "why": "Divide by the standard deviation, 0.12, not by the average."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         0.7,
+         0.94
+        ]
+       },
+       0.12
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-15",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Astronauts lose bone in the hips and legs but hardly any in the arms. Which cell notices the missing load?",
+   "options": [
+    "The osteocyte, which then releases more sclerostin",
+    "The osteoclast, which then releases less acid on the bone",
+    "The chondrocyte, which then stops making cartilage",
+    "The red blood cell, which then carries less oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Osteocytes are linked by fine channels. Bending the bone moves fluid through them.",
+    "options": [
+     "Right: sclerostin holds back the osteoblasts, and bone is lost.",
+     "It releases more overall. And it is not the sensor.",
+     "In adults, the growth plates are gone.",
+     "It has nothing to do with load."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-16",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of an osteoclast at work? Select all that apply.",
+   "options": [
+    "It pumps hydrogen ions onto the bone",
+    "It releases enzymes that cut collagen",
+    "It carries receptors for estrogen that switch it on",
+    "It turns into an osteocyte when the work is done"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "First the mineral, then the protein.",
+    "options": [
+     "Right: the acid dissolves the mineral.",
+     "Right: with the mineral gone, the protein can be broken down.",
+     "Not right: estrogen holds osteoclasts back. RANKL is what switches them on.",
+     "Not right: it dies by programmed cell death. Osteocytes come from osteoblasts."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-17",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bone gets wider on the outside while its marrow space grows as well. Which cells are at work, and where? Select all that apply.",
+   "options": [
+    "Osteoblasts inside, osteoclasts outside",
+    "Chondrocytes on both surfaces",
+    "Osteoblasts outside, osteoclasts inside",
+    "Osteocytes on the outer surface"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Growth in width goes on at the surface, with no cartilage in between. It can go on after the plates have closed.",
+    "options": [
+     "Not right: this would make the bone thinner.",
+     "Not right: cartilage cells add length at the plate, not width.",
+     "Right: the wall moves outward and the bone does not get too heavy.",
+     "Not right: they lie within the bone and do not build new layers."
+    ]
+   }
+  },
+  {
+   "id": "hph-bone-remodeling-18",
+   "unit": "growth-calcium-bone",
+   "topic": "bone-remodeling",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the order of events in one patch of bone.",
+   "why": {
+    "correct": "Taking away lasts a few weeks. Filling in takes months."
+   },
+   "specific": {
+    "frame": "First, ___ dissolve a small pit. Then ___ fill it with osteoid, which hardens as ___ is laid down.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "osteoclasts",
+       "osteoblasts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They come second."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "osteoblasts",
+       "osteocytes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are osteoblasts that have been walled in at the end."
+      }
+     },
+     "c": {
+      "label": "Hardens with",
+      "options": [
+       "calcium phosphate",
+       "collagen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Collagen is already in the osteoid. It gives toughness, not hardness."
+      }
+     }
+    },
+    "model": "First, osteoclasts dissolve a small pit. Then osteoblasts fill it with osteoid, which hardens as calcium phosphate is laid down."
+   }
+  }
+ ]
+}
