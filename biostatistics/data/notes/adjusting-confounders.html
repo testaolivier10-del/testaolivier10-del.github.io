@@ -1,0 +1,52 @@
+<p>In a survey of 120 adults, 59 take fish oil. Their mean systolic blood pressure is 14.3 mmHg higher than that of the other 61 (invented data). This is the <b>crude estimate</b>: exposure and outcome, and nothing else. The people who take the capsules are also 16.1 years older on average. Blood pressure tends to rise with age. So the crude estimate compares older people with younger ones.</p>
+
+<h2>From crude to adjusted</h2>
+<p>You know two ways to hold age constant after the data are in. You can stratify: compare within age groups. Or you can put age into a regression:</p>
+<p>$$\widehat{\text{pressure}} = 94.2 + 2.9 \times \text{fish oil} + 0.70 \times \text{age}$$</p>
+<p>The coefficient 2.9 is the <b>adjusted estimate</b>: the difference between people of equal age. Its 95% interval runs from −0.8 to 6.7, so the data are compatible with no difference at all.</p>
+<div class="worked">
+<p><b>Worked problem: where did 11 points go?</b> Show how age accounts for the change from 14.3 to 2.9.</p>
+<p><b>1. Difference in age.</b> 16.1 years.</p>
+<p><b>2. What age is worth.</b> 0.70 mmHg for each year, at equal use of fish oil.</p>
+<p><b>3. Multiply.</b> $16.1 \times 0.70 = 11.3$ mmHg. This much is expected from age alone.</p>
+<p><b>4. Subtract.</b> $14.3 - 11.3 = 3.0$, the adjusted estimate apart from rounding.</p>
+<p><b>5. In words.</b> Most of the crude difference reflects age. Whether fish oil has a small link of its own, this study cannot tell.</p>
+</div>
+<p>The step shows what confounding needs. If the groups had the same mean age, or if age did not matter for blood pressure, the product would be zero and nothing would change. A common rule of thumb calls it confounding if the estimate moves by 10% or more. The rule is rough. What you know about the subject counts for more.</p>
+<p>Some confounding usually stays behind. A confounder may be unmeasured, measured badly, or cut into broad classes. This is <b>residual confounding</b>. Random assignment is the only method that also balances, on average, what nobody thought of.</p>
+
+<h2>Which variables should you adjust for?</h2>
+<p>A <b>causal diagram</b> helps. Draw an arrow from each cause to its effect, using what is known about the biology.</p>
+<figure id="fig-roles" data-fig="adjusting-three-roles"><figcaption>The same three boxes, with arrows in different directions. Data alone cannot tell you which picture is right.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Role</th><th>Arrows</th><th>If you adjust</th></tr></thead>
+<tbody>
+<tr><th>Confounder</th><td>leads to the exposure and to the outcome</td><td>you remove a distortion</td></tr>
+<tr><th>Mediator</th><td>exposure → mediator → outcome</td><td>you remove part of the effect</td></tr>
+<tr><th>Collider</th><td>exposure → collider ← outcome</td><td>you can create a false association</td></tr>
+</tbody>
+</table>
+<p>A <b>mediator</b> is a step on the way. If cycling lowers heart rate by making people fit, adjusting for fitness hides the benefit. (Researchers sometimes do this on purpose, to ask how an exposure works.) A <b>collider</b> is a common result. Gallstones and broken bones both bring people to a hospital. Study patients there and nobody else, and the two can look linked, although they are unrelated in the town.</p>
+
+<h2>When the effect really differs</h2>
+<p>Sometimes the strata disagree. Then no single adjusted number is right for all. This is <b>effect modification</b>: the third variable changes the size of the effect. It is what you met as an interaction.</p>
+<div class="worked">
+<p><b>Worked problem: shade for corals.</b> During a hot spell, divers put shade cloth over 60 of 120 corals in shallow water and 60 of 120 in deep water, by lot. Bleached: shallow, 12 of 60 with shade and 36 of 60 without; deep, 9 of 60 and 10 of 60. Does shade help?</p>
+<p><b>1. Shallow.</b> $\frac{12/60}{36/60} = \frac{0.20}{0.60} = 0.33$. Shade cuts the risk by two thirds.</p>
+<p><b>2. Deep.</b> $\frac{9/60}{10/60} = \frac{0.150}{0.167} = 0.90$. There is hardly a difference.</p>
+<p><b>3. Together.</b> $\frac{21/120}{46/120} = 0.46$. This number fits neither depth.</p>
+<p><b>4. Which is it?</b> Depth cannot confound, because the same number of corals was shaded at each depth. The effect depends on depth.</p>
+<p><b>5. Report.</b> Give both risk ratios with intervals: 0.33 (0.19 to 0.58) and 0.90 (0.39 to 2.06). A test of the interaction gives p = 0.049, so the evidence for a real difference between the depths is modest.</p>
+</div>
+<figure id="fig-strata" data-fig="adjusting-strata-patterns"><figcaption>Top: the swimmers of the practice set, with strata that agree. Bottom: the corals, with strata that do not.</figcaption></figure>
+<p>In a regression, effect modification is a product term, as in the last topic. Test the product. Do not compare p-values: "significant in shallow water, not significant in deep water" is not a test of a difference.</p>
+<p>One more point. Whether an effect "differs" can depend on the measure. If a drug halves a risk of 2% in one group and of 20% in another, the risk ratios are equal, 0.5. The risk differences are 1 and 10 points. For decisions about people, the risk difference often matters more.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two ideas.</b> Confounding is a flaw in the comparison. Effect modification is a fact about the world.</li>
+<li><b>Adjusting for everything in the file.</b> First ask what each variable does.</li>
+<li><b>Picking confounders by their p-values.</b> A confounder can matter without being significant.</li>
+<li><b>Saying "we controlled for age, so it is causal".</b> Name the confounders that are left.</li>
+<li><b>Hunting through subgroups.</b> With many looks, some will stand out by luck.</li>
+</ul>

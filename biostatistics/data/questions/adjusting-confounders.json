@@ -1,0 +1,856 @@
+{
+ "stimuli": {
+  "adjusting-confounders-s1": {
+   "kind": "quantitative",
+   "title": "Ears after a swim",
+   "text": "Over one summer, a clinic follows 220 people who swim in a lake and 200 who swim in a pool. It counts ear infections, separately for children and adults.",
+   "invented": true,
+   "table": {
+    "caption": "Ear infections by place and age (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Lake: infected / swimmers",
+     "Pool: infected / swimmers"
+    ],
+    "rows": [
+     [
+      "Children",
+      "54 / 180",
+      "18 / 60"
+     ],
+     [
+      "Adults",
+      "2 / 40",
+      "7 / 140"
+     ],
+     [
+      "All",
+      "56 / 220",
+      "25 / 200"
+     ]
+    ]
+   }
+  },
+  "adjusting-confounders-s2": {
+   "kind": "quantitative",
+   "title": "Riding to work",
+   "text": "A company compares resting heart rate in 100 people who ride a bicycle to work and 100 who do not. Three regressions are fitted. Fitness was measured on a treadmill.",
+   "invented": true,
+   "table": {
+    "caption": "Three models of resting heart rate, n = 200 (invented data for practice)",
+    "cols": [
+     "Model",
+     "Coefficient of cycling (beats per minute)",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "1: cycling",
+      "−9.0",
+      "−11.1 to −7.0"
+     ],
+     [
+      "2: cycling + age",
+      "−5.5",
+      "−7.5 to −3.5"
+     ],
+     [
+      "3: cycling + age + fitness",
+      "0.05",
+      "−2.0 to 2.1"
+     ]
+    ]
+   }
+  },
+  "adjusting-confounders-s3": {
+   "kind": "quantitative",
+   "title": "An insole for runners",
+   "text": "A trial with 300 runners who have knee pain randomly assigns an insole or none, separately in runners with flat feet and in runners with high arches. The outcome is less pain after two months.",
+   "invented": true,
+   "table": {
+    "caption": "Runners with less pain after two months (invented data for practice)",
+    "cols": [
+     "Foot",
+     "Insole: better / runners",
+     "No insole: better / runners"
+    ],
+    "rows": [
+     [
+      "Flat feet",
+      "42 / 70",
+      "21 / 70"
+     ],
+     [
+      "High arches",
+      "28 / 80",
+      "26 / 80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-adjusting-confounders-1",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the crude risk ratio, lake against pool.",
+   "stimulus": "adjusting-confounders-s1",
+   "why": {
+    "correct": "$\\frac{56/220}{25/200} = \\frac{0.2545}{0.125} = 2.04$. The lake looks twice as risky."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        56,
+        220
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        25,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        56,
+        25
+       ]
+      },
+      "why": "Compare risks, not counts. The groups differ in size."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          25,
+          200
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          56,
+          220
+         ]
+        }
+       ]
+      },
+      "why": "The question puts the lake on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-2",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the risk ratio among the children.",
+   "stimulus": "adjusting-confounders-s1",
+   "why": {
+    "correct": "$\\frac{54/180}{18/60} = \\frac{0.30}{0.30} = 1.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      54,
+      126,
+      18,
+      42
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        54,
+        18
+       ]
+      },
+      "why": "These are counts. Three times as many children swam in the lake."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          56,
+          220
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          25,
+          200
+         ]
+        }
+       ]
+      },
+      "why": "That is the crude value. Use the row of the children."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-3",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For adults the risks are 2/40 and 7/140, both 5%. What explains the crude result?",
+   "stimulus": "adjusting-confounders-s1",
+   "options": [
+    "The effect of the lake is different for children and for adults who swim there",
+    "Children get more ear infections, and most at the lake were children",
+    "The clinic followed more people at the lake than at the pool",
+    "Ear infections are so rare that the crude ratio is due to chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is confounding by age. The adjusted estimate is the one to report.",
+    "options": [
+     "The risk ratio is 1.0 in both groups, so there is no such difference.",
+     "Right: age is linked to the place and to the outcome.",
+     "A risk already takes the size of the group into account.",
+     "81 infections were counted, and the ratios within age groups are exactly 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-4",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clinic plans a new study of lake and pool. Which steps would keep age from confounding the result? Select all that apply.",
+   "stimulus": "adjusting-confounders-s1",
+   "options": [
+    "Enroll children and nobody else",
+    "Follow ten times as many swimmers",
+    "Match each lake swimmer with a pool swimmer of the same age",
+    "Use a lower significance level"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Restriction and matching act in the design. Stratifying and regression act in the analysis.",
+    "options": [
+     "Right: with one age group, age cannot differ between places. The result then holds for children.",
+     "A larger sample gives a more precise answer that is still confounded.",
+     "Right: matching balances age by design.",
+     "That guards against chance, not against confounding."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-5",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent of the crude value does the coefficient shrink when age is added?",
+   "stimulus": "adjusting-confounders-s2",
+   "why": {
+    "correct": "$\\frac{9.0 - 5.5}{9.0} = 0.39$, so 39%. A common rule of thumb calls a change of 10% or more a sign of confounding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          9.0,
+          5.5
+         ]
+        },
+        9.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          5.5,
+          9.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the percent that is left. Subtract it from 100."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          3.5,
+          5.5
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the crude value, 9.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-6",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The researchers want the total effect of cycling on heart rate. Which model is best suited, and why?",
+   "stimulus": "adjusting-confounders-s2",
+   "options": [
+    "Model 1, because it adds no assumptions",
+    "Model 2, because age is a confounder and fitness lies on the path",
+    "Model 3, because it has the most variables and so the least confounding",
+    "Model 3, because its interval is the closest to zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adjust for what comes before the exposure and affects both. Do not adjust for its consequences.",
+    "options": [
+     "Cyclists are younger on average, so model 1 mixes in the effect of age.",
+     "Right: cycling raises fitness, and fitness lowers heart rate. That is part of the effect.",
+     "More is not better. It takes out the very path by which cycling works.",
+     "The question decides on the model, not the result."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-7",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper reads model 3 as \"Cycling does nothing for the heart\". What is the better reading?",
+   "stimulus": "adjusting-confounders-s2",
+   "options": [
+    "Cycling slows the heart by 0.05 beats per minute",
+    "The sample was too small to find an effect of cycling on heart rate, so more people are needed",
+    "Among people of equal age and fitness, cyclists and others have about the same heart rate",
+    "Age removes the effect of cycling on heart rate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The coefficient answers a question about people who are equally fit.",
+    "options": [
+     "The sign is positive, and the interval includes zero.",
+     "Models 1 and 2 found a clear association in the same people.",
+     "Right: whatever link there is seems to run through fitness.",
+     "With age alone in the model, −5.5 is left."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-8",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Even model 2 could be off, for instance because cyclists may smoke less. What is this problem called?",
+   "stimulus": "adjusting-confounders-s2",
+   "options": [
+    "Residual confounding",
+    "Effect modification",
+    "Sampling error",
+    "Regression toward the mean"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say which confounders were not measured, and in which direction they might push the result.",
+    "options": [
+     "Right: adjustment covers what was measured and put in the model.",
+     "That would be a different effect in smokers and in others.",
+     "This is a systematic difference, and a larger sample would not cure it.",
+     "That is about extreme values that are measured again."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-9",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the risk difference (insole minus none) for runners with flat feet.",
+   "stimulus": "adjusting-confounders-s3",
+   "why": {
+    "correct": "$0.60 - 0.30 = 0.30$. Thirty more in 100 runners improve."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        42,
+        70
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        21,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          42,
+          70
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          21,
+          70
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio. Subtract the two proportions."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          28,
+          80
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          26,
+          80
+         ]
+        }
+       ]
+      },
+      "why": "That is the row for high arches."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-10",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the ratio of the proportions that improved (insole over none) for runners with high arches. Then give its value.",
+   "stimulus": "adjusting-confounders-s3",
+   "why": {
+    "correct": "$\\frac{0.35}{0.325} = 1.08$. For flat feet the ratio is 2.0."
+   },
+   "setup": {
+    "answer": "(28/80) / (26/80)",
+    "mistakes": [
+     {
+      "expr": "(42/70) / (21/70)",
+      "why": "That is the ratio for flat feet."
+     },
+     {
+      "expr": "28/80 - 26/80",
+      "why": "That is the difference. The question asks for a ratio."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         28,
+         80
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         26,
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-11",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The test for an interaction between insole and foot type gives p = 0.04. How should the result be reported?",
+   "stimulus": "adjusting-confounders-s3",
+   "options": [
+    "As one overall ratio, averaged over the two foot types",
+    "As confounding by foot type, removed by adjustment",
+    "As a failed trial, because the two results disagree",
+    "As two results, one for each foot type, with intervals"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Effect modification is something to describe. Confounding is something to remove.",
+    "options": [
+     "An average would describe neither group.",
+     "Lots were drawn within each foot type, so it cannot confound.",
+     "Different effects in different people are a finding.",
+     "Right: foot type modifies the effect of the insole."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-12",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another team tests 20 subgroups in its trial and finds \"a benefit for left-handed women over 60, p = 0.03\". What is the main worry?",
+   "stimulus": "adjusting-confounders-s3",
+   "options": [
+    "A subgroup is too narrow to be of interest to doctors or patients",
+    "With 20 looks, one small p-value is expected by chance alone",
+    "Subgroups break the random assignment",
+    "The p-value should be compared with 0.03 and not with 0.05"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Trust subgroup effects more if they were named in advance, make biological sense and have a small interaction p-value.",
+    "options": [
+     "Subgroups can matter if they are planned and make sense.",
+     "Right: this is multiple testing.",
+     "Within a subgroup defined at the start, assignment is still random.",
+     "The level is not taken from the result."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-13",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the number needed to treat for runners with flat feet.",
+   "stimulus": "adjusting-confounders-s3",
+   "why": {
+    "correct": "$\\frac{1}{0.30} = 3.3$, so about 4 runners need the insole for one more to improve. For high arches it is 40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          42,
+          70
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          21,
+          70
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          42,
+          70
+         ]
+        }
+       ]
+      },
+      "why": "Divide 1 by the difference between the groups, not by one proportion."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            28,
+            80
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            26,
+            80
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the number for high arches."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-14",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People who drink herbal tea have a pain score 6.0 points lower than others. They are 8 years younger on average, and within each group pain rises by 0.5 points for each year of age. Find the adjusted difference (tea minus no tea).",
+   "why": {
+    "correct": "Being 8 years younger accounts for $0.5 \\times 8 = 4$ points of the gap. The rest is $-6.0 + 4.0 = -2.0$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -6.0,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -10,
+      "why": "Youth already lowers the pain of tea drinkers. Take this part out, so the gap shrinks."
+     },
+     {
+      "value": -4,
+      "why": "That is the part that age accounts for."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-15",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Obesity raises blood pressure, and high blood pressure raises the risk of a stroke. In a study of obesity and stroke, blood pressure is …",
+   "options": [
+    "a confounder",
+    "a collider",
+    "a mediator",
+    "an effect modifier"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Draw the arrows first: obesity → blood pressure → stroke.",
+    "options": [
+     "A confounder would have to influence obesity too, or share a cause with it.",
+     "Blood pressure here causes the outcome. It is not caused by it.",
+     "Right: it lies on the path from obesity to stroke.",
+     "That would mean that obesity matters more at some pressures than at others."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-16",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a hospital, patients with gallstones have broken bones less often than other patients. In the whole town the two are not linked. What could explain this?",
+   "options": [
+    "Either condition can bring a person to the hospital, so patients there are a selected group",
+    "Gallstones make bones stronger, which can be seen in a hospital and nowhere else",
+    "The hospital has more patients than the town has people with gallstones",
+    "Age confounds the link in the hospital but it is absent from the town"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being in the hospital is a collider: both conditions lead to it. Looking at patients alone creates the link.",
+    "options": [
+     "Right: a patient without a fracture needs another reason to be there, such as gallstones.",
+     "If so, the link would show up in the town as well.",
+     "Size does not create an association.",
+     "People in the town differ in age as well."
+    ]
+   }
+  },
+  {
+   "id": "bst-adjusting-confounders-17",
+   "unit": "many-variables",
+   "topic": "adjusting-confounders",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort three findings. (1) The odds ratio is 2.5 overall and 1.2 in each age group. (2) The risk ratio is 0.4 in women and 1.0 in men. (3) The risk ratio is 1.8 overall and 1.8 in each age group.",
+   "why": {
+    "correct": "Compare the strata with each other first. Then compare them with the crude value."
+   },
+   "specific": {
+    "frame": "Finding 1 suggests ___, finding 2 suggests ___, and finding 3 suggests ___.",
+    "slots": {
+     "a": {
+      "label": "Finding 1",
+      "options": [
+       "confounding by age",
+       "effect modification by age"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The age groups agree with each other."
+      }
+     },
+     "b": {
+      "label": "Finding 2",
+      "options": [
+       "effect modification by sex",
+       "confounding by sex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The groups differ from each other. That is a different effect."
+      }
+     },
+     "c": {
+      "label": "Finding 3",
+      "options": [
+       "neither, for age",
+       "confounding by age"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The value does not change when age is held constant."
+      }
+     }
+    },
+    "model": "Finding 1 suggests confounding by age, finding 2 suggests effect modification by sex, and finding 3 suggests neither, for age."
+   }
+  }
+ ]
+}

@@ -5371,6 +5371,52 @@
    ]
   },
   {
+   "id": "permutation-test",
+   "term": "permutation test",
+   "aliases": [
+    "permutation tests",
+    "randomization test"
+   ],
+   "taughtIn": "permutation-tests",
+   "dependsOn": [
+    "random-assignment",
+    "p-value"
+   ]
+  },
+  {
+   "id": "permutation-distribution",
+   "term": "permutation distribution",
+   "aliases": [
+    "randomization distribution"
+   ],
+   "taughtIn": "permutation-tests",
+   "dependsOn": [
+    "null-distribution",
+    "permutation-test"
+   ]
+  },
+  {
+   "id": "simulated-p-value",
+   "term": "simulated p-value",
+   "aliases": [
+    "Monte Carlo p-value"
+   ],
+   "taughtIn": "permutation-tests",
+   "dependsOn": [
+    "permutation-distribution"
+   ]
+  },
+  {
+   "id": "sign-flipping",
+   "term": "sign flipping",
+   "aliases": [],
+   "taughtIn": "permutation-tests",
+   "dependsOn": [
+    "paired-difference",
+    "permutation-test"
+   ]
+  },
+  {
    "id": "goodness-of-fit-test",
    "term": "goodness-of-fit test",
    "aliases": [
@@ -6440,6 +6486,88 @@
    ]
   },
   {
+   "id": "crude-estimate",
+   "term": "crude estimate",
+   "aliases": [
+    "unadjusted estimate",
+    "crude difference"
+   ],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "confounding-variable"
+   ]
+  },
+  {
+   "id": "adjusted-estimate",
+   "term": "adjusted estimate",
+   "aliases": [
+    "adjusted difference"
+   ],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "crude-estimate",
+    "multiple-regression"
+   ]
+  },
+  {
+   "id": "residual-confounding",
+   "term": "residual confounding",
+   "aliases": [],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "adjusted-estimate"
+   ]
+  },
+  {
+   "id": "effect-modification",
+   "term": "effect modification",
+   "aliases": [
+    "effect modifier",
+    "effect modifiers"
+   ],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "stratified-analysis"
+   ]
+  },
+  {
+   "id": "mediator",
+   "term": "mediator",
+   "aliases": [
+    "mediators",
+    "mediating variable"
+   ],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "confounding-variable"
+   ]
+  },
+  {
+   "id": "collider",
+   "term": "collider",
+   "aliases": [
+    "colliders",
+    "collider bias"
+   ],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "confounding-variable"
+   ]
+  },
+  {
+   "id": "causal-diagram",
+   "term": "causal diagram",
+   "aliases": [
+    "causal diagrams",
+    "directed acyclic graph",
+    "DAG"
+   ],
+   "taughtIn": "adjusting-confounders",
+   "dependsOn": [
+    "confounding-variable"
+   ]
+  },
+  {
    "id": "unit-of-analysis",
    "term": "unit of analysis",
    "aliases": [
@@ -6473,6 +6601,56 @@
    "taughtIn": "choosing-a-test",
    "dependsOn": [
     "hypothesis-test"
+   ]
+  },
+  {
+   "id": "e-notation",
+   "term": "E-notation",
+   "aliases": [
+    "E notation",
+    "scientific notation in output"
+   ],
+   "taughtIn": "software-output",
+   "dependsOn": [
+    "p-value"
+   ]
+  },
+  {
+   "id": "p-value-column",
+   "term": "p-value column (Sig., Pr, Prob)",
+   "aliases": [
+    "Sig. column",
+    "Sig. (2-tailed)",
+    "Pr(>|t|)"
+   ],
+   "taughtIn": "software-output",
+   "dependsOn": [
+    "p-value",
+    "two-sided-test"
+   ]
+  },
+  {
+   "id": "complete-case-analysis",
+   "term": "complete-case analysis",
+   "aliases": [
+    "complete cases",
+    "listwise deletion"
+   ],
+   "taughtIn": "software-output",
+   "dependsOn": [
+    "observational-unit"
+   ]
+  },
+  {
+   "id": "numeric-code",
+   "term": "numeric code for a category",
+   "aliases": [
+    "numeric code",
+    "numeric codes"
+   ],
+   "taughtIn": "software-output",
+   "dependsOn": [
+    "categorical-variable"
    ]
   }
  ],
