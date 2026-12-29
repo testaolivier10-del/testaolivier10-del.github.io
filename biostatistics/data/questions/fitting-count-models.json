@@ -1,0 +1,720 @@
+{
+ "stimuli": {
+  "fitting-count-models-s1": {
+   "kind": "quantitative",
+   "title": "Two genes in guppies",
+   "text": "A fish breeder crosses guppies. If two genes are inherited independently, the offspring should show four body patterns in the ratio 9 : 3 : 3 : 1. The breeder counts 320 young fish.",
+   "invented": true,
+   "table": {
+    "caption": "Body patterns of 320 guppies (invented data for practice)",
+    "cols": [
+     "Pattern",
+     "Ratio",
+     "Observed"
+    ],
+    "rows": [
+     [
+      "Spotted, long fin",
+      "9",
+      "168"
+     ],
+     [
+      "Spotted, short fin",
+      "3",
+      "74"
+     ],
+     [
+      "Plain, long fin",
+      "3",
+      "55"
+     ],
+     [
+      "Plain, short fin",
+      "1",
+      "23"
+     ]
+    ]
+   }
+  },
+  "fitting-count-models-s2": {
+   "kind": "quantitative",
+   "title": "One protein in 150 mussels",
+   "text": "Mussels on one reef carry two forms of a protein, fast (F) and slow (S). Each mussel has two copies of the gene, so it is FF, FS or SS. Biologists test whether the reef fits Hardy-Weinberg proportions, p², 2pq and q². They estimate p, the share of F copies, from the same mussels.",
+   "invented": true,
+   "table": {
+    "caption": "Protein types on one reef (invented data for practice)",
+    "cols": [
+     "Type",
+     "Observed",
+     "Expected"
+    ],
+    "rows": [
+     [
+      "FF",
+      "42",
+      "31.74"
+     ],
+     [
+      "FS",
+      "54",
+      "?"
+     ],
+     [
+      "SS",
+      "54",
+      "43.74"
+     ]
+    ]
+   }
+  },
+  "fitting-count-models-s3": {
+   "kind": "quantitative",
+   "title": "Infections in an intensive care unit",
+   "text": "A unit counts new bloodstream infections in each of 120 weeks. The mean is 0.85 per week. If infections strike independently and at a constant rate, the weekly counts should follow a Poisson distribution.",
+   "invented": true,
+   "table": {
+    "caption": "Weekly infections (invented data for practice)",
+    "cols": [
+     "Infections in a week",
+     "Weeks observed",
+     "Weeks expected"
+    ],
+    "rows": [
+     [
+      "0",
+      "56",
+      "51.29"
+     ],
+     [
+      "1",
+      "38",
+      "43.60"
+     ],
+     [
+      "2",
+      "18",
+      "18.53"
+     ],
+     [
+      "3 or more",
+      "8",
+      "6.58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-fitting-count-models-1",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many spotted fish with long fins does the ratio predict?",
+   "stimulus": "fitting-count-models-s1",
+   "why": {
+    "correct": "The ratio has $9 + 3 + 3 + 1 = 16$ parts, so $320 \\times \\frac{9}{16} = 180$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      320,
+      [
+       9,
+       3,
+       3,
+       1
+      ],
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        320,
+        4
+       ]
+      },
+      "why": "The four patterns are not equally likely. This one gets 9 of the 16 parts."
+     },
+     {
+      "value": 168,
+      "why": "That is the observed count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-2",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the chi-square statistic.",
+   "stimulus": "fitting-count-models-s1",
+   "why": {
+    "correct": "The expected counts are 180, 60, 60 and 20. So $\\chi^2 = \\frac{144}{180} + \\frac{196}{60} + \\frac{25}{60} + \\frac{9}{20} = 0.80 + 3.27 + 0.42 + 0.45 = 4.93$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       168,
+       74,
+       55,
+       23
+      ],
+      [
+       9,
+       3,
+       3,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         168,
+         74,
+         55,
+         23
+        ],
+        [
+         1,
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "That uses 80 for each pattern. Take the expected counts from the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-3",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which critical value belongs to this test at α = 0.05?",
+   "stimulus": "fitting-count-models-s1",
+   "options": [
+    "9.488, for 4 degrees of freedom",
+    "7.815, for 3 degrees of freedom",
+    "5.991, for 2 degrees of freedom",
+    "3.841, for 1 degree of freedom"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A ratio that is stated in advance costs no extra degree of freedom.",
+    "options": [
+     "Four classes leave 3 free counts, since the total is fixed.",
+     "Right: 4 classes minus 1. The ratio came from theory, so nothing was estimated.",
+     "That would apply if one value had been estimated from the counts.",
+     "There are four classes here, not two."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-4",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chi-square is 4.93 and p = 0.18. Which report is best?",
+   "stimulus": "fitting-count-models-s1",
+   "options": [
+    "The two genes are inherited independently, as was assumed",
+    "The two genes are not independent, since 74 is far from 60",
+    "The counts are compatible with a 9 : 3 : 3 : 1 ratio",
+    "The ratio has an 18% chance of being correct"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fail to reject, and say \"compatible with\".",
+    "options": [
+     "The test cannot prove the ratio. Slightly different ratios would fit too.",
+     "That one gap is not enough. The four parts together give p = 0.18.",
+     "Right: the gaps are of a size that chance often makes.",
+     "The p-value is worked out as if the ratio were correct."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-5",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for p, the share of F copies among all the copies in the sample. Then give its value.",
+   "stimulus": "fitting-count-models-s2",
+   "why": {
+    "correct": "Each FF mussel has two F copies and each FS mussel has one: $\\frac{84 + 54}{300} = 0.46$."
+   },
+   "setup": {
+    "answer": "(2 * 42 + 54) / (2 * 150)",
+    "mistakes": [
+     {
+      "expr": "(2 * 42) / (2 * 150)",
+      "why": "That is the share of FF mussels. Count copies of the gene, two per mussel."
+     },
+     {
+      "expr": "(42 + 54) / (2 * 150)",
+      "why": "Each FF mussel carries two F copies, so count 42 twice."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           42
+          ]
+         },
+         54
+        ]
+       },
+       300
+      ]
+     },
+     "prob": true,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-6",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the expected number of FS mussels. Use p = 0.46.",
+   "stimulus": "fitting-count-models-s2",
+   "why": {
+    "correct": "$2pq = 2 \\times 0.46 \\times 0.54 = 0.4968$, and $150 \\times 0.4968 = 74.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      2,
+      0.46,
+      0.54
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        0.46,
+        0.54
+       ]
+      },
+      "why": "FS can come about in two ways, F then S or S then F. Multiply by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-7",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees of freedom does the test have?",
+   "stimulus": "fitting-count-models-s2",
+   "why": {
+    "correct": "Three classes, minus 1 for the total, minus 1 for the estimated p: $3 - 1 - 1 = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "p was estimated from the same mussels. That costs one more degree of freedom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-8",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chi-square is 11.4 and p = 0.0007. There are fewer FS mussels than expected. What can the biologists conclude?",
+   "stimulus": "fitting-count-models-s2",
+   "options": [
+    "The reef does not fit the proportions, and the reason is still open",
+    "FS mussels die more often than the FF and SS mussels on the reef",
+    "The F form of the protein will slowly disappear from this reef",
+    "The protein is not inherited, so the counts are due to pure chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The null hypothesis joins several assumptions. A misfit says that at least one of them fails.",
+    "options": [
+     "Right: mating between relatives, selection or two mixed groups could each do this.",
+     "That is one possible reason. The test does not single it out.",
+     "The test looks at one moment. It says nothing about the future.",
+     "A misfit does not question that the gene is inherited."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-9",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the expected number of weeks with no infection. Then give its value.",
+   "stimulus": "fitting-count-models-s3",
+   "why": {
+    "correct": "$P(0) = e^{-0.85} = 0.427$, and $120 \\times 0.427 = 51.3$ weeks."
+   },
+   "setup": {
+    "answer": "120 * exp(-0.85)",
+    "mistakes": [
+     {
+      "expr": "120 * 0.85 * exp(-0.85)",
+      "why": "That is the expected number of weeks with one infection."
+     },
+     {
+      "expr": "exp(-0.85) / 120",
+      "why": "Multiply the probability by the number of weeks."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       120,
+       {
+        "fn": "poisson",
+        "args": [
+         0,
+         0.85
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-10",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chi-square statistic? Use the expected counts in the table.",
+   "stimulus": "fitting-count-models-s3",
+   "why": {
+    "correct": "$\\frac{4.71^2}{51.29} + \\frac{5.60^2}{43.60} + \\frac{0.53^2}{18.53} + \\frac{1.42^2}{6.58} = 0.43 + 0.72 + 0.02 + 0.31 = 1.47$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       56,
+       38,
+       18,
+       8
+      ],
+      [
+       51.29,
+       43.6,
+       18.53,
+       6.58
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 12.26,
+      "why": "That is the sum of the gaps. Square each gap and divide it by its own expected count before you add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-11",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With 2 degrees of freedom, p = 0.48. What does this mean for the unit?",
+   "stimulus": "fitting-count-models-s3",
+   "options": [
+    "Infections are not preventable, since they are random",
+    "The weeks with 3 or more infections need an investigation",
+    "One infection sets off others, since some weeks have several",
+    "The counts give no sign that infections come in clusters"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good fit to a Poisson distribution is compatible with independent events. It does not prove that they are independent.",
+    "options": [
+     "Random in time does not mean without a cause. A lower rate is still possible.",
+     "Eight such weeks are close to the 6.6 that chance alone would bring.",
+     "Then there would be more weeks with none and more with many than expected.",
+     "Right: they look like independent events at a steady rate."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-12",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biologist sorts counts of lice on fish into 6 classes: 0, 1, 2, 3, 4, and 5 or more. The mean for the Poisson distribution comes from the same fish. The last two classes are then combined. How many degrees of freedom are left?",
+   "why": {
+    "correct": "After combining there are 5 classes. $5 - 1 - 1 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The mean was estimated from the data, so subtract one more. And count the classes after you have combined them, 5 and not 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-13",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Expected counts for a Poisson fit are 30.1, 22.6, 8.5, 2.1 and 0.7. What should you do before you work out chi-square?",
+   "options": [
+    "Drop the last two classes from the table",
+    "Combine classes at the end of the table",
+    "Round the small expected counts up to 5",
+    "Use percents, so that each class counts equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Combine neighbors at the end until the expected counts are large enough, and count the classes again.",
+    "options": [
+     "Then units go missing, and the expected counts no longer add up to the total.",
+     "Right: 8.5 + 2.1 + 0.7 = 11.3 is large enough. Joining just the last two gives 2.8, still below 5.",
+     "Expected counts come from the model. You may not change them.",
+     "Chi-square needs counts. Percents hide the size of the sample."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-14",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sea urchins gather around a few good rocks. Compared with a Poisson distribution with the same mean, what will counts per square look like?",
+   "options": [
+    "Fewer empty squares and fewer crowded ones",
+    "The same number of empty squares, but a larger mean",
+    "More empty squares and more crowded ones",
+    "Fewer empty squares and more crowded ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A clumped pattern has too many units at both ends. Look at the direction of the gaps, not just at p.",
+    "options": [
+     "That is an evenly spaced pattern.",
+     "The Poisson distribution was given the same mean.",
+     "Right: the variance is larger than the mean.",
+     "Then the mean would be larger too."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-15",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these tests lose one degree of freedom more than classes − 1? Select all that apply.",
+   "options": [
+    "F<sub>2</sub> pea plants against a 3 : 1 ratio",
+    "Genotypes against Hardy-Weinberg proportions, with p from the same sample",
+    "Six faces of a die against 1/6 each",
+    "Ticks per dog against a Poisson distribution with the mean of the same dogs"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask where the expected proportions come from. If the same data helped to set them, you pay for it.",
+    "options": [
+     "The ratio is stated by theory. Nothing is estimated.",
+     "Right: p was estimated from the data.",
+     "The proportions are known in advance.",
+     "Right: the mean was estimated from the data."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-16",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does an estimated parameter cost a degree of freedom?",
+   "options": [
+    "An estimate is less exact than theory, so the critical value has to go up",
+    "The number of classes falls by one each time that a value is estimated",
+    "One unit of the sample was used up to work out the estimate",
+    "The model was fitted to the data, so the gaps come out smaller"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If you ignore this, the critical value is too high and you miss real misfits.",
+    "options": [
+     "The critical value goes down when degrees of freedom are lost.",
+     "The classes stay as they are.",
+     "Each unit still counts. Degrees of freedom here have to do with classes.",
+     "Right: a smaller chi-square is then expected even if the model is right, so the bar has to be lower."
+    ]
+   }
+  },
+  {
+   "id": "bst-fitting-count-models-17",
+   "unit": "categorical-tests",
+   "topic": "fitting-count-models",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cross should give red and white flowers in a 3 : 1 ratio. Of 80 plants, 49 are red and 31 are white. Complete the report.",
+   "why": {
+    "correct": "$\\frac{(49 - 60)^2}{60} + \\frac{(31 - 20)^2}{20} = 2.02 + 6.05 = 8.07$."
+   },
+   "specific": {
+    "frame": "The ratio predicts ___ red plants. Chi-square is 8.07 with ___ degree(s) of freedom, so at α = 0.05 you ___ the 3 : 1 ratio.",
+    "slots": {
+     "a": {
+      "label": "Expected",
+      "options": [
+       "60",
+       "40",
+       "49"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a 1 : 1 ratio.",
+       "2": "That is the observed count."
+      }
+     },
+     "b": {
+      "label": "Degrees of freedom",
+      "options": [
+       "1",
+       "2",
+       "79"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two classes minus 1.",
+       "2": "It is the number of classes that counts, not the number of plants."
+      }
+     },
+     "c": {
+      "label": "Decision",
+      "options": [
+       "reject",
+       "fail to reject"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "8.07 is larger than the critical value of 3.841."
+      }
+     }
+    },
+    "model": "The ratio predicts 60 red plants. Chi-square is 8.07 with 1 degree of freedom, so at α = 0.05 you reject the 3 : 1 ratio."
+   }
+  }
+ ]
+}

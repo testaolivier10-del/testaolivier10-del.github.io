@@ -1,0 +1,71 @@
+{
+ "topic": "fitting-count-models",
+ "hook": "A cross should give one red, two pink and one white flower out of every four. You grow 160 seedlings and count 52, 71 and 37. Is your theory of the cross in trouble?",
+ "prereq": [
+  {
+   "q": "How do you get degrees of freedom for a goodness-of-fit test with stated proportions?",
+   "options": [
+    "Categories minus 1",
+    "Sample size minus 1",
+    "Categories times sample size"
+   ],
+   "correct": 0,
+   "why": "All but one of the counts are free once the total is known.",
+   "review": "chi-square-goodness-of-fit"
+  },
+  {
+   "q": "For a Poisson distribution with mean 2, what is P(0)?",
+   "options": [
+    "e to the power −2",
+    "2 times e to the power −2",
+    "1 divided by 2"
+   ],
+   "correct": 0,
+   "why": "With k = 0 the formula leaves just the power of e.",
+   "review": "poisson-counts"
+  }
+ ],
+ "figure": {
+  "figure": "count-models-galls",
+  "caption": "Too many leaves at both ends: galls come in groups."
+ },
+ "chain": [
+  {
+   "cause": "A theory predicts proportions",
+   "effect": "multiply them by the total to get expected counts"
+  },
+  {
+   "cause": "The theory leaves one value open, such as a mean",
+   "effect": "estimate it from the data and give up one more degree of freedom"
+  },
+  {
+   "cause": "Some expected counts are too small",
+   "effect": "combine neighboring classes"
+  },
+  {
+   "cause": "Chi-square is large",
+   "effect": "look at the gaps to see which assumption may have failed"
+  }
+ ],
+ "ideas": [
+  "Genetic ratio from theory: df = classes − 1.",
+  "Hardy-Weinberg: estimate p by counting gene copies. For three genotypes df = 1.",
+  "Poisson: expected = number of units × P(k), and df = classes − 2 if the mean comes from the data.",
+  "Combine classes first, then count them."
+ ],
+ "misconception": {
+  "wrong": "If the counts fit a Poisson distribution, the events must be independent.",
+  "right": "A good fit is compatible with independence. It does not prove it, and with few units many patterns fit."
+ },
+ "check": [
+  "bst-fitting-count-models-1",
+  "bst-fitting-count-models-2",
+  "bst-fitting-count-models-3",
+  "bst-fitting-count-models-6",
+  "bst-fitting-count-models-7",
+  "bst-fitting-count-models-10",
+  "bst-fitting-count-models-12",
+  "bst-fitting-count-models-14"
+ ],
+ "summary": "The goodness-of-fit test can check a whole model. Work out the proportions that the model predicts, turn them into counts, and compare. Each value that you estimate from the same data costs a degree of freedom. If the model fails, the pattern of gaps gives hints about the reason."
+}
