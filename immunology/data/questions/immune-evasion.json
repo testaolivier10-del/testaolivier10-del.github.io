@@ -1,0 +1,768 @@
+{
+ "stimuli": {
+  "immune-evasion-s1": {
+   "kind": "quantitative",
+   "title": "Twelve seasons of one surface protein",
+   "text": "Ferret antiserum is raised against the influenza strain of 2014. It is then tested against the strains of later seasons, and against the strain of 2014 itself. The table gives the dilution at which the serum still blocks the virus.",
+   "invented": true,
+   "table": {
+    "caption": "Blocking of five viruses by one antiserum (invented data for practice)",
+    "cols": [
+     "Virus tested",
+     "Titer of antiserum to the 2014 strain",
+     "Changes in the surface protein since 2014"
+    ],
+    "rows": [
+     [
+      "2014 strain",
+      "1:1280",
+      "0"
+     ],
+     [
+      "2016 strain",
+      "1:640",
+      "4"
+     ],
+     [
+      "2018 strain",
+      "1:160",
+      "9"
+     ],
+     [
+      "2021 strain",
+      "1:40",
+      "17"
+     ],
+     [
+      "2021 strain of the other influenza A subtype",
+      "under 1:10",
+      "not comparable"
+     ]
+    ]
+   }
+  },
+  "immune-evasion-s2": {
+   "kind": "quantitative",
+   "title": "Where did each segment come from?",
+   "text": "The genome of an influenza A virus comes in eight separate segments. A new virus is found in people, and each of its segments is traced to the viruses it most closely matches.",
+   "invented": true,
+   "table": {
+    "caption": "Where the eight segments of one new virus came from (invented data for practice)",
+    "cols": [
+     "Segment",
+     "Closest match",
+     "Protein it carries"
+    ],
+    "rows": [
+     [
+      "1",
+      "pig virus of one lineage",
+      "part of the copying machinery"
+     ],
+     [
+      "2",
+      "pig virus of another lineage",
+      "part of the copying machinery"
+     ],
+     [
+      "3",
+      "bird virus",
+      "part of the copying machinery"
+     ],
+     [
+      "4",
+      "pig virus of one lineage",
+      "the surface protein that binds the cell"
+     ],
+     [
+      "5",
+      "human seasonal virus",
+      "internal protein"
+     ],
+     [
+      "6",
+      "pig virus of another lineage",
+      "the surface enzyme that releases new virus"
+     ],
+     [
+      "7",
+      "pig virus of one lineage",
+      "internal protein"
+     ],
+     [
+      "8",
+      "human seasonal virus",
+      "internal protein"
+     ]
+    ]
+   }
+  },
+  "immune-evasion-s3": {
+   "kind": "quantitative",
+   "title": "Waves in the blood",
+   "text": "A person is infected with an African trypanosome, a protozoan parasite that lives in blood and covers itself with millions of copies of one surface coat protein. Blood is sampled every three days.",
+   "invented": true,
+   "table": {
+    "caption": "Parasites and coat proteins over 30 days (invented data for practice)",
+    "cols": [
+     "Day",
+     "Parasites per mL",
+     "Coat protein found on most parasites",
+     "Antibody present against coat 1"
+    ],
+    "rows": [
+     [
+      "6",
+      "4,000,000",
+      "coat 1",
+      "no"
+     ],
+     [
+      "12",
+      "9,000",
+      "coat 1 and coat 2",
+      "yes"
+     ],
+     [
+      "18",
+      "6,000,000",
+      "coat 2",
+      "yes"
+     ],
+     [
+      "24",
+      "20,000",
+      "coat 2 and coat 3",
+      "yes"
+     ],
+     [
+      "30",
+      "5,000,000",
+      "coat 3",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "immune-evasion-s4": {
+   "kind": "quantitative",
+   "title": "Four genes, four tricks",
+   "text": "A large virus is studied by removing one of its genes at a time and infecting cells in a dish. Four readings are taken.",
+   "invented": true,
+   "table": {
+    "caption": "Four readings after removing one gene at a time (invented data for practice)",
+    "cols": [
+     "Virus",
+     "MHC class I on the cell surface (% of uninfected)",
+     "C3b landing on infected cells (units)",
+     "Killing by NK cells (%)",
+     "Virus yield in a day (fold)"
+    ],
+    "rows": [
+     [
+      "complete virus",
+      "11",
+      "4",
+      "14",
+      "1,000"
+     ],
+     [
+      "gene A removed",
+      "96",
+      "5",
+      "15",
+      "260"
+     ],
+     [
+      "gene B removed",
+      "12",
+      "38",
+      "13",
+      "300"
+     ],
+     [
+      "gene C removed",
+      "10",
+      "4",
+      "61",
+      "240"
+     ],
+     [
+      "gene D removed",
+      "12",
+      "5",
+      "16",
+      "960"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-immune-evasion-1",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first four rows show?",
+   "stimulus": "immune-evasion-s1",
+   "options": [
+    "Antibody fails completely as soon as one change appears",
+    "A few changes at a time lower the fit of the antibody",
+    "Antibody to the 2014 strain fits each later strain as well",
+    "The later viruses grow faster, so more serum is needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is antigenic drift, and it is why the vaccine strains are reviewed every year.",
+    "options": [
+     "The 2016 strain is still blocked at 1:640.",
+     "Right: the titer falls step by step as the changes add up.",
+     "The titer falls from 1:1280 to 1:40 across the rows.",
+     "A titer measures blocking by dilution, not how fast a virus grows."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-2",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many doubling steps lie between the titer against the 2014 strain and the titer against the 2021 strain?",
+   "stimulus": "immune-evasion-s1",
+   "why": {
+    "correct": "$\\frac{1280}{40} = 32$, and $\\log_2 32 = 5$ steps."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      40,
+      1280
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the factor. Each doubling step halves the titer, so ask how many halvings give 32."
+     },
+     {
+      "value": 1240,
+      "why": "That is the difference between the two denominators."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-3",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the serum fail completely against the other subtype?",
+   "stimulus": "immune-evasion-s1",
+   "options": [
+    "That virus carries a surface protein of a different kind",
+    "The blocking test gives no reading with that subtype",
+    "Its surface protein differs far too much",
+    "Ferrets are unable to make antibody against that subtype"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Drift lowers the fit step by step. Shift puts a protein in front of us that our memory has never seen.",
+    "options": [
+     "Both subtypes carry the same kind of surface protein, in different forms.",
+     "The same test reads both, and the reading here is below 1:10.",
+     "Right: this is the gap that an antigenic shift creates.",
+     "The serum was raised against the 2014 strain rather than against this one."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-4",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person was last infected in 2016. Which outcome fits the table best for a 2021 infection?",
+   "stimulus": "immune-evasion-s1",
+   "options": [
+    "Full protection, since the surface protein is similar",
+    "Infection is likely, and the illness may be milder",
+    "A worse illness than in a person infected for the first time",
+    "No protection of any kind against this strain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Drift explains why influenza can be caught again and again.",
+    "options": [
+     "Nine to seventeen changes lower the titer by a factor of 16 or more.",
+     "Right: antibody fits poorly, and memory cells still answer faster than the first time.",
+     "Nothing in the table points to that, and a partial fit still helps.",
+     "Memory T cells read parts of the virus that change far less."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-5",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which process does this table describe?",
+   "stimulus": "immune-evasion-s2",
+   "options": [
+    "Drift by small mutations in one segment",
+    "A copying error during the growth of the virus",
+    "Recombination inside a single segment",
+    "Reassortment, the swap of whole segments"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reassortment needs two viruses in the same cell, which is why animals that can be infected by several kinds matter.",
+    "options": [
+     "That would leave every segment with the same ancestor.",
+     "A copying error changes letters, not the source of a whole segment.",
+     "The whole segments come from different sources here.",
+     "Right: segments from different viruses are mixed in one new virus."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-6",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the eight segments came from a pig virus of some lineage?",
+   "stimulus": "immune-evasion-s2",
+   "why": {
+    "correct": "Segments 1, 2, 4, 6 and 7, so $\\frac{5}{8} \\times 100 = 62.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is the share from the other sources."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-7",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a swap in segment 4 matter more for the immune system than a swap in segment 5?",
+   "stimulus": "immune-evasion-s2",
+   "options": [
+    "Segment 4 carries the protein antibody blocks",
+    "Segment 4 is the largest of the eight segments of the genome",
+    "Segment 5 is the one segment that stays with its virus",
+    "Peptides of internal proteins are hidden from T cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The segments that carry the two surface proteins decide what the antibody of a population is worth.",
+    "options": [
+     "Right: a new surface protein meets little antibody in a population.",
+     "Size is not what decides how much a swap matters to the immune system.",
+     "Any of the eight segments can be swapped in the same way.",
+     "T cells read peptides from internal proteins on MHC class I."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-8",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about this kind of change are right? Select all that apply.",
+   "stimulus": "immune-evasion-s2",
+   "options": [
+    "It needs two different viruses in the same cell",
+    "It can produce a virus that most people have no antibody against",
+    "It happens season by season in small steps",
+    "It affects viruses whose genome is a single piece"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "CDC counts four influenza pandemics in the past 100 years, the most recent in 2009 (CDC, \"How flu viruses can change\", reviewed 17 September 2024).",
+    "options": [
+     "Segments can only be mixed where both genomes are present.",
+     "That is what makes a shift dangerous.",
+     "Small yearly changes are drift; shift is rare.",
+     "A genome in one piece has no segments to swap."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-9",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the rise and fall of the counts?",
+   "stimulus": "immune-evasion-s3",
+   "options": [
+    "The antibody response gives out after the twelfth day",
+    "The parasite pauses its dividing for a few days at a time",
+    "The blood samples were taken at unlucky moments",
+    "Antibody clears one coat while the next coat grows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A parasite with more than a thousand coat genes can keep ahead of antibody for a long time.",
+    "options": [
+     "Antibody against coat 1 is still present in the blood at day 30.",
+     "Then the coat on the surface would not change with each new wave.",
+     "The same sawtooth pattern shows up at any sampling interval.",
+     "Right: each wave carries a different coat protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-10",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor do the parasites fall between day 6 and day 12?",
+   "stimulus": "immune-evasion-s3",
+   "why": {
+    "correct": "$\\frac{4{,}000{,}000}{9{,}000} \\approx 444$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      4000000,
+      9000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 3991000,
+      "why": "That is the difference in parasites per milliliter, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-11",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is a vaccine against one coat protein unlikely to protect?",
+   "stimulus": "immune-evasion-s3",
+   "options": [
+    "The parasite carries no surface protein other than the coat",
+    "It can switch to coats the vaccine never showed",
+    "Antibody fails to reach a parasite that lives in the blood",
+    "B cells do not recognize the coat protein of this parasite"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work on these diseases looks for parts that the parasite cannot change, rather than the coat itself.",
+    "options": [
+     "What matters is how many different coats it is able to put on.",
+     "Right: one of more than a thousand coat genes is used at a time.",
+     "Blood is where antibody works best, which is why the waves fall.",
+     "Each wave is cleared by antibody raised against its own coat."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-12",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this parasite have in common with influenza drift?",
+   "stimulus": "immune-evasion-s3",
+   "options": [
+    "Both swap whole segments of the genome between strains",
+    "Both change what antibody recognizes",
+    "Both hide from antibody inside the cells of the host",
+    "Both keep the host from making useful antibody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antigenic variation is one answer to a problem many microbes share.",
+    "options": [
+     "Segments are swapped in influenza shift, and this parasite does not.",
+     "Right: the mechanisms differ and the result for antibody is the same.",
+     "This parasite lives outside cells, in blood and in tissue fluid.",
+     "The host makes antibody against each wave of this parasite."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-13",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does gene A do for the virus?",
+   "stimulus": "immune-evasion-s4",
+   "options": [
+    "It holds NK cells back from killing the infected cell",
+    "It speeds up the copying of the viral genome",
+    "It lowers MHC class I on the infected cell",
+    "It stops complement proteins from landing on the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hiding from CD8 T cells is a common trick, and it comes with a cost.",
+    "options": [
+     "That belongs to gene C, where killing rises from 14% to 61%.",
+     "Yields fall when any of three genes goes, so this is not special to A.",
+     "Right: without it class I returns to 96% of normal.",
+     "That belongs to gene B, where C3b rises from 4 to 38 units."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-14",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might a virus need gene C as well as gene A?",
+   "stimulus": "immune-evasion-s4",
+   "options": [
+    "Gene C blocks antibody, which no other gene here does",
+    "Gene C puts class I back after gene A has lowered it",
+    "Gene C replaces the copying machinery of the host cell",
+    "Low class I invites NK cells, and gene C holds them back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From Chapter 10: missing self makes a cell easier for an NK cell to kill.",
+    "options": [
+     "The table carries no reading for antibody at all.",
+     "Class I stays at 10% of normal when gene C is removed.",
+     "That would not show up as a change in killing by NK cells.",
+     "Right: the two tricks cover each other."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-15",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the virus yield lower when gene A is removed?",
+   "stimulus": "immune-evasion-s4",
+   "why": {
+    "correct": "$\\frac{1{,}000}{260} \\approx 3.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1000,
+      260
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 740,
+      "why": "That is the difference in fold yield, not a ratio of the two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-16",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion about gene D from this table?",
+   "stimulus": "immune-evasion-s4",
+   "options": [
+    "It is not really part of the genome of this virus",
+    "It does something these readings do not measure",
+    "It is the gene that drives the growth of the virus",
+    "It blocks complement in the same way as gene B does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An experiment answers the questions it asks. A gene that changes nothing here may still matter in a person.",
+    "options": [
+     "It is in the complete virus, and removing it changes the yield a little.",
+     "Right: nothing changes much when gene D is removed.",
+     "The yield falls by about 4% without it, so growth hardly depends on it.",
+     "C3b stays at 5 units without it, close to the complete virus."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-17",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a serotype?",
+   "options": [
+    "A strain that antibody tells apart from others",
+    "A strain that grows in serum rather than inside host cells",
+    "A microbe that has been found in the blood of a patient",
+    "A virus that has swapped one segment of its genome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More than a hundred serotypes of common cold viruses is one reason colds come back.",
+    "options": [
+     "Right: immunity to one serotype often does not cover another.",
+     "Serotypes are defined by antibody binding, not by where they grow.",
+     "Blood is where it may be found, and that is not what the word means.",
+     "That is a reassortant, which may or may not be a new serotype."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-18",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are ways that microbes evade the immune response? Select all that apply.",
+   "options": [
+    "Binding antibody tightly by the ends of its arms",
+    "Showing more peptides of its own proteins on class II",
+    "Raising the amount of interferon that neighbors make",
+    "Keeping MHC class I off the infected cell",
+    "Changing the surface that antibody binds"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Hide, change, block, damp down: four headings that cover most of what microbes do.",
+    "options": [
+     "Those are the ends that mark the microbe for phagocytes.",
+     "More peptides shown means more help for the response.",
+     "That would work against the microbe rather than for it.",
+     "This hides the cell from CD8 T cells.",
+     "Antigenic variation, by several different mechanisms."
+    ]
+   }
+  },
+  {
+   "id": "imm-immune-evasion-19",
+   "unit": "infection-evolution",
+   "topic": "immune-evasion",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two kinds of change in influenza A.",
+   "why": {
+    "correct": "Drift asks for a new vaccine each year. Shift is how pandemics begin."
+   },
+   "specific": {
+    "frame": "Small mutations that build up season by season are called ___. A swap of whole segments between two viruses in one cell is called ___, and it matters because ___.",
+    "slots": {
+     "a": {
+      "label": "Small changes over seasons",
+      "options": [
+       "antigenic drift",
+       "antigenic shift"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A shift is sudden and comes from swapped segments."
+      }
+     },
+     "b": {
+      "label": "A swap of whole segments",
+      "options": [
+       "antigenic shift",
+       "somatic hypermutation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a change in our own antibody genes, not in a virus."
+      }
+     },
+     "c": {
+      "label": "Why it matters",
+      "options": [
+       "few people have antibody that fits the new surface protein",
+       "the virus loses the ability to infect people"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A new surface protein that nobody has met spreads more easily, not less."
+      }
+     }
+    },
+    "model": "Antigenic drift; antigenic shift; few people have fitting antibody."
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+<p>One infection with measles protects for life. Influenza can be caught again three winters later. The difference is not in our memory. It is that influenza can change the part of itself that our antibodies grip, and measles, for reasons still being studied, changes it very little.</p>
+<p><b>Immune evasion</b> is the name for everything a microbe does to lower the effect of the response. It falls into four groups: hide, change, block, damp down.</p>
+<figure id="fig-four" data-fig="immune-evasion-four-ways"><figcaption>Most successful pathogens use more than one.</figcaption></figure>
+
+<h2>Hiding</h2>
+<p>A latent herpesvirus keeps its genome in a long-lived cell and makes almost no protein, so almost no viral peptide reaches class I. Bacteria inside a vesicle are out of reach of antibody. Some microbes live where few immune cells go, such as the inside of the eye or the central nervous system.</p>
+
+<h2>Changing: drift</h2>
+<p><b>Antigenic variation</b> is change in the surface that antibody recognizes. In influenza A and B the slow form of it is <b>antigenic drift</b>: the copying enzyme makes mistakes, and the mutations that survive are often those that antibody then fits less well. Season by season, the amount of change adds up.</p>
+<p>You can measure it. Serum raised against one strain is tested against later ones, and the titer, the last dilution that still blocks the virus, falls as the number of changes rises. That falling titer is the reason the strains in the vaccine are reviewed every year (CDC, "How flu viruses can change", reviewed 17 September 2024).</p>
+<div class="worked">
+<p><b>Worked problem: read a drift series.</b> Antiserum to the 2014 strain blocks the 2014 strain at 1:1280, the 2016 strain at 1:640, the 2018 strain at 1:160 and the 2021 strain at 1:40. How much has the fit fallen, and what does that mean for a person last infected in 2014?</p>
+<p><b>1. Fall from 2014 to 2021:</b> $\frac{1280}{40} = 32$ times.</p>
+<p><b>2. In doubling steps:</b> $\log_2 32 = 5$ steps.</p>
+<p><b>3. Per season:</b> about 32 times over seven years, so roughly a halving every season and a half.</p>
+<p><b>4. For the person:</b> antibody still binds, but far less of it fits. Infection is likely; the illness is often milder, because memory cells answer faster than they did the first time and because T cells read parts of the virus that change much less.</p>
+</div>
+
+<h2>Changing: shift</h2>
+<p>The genome of an influenza A virus comes in eight separate segments. If two different influenza A viruses infect the same cell, the new virus particles can take segments from both. That swap is <b>reassortment</b>, and when it hands a virus a surface protein that people have hardly met, the result is <b>antigenic shift</b>.</p>
+<figure id="fig-drift" data-fig="immune-evasion-drift-shift"><figcaption>Drift is a staircase. Shift is a jump.</figcaption></figure>
+<p>CDC counts four influenza pandemics in the past hundred years. The most recent began in spring 2009 with an H1N1 virus whose genes came from North American swine, Eurasian swine, human and bird viruses. The important point for immunology is simple: almost nobody had antibody that fit its surface protein, so age-old partial protection did not apply.</p>
+<table class="compare">
+<thead><tr><th></th><th>Drift</th><th>Shift</th></tr></thead>
+<tbody>
+<tr><th>Mechanism</th><td>point mutations in the surface genes</td><td>whole segments swapped between viruses</td></tr>
+<tr><th>Speed</th><td>every season</td><td>rare</td></tr>
+<tr><th>Who is affected</th><td>partial protection falls</td><td>almost nobody has fitting antibody</td></tr>
+<tr><th>Found in</th><td>influenza A and B</td><td>influenza A</td></tr>
+</tbody>
+</table>
+
+<h2>Changing: a bank of coats</h2>
+<p>African trypanosomes do the same job in another way. The parasite is covered with about ten million copies of one surface coat protein, and its genome holds more than a thousand genes for different versions of it. Only one is read at a time, from one of about fifteen sites near the ends of chromosomes (Mugnier and colleagues, PLoS Pathogens 2016). Antibody clears the parasites carrying the coat it was raised against, and the few that have switched grow into the next wave. The result is the sawtooth pattern of parasites in blood that doctors have drawn since the 1900s.</p>
+<p>Similar banks of surface genes are found in the bacteria that cause relapsing fever, and a related trick lets some bacteria carry dozens of different <b>serotypes</b>, strains that antibody tells apart. Immunity to one serotype of a common cold virus leaves you open to a hundred others, which is most of the answer to why colds keep coming.</p>
+
+<h2>Blocking a step</h2>
+<p>Large DNA viruses carry whole sets of genes for this. One keeps MHC class I from reaching the surface, so CD8 T cells find no target. Another binds the Fc region of IgG the wrong way round, so antibody on the cell surface cannot be read by phagocytes. Bacteria recruit our own complement regulators, factor H above all, onto their surface so that C3b is taken apart as fast as it lands.</p>
+<p>Each trick has a price. A cell with little class I is a target for NK cells, which is why viruses that lower class I usually carry a second gene that holds NK cells back, for example a decoy that binds the inhibitory receptor.</p>
+<div class="worked">
+<p><b>Worked problem: match a gene to a trick.</b> A virus is tested with one gene removed at a time. The complete virus leaves 11% of normal class I, 4 units of C3b, 14% NK killing and a yield of 1,000-fold. Removing gene A gives 96% class I; gene B gives 38 units of C3b; gene C gives 61% NK killing; gene D changes nothing much. Name what A, B and C do, and say what the experiment cannot tell you about D.</p>
+<p><b>1. Gene A:</b> class I rises eightfold without it, so A keeps class I off the surface.</p>
+<p><b>2. Gene B:</b> C3b rises from 4 to 38 units, so B blocks complement.</p>
+<p><b>3. Gene C:</b> NK killing rises from 14% to 61%, so C holds NK cells back, which is the partner trick to A.</p>
+<p><b>4. Gene D:</b> nothing here changes. It may act on something not measured, or only in a whole animal. An experiment answers the question it asks.</p>
+</div>
+
+<h2>Damping the response down</h2>
+<p>Some large viruses carry a copy of a host cytokine receptor and release it, so that the cytokine is soaked up before it reaches a cell. Others carry a version of IL-10, which quiets the response. Long worm infections damp responses down with regulatory T cells, as the last topic described.</p>
+
+<h2>What the first meeting leaves behind</h2>
+<p>When a drifted strain arrives, the memory B cells of the earlier strain answer first and fastest, since they already fit a little. Their antibody is aimed at the parts that the two strains share, and the response to the genuinely new parts is smaller than it would be in someone meeting the virus for the first time. This is <b>immune imprinting</b>, long known as original antigenic sin. It is not all bad: for some unfamiliar influenza subtypes, people seem to be better protected if the subtype resembles the one they met as children. It does mean that two people of different ages, given the same vaccine, do not answer in the same way.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling every change a shift.</b> Shift means whole segments swapped, which needs a segmented genome.</li>
+<li><b>Thinking evasion is complete.</b> Each wave of trypanosomes is cleared; drifted influenza still meets partial immunity.</li>
+<li><b>Forgetting the cost.</b> Hiding from T cells by removing class I invites NK cells.</li>
+<li><b>Mixing serotype with strain.</b> A serotype is a strain antibody can tell apart, which is what decides cross protection.</li>
+</ul>
