@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "carbon-cycle-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Where did the carbon of 2025 go?",
+   "text": "A gigatonne (Gt) is a billion tonnes. The numbers count the carbon (C) in the CO₂. They are first estimates and may be revised.",
+   "source": "Friedlingstein and colleagues, Global Carbon Budget 2026 (preprint, November 2026)",
+   "table": {
+    "caption": "Global carbon budget for 2025",
+    "cols": [
+     "Term",
+     "GtC in 2025"
+    ],
+    "rows": [
+     [
+      "Fossil fuels and cement",
+      "10.5"
+     ],
+     [
+      "Clearing of land, net",
+      "1.2"
+     ],
+     [
+      "Increase in the air",
+      "4.4"
+     ],
+     [
+      "Taken up by the ocean",
+      "3.2"
+     ],
+     [
+      "Taken up by plants and soils",
+      "3.6"
+     ]
+    ]
+   }
+  },
+  "carbon-cycle-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Three states of a bog",
+   "text": "Towers measured the exchange of CO₂ on a wet bog, on a part that was drained for farming 40 years ago, and on a drained part that was made wet again 10 years ago. Methane and carbon lost in water are left out.",
+   "invented": true,
+   "table": {
+    "caption": "Carbon exchange of a bog (invented data for practice)",
+    "cols": [
+     "Site",
+     "Gross production (gC per m² per year)",
+     "Respiration of plants and decomposers (gC per m² per year)"
+    ],
+    "rows": [
+     [
+      "Wet",
+      "510",
+      "460"
+     ],
+     [
+      "Drained",
+      "680",
+      "900"
+     ],
+     [
+      "Wet again",
+      "560",
+      "540"
+     ]
+    ]
+   }
+  },
+  "carbon-cycle-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Traps under the waves",
+   "text": "Funnel-shaped traps catch sinking particles at two depths. Net primary production (NPP) of the water above was measured at the same time. All values are in mg of carbon per m² per day.",
+   "invented": true,
+   "table": {
+    "caption": "Carbon that sinks (invented data for practice)",
+    "cols": [
+     "Site",
+     "NPP",
+     "Sinking past 100 m",
+     "Sinking past 1,000 m"
+    ],
+    "rows": [
+     [
+      "Blue open ocean",
+      "300",
+      "15",
+      "1.5"
+     ],
+     [
+      "Spring bloom of diatoms",
+      "1,200",
+      "300",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-carbon-cycle-ecology-1",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which process takes the most carbon out of the air each year?",
+   "options": [
+    "The weathering of rock on mountains",
+    "The burial of dead algae in the sea floor",
+    "Photosynthesis on land",
+    "The growth of shells and coral skeletons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Respiration and fire return nearly all of it.",
+    "options": [
+     "It matters over millions of years, but each year it is tiny.",
+     "A very small share of what algae fix is ever buried.",
+     "Right: more than 100 billion tonnes a year.",
+     "Making a shell gives off CO₂ to the water around it."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-2",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all the carbon that people released in 2025 stayed in the air?",
+   "stimulus": "carbon-cycle-ecology-s1",
+   "why": {
+    "correct": "All emissions: $10.5 + 1.2 = 11.7$. $\\frac{4.4}{11.7} = 38\\%$. Over many years the average is a bit below half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4.4,
+      11.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.4,
+        10.5
+       ]
+      },
+      "why": "You left out the clearing of land. Total emissions are 11.7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-3",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many ppm did CO₂ in the air rise? (1 ppm of CO₂ in the air holds 2.12 GtC.)",
+   "stimulus": "carbon-cycle-ecology-s1",
+   "why": {
+    "correct": "$\\frac{4.4}{2.12} = 2.1$ ppm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.4,
+      2.12
+     ]
+    },
+    "prob": false,
+    "unit": "ppm",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.4,
+        2.12
+       ]
+      },
+      "why": "Each ppm holds 2.12 GtC, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11.7,
+        2.12
+       ]
+      },
+      "why": "That would be the rise if all emissions stayed in the air."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-4",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The uptake by air, ocean and land adds up to 11.2, not to 11.7. What does the gap tell you?",
+   "stimulus": "carbon-cycle-ecology-s1",
+   "options": [
+    "Each term is measured or modeled on its own, and each has errors",
+    "Some of the carbon left the Earth for space during the year",
+    "The ocean gave off 0.5 GtC that year instead of taking it up",
+    "People released less than the table says, since numbers are rounded down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Matter is conserved. If a budget does not close, look for the error in the estimates.",
+    "options": [
+     "Right: the gap of 0.5 GtC is called the budget imbalance.",
+     "Hardly any carbon escapes. The mass balance holds.",
+     "The table lists the ocean as a net uptake of 3.2.",
+     "One rounded digit cannot explain 0.5."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-5",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose emissions stayed at 11.7 GtC a year from now on. What would CO₂ in the air do?",
+   "stimulus": "carbon-cycle-ecology-s1",
+   "options": [
+    "It would stay at the level of today",
+    "It would go on rising",
+    "It would fall, since plants would catch up",
+    "It would double each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Emissions are a flux, the CO₂ in the air is a pool. To stop the rise, the net inflow has to reach zero.",
+    "options": [
+     "That needs inputs equal to uptake. Uptake is smaller.",
+     "Right: a steady inflow above the outflow fills the pool further.",
+     "Uptake grows as CO₂ rises, but it stays below emissions.",
+     "The rise was about 2 ppm on more than 420."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-6",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net ecosystem production of the drained part, in gC per m² per year?",
+   "stimulus": "carbon-cycle-ecology-s2",
+   "why": {
+    "correct": "$680 - 900 = -220$. The bog loses carbon to the air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      680,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 220,
+      "why": "The sign matters. More is respired than fixed, so the result is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-7",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The drained part holds 55 kg of carbon per m² in its peat. For how many years could it go on losing carbon at this rate?",
+   "stimulus": "carbon-cycle-ecology-s2",
+   "why": {
+    "correct": "$55\\text{ kg} = 55{,}000\\text{ g}$. $\\frac{55000}{220} = 250$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      55000,
+      220
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "Use the same unit for both: 55 kg is 55,000 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-8",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plants grow better on the drained part. Why does it lose carbon all the same?",
+   "stimulus": "carbon-cycle-ecology-s2",
+   "options": [
+    "The plants there respire more than they fix",
+    "Its plants take carbon out of the peat with their roots",
+    "Rain washes the peat away",
+    "Air enters the peat, and decomposers speed up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Peat is a pool built up over thousands of years. It lasts as long as it is wet.",
+    "options": [
+     "Total respiration includes that of decomposers, which is the part that grew most.",
+     "Plants take their carbon from the air.",
+     "The table shows gas exchange, not erosion.",
+     "Right: without oxygen, dead moss hardly rots. With oxygen, it does."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-9",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the part that was made wet again fits the data?",
+   "stimulus": "carbon-cycle-ecology-s2",
+   "options": [
+    "It has regained the carbon that was lost",
+    "It gains carbon faster than the wet bog does",
+    "It gains a little instead of losing",
+    "It still loses carbon, though less than before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Wet bogs also give off methane, so a full climate account needs that gas too.",
+    "options": [
+     "At 20 g a year that takes hundreds of years.",
+     "It gains 20, the wet bog 50.",
+     "Right: 560 − 540 = +20. Stopping the loss of 220 is the larger effect.",
+     "Gross production is larger than respiration."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-10",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the NPP sinks past 100 m during the spring bloom?",
+   "stimulus": "carbon-cycle-ecology-s3",
+   "why": {
+    "correct": "$\\frac{300}{1200} = 25\\%$. In the blue open ocean it is 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      300,
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You counted past 1,000 m. The question asks about 100 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-11",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the carbon that passes 100 m in the blue open ocean is lost before it reaches 1,000 m?",
+   "stimulus": "carbon-cycle-ecology-s3",
+   "why": {
+    "correct": "$\\frac{1.5}{15} = 10\\%$ arrives, so 90% is eaten or rots on the way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "pct",
+       "args": [
+        1.5,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share that arrives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-12",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature of a diatom bloom helps to explain its larger share of sinking carbon?",
+   "stimulus": "carbon-cycle-ecology-s3",
+   "options": [
+    "Its cells are large and heavy and stick together",
+    "Its cells swim down to escape the light",
+    "Its cells carry out no respiration, so their carbon stays",
+    "Its cells hold more carbon dioxide gas than other cells do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What counts for storage is how deep the carbon gets. Below 1,000 m it stays out of the air for centuries.",
+    "options": [
+     "Right: big and heavy particles sink fast and leave less time for bacteria.",
+     "Diatoms do not swim toward the deep sea.",
+     "All living cells respire.",
+     "Gas would make them lighter, and the carbon that sinks is in organic matter."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-13",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A forest soil gives off 800 gC per m² per year at an average of 9 °C. Its Q<sub>10</sub> is 2.0, and the soil stays moist. Write the setup for the rate at 12 °C. Then give the number.",
+   "why": {
+    "correct": "$800 \\times 2^{3/10} = 800 \\times 1.23 = 985$ gC per m² per year."
+   },
+   "setup": {
+    "answer": "800 * 2^((12-9)/10)",
+    "mistakes": [
+     {
+      "expr": "800 * 2 * (12-9)/10",
+      "why": "Q<sub>10</sub> acts as a power, not as a factor for each degree."
+     },
+     {
+      "expr": "800 * 2",
+      "why": "That is the rate 10 °C warmer, not 3 °C."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       800,
+       {
+        "fn": "pow",
+        "args": [
+         2,
+         0.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-14",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Reports often count tonnes of CO₂ instead of tonnes of carbon. How many Gt of CO₂ are 10.5 GtC? (Molar masses: C 12, CO₂ 44.)",
+   "why": {
+    "correct": "$10.5 \\times \\frac{44}{12} = 38.5$ Gt of CO₂."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10.5,
+      {
+       "fn": "div",
+       "args": [
+        44,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Gt",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10.5,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          44
+         ]
+        }
+       ]
+      },
+      "why": "CO₂ weighs more than its carbon, so the number has to grow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-15",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these add carbon to the air that had been out of it for millions of years? Select all that apply.",
+   "options": [
+    "Burning a log from a tree that died last year",
+    "Burning coal in a power plant",
+    "Breathing out after a meal of bread",
+    "The rotting of a compost heap"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Making cement from limestone also belongs to this group.",
+    "options": [
+     "Not right: this carbon was in the air decades ago.",
+     "Right: its carbon was buried long ago as dead swamp plants.",
+     "Not right: the wheat took it from the air last year.",
+     "Not right: it returns what plants took up recently."
+    ]
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-16",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the yearly wave in the CO₂ curve from Hawaii.",
+   "why": {
+    "correct": "In winter respiration wins and CO₂ rises again. On top of the wave lies the steady rise caused by emissions."
+   },
+   "specific": {
+    "frame": "CO₂ falls from May to September because photosynthesis in the ___ hemisphere is then ___ than respiration. The wave is that of the north because it has more ___.",
+    "slots": {
+     "a": {
+      "label": "Hemisphere",
+      "options": [
+       "northern",
+       "southern"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is winter there in July."
+      }
+     },
+     "b": {
+      "label": "Photosynthesis is",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then CO₂ would rise."
+      }
+     },
+     "c": {
+      "label": "The north has more",
+      "options": [
+       "land with seasonal plants",
+       "ocean"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The south has more ocean."
+      }
+     }
+    },
+    "model": "In the northern summer photosynthesis is larger than respiration, and the north has more land with seasonal plants."
+   }
+  },
+  {
+   "id": "eco-carbon-cycle-ecology-17",
+   "unit": "nutrient-cycles",
+   "topic": "carbon-cycle-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a time scale of millions of years, what removes CO₂ from the air for good?",
+   "options": [
+    "Growth of forests",
+    "Weathering of rock, followed by burial as limestone",
+    "Solution of CO₂ in the surface water of the sea",
+    "Breathing of animals and decomposers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Volcanoes return this carbon. Today people release about a hundred times as much CO₂ as all volcanoes.",
+    "options": [
+     "A forest gives its carbon back within decades to centuries.",
+     "Right: rain with CO₂ dissolves rock, rivers carry the ions, and shells lock the carbon into sediment.",
+     "Surface water trades CO₂ with the air within about a year.",
+     "It returns CO₂ to the air."
+    ]
+   }
+  }
+ ]
+}
