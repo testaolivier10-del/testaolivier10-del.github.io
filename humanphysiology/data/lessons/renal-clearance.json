@@ -1,0 +1,72 @@
+{
+ "topic": "renal-clearance",
+ "hook": "A doctor wants to know how well your kidneys clean your blood. Nobody can look inside a million nephrons. But one blood sample, one cup of urine and a clock are enough.",
+ "prereq": [
+  {
+   "q": "What is excreted equals what is filtered, and then?",
+   "options": [
+    "minus reabsorbed, plus secreted",
+    "plus reabsorbed, minus secreted",
+    "minus reabsorbed, minus secreted"
+   ],
+   "correct": 0,
+   "why": "Reabsorption takes away from the tubule. Secretion adds.",
+   "review": "nephron-processes"
+  },
+  {
+   "q": "How do you find the amount of a substance that a flow carries each minute?",
+   "options": [
+    "Concentration × flow",
+    "Concentration / flow",
+    "Flow / concentration"
+   ],
+   "correct": 0,
+   "why": "This is mass flow.",
+   "review": "mass-balance"
+  }
+ ],
+ "figure": {
+  "figure": "renal-clearance-volume",
+  "caption": "Count the dots in the urine, then find how many boxes hold as many."
+ },
+ "chain": [
+  {
+   "cause": "Measure the substance in the urine and the urine flow",
+   "effect": "U × V is the amount that left each minute"
+  },
+  {
+   "cause": "Divide by the plasma concentration",
+   "effect": "you get the plasma volume that held this amount"
+  },
+  {
+   "cause": "Compare with the clearance of inulin",
+   "effect": "above it means net secretion, below it net reabsorption"
+  },
+  {
+   "cause": "Divide by the GFR",
+   "effect": "you get the fraction of the filtered amount that was excreted"
+  }
+ ],
+ "ideas": [
+  "<b>C = U × V / P.</b> The units of U and P must match, so the answer has the unit of V, a volume per time.",
+  "Inulin is only filtered, so its clearance is the GFR.",
+  "<b>C above GFR:</b> net secretion. <b>C below GFR:</b> net reabsorption, if the substance is freely filtered.",
+  "<b>Fractional excretion</b> = C / GFR. With creatinine as the marker, the urine flow cancels.",
+  "At steady state, plasma level = rate of supply / clearance."
+ ],
+ "misconception": {
+  "wrong": "A clearance of 60 mL/min means that 60 mL of urine are made a minute.",
+  "right": "The volume is plasma, not urine. The urine flow is usually about 1 mL a minute."
+ },
+ "check": [
+  "hph-renal-clearance-1",
+  "hph-renal-clearance-2",
+  "hph-renal-clearance-3",
+  "hph-renal-clearance-4",
+  "hph-renal-clearance-5",
+  "hph-renal-clearance-8",
+  "hph-renal-clearance-11",
+  "hph-renal-clearance-15"
+ ],
+ "summary": "Clearance is the volume of plasma that holds the amount of a substance excreted each minute: C = UV/P. Inulin is only filtered, so its clearance equals the GFR. A higher clearance shows net secretion. A lower one shows net reabsorption, as long as the substance is freely filtered."
+}

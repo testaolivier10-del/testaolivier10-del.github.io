@@ -1,0 +1,822 @@
+{
+ "stimuli": {
+  "renal-clearance-s1": {
+   "kind": "quantitative",
+   "title": "One timed sample",
+   "text": "Urine is collected from one adult for two hours. The flow is 1.6 mL/min. Inulin, a plant sugar that is filtered and then left alone, had been dripped into a vein.",
+   "invented": true,
+   "table": {
+    "caption": "Plasma and urine (invented data for practice)",
+    "cols": [
+     "Substance",
+     "In plasma",
+     "In urine"
+    ],
+    "rows": [
+     [
+      "Inulin",
+      "0.20 mg/mL",
+      "15 mg/mL"
+     ],
+     [
+      "Urea",
+      "0.24 mg/mL",
+      "9.0 mg/mL"
+     ],
+     [
+      "Glucose",
+      "0.90 mg/mL",
+      "0"
+     ],
+     [
+      "Sodium",
+      "140 mmol/L",
+      "105 mmol/L"
+     ],
+     [
+      "Drug M",
+      "0.010 mg/mL",
+      "2.5 mg/mL"
+     ]
+    ]
+   }
+  },
+  "renal-clearance-s2": {
+   "kind": "quantitative",
+   "title": "Drinking and clearance",
+   "text": "A volunteer drinks a lot of water after the first hour. Plasma inulin stays at 0.20 mg/mL and plasma urea at 0.25 mg/mL.",
+   "invented": true,
+   "table": {
+    "caption": "Three hours of urine (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Urine flow (mL/min)",
+     "Inulin in urine (mg/mL)",
+     "Urea in urine (mg/mL)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.8",
+      "30",
+      "14.0"
+     ],
+     [
+      "2",
+      "2.0",
+      "12",
+      "7.5"
+     ],
+     [
+      "3",
+      "8.0",
+      "3.0",
+      "2.2"
+     ]
+    ]
+   }
+  },
+  "renal-clearance-s3": {
+   "kind": "quantitative",
+   "title": "Two low filtration rates",
+   "text": "Two hospital patients pass little urine, and both have a low GFR. A healthy adult is shown too. Creatinine serves as the substance that is filtered and left alone.",
+   "invented": true,
+   "table": {
+    "caption": "Spot samples (invented data for practice)",
+    "cols": [
+     "Person",
+     "Na, plasma (mmol/L)",
+     "Na, urine (mmol/L)",
+     "Creatinine, plasma (mg/dL)",
+     "Creatinine, urine (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "140",
+      "120",
+      "1.0",
+      "120"
+     ],
+     [
+      "Patient G",
+      "138",
+      "12",
+      "2.0",
+      "150"
+     ],
+     [
+      "Patient H",
+      "136",
+      "70",
+      "3.0",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-renal-clearance-1",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a renal clearance of 40 mL/min for a drug mean?",
+   "options": [
+    "The kidneys make 40 mL of urine that holds the drug each minute",
+    "A certain 40 mL of plasma is wiped clean of the drug, and the rest keeps it",
+    "The urine carries as much drug a minute as 40 mL of plasma holds",
+    "The blood will be free of the drug after 40 minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It turns an amount in urine into the plasma volume it came from.",
+    "options": [
+     "Urine flow is about 1 mL/min. Clearance is a volume of plasma.",
+     "No single 40 mL is wiped clean. Much more plasma gives up a part of its drug.",
+     "Right: it is an imagined volume that matches the amount excreted.",
+     "Clearance is a rate of cleaning and not a time."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-2",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the clearance of inulin, in mL/min?",
+   "stimulus": "renal-clearance-s1",
+   "why": {
+    "correct": "15 × 1.6 = 24 mg/min leave in the urine. At 0.20 mg/mL that is the content of 120 mL of plasma. Inulin is just filtered, so this is also the GFR."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clearance",
+     "args": [
+      15,
+      1.6,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the excretion rate in mg/min. Divide by the plasma concentration."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        0.2
+       ]
+      },
+      "why": "Multiply by the urine flow, 1.6 mL/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-3",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the clearance of Drug M. Then give the number, in mL/min.",
+   "stimulus": "renal-clearance-s1",
+   "why": {
+    "correct": "2.5 × 1.6/0.010 = 400 mL/min, far more than the 120 mL/min that are filtered."
+   },
+   "setup": {
+    "answer": "2.5 * 1.6 / 0.010",
+    "mistakes": [
+     {
+      "expr": "0.010 * 1.6 / 2.5",
+      "why": "Plasma and urine have changed places. Urine goes on top."
+     },
+     {
+      "expr": "2.5 / (0.010 * 1.6)",
+      "why": "The urine flow belongs on top: U × V is the amount that left."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "clearance",
+      "args": [
+       2.5,
+       1.6,
+       0.01
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "hph-renal-clearance-4",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What must the tubules be doing with Drug M?",
+   "stimulus": "renal-clearance-s1",
+   "options": [
+    "Reabsorbing it, since it is so concentrated in the urine",
+    "Secreting it, since more is cleared than filtered",
+    "Breaking it down, since little of it is left in plasma",
+    "Leaving it alone, since its plasma level is low"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare with the clearance of inulin: above it means net secretion.",
+    "options": [
+     "Water that goes back concentrates everything. The clearance is what tells.",
+     "Right: filtration can clear 120 mL/min at most. The other 280 were cleared by secretion.",
+     "A drug that was broken down would not show up in the urine.",
+     "Then its clearance would equal that of inulin."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-5",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the filtered urea ends up in the urine?",
+   "stimulus": "renal-clearance-s1",
+   "why": {
+    "correct": "Urea clearance is 9.0 × 1.6/0.24 = 60 mL/min, and 60/120 = 0.50. The other half goes back to the blood."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "clearance",
+       "args": [
+        9,
+        1.6,
+        0.24
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the clearance in mL/min. Compare it with the GFR."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.24,
+        9
+       ]
+      },
+      "why": "That compares concentrations. Compare the clearances."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-6",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the clearance of sodium, in mL/min?",
+   "stimulus": "renal-clearance-s1",
+   "why": {
+    "correct": "105 × 1.6/140 = 1.2 mL/min, or 1% of the GFR. Sodium is the main solute in many urine samples, and yet almost all of what was filtered went back."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clearance",
+     "args": [
+      105,
+      1.6,
+      140
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        105,
+        140
+       ]
+      },
+      "why": "Multiply by the urine flow of 1.6 mL/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-7",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the clearance of inulin in hour 3, in mL/min?",
+   "stimulus": "renal-clearance-s2",
+   "why": {
+    "correct": "3.0 × 8.0/0.20 = 120 mL/min, just as in the first two hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clearance",
+     "args": [
+      3,
+      8,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the amount excreted, in mg/min. Divide by 0.20 mg/mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-8",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Inulin in the urine is ten times more dilute in hour 3 than in hour 1. Why is its clearance the same?",
+   "stimulus": "renal-clearance-s2",
+   "options": [
+    "Urine flow rose ten times, so the same amount left each minute",
+    "The plasma level fell ten times as well, which cancels it out",
+    "The kidneys filtered ten times more plasma in hour 3",
+    "The tubules reabsorbed the inulin that was missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Judge by amounts. A concentration in urine depends on how much water happens to be there.",
+    "options": [
+     "Right: U fell and V rose by the same factor. U × V did not change.",
+     "Plasma inulin was held at 0.20 mg/mL.",
+     "The clearance of inulin is the GFR, and it did not move.",
+     "The tubules leave inulin alone, and none is missing."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-9",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did urea clearance rise from hour 1 to hour 3?",
+   "stimulus": "renal-clearance-s2",
+   "why": {
+    "correct": "Hour 1: 14.0 × 0.8/0.25 = 44.8 mL/min. Hour 3: 2.2 × 8.0/0.25 = 70.4. The rise is 25.6/44.8 = 57%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "clearance",
+         "args": [
+          2.2,
+          8,
+          0.25
+         ]
+        },
+        {
+         "fn": "clearance",
+         "args": [
+          14,
+          0.8,
+          0.25
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "clearance",
+       "args": [
+        14,
+        0.8,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 25.6,
+      "why": "That is the rise in mL/min. Divide by the first value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-10",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What best explains why urea clearance depends on urine flow while inulin clearance does not?",
+   "stimulus": "renal-clearance-s2",
+   "options": [
+    "Urea is filtered faster when more water is drunk",
+    "Urea is secreted when the urine is dilute",
+    "Inulin is reabsorbed at high flow and urea is not",
+    "Urea leaks back less when the fluid is dilute and moves fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Passive reabsorption depends on concentration and time.",
+    "options": [
+     "GFR is steady, as inulin shows, and so is the plasma level of urea.",
+     "Its clearance stays below the GFR, so there is still net reabsorption.",
+     "Inulin is not reabsorbed at any flow.",
+     "Right: urea goes back down a gradient that water removal creates. Less water removed means less urea lost to the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-11",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the filtered sodium does Patient H excrete?",
+   "stimulus": "renal-clearance-s3",
+   "why": {
+    "correct": "(70 × 3.0)/(136 × 40) = 210/5440 = 0.039, or 3.9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fracExcretion",
+       "args": [
+        70,
+        136,
+        40,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          70,
+          136
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of the sodium concentrations. Correct for water with creatinine."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            136,
+            40
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            70,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The fraction is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-12",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent does Patient G excrete? Give two decimals.",
+   "stimulus": "renal-clearance-s3",
+   "why": {
+    "correct": "(12 × 2.0)/(138 × 150) = 24/20,700 = 0.0012, or 0.12%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fracExcretion",
+       "args": [
+        12,
+        138,
+        150,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          138
+         ]
+        }
+       ]
+      },
+      "why": "That ignores how much water was taken out. Use creatinine as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-13",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the difference between the two patients suggest?",
+   "stimulus": "renal-clearance-s3",
+   "options": [
+    "The filter is damaged in G and healthy in H",
+    "The tubules hold on to sodium in G but not in H",
+    "The person with less sodium in the urine eats more salt",
+    "The plasma sodium is dangerously low in both of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fraction shows what the tubules do with what they are given.",
+    "options": [
+     "GFR is low in both, and sodium handling says little about the filter.",
+     "Right: G keeps 99.9% of the filtered sodium, as healthy tubules do when blood flow is short. H loses more than usual, although little is filtered.",
+     "Eating more salt raises the sodium in urine.",
+     "136 and 138 mmol/L are usual values."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-14",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the urine flow rate not needed for this calculation?",
+   "stimulus": "renal-clearance-s3",
+   "options": [
+    "Urine flow is the same in the three people",
+    "Sodium does not dissolve in urine that flows slowly",
+    "It appears in both clearances and cancels out",
+    "Creatinine measures the flow of urine directly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A single spot sample of blood and urine is enough.",
+    "options": [
+     "It is low in the two patients.",
+     "It stays dissolved.",
+     "Right: sodium clearance and creatinine clearance come from the same urine, so V is on the top and the bottom.",
+     "It measures filtration. The flow drops out of the ratio."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-15",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug leaves the body by the kidneys alone, with a clearance of 80 mL/min. It drips into a vein at 24 mg/h. What plasma level is reached in the end, in mg/L?",
+   "why": {
+    "correct": "At steady state what goes in comes out. 24 mg/h = 0.40 mg/min, and 0.40 = 0.080 L/min × P, so P = 5.0 mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        60
+       ]
+      },
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        0.08
+       ]
+      },
+      "why": "The drip is per hour and the clearance per minute. Convert first."
+     },
+     {
+      "value": 0.005,
+      "why": "That is in mg/mL. There are 1000 mL in a liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-16",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A substance has a clearance of 75 mL/min and a plasma level of 4.0 mg/L. How many mg appear in the urine in an hour?",
+   "why": {
+    "correct": "0.075 L/min × 4.0 mg/L = 0.30 mg/min, or 18 mg in an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.075,
+        4
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That is per minute. Multiply by 60."
+     },
+     {
+      "value": 18000,
+      "why": "Change mL to L before you multiply by mg/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-17",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "GFR is 110 mL/min. Which conclusions follow? Select all that apply.",
+   "options": [
+    "A substance with a clearance of 110 was not secreted",
+    "A substance with a clearance of 300 is secreted",
+    "A substance with a clearance of 0 is not in the plasma",
+    "A freely filtered one with a clearance of 20 is reabsorbed"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Above the GFR: net secretion. Below: net reabsorption, if it is freely filtered.",
+    "options": [
+     "Not certain: it may be secreted and reabsorbed in equal amounts. The clearance shows the net result.",
+     "Right: filtration alone cannot clear more than 110.",
+     "Not right: glucose is there and is all taken back.",
+     "Right: 90 of the 110 mL give their share back."
+    ]
+   }
+  },
+  {
+   "id": "hph-renal-clearance-18",
+   "unit": "kidney-physiology",
+   "topic": "renal-clearance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A plasma protein has a clearance near zero. Which explanation is right? Select all that apply.",
+   "options": [
+    "The tubules secrete it back into the blood",
+    "The kidney destroys most of what is filtered",
+    "Hardly any of it gets through the filter",
+    "Its plasma concentration is too low to measure"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The rule \"below GFR means reabsorbed\" holds only for what is freely filtered.",
+    "options": [
+     "Not right: secretion goes from blood to tubule.",
+     "Not right: the little that is filtered is taken up and broken down, but that is not why the clearance is so low.",
+     "Right: a low clearance can come from the filter as well as from reabsorption.",
+     "Not right: proteins make up about 7 g in each 100 mL of plasma."
+    ]
+   }
+  }
+ ]
+}

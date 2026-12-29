@@ -1,0 +1,63 @@
+<p>Two people have the same drug in their urine at the same concentration. Are their kidneys doing the same job? You cannot tell. One may pass three times as much urine, or have ten times as much drug in the blood. Clearance puts these three numbers together into one that you can compare.</p>
+
+<h2>Start with the amount</h2>
+<p>The amount of a substance that leaves each minute is its <b>excretion rate</b>. It is a mass flow:</p>
+<p>$$\text{excretion rate} = U \times V$$</p>
+<p><i>U</i> is the concentration in urine. <i>V</i> is the urine flow rate, usually about 1 mL/min. (Many books write V with a dot on top, for "per minute".)</p>
+
+<h2>Then ask how much plasma held it</h2>
+<p><b>Renal clearance</b> is the volume of plasma that contains the amount excreted in a minute:</p>
+<p>$$C = \frac{U \times V}{P}$$</p>
+<p><i>P</i> is the plasma concentration. U and P must have the same unit. They cancel, and the answer is a volume per time, such as mL/min.</p>
+<figure id="fig-volume" data-fig="renal-clearance-volume"><figcaption>In the body no box is emptied completely. Every box gives up a few dots. Clearance says how many full boxes would add up to the same amount.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a simple clearance.</b> An antibiotic is at 8.0 mg/L in plasma and 240 mg/L in urine. In 4 hours the person passes 360 mL of urine. What is its clearance?</p>
+<p><b>1. Urine flow.</b> 360 mL/240 min = 1.5 mL/min.</p>
+<p><b>2. Excretion rate.</b> 240 mg/L × 0.0015 L/min = 0.36 mg/min.</p>
+<p><b>3. Divide by plasma.</b> 0.36 mg/min ÷ 8.0 mg/L = 0.045 L/min = 45 mL/min.</p>
+<p><b>4. Shortcut.</b> U/P = 30, and 30 × 1.5 = 45.</p>
+</div>
+
+<h2>A yardstick: inulin</h2>
+<p>Now you need something to compare with. Inulin is a sugar chain from plants such as chicory. (It is not insulin.) Injected into the blood, it is freely filtered. The tubules neither reabsorb nor secrete it. So</p>
+<p>$$\text{filtered} = \text{excreted} \qquad GFR \times P = U \times V$$</p>
+<p>Solve for the GFR and you get U × V/P. <b>The clearance of inulin is the GFR.</b> With it you can read what the tubules do to any other substance:</p>
+<figure id="fig-compare" data-fig="renal-clearance-compare"><figcaption>Typical values. PAH is a test substance that you will meet in the next topic.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Clearance</th><th>What the tubules did</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>0</th><td>Took all of it back</td><td>Glucose</td></tr>
+<tr><th>Between 0 and GFR</th><td>Net reabsorption, if it is freely filtered</td><td>Urea, sodium, potassium on most diets</td></tr>
+<tr><th>Equal to GFR</th><td>No net transport</td><td>Inulin</td></tr>
+<tr><th>Above GFR</th><td>Net secretion</td><td>PAH, penicillin</td></tr>
+</tbody>
+</table>
+<p>Two limits. Clearance shows <i>net</i> transport only. And a low clearance proves reabsorption only if the substance gets through the filter. Albumin has a clearance near zero because it stays in the blood.</p>
+<p>There is also a ceiling. The kidneys cannot clear more plasma than they receive, so no renal clearance can be above the renal plasma flow, unless the kidney makes the substance itself.</p>
+
+<h2>What share was excreted?</h2>
+<p><b>Fractional excretion</b> is the excreted amount over the filtered amount:</p>
+<p>$$FE = \frac{U \times V}{GFR \times P} = \frac{C}{GFR}$$</p>
+<p>In a hospital, <b>creatinine</b> stands in for inulin. It is a waste from muscle that is filtered and only slightly secreted. Write out both clearances from the same urine, and V cancels:</p>
+<p>$$FE_{\text{Na}} = \frac{U_{\text{Na}} \times P_{\text{Cr}}}{P_{\text{Na}} \times U_{\text{Cr}}}$$</p>
+<div class="worked">
+<p><b>Worked problem: sodium from one spot sample.</b> Plasma: sodium 142 mmol/L, creatinine 0.9 mg/dL. Urine: sodium 85 mmol/L, creatinine 108 mg/dL. What share of the filtered sodium is excreted?</p>
+<p><b>1. How much was the water reduced?</b> Creatinine is 108/0.9 = 120 times more concentrated in urine. So 120 mL were filtered for each mL of urine.</p>
+<p><b>2. Sodium.</b> Its urine to plasma ratio is 85/142 = 0.60.</p>
+<p><b>3. Divide.</b> 0.60/120 = 0.0050, or 0.5%.</p>
+<p><b>4. Check with the formula.</b> (85 × 0.9)/(142 × 108) = 76.5/15,336 = 0.0050.</p>
+</div>
+<p>On a usual diet the fraction is around 1% or less. It rises when you eat a lot of salt. When the kidneys are short of blood flow, healthy tubules hold on to nearly all the sodium. Damaged tubules lose more of it.</p>
+
+<h2>Clearance and the level in your blood</h2>
+<p>From "Mass balance": when supply equals removal, the level is steady. What the kidneys remove is C × P. So for a substance that leaves only in urine:</p>
+<p>$$P_{\text{steady}} = \frac{\text{rate of supply}}{C}$$</p>
+<p>Halve the clearance, and the level settles twice as high. This is why kidney function matters for the doses of many drugs. The liver clears drugs too, and the clearances of all organs add up.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting P on top.</b> Think "urine over plasma, times flow".</li>
+<li><b>Stopping at U × V.</b> That is an amount in mg/min and not a clearance.</li>
+<li><b>Judging by concentration.</b> Drinking water dilutes urine but does not make the kidneys clean less.</li>
+<li><b>Leaving V per day.</b> 1.44 L a day is 1 mL a minute.</li>
+</ul>

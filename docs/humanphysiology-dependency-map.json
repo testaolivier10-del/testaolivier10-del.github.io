@@ -7178,6 +7178,48 @@
     "macula-densa",
     "negative-feedback"
    ]
+  },
+  {
+   "id": "renal-clearance",
+   "term": "renal clearance",
+   "aliases": [
+    "clearance"
+   ],
+   "taughtIn": "renal-clearance",
+   "dependsOn": [
+    "mass-balance",
+    "filtered-load"
+   ]
+  },
+  {
+   "id": "excretion-rate",
+   "term": "excretion rate",
+   "aliases": [
+    "urine flow rate"
+   ],
+   "taughtIn": "renal-clearance",
+   "dependsOn": [
+    "mass-flow"
+   ]
+  },
+  {
+   "id": "creatinine",
+   "term": "creatinine",
+   "aliases": [],
+   "taughtIn": "renal-clearance",
+   "dependsOn": [
+    "glomerular-filtration"
+   ]
+  },
+  {
+   "id": "fractional-excretion",
+   "term": "fractional excretion",
+   "aliases": [],
+   "taughtIn": "renal-clearance",
+   "dependsOn": [
+    "renal-clearance",
+    "filtered-load"
+   ]
   }
  ],
  "circularDependencies": []
