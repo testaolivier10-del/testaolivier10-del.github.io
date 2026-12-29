@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "correlation-coefficient-r-s1": {
+   "kind": "quantitative",
+   "title": "Barnacles that comb the waves",
+   "text": "Barnacles feed by combing the water with feathery legs. A student measures the water speed at five spots on a pier, and the leg length of one barnacle at each spot. The mean speed is 6 dm/s and the mean leg length is 7 mm.",
+   "invented": true,
+   "table": {
+    "caption": "Water speed and leg length (invented data for practice)",
+    "cols": [
+     "Spot",
+     "Water speed (dm/s)",
+     "Leg length (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "9"
+     ],
+     [
+      "2",
+      "4",
+      "8"
+     ],
+     [
+      "3",
+      "6",
+      "8"
+     ],
+     [
+      "4",
+      "8",
+      "5"
+     ],
+     [
+      "5",
+      "10",
+      "5"
+     ]
+    ]
+   }
+  },
+  "correlation-coefficient-r-s2": {
+   "kind": "quantitative",
+   "title": "Hearts of hares",
+   "text": "A biologist weighs 40 hares and their hearts.",
+   "invented": true,
+   "table": {
+    "caption": "Summary of 40 hares; the covariance is 1.9 kg·g (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Body mass (kg)",
+     "Heart mass (g)"
+    ],
+    "rows": [
+     [
+      "Mean",
+      "3.6",
+      "34"
+     ],
+     [
+      "Standard deviation",
+      "0.50",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  "correlation-coefficient-r-s3": {
+   "kind": "quantitative",
+   "title": "Bees at a thermometer",
+   "text": "A camera counts bumblebees at one patch of clover for ten minutes at seven temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "Bumblebees counted at each temperature (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "12",
+     "16",
+     "20",
+     "24",
+     "28",
+     "32",
+     "36"
+    ],
+    "rows": [
+     [
+      "Bees",
+      "2",
+      "14",
+      "23",
+      "26",
+      "23",
+      "14",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-correlation-coefficient-r-1",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For each spot, multiply the deviation of the speed from its mean by the deviation of the leg length from its mean. What is the sum of the five products?",
+   "stimulus": "correlation-coefficient-r-s1",
+   "why": {
+    "correct": "The products are $(-4)(2) = -8$, $(-2)(1) = -2$, $(0)(1) = 0$, $(2)(-2) = -4$ and $(4)(-2) = -8$. The sum is −22."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "regress",
+       "args": [
+        [
+         2,
+         4,
+         6,
+         8,
+         10
+        ],
+        [
+         9,
+         8,
+         8,
+         5,
+         5
+        ]
+       ],
+       "pick": "b"
+      },
+      {
+       "fn": "regress",
+       "args": [
+        [
+         2,
+         4,
+         6,
+         8,
+         10
+        ],
+        [
+         9,
+         8,
+         8,
+         5,
+         5
+        ]
+       ],
+       "pick": "sxx"
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "Keep the signs. A fast spot (positive) goes with a short leg (negative), so its product is negative."
+     },
+     {
+      "value": 188,
+      "why": "That is the sum of the products of the raw values. Subtract the means first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-2",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The squared deviations add up to 40 for speed and to 14 for leg length. Write the setup for <i>r</i>, then give its value.",
+   "stimulus": "correlation-coefficient-r-s1",
+   "why": {
+    "correct": "$r = \\frac{-22}{\\sqrt{40 \\times 14}} = \\frac{-22}{23.66} = -0.93$."
+   },
+   "setup": {
+    "answer": "-22 / sqrt(40 * 14)",
+    "mistakes": [
+     {
+      "expr": "-22 / (40 * 14)",
+      "why": "Take the square root of the product of the two sums."
+     },
+     {
+      "expr": "-22 / (40 + 14)",
+      "why": "Multiply the two sums, then take the square root."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "regress",
+      "args": [
+       [
+        2,
+        4,
+        6,
+        8,
+        10
+       ],
+       [
+        9,
+        8,
+        8,
+        5,
+        5
+       ]
+      ],
+      "pick": "r"
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-3",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does this value of <i>r</i> say about the five barnacles?",
+   "stimulus": "correlation-coefficient-r-s1",
+   "options": [
+    "Faster water shortens a barnacle’s legs by 0.93 mm",
+    "Leg length and water speed have almost nothing to do with each other",
+    "Legs tend to be shorter in faster water, close to a straight line",
+    "Of the five barnacles, 93% have shorter legs than average"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the sign first and the size second.",
+    "options": [
+     "<i>r</i> has no unit and is not a rate. It also does not name a cause.",
+     "A value near 0 would say that. This one is close to −1.",
+     "Right: the sign gives the direction, and the size gives the closeness to a line.",
+     "<i>r</i> is not a percent of the units."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-4",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student changes the speeds to m/s by dividing each by 10. What happens to <i>r</i>?",
+   "stimulus": "correlation-coefficient-r-s1",
+   "options": [
+    "It stays at −0.93",
+    "It becomes −0.093",
+    "It becomes −9.3",
+    "It becomes 0.93"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>r</i> has no units, so a change of units does not touch it.",
+    "options": [
+     "Right: the deviations in the top and the bottom shrink by the same factor.",
+     "The top is ten times smaller, and so is the bottom.",
+     "<i>r</i> can never leave the range from −1 to 1.",
+     "A change of units with a positive factor cannot turn the direction around."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-5",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the correlation between body mass and heart mass, then give its value.",
+   "stimulus": "correlation-coefficient-r-s2",
+   "why": {
+    "correct": "$r = \\frac{\\text{covariance}}{s_x s_y} = \\frac{1.9}{0.50 \\times 5.0} = 0.76$."
+   },
+   "setup": {
+    "answer": "1.9 / (0.50 * 5.0)",
+    "mistakes": [
+     {
+      "expr": "1.9 / (3.6 * 34)",
+      "why": "Divide by the standard deviations, not by the means."
+     },
+     {
+      "expr": "1.9 / sqrt(0.50 * 5.0)",
+      "why": "Standard deviations are already square roots. Do not take another one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.9,
+       2.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-6",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A colleague gives body mass in grams. What is the covariance now, in g·g?",
+   "stimulus": "correlation-coefficient-r-s2",
+   "why": {
+    "correct": "Each body mass deviation is 1,000 times larger, so each product is too: $1.9 \\times 1000 = 1900$. The correlation is still 0.76."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.9,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "The covariance keeps the units of both variables, so it grows with a smaller unit."
+     },
+     {
+      "value": 0.0019,
+      "why": "A gram is smaller than a kilogram, so the numbers get larger, not smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-7",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another student puts heart mass on the horizontal axis and body mass on the vertical axis. What is <i>r</i> now?",
+   "stimulus": "correlation-coefficient-r-s2",
+   "options": [
+    "$\\frac{1}{0.76}$, or about 1.3",
+    "0.76, the same as before",
+    "−0.76, since the axes changed places",
+    "Unknown, unless you have the 40 pairs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>r</i> does not care which variable is explanatory.",
+    "options": [
+     "No correlation can be above 1.",
+     "Right: the formula treats both variables alike.",
+     "Large hares still have large hearts, so the sign stays positive.",
+     "Swapping the roles changes nothing in the formula."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-8",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A program prints <i>r</i> = 0.00 for these seven pairs. What is the best reading?",
+   "stimulus": "correlation-coefficient-r-s3",
+   "options": [
+    "Temperature and bee numbers are not associated",
+    "The program made an error, since there is a pattern",
+    "Bees do not react to temperature, on average",
+    "The pattern is strong, but it is not a line"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>r</i> looks for a line. Plot the points before you trust it.",
+    "options": [
+     "Look at the table: the count goes from 2 to 26 and back to 2 in a clear pattern.",
+     "The value is right. It is the question that does not fit.",
+     "They react strongly, in two directions.",
+     "Right: the count climbs and then falls, and the two halves cancel."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-9",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "Now use only the four cooler temperatures, 12 to 24 °C. Find <i>r</i>. (The means are 18 °C and 16.25 bees. The squared deviations add up to 80 and 348.75.)",
+   "stimulus": "correlation-coefficient-r-s3",
+   "why": {
+    "correct": "The products are $(-6)(-14.25) + (-2)(-2.25) + (2)(6.75) + (6)(9.75) = 162$. So $r = \\frac{162}{\\sqrt{80 \\times 348.75}} = 0.97$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "regress",
+     "args": [
+      [
+       12,
+       16,
+       20,
+       24
+      ],
+      [
+       2,
+       14,
+       23,
+       26
+      ]
+     ],
+     "pick": "r"
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the value for all seven temperatures. On the cool side the count just climbs."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        162,
+        {
+         "fn": "add",
+         "args": [
+          80,
+          348.75
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the two sums and take the square root. Do not add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-10",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which report of the seven counts is the most honest?",
+   "stimulus": "correlation-coefficient-r-s3",
+   "options": [
+    "“<i>r</i> = 0.97, so more warmth brings more bees.”",
+    "A scatter plot, with a sentence on the peak near 24 °C",
+    "“<i>r</i> = 0.00, so there is nothing to see here.”",
+    "The mean of 15 bees, with its standard deviation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the form is a curve, describe the curve.",
+    "options": [
+     "That uses four chosen points and hides the other three.",
+     "Right: it shows the rise and the fall.",
+     "It hides the strongest feature of the data.",
+     "That says nothing about temperature."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-11",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Four studies report <i>r</i> = 0.35, −0.80, 0.62 and −0.10. In which one do the points lie closest to a straight line?",
+   "options": [
+    "The one with 0.62",
+    "The one with 0.35",
+    "The one with −0.80",
+    "The one with −0.10"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sign gives direction only. Compare the sizes without the signs.",
+    "options": [
+     "−0.80 is farther from 0.",
+     "This is the third closest of the four.",
+     "Right: strength is the distance from 0, whatever the sign.",
+     "This one is the closest to no linear pattern at all."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-12",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For eight worms, the products of the two <i>z</i>-scores add up to 4.9. What is <i>r</i>? (The standard deviations were found with <i>n</i> − 1.)",
+   "why": {
+    "correct": "$r = \\frac{\\sum z_x z_y}{n - 1} = \\frac{4.9}{7} = 0.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.9,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.9,
+        8
+       ]
+      },
+      "why": "Divide by <i>n</i> − 1, to match the standard deviations in the <i>z</i>-scores."
+     },
+     {
+      "value": 4.9,
+      "why": "That is the sum. <i>r</i> is a kind of average of the products, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-13",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about <i>r</i> are true for any data set? Select all that apply.",
+   "options": [
+    "An <i>r</i> of 0.8 means that the line is twice as steep as with 0.4",
+    "If all points lie exactly on a falling line, <i>r</i> is −1",
+    "An <i>r</i> of 0.5 means that half of the points lie on the line",
+    "Its size does not depend on the units of either variable"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "<i>r</i> measures direction and closeness to a line. It has no units.",
+    "options": [
+     "<i>r</i> says how close the points are to a line, not how steep the line is.",
+     "Right: a perfect line gives −1 or 1, whatever its steepness.",
+     "<i>r</i> does not count points.",
+     "Right: units cancel in the formula."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-14",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which question can be answered with the correlation coefficient?",
+   "options": [
+    "Do dogs with longer legs take longer strides?",
+    "Do dogs of three breeds differ in stride length?",
+    "Is a limp associated with the kind of floor?",
+    "Has the mean stride length of dogs changed from 90 cm?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>r</i> needs two numerical variables measured on the same units.",
+    "options": [
+     "Right: leg length and stride length are both numerical.",
+     "Breed is categorical. Compare the group means.",
+     "Both variables are categorical. Use a contingency table.",
+     "That is one variable and one claimed mean."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-15",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A report on 60 beaver ponds says: “Pond area and number of duck species, <i>r</i> = 0.58.” Which conclusion follows from this one number? Select all that apply.",
+   "options": [
+    "Making a pond larger will bring in more species",
+    "58% of the ponds follow the rule that larger is richer",
+    "Larger ponds tended to have more duck species in this sample",
+    "The points form a straight band without any outliers"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Direction and strength can be read from <i>r</i>. Cause and form cannot.",
+    "options": [
+     "No one changed any pond. Larger ponds may differ in other ways.",
+     "<i>r</i> is not a percent of the ponds.",
+     "Right: the sign is positive. The number says no more than that about direction.",
+     "One number cannot show the form. Many shapes share the same <i>r</i>."
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-16",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For ten beetles, <i>r</i> between mass and jump length is 0.45. All jump lengths were recorded 2 cm too long, because the ruler started at the wrong mark. What is <i>r</i> after the correction?",
+   "why": {
+    "correct": "The same number is subtracted from every jump and from their mean. No deviation changes, so <i>r</i> is still 0.45."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.45,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": -1.55,
+      "why": "<i>r</i> is not a length, and it cannot go below −1."
+     },
+     {
+      "value": 0.43,
+      "why": "A shift of all values by the same amount does not change the deviations from the mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-correlation-coefficient-r-17",
+   "unit": "correlation",
+   "topic": "correlation-coefficient-r",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the description of <i>r</i>.",
+   "why": {
+    "correct": "A strong curve can hide behind a value near 0, so always look at the plot too."
+   },
+   "specific": {
+    "frame": "The correlation coefficient lies between ___. Its sign shows the ___ of the relationship. A value near 0 means that there is ___.",
+    "slots": {
+     "a": {
+      "label": "Range",
+      "options": [
+       "−1 and 1",
+       "0 and 1",
+       "−100 and 100"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Falling patterns give negative values.",
+       "2": "<i>r</i> is not a percent."
+      }
+     },
+     "b": {
+      "label": "The sign",
+      "options": [
+       "direction",
+       "strength",
+       "cause"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The strength is the distance from 0.",
+       "2": "No number from the formula can show a cause."
+      }
+     },
+     "c": {
+      "label": "Near 0",
+      "options": [
+       "little or no linear pattern",
+       "no pattern of any kind",
+       "a very flat but perfect line"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A strong curve can also give a value near 0.",
+       "2": "Points exactly on a sloping line give 1 or −1, however flat it is."
+      }
+     }
+    },
+    "model": "The correlation coefficient lies between −1 and 1. Its sign shows the direction of the relationship. A value near 0 means that there is little or no linear pattern."
+   }
+  }
+ ]
+}
