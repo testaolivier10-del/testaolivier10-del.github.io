@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "dispersal-migration-s1": {
+   "kind": "quantitative",
+   "title": "Eleven days in the air",
+   "text": "A bar-tailed godwit that carried a small transmitter left Alaska on October 13, 2022, and landed in Tasmania on October 24. The bird, called B6, was about four months old. It covered 13,560 km without a stop.",
+   "source": "US Geological Survey, 2022; Egevang and others, Proceedings of the National Academy of Sciences 107 (2010)",
+   "table": {
+    "caption": "Two travelers",
+    "cols": [
+     "Bird",
+     "Distance",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Godwit B6, one flight",
+      "13,560 km",
+      "11 days"
+     ],
+     [
+      "Arctic terns from Greenland and Iceland, whole year (mean of tracked birds)",
+      "70,900 km",
+      "12 months"
+     ]
+    ]
+   }
+  },
+  "dispersal-migration-s2": {
+   "kind": "quantitative",
+   "title": "Seeds around an ash tree",
+   "text": "One ash tree stands alone in a meadow. Seed traps at different distances catch its winged seeds. The numbers are means for each ring around the trunk.",
+   "invented": true,
+   "table": {
+    "caption": "Where the seeds land (invented data for practice)",
+    "cols": [
+     "Ring (m from the trunk)",
+     "Seeds per m²",
+     "Area of the ring (m²)",
+     "Seeds in the ring"
+    ],
+    "rows": [
+     [
+      "0 to 10",
+      "80",
+      "314",
+      "25,100"
+     ],
+     [
+      "10 to 20",
+      "22",
+      "942",
+      "20,700"
+     ],
+     [
+      "20 to 40",
+      "5.0",
+      "3,770",
+      "?"
+     ],
+     [
+      "40 to 80",
+      "0.60",
+      "15,100",
+      "9,060"
+     ]
+    ]
+   }
+  },
+  "dispersal-migration-s3": {
+   "kind": "quantitative",
+   "title": "A moth moves north",
+   "text": "A moth that eats oak leaves arrived in the south of a country in 2010. Each second year volunteers note how far north its continuous range reaches.",
+   "invented": true,
+   "table": {
+    "caption": "Spread of an oak moth (invented data for practice)",
+    "cols": [
+     "Year",
+     "Edge of the range (km from the start)",
+     "Other records"
+    ],
+    "rows": [
+     [
+      "2010",
+      "0",
+      "none"
+     ],
+     [
+      "2012",
+      "24",
+      "none"
+     ],
+     [
+      "2014",
+      "49",
+      "none"
+     ],
+     [
+      "2016",
+      "72",
+      "a new colony 190 km from the start, near a timber yard"
+     ],
+     [
+      "2018",
+      "96",
+      "colony at 190 km has grown to a width of 40 km"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-dispersal-migration-1",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference between dispersal and migration?",
+   "options": [
+    "Dispersal is done by plants, and migration is done by animals",
+    "Dispersal covers short distances and migration long ones",
+    "Dispersal happens in spring and migration in the fall",
+    "Dispersal is one way, migration a round trip"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask whether the animals, or their young, come back.",
+    "options": [
+     "Animals disperse too: think of a young fox that leaves home.",
+     "Spores can cross an ocean, and some toads migrate a few hundred meters.",
+     "Both can happen at any season.",
+     "Right: away from home for good, or there and back."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-2",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the mean speed of the godwit, in km per hour?",
+   "stimulus": "dispersal-migration-s1",
+   "why": {
+    "correct": "$\\frac{13{,}560}{11 \\times 24} = \\frac{13{,}560}{264} = 51$ km per hour, day and night."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13560,
+      {
+       "fn": "mul",
+       "args": [
+        11,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km per hour",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13560,
+        11
+       ]
+      },
+      "why": "That is per day. Divide by 24 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-3",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The distance around the Earth is about 40,000 km. How many times around the Earth does an Arctic tern travel in a year?",
+   "stimulus": "dispersal-migration-s1",
+   "why": {
+    "correct": "$\\frac{70{,}900}{40{,}000} = 1.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      70900,
+      40000
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000,
+        70900
+       ]
+      },
+      "why": "Divide the distance of the tern by the distance around the Earth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-4",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Young godwits often make this first journey without their parents. What does this suggest?",
+   "stimulus": "dispersal-migration-s1",
+   "options": [
+    "That they follow other species of birds",
+    "That the direction is partly inherited",
+    "That they fly to wherever the wind takes them",
+    "That the journey is dispersal and not migration"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In other migrants, young birds learn the way from older ones. Both kinds of guidance exist.",
+    "options": [
+     "Few other birds take this route without a stop.",
+     "Right: nobody shows them the way.",
+     "Then they would not end up in the same regions each year.",
+     "They go to the wintering area of their kind and later return."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-5",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seeds land in the ring from 20 to 40 m?",
+   "stimulus": "dispersal-migration-s2",
+   "why": {
+    "correct": "$5.0 \\times 3{,}770 = 18{,}850$ seeds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      3770
+     ]
+    },
+    "prob": false,
+    "unit": "seeds",
+    "askUnit": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        20
+       ]
+      },
+      "why": "Multiply by the area of the ring, not by its width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-6",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show how to find the area of the ring from 20 to 40 m. Write the setup with 3.1416 for π, then give the number in m².",
+   "stimulus": "dispersal-migration-s2",
+   "why": {
+    "correct": "Large circle minus small circle: $\\pi (40^2 - 20^2) = \\pi \\times 1{,}200 = 3{,}770$ m²."
+   },
+   "setup": {
+    "answer": "3.1416*(40^2 - 20^2)",
+    "mistakes": [
+     {
+      "expr": "3.1416*(40 - 20)^2",
+      "why": "Square each radius first, then subtract."
+     },
+     {
+      "expr": "3.1416*40^2",
+      "why": "Take away the inner circle, which is not part of the ring."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3.1416,
+       {
+        "fn": "sub",
+        "args": [
+         1600,
+         400
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 8
+    }
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-7",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all seeds caught in the four rings land more than 40 m away?",
+   "stimulus": "dispersal-migration-s2",
+   "why": {
+    "correct": "Total: $25{,}100 + 20{,}700 + 18{,}850 + 9{,}060 = 73{,}710$. Share: $\\frac{9{,}060}{73{,}710} = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9060,
+      {
+       "fn": "add",
+       "args": [
+        25100,
+        20700,
+        18850,
+        9060
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.6,
+        107.6
+       ]
+      },
+      "why": "You added densities. The rings differ in area, so use the numbers of seeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-8",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Seeds per m² fall more than 100 times from the first ring to the last, but seeds per ring fall less than 3 times. Why?",
+   "stimulus": "dispersal-migration-s2",
+   "options": [
+    "The outer rings have much more area",
+    "The outer rings catch seeds from other trees",
+    "The traps in the outer rings are larger",
+    "More seeds are eaten near the trunk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Distance from the parent and density on the ground tell two different stories. Say which one a graph shows.",
+    "options": [
+     "Right: thin rain over a large area still adds up.",
+     "The tree stands alone.",
+     "Results are given per m², so the size of the traps does not matter.",
+     "That was not studied, and it would lower the inner numbers."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-9",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean speed of the edge from 2010 to 2018, in km per year?",
+   "stimulus": "dispersal-migration-s3",
+   "why": {
+    "correct": "$\\frac{96}{8} = 12$ km per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      96,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "km per year",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is for two years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-10",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If nothing but this steady spread took place, in which year would the edge reach a town 180 km from the start?",
+   "stimulus": "dispersal-migration-s3",
+   "why": {
+    "correct": "$\\frac{180}{12} = 15$ years after 2010: 2025."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2010,
+      {
+       "fn": "div",
+       "args": [
+        180,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2018,
+        15
+       ]
+      },
+      "why": "Count the 15 years from 2010, or 7 years from 2018."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-11",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the colony at 190 km mean for such a forecast?",
+   "stimulus": "dispersal-migration-s3",
+   "options": [
+    "Nothing, since it is not part of the continuous range",
+    "The speed of the edge was measured wrongly",
+    "The moth will arrive sooner than the steady spread says",
+    "The moth will turn back toward the south"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rare long jumps, here probably with timber, often decide how fast a species spreads.",
+    "options": [
+     "It spreads too, and the two will meet.",
+     "The edge moves at a steady 12 km per year.",
+     "Right: the colony is already at the door of the town.",
+     "A colony in the north does not pull the edge back."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-12",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A snail new to an island fills a circle of 314 km² in 2015 and of 1,257 km² in 2025. How fast does its edge move, in km per year?",
+   "why": {
+    "correct": "Radii: $\\sqrt{314/3.1416} = 10$ km and $\\sqrt{1257/3.1416} = 20$ km. The edge moved 10 km in 10 years: 1.0 km per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1257,
+            3.14159
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            314,
+            3.14159
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "km per year",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1257,
+          314
+         ]
+        },
+        10
+       ]
+      },
+      "why": "That is the growth of the area. Turn each area into a radius first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-13",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two weeds have the same mean seed distance, 5 m. In weed 1 the farthest seeds in 10,000 reach 12 m. In weed 2 they reach 900 m. Which will spread faster across a region?",
+   "options": [
+    "Weed 1, since its seeds land close together",
+    "Weed 2, since its rare far seeds found new stands",
+    "Both at the same speed, since the means are equal",
+    "Weed 1, since fewer of its seeds are lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For the spread of a range, look at the far end of the dispersal kernel.",
+    "options": [
+     "Close together means crowded, and the edge creeps on by meters.",
+     "Right: each new stand is a new center of spread.",
+     "The mean hides the tail of the curve.",
+     "Even if so, survival near the parent does not move the edge."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-14",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are cases of passive dispersal? Select all that apply.",
+   "options": [
+    "Coconuts float to another island",
+    "Burrs stick to the fur of a deer",
+    "A young lynx walks 200 km to a new forest",
+    "Whales swim to warm water to give birth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Who does the work? If it is wind, water, gravity or another animal, it is passive.",
+    "options": [
+     "Right: the sea carries them.",
+     "Right: the plant is carried by an animal.",
+     "It uses its own legs, so this is active.",
+     "This is a yearly round trip: migration."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-15",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In many mammals the young males leave home and the females stay. In many birds that live in pairs it is the other way around. What does leaving help to avoid?",
+   "options": [
+    "Having to learn a new area",
+    "Breeding with close relatives",
+    "Being caught by predators on the way",
+    "Being too far from food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Natal dispersal has costs and gains. The pattern by sex has many exceptions.",
+    "options": [
+     "That is a cost of leaving.",
+     "Right: if one sex leaves, brothers and sisters rarely meet as adults. Less rivalry with kin is another gain.",
+     "Travel raises that risk.",
+     "Leaving gives no promise of food."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-16",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A young owl that leaves home has a chance of 0.40 to live until it breeds. Then it raises 3.0 young. One that stays has a chance of 0.55 and raises 2.0. How many more young does the one that leaves expect?",
+   "why": {
+    "correct": "Leaving: $0.40 \\times 3.0 = 1.2$. Staying: $0.55 \\times 2.0 = 1.1$. The difference is 0.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        3
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.55,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "young",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That compares 3.0 with 2.0 and forgets that many owls die on the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-17",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A road with heavy traffic is built through a wood. For which animal is it the strongest barrier?",
+   "options": [
+    "A forest salamander that dries out in the open",
+    "A crow that feeds on dead animals beside roads",
+    "A deer that moves between feeding places",
+    "A moth that flies to flowers at night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A barrier exists for a certain species, not in general.",
+    "options": [
+     "Right: it is slow and avoids open, dry ground.",
+     "It crosses at will.",
+     "It can cross, though some deer are hit.",
+     "Most moths can fly over, although lights may trap some."
+    ]
+   }
+  },
+  {
+   "id": "eco-dispersal-migration-18",
+   "unit": "distribution-abundance",
+   "topic": "dispersal-migration",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some robins of one wood fly south in the fall, and others stay all year. Complete the statement.",
+   "why": {
+    "correct": "Migration pays when the gain from a better season elsewhere exceeds the cost of the trip. In a mild winter staying can win."
+   },
+   "specific": {
+    "frame": "The wood has ___. Birds that stay risk ___ but can ___ in spring.",
+    "slots": {
+     "a": {
+      "label": "Name of the pattern",
+      "options": [
+       "partial migration",
+       "natal dispersal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the one-way move of the young."
+      }
+     },
+     "b": {
+      "label": "Risk of staying",
+      "options": [
+       "hunger in a hard winter",
+       "a long flight over the sea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the risk of those that leave."
+      }
+     },
+     "c": {
+      "label": "Gain from staying",
+      "options": [
+       "take the best places early",
+       "avoid the cold of the winter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They live through it."
+      }
+     }
+    },
+    "model": "The wood has partial migration. Birds that stay risk hunger in a hard winter but can take the best places early in spring."
+   }
+  }
+ ]
+}
