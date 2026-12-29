@@ -1,0 +1,190 @@
+{
+ "id": "frq-one-cytokine-at-a-time",
+ "type": "problem",
+ "points": 8,
+ "title": "One cytokine at a time",
+ "units": [
+  "autoimmune-disease"
+ ],
+ "topics": [
+  "rheumatoid-arthritis-ms",
+  "autoinflammatory-diseases",
+  "autoimmunity-causes"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four blockades in four diseases",
+  "invented": true,
+  "text": "Four antibody drugs are tested, each blocking one cytokine or its receptor. The table gives the share of patients who improved clearly at one year, with the placebo share in brackets, and the rate of serious infections in the treated group.",
+  "table": {
+   "caption": "Trial results (invented data for practice)",
+   "cols": [
+    "Blockade",
+    "Joint disease with pannus",
+    "Scaly skin plaques",
+    "Inherited periodic fever",
+    "Nerve sheath disease",
+    "Serious infections per 100 treated per year"
+   ],
+   "rows": [
+    [
+     "TNF",
+     "64% (25%)",
+     "57% (11%)",
+     "18% (16%)",
+     "worse than placebo",
+     "1.2"
+    ],
+    [
+     "IL-17A",
+     "22% (24%)",
+     "86% (9%)",
+     "not tested",
+     "not tested",
+     "0.9"
+    ],
+    [
+     "IL-6 receptor",
+     "59% (26%)",
+     "17% (12%)",
+     "not tested",
+     "not tested",
+     "1.4"
+    ],
+    [
+     "IL-1",
+     "20% (22%)",
+     "14% (10%)",
+     "91% (8%)",
+     "not tested",
+     "1.1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the leading cytokine for the skin plaques and for the inherited periodic fever, and say what the table shows about the joint disease.",
+   "rubric": [
+    {
+     "point": "Skin plaques: IL-17 (with IL-23 above it); periodic fever: IL-1 from the inflammasome.",
+     "accept": [
+      "IL-17 for skin, IL-1 for the fever"
+     ]
+    },
+    {
+     "point": "The joint disease answers TNF and IL-6 blockade but not IL-17 or IL-1 blockade, so more than one cytokine drives it and it is a different mechanism.",
+     "accept": [
+      "TNF and IL-6, not IL-17 or IL-1"
+     ]
+    }
+   ],
+   "sample": "The skin plaques answer IL-17 blockade almost completely, so IL-17, driven by IL-23, leads there. The periodic fever answers IL-1 blockade, which fits an inflammasome releasing IL-1β too readily. The joint disease answers TNF and IL-6 receptor blockade and not IL-17 or IL-1, so its machinery differs from both."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Work out how many extra patients improve for each extra serious infection if 1,000 patients with the skin plaques are treated with the IL-17A blocker for a year, taking the placebo infection rate as 0.4 per 100 per year. Show both steps.",
+   "rubric": [
+    {
+     "point": "Extra improvement: (0.86 − 0.09) × 1,000 = 770 patients.",
+     "accept": [
+      "770 extra improved"
+     ]
+    },
+    {
+     "point": "Extra infections: (0.9 − 0.4)/100 × 1,000 = 5, so about 154 extra improvements for each extra serious infection.",
+     "accept": [
+      "5 extra infections, about 150 to 155 per infection"
+     ]
+    }
+   ],
+   "sample": "Improvement: 86% − 9% = 77%, so 0.77 × 1,000 = 770 extra patients improve. Infections: 0.9 − 0.4 = 0.5 per 100 per year, so 0.005 × 1,000 = 5 extra serious infections. That is 770/5 = 154 extra improvements for each extra serious infection.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       770,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 770,
+       "why": "That is the number who improve. Divide it by the extra infections."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         860,
+         9
+        ]
+       },
+       "why": "Use the differences from placebo, not the raw percentages."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Blocking TNF made the nerve sheath disease worse. Say what that result shows about cytokines in general, and name one test that must be done before a TNF blocker is started, with the reason.",
+   "rubric": [
+    {
+     "point": "A cytokine can do different things in different tissues, so a blockade helpful in one disease can be harmful in another.",
+     "accept": [
+      "tissue-dependent effects"
+     ]
+    },
+    {
+     "point": "Test for past tuberculosis infection (skin test or interferon gamma release assay), because TNF holds the granuloma together.",
+     "accept": [
+      "TB screening before a TNF blocker"
+     ]
+    }
+   ],
+   "sample": "It shows that a cytokine is not simply good or bad: TNF drives damage in an inflamed joint and does something protective in the nervous system, so the same blockade helps in one disease and harms in another. Before starting a TNF blocker, a patient is tested for past tuberculosis with the tuberculin skin test or an interferon gamma release assay, because TNF holds the granuloma together and blocking it can let a walled-off infection restart."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The periodic fever did not answer TNF blockade. Explain why that fits where the disease sits on the line from innate to adaptive faults.",
+   "rubric": [
+    {
+     "point": "Its fault is in inflammasome sensing, whose product is IL-1β, so blocking IL-1 works and blocking TNF, which is not the driving cytokine there, does not.",
+     "accept": [
+      "IL-1 is the product of the faulty pathway"
+     ]
+    }
+   ],
+   "sample": "The fault is in an inflammasome that assembles too readily, and its product is IL-1β. Blocking that cytokine removes the driver; TNF is not the cytokine this pathway releases, so blocking it does little."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A student concludes that these four diseases are one disease treated in different ways. Say why the table argues against that.",
+   "rubric": [
+    {
+     "point": "Each disease answers a different blockade, so their mechanisms differ even though all are called immune diseases.",
+     "accept": [
+      "different mechanisms, not one disease"
+     ]
+    }
+   ],
+   "sample": "If they were one disease, a blockade that worked in one would work in the others. Instead each answers a different drug, and one of the drugs makes a different disease worse, so the machinery differs from disease to disease."
+  }
+ ]
+}
