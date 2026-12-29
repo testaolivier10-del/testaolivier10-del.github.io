@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "foraging-mating-behavior-s1": {
+   "kind": "quantitative",
+   "title": "An octopus goes shopping",
+   "text": "A small octopus eats three kinds of prey. “Net energy” is the energy in the meat minus what the octopus spends on catching and opening it.",
+   "invented": true,
+   "table": {
+    "caption": "What does each prey item pay? (invented data for practice)",
+    "cols": [
+     "Prey",
+     "Net energy per item (kJ)",
+     "Time to catch and open (min)"
+    ],
+    "rows": [
+     [
+      "Shore crab",
+      "18",
+      "4"
+     ],
+     [
+      "Snail",
+      "6",
+      "2"
+     ],
+     [
+      "Clam",
+      "15",
+      "10"
+     ]
+    ]
+   }
+  },
+  "foraging-mating-behavior-s2": {
+   "kind": "quantitative",
+   "title": "How far is 1 second?",
+   "text": "Researchers train bees of one hive to visit a dish of sugar water. They move the dish and time the waggle run in the dances. The runs are given with their angle from straight up on the comb.",
+   "invented": true,
+   "table": {
+    "caption": "Waggle runs of one hive (invented data for practice)",
+    "cols": [
+     "Distance of the dish (m)",
+     "Mean length of a waggle run (s)"
+    ],
+    "rows": [
+     [
+      "400",
+      "0.4"
+     ],
+     [
+      "800",
+      "0.8"
+     ],
+     [
+      "1,600",
+      "1.6"
+     ],
+     [
+      "2,400",
+      "2.4"
+     ]
+    ]
+   }
+  },
+  "foraging-mating-behavior-s3": {
+   "kind": "quantitative",
+   "title": "One call, two listeners",
+   "text": "Males of a small tropical frog call at night from a pond. A plain call is a long whine. A fancy call is a whine with a few short “chucks” at the end. Researchers play both from two speakers and record which one a listener goes to.",
+   "invented": true,
+   "table": {
+    "caption": "Choices between two speakers (invented data for practice)",
+    "cols": [
+     "Listener",
+     "Went to the plain call",
+     "Went to the fancy call"
+    ],
+    "rows": [
+     [
+      "Female frogs (80 tests)",
+      "14",
+      "66"
+     ],
+     [
+      "Frog-eating bats (50 tests)",
+      "15",
+      "35"
+     ]
+    ]
+   }
+  },
+  "foraging-mating-behavior-s4": {
+   "kind": "quantitative",
+   "title": "Three birds, three systems",
+   "text": "Biologists watch three bird species and test the DNA of the chicks.",
+   "invented": true,
+   "table": {
+    "caption": "Mates and care (invented data for practice)",
+    "cols": [
+     "Species",
+     "Mates per breeding male",
+     "Mates per breeding female",
+     "Who feeds or guards the young",
+     "Size of the sexes"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0",
+      "1.1",
+      "Both parents",
+      "About equal"
+     ],
+     [
+      "2",
+      "6.4",
+      "1.0",
+      "Female",
+      "Male much larger"
+     ],
+     [
+      "3",
+      "1.0",
+      "3.2",
+      "Male",
+      "Female larger"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-foraging-mating-behavior-1",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the model of optimal foraging predict?",
+   "options": [
+    "Animals eat the largest prey they can find",
+    "Animals eat whatever they meet first",
+    "Selection favors a high gain for a low cost",
+    "Animals work out their energy budget in their heads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a prediction to test. Real animals also face dangers and gaps in what they know.",
+    "options": [
+     "A large item may take so long to open that it pays little.",
+     "That ignores the difference between good and poor food.",
+     "Right: energy in, minus energy, time and danger spent.",
+     "No calculation is needed. Simple rules that pay well can spread by natural selection."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-2",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does a shore crab pay, in kJ per minute?",
+   "stimulus": "foraging-mating-behavior-s1",
+   "why": {
+    "correct": "$\\frac{18}{4} = 4.5$ kJ per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/min",
+    "units": [
+     "kJ per minute"
+    ],
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the pay per crab. Divide by the 4 minutes it takes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        18
+       ]
+      },
+      "why": "You divided minutes by energy. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-3",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rank the prey from best to worst pay per minute.",
+   "stimulus": "foraging-mating-behavior-s1",
+   "options": [
+    "Crab, snail, clam",
+    "Crab, clam, snail",
+    "Snail, crab, clam",
+    "Clam, snail, crab"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide energy by time for each kind before you compare.",
+    "options": [
+     "Right: 4.5, 3.0 and 1.5 kJ per minute.",
+     "That is the order of energy per item. A clam takes 10 minutes.",
+     "That is the order of time. The snail is quick but small.",
+     "That is the exact reverse."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-4",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The octopus has just met a clam. If it swims on, it finds a crab after 2 minutes on average and then needs 4 minutes to eat it. Ignore the energy spent on the search. What would it gain per minute by skipping the clam, in kJ per minute?",
+   "stimulus": "foraging-mating-behavior-s1",
+   "why": {
+    "correct": "$\\frac{18}{2 + 4} = 3.0$ kJ per minute. That is twice the 1.5 it would get from the clam, so skipping pays."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/min",
+    "units": [
+     "kJ per minute"
+    ],
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That leaves out the 2 minutes of search."
+     },
+     {
+      "value": 1.5,
+      "why": "That is what the clam pays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-5",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a reef where moray eels hunt in the open, octopuses eat mostly snails from under rocks and few crabs, although crabs live there too. What is the best explanation?",
+   "stimulus": "foraging-mating-behavior-s1",
+   "options": [
+    "Snails pay more per minute than crabs",
+    "The octopuses there are too weak for crabs",
+    "The foraging model has been proved wrong",
+    "Hunting crabs is too risky there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Foraging is a trade-off between food and danger.",
+    "options": [
+     "The table says the opposite.",
+     "They eat a few, so they can.",
+     "The model counts costs. Danger is one of them.",
+     "Right: more energy is worth little to an octopus that gets eaten."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-6",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A bee comes in from an unknown flower patch. Her waggle runs last 1.1 s. How far away is the patch, in meters?",
+   "stimulus": "foraging-mating-behavior-s2",
+   "why": {
+    "correct": "In this hive 1 s stands for 1,000 m: $1.1 \\times 1000 = 1{,}100$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.1,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 15,
+    "mistakes": [
+     {
+      "value": 1.1,
+      "why": "That is in kilometers. The question asks for meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-7",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sun stands in the south, at a compass direction of 180°. The bee’s waggle run points 50° to the right of straight up. Toward which compass direction, in degrees, should her nest mates fly? (Compass degrees run clockwise from north = 0°.)",
+   "stimulus": "foraging-mating-behavior-s2",
+   "why": {
+    "correct": "Straight up stands for the direction of the sun. 50° to the right means 50° clockwise from the sun: $180 + 50 = 230°$, roughly southwest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      180,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "degrees",
+    "units": [
+     "°",
+     "degree"
+    ],
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the angle from the sun. Add it to the sun’s direction."
+     },
+     {
+      "value": 130,
+      "why": "You went to the left of the sun. Right on the comb means clockwise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-8",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A skeptic says the nest mates do not read the dance. They just search for the scent on the dancer. Which result speaks against this?",
+   "stimulus": "foraging-mating-behavior-s2",
+   "options": [
+    "Recruits arrive at a dish that smells like the dancer",
+    "Recruits search the danced spot without a dish",
+    "Recruits touch the dancer with their feelers",
+    "Recruits leave the hive soon after the dance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find a test in which the two ideas predict different things.",
+    "options": [
+     "That is what the scent idea predicts too.",
+     "Right: with no scent out there, just the dance could have sent them.",
+     "They could be smelling her.",
+     "The scent could have made them leave too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-9",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the female frogs chose the fancy call?",
+   "stimulus": "foraging-mating-behavior-s3",
+   "why": {
+    "correct": "$\\frac{66}{80} = 0.825$, or 82.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      66,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 66,
+      "why": "That is the number of tests. Divide by 80."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        80
+       ]
+      },
+      "why": "That is the share for the plain call."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-10",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Males that call alone mostly give plain calls. Males in a noisy crowd add chucks. How do the data explain this?",
+   "stimulus": "foraging-mating-behavior-s3",
+   "options": [
+    "Chucks are easier to make in a crowd",
+    "Bats stay away from crowds of frogs",
+    "Alone, chucks bring risk but little gain",
+    "Females in a crowd go mostly for the plain calls"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A signal has costs. It pays to spend more on it when rivals are near.",
+    "options": [
+     "The table says nothing about effort.",
+     "The bats go to fancy calls, and many come from crowds.",
+     "Right: a lone male has no one to outdo, but the bats still listen.",
+     "They went to the fancy call in most tests."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-11",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the chuck count as a signal, although bats use it as well?",
+   "stimulus": "foraging-mating-behavior-s3",
+   "options": [
+    "It evolved because of how females respond",
+    "It is a sound, and sounds are signals",
+    "It helps the bats to find food",
+    "It is louder than the whine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A signal evolves because of its effect on the receiver it is for. Others may listen in.",
+    "options": [
+     "Right: females are the audience it is for. The bats are eavesdroppers.",
+     "Rustling leaves are a sound too, but no signal.",
+     "That is a cost to the frog, not the reason it evolved.",
+     "Loudness does not make a signal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-12",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which mating system does species 3 have?",
+   "stimulus": "foraging-mating-behavior-s4",
+   "options": [
+    "Monogamy",
+    "Polygyny",
+    "A lek",
+    "Polyandry"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "“Poly” is many, “gyn” is female, “andr” is male.",
+    "options": [
+     "A female has about three mates.",
+     "In polygyny one male has several females.",
+     "In a lek males gather to show off, and give no care.",
+     "Right: one female, several males."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-13",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would the larger sex be the male in species 2 and the female in species 3?",
+   "stimulus": "foraging-mating-behavior-s4",
+   "options": [
+    "The sex that feeds the young grows larger",
+    "Size helps the sex that competes",
+    "The sex that is larger lays the eggs",
+    "The larger sex lives in colder places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where a few individuals can win many mates, selection for winning is strong.",
+    "options": [
+     "In species 2 the female feeds and is smaller.",
+     "Right: in each case it is the sex that can have many mates.",
+     "In species 2 the males are larger, and they lay none.",
+     "Both sexes of a species share one place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-14",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In species 1 the DNA shows that some chicks in a nest were not fathered by the male that feeds them. What follows?",
+   "stimulus": "foraging-mating-behavior-s4",
+   "options": [
+    "Paired birds may mate with others",
+    "The species is really a polygynous one",
+    "The male has noticed it and will leave soon",
+    "Those chicks were laid by other species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before DNA tests, most songbirds were thought to be faithful. Many are not.",
+    "options": [
+     "Right: social monogamy and genetic monogamy are not the same.",
+     "One pair shares the nest and the work, which is monogamy in the social sense.",
+     "The data say nothing about what he can tell.",
+     "DNA would show this at once, and it is a different finding."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-15",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In many fishes with eggs fertilized outside the body, the male guards the eggs. In mammals males rarely care for young. Which idea fits both?",
+   "options": [
+    "Fishes are more social than mammals",
+    "Male mammals are too large to care",
+    "Care pays if fatherhood is likely",
+    "Eggs need more food than newborn mammals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No male has to “know” this. Care spreads by selection where it usually helps the male’s own young.",
+    "options": [
+     "Many of these fishes live alone, and many mammals live in groups.",
+     "Size does not prevent care.",
+     "Right: a fish that sheds sperm onto the eggs is probably their father. With fertilization inside the female, a male can be less sure.",
+     "Eggs carry their own yolk. Newborn mammals need milk."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-16",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A female silk moth releases a few molecules of a chemical. A male far downwind turns and flies toward her. What is the chemical?",
+   "options": [
+    "A hormone",
+    "A pheromone",
+    "A neurotransmitter",
+    "An enzyme"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hormones work inside one body. Pheromones work between bodies.",
+    "options": [
+     "A hormone works inside the body that makes it.",
+     "Right: it passes between members of a species and changes behavior.",
+     "That works across the tiny gap between two nerve cells.",
+     "An enzyme speeds up a reaction."
+    ]
+   }
+  },
+  {
+   "id": "gbi-foraging-mating-behavior-17",
+   "unit": "animal-behavior",
+   "topic": "foraging-mating-behavior",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of signal suits the situation? Select all that apply.",
+   "options": [
+    "Sound, for a bird that defends a large, leafy forest",
+    "Bright color, for a fish in black water at night",
+    "A scent mark, for a warning that has to vanish in a second",
+    "Scent, for a mammal that marks a path it seldom visits"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look at light, distance, obstacles and how long the message should last.",
+    "options": [
+     "Right: sound goes around leaves and reaches far.",
+     "Not right: color needs light.",
+     "Not right: scents linger. They suit messages that should last.",
+     "Right: the message stays when the sender has left."
+    ]
+   }
+  }
+ ]
+}
