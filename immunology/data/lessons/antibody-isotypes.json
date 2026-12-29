@@ -1,0 +1,72 @@
+{
+ "topic": "antibody-isotypes",
+ "hook": "Your body makes several grams of antibody a day. Most of it never enters your blood. It goes out into the gut, the airways, saliva and tears. Which antibody goes where depends on its heavy chain.",
+ "prereq": [
+  {
+   "q": "What does the Fc region of an antibody do?",
+   "options": [
+    "It is gripped by cells and other proteins",
+    "It binds the epitope",
+    "It holds the light chains"
+   ],
+   "correct": 0,
+   "why": "The arms bind the target, and the stem decides what happens next.",
+   "review": "antibody-structure"
+  },
+  {
+   "q": "Why does a molecule with ten sites hold a bacterium so well?",
+   "options": [
+    "Many contacts act at once",
+    "Each site has a higher affinity",
+    "It is made of sugar"
+   ],
+   "correct": 0,
+   "why": "That is avidity. The affinity of each site is unchanged.",
+   "review": "affinity-avidity"
+  }
+ ],
+ "figure": {
+  "figure": "antibody-isotypes-shapes",
+  "caption": "Same basic unit, different numbers and different stems."
+ },
+ "chain": [
+  {
+   "cause": "A B cell clone keeps its variable regions but can use another constant region",
+   "effect": "the same target is met with a different stem"
+  },
+  {
+   "cause": "IgM forms a ring of five units",
+   "effect": "ten sites hold on well, even early in a response"
+  },
+  {
+   "cause": "Receptors recognize the stem of IgG",
+   "effect": "it is recycled, lasts for weeks and crosses the placenta"
+  },
+  {
+   "cause": "Two IgA units are linked by a J chain",
+   "effect": "the pair is carried out through the linings of gut and airways"
+  }
+ ],
+ "ideas": [
+  "<b>IgM:</b> first, ring of five, starts complement.",
+  "<b>IgG:</b> most common in blood, half-life about 21 days, crosses the placenta.",
+  "<b>IgA:</b> linings, tears, milk. <b>IgE:</b> mast cells, worms, allergy. <b>IgD:</b> on naive B cells.",
+  "<b>Isotype</b> = class. <b>Allotype</b> = inherited version. <b>Idiotype</b> = binding site.",
+  "The J chain links units. It is a separate small protein."
+ ],
+ "misconception": {
+  "wrong": "IgG, IgM and the others bind different kinds of microbes.",
+  "right": "The class does not decide the target. The variable regions do. An IgM and an IgG from one clone can bind the same epitope and differ in what happens next."
+ },
+ "check": [
+  "imm-antibody-isotypes-1",
+  "imm-antibody-isotypes-2",
+  "imm-antibody-isotypes-5",
+  "imm-antibody-isotypes-6",
+  "imm-antibody-isotypes-8",
+  "imm-antibody-isotypes-9",
+  "imm-antibody-isotypes-15",
+  "imm-antibody-isotypes-17"
+ ],
+ "summary": "The heavy chain constant region sets the class of an antibody. IgM comes first, as a ring of five. IgG dominates in blood, lasts about three weeks and crosses the placenta. IgA guards the linings, IgE arms mast cells, and IgD sits on naive B cells. Isotype means class, allotype an inherited version, and idiotype the binding site."
+}

@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "antibody-isotypes-s1": {
+   "kind": "quantitative",
+   "title": "One person's blood",
+   "text": "The table gives the antibodies in the blood of a healthy adult. The values are typical ones, rounded.",
+   "invented": true,
+   "table": {
+    "caption": "Antibodies in blood (invented data for practice)",
+    "cols": [
+     "Class",
+     "Amount (mg/mL)",
+     "Mass (kDa)",
+     "Half-life (days)"
+    ],
+    "rows": [
+     [
+      "IgG",
+      "10",
+      "150",
+      "21"
+     ],
+     [
+      "IgA",
+      "2.5",
+      "160",
+      "6"
+     ],
+     [
+      "IgM",
+      "1.5",
+      "970",
+      "5 to 10"
+     ],
+     [
+      "IgD",
+      "0.03",
+      "180",
+      "3"
+     ],
+     [
+      "IgE",
+      "0.0002",
+      "190",
+      "2"
+     ]
+    ]
+   }
+  },
+  "antibody-isotypes-s2": {
+   "kind": "quantitative",
+   "title": "Blood from a mother and a newborn",
+   "text": "On the day of birth, antibody is measured in the blood of a mother and in blood from the umbilical cord of her baby.",
+   "invented": true,
+   "table": {
+    "caption": "Antibodies on the day of birth (invented data for practice)",
+    "cols": [
+     "Class",
+     "Mother (mg/mL)",
+     "Baby (mg/mL)"
+    ],
+    "rows": [
+     [
+      "IgG",
+      "10.0",
+      "12.0"
+     ],
+     [
+      "IgM",
+      "1.6",
+      "0.1"
+     ],
+     [
+      "IgA",
+      "2.2",
+      "0.02"
+     ]
+    ]
+   }
+  },
+  "antibody-isotypes-s3": {
+   "kind": "quantitative",
+   "title": "Four antibodies, two people",
+   "text": "The table describes four antibodies. \"Site\" names the variable regions, so two antibodies with the same site have identical ones. \"Heavy constant region\" gives the class, and v1 or v2 marks two inherited versions that differ in two amino acids.",
+   "invented": true,
+   "table": {
+    "caption": "Four antibodies (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "Person",
+     "Site",
+     "Heavy constant region"
+    ],
+    "rows": [
+     [
+      "1",
+      "Ana",
+      "S7",
+      "IgM"
+     ],
+     [
+      "2",
+      "Ana",
+      "S7",
+      "IgG1, v1"
+     ],
+     [
+      "3",
+      "Ana",
+      "S9",
+      "IgG1, v1"
+     ],
+     [
+      "4",
+      "Ben",
+      "S3",
+      "IgG1, v2"
+     ]
+    ]
+   }
+  },
+  "antibody-isotypes-s4": {
+   "kind": "quantitative",
+   "title": "Mice without a J chain",
+   "text": "Mice with a broken J chain gene are compared with ordinary mice from the same colony. IgA is measured in blood and in fluid from the gut. Ordinary mice are set to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of losing the J chain (invented data for practice)",
+    "cols": [
+     "Measured",
+     "Ordinary mice",
+     "No J chain"
+    ],
+    "rows": [
+     [
+      "IgA in blood",
+      "100",
+      "2,900"
+     ],
+     [
+      "IgA in gut fluid",
+      "100",
+      "7"
+     ],
+     [
+      "IgM units per molecule in blood",
+      "mostly 5",
+      "a mix, few with 5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-antibody-isotypes-1",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of an antibody decides its isotype?",
+   "options": [
+    "The loops that touch the antigen",
+    "The constant region of the heavy chain",
+    "The constant region of the light chain",
+    "The variable region of the heavy chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The class is named for the heavy chain, whatever the target is.",
+    "options": [
+     "The loops belong to the binding site. Any class can have any set of loops.",
+     "Right: mu, gamma, alpha, epsilon and delta chains give IgM, IgG, IgA, IgE and IgD.",
+     "That decides whether the light chain is kappa or lambda.",
+     "That part, with its light chain partner, decides which epitope is bound."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-2",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the total antibody mass in this blood is IgG?",
+   "stimulus": "antibody-isotypes-s1",
+   "why": {
+    "correct": "The total is $10 + 2.5 + 1.5 + 0.03 = 14.0$ mg/mL, and $\\frac{10}{14.0} = 71\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          10,
+          2.5
+         ]
+        },
+        1.53
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.5,
+        14.03
+       ]
+      },
+      "why": "That is IgA. IgG is in the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-3",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the concentration of IgM in micromolar (µM)? (1 mg/mL is 1 g/L, and 970 kDa is 970,000 g/mol.)",
+   "stimulus": "antibody-isotypes-s1",
+   "why": {
+    "correct": "$\\frac{1.5}{970{,}000} = 1.5 \\times 10^{-6}$ mol/L, which is 1.5 µM. For IgG the same step gives 67 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        970000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "div",
+         "args": [
+          1.5,
+          150000
+         ]
+        }
+       ]
+      },
+      "why": "You used the mass of IgG. IgM in blood is 970 kDa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-4",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "This blood holds about 67 µM of IgG and 1.5 µM of IgM. Which class offers more binding sites?",
+   "stimulus": "antibody-isotypes-s1",
+   "options": [
+    "IgG, with about 134 µM of sites against 15 µM",
+    "The two are equal, since each arm has just one site",
+    "IgM, with about 150 µM of sites against 134 µM",
+    "IgM, since it has five times more sites on each molecule"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Multiply the number of molecules by the number of sites on each.",
+    "options": [
+     "Right: two sites on each IgG and ten on each IgM.",
+     "The number of molecules differs far more than the number of arms.",
+     "Ten sites times 1.5 µM is 15 µM, not 150.",
+     "True per molecule. But there are over 40 IgG molecules for each IgM."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-5",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The body stops making IgA. After how many days is one eighth of the IgA in blood left?",
+   "stimulus": "antibody-isotypes-s1",
+   "why": {
+    "correct": "One eighth is three halvings: $3 \\times 6 = 18$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "timeToLevel",
+     "args": [
+      8,
+      1,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "One eighth left is not eight half-lives. Halve three times: 1/2, 1/4, 1/8."
+     },
+     {
+      "from": {
+       "fn": "timeToLevel",
+       "args": [
+        8,
+        1,
+        21
+       ]
+      },
+      "why": "That is the time for IgG. IgA has a half-life of 6 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-6",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which class was carried across the placenta?",
+   "stimulus": "antibody-isotypes-s2",
+   "options": [
+    "IgM",
+    "IgG",
+    "IgG and IgM",
+    "IgA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A special receptor in the placenta takes up IgG and moves it to the side of the baby.",
+    "options": [
+     "The baby has a sixteenth of the level in the mother, and that little is its own.",
+     "Right: the baby has even more of it than the mother, so it was moved by active transport.",
+     "Then the baby would have far more IgM than a sixteenth of the level in the mother.",
+     "The baby has a hundredth of the level in the mother."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-7",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another newborn the IgM is 1.3 mg/mL. What does that suggest?",
+   "stimulus": "antibody-isotypes-s2",
+   "options": [
+    "The baby has the normal level for its first day",
+    "The baby received more antibody from its mother",
+    "The baby met an infection before it was born",
+    "The baby will not be able to make its own IgG"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IgM comes first in a response, and it stays on the side where it was made. So it is a useful clue.",
+    "options": [
+     "The first baby shows the usual level, close to 0.1.",
+     "IgM of the mother stays on her side.",
+     "Right: IgM does not cross, so a high level means that the baby made it.",
+     "Making IgM says nothing of that kind."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-8",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The baby makes almost no IgG in the first weeks. With a half-life of 21 days, how much of the 12.0 mg/mL is left after 84 days, in mg/mL?",
+   "stimulus": "antibody-isotypes-s2",
+   "why": {
+    "correct": "$\\frac{84}{21} = 4$ half-lives: $12.0 \\times \\frac{1}{16} = 0.75$ mg/mL. By then the baby is making some of its own."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      12,
+      84,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "mg/mL",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You divided by 4. Four half-lives means halving four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-9",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two antibodies share an idiotype?",
+   "stimulus": "antibody-isotypes-s3",
+   "options": [
+    "Antibodies 1 and 4",
+    "Antibodies 1 and 2",
+    "Antibodies 3 and 4",
+    "Antibodies 2 and 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Idiotype is about the variable regions. A B cell clone can keep them while it changes the class.",
+    "options": [
+     "They have different sites, classes and owners.",
+     "Right: the same variable regions, on two different heavy chain classes.",
+     "They differ in both the site and the version of the constant region.",
+     "They share the constant region and differ in the site."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-10",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the difference between the constant regions of antibodies 3 and 4?",
+   "stimulus": "antibody-isotypes-s3",
+   "options": [
+    "An isotype difference",
+    "A light chain difference",
+    "An idiotype difference",
+    "An allotype difference"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Allotypes are alleles at work: like blood groups, but on antibodies.",
+    "options": [
+     "Both are IgG1, so the isotype is the same.",
+     "The table compares heavy chain constant regions.",
+     "Their sites differ too, but the question is about the constant regions.",
+     "Right: the same class, with small inherited differences between people."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-11",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A goat is injected with human IgG1. Some of its antibodies bind all human IgG1 molecules. Which of the four do these goat antibodies bind?",
+   "stimulus": "antibody-isotypes-s3",
+   "options": [
+    "Antibodies 1 and 2 alone",
+    "The four of them",
+    "Antibodies 2, 3 and 4",
+    "Antibody 1 alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Antibodies are proteins, so they can be antigens too. Many lab tests depend on this.",
+    "options": [
+     "These two share the site. The goat antibodies described here see the constant region.",
+     "Antibody 1 has the heavy chain of IgM, not of IgG1.",
+     "Right: they share the IgG1 constant region, whatever they bind themselves.",
+     "This one is IgM."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-12",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What best explains the first two rows?",
+   "stimulus": "antibody-isotypes-s4",
+   "options": [
+    "Without the J chain, B cells stop making the IgA chains",
+    "Without the J chain, IgA cannot be moved into the gut",
+    "Without the J chain, IgA is broken down in the blood",
+    "Without the J chain, IgA turns into IgM within days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The receptor that carries IgA across the gut wall grips the J chain.",
+    "options": [
+     "Then IgA in the blood would fall. It rose 29 times.",
+     "Right: it is still made, and it piles up in the blood.",
+     "Then there would be less of it in the blood.",
+     "One antibody protein does not turn into another."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-13",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage is IgA in the gut fluid lower in the mice without a J chain?",
+   "stimulus": "antibody-isotypes-s4",
+   "why": {
+    "correct": "$\\frac{100 - 7}{100} = 93\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        7
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is what is left. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-14",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row show about IgM?",
+   "stimulus": "antibody-isotypes-s4",
+   "options": [
+    "The J chain helps to form the usual ring of five",
+    "The J chain is broken down when IgM is released",
+    "The J chain forms the binding sites of the IgM",
+    "The J chain is one of the light chains of IgM"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One J chain sits in the ring of five and closes it.",
+    "options": [
+     "Right: without it the number of units varies.",
+     "An IgM ring in the blood still contains its J chain.",
+     "Binding sites are made of heavy and light chains. The row says nothing about binding.",
+     "It links tails, and an IgM ring has just one of them."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-15",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about IgE are right? Select all that apply.",
+   "options": [
+    "It is mostly found as a ring of five units",
+    "It crosses the placenta to the baby",
+    "Most of it sits on mast cells and basophils",
+    "It is the main antibody in breast milk",
+    "It takes part in defense against worms"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Rare in the blood, powerful in the tissues.",
+    "options": [
+     "That is IgM. IgE is a single unit.",
+     "IgG does that.",
+     "They carry receptors that hold IgE tightly, so little is free in the blood.",
+     "That is IgA.",
+     "High IgE levels are typical of worm infections."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-16",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which antibodies have ten binding sites in their usual form in blood? Select all that apply.",
+   "options": [
+    "IgE",
+    "IgM",
+    "IgA",
+    "IgG"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ten sites give IgM a high avidity, although each site often has a modest affinity.",
+    "options": [
+     "One unit, so two sites.",
+     "Five units with two sites each.",
+     "Mostly one unit in blood and two units in secretions, so two or four sites.",
+     "One unit, so two sites."
+    ]
+   }
+  },
+  {
+   "id": "imm-antibody-isotypes-17",
+   "unit": "antibodies-complement",
+   "topic": "antibody-isotypes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each job to its class.",
+   "why": {
+    "correct": "M for the first, A for the linings, G for the long run."
+   },
+   "specific": {
+    "frame": "The first antibody released in a new infection is ___. The antibody that guards the gut lining is ___. The antibody that lasts longest in blood is ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "IgM",
+       "IgG"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgG comes later in a first response and dominates the second one."
+      }
+     },
+     "b": {
+      "label": "Gut lining",
+      "options": [
+       "IgA",
+       "IgD"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgD sits mostly on naive B cells."
+      }
+     },
+     "c": {
+      "label": "Longest in blood",
+      "options": [
+       "IgG",
+       "IgE"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Free IgE lasts about 2 days in blood. IgG lasts about 21."
+      }
+     }
+    },
+    "model": "The first antibody released in a new infection is IgM. The antibody that guards the gut lining is IgA. The antibody that lasts longest in blood is IgG."
+   }
+  }
+ ]
+}
