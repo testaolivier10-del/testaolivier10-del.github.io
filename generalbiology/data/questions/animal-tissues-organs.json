@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "animal-tissues-organs-s1": {
+   "kind": "quantitative",
+   "title": "Four samples under the microscope",
+   "text": "A lab technician describes four samples from one animal.",
+   "invented": true,
+   "table": {
+    "caption": "Descriptions (invented data for practice)",
+    "cols": [
+     "Sample",
+     "What is seen"
+    ],
+    "rows": [
+     [
+      "1",
+      "flat cells in many layers; the top ones are dead and flake off"
+     ],
+     [
+      "2",
+      "long cells with many nuclei and fine stripes"
+     ],
+     [
+      "3",
+      "spindle-shaped cells, one nucleus each, no stripes, from the wall of the gut"
+     ],
+     [
+      "4",
+      "few cells in small holes, surrounded by hard rings of mineral and fibers"
+     ]
+    ]
+   }
+  },
+  "animal-tissues-organs-s2": {
+   "kind": "quantitative",
+   "title": "How long does diffusion take?",
+   "text": "The table gives the average time that a small molecule such as oxygen needs to diffuse over a distance in water.",
+   "source": "Calculated from t = x²/2D with D = 0.00001 cm²/s, a typical value for small molecules in water",
+   "table": {
+    "caption": "Time for diffusion",
+    "cols": [
+     "Distance",
+     "Time"
+    ],
+    "rows": [
+     [
+      "10 µm",
+      "0.05 s"
+     ],
+     [
+      "100 µm",
+      "5 s"
+     ],
+     [
+      "1 mm",
+      "500 s"
+     ],
+     [
+      "1 cm",
+      "?"
+     ]
+    ]
+   }
+  },
+  "animal-tissues-organs-s3": {
+   "kind": "quantitative",
+   "title": "A gut with fingers",
+   "text": "The lining of a small intestine has folds, and on them tiny fingers. An animal the size of a rabbit is measured in health and during an infection that flattens the fingers.",
+   "invented": true,
+   "table": {
+    "caption": "Surface of the small intestine (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Healthy",
+     "Infected"
+    ],
+    "rows": [
+     [
+      "Length of the gut (cm)",
+      "150",
+      "150"
+     ],
+     [
+      "Inner distance around the gut, if it were smooth (cm)",
+      "4",
+      "4"
+     ],
+     [
+      "Real surface (cm²)",
+      "60,000",
+      "15,000"
+     ]
+    ]
+   }
+  },
+  "animal-tissues-organs-s4": {
+   "kind": "quantitative",
+   "title": "Twice as large",
+   "text": "A small antelope stands 60 cm tall. A computer enlarges it to twice its height in the same shape. The last column is a real animal of the same mass.",
+   "invented": true,
+   "table": {
+    "caption": "Scaling up an antelope (invented data for practice)",
+    "cols": [
+     "",
+     "Small antelope",
+     "Enlarged copy",
+     "Real large antelope"
+    ],
+    "rows": [
+     [
+      "Height (cm)",
+      "60",
+      "120",
+      "130"
+     ],
+     [
+      "Mass (kg)",
+      "20",
+      "160",
+      "160"
+     ],
+     [
+      "Cut area of the four leg bones (cm²)",
+      "8",
+      "32",
+      "64"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-animal-tissues-organs-1",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample is from the skin?",
+   "stimulus": "animal-tissues-organs-s1",
+   "options": [
+    "Sample 1",
+    "Sample 2",
+    "Sample 3",
+    "Sample 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The number of layers tells you about wear.",
+    "options": [
+     "Right: many layers of epithelial cells resist rubbing, and the top layer is replaced from below.",
+     "Stripes and many nuclei point to skeletal muscle.",
+     "Spindle-shaped cells without stripes are smooth muscle.",
+     "Cells in hard rings of mineral are found in bone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-2",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the job of the cells in sample 3?",
+   "stimulus": "animal-tissues-organs-s1",
+   "options": [
+    "They move the bones when the animal runs",
+    "They take up food from the gut",
+    "They hold the gut in place",
+    "They push food along by slow squeezing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One organ, the gut, holds all four kinds of tissue.",
+    "options": [
+     "That is done by skeletal muscle, which has stripes.",
+     "This is the task of the epithelium that lines the gut.",
+     "That is a task of connective tissue.",
+     "Right: smooth muscle works in the walls of hollow organs, without conscious control."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-3",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sample 4 and blood look nothing alike. Why are both counted as connective tissue?",
+   "stimulus": "animal-tissues-organs-s1",
+   "options": [
+    "Both are hard at first and then slowly soften with age",
+    "Both contain cells with stripes",
+    "In both, cells are spread through other material",
+    "Both line a space inside the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Books group tissues by how they are built. Some list blood by itself.",
+    "options": [
+     "Blood is never hard, and bone does not turn into a fluid.",
+     "Stripes are found in skeletal and heart muscle.",
+     "Right: in bone it is mineral and collagen, in blood it is a fluid.",
+     "Lining is the task of epithelial tissue."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-4",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ten times the distance takes 100 times as long. How many hours does diffusion over 1 cm take?",
+   "stimulus": "animal-tissues-organs-s2",
+   "why": {
+    "correct": "$500 \\times 100 = 50{,}000$ s, and $\\frac{50{,}000}{3{,}600} = 13.9$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        500,
+        100
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        3600
+       ]
+      },
+      "why": "You used 10 times the time. The time grows with the square of the distance: 100 times."
+     },
+     {
+      "value": 50000,
+      "why": "That is in seconds. Divide by 3,600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-5",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seconds does it take over 200 µm?",
+   "stimulus": "animal-tissues-organs-s2",
+   "why": {
+    "correct": "Twice the distance of 100 µm takes $2^2 = 4$ times as long: $5 \\times 4 = 20$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The time does not double. It grows with the square of the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-6",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A flatworm 0.4 mm thick has no lungs and no blood. A mouse has both. Why can the worm do without?",
+   "stimulus": "animal-tissues-organs-s2",
+   "options": [
+    "Its cells do not use oxygen",
+    "Each cell lies within 0.2 mm of the water",
+    "Oxygen moves faster in the body of a worm",
+    "Worms carry a store of oxygen for life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Flat bodies keep each cell close to the outside. Thick bodies need a transport system.",
+    "options": [
+     "They respire as ours do.",
+     "Right: diffusion covers that in about 20 seconds.",
+     "Diffusion in water obeys the same rule everywhere.",
+     "There is no such store."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-7",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large as a smooth tube is the healthy surface?",
+   "stimulus": "animal-tissues-organs-s3",
+   "why": {
+    "correct": "A smooth tube has $150 \\times 4 = 600$ cm². $\\frac{60{,}000}{600} = 100$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60000,
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "You divided by the length alone. The area of the tube is length times the distance around."
+     },
+     {
+      "value": 4,
+      "why": "That compares the healthy with the infected gut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-8",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its surface does the infected animal lose?",
+   "stimulus": "animal-tissues-organs-s3",
+   "why": {
+    "correct": "$\\frac{60{,}000 - 15{,}000}{60{,}000} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45000,
+      60000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-9",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The animal eats as much as before. What do you expect?",
+   "stimulus": "animal-tissues-organs-s3",
+   "options": [
+    "It gains weight, because the gut has less to carry",
+    "Nothing changes, because the gut has kept its length",
+    "The food passes through the wall in larger pieces",
+    "It loses weight, because less food is taken up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fingers grow back when the infection ends, because the lining is replaced every few days.",
+    "options": [
+     "Food that is not taken up leaves the body.",
+     "The surface counts, and three quarters of it are gone.",
+     "Large molecules still have to be broken down first.",
+     "Right: uptake depends on the surface, so more food leaves unused."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-10",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kg does each cm² of leg bone carry in the enlarged copy?",
+   "stimulus": "animal-tissues-organs-s4",
+   "why": {
+    "correct": "$\\frac{160}{32} = 5$ kg per cm². In the small antelope it is $\\frac{20}{8} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      160,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "kg/cm²",
+    "units": [
+     "kg"
+    ],
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the small antelope, or the real large one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-11",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the load on the bones double in the copy?",
+   "stimulus": "animal-tissues-organs-s4",
+   "options": [
+    "Mass grows 8 times, bone area 4 times",
+    "Mass grows 4 times, bone area 2 times",
+    "The copy has weaker bone material",
+    "The copy is taller, so gravity is stronger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Length counts once, area twice, volume three times.",
+    "options": [
+     "Right: mass follows volume, and strength follows the cut area.",
+     "Look at the table: 20 to 160 kg, and 8 to 32 cm².",
+     "The copy differs in size alone.",
+     "Gravity is the same at 1.2 m."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-12",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the real large antelope deal with this problem?",
+   "stimulus": "animal-tissues-organs-s4",
+   "options": [
+    "It weighs less than the copy",
+    "It has the same legs, but moves more slowly",
+    "Its leg bones are thicker for its height",
+    "It has more than four legs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why an elephant has legs like pillars. Large animals are not enlarged small ones.",
+    "options": [
+     "Both weigh 160 kg.",
+     "Its bones have twice the cut area.",
+     "Right: 64 cm² carry 160 kg, so the load is again 2.5 kg per cm².",
+     "No antelope does."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-13",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug stops the cells of all smooth muscle from shortening. Which of these would stop first?",
+   "options": [
+    "The beating of the heart",
+    "Walking up a flight of stairs",
+    "The transport of food through the gut",
+    "The renewal of the outer layer of the skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Smooth muscle also sets the width of small blood vessels.",
+    "options": [
+     "The heart is cardiac muscle.",
+     "That is the work of skeletal muscle.",
+     "Right: smooth muscle in the wall of the gut squeezes the food along.",
+     "Skin cells divide. No muscle is needed for that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-14",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drop of blood and a slice of bone are compared under the microscope. Which statements are right? Select all that apply.",
+   "options": [
+    "Bone has no living cells",
+    "Blood is an epithelial tissue, since it touches the lining of vessels",
+    "In both, much of the volume is material between the cells",
+    "Both are organs"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask what lies between the cells.",
+    "options": [
+     "Not right: living bone cells sit in small holes and keep in touch through fine channels.",
+     "Not right: the lining is epithelial. Blood is cells in a fluid.",
+     "Right: this is the mark of connective tissue.",
+     "Not right: an organ is built from several tissues. A whole bone, with its vessels and nerves, is an organ. The hard material alone is a tissue."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-15",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which kind of tissue lines the inside of a blood vessel?",
+   "options": [
+    "Connective tissue",
+    "Epithelial tissue",
+    "Nervous tissue",
+    "Muscle tissue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Surfaces, inside and outside, are covered by epithelial tissue.",
+    "options": [
+     "It forms part of the wall, farther out.",
+     "Right: a single layer of flat cells touches the blood.",
+     "Nerves reach some vessels, but they do not line them.",
+     "Smooth muscle lies in the wall, outside the lining."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-16",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lungs, gills and the lining of the gut look different. Which traits do they share as exchange surfaces? Select all that apply.",
+   "options": [
+    "A large area packed into a small space",
+    "A very thin layer between the two sides",
+    "A layer of dry, dead cells on top",
+    "A thick coat of muscle around each cell"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Large, thin, moist, and close to a moving fluid such as blood.",
+    "options": [
+     "Right: folds, fingers or bubbles add area.",
+     "Right: thin means short distances, so diffusion is fast.",
+     "Not right: that would block exchange. Such a layer protects the skin.",
+     "Not right: it would lengthen the way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-animal-tissues-organs-17",
+   "unit": "animal-body-hormones",
+   "topic": "animal-tissues-organs",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace an oxygen molecule from the air to a muscle cell in your leg.",
+   "why": {
+    "correct": "Diffusion works at both ends. In between, the blood covers the long distance."
+   },
+   "specific": {
+    "frame": "It crosses the thin ___ of the lung into the blood. The blood carries it to the leg. There it leaves the blood, passes through the ___ and enters the ___ by diffusion.",
+    "slots": {
+     "a": {
+      "label": "Layer",
+      "options": [
+       "epithelium",
+       "muscle",
+       "bone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lung bubbles have a wall of thin epithelial cells.",
+       "2": "Bone is not part of the way."
+      }
+     },
+     "b": {
+      "label": "Between the cells",
+      "options": [
+       "interstitial fluid",
+       "outer skin",
+       "stomach acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The skin is far away from this route.",
+       "2": "It stays inside the stomach."
+      }
+     },
+     "c": {
+      "label": "Goal",
+      "options": [
+       "muscle cell",
+       "nucleus of a blood cell",
+       "empty space around the bone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The oxygen has left the blood.",
+       "2": "There is no such space. Oxygen is used inside cells."
+      }
+     }
+    },
+    "model": "It crosses the epithelium of the lung, travels in the blood, passes through the interstitial fluid and diffuses into the muscle cell."
+   }
+  }
+ ]
+}
