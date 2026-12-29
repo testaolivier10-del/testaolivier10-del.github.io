@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "resilience-stable-states-s1": {
+   "kind": "quantitative",
+   "title": "Two pastures and a drought",
+   "text": "Plant mass is measured in two pastures before a drought, right after it, and later.",
+   "invented": true,
+   "table": {
+    "caption": "Plant mass (invented data for practice)",
+    "cols": [
+     "Time",
+     "Pasture A (g per m²)",
+     "Pasture B (g per m²)"
+    ],
+    "rows": [
+     [
+      "Before the drought",
+      "400",
+      "400"
+     ],
+     [
+      "Right after",
+      "320",
+      "120"
+     ],
+     [
+      "1 year later",
+      "330",
+      "300"
+     ],
+     [
+      "2 years later",
+      "345",
+      "390"
+     ],
+     [
+      "6 years later",
+      "395",
+      "400"
+     ]
+    ]
+   }
+  },
+  "resilience-stable-states-s2": {
+   "kind": "quantitative",
+   "title": "A lake that turns",
+   "text": "The water of a shallow lake is clear when plants grow on its bed, or cloudy with algae. Nutrients in the lake went up slowly for 20 years and then down slowly for 20 years.",
+   "invented": true,
+   "table": {
+    "caption": "State of the lake (invented data for practice)",
+    "cols": [
+     "Phosphorus (µg per L)",
+     "On the way up",
+     "On the way down"
+    ],
+    "rows": [
+     [
+      "40",
+      "clear",
+      "clear"
+     ],
+     [
+      "60",
+      "clear",
+      "cloudy"
+     ],
+     [
+      "80",
+      "clear",
+      "cloudy"
+     ],
+     [
+      "100",
+      "clear",
+      "cloudy"
+     ],
+     [
+      "120",
+      "cloudy",
+      "cloudy"
+     ]
+    ]
+   }
+  },
+  "resilience-stable-states-s3": {
+   "kind": "quantitative",
+   "title": "Slow to recover",
+   "text": "Each year researchers remove 10% of the algae from two test ponds and time how long the algae need to return. In pond 1 nutrients are raised step by step. Pond 2 is left alone.",
+   "invented": true,
+   "table": {
+    "caption": "Time to return (invented data for practice)",
+    "cols": [
+     "Year",
+     "Pond 1 (days)",
+     "Pond 2 (days)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "4"
+     ],
+     [
+      "2",
+      "5",
+      "4"
+     ],
+     [
+      "3",
+      "9",
+      "5"
+     ],
+     [
+      "4",
+      "18",
+      "4"
+     ]
+    ]
+   }
+  },
+  "resilience-stable-states-s4": {
+   "kind": "quantitative",
+   "title": "Two reefs, one storm",
+   "text": "In a simple model a reef grows back if at least 12% of its surface is still covered by living coral after a storm. Below that, algae take over for good. A storm takes 45% of the coral that is there.",
+   "invented": true,
+   "table": {
+    "caption": "Coral on two reefs (invented data for practice)",
+    "cols": [
+     "Reef",
+     "Living coral before (% cover)"
+    ],
+    "rows": [
+     [
+      "North",
+      "30"
+     ],
+     [
+      "South",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-resilience-stable-states-1",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A drought barely changes a shrubland. What does that show about the shrubland?",
+   "options": [
+    "High resilience",
+    "Strong hysteresis",
+    "A regime shift",
+    "High resistance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Resistance: does it change? Resilience: does it come back?",
+    "options": [
+     "Resilience is about coming back. Little changed, so there was little to come back from.",
+     "That is about a delayed return when a pressure is lowered.",
+     "The community stayed the same.",
+     "Right: resistance means changing little when disturbed."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-2",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of its plant mass did pasture B keep through the drought, in percent?",
+   "stimulus": "resilience-stable-states-s1",
+   "why": {
+    "correct": "$\\frac{120}{400} = 0.30$, or 30%. Pasture A kept 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      120,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the share it lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-3",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "What share of its lost mass had pasture B won back after 1 year? Write the setup, then give the number.",
+   "stimulus": "resilience-stable-states-s1",
+   "why": {
+    "correct": "It lost 280 g and won back 180 g. $\\frac{180}{280} = 0.64$. Pasture A won back $\\frac{10}{80} = 0.13$."
+   },
+   "setup": {
+    "answer": "(300 - 120) / (400 - 120)",
+    "mistakes": [
+     {
+      "expr": "(400 - 300) / (400 - 120)",
+      "why": "That is the share still missing after 1 year."
+     },
+     {
+      "expr": "(300 - 120) / 400",
+      "why": "Divide by what was lost, 280."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       180,
+       280
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-4",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the two pastures compare?",
+   "stimulus": "resilience-stable-states-s1",
+   "options": [
+    "A is both more resistant and faster to return",
+    "A is more resistant, and B returns faster",
+    "B is more resistant, and A returns faster",
+    "Both are alike, since both are back in the end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow growers with deep roots often resist drought. Fast growers often come back sooner. The two traits need not go together.",
+    "options": [
+     "A lost less, but after 2 years it was still 55 g short.",
+     "Right: A kept 80%, and B was nearly back in 2 years.",
+     "B lost 70%.",
+     "They took different ways to get there."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-5",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Do these data show alternative stable states?",
+   "stimulus": "resilience-stable-states-s1",
+   "options": [
+    "Yes, since the two pastures reacted in different ways",
+    "Yes, since pasture B changed a great deal",
+    "No, since both returned to where they were",
+    "No, since pastures have one stable state by nature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A shift to another state shows itself by the failure to return.",
+    "options": [
+     "Different reactions are not different lasting states.",
+     "It came back, so it stayed within one state.",
+     "Right: an alternative state would have lasted after the rain came back.",
+     "Some dry grasslands can shift to shrubs and stay so."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-6",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which phosphorus level can the lake be in either state?",
+   "stimulus": "resilience-stable-states-s2",
+   "options": [
+    "At 40",
+    "At 120",
+    "At 80",
+    "At each of the five levels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same conditions and two different lakes: these are alternative stable states.",
+    "options": [
+     "It is clear on both ways.",
+     "It is cloudy on both ways.",
+     "Right: clear on the way up and cloudy on the way down.",
+     "At 40 it is clear both times and at 120 cloudy both times. At 60, 80 and 100 the past decides."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-7",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lake turned cloudy somewhere between 100 and 120. Use 110 for this point and 50 for the point where it cleared. By what percent below the collapse point did phosphorus have to go before the lake cleared?",
+   "stimulus": "resilience-stable-states-s2",
+   "why": {
+    "correct": "$\\frac{110 - 50}{110} = 0.55$, or 55% below."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        110,
+        50
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        110
+       ]
+      },
+      "why": "That is what is left. Subtract it from 100%."
+     },
+     {
+      "value": 60,
+      "why": "That is the difference in µg per L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-8",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What keeps the lake cloudy at 80 on the way down?",
+   "stimulus": "resilience-stable-states-s2",
+   "options": [
+    "Algae shade the bed, so plants cannot come back",
+    "Phosphorus is higher than on the way up",
+    "Algae need cloudy water in order to grow",
+    "Plants of clear lakes grow at high nutrient levels best"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a positive feedback. Cloudy water causes what keeps it cloudy.",
+    "options": [
+     "Right: without plants the mud is stirred up, and the water stays cloudy.",
+     "It is 80 on both ways.",
+     "They make the water cloudy. They do not need it.",
+     "At 80 on the way up they grew. Light is what they lack now."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-9",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Phosphorus is now held at 80 and the lake is cloudy. Which one-time step has the best chance of lasting effect?",
+   "stimulus": "resilience-stable-states-s2",
+   "options": [
+    "Adding some more algae-eating fish food",
+    "Raising phosphorus for a short time",
+    "Waiting for a rainy year to thin the algae",
+    "Taking out most fish that eat water fleas"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Between the two points one strong push can move the lake to the other state. Dutch managers have done this in some shallow lakes. In others the effect faded after some years.",
+    "options": [
+     "Feeding fish does not remove the algae.",
+     "That pushes the lake further into the cloudy state.",
+     "A small push fades, since the feedback restores the cloudy state.",
+     "Right: many water fleas can clear the water long enough for plants to return."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-10",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long as in year 1 did pond 1 need in year 4?",
+   "stimulus": "resilience-stable-states-s3",
+   "why": {
+    "correct": "$\\frac{18}{4} = 4.5$ times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the difference in days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-11",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the trend in pond 1 suggest?",
+   "stimulus": "resilience-stable-states-s3",
+   "options": [
+    "It may be close to a sudden shift",
+    "It has become more resistant to nutrients",
+    "It has already shifted to another state",
+    "It is about to settle down for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is critical slowing down. It is a sign, not a proof. Some shifts come without it.",
+    "options": [
+     "Right: a slower return from small pushes is an early warning.",
+     "The table shows recovery after removal, and it became worse.",
+     "It still returns each time.",
+     "A calmer pond would return quickly."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-12",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is pond 2 in the study?",
+   "stimulus": "resilience-stable-states-s3",
+   "options": [
+    "To double the number of ponds that get added nutrients",
+    "To check whether weather or the test itself slows recovery",
+    "To show what a pond looks like after a shift",
+    "To supply algae for pond 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the control. With one pond of each kind, though, the study should be repeated.",
+    "options": [
+     "No nutrients were added to pond 2.",
+     "Right: pond 2 had the same weather and the same removals.",
+     "Pond 2 stays as it was.",
+     "The ponds are kept apart."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-13",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much coral is left on the south reef after the storm, in percent cover?",
+   "stimulus": "resilience-stable-states-s4",
+   "why": {
+    "correct": "$20 \\times (1 - 0.45) = 11$. That is below 12, so by this rule the reef does not come back. At 30% cover the same storm would leave 16.5, and it would."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      0.55
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -25,
+      "why": "45% is a share of the coral, not of the reef. Multiply 20 by 0.55."
+     },
+     {
+      "value": 9,
+      "why": "That is the cover lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-14",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the largest loss, in percent of its coral, that the north reef can take and still grow back?",
+   "stimulus": "resilience-stable-states-s4",
+   "why": {
+    "correct": "It may drop from 30 to 12. $\\frac{30 - 12}{30} = 0.60$, or 60%. For the south reef it is 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        12
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the loss in cover. Divide by the 30 it starts from."
+     },
+     {
+      "value": 40,
+      "why": "That is the share that has to be left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-15",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which meaning of resilience does this comparison of the two reefs use?",
+   "stimulus": "resilience-stable-states-s4",
+   "options": [
+    "The speed at which coral grows back",
+    "The size of the push a reef can take",
+    "How little coral the storm takes away",
+    "The number of coral species on the reef"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Holling used the word in this sense in 1973. By this measure the north reef is the more resilient one, although the storm hits both equally hard.",
+    "options": [
+     "No times are given.",
+     "Right: 60% against 40%.",
+     "That would be resistance, and the storm takes the same share on both reefs.",
+     "Species are not counted here."
+    ]
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-16",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sea urchins graze a kelp forest down to bare rock. Complete the statement.",
+   "why": {
+    "correct": "A review of reefs in 11 regions put the gap at about a factor of ten in urchin mass (Ling and others, 2015)."
+   },
+   "specific": {
+    "frame": "The bare rock with its many urchins can last for years, so it is ___. The kelp comes back when urchins fall to a number ___ the one at which it was lost. This gap is called ___.",
+    "slots": {
+     "a": {
+      "label": "Lasting state",
+      "options": [
+       "an alternative stable state",
+       "an early stage of succession"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Succession would go on to kelp. Here grazing holds the rock bare."
+      }
+     },
+     "b": {
+      "label": "Return point",
+      "options": [
+       "far below",
+       "equal to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Kelp seedlings are easier to eat than a grown forest."
+      }
+     },
+     "c": {
+      "label": "Gap",
+      "options": [
+       "hysteresis",
+       "resistance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Resistance means changing little."
+      }
+     }
+    },
+    "model": "The bare rock with its many urchins can last for years, so it is an alternative stable state. The kelp comes back when urchins fall to a number far below the one at which it was lost. This gap is called hysteresis."
+   }
+  },
+  {
+   "id": "eco-resilience-stable-states-17",
+   "unit": "disturbance-succession",
+   "topic": "resilience-stable-states",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which findings are evidence that a lake has two alternative stable states at the same nutrient level? Select all that apply.",
+   "options": [
+    "It stays cloudy after a one-time stir, with nutrients unchanged",
+    "It is cloudy at high nutrients and clear at low ones",
+    "It is cloudier in summer than in winter",
+    "It stays clear after most fish are removed once"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The key test is a short push with a lasting effect while conditions stay the same.",
+    "options": [
+     "Right: a push moved it, and it did not return.",
+     "That can be one state that changes smoothly.",
+     "That is a yearly rhythm.",
+     "Right: a single push led to a lasting change."
+    ]
+   }
+  }
+ ]
+}
