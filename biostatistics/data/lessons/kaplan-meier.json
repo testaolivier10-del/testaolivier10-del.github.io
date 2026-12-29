@@ -1,0 +1,71 @@
+{
+ "topic": "kaplan-meier",
+ "hook": "A trial report shows two staircases that walk down from 100%. Nearly each medical journal has one. Each step is a small calculation that you can do by hand.",
+ "prereq": [
+  {
+   "q": "A patient was free of the event when last seen after 4 months. What is known about this survival time?",
+   "options": [
+    "It is longer than 4 months",
+    "It is exactly 4 months",
+    "It is shorter than 4 months"
+   ],
+   "correct": 0,
+   "why": "The time is censored.",
+   "review": "censoring-life-tables"
+  },
+  {
+   "q": "In a life table, how do you find the chance of surviving two intervals?",
+   "options": [
+    "Multiply the chances for the two intervals",
+    "Add the chances for the two intervals",
+    "Take the smaller chance"
+   ],
+   "correct": 0,
+   "why": "You have to survive the first interval and then the second.",
+   "review": "censoring-life-tables"
+  }
+ ],
+ "figure": {
+  "figure": "kaplan-kidney-stones",
+  "caption": "The curve steps down at each new stone. Ticks mark patients who left without one."
+ },
+ "chain": [
+  {
+   "cause": "An event happens",
+   "effect": "find the share of those at risk who get past it"
+  },
+  {
+   "cause": "Multiply by the share so far",
+   "effect": "the curve steps down"
+  },
+  {
+   "cause": "A unit is censored",
+   "effect": "the curve stays level, but fewer are at risk"
+  },
+  {
+   "cause": "Fewer are at risk late in the study",
+   "effect": "the steps grow, and the right end is uncertain"
+  }
+ ],
+ "ideas": [
+  "Step: $1 - \\frac{\\text{events}}{\\text{number at risk}}$. Multiply all steps so far.",
+  "Median: the first time with the curve at or below 0.5.",
+  "A tie of an event and a censored time: the event comes first.",
+  "Read the numbers at risk before you trust the right end."
+ ],
+ "misconception": {
+  "wrong": "If the curve ends at 0.40, then 40% will never have the event.",
+  "right": "It means that an estimated 40% are free of it at that time. What happens later is not known."
+ },
+ "check": [
+  "bst-kaplan-meier-1",
+  "bst-kaplan-meier-2",
+  "bst-kaplan-meier-3",
+  "bst-kaplan-meier-5",
+  "bst-kaplan-meier-6",
+  "bst-kaplan-meier-8",
+  "bst-kaplan-meier-12",
+  "bst-kaplan-meier-13"
+ ],
+ "summary": "A Kaplan-Meier curve estimates the chance of being free of an event over time. At each event, multiply by the proportion of those at risk who get past it. Censored units leave the number at risk without a step. Read off the median or the estimate at a fixed time, give an interval, and be careful at the right end, where few units are left."
+}

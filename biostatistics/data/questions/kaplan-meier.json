@@ -1,0 +1,923 @@
+{
+ "stimuli": {
+  "kaplan-meier-s1": {
+   "kind": "quantitative",
+   "title": "Hands off the nails",
+   "text": "Twelve people decide to stop biting their nails. The table shows the days on which someone started again. Four people dropped out along the way: one after day 5, one after 9, one after 15 and one after 21. Two were still free of the habit when the study ended on day 28.",
+   "invented": true,
+   "table": {
+    "caption": "Days until the habit returned, 12 people (invented data for practice)",
+    "cols": [
+     "Day",
+     "Number at risk",
+     "Started again",
+     "Still free (estimate)"
+    ],
+    "rows": [
+     [
+      "2",
+      "12",
+      "2",
+      "0.833"
+     ],
+     [
+      "7",
+      "9",
+      "1",
+      "0.741"
+     ],
+     [
+      "9",
+      "8",
+      "1",
+      "?"
+     ],
+     [
+      "12",
+      "6",
+      "1",
+      "?"
+     ],
+     [
+      "20",
+      "4",
+      "1",
+      "?"
+     ]
+    ]
+   }
+  },
+  "kaplan-meier-s2": {
+   "kind": "visual",
+   "title": "Two injections for sore knees",
+   "text": "Patients with sore knees get an injection of a gel or of a steroid, by lot, 80 in each group. The event is the return of the pain. The graph shows the two curves (simplified) and the numbers at risk.",
+   "invented": true,
+   "figure": "kaplan-knee-injections"
+  },
+  "kaplan-meier-s3": {
+   "kind": "quantitative",
+   "title": "Working life of rescue dogs",
+   "text": "A rescue service follows 90 dogs from their first mission until they retire for health reasons. Dogs that move away or are still working are censored.",
+   "invented": true,
+   "table": {
+    "caption": "Kaplan-Meier output for 90 dogs (invented data for practice)",
+    "cols": [
+     "Year",
+     "Number at risk",
+     "Retired",
+     "Still working (estimate)",
+     "Standard error"
+    ],
+    "rows": [
+     [
+      "1",
+      "90",
+      "5",
+      "0.944",
+      "0.024"
+     ],
+     [
+      "2",
+      "80",
+      "8",
+      "0.850",
+      "0.038"
+     ],
+     [
+      "3",
+      "62",
+      "10",
+      "0.713",
+      "0.051"
+     ],
+     [
+      "4",
+      "30",
+      "6",
+      "0.570",
+      "0.066"
+     ],
+     [
+      "5",
+      "8",
+      "4",
+      "0.285",
+      "0.106"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-kaplan-meier-1",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the Kaplan-Meier estimate for day 9.",
+   "stimulus": "kaplan-meier-s1",
+   "why": {
+    "correct": "$0.741 \\times \\left(1 - \\frac{1}{8}\\right) = 0.741 \\times 0.875 = 0.648$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kaplan",
+     "args": [
+      [
+       [
+        2,
+        12
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        1,
+        8
+       ]
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        8
+       ]
+      },
+      "why": "That is the step on day 9 alone. Multiply by the value before it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        12
+       ]
+      },
+      "why": "That is a plain count, 8 of 12 not started again. One of these had dropped out before. Multiply the steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-2",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the Kaplan-Meier estimate for day 20.",
+   "stimulus": "kaplan-meier-s1",
+   "why": {
+    "correct": "$0.648 \\times \\frac{5}{6} \\times \\frac{3}{4} = 0.540 \\times 0.75 = 0.405$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kaplan",
+     "args": [
+      [
+       [
+        2,
+        12
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "kaplan",
+       "args": [
+        [
+         [
+          2,
+          12
+         ],
+         [
+          1,
+          9
+         ],
+         [
+          1,
+          8
+         ],
+         [
+          1,
+          6
+         ]
+        ]
+       ]
+      },
+      "why": "That is the value from day 12. One more step follows on day 20."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        12
+       ]
+      },
+      "why": "Six of twelve started again, but some of the others left early. Multiply step by step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-3",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the standard error of the estimate for day 7 (0.741) with Greenwood's formula.",
+   "stimulus": "kaplan-meier-s1",
+   "why": {
+    "correct": "$0.741 \\times \\sqrt{\\frac{2}{12 \\times 10} + \\frac{1}{9 \\times 8}} = 0.741 \\times \\sqrt{0.0306} = 0.130$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "kaplan",
+       "args": [
+        [
+         [
+          2,
+          12
+         ],
+         [
+          1,
+          9
+         ]
+        ]
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2,
+            120
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            72
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2,
+            120
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            72
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the root by the estimate, 0.741."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "kaplan",
+         "args": [
+          [
+           [
+            2,
+            12
+           ],
+           [
+            1,
+            9
+           ]
+          ]
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2,
+            120
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            72
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root of the sum first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-4",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the median time until the habit returns?",
+   "stimulus": "kaplan-meier-s1",
+   "options": [
+    "9 days, the middle one of the times of return",
+    "12 days, where the estimate is 0.540",
+    "20 days, where the estimate falls to 0.405",
+    "It is not reached, since six people did not start again"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the median off the curve, not off the list of times.",
+    "options": [
+     "That leaves out all who had not started again.",
+     "More than half are still free at this point.",
+     "Right: it is the first time at which the curve is at or below 0.5.",
+     "The curve does fall below 0.5, so there is a median."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-5",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One person started again on day 9 and another dropped out after day 9. Why is the second one counted among the 8 at risk on day 9?",
+   "stimulus": "kaplan-meier-s1",
+   "options": [
+    "By convention, a tied censored time comes after the event",
+    "People who drop out are kept in the count until the end",
+    "The number at risk is made up of everyone who joined the study",
+    "A person who drops out is counted as an event"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rule matters when an event and a censored time fall together.",
+    "options": [
+     "Right: that person was still free of the habit when day 9 came.",
+     "They leave the count after their last day.",
+     "It started at 12 and shrinks with each event and each dropout.",
+     "Then the curve would step down twice on day 9."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-6",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the median time until the pain returns in the steroid group, in months?",
+   "stimulus": "kaplan-meier-s2",
+   "why": {
+    "correct": "The curve of the steroid group crosses the dashed line at 0.5 with the step at 7 months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the median of the gel group."
+     },
+     {
+      "value": 12,
+      "why": "That is half of the time axis. Look for the height 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-7",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the groups differ in the estimated share free of pain at 12 months?",
+   "stimulus": "kaplan-meier-s2",
+   "why": {
+    "correct": "Gel 65%, steroid 30%: a difference of 35 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        0.65,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.65,
+          0.3
+         ]
+        }
+       ]
+      },
+      "why": "That is a ratio in percent. Subtract the two values."
+     },
+     {
+      "value": 65,
+      "why": "That is the gel group alone. Subtract the steroid group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-8",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why should you say little about the steroid curve after 16 months?",
+   "stimulus": "kaplan-meier-s2",
+   "options": [
+    "The curve is flat there, so the data have come to an end",
+    "The dashed line at 0.5 has been passed by then",
+    "The patients were not followed for that long, as the row of numbers shows",
+    "No more than ten patients are still at risk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the numbers at risk before you read the right end of a survival curve.",
+    "options": [
+     "A flat part just means that no event was seen.",
+     "This has no bearing on how well the curve is known.",
+     "A few of them were followed for 24 months.",
+     "Right: a single event would move the curve a lot."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-9",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"With the gel, 40% are cured, since the curve levels off at 0.40.\" What is wrong with this?",
+   "stimulus": "kaplan-meier-s2",
+   "options": [
+    "The curve levels off at 0.45, not at 0.40",
+    "No events were seen from 20 to 24 months, and later ones may follow",
+    "A level curve means that patients have left the study",
+    "Curves of this kind reach zero in the end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A plateau is a hint of long survival if many units are at risk for a long time. Here 9 are left.",
+    "options": [
+     "It ends at 0.40, after the step at 20 months.",
+     "Right: the curve says nothing about the time after the last follow-up.",
+     "Patients who leave do not move the curve. A flat part means no events.",
+     "They stay above zero if the longest time is censored."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-10",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the lower end of the 95% confidence interval for the share still working after 3 years (estimate ± 1.96 standard errors).",
+   "stimulus": "kaplan-meier-s3",
+   "why": {
+    "correct": "$0.713 - 1.96 \\times 0.051 = 0.613$. The interval runs from 0.61 to 0.81."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.713,
+      {
+       "fn": "mul",
+       "args": [
+        1.96,
+        0.051
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.713,
+        0.051
+       ]
+      },
+      "why": "Multiply the standard error by 1.96."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.713,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.051
+         ]
+        }
+       ]
+      },
+      "why": "That is the upper end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-11",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the estimate after 4 years from the estimate after 3 years. Then give its value.",
+   "stimulus": "kaplan-meier-s3",
+   "why": {
+    "correct": "$0.713 \\times \\frac{24}{30} = 0.570$."
+   },
+   "setup": {
+    "answer": "0.713 * (1 - 6/30)",
+    "mistakes": [
+     {
+      "expr": "0.713 - 6/90",
+      "why": "The step uses those at risk in year 4, which is 30, and it multiplies."
+     },
+     {
+      "expr": "0.713 * 6/30",
+      "why": "Multiply by the share that gets past the year, 24/30."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.713,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           6,
+           30
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-12",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the median working life of these dogs, in years?",
+   "stimulus": "kaplan-meier-s3",
+   "why": {
+    "correct": "The estimate is 0.570 after 4 years and 0.285 after 5. The first value at or below 0.5 comes at 5 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "After 4 years more than half are still working."
+     },
+     {
+      "value": 3,
+      "why": "That is the middle row of the table. Look for the first estimate at or below 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-13",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The number at risk falls from 62 to 30 between years 3 and 4, but only 10 dogs retired in year 3. Where are the other 22?",
+   "stimulus": "kaplan-meier-s3",
+   "options": [
+    "They were censored between the two times",
+    "They retired, but the table does not count them",
+    "They were left out to make the standard error smaller",
+    "They will come back into the count in year 5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Censored units do not move the curve. They shrink the number at risk, so later steps are larger and less certain.",
+    "options": [
+     "Right: they moved, or had not worked for four years yet when the study closed.",
+     "Each retirement is an event and is counted.",
+     "Fewer dogs make the standard error larger.",
+     "A unit that has left the number at risk does not return."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-14",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens to a Kaplan-Meier curve at the time of a censored unit?",
+   "options": [
+    "It steps down by one unit",
+    "It steps up, since one unit less is at risk",
+    "It stays level",
+    "It ends, since the data are incomplete"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many graphs show censored times as small ticks on the curve.",
+    "options": [
+     "A step down needs an event.",
+     "The curve never rises.",
+     "Right: the unit leaves the number at risk, and nothing else changes at that moment.",
+     "It goes on with those who remain."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-15",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of 5 seedlings, one dies on day 3, one is eaten by a sheep on day 5 (censored), and one dies on day 8. The others live to the end. Find the estimated survival after day 8.",
+   "why": {
+    "correct": "Day 3: $\\frac{4}{5}$. Day 5: no step, and 3 are left at risk. Day 8: $\\frac{2}{3}$. Together $0.8 \\times 0.667 = 0.533$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kaplan",
+     "args": [
+      [
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "kaplan",
+       "args": [
+        [
+         [
+          1,
+          5
+         ],
+         [
+          1,
+          4
+         ]
+        ]
+       ]
+      },
+      "why": "On day 8 three seedlings are at risk, not four. The eaten one has left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        5
+       ]
+      },
+      "why": "That counts the eaten seedling as an event."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-16",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a trial of a skin cream, the median time to a new rash is \"not reached\" in one group. Which statements fit? Select all that apply.",
+   "options": [
+    "No patient in this group had a new rash",
+    "The curve of this group stays above 0.5 until the end of the study",
+    "The program could not handle the censored patients",
+    "The cream works in this group for as long as it is used"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Then report the estimate at a fixed time, such as \"71% free of a rash after one year\".",
+    "options": [
+     "Up to half of them may have had one.",
+     "Right: that is what the phrase means.",
+     "Censoring is what the method is made for.",
+     "The curve ends with the study."
+    ]
+   }
+  },
+  {
+   "id": "bst-kaplan-meier-17",
+   "unit": "survival-analysis",
+   "topic": "kaplan-meier",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At one year, the Kaplan-Meier estimate for being free of a relapse is 0.62 with a 95% confidence interval of 0.51 to 0.73. Complete the report.",
+   "why": {
+    "correct": "Give the time, the estimate and the interval."
+   },
+   "specific": {
+    "frame": "An estimated ___ of patients are free of a relapse after one year, and the data are compatible with values from ___. Patients who left early were ___.",
+    "slots": {
+     "a": {
+      "label": "Estimate",
+      "options": [
+       "62%",
+       "38%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the share with a relapse."
+      }
+     },
+     "b": {
+      "label": "Interval",
+      "options": [
+       "51% to 73%",
+       "27% to 49%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the values for having a relapse."
+      }
+     },
+     "c": {
+      "label": "Those who left",
+      "options": [
+       "counted while they were watched",
+       "counted as relapses",
+       "removed from the analysis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A censored patient is not an event.",
+       "2": "Removing them would bias the estimate."
+      }
+     }
+    },
+    "model": "An estimated 62% of patients are free of a relapse after one year, and the data are compatible with values from 51% to 73%. Patients who left early were counted while they were watched."
+   }
+  }
+ ]
+}

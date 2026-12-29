@@ -1,0 +1,68 @@
+<p>Go back to the ten patients with a kidney stone. Their times, in months until a new stone, are 3, 4+, 6, 6, 9+, 10, 13, 15+, 18+ and 18+, where + means censored. A life table would cut this into years or months. With ten patients we can do better and use the exact times. This is the method of Edward Kaplan and Paul Meier, published in 1958.</p>
+
+<h2>One step for each event time</h2>
+<p>The number at risk at a given time is the number of units that are still watched and still free of the event just before it. At each event time, ask: what share of those at risk gets past this moment? Then multiply the shares:</p>
+<p>$$\hat{S}(t) = \text{product of } \left(1 - \frac{d_i}{n_i}\right) \text{ over all event times up to } t$$</p>
+<p>Here $d_i$ is the number of events at a time and $n_i$ the number at risk.</p>
+<div class="worked">
+<p><b>Worked problem: ten patients.</b></p>
+<table>
+<thead><tr><th>Month</th><th>At risk</th><th>New stones</th><th>Share that gets past</th><th>Estimate</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>10</td><td>1</td><td>9/10</td><td>0.900</td></tr>
+<tr><td>6</td><td>8</td><td>2</td><td>6/8</td><td>0.675</td></tr>
+<tr><td>10</td><td>5</td><td>1</td><td>4/5</td><td>0.540</td></tr>
+<tr><td>13</td><td>4</td><td>1</td><td>3/4</td><td>0.405</td></tr>
+</tbody>
+</table>
+<p><b>1. Month 3.</b> All 10 are at risk, and 9 get past.</p>
+<p><b>2. Month 6.</b> One had a stone and one was censored at month 4, so 8 are left. Two have a stone: $0.900 \times \frac{6}{8} = 0.675$.</p>
+<p><b>3. Month 10.</b> The patient of month 9 is gone: 5 at risk. $0.675 \times \frac{4}{5} = 0.540$.</p>
+<p><b>4. Month 13.</b> $0.540 \times \frac{3}{4} = 0.405$.</p>
+<p><b>5. In words.</b> About 40% of patients, by this estimate, are free of a new stone after 13 months, and also after 18, the end of the study.</p>
+</div>
+<p>There are no rows for months 4, 9, 15 and 18. A censored time makes no step. It lowers the number at risk for the next one. If an event and a censored time fall on the same day, the usual rule puts the event first.</p>
+
+<h2>Reading the curve</h2>
+<p>The graph of the estimate is a <b>survival curve</b>: a staircase, level between events.</p>
+<figure id="fig-km" data-fig="kaplan-kidney-stones"><figcaption>Steps are events. Ticks are patients who left, or were still free of a stone at the end.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>You want</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><th>The share free of the event at 12 months</th><td>go up from 12 to the curve, then left: 0.54</td></tr>
+<tr><th>The share with the event by 12 months</th><td>1 minus that: 0.46</td></tr>
+<tr><th>The <b>median survival time</b></th><td>find the first time at which the curve is at or below 0.5: 13 months</td></tr>
+<tr><th>How far to trust it</th><td>look at the numbers at risk below the graph</td></tr>
+</tbody>
+</table>
+<p>If the curve stays above 0.5, the median is "not reached". The mean survival time is rarely given, because the longest times are often censored. Some papers give the mean time up to a fixed date instead, called the restricted mean.</p>
+
+<h2>How sure is it?</h2>
+<p>Programs find the standard error by <b>Greenwood's formula</b>:</p>
+<p>$$SE = \hat{S}(t) \times \sqrt{\sum \frac{d_i}{n_i (n_i - d_i)}}$$</p>
+<div class="worked">
+<p><b>Worked problem: an interval at 12 months.</b> The estimate is 0.540, from the steps at months 3, 6 and 10.</p>
+<p><b>1. Terms.</b> $\frac{1}{10 \times 9} = 0.0111$, $\frac{2}{8 \times 6} = 0.0417$ and $\frac{1}{5 \times 4} = 0.0500$.</p>
+<p><b>2. Standard error.</b> $0.540 \times \sqrt{0.1028} = 0.173$.</p>
+<p><b>3. Interval.</b> $0.540 \pm 1.96 \times 0.173$, or 0.20 to 0.88.</p>
+<p><b>4. Read it.</b> Ten patients say very little. Anything from one in five to nearly nine in ten fits the data.</p>
+</div>
+<p>In small samples or near 0 and 1, this simple interval can pass 0 or 1. Many programs therefore work on a log scale and print slightly different limits.</p>
+<p>The right end of a curve needs the most care. Few units are left there, so one event makes a deep step, and a long level stretch can mean that just two patients are still watched.</p>
+
+<h2>What the method assumes</h2>
+<ul>
+<li>Units that are censored have the same outlook as those that stay.</li>
+<li>Units that join early and late have the same outlook.</li>
+<li>The time of each event is known fairly exactly. If patients are checked once a year, use a life table or a method for intervals.</li>
+</ul>
+<p>To compare two curves, do not pick the day on which they look most different. The next topic has a test for whole curves.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the starting number each time.</b> Use those at risk just before the event.</li>
+<li><b>Making a step at a censored time.</b></li>
+<li><b>Forgetting to multiply.</b> The share at one step is not the estimate.</li>
+<li><b>Taking the median of the observed times.</b> Read it from the curve.</li>
+<li><b>Reading a level end as a cure.</b> No events were seen there. The study may have run out of patients.</li>
+</ul>
