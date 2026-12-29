@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "nitrogen-phosphorus-cycles-s1": {
+   "kind": "quantitative",
+   "title": "A new fish tank",
+   "text": "A fish tank is filled with tap water and gravel. A few hardy fish are put in and fed. There are no plants. Nitrogen in three forms is measured, in mg of N per liter.",
+   "invented": true,
+   "table": {
+    "caption": "A tank in its first weeks (invented data for practice)",
+    "cols": [
+     "Day",
+     "Ammonium",
+     "Nitrite",
+     "Nitrate"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.2",
+      "0",
+      "1"
+     ],
+     [
+      "10",
+      "4.0",
+      "0.3",
+      "1"
+     ],
+     [
+      "20",
+      "1.0",
+      "3.6",
+      "4"
+     ],
+     [
+      "30",
+      "0.1",
+      "0.3",
+      "14"
+     ],
+     [
+      "40",
+      "0.1",
+      "0",
+      "21"
+     ]
+    ]
+   }
+  },
+  "nitrogen-phosphorus-cycles-s2": {
+   "kind": "quantitative",
+   "title": "What a town sends down the drain",
+   "text": "A person gives off about 4 kg of nitrogen and 0.5 kg of phosphorus a year. A town of 30,000 people has a treatment plant. The table shows what happens to the two.",
+   "invented": true,
+   "table": {
+    "caption": "Paths through the treatment plant (invented data for practice)",
+    "cols": [
+     "",
+     "Nitrogen (%)",
+     "Phosphorus (%)"
+    ],
+    "rows": [
+     [
+      "Leaves as gas",
+      "60",
+      "0"
+     ],
+     [
+      "Stays in the solid sludge",
+      "20",
+      "55"
+     ],
+     [
+      "Flows on into the river",
+      "20",
+      "45"
+     ]
+    ]
+   }
+  },
+  "nitrogen-phosphorus-cycles-s3": {
+   "kind": "quantitative",
+   "title": "Birds that feed an island",
+   "text": "Seabirds eat fish at sea and nest on islands. On some islands, rats that came with ships have wiped out the birds. Soil and grass are compared on 6 islands of each kind.",
+   "invented": true,
+   "table": {
+    "caption": "Islands with and without seabirds (invented data for practice)",
+    "cols": [
+     "",
+     "With seabirds",
+     "With rats, no birds"
+    ],
+    "rows": [
+     [
+      "Phosphorus in soil (mg per kg)",
+      "880",
+      "110"
+     ],
+     [
+      "Nitrogen in soil (mg per kg)",
+      "9,600",
+      "4,800"
+     ],
+     [
+      "New grass (g per m² per year)",
+      "640",
+      "200"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-1",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the ammonium of the first ten days come from?",
+   "stimulus": "nitrogen-phosphorus-cycles-s1",
+   "options": [
+    "From nitrogen gas of the air that dissolves in the water",
+    "From fish wastes and leftover food that decays",
+    "From nitrate in the tap water",
+    "From the gravel, which slowly dissolves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The nitrogen in the tank comes in with the fish food.",
+    "options": [
+     "Fish and gravel cannot fix it, and fixing microbes would play no part so fast.",
+     "Right: protein in the food holds nitrogen. Fish give off ammonium as well.",
+     "Nitrate stays at 1 while the ammonium rises.",
+     "Gravel holds hardly any nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-2",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does nitrite rise before nitrate?",
+   "stimulus": "nitrogen-phosphorus-cycles-s1",
+   "options": [
+    "Fish turn nitrate into nitrite",
+    "Nitrite is made by plants, nitrate by fish",
+    "Nitrite comes from the air as soon as the lid is opened",
+    "Nitrite is made in the first of two steps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ammonium and nitrite harm fish, so tank keepers wait until both are near zero before they add more fish.",
+    "options": [
+     "Then nitrate would fall.",
+     "There are no plants in the tank.",
+     "Air holds no nitrite to speak of.",
+     "Right: one group of microbes turns ammonium into nitrite, another turns nitrite into nitrate. The second group grows once it has nitrite."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-3",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mg of N per liter does nitrate rise per day from day 30 to day 40?",
+   "stimulus": "nitrogen-phosphorus-cycles-s1",
+   "why": {
+    "correct": "$\\frac{21 - 14}{10} = 0.7$ mg per liter per day. This is about as much as the food brings in."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        21,
+        14
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L/day",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the rise in ten days. Divide by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-4",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nitrate goes on rising. Which change would lower it without changing the water?",
+   "stimulus": "nitrogen-phosphorus-cycles-s1",
+   "options": [
+    "Adding fast-growing water plants",
+    "Pumping in more air",
+    "Adding more fish",
+    "Washing the gravel and filter in bleach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A deep, oxygen-free layer of sand would work too, by denitrification.",
+    "options": [
+     "Right: plants take up nitrate and build it into protein. It leaves the tank when they are trimmed.",
+     "Oxygen speeds up nitrification, which makes nitrate.",
+     "More food and more wastes bring in more nitrogen.",
+     "This kills the nitrifying microbes. Then ammonium builds up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-5",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kg of phosphorus reach the river in a year?",
+   "stimulus": "nitrogen-phosphorus-cycles-s2",
+   "why": {
+    "correct": "$30{,}000 \\times 0.5 = 15{,}000$ kg, and 45% of that is 6,750 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30000,
+        0.5
+       ]
+      },
+      0.45
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 40,
+    "mistakes": [
+     {
+      "value": 15000,
+      "why": "That is what enters the plant. Take 45% of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30000,
+          0.5
+         ]
+        },
+        0.55
+       ]
+      },
+      "why": "That is the part in the sludge."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-6",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one tank of the plant, the water is kept without oxygen. What happens there?",
+   "stimulus": "nitrogen-phosphorus-cycles-s2",
+   "options": [
+    "Nitrifying bacteria turn ammonium into nitrate",
+    "Bacteria fix nitrogen gas from the air",
+    "Denitrifying bacteria turn nitrate into N₂",
+    "Algae take up nitrate in the light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is anaerobic respiration, put to work.",
+    "options": [
+     "They need oxygen. That step is done in another tank, with air.",
+     "This would add nitrogen to the water.",
+     "Right: without oxygen they use nitrate as the final electron acceptor.",
+     "Algae would give off oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-7",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does no phosphorus leave as gas?",
+   "stimulus": "nitrogen-phosphorus-cycles-s2",
+   "options": [
+    "Phosphorus is too rare in the water of a town",
+    "Phosphorus forms no common gas",
+    "Bacteria do not take up phosphorus",
+    "Phosphorus gas falls straight back as rain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the main difference between the two cycles.",
+    "options": [
+     "It is there: 15,000 kg a year.",
+     "Right: it stays as phosphate in water and solids. To remove it you have to take out solids.",
+     "They need it for DNA and ATP.",
+     "There is no such gas here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-8",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much phosphorus does the soil hold where birds nest?",
+   "stimulus": "nitrogen-phosphorus-cycles-s3",
+   "why": {
+    "correct": "$\\frac{880}{110} = 8$ times as much. Nitrogen is twice as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      880,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 770,
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-9",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is special about this path of phosphorus?",
+   "stimulus": "nitrogen-phosphorus-cycles-s3",
+   "options": [
+    "Phosphorus goes from the sea to land through the air as gas",
+    "Phosphorus is made in the bodies of the birds",
+    "Phosphorus goes from land to sea, as it does in rivers",
+    "Phosphorus goes from the sea back to land, against the usual flow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Salmon that swim up rivers and die there do the same for forests.",
+    "options": [
+     "It goes inside birds, not as a gas.",
+     "Atoms are not made. The birds take it in with fish.",
+     "Here it goes the other way.",
+     "Right: rivers carry it to the sea, and birds bring a little of it back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-10",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The rats are removed and the birds come back. What do you expect?",
+   "stimulus": "nitrogen-phosphorus-cycles-s3",
+   "options": [
+    "Soil nutrients rise over years, and then more grass grows",
+    "Grass grows best in the first month and then fades",
+    "Nutrients fall, since the birds eat the grass",
+    "Nothing changes, since the soil has lost its nutrients for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such removals have been done on hundreds of islands, and many plant communities are recovering.",
+    "options": [
+     "Right: droppings build up slowly, year by year.",
+     "The soil has first to be fed.",
+     "These birds eat fish.",
+     "The nutrients come from the sea, and the birds bring new ones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-11",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which process turns nitrogen gas into a form that living things can use?",
+   "options": [
+    "Denitrification",
+    "Nitrification",
+    "Nitrogen fixation",
+    "Ammonification"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fix, in this sense, means to turn a gas into a compound.",
+    "options": [
+     "This goes the other way, back to the gas.",
+     "This starts from ammonium.",
+     "Right: some bacteria, lightning and factories do it.",
+     "This frees nitrogen from dead matter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-12",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Protein is about 16% nitrogen by mass. A woman eats 75 g of protein a day and does not gain or lose mass. How many g of nitrogen does she give off in a day?",
+   "why": {
+    "correct": "$75 \\times 0.16 = 12$ g in, and so 12 g out, mostly as urea in urine."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      75,
+      0.16
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        75,
+        0.16
+       ]
+      },
+      "why": "You divided. Nitrogen is a part of the protein, so there is less of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-13",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gardener floods a bed for two weeks. The soil runs out of oxygen, and afterwards it holds much less nitrate. Where did most of the lost nitrate go?",
+   "options": [
+    "Into the plants, which grow faster in wet soil",
+    "Into the air, as nitrogen gas",
+    "Into ammonium, by nitrification",
+    "Into protein in the bodies of earthworms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No oxygen, plenty of nitrate and dead matter: these are the conditions for denitrification.",
+    "options": [
+     "Most roots do badly without oxygen.",
+     "Right: denitrifying bacteria used it in place of oxygen. Some may also have been washed down.",
+     "Nitrification makes nitrate, and it needs oxygen.",
+     "Earthworms do not take up nitrate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-14",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All denitrifying bacteria on Earth stop working. What would change over a very long time?",
+   "options": [
+    "Plants would soon run out of nitrate in their soils",
+    "Phosphorus would leave the soil in the place of nitrogen",
+    "Nitrogen fixation would stop as well",
+    "Nitrogen would build up in soil and water, and the air would lose it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Denitrification closes the cycle. Without it, nitrogen goes one way.",
+    "options": [
+     "Nitrate would pile up, since one of the ways out is closed.",
+     "The two elements do not replace each other.",
+     "Other bacteria do it, and they do not need denitrification.",
+     "Right: fixation goes on taking N<sub>2</sub> out of the air, and the main way back is gone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-15",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field of clover fixes 150 kg of nitrogen per hectare in a year. A farmer grows it on 12 hectares instead of buying fertilizer that is 30% nitrogen. How many kg of fertilizer does this save?",
+   "why": {
+    "correct": "$150 \\times 12 = 1{,}800$ kg of nitrogen. This is 30% of the fertilizer: $\\frac{1{,}800}{0.30} = 6{,}000$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        12
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 30,
+    "mistakes": [
+     {
+      "value": 1800,
+      "why": "That is the nitrogen. The fertilizer weighs more, since only 30% of it is nitrogen."
+     },
+     {
+      "value": 540,
+      "why": "You multiplied by 0.30. The bag weighs more than the nitrogen in it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-16",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true of nitrogen but not of phosphorus? Select all that apply.",
+   "options": [
+    "Its largest store that takes part in the cycle in living things is the air",
+    "Living things need it to build DNA",
+    "Bacteria can bring it from the air into the soil",
+    "Too much of it in water can make algae grow"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Phosphorus comes from rock and moves in solids and water.",
+    "options": [
+     "Right: air is 78% N<sub>2</sub>. Phosphorus is stored in rock and sediment.",
+     "Not right: DNA contains both.",
+     "Right: nitrogen fixation. There is no phosphorus gas to fix.",
+     "Not right: this is true of both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nitrogen-phosphorus-cycles-17",
+   "unit": "ecosystems-global-change",
+   "topic": "nitrogen-phosphorus-cycles",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow a nitrogen atom in a fallen leaf.",
+   "why": {
+    "correct": "Ammonification, nitrification, uptake or denitrification: four processes, one atom."
+   },
+   "specific": {
+    "frame": "Decomposers release it from protein as ___. In moist soil with air, nitrifying microbes turn it into ___. A root takes it up. If the soil lies under water instead, bacteria may turn it into ___.",
+    "slots": {
+     "a": {
+      "label": "First form",
+      "options": [
+       "ammonium",
+       "nitrate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nitrate is made from ammonium, one step later."
+      }
+     },
+     "b": {
+      "label": "Second form",
+      "options": [
+       "nitrate",
+       "ammonium",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what they start from.",
+       "2": "Nitrifying microbes use ammonium for energy and leave nitrate."
+      }
+     },
+     "c": {
+      "label": "Under water",
+      "options": [
+       "nitrogen gas",
+       "phosphate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One element does not turn into another here."
+      }
+     }
+    },
+    "model": "Decomposers release it from protein as ammonium. In moist soil with air, nitrifying microbes turn it into nitrate. If the soil lies under water instead, bacteria may turn it into nitrogen gas."
+   }
+  }
+ ]
+}
