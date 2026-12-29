@@ -1,0 +1,769 @@
+{
+ "stimuli": {
+  "action-potentials-s1": {
+   "kind": "quantitative",
+   "title": "A trace from a cricket",
+   "text": "A fine glass tube in the axon of a cricket records one action potential. Time starts at the stimulus.",
+   "invented": true,
+   "table": {
+    "caption": "One action potential (invented data for practice)",
+    "cols": [
+     "Time (ms)",
+     "Voltage (mV)"
+    ],
+    "rows": [
+     [
+      "0",
+      "−68"
+     ],
+     [
+      "0.4",
+      "−60"
+     ],
+     [
+      "0.6",
+      "−52"
+     ],
+     [
+      "0.8",
+      "+8"
+     ],
+     [
+      "1.0",
+      "+37"
+     ],
+     [
+      "1.4",
+      "−14"
+     ],
+     [
+      "1.8",
+      "−61"
+     ],
+     [
+      "2.2",
+      "−77"
+     ],
+     [
+      "4.0",
+      "−68"
+     ]
+    ]
+   }
+  },
+  "action-potentials-s2": {
+   "kind": "quantitative",
+   "title": "Stronger and stronger",
+   "text": "The axon of a sea slug gets a tap of electric current, a bit stronger each time. The sensor sits 5 mm away from the tap. The axon rests at −65 mV.",
+   "invented": true,
+   "table": {
+    "caption": "Five taps on one axon (invented data for practice)",
+    "cols": [
+     "Tap",
+     "Voltage made by the tap itself (mV)",
+     "Peak at the sensor (mV)"
+    ],
+    "rows": [
+     [
+      "1",
+      "−61",
+      "−65"
+     ],
+     [
+      "2",
+      "−57",
+      "−65"
+     ],
+     [
+      "3",
+      "−52",
+      "+30"
+     ],
+     [
+      "4",
+      "−46",
+      "+30"
+     ],
+     [
+      "5",
+      "−40",
+      "+30"
+     ]
+    ]
+   }
+  },
+  "action-potentials-s3": {
+   "kind": "quantitative",
+   "title": "Three axons",
+   "text": "A lab times signals in three axons of a rat’s leg at body temperature.",
+   "invented": true,
+   "table": {
+    "caption": "Conduction in three axons (invented data for practice)",
+    "cols": [
+     "Axon",
+     "Myelin",
+     "Diameter (µm)",
+     "Distance (mm)",
+     "Time (ms)"
+    ],
+    "rows": [
+     [
+      "L",
+      "no",
+      "1",
+      "40",
+      "40"
+     ],
+     [
+      "M",
+      "yes",
+      "4",
+      "40",
+      "2.0"
+     ],
+     [
+      "N",
+      "yes",
+      "12",
+      "90",
+      "1.25"
+     ]
+    ]
+   },
+   "figure": "action-potentials-conduction"
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-action-potentials-1",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does “all or none” mean for an action potential?",
+   "options": [
+    "Each neuron of a nerve fires whenever one of them does",
+    "It happens in full size, or it does not happen",
+    "The many ion channels of the cell open at the same moment",
+    "It uses up the sodium outside the axon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Below threshold: nothing travels. At threshold: the full signal.",
+    "options": [
+     "Neurons in a nerve fire on their own. The phrase is about one neuron.",
+     "Right: a stronger stimulus does not make a bigger one.",
+     "Channels open patch by patch, and sodium channels open before potassium channels.",
+     "A tiny share of the ions moves with each one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-2",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the swing from rest to the peak, in mV?",
+   "stimulus": "action-potentials-s1",
+   "why": {
+    "correct": "$37 - (-68) = 105$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      37,
+      -68
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "You subtracted 68 from 37 without its minus sign. From −68 up to 0 is 68, then 37 more."
+     },
+     {
+      "value": 37,
+      "why": "That is the height above zero. The swing starts at −68 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-3",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ion moves most between 0.6 and 0.8 ms, and which way?",
+   "stimulus": "action-potentials-s1",
+   "options": [
+    "Na<sup>+</sup>, into the axon",
+    "Na<sup>+</sup>, out of the axon",
+    "K<sup>+</sup>, into the axon",
+    "K<sup>+</sup>, out of the axon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rising phase: sodium in. Falling phase: potassium out.",
+    "options": [
+     "Right: positive charge rushes in and the voltage shoots up.",
+     "Sodium flows toward the lower concentration, which is inside.",
+     "Potassium is crowded inside and does not flow in here.",
+     "That happens later and makes the voltage fall."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-4",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the voltage at 2.2 ms below its resting value?",
+   "stimulus": "action-potentials-s1",
+   "options": [
+    "The sodium-potassium pump works faster for a moment",
+    "Sodium is still flowing in through its open channels",
+    "Chloride has collected in the axon during the peak",
+    "Voltage-gated K<sup>+</sup> channels are still open"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These channels close slowly. Until they do, the inside is extra negative.",
+    "options": [
+     "The pump is far too slow to shape a single action potential.",
+     "Inflow of sodium would push the voltage up.",
+     "Chloride does not cause the undershoot in this account.",
+     "Right: more potassium leaves than at rest, so the voltage nears its equilibrium potential."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-5",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A toxin keeps the voltage-gated Na<sup>+</sup> channels from shutting after they open. What would the trace look like?",
+   "stimulus": "action-potentials-s1",
+   "options": [
+    "No change, because K<sup>+</sup> channels bring it down",
+    "It would not rise, because Na<sup>+</sup> could not enter",
+    "It would rise and then stay high for much longer",
+    "It would drop below rest right after the stimulus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some frog and scorpion toxins act this way. The nerve cannot reset.",
+    "options": [
+     "Sodium would keep flowing in and work against them.",
+     "The channels do open. The toxin keeps them from closing.",
+     "Right: sodium keeps coming in, so the voltage falls late and slowly.",
+     "Inflow of positive charge cannot make the inside more negative."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-6",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between which two values does the threshold potential lie?",
+   "stimulus": "action-potentials-s2",
+   "options": [
+    "−65 and −61 mV",
+    "−61 and −57 mV",
+    "−57 and −52 mV",
+    "−52 and −46 mV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the step from no signal to a full one.",
+    "options": [
+     "Tap 1 reached −61 mV and nothing arrived at the sensor.",
+     "Tap 2 reached −57 mV and still nothing arrived.",
+     "Right: tap 2 failed and tap 3 worked.",
+     "Tap 3, at −52 mV, had already fired the axon."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-7",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tap 2 changed the voltage by 8 mV. Why did the sensor, 5 mm away, see nothing?",
+   "stimulus": "action-potentials-s2",
+   "options": [
+    "The axon was still in its refractory period at that moment",
+    "A small change below threshold fades with distance",
+    "The sodium-potassium pump cancelled it",
+    "Its voltage-gated channels were already open"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Graded potentials are local. An action potential is renewed as it goes.",
+    "options": [
+     "That comes after an action potential, and there was none.",
+     "Right: this is a graded potential. Charge leaks away as it spreads.",
+     "The pump is far too slow to do so.",
+     "If they had opened, an action potential would have followed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-8",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will the sensor show if a sixth tap is stronger still and reaches −35 mV?",
+   "stimulus": "action-potentials-s2",
+   "options": [
+    "A peak of about +45 mV",
+    "A peak of about +20 mV",
+    "No peak, because the tap is too strong",
+    "A peak of about +30 mV"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The strength of a stimulus shows up in how often a neuron fires.",
+    "options": [
+     "The size does not grow with the stimulus.",
+     "The size does not shrink with it either.",
+     "Anything above threshold fires the axon.",
+     "Right: all or none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-9",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast is the signal in axon M, in meters per second? (1 mm per ms = 1 m per s)",
+   "stimulus": "action-potentials-s3",
+   "why": {
+    "correct": "$\\frac{40}{2.0} = 20$ mm per ms, which is 20 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        40
+       ]
+      },
+      "why": "That is time divided by distance. Turn it round."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        2
+       ]
+      },
+      "why": "Speed is distance divided by time, not the product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-10",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rat’s nerve is 90 mm long. How many milliseconds longer does a signal take in axon L than in axon N over that distance?",
+   "stimulus": "action-potentials-s3",
+   "why": {
+    "correct": "L runs at $\\frac{40}{40} = 1$ m/s, so it needs 90 ms. N needs 1.25 ms. The difference is 88.75 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90,
+        {
+         "fn": "div",
+         "args": [
+          40,
+          40
+         ]
+        }
+       ]
+      },
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 38.75,
+      "why": "You compared the times in the table, but L was timed over 40 mm."
+     },
+     {
+      "value": 90,
+      "why": "That is the time for L. Take away the time for N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-11",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does this table prove that myelin, and not width, makes M faster than L?",
+   "stimulus": "action-potentials-s3",
+   "options": [
+    "Yes, since both were timed over 40 mm",
+    "No, since M is also four times wider",
+    "No, since a rat has no axons with myelin",
+    "Yes, since N is the fastest and has myelin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test myelin alone, compare axons of the same width, or remove the myelin from one.",
+    "options": [
+     "Equal distance is good, but the axons still differ in two ways.",
+     "Right: width raises speed too, so the two effects are mixed.",
+     "Rats, like other vertebrates, have them.",
+     "N is also the widest, so it has the same problem."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-12",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does myelin do to the axon beneath it?",
+   "stimulus": "action-potentials-s3",
+   "options": [
+    "It stops charge from leaking out",
+    "It adds more sodium channels along the whole axon",
+    "It pumps sodium out between two signals",
+    "It makes each action potential larger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Insulation cuts the leak, so fewer renewals are needed.",
+    "options": [
+     "Right: the charge that enters at one node spreads quickly to the next.",
+     "The channels are crowded at the nodes. There are few under the myelin.",
+     "The pump sits in the axon’s own membrane.",
+     "The size stays the same. The speed changes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-13",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What keeps an action potential from turning back the way it came?",
+   "options": [
+    "The myelin sheath, which lets charge pass one way",
+    "The dendrites, which push the signal forward",
+    "The K<sup>+</sup> behind it, which blocks the axon",
+    "Na<sup>+</sup> channels behind it that cannot reopen yet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Charge does spread backward too, but the membrane there cannot fire again so soon.",
+    "options": [
+     "Charge spreads both ways under myelin.",
+     "Dendrites receive signals. They do not push.",
+     "Ions do not plug the axon.",
+     "Right: that patch is in its refractory period."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-14",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After each action potential, an axon cannot fire again for 2.5 ms. What is the largest number of action potentials it can send per second?",
+   "why": {
+    "correct": "One second is 1,000 ms: $\\frac{1{,}000}{2.5} = 400$ per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "per second",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        2.5
+       ]
+      },
+      "why": "You multiplied. Ask how many 2.5 ms gaps fit in 1,000 ms."
+     },
+     {
+      "value": 0.4,
+      "why": "Turn the second into 1,000 ms first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-15",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A signal runs 0.60 m along a myelinated axon at 60 m/s, then 0.05 m along a thin branch without myelin at 0.5 m/s. Set up the total time in seconds.",
+   "why": {
+    "correct": "$\\frac{0.60}{60} + \\frac{0.05}{0.5} = 0.010 + 0.100 = 0.11$ s. The short stretch without myelin takes most of the time."
+   },
+   "setup": {
+    "answer": "0.60/60+0.05/0.5",
+    "mistakes": [
+     {
+      "expr": "(0.60+0.05)/(60+0.5)",
+      "why": "Speeds cannot be added. Find the time for each stretch, then add the times."
+     },
+     {
+      "expr": "60/0.60+0.5/0.05",
+      "why": "The fractions are upside down. Time is distance divided by speed."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.6,
+         60
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         0.05,
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "askUnit": false,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "gbi-action-potentials-16",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You touch a warm cup, then a hot one. How does one sensory axon tell the brain that the second is hotter?",
+   "options": [
+    "With a taller action potential",
+    "With an action potential that travels faster",
+    "With more action potentials per second",
+    "With an action potential that lasts far longer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The number of axons that fire also tells the brain how strong a stimulus is.",
+    "options": [
+     "They are all the same height in one axon.",
+     "Speed depends on width and myelin, not on the stimulus.",
+     "Right: strength is coded in the rate.",
+     "The shape hardly changes from one to the next."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-17",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tetrodotoxin, a poison of pufferfish, blocks voltage-gated Na<sup>+</sup> channels. Which effects do you expect in an axon that is bathed in it? Select all that apply.",
+   "options": [
+    "It cannot fire an action potential",
+    "Its resting potential falls to zero at once",
+    "It fires, but the action potential is wider",
+    "Its graded potentials turn into action potentials"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "No voltage-gated sodium channels, no action potential. A victim’s breathing muscles stop.",
+    "options": [
+     "Right: without sodium inflow there is no rising phase.",
+     "Not right: rest depends on other channels and on the gradients, which are still there.",
+     "Not right: a wide signal comes from channels that do not shut. These do not open.",
+     "Not right: that step is the one that needs these channels."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-18",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would make an axon conduct faster? Select all that apply.",
+   "options": [
+    "Lowering its temperature",
+    "Making it wider",
+    "Wrapping it in myelin",
+    "Giving it a stronger stimulus"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Squids use wide axons. Vertebrates use myelin and save space.",
+    "options": [
+     "Not right: channels work more slowly in the cold.",
+     "Right: charge spreads more easily along a wide axon.",
+     "Right: less charge leaks, and the signal is renewed at fewer places.",
+     "Not right: this changes how often it fires, not how fast each signal runs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-action-potentials-19",
+   "unit": "nervous-system",
+   "topic": "action-potentials",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account of the rising phase.",
+   "why": {
+    "correct": "Each open channel helps to open the next. That is why the rise is so steep."
+   },
+   "specific": {
+    "frame": "At threshold, voltage-gated ___ channels open. The ions rush in and make the inside ___ negative. This opens ___ of the same channels, which is positive feedback.",
+    "slots": {
+     "a": {
+      "label": "Channel",
+      "options": [
+       "Na<sup>+</sup>",
+       "K<sup>+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These open later and bring the voltage down."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive ions come in, so the voltage rises."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A higher voltage opens more of these channels at first."
+      }
+     }
+    },
+    "model": "At threshold, voltage-gated Na<sup>+</sup> channels open. Sodium makes the inside less negative, and this opens more of the channels."
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "action-potentials",
+ "hook": "A squid escapes by firing all the muscles of its body wall at almost the same instant. The order travels along axons up to a millimeter wide, so thick that early anatomists took them for blood vessels. In 1952 Alan Hodgkin and Andrew Huxley used them to work out how a nerve signal is made.",
+ "prereq": [
+  {
+   "q": "What sets the resting potential of a neuron?",
+   "options": [
+    "K+ leaking out through open channels",
+    "Na+ leaking out through open channels",
+    "ATP carried along the axon"
+   ],
+   "correct": 0,
+   "why": "Potassium leaves, and the inside is left negative.",
+   "review": "neurons-resting-potential"
+  },
+  {
+   "q": "A gate opens for Na+ in a resting neuron. Which way does it move?",
+   "options": [
+    "In: gradient and voltage both pull it",
+    "Out: there is more of it inside",
+    "Nowhere: it needs ATP to move"
+   ],
+   "correct": 0,
+   "why": "Sodium is high outside, and the inside is negative.",
+   "review": "neurons-resting-potential"
+  }
+ ],
+ "figure": {
+  "figure": "action-potentials-trace",
+  "caption": "Follow the numbers: rest, up, down, undershoot."
+ },
+ "chain": [
+  {
+   "cause": "A stimulus depolarizes the membrane to threshold",
+   "effect": "voltage-gated Na<sup>+</sup> channels open and Na<sup>+</sup> rushes in"
+  },
+  {
+   "cause": "The voltage shoots up",
+   "effect": "the next patch of axon reaches its threshold"
+  },
+  {
+   "cause": "Na<sup>+</sup> channels shut and K<sup>+</sup> channels open",
+   "effect": "K<sup>+</sup> leaves and the voltage falls"
+  },
+  {
+   "cause": "For a moment, Na<sup>+</sup> channels cannot reopen",
+   "effect": "the signal runs one way"
+  }
+ ],
+ "ideas": [
+  "Below threshold: a graded potential that fades. At threshold: a full action potential.",
+  "Up: Na<sup>+</sup> in. Down: K<sup>+</sup> out.",
+  "A stronger stimulus means more action potentials per second, not bigger ones.",
+  "Wide axons and myelin raise speed."
+ ],
+ "misconception": {
+  "wrong": "The sodium-potassium pump brings the voltage back down after the peak.",
+  "right": "K<sup>+</sup> flowing out through voltage-gated channels does that, within a millisecond or two. The pump works slowly in the background and restores the small amounts of ions that moved."
+ },
+ "check": [
+  "gbi-action-potentials-1",
+  "gbi-action-potentials-2",
+  "gbi-action-potentials-3",
+  "gbi-action-potentials-4",
+  "gbi-action-potentials-6",
+  "gbi-action-potentials-8",
+  "gbi-action-potentials-13",
+  "gbi-action-potentials-17"
+ ],
+ "summary": "An action potential starts when the membrane is depolarized to threshold. Voltage-gated Na<sup>+</sup> channels open and the voltage shoots up. They shut, K<sup>+</sup> channels open, and the voltage falls to a brief undershoot. The signal is renewed along the axon and does not fade. Myelin limits this renewal to the nodes of Ranvier, which makes it much faster."
+}
