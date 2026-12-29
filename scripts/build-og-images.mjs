@@ -257,6 +257,20 @@ const CARDS = [
     title: 'College evolution, one branch at a time',
     sub: 'A full college evolution course, each topic taught from scratch before it is used, from natural selection and trees to population genetics, speciation and the history of life.',
   },
+  {
+    out: 'ecology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College ecology, one interaction at a time',
+    sub: 'A full college ecology course, each topic taught from scratch before it is used, from climate and single organisms to populations, communities, ecosystems and the whole planet.',
+  },
+  {
+    out: 'humanphysiology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College human physiology, one system at a time',
+    sub: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

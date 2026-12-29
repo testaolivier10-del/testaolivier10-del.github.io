@@ -1113,6 +1113,96 @@
         });
       }],
     ],
+    // Human Physiology: the same, from scripts/build-humanphysiology.mjs (empty until a chapter is published; the course is hidden).
+    humanphysiology: [
+      ['lessons', function () {
+        return loadScript('humanphysiology/assets/hph-curriculum.js').then(function () {
+          return apbioStructureChunks(window.HphCurriculum, 'humanphysiology', 'humanphysiology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('humanphysiology/assets/hph-math.js').catch(function () {}).then(function () {
+          return getJson('humanphysiology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('humanphysiology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('humanphysiology/assets/hph-math.js').catch(function () {}).then(function () {
+          return getJson('humanphysiology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'humanphysiology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.hph-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.hph-crumb,.hph-onward,.hph-share,.hph-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'humanphysiology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Ecology: the same, from scripts/build-ecology.mjs (empty until a chapter is published; the course is hidden).
+    ecology: [
+      ['lessons', function () {
+        return loadScript('ecology/assets/eco-curriculum.js').then(function () {
+          return apbioStructureChunks(window.EcoCurriculum, 'ecology', 'ecology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('ecology/assets/eco-math.js').catch(function () {}).then(function () {
+          return getJson('ecology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('ecology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('ecology/assets/eco-math.js').catch(function () {}).then(function () {
+          return getJson('ecology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'ecology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.eco-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.eco-crumb,.eco-onward,.eco-share,.eco-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'ecology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
     // Evolution: the same, from scripts/build-evolution.mjs (empty until a chapter is published; the course is hidden).
     evolution: [
       ['lessons', function () {

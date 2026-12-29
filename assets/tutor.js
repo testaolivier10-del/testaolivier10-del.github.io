@@ -144,6 +144,8 @@
     if(k === 'apmicro') return coursePages('microeconomics');
     if(k === 'aphug') return coursePages('human-geography');
     if(k === 'genetics') return coursePages('genetics');
+    if(k === 'humanphysiology') return coursePages('humanphysiology');
+    if(k === 'ecology') return coursePages('ecology');
     if(k === 'evolution') return coursePages('evolution');
     if(k === 'collegephysics') return coursePages('collegephysics');
     if(k === 'generalchemistry') return coursePages('generalchemistry');
@@ -171,6 +173,8 @@
     if(k === 'apmicro') return '<a href="/microeconomics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'aphug') return '<a href="/human-geography/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'genetics') return '<a href="/genetics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'humanphysiology') return '<a href="/humanphysiology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
+    if(k === 'ecology') return '<a href="/ecology/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'evolution') return '<a href="/evolution/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'collegephysics') return '<a href="/collegephysics/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
     if(k === 'generalchemistry') return '<a href="/generalchemistry/search.html?q=' + encodeURIComponent(q) + '">full search</a>';
@@ -1146,6 +1150,18 @@
       'What does a test cross tell me?',
       'How do I read a chi-square result against the critical value?'
     ],
+    humanphysiology: [
+      'How do I use the Nernst equation?',
+      'What sets cardiac output?',
+      'How does the kidney concentrate urine?',
+      'How do I read an acid-base problem?'
+    ],
+    ecology: [
+      'What is the difference between exponential and logistic growth?',
+      'How do I read a life table?',
+      'How do I use Lotka-Volterra competition?',
+      'What is a keystone species?'
+    ],
     evolution: [
       'How do I read a phylogenetic tree?',
       'How do I test for Hardy-Weinberg?',
@@ -1200,6 +1216,8 @@
     apmicro: 'Ask me anything from this course: every published Microeconomics notes page and the glossary are indexed. I can define a term, walk a graph through its shift or its areas, or point you at the page it came from.',
     aphug: 'Ask me anything from this course: every published Human Geography notes page and the glossary are indexed. I can define a term, apply a model to a real place, or point you at the page it came from.',
     genetics: 'Ask me anything from this course: every published Genetics notes page and the glossary are indexed. I can define a term, work a cross or a probability step by step, or point you at the page it came from.',
+    humanphysiology: 'Ask me anything from this course: every published Human Physiology notes page and the glossary are indexed. I can define a term, trace a mechanism or work a calculation step by step, or point you at the page it came from.',
+    ecology: 'Ask me anything from this course: every published Ecology notes page and the glossary are indexed. I can define a term, work a population model or explain an interaction step by step, or point you at the page it came from.',
     evolution: 'Ask me anything from this course: every published Evolution notes page and the glossary are indexed. I can define a term, read a tree or work a population problem step by step, or point you at the page it came from.',
     collegephysics: 'Ask me anything from this course: every published College Physics notes page and the glossary are indexed. I can define a term, set up a problem or explain an idea step by step, or point you at the page it came from.',
     generalchemistry: 'Ask me anything from this course: every published General Chemistry notes page and the glossary are indexed. I can define a term, work a calculation or explain an idea step by step, or point you at the page it came from.',

@@ -436,6 +436,44 @@ COURSE_URLS['genetics'] = [
   'genetics/assets/gen-nav.js',
   'genetics/assets/glossary.json',
 ];
+COURSE_URLS['humanphysiology'] = [
+  // The Human Physiology shell: the recipes, the expression parser and the grader every question page loads.
+  'humanphysiology/index.html',
+  'humanphysiology/learn.html',
+  'humanphysiology/search.html',
+  'humanphysiology/tools.html',
+  'humanphysiology/dashboard.html',
+  'humanphysiology/manifest.json',
+  'humanphysiology/assets/hph.css',
+  'humanphysiology/assets/hph-curriculum.js',
+  'humanphysiology/assets/hph-core.js',
+  'humanphysiology/assets/hph-math.js',
+  'humanphysiology/assets/hph-calc.js',
+  'humanphysiology/assets/hph-expr.js',
+  'humanphysiology/assets/hph-grade.js',
+  'humanphysiology/assets/hph-questions.js',
+  'humanphysiology/assets/hph-nav.js',
+  'humanphysiology/assets/glossary.json',
+];
+COURSE_URLS['ecology'] = [
+  // The Ecology shell: the recipes, the expression parser and the grader every question page loads.
+  'ecology/index.html',
+  'ecology/learn.html',
+  'ecology/search.html',
+  'ecology/tools.html',
+  'ecology/dashboard.html',
+  'ecology/manifest.json',
+  'ecology/assets/eco.css',
+  'ecology/assets/eco-curriculum.js',
+  'ecology/assets/eco-core.js',
+  'ecology/assets/eco-math.js',
+  'ecology/assets/eco-calc.js',
+  'ecology/assets/eco-expr.js',
+  'ecology/assets/eco-grade.js',
+  'ecology/assets/eco-questions.js',
+  'ecology/assets/eco-nav.js',
+  'ecology/assets/glossary.json',
+];
 COURSE_URLS['evolution'] = [
   // The Evolution shell: the recipes, the expression parser and the grader every question page loads.
   'evolution/index.html',

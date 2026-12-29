@@ -201,6 +201,18 @@
       path: '/evolution/', dir: 'evolution', storagePrefix: 'evolution_', rankLabel: 'Evolution rank',
       searchLabel: 'Evolution', aliases: ['evolutionary-biology', 'evo'], paid: true, status: 'live', order: 22,
     },
+    {
+      // A college course on the Genetics engine (docs/ecology-spec.md). Hidden, and unpaid until its launch.
+      key: 'ecology', short: 'Ecology', name: 'Ecology', productName: 'Ecology',
+      path: '/ecology/', dir: 'ecology', storagePrefix: 'ecology_', rankLabel: 'Ecology rank',
+      searchLabel: 'Ecology', aliases: ['general-ecology', 'eco'], paid: false, status: 'hidden', order: 26,
+    },
+    {
+      // A college course on the Genetics engine (docs/humanphysiology-spec.md). Hidden, and unpaid until its launch.
+      key: 'humanphysiology', short: 'Physiology', name: 'Human Physiology', productName: 'Human Physiology',
+      path: '/humanphysiology/', dir: 'humanphysiology', storagePrefix: 'humanphysiology_', rankLabel: 'Human Physiology rank',
+      searchLabel: 'Human Physiology', aliases: ['physiology', 'human-phys', 'hph'], paid: false, status: 'hidden', order: 25,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

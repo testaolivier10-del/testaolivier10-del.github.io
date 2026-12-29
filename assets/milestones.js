@@ -110,6 +110,10 @@
     blurb: 'Both semesters of algebra based college physics in one course, each topic taught from scratch before it is used: Part 1 from motion to heat, Part 2 from charge to nuclei.' };
   COURSES.evolution = { name: 'Evolution', home: '/evolution/', dash: '/evolution/dashboard.html', path: '/assets/path/evolution.json',
     blurb: 'A full college evolution course, each topic taught from scratch before it is used, from natural selection and trees to population genetics, speciation and the history of life.' };
+  COURSES.ecology = { name: 'Ecology', home: '/ecology/', dash: '/ecology/dashboard.html', path: '/assets/path/ecology.json',
+    blurb: 'A full college ecology course, each topic taught from scratch before it is used, from climate and single organisms to populations, communities, ecosystems and the whole planet.' };
+  COURSES.humanphysiology = { name: 'Human Physiology', home: '/humanphysiology/', dash: '/humanphysiology/dashboard.html', path: '/assets/path/humanphysiology.json',
+    blurb: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.' };
   var PATHS = {};
 
   function esc(s){

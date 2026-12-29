@@ -24,6 +24,8 @@ const COURSES = {
   apmicro: 'AP® Microeconomics',
   aphug: 'AP® Human Geography',
   genetics: 'Genetics',
+  humanphysiology: 'Human Physiology',
+  ecology: 'Ecology',
   evolution: 'Evolution',
   collegephysics: 'College Physics',
   generalchemistry: 'General Chemistry',

@@ -658,6 +658,8 @@ const SHELL_BUDGETS = [
      GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
      gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
   ['genetics', GEN_SHELL],
+  ['humanphysiology', GEN_SHELL],
+  ['ecology', GEN_SHELL],
   ['evolution', GEN_SHELL],
   ['collegephysics', GEN_SHELL],
   ['generalchemistry', GEN_SHELL],
@@ -1026,6 +1028,8 @@ const BUDGETS = [
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
   ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['humanphysiology/index.html', 8.5], // as environmental-science/index.html
+  ['ecology/index.html', 8.5], // as environmental-science/index.html
   ['evolution/index.html', 8.5], // as environmental-science/index.html
   ['collegephysics/index.html', 8.5], // as environmental-science/index.html
   ['generalchemistry/index.html', 8.5], // as environmental-science/index.html
@@ -1033,6 +1037,8 @@ const BUDGETS = [
   ['microbiology/index.html', 8.5], // as environmental-science/index.html
   ['biochemistry/index.html', 8.5], // as environmental-science/index.html
   ['genetics/practice.html', 3.8],
+  ['humanphysiology/practice.html', 3.8],
+  ['ecology/practice.html', 3.8],
   ['evolution/practice.html', 3.8],
   ['collegephysics/practice.html', 3.8],
   ['generalchemistry/practice.html', 3.8],
@@ -1040,6 +1046,8 @@ const BUDGETS = [
   ['microbiology/practice.html', 3.8],
   ['biochemistry/practice.html', 3.8],
   ['genetics/exams.html', 3],
+  ['humanphysiology/exams.html', 3],
+  ['ecology/exams.html', 3],
   ['evolution/exams.html', 3],
   ['collegephysics/exams.html', 3],
   ['generalchemistry/exams.html', 3],
@@ -1047,6 +1055,8 @@ const BUDGETS = [
   ['microbiology/exams.html', 3],
   ['biochemistry/exams.html', 3],
   ['genetics/frq.html', 3],
+  ['humanphysiology/frq.html', 3],
+  ['ecology/frq.html', 3],
   ['evolution/frq.html', 3],
   ['collegephysics/frq.html', 3],
   ['generalchemistry/frq.html', 3],
@@ -1054,6 +1064,8 @@ const BUDGETS = [
   ['microbiology/frq.html', 3],
   ['biochemistry/frq.html', 3],
   ['genetics/glossary.html', 30],
+  ['humanphysiology/glossary.html', 30],
+  ['ecology/glossary.html', 30],
   ['evolution/glossary.html', 30],
   ['collegephysics/glossary.html', 30],
   ['generalchemistry/glossary.html', 30],
@@ -1061,6 +1073,8 @@ const BUDGETS = [
   ['microbiology/glossary.html', 30],
   ['biochemistry/glossary.html', 30],
   ['genetics/tools.html', 5],
+  ['humanphysiology/tools.html', 5],
+  ['ecology/tools.html', 5],
   ['evolution/tools.html', 5],
   ['collegephysics/tools.html', 5],
   ['generalchemistry/tools.html', 5],

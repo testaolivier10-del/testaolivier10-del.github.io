@@ -250,6 +250,26 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/humanphysiology-spec.md).
+    humanphysiology: [
+      { min: 1, title: 'Pulse Taker' },
+      { min: 3, title: 'Gradient Follower' },
+      { min: 6, title: 'Reflex Tester' },
+      { min: 10, title: 'Pressure Reader' },
+      { min: 15, title: 'Loop Tracer' },
+      { min: 20, title: 'System Integrator' },
+      { min: 30, title: 'Human Physiology Legend' },
+    ],
+    // Provisional (docs/ecology-spec.md).
+    ecology: [
+      { min: 1, title: 'Quadrat Counter' },
+      { min: 3, title: 'Track Finder' },
+      { min: 6, title: 'Population Modeler' },
+      { min: 10, title: 'Food Web Mapper' },
+      { min: 15, title: 'Community Reader' },
+      { min: 20, title: 'Landscape Thinker' },
+      { min: 30, title: 'Ecology Legend' },
+    ],
     // Provisional (docs/evolution-spec.md).
     evolution: [
       { min: 1, title: 'Fossil Finder' },
