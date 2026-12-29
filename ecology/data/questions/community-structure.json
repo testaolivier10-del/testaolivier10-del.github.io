@@ -1,0 +1,762 @@
+{
+ "stimuli": {
+  "community-structure-s1": {
+   "kind": "quantitative",
+   "title": "Trees on a river plain",
+   "text": "A river floods its plain every spring. Low ground stays under water the longest. A team records what percent of the ground each tree species covers at five heights above the river.",
+   "invented": true,
+   "table": {
+    "caption": "Percent cover of four trees (invented data for practice)",
+    "cols": [
+     "Height above the river (m)",
+     "Willow",
+     "Poplar",
+     "Ash",
+     "Oak"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "60",
+      "15",
+      "5",
+      "0"
+     ],
+     [
+      "1.0",
+      "35",
+      "30",
+      "20",
+      "5"
+     ],
+     [
+      "1.5",
+      "10",
+      "20",
+      "45",
+      "15"
+     ],
+     [
+      "2.0",
+      "0",
+      "5",
+      "25",
+      "45"
+     ],
+     [
+      "2.5",
+      "0",
+      "0",
+      "10",
+      "70"
+     ]
+    ]
+   }
+  },
+  "community-structure-s2": {
+   "kind": "quantitative",
+   "title": "Across the edge of a sandstone ridge",
+   "text": "A tape runs 80 m from limestone onto sandstone. For each of six common herbs, the team notes the first and the last meter at which it grows. The change of rock is at 36 m.",
+   "invented": true,
+   "table": {
+    "caption": "Six herbs along a tape (invented data for practice)",
+    "cols": [
+     "Herb",
+     "First seen at (m)",
+     "Last seen at (m)"
+    ],
+    "rows": [
+     [
+      "Rockrose",
+      "0",
+      "39"
+     ],
+     [
+      "Salad burnet",
+      "0",
+      "38"
+     ],
+     [
+      "Fairy flax",
+      "10",
+      "37"
+     ],
+     [
+      "Heath bedstraw",
+      "31",
+      "80"
+     ],
+     [
+      "Sheep's sorrel",
+      "33",
+      "80"
+     ],
+     [
+      "Tormentil",
+      "34",
+      "70"
+     ]
+    ]
+   }
+  },
+  "community-structure-s3": {
+   "kind": "quantitative",
+   "title": "Who eats the seeds?",
+   "text": "In a dry valley, a team works out how much seed each group of animals eats in a year.",
+   "invented": true,
+   "table": {
+    "caption": "Seed eaters of a dry valley (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Main food",
+     "Seeds eaten (kg per hectare per year)"
+    ],
+    "rows": [
+     [
+      "Pocket mice",
+      "seeds",
+      "3.2"
+     ],
+     [
+      "Harvester ants",
+      "seeds",
+      "2.4"
+     ],
+     [
+      "Seed-eating sparrows",
+      "seeds",
+      "0.8"
+     ],
+     [
+      "Ground beetles (two species)",
+      "seeds",
+      "1.6"
+     ],
+     [
+      "Lizards",
+      "insects",
+      "0"
+     ],
+     [
+      "Bats",
+      "insects",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-community-structure-1",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that a community is open?",
+   "options": [
+    "New species can move in from outside at any time",
+    "It has few trees, so that light reaches the ground",
+    "Each species has its own limits along a gradient",
+    "Its species live in fixed sets with a clear edge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Open and closed describe how the ranges of the species line up.",
+    "options": [
+     "Arrivals happen in every community. Open is about where the limits of the species lie.",
+     "That describes the plant cover.",
+     "Right: the limits do not fall in the same place, so the mix changes bit by bit.",
+     "That describes a closed community."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-2",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At 1.0 m, what percent of the total tree cover is willow?",
+   "stimulus": "community-structure-s1",
+   "why": {
+    "correct": "The four species cover $35 + 30 + 20 + 5 = 90$. Willow has $\\frac{35}{90} = 0.389$ of that, or 38.9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      35,
+      {
+       "fn": "add",
+       "args": [
+        35,
+        {
+         "fn": "add",
+         "args": [
+          30,
+          {
+           "fn": "add",
+           "args": [
+            20,
+            5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the share of the ground. The question asks for the share of the tree cover, which adds up to 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-3",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The center of the ash along the gradient is its average height, with each height weighted by the ash cover there. Write the setup, then give the height in meters.",
+   "stimulus": "community-structure-s1",
+   "why": {
+    "correct": "The top is $2.5 + 20 + 67.5 + 50 + 25 = 165$. The bottom is 105. So $\\frac{165}{105} = 1.57$ m."
+   },
+   "setup": {
+    "answer": "(0.5*5 + 1.0*20 + 1.5*45 + 2.0*25 + 2.5*10) / (5 + 20 + 45 + 25 + 10)",
+    "mistakes": [
+     {
+      "expr": "(0.5 + 1.0 + 1.5 + 2.0 + 2.5) / 5",
+      "why": "This is the middle of the slope. Give heights with more ash more weight."
+     },
+     {
+      "expr": "(0.5*5 + 1.0*20 + 1.5*45 + 2.0*25 + 2.5*10) / 5",
+      "why": "Divide by the total of the weights, 105, not by the number of heights."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1,
+            20
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1.5,
+            45
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            25
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2.5,
+            10
+           ]
+          }
+         ]
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         [
+          5,
+          20,
+          45,
+          25,
+          10
+         ]
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-community-structure-4",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four curves say about this forest?",
+   "stimulus": "community-structure-s1",
+   "options": [
+    "It is open: each species peaks and ends at its own height",
+    "It is closed: the four species occur together at 1.0 and 1.5 m",
+    "It is closed: willow gives way to oak as the ground rises",
+    "It is open: no species covers more than 70% of the ground"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare where the species begin, peak and end.",
+    "options": [
+     "Right: the peaks lie at 0.5, 1.0, 1.5 and 2.5 m, and the species fade out one by one.",
+     "Overlap is what you expect when species spread along a gradient on their own.",
+     "One species replacing another does not make a closed community. Look for limits that fall together.",
+     "The size of the cover does not matter here. The places of the limits do."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-5",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the table look like if the community were closed?",
+   "stimulus": "community-structure-s1",
+   "options": [
+    "The four species would have the same cover at each of the five heights",
+    "Two species would end at one height, and the other two begin there",
+    "Each species would grow at one height and nowhere else",
+    "The total cover would be the same at each of the five heights"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a closed community you could draw one line on the slope and name the community on each side.",
+    "options": [
+     "They need not be equally common. Their limits must fall together.",
+     "Right: two sets of species, each with a shared edge, and a sharp change between them.",
+     "Then there would be no sets of species that go together.",
+     "Total cover says nothing about which species share limits."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-6",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the six herbs grow at the 36 m mark?",
+   "stimulus": "community-structure-s2",
+   "why": {
+    "correct": "All six ranges include 36 m: three end just after it, and three began just before it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Three is the number at 20 m or at 60 m. At 36 m the two sets overlap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-7",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Leave out the ends of the tape. A range that begins or ends inside the tape has an edge there. What percent of these edges lie between 30 and 40 m?",
+   "stimulus": "community-structure-s2",
+   "why": {
+    "correct": "Edges inside the tape are at 39, 38, 10, 37, 31, 33, 34 and 70 m: 8 in all. Six lie from 30 to 40 m, so $\\frac{6}{8} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "You divided by 12. Starts at 0 m and ends at 80 m are the ends of the tape, not limits of the plants."
+     },
+     {
+      "value": 12.5,
+      "why": "That is the share of the tape between 30 and 40 m, and what an even spread of edges would give."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-8",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the zone from about 31 to 39 m called, and what makes it?",
+   "stimulus": "community-structure-s2",
+   "options": [
+    "A guild, made by plants with the same way of life",
+    "A closed community, made by plants that need each other",
+    "A transect, made by the tape of the research team",
+    "An ecotone, made by the sudden change in rock and soil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sharp zones often sit on sharp changes in the ground.",
+    "options": [
+     "A guild is a set of species, not a place.",
+     "The plants may simply share a need for one kind of soil.",
+     "The transect is the line of the survey. The zone would be there without it.",
+     "Right: many species reach their limits where conditions change fast."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-9",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student concludes that the limestone herbs depend on one another. Which test would check this best?",
+   "stimulus": "community-structure-s2",
+   "options": [
+    "Lay ten more tapes across the same ridge and see whether the edge is there again",
+    "Count the herbs again in the next three summers",
+    "Remove one limestone herb from plots picked by lot and watch the others",
+    "Measure the lime in the soil at each meter of the tape"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Species that share an edge may share a need, or depend on each other. An experiment can tell.",
+    "options": [
+     "This confirms the pattern. It does not separate shared needs from dependence.",
+     "This shows whether the edge moves, not why it is there.",
+     "Right: if they depend on it, they should decline there and not in the control plots.",
+     "Useful, but it shows only that soil and plants change together."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-10",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which animals of the table form one guild?",
+   "stimulus": "community-structure-s3",
+   "options": [
+    "Pocket mice and bats, since both are mammals",
+    "Pocket mice, ants, sparrows and ground beetles",
+    "Lizards and ground beetles, since both live on the ground",
+    "The whole list, since they live in the same valley"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A guild is defined by what its members use and how.",
+    "options": [
+     "They are related, but one eats seeds and the other insects.",
+     "Right: they are not close relatives, but all of them live on the seeds of the valley.",
+     "Sharing a place is not enough. They use different food.",
+     "That is the community. A guild is a part of it."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-11",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the seeds eaten do the ants take?",
+   "stimulus": "community-structure-s3",
+   "why": {
+    "correct": "The total is $3.2 + 2.4 + 0.8 + 1.6 = 8.0$ kg per hectare per year. The ants take $\\frac{2.4}{8.0} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.4,
+      {
+       "fn": "add",
+       "args": [
+        [
+         3.2,
+         2.4,
+         0.8,
+         1.6
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.4,
+        3.2
+       ]
+      },
+      "why": "That compares the ants with the mice. Divide by the total for all seed eaters, 8.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-12",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mice are fenced out of some plots for several years. Which change would you expect first in the rest of the guild?",
+   "stimulus": "community-structure-s3",
+   "options": [
+    "More ants, since the mice took seeds that ants also use",
+    "More lizards, since the mice took their food",
+    "Fewer ants, since the ants lived on what the mice left",
+    "No change in any species, since the mice are mammals and the ants are insects"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a desert in Arizona, James Brown and Diane Davidson (1977) found just this kind of rise in ants after rodents were removed.",
+    "options": [
+     "Right: members of a guild share a resource, so they may compete for it.",
+     "Lizards eat insects here. They are not in this guild.",
+     "The table shows that ants gather seeds on their own.",
+     "Kinship does not decide who competes. The shared food does."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-13",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does species composition tell you?",
+   "options": [
+    "How many species a community has",
+    "How evenly the individuals are shared among the species",
+    "How the plants are arranged in layers",
+    "Which species a community has"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two ponds with 12 species each can have quite different lists.",
+    "options": [
+     "That is its species number.",
+     "That is another part of community structure.",
+     "That is the physical structure.",
+     "Right: a list of names, not a number."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-14",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Clover, lupine and alder live with bacteria that turn nitrogen gas into a form that plants can use. Which statements about these plants are right? Select all that apply.",
+   "options": [
+    "They form a functional group",
+    "They grow together in one kind of community",
+    "They can differ a lot in size",
+    "They are the dominant species wherever they grow"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Functional groups sort species by what they do.",
+    "options": [
+     "Right: they do the same job in the ecosystem, adding nitrogen.",
+     "A functional group can be spread over many communities.",
+     "Right: alder is a tree and clover a small herb.",
+     "The job says nothing about how common they are."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-15",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to know if the plants on a hillside form an open or a closed community. Where should you put your plots?",
+   "options": [
+    "In the middle of each kind of vegetation that you can see",
+    "At places where the rarest plants grow",
+    "At even steps up the slope, whatever grows there",
+    "At a single height, to keep conditions the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A sample that leaves out the edges cannot tell you whether there are edges.",
+    "options": [
+     "You would skip the zones in between and find separate types because you chose them.",
+     "That gives a biased picture of the slope.",
+     "Right: then the plots can show a gradual change as well as a sudden one.",
+     "Then you would have no gradient to study."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-16",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Grains of pollen in lake mud show that after the last ice age, trees such as hemlock and beech spread north at different times and by different routes. Which view does this support?",
+   "options": [
+    "The closed view, since hemlock and beech now grow together",
+    "The open view, since each species moved on its own",
+    "The closed view, since both kinds of tree moved north",
+    "Neither view, since pollen shows the past and not the present"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some forests of the past had mixtures of trees that are found nowhere today.",
+    "options": [
+     "They grow together now, but they did not travel together.",
+     "Right: the forests of today are recent mixtures of species that came separately.",
+     "A whole community moving as one would have the same dates and routes.",
+     "The past is a good test: a tightly bound community should move as one."
+    ]
+   }
+  },
+  {
+   "id": "eco-community-structure-17",
+   "unit": "community-diversity",
+   "topic": "community-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two views from the early 1900s.",
+   "why": {
+    "correct": "The debate made ecologists measure where species begin and end."
+   },
+   "specific": {
+    "frame": "Frederic Clements saw a community as ___. Henry Gleason saw it as ___. Counts of species along mountain slopes mostly fit ___.",
+    "slots": {
+     "a": {
+      "label": "Clements",
+      "options": [
+       "a tightly bound whole",
+       "a chance mixture of species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is closer to the view of Gleason."
+      }
+     },
+     "b": {
+      "label": "Gleason",
+      "options": [
+       "species that share a place because each can live there",
+       "species that cannot live apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is closer to the view of Clements."
+      }
+     },
+     "c": {
+      "label": "The evidence",
+      "options": [
+       "Gleason's view",
+       "Clements's view"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Along most slopes the species have peaks and limits of their own."
+      }
+     }
+    },
+    "model": "Clements saw a tightly bound whole. Gleason saw species that share a place because each can live there. Counts along mountain slopes mostly fit Gleason's view."
+   }
+  }
+ ]
+}
