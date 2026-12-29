@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "menstrual-cycle-s1": {
+   "kind": "quantitative",
+   "title": "One cycle in numbers",
+   "text": "A volunteer gives blood on six days of one cycle. An ultrasound measures the lining of the uterus. She is not pregnant.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones and lining (invented data for practice)",
+    "cols": [
+     "Day",
+     "LH (units/L)",
+     "Estradiol (pg/mL)",
+     "Progesterone (ng/mL)",
+     "Lining (mm)"
+    ],
+    "rows": [
+     [
+      "3",
+      "5",
+      "40",
+      "0.4",
+      "3"
+     ],
+     [
+      "10",
+      "7",
+      "150",
+      "0.4",
+      "7"
+     ],
+     [
+      "14",
+      "48",
+      "290",
+      "0.8",
+      "10"
+     ],
+     [
+      "16",
+      "9",
+      "110",
+      "3",
+      "11"
+     ],
+     [
+      "22",
+      "6",
+      "170",
+      "13",
+      "12"
+     ],
+     [
+      "28",
+      "4",
+      "45",
+      "0.9",
+      "8"
+     ]
+    ]
+   }
+  },
+  "menstrual-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Three cycle lengths",
+   "text": "In most people the time from ovulation to the next period is close to 14 days. The time before ovulation varies much more. Assume 14 days for these three people.",
+   "invented": true,
+   "table": {
+    "caption": "Cycle lengths (invented data for practice)",
+    "cols": [
+     "Person",
+     "Length of the cycle (days)"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "24"
+     ],
+     [
+      "Joy",
+      "28"
+     ],
+     [
+      "Mara",
+      "36"
+     ]
+    ]
+   }
+  },
+  "menstrual-cycle-s3": {
+   "kind": "quantitative",
+   "title": "Switching the message",
+   "text": "Researchers study ewes whose ovaries have been removed. They give estradiol or progesterone through a small implant and measure LH in the blood.",
+   "invented": true,
+   "table": {
+    "caption": "LH in ewes (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "LH after two days (ng/mL)"
+    ],
+    "rows": [
+     [
+      "None",
+      "9"
+     ],
+     [
+      "Low dose of estradiol, steady",
+      "2"
+     ],
+     [
+      "High dose of estradiol for two days",
+      "70"
+     ],
+     [
+      "High dose of estradiol plus progesterone",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-menstrual-cycle-1",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When did ovulation most likely take place?",
+   "stimulus": "menstrual-cycle-s1",
+   "options": [
+    "Around day 3",
+    "Around day 15",
+    "Around day 22",
+    "Around day 28"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "LH peak first, ovulation about a day later, then progesterone rises.",
+    "options": [
+     "LH is low, and follicles are just starting to grow.",
+     "Right: it follows the LH surge, here on day 14, by about a day.",
+     "High progesterone shows that a corpus luteum has been at work for a week.",
+     "The corpus luteum has broken down by then."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-2",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which structure made most of the progesterone on day 22?",
+   "stimulus": "menstrual-cycle-s1",
+   "options": [
+    "The pituitary gland",
+    "The lining of the uterus",
+    "A growing follicle",
+    "The corpus luteum"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Progesterone in the blood is proof that ovulation has happened.",
+    "options": [
+     "It makes LH and FSH.",
+     "It responds to progesterone.",
+     "Before ovulation progesterone is low, 0.4 on day 10.",
+     "Right: it forms from the follicle that opened."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-3",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will start in the next day or two after day 28, and why?",
+   "stimulus": "menstrual-cycle-s1",
+   "options": [
+    "Bleeding, because hormone levels fell",
+    "Bleeding, because LH reached its peak",
+    "Ovulation, because estradiol is low",
+    "Growth of the lining, because LH fell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Menstruation is the answer to a loss of hormones.",
+    "options": [
+     "Right: without progesterone and estrogen, the lining cannot be kept.",
+     "LH is at 4, far from the peak.",
+     "High estradiol leads to ovulation, not low.",
+     "The lining grows with estrogen, which is low now."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-4",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mm per day did the lining grow from day 3 to day 10, on average?",
+   "stimulus": "menstrual-cycle-s1",
+   "why": {
+    "correct": "$\\frac{7 - 3}{10 - 3} = \\frac{4}{7} = 0.57$ mm per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm/day",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "You divided 7 by 10. Use the change in thickness and the change in days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-5",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On about which day of the cycle does Mara ovulate?",
+   "stimulus": "menstrual-cycle-s2",
+   "why": {
+    "correct": "Count back from the next period: $36 - 14 = 22$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is right for a cycle of 28 days. Subtract 14 from the length of the cycle."
+     },
+     {
+      "value": 18,
+      "why": "You halved the cycle. The second part is about 14 days, whatever the length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-6",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sperm can live in the body for up to 5 days. On which day does the time begin when sex can lead to pregnancy in Ines’s cycle?",
+   "stimulus": "menstrual-cycle-s2",
+   "why": {
+    "correct": "Ovulation: $24 - 14 = 10$. Five days earlier: day 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        14
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the day of ovulation. Sperm that arrived earlier can still be waiting."
+     },
+     {
+      "value": 9,
+      "why": "That fits a 28-day cycle. Ines has 24 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-7",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mara’s next cycle lasts 30 days. Why is her calendar a weak tool to avoid pregnancy?",
+   "stimulus": "menstrual-cycle-s2",
+   "options": [
+    "Her egg can be fertilized for 14 days",
+    "Ovulation has stopped in short cycles",
+    "Ovulation moved, and she learns it too late",
+    "Long cycles have two fertile times"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first part of the cycle varies from month to month.",
+    "options": [
+     "It can be fertilized for about a day.",
+     "A shorter cycle still has an ovulation as a rule.",
+     "Right: it was on about day 16, not day 22. You can count back just after the period has come.",
+     "One ovulation a cycle is the rule."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-8",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the comparison of the first two rows show?",
+   "stimulus": "menstrual-cycle-s3",
+   "options": [
+    "Estradiol turns into LH in the blood",
+    "A little estradiol holds LH down",
+    "The ovaries make LH",
+    "LH falls when ovaries are removed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With the ovaries gone, the brake is gone as well.",
+    "options": [
+     "One is a steroid and the other a protein.",
+     "Right: this is negative feedback on the hypothalamus and pituitary.",
+     "They were removed, and LH is still there.",
+     "Without ovaries it is higher, not lower."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-9",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does a high dose for two days do, and which event in a normal cycle does it copy?",
+   "stimulus": "menstrual-cycle-s3",
+   "options": [
+    "It lowers LH, as during a period",
+    "It lowers LH, as after ovulation",
+    "It raises LH, as at the end of the cycle",
+    "It raises LH, as just before ovulation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One hormone, two effects. Level and time decide.",
+    "options": [
+     "LH rises to 70.",
+     "That is the effect in the last row.",
+     "At the end of the cycle LH is low.",
+     "Right: above a certain level, held long enough, estradiol switches to positive feedback."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-10",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many birth control pills hold an estrogen and a form of progesterone. Which row is closest to their effect, and what follows?",
+   "stimulus": "menstrual-cycle-s3",
+   "options": [
+    "The last row: no LH surge, so no ovulation",
+    "The first row: high LH, so many eggs",
+    "The third row: an LH surge each day",
+    "The third row: the lining is shed each day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pill copies the feedback of the second half of the cycle.",
+    "options": [
+     "Right: progesterone blocks the switch to positive feedback.",
+     "The pill adds hormones, while this row has none.",
+     "A daily surge would not prevent ovulation.",
+     "The rows show LH and not the lining."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-11",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the first day of a menstrual cycle?",
+   "options": [
+    "The day of ovulation",
+    "The day after a period ends",
+    "The first day of bleeding",
+    "The day of the LH surge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So the count starts with the end of the last cycle’s lining.",
+    "options": [
+     "That is about the middle.",
+     "The count starts earlier.",
+     "Right: it is the easiest day to notice.",
+     "That is a day or so before ovulation."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-12",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the chain in order.",
+   "why": {
+    "correct": "Estrogen, LH, ovulation, progesterone."
+   },
+   "specific": {
+    "frame": "A growing follicle makes more and more ___. This sets off a surge of ___. The follicle opens and becomes the ___, which makes progesterone.",
+    "slots": {
+     "a": {
+      "label": "Follicle makes",
+      "options": [
+       "estrogen",
+       "LH"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "LH comes from the pituitary."
+      }
+     },
+     "b": {
+      "label": "Surge of",
+      "options": [
+       "LH",
+       "progesterone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its level rises after ovulation."
+      }
+     },
+     "c": {
+      "label": "Becomes",
+      "options": [
+       "corpus luteum",
+       "endometrium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the lining of the uterus."
+      }
+     }
+    },
+    "model": "A growing follicle makes estrogen, which sets off a surge of LH. The follicle becomes the corpus luteum."
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-13",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After menopause the ovaries make little estrogen. What happens to FSH in the blood?",
+   "options": [
+    "It rises and stays high",
+    "It falls to almost zero",
+    "It surges once a month",
+    "It turns into estrogen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the gland does not answer, the pituitary calls louder.",
+    "options": [
+     "Right: the negative feedback is missing. A high FSH is one sign of menopause.",
+     "That would need more feedback, not less.",
+     "The monthly pattern depends on growing follicles.",
+     "A protein hormone does not become a steroid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-14",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the estrous cycle of a dog differ from the human menstrual cycle? Select all that apply.",
+   "options": [
+    "Dogs do not ovulate",
+    "Females mate just around ovulation",
+    "Most of the lining is taken back in",
+    "Dogs have no corpus luteum"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Menstruation is rare among mammals. Humans, many other primates, some bats and a few others have it.",
+    "options": [
+     "Not right: they do, around the time when they mate.",
+     "Right: this time is called estrus, or heat.",
+     "Right: it is not shed as in humans. Dogs do show some bleeding, but it comes before ovulation.",
+     "Not right: mammals form one after ovulation."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-15",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person exercises very hard and eats too little for months. The hypothalamus releases less GnRH, and periods stop. Which chain explains it?",
+   "options": [
+    "Less GnRH, more FSH, and too many follicles",
+    "Less GnRH, more progesterone, and a thick lining",
+    "Less GnRH, less LH and FSH, and no ovulation",
+    "Less GnRH, more estrogen, and a constant surge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cycle starts in the brain, so what affects the brain can stop it.",
+    "options": [
+     "GnRH drives FSH, so FSH falls too.",
+     "No ovulation means no corpus luteum and little progesterone.",
+     "Right: with little estrogen the lining does not build up. Bones suffer as well.",
+     "Follicles that are not stimulated make little estrogen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-16",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has periods from age 13 to age 51, about 13 cycles a year. Pregnancies and breastfeeding stopped ovulation for a total of 3 years. How many ovulations is that, about?",
+   "why": {
+    "correct": "$51 - 13 = 38$ years, minus 3 gives 35 years: $35 \\times 13 = 455$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          51,
+          13
+         ]
+        },
+        3
+       ]
+      },
+      13
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        38,
+        13
+       ]
+      },
+      "why": "You left out the 3 years without ovulation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-menstrual-cycle-17",
+   "unit": "reproduction-development",
+   "topic": "menstrual-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A man takes large doses of testosterone as a drug to build muscle. His sperm count falls close to zero. Why?",
+   "options": [
+    "The drug kills sperm that are stored in the epididymis",
+    "The muscles use up the building blocks for new sperm",
+    "The drug turns into estrogen, which makes him ovulate",
+    "The brain senses plenty and cuts LH and FSH"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same feedback runs in both sexes.",
+    "options": [
+     "Testosterone is not harmful to sperm.",
+     "Muscle growth does not empty the testes.",
+     "A man has no ovaries, so nothing can ovulate.",
+     "Right: with little LH and FSH the testes stop making sperm. Negative feedback does not ask where the hormone came from."
+    ]
+   }
+  }
+ ]
+}
