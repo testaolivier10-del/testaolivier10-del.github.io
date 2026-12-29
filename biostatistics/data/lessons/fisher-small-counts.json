@@ -1,0 +1,67 @@
+{
+ "topic": "fisher-small-counts",
+ "hook": "Seven of eight dogs heal with new ear drops, and two of seven without. The numbers are so small that the chi-square curve does not fit. Do you have to give up?",
+ "prereq": [
+  {
+   "q": "A box holds 9 red and 6 blue balls. You take out 8 without putting any back. Which distribution gives the number of red ones?",
+   "options": [
+    "Hypergeometric",
+    "Binomial",
+    "Poisson"
+   ],
+   "correct": 0,
+   "why": "The draws are not independent, because each ball that is taken changes the box.",
+   "review": "geometric-hypergeometric"
+  },
+  {
+   "q": "How do you find an expected count in a table?",
+   "options": [
+    "Row total × column total ÷ grand total",
+    "Grand total ÷ number of cells",
+    "Row total ÷ column total"
+   ],
+   "correct": 0,
+   "why": "It is the count you expect if rows and columns are not linked.",
+   "review": "contingency-chi-square"
+  }
+ ],
+ "figure": {
+  "figure": "fisher-exact-dogs",
+  "caption": "All tables with the same totals, and how likely each one is."
+ },
+ "chain": [
+  {
+   "cause": "If the treatment does nothing, the 9 dogs that heal would heal anyway",
+   "effect": "chance decides how many of them are in the treated group"
+  },
+  {
+   "cause": "The totals stay fixed",
+   "effect": "each possible table has a known probability"
+  },
+  {
+   "cause": "You add the tables that are no more likely than yours",
+   "effect": "that sum is the exact p-value"
+  }
+ ],
+ "ideas": [
+  "Use it for a two-by-two table with small expected counts.",
+  "Fixed: row and column totals. Open: one cell.",
+  "Software adds up all tables that are no more likely than the observed one.",
+  "Check expected counts, not observed ones and not the total."
+ ],
+ "misconception": {
+  "wrong": "With 200 animals you do not need Fisher's exact test.",
+  "right": "If just 6 of the 200 show the outcome, the expected counts are 3. What matters is the smallest expected count."
+ },
+ "check": [
+  "bst-fisher-small-counts-1",
+  "bst-fisher-small-counts-2",
+  "bst-fisher-small-counts-3",
+  "bst-fisher-small-counts-5",
+  "bst-fisher-small-counts-6",
+  "bst-fisher-small-counts-8",
+  "bst-fisher-small-counts-12",
+  "bst-fisher-small-counts-14"
+ ],
+ "summary": "Fisher's exact test compares two groups on a yes or no outcome when counts are small. It keeps the totals of the table, finds the probability of each possible table, and adds up those that are as unlikely as yours or more so. No curve is needed."
+}

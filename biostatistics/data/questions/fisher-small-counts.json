@@ -1,0 +1,951 @@
+{
+ "stimuli": {
+  "fisher-small-counts-s1": {
+   "kind": "quantitative",
+   "title": "Frogs in a bath of helpful bacteria",
+   "text": "A skin fungus kills many frogs in captivity. Of 17 infected frogs, 9 are picked at random for a bath with helpful bacteria. After a month 1 of the 9 treated frogs has died, and 6 of the 8 others. So 7 frogs died in all. The table lists each possible number of deaths in the treated group, with its probability if the bath does nothing.",
+   "invented": true,
+   "table": {
+    "caption": "All splits of 7 deaths (invented data for practice)",
+    "cols": [
+     "Deaths among the 9 treated",
+     "Probability"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.0004"
+     ],
+     [
+      "1",
+      "0.0130"
+     ],
+     [
+      "2",
+      "0.1037"
+     ],
+     [
+      "3",
+      "0.3023"
+     ],
+     [
+      "4",
+      "0.3628"
+     ],
+     [
+      "5",
+      "0.1814"
+     ],
+     [
+      "6",
+      "0.0346"
+     ],
+     [
+      "7",
+      "0.0019"
+     ]
+    ]
+   }
+  },
+  "fisher-small-counts-s2": {
+   "kind": "quantitative",
+   "title": "Four small studies",
+   "text": "Each study compares two groups on a yes or no outcome. A student wants to know which of them can use a chi-square test.",
+   "invented": true,
+   "table": {
+    "caption": "Four two-by-two tables (invented data for practice)",
+    "cols": [
+     "Study",
+     "Group sizes",
+     "Yes, in both groups together"
+    ],
+    "rows": [
+     [
+      "Moths",
+      "40 and 40",
+      "12"
+     ],
+     [
+      "Eels",
+      "10 and 50",
+      "12"
+     ],
+     [
+      "Bats",
+      "100 and 100",
+      "6"
+     ],
+     [
+      "Mice",
+      "25 and 15",
+      "16"
+     ]
+    ]
+   }
+  },
+  "fisher-small-counts-s3": {
+   "kind": "quantitative",
+   "title": "A rash in a small trial",
+   "text": "In a trial of an eye drop, 0 of 30 people with the drop and 5 of 28 with plain salt water get a rash on the eyelid. A program prints several results.",
+   "invented": true,
+   "table": {
+    "caption": "Output for a two-by-two table (invented data for practice)",
+    "cols": [
+     "Result",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Fisher's exact test, two-sided",
+      "p = 0.021"
+     ],
+     [
+      "Chi-square with Yates's correction",
+      "p = 0.051"
+     ],
+     [
+      "Chi-square, no correction",
+      "p = 0.015"
+     ],
+     [
+      "Smallest expected count",
+      "2.4"
+     ],
+     [
+      "Odds ratio",
+      "0.00"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-fisher-small-counts-1",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the one-sided p-value for \"the bath lowers the number of deaths\".",
+   "stimulus": "fisher-small-counts-s1",
+   "why": {
+    "correct": "Add the observed table and the one more extreme in that direction: $0.0130 + 0.0004 = 0.0134$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "choose",
+           "args": [
+            9,
+            0
+           ]
+          },
+          {
+           "fn": "choose",
+           "args": [
+            8,
+            7
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "choose",
+         "args": [
+          17,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "choose",
+           "args": [
+            9,
+            1
+           ]
+          },
+          {
+           "fn": "choose",
+           "args": [
+            8,
+            6
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "choose",
+         "args": [
+          17,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "choose",
+           "args": [
+            9,
+            1
+           ]
+          },
+          {
+           "fn": "choose",
+           "args": [
+            8,
+            6
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "choose",
+         "args": [
+          17,
+          7
+         ]
+        }
+       ]
+      },
+      "why": "That is the probability of the observed table alone. Add the more extreme table with 0 deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-2",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the two-sided p-value. Add up all tables that are no more likely than the observed one.",
+   "stimulus": "fisher-small-counts-s1",
+   "why": {
+    "correct": "The observed table has probability 0.0130. Tables with 0 deaths (0.0004) and 7 deaths (0.0019) are less likely. $0.0130 + 0.0004 + 0.0019 = 0.0152$ (from unrounded values)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fisher",
+     "args": [
+      1,
+      8,
+      6,
+      2
+     ]
+    },
+    "prob": true,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "choose",
+               "args": [
+                9,
+                0
+               ]
+              },
+              {
+               "fn": "choose",
+               "args": [
+                8,
+                7
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "choose",
+             "args": [
+              17,
+              7
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "choose",
+               "args": [
+                9,
+                1
+               ]
+              },
+              {
+               "fn": "choose",
+               "args": [
+                8,
+                6
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "choose",
+             "args": [
+              17,
+              7
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Doubling one side is another method. Here the task is to add up the less likely tables."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "choose",
+             "args": [
+              9,
+              0
+             ]
+            },
+            {
+             "fn": "choose",
+             "args": [
+              8,
+              7
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "choose",
+           "args": [
+            17,
+            7
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "choose",
+             "args": [
+              9,
+              1
+             ]
+            },
+            {
+             "fn": "choose",
+             "args": [
+              8,
+              6
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "choose",
+           "args": [
+            17,
+            7
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is one side only. On the other side, 7 deaths is also less likely than 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-3",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a fair conclusion at α = 0.05?",
+   "stimulus": "fisher-small-counts-s1",
+   "options": [
+    "The bath cures the fungus in 8 of 9 frogs",
+    "17 frogs are too few to conclude anything",
+    "Fewer treated frogs died than chance alone would explain",
+    "The bath lowers deaths from 75% to 11% in frogs in general"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reject the null hypothesis. The size of the effect is still poorly known.",
+    "options": [
+     "Eight survived the month. The study did not test for a cure.",
+     "A small sample can give clear evidence if the difference is large. The exact test allows for the size.",
+     "Right: p = 0.015, and the frogs were assigned at random.",
+     "Those are the sample values. With 17 frogs they are very uncertain."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-4",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is held fixed when these probabilities are worked out?",
+   "stimulus": "fisher-small-counts-s1",
+   "options": [
+    "The group sizes, 9 and 8, and the 7 deaths in all",
+    "The number of deaths in the treated group",
+    "The death rate in the population of frogs",
+    "The number of frogs with the fungus before the study"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With the row and column totals fixed, one cell decides all the others.",
+    "options": [
+     "Right: the only open question is how the 7 deaths fall on the two groups.",
+     "That is the count that varies from table to table.",
+     "The test does not need it. That is one of its strengths.",
+     "All 17 had it, but the calculation does not use this."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-5",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest expected count in the study of eels?",
+   "stimulus": "fisher-small-counts-s2",
+   "why": {
+    "correct": "The smaller group and the rarer outcome: $\\frac{10 \\times 12}{60} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        12
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        4
+       ]
+      },
+      "why": "The four cells are not expected to be equal. Use row total × column total ÷ grand total."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          12
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is the larger group. The smaller group has a smaller expected count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-6",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which studies have all four expected counts at 5 or more? Select all that apply.",
+   "stimulus": "fisher-small-counts-s2",
+   "options": [
+    "Moths",
+    "Eels",
+    "Bats",
+    "Mice"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Find the smallest expected count first: smallest row total times smallest column total, divided by all.",
+    "options": [
+     "Right: the smallest is 40 × 12 ÷ 80 = 6.",
+     "The smallest is 10 × 12 ÷ 60 = 2.",
+     "The smallest is 100 × 6 ÷ 200 = 3, even though 200 bats were studied.",
+     "Right: the smallest is 15 × 16 ÷ 40 = 6."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-7",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team that studies bats wants all expected counts to reach 5, with equal groups and the same share of \"yes\" as before. How many bats do they need in all?",
+   "stimulus": "fisher-small-counts-s2",
+   "options": [
+    "205 bats, since 5 more are needed",
+    "240 bats, since the 6 has to grow by 20%",
+    "400 bats, since the sample has to double",
+    "334 bats, since 3% say \"yes\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With a rare outcome, even a large study has small expected counts.",
+    "options": [
+     "The expected count grows in proportion to the sample. Five more bats add almost nothing.",
+     "The expected count is 3, not 6. It has to grow by two thirds.",
+     "Doubling gives an expected count of 6, more than they asked for.",
+     "Right: 5 per group is 10 in all, and 10 ÷ 0.03 = 333.3, rounded up to an even 334."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-8",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which p-value should go into the report?",
+   "stimulus": "fisher-small-counts-s3",
+   "options": [
+    "0.015, because it is the smallest",
+    "0.021, because the expected counts are small",
+    "0.051, because it is the most careful",
+    "The mean of the three, 0.029"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Choose the method by the conditions, before you look at the p-values.",
+    "options": [
+     "Picking the smallest p-value after seeing all of them is cheating yourself.",
+     "Right: two expected counts are below 5, so the chi-square curve is a poor guide.",
+     "Being large does not make a p-value correct. The exact one is available.",
+     "Three methods for one question do not average to a better answer."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-9",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Check the output: what is the expected number of rashes among the 30 people with the drop?",
+   "stimulus": "fisher-small-counts-s3",
+   "why": {
+    "correct": "$\\frac{30 \\times 5}{58} = 2.59$. In the other group it is 2.41, the smallest one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        5
+       ]
+      },
+      58
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          5
+         ]
+        },
+        58
+       ]
+      },
+      "why": "That is the group with salt water, which has 28 people."
+     },
+     {
+      "value": 0,
+      "why": "0 is the observed count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-10",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The odds ratio is 0. May the authors write that the drop prevents the rash completely?",
+   "stimulus": "fisher-small-counts-s3",
+   "options": [
+    "Yes, since an odds ratio of 0 means that the risk is 0",
+    "Yes, since the result is significant",
+    "No, since 0 of 30 also fits a small true risk",
+    "No, since an odds ratio of 0 is an error in the program"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$0.95^{30} = 0.21$. An empty cell in a small group is weak evidence that something cannot happen.",
+    "options": [
+     "It is 0 in this sample. The true risk can be above 0.",
+     "Significant means that there is a difference, not that the risk is gone.",
+     "Right: with a true risk of 5%, 30 people would show no case about 21% of the time.",
+     "It follows from the empty cell. It is a correct sample value."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-11",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Six seeds, 3 from a cold store and 3 from a warm one. Exactly 3 sprout, and all 3 are from the cold store. If storage does not matter, what is the chance of this table?",
+   "why": {
+    "correct": "There are $\\frac{6!}{3!\\,3!} = 20$ ways to choose which 3 seeds sprout, all equally likely. One of them is \"all three cold\": $\\frac{1}{20} = 0.05$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "choose",
+       "args": [
+        6,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      },
+      "why": "That treats the seeds like coins. Exactly 3 of the 6 sprouted, so the picks are not independent."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "Count the ways to choose 3 seeds of 6, which is 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-12",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Five mice get a new antidote and five get none. All 5 treated mice survive, and 1 of the others. So 6 of 10 survive, and there are 210 ways to choose which 6. Find the two-sided p-value of the exact test.",
+   "why": {
+    "correct": "The observed table can come about in $1 \\times 5 = 5$ ways: all 5 treated mice and 1 of the 5 others. The opposite table, 1 treated and all 5 others, also has 5 ways. $\\frac{5 + 5}{210} = 0.048$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fisher",
+     "args": [
+      5,
+      0,
+      1,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        210
+       ]
+      },
+      "why": "That is one side. The opposite table is just as likely, so it counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-13",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the study of six seeds the result was as extreme as it could be, and the one-sided p-value is 0.05. What does this say about the design?",
+   "options": [
+    "It could not give a two-sided p-value below 0.10",
+    "It was well planned, since it reached 0.05",
+    "It needs a chi-square test to become significant",
+    "It shows that storage does not matter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With very small groups, no result can be convincing. Check this before you collect data.",
+    "options": [
+     "Right: the opposite table is just as likely, so two sides give 0.10. The study was too small from the start.",
+     "It reached 0.05 only with the most extreme result there is, and just on one side.",
+     "A less suitable test does not repair a small study.",
+     "The data lean strongly the other way. They are just few."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-14",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is Fisher's exact test called exact?",
+   "options": [
+    "It gives the exact effect of a treatment",
+    "It needs groups of exactly the same size",
+    "It is the correct test for any table of counts",
+    "It adds up probabilities and uses no curve as a stand-in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Exact is about how the p-value is worked out, not about how sure the conclusion is.",
+    "options": [
+     "It gives a p-value. The effect stays uncertain.",
+     "The groups can have any size.",
+     "It is made for two groups and a yes or no outcome, and pairs need another test.",
+     "Right: the chi-square curve is an approximation, and here none is needed."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-15",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A table with 3 rows and 4 columns has 12 expected counts. Which of these tables pass the common rule \"at most 20% below 5, and none below 1\"? Select all that apply.",
+   "options": [
+    "Three expected counts of 4, the rest above 5",
+    "Two expected counts of 3, the rest above 5",
+    "One expected count of 0.6, the rest above 5",
+    "Four expected counts of 4.5, the rest above 10"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "If the rule fails, join categories that belong together, or use an exact test for the whole table.",
+    "options": [
+     "3 of 12 is 25%, above the 20% allowed.",
+     "Right: 2 of 12 is 17%, and none is below 1.",
+     "One is below 1, so the rule fails.",
+     "4 of 12 is 33%."
+    ]
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-16",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 11 dogs with a new collar, 2 lose it in a month. Of 9 dogs with the old collar, 6 lose it. Complete the plan for the analysis.",
+   "why": {
+    "correct": "8 of 20 dogs lose the collar, so $\\frac{9 \\times 8}{20} = 3.6$."
+   },
+   "specific": {
+    "frame": "The smallest expected count is ___, so use ___. It holds the ___ fixed.",
+    "slots": {
+     "a": {
+      "label": "Expected count",
+      "options": [
+       "3.6",
+       "2",
+       "5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the smallest observed count.",
+       "2": "That would be 20 dogs over 4 cells. Use 9 × 8 ÷ 20."
+      }
+     },
+     "b": {
+      "label": "Test",
+      "options": [
+       "Fisher's exact test",
+       "a paired t-test",
+       "a chi-square test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The outcome is yes or no, and the dogs are not paired.",
+       "2": "An expected count is below 5, so the curve fits badly."
+      }
+     },
+     "c": {
+      "label": "Fixed",
+      "options": [
+       "row and column totals",
+       "p-value",
+       "risk ratio"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The p-value is the result.",
+       "2": "It differs from table to table."
+      }
+     }
+    },
+    "model": "The smallest expected count is 3.6, so use Fisher's exact test. It holds the row and column totals fixed."
+   }
+  },
+  {
+   "id": "bst-fisher-small-counts-17",
+   "unit": "categorical-tests",
+   "topic": "fisher-small-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A paper compares 2 of 14 sheep with 7 of 13 sheep and writes: \"Fisher's exact test, p = 0.046 (two-sided).\" A reader repeats it by doubling the one-sided p-value and gets 0.075. Who is right?",
+   "options": [
+    "The paper, since the smaller p-value is the exact one",
+    "Both, since the other side can be counted in two ways",
+    "The reader, since a two-sided p-value is double by definition",
+    "Neither, since a test on just 27 sheep tells you nothing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Name the method if p lies near your line, and do not hang the conclusion on it.",
+    "options": [
+     "Both are exact. They define \"as extreme\" in different ways.",
+     "Right: adding all less likely tables is the most common way in software. Doubling is the other.",
+     "That holds for a symmetric distribution. This one is lopsided.",
+     "The test works for any sample size."
+    ]
+   }
+  }
+ ]
+}
