@@ -1,0 +1,234 @@
+{
+ "id": "frq-toads-beside-a-new-road",
+ "type": "problem",
+ "points": 10,
+ "title": "Toads beside a new road",
+ "units": [
+  "conservation-ecology"
+ ],
+ "topics": [
+  "population-viability",
+  "endangered-species-protection",
+  "ecosystem-services-ethics"
+ ],
+ "practices": [
+  "2",
+  "6",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The last pond on the sand plain",
+  "invented": true,
+  "text": "A rare toad breeds in one pond on a sand plain. A road now runs between the pond and the woods where the adults spend the winter. The population multiplies by λ = 0.92 per year. Two measures are proposed. The elasticity is the percent change of λ for a change of 1% in the rate.",
+  "table": {
+   "caption": "Toads and two measures (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Males that breed",
+     "6"
+    ],
+    [
+     "Females that breed",
+     "48"
+    ],
+    [
+     "Tunnels under the road: rise of adult survival",
+     "14% (elasticity 0.55)"
+    ],
+    [
+     "Clearing weeds from the pond: rise of egg survival",
+     "40% (elasticity 0.15)"
+    ],
+    [
+     "Risk of dying out in 50 years, one pond",
+     "30%"
+    ],
+    [
+     "The same risk for each of two ponds, if the toads are divided",
+     "40%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the effective population size, and the percent of heterozygosity lost per generation.",
+   "rubric": [
+    {
+     "point": "<i>N</i><sub>e</sub> = 4 × 6 × 48/54 = 21.3.",
+     "accept": [
+      "21",
+      "21.3"
+     ]
+    },
+    {
+     "point": "1/(2 × 21.3) = 0.023, so 2.3% per generation.",
+     "accept": [
+      "about 2.3%",
+      "2.4% if 21 is used"
+     ]
+    }
+   ],
+   "sample": "<i>N</i><sub>e</sub> = 4 × 6 × 48/(6 + 48) = 1152/54 = 21.3. The loss per generation is 1/(2 × 21.3) = 0.023, or 2.3%. Only 6 males breed, so the 54 breeders count like 21.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "effectiveN",
+      "args": [
+       6,
+       48
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 54,
+       "why": "That is the number of breeders. Use 4 × males × females / total, since the sexes are unequal."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find λ for each measure on its own. Which one would you choose if there is money for one, and is it enough?",
+   "rubric": [
+    {
+     "point": "Tunnels: 14 × 0.55 = 7.7%, λ = 0.92 × 1.077 = 0.99. Clearing: 40 × 0.15 = 6%, λ = 0.92 × 1.06 = 0.975.",
+     "accept": [
+      "0.991 and 0.975"
+     ]
+    },
+    {
+     "point": "Choose the tunnels, but λ is still below 1, so the toads go on declining slowly.",
+     "accept": [
+      "neither is enough alone; both together bring λ to about 1.05"
+     ]
+    }
+   ],
+   "sample": "Tunnels raise λ by 14% × 0.55 = 7.7%, to 0.991. Clearing raises it by 40% × 0.15 = 6%, to 0.975. The tunnels help more, but λ stays just below 1. With both, λ would rise by about 13.7% to 1.05, and the population could grow.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.92,
+       {
+        "fn": "add",
+        "args": [
+         1,
+         {
+          "fn": "mul",
+          "args": [
+           0.14,
+           0.55
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003,
+     "mistakes": [
+      {
+       "value": 1.049,
+       "why": "You raised λ by the full 14%. Multiply 14% by the elasticity 0.55 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Someone suggests dividing the toads between two ponds. If the fates of the ponds were independent, what would be the risk of losing all toads in 50 years? Give one reason why the true risk is likely to be higher.",
+   "rubric": [
+    {
+     "point": "0.40 × 0.40 = 0.16, less than 0.30.",
+     "accept": [
+      "16%"
+     ]
+    },
+    {
+     "point": "A reason that links the two ponds, for example the same droughts, frosts or a disease carried from one to the other.",
+     "accept": [
+      "environmental stochasticity shared by both ponds"
+     ]
+    }
+   ],
+   "sample": "Both ponds would have to fail: 0.40 × 0.40 = 0.16, about half of the risk with one pond. But a dry spring or a hard frost would hit both ponds at once. Their fates are then not independent, and the risk is above 16%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.4,
+       0.4
+      ]
+     },
+     "prob": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "value": 0.8,
+       "why": "Adding the risks is wrong here. The toads are lost only if both ponds fail, so multiply."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Tunnels are built at this road. Design a study that would show whether tunnels raise adult survival.",
+   "rubric": [
+    {
+     "point": "Compare survival with tunnels and without them: marked adults at several roads with tunnels and several similar roads without.",
+     "accept": [
+      "the same road before and after, together with an untouched road over the same years"
+     ]
+    },
+    {
+     "point": "A step that makes the result trustworthy: data from before the tunnels as well, roads chosen by lot, several roads of each kind, or the same effort in finding marked toads.",
+     "accept": [
+      "enough marked toads and several years"
+     ]
+    }
+   ],
+   "sample": "Choose ten similar roads near toad ponds. Mark adults at all of them for two years. Then build tunnels at five roads picked by lot, and go on marking and recapturing for three more years. If survival rises more at the five roads with tunnels than at the others, the tunnels are the likely cause."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "At a meeting a speaker says: \"Tunnels will double survival, and we owe this toad its place on the plain.\" Which part can a study test, and which part cannot be settled by data? Name the kind of value behind the second part.",
+   "rubric": [
+    {
+     "point": "The effect of tunnels on survival can be tested. Whether we owe the toad a place cannot.",
+     "accept": [
+      "the first half is a factual claim, the second a claim about values"
+     ]
+    },
+    {
+     "point": "Intrinsic value: the toad is said to count for its own sake.",
+     "accept": [
+      "worth that does not depend on use"
+     ]
+    }
+   ],
+   "sample": "A study can test whether tunnels double survival. \"We owe this toad its place\" is a judgment about what is right, and no measurement can settle it. It rests on intrinsic value, since the speaker does not claim any use of the toad for people."
+  }
+ ]
+}

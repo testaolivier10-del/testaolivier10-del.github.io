@@ -1,0 +1,196 @@
+{
+ "id": "frq-oysters-return-to-the-bay",
+ "type": "problem",
+ "points": 8,
+ "title": "Oysters return to the bay",
+ "units": [
+  "conservation-ecology"
+ ],
+ "topics": [
+  "restoration-ecology",
+  "ecosystem-services-ethics",
+  "ecosystem-management"
+ ],
+ "practices": [
+  "3",
+  "6",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A reef built from old shells",
+  "invented": true,
+  "text": "A town sank old shells in its bay so that young oysters could settle on them. Eight years later the new reef is compared with an old natural reef and with bare mud where nothing was done. The plan had predicted 200 oysters per m² by year 8. Each hectare of living reef saves the town \\$4,000 a year in shore repairs, removes nitrogen worth \\$2,500 a year and adds fish worth \\$1,100 a year to the catch. A company offers \\$5,200 per hectare a year for the right to dredge the reef for shells.",
+  "table": {
+   "caption": "Year 8 in the bay (invented data for practice)",
+   "cols": [
+    "Measure",
+    "New reef",
+    "Natural reef",
+    "Bare mud"
+   ],
+   "rows": [
+    [
+     "Oysters per m²",
+     "130",
+     "260",
+     "10"
+    ],
+    [
+     "Kinds of fish and crabs",
+     "27",
+     "30",
+     "12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How far has the new reef recovered, as a percent of the natural reef, for each measure? What do the two numbers together say?",
+   "rubric": [
+    {
+     "point": "Oysters: 130/260 = 50%. Fish and crabs: 27/30 = 90%.",
+     "accept": [
+      "50% and 90%"
+     ]
+    },
+    {
+     "point": "Parts of an ecosystem recover at different speeds: other animals use the reef well before the oysters are back in full number, so one measure is not enough.",
+     "accept": [
+      "judging by the fish alone would make the reef look nearly complete"
+     ]
+    }
+   ],
+   "sample": "Oysters stand at 130/260 = 50% of the natural reef, and kinds of fish and crabs at 27/30 = 90%. Animals that use the reef came fast, while the oysters need longer. Someone who looks at fish alone would call the work done too early.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       130,
+       260
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 65,
+       "why": "That compares with the prediction of 200. The reference is the natural reef, 260."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Compare the yearly value of a living hectare with the offer of the company. Then name one thing that the sum leaves out.",
+   "rubric": [
+    {
+     "point": "4,000 + 2,500 + 1,100 = \\$7,600 a year, more than \\$5,200.",
+     "accept": [
+      "the living reef is worth \\$2,400 more per hectare and year"
+     ]
+    },
+    {
+     "point": "One thing left out, for example clearer water for swimmers, food or pride for the town, or the worth of the reef in itself.",
+     "accept": [
+      "other services or intrinsic value"
+     ]
+    }
+   ],
+   "sample": "A living hectare gives 4,000 + 2,500 + 1,100 = \\$7,600 a year, which is \\$2,400 more than the offer. The sum is still too low. It leaves out, for example, the pleasure of clear water, and any worth the reef has apart from its use.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       4000,
+       {
+        "fn": "add",
+        "args": [
+         2500,
+         1100
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 5,
+     "mistakes": [
+      {
+       "value": 2400,
+       "why": "That is the difference from the offer. Add the three services for the value of the living reef."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The reef has fewer oysters than predicted. Did the shells help at all? Say how you know. Then describe the next step in the spirit of adaptive management.",
+   "rubric": [
+    {
+     "point": "Yes: 130 per m² on the shells against 10 on bare mud in the same bay and years.",
+     "accept": [
+      "compared with the untreated mud, there are 13 times as many"
+     ]
+    },
+    {
+     "point": "A next step that tests an idea and is measured, for example higher shell piles on some plots and low ones on others, with a new prediction.",
+     "accept": [
+      "trying another place, season or added young oysters on part of the reef and comparing"
+     ]
+    }
+   ],
+   "sample": "The shells helped, since bare mud in the same bay has 10 oysters per m² and the reef has 130. The prediction of 200 was too high. Next, the town could build some plots higher above the mud and some at the present height, write down what it expects, and count again after three years."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The reef holds 600 tonnes of oysters, and its mass grows by 9% a year. How much can be harvested each year without shrinking the stock? What happens in the first year if 80 tonnes are taken?",
+   "rubric": [
+    {
+     "point": "0.09 × 600 = 54 tonnes a year.",
+     "accept": [
+      "54"
+     ]
+    },
+    {
+     "point": "The stock shrinks by 26 tonnes, to 574, and the next growth is smaller, so the loss speeds up.",
+     "accept": [
+      "the harvest uses up natural capital"
+     ]
+    }
+   ],
+   "sample": "Growth is 0.09 × 600 = 54 tonnes a year, and this can be taken. If 80 tonnes are taken, the stock falls by 80 − 54 = 26 to 574 tonnes. The next year it grows by just 52 tonnes, so the same harvest cuts deeper. The town would be living on its capital.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.09,
+       600
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 300,
+       "why": "Half of the stock is not the yearly growth. Take 9% of 600."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
