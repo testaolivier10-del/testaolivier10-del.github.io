@@ -1,0 +1,53 @@
+<p>On a beach, 30% of the burrows hold a ghost crab. You pick 5 burrows at random and dig. How likely is it that exactly 2 of them hold a crab? The answer needs two ideas: the chance of one particular result, and the number of ways to get it.</p>
+
+<h2>When a count is binomial</h2>
+<p>A trial with two outcomes is called a <b>Bernoulli trial</b>. We name the outcome we count "success" and the other "failure". If you do several, the number of successes <i>X</i> has a <b>binomial distribution</b> when four things hold:</p>
+<ul>
+<li>the number of trials, <i>n</i>, is fixed in advance,</li>
+<li>each trial has two outcomes,</li>
+<li>the chance of success, <i>p</i>, is the same in each trial,</li>
+<li>the trials are independent.</li>
+</ul>
+<p>Drawing people or burrows without putting them back breaks independence a little. If you take less than 10% of the population, the effect is so small that we ignore it. This is the <b>10% condition</b>.</p>
+
+<h2>Count the ways</h2>
+<p>Take one particular result: crabs in burrows 1 and 2, none in 3, 4 and 5. By the multiplication rule its chance is 0.3 × 0.3 × 0.7 × 0.7 × 0.7 = 0.0309. Crabs in burrows 2 and 5 have the same chance, only in another order. So we need the number of orders.</p>
+<figure id="fig-ways" data-fig="binomial-ten-arrangements"><figcaption>Ten ways to place 2 crabs in 5 burrows.</figcaption></figure>
+<p>There is a formula for this number. A <b>factorial</b> such as 5! means 5 × 4 × 3 × 2 × 1 = 120, and 0! is 1. The number of ways to choose <i>k</i> things from <i>n</i>, when order does not matter, is "<i>n</i> choose <i>k</i>":</p>
+<p>$$C(n, k) = \frac{n!}{k!(n - k)!} \qquad C(5, 2) = \frac{120}{2 \times 6} = 10$$</p>
+<p>Books call it a <b>combination</b> or a binomial coefficient. You may also see it written as nCk, or as <i>n</i> above <i>k</i> in tall brackets. By hand it is quicker to write <i>k</i> factors going down from <i>n</i>, over <i>k</i>!: (5 × 4)/(2 × 1) = 10. If order did matter you would leave out the division by <i>k</i>!. Those are permutations, and the binomial formula does not use them.</p>
+
+<h2>The formula</h2>
+<p>$$P(X = k) = C(n, k) \times p^k \times (1 - p)^{n - k}$$</p>
+<p>In words: ways, times the successes, times the failures. For the crabs it is 10 × 0.3² × 0.7³ = 0.309.</p>
+<div class="worked">
+<p><b>Worked problem: at least two.</b> A side effect strikes each patient with probability 0.15. A clinic treats 12 patients. How likely is it that at least 2 have it?</p>
+<p><b>1. Check:</b> 12 fixed patients, yes or no, the same chance, and one patient's side effect does not affect another's.</p>
+<p><b>2. Turn it round.</b> "At least 2" means 2 to 12, which is eleven bars. "0 or 1" is two bars. Use the smaller job.</p>
+<p><b>3. None:</b> 0.85<sup>12</sup> = 0.142.</p>
+<p><b>4. Exactly one:</b> 12 × 0.15 × 0.85<sup>11</sup> = 0.301.</p>
+<p><b>5. Subtract:</b> 1 − 0.142 − 0.301 = 0.557.</p>
+</div>
+<p>Programs and tables often print the <b>cumulative probability</b> $P(X \le k)$. Then "at least 2" is $1 - P(X \le 1)$, and "exactly 4" is $P(X \le 4) - P(X \le 3)$. Write down which bars you want before you subtract.</p>
+<p>A case you will meet all the time is "at least one". It is 1 minus the chance of none: $1 - (1 - p)^n$.</p>
+
+<h2>Mean, spread and shape</h2>
+<p>If 30% of burrows hold a crab, then 50 burrows should give about 15. That is all the formula for the mean says:</p>
+<p>$$\mu = np \qquad \sigma = \sqrt{np(1 - p)}$$</p>
+<div class="worked">
+<p><b>Worked problem: is this beach different?</b> On another beach, 26 of 50 random burrows hold a crab. Would that be surprising if the true chance were 0.3 there as well?</p>
+<p><b>1. Mean:</b> 50 × 0.3 = 15.</p>
+<p><b>2. Standard deviation:</b> √(50 × 0.3 × 0.7) = √10.5 = 3.24.</p>
+<p><b>3. Distance:</b> 26 is 11 above the mean, and 11/3.24 = 3.4 standard deviations.</p>
+<p><b>4. Judge.</b> Counts more than 2 standard deviations from the mean are unusual, and more than 3 are rare. A chance of 0.3 looks doubtful for this beach. Chapter 8 turns this kind of argument into a test.</p>
+</div>
+<figure id="fig-shapes" data-fig="binomial-shapes"><figcaption>The distribution leans when <i>p</i> is near 0 or 1, and is symmetric at 0.5.</figcaption></figure>
+<p>For a larger <i>n</i> the lean fades, and the bars take on the shape of a bell.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the number of ways.</b> $p^k(1 - p)^{n - k}$ is the chance of one order.</li>
+<li><b>Leaving out the failures.</b> "Exactly 2" also says that the other 3 are empty.</li>
+<li><b>Reading "at least 2" as "more than 2".</b> At least 2 includes 2.</li>
+<li><b>Using it for trials that affect each other.</b> Cases of flu in one family are not independent.</li>
+</ul>

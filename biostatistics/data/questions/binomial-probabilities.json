@@ -1,0 +1,773 @@
+{
+ "stimuli": {
+  "binomial-probabilities-s1": {
+   "kind": "quantitative",
+   "title": "Six frog eggs",
+   "text": "Six eggs of a tree frog are kept in separate dishes. Each hatches with probability 0.7, independently of the others. <i>X</i> is the number that hatch.",
+   "invented": true,
+   "table": {
+    "caption": "Binomial distribution with n = 6 and p = 0.7 (invented data for practice)",
+    "cols": [
+     "Number that hatch, x",
+     "Probability"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.0007"
+     ],
+     [
+      "1",
+      "0.0102"
+     ],
+     [
+      "2",
+      "0.0595"
+     ],
+     [
+      "3",
+      "0.1852"
+     ],
+     [
+      "4",
+      "?"
+     ],
+     [
+      "5",
+      "0.3025"
+     ],
+     [
+      "6",
+      "0.1176"
+     ]
+    ]
+   }
+  },
+  "binomial-probabilities-s2": {
+   "kind": "quantitative",
+   "title": "Looking for a rare blood type",
+   "text": "About 7% of blood donors in a region have type O negative blood. Donors arrive independently of each other.",
+   "invented": true,
+   "table": {
+    "caption": "Donors (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Chance that a donor is O negative",
+      "0.07"
+     ],
+     [
+      "Donors on a normal morning",
+      "20"
+     ]
+    ]
+   }
+  },
+  "binomial-probabilities-s3": {
+   "kind": "quantitative",
+   "title": "Bees and a blue flower",
+   "text": "Each of 15 bees chooses a blue flower with probability 0.4, independently of the others. A program prints the chance that at most <i>k</i> bees choose blue.",
+   "invented": true,
+   "table": {
+    "caption": "Program output: binomial, n = 15, p = 0.4 (invented data for practice)",
+    "cols": [
+     "k",
+     "P(X ≤ k)"
+    ],
+    "rows": [
+     [
+      "4",
+      "0.2173"
+     ],
+     [
+      "5",
+      "0.4032"
+     ],
+     [
+      "6",
+      "0.6098"
+     ],
+     [
+      "7",
+      "0.7869"
+     ],
+     [
+      "8",
+      "0.9050"
+     ],
+     [
+      "9",
+      "0.9662"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-binomial-probabilities-1",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which number does a binomial random variable count?",
+   "options": [
+    "Successes in a fixed number of trials",
+    "Trials until the first success appears",
+    "Events in a stretch of time or space",
+    "Different kinds of outcome in one trial"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Success\" is the outcome you count, even if it is bad news.",
+    "options": [
+     "Right: the number of trials is set in advance, and the successes are counted.",
+     "There the number of trials is not fixed. That is the geometric distribution, two topics ahead.",
+     "There are no separate trials to count. The next topic deals with that.",
+     "A binomial trial has just two kinds."
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-2",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the probability that exactly 4 eggs hatch. Then give its value.",
+   "stimulus": "binomial-probabilities-s1",
+   "why": {
+    "correct": "There are 15 ways to choose which 4 hatch, each with probability $0.7^4 \\times 0.3^2 = 0.0216$. So $15 \\times 0.0216 = 0.324$."
+   },
+   "setup": {
+    "answer": "C(6, 4) * 0.7^4 * 0.3^2",
+    "mistakes": [
+     {
+      "expr": "0.7^4 * 0.3^2",
+      "why": "That is the chance of one particular set of 4 eggs. There are C(6, 4) = 15 such sets."
+     },
+     {
+      "expr": "C(6, 4) * 0.7^4",
+      "why": "The other 2 eggs have to fail to hatch. Multiply by 0.3 squared."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "binomial",
+      "args": [
+       6,
+       4,
+       0.7
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-3",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that at least 5 eggs hatch?",
+   "stimulus": "binomial-probabilities-s1",
+   "why": {
+    "correct": "$P(5) + P(6) = 0.3025 + 0.1176 = 0.420$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      6,
+      5,
+      6,
+      0.7
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        6,
+        5,
+        0.7
+       ]
+      },
+      "why": "That is exactly 5. \"At least 5\" includes 6."
+     },
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        6,
+        0,
+        5,
+        0.7
+       ]
+      },
+      "why": "That is at most 5. \"At least\" means 5 or more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-4",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean number of eggs that hatch?",
+   "stimulus": "binomial-probabilities-s1",
+   "why": {
+    "correct": "$np = 6 \\times 0.7 = 4.2$ eggs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      0.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        0.3
+       ]
+      },
+      "why": "That is the mean number that do not hatch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-5",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of <i>X</i>?",
+   "stimulus": "binomial-probabilities-s1",
+   "why": {
+    "correct": "$\\sqrt{np(1 - p)} = \\sqrt{6 \\times 0.7 \\times 0.3} = \\sqrt{1.26} = 1.12$ eggs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        0.21
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.26,
+      "why": "That is the variance. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        4.2
+       ]
+      },
+      "why": "The factor 1 − p is missing under the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-6",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that none of 20 donors is O negative?",
+   "stimulus": "binomial-probabilities-s2",
+   "why": {
+    "correct": "All 20 have another type: $0.93^{20} = 0.234$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      20,
+      0,
+      0.07
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "binomial",
+         "args": [
+          20,
+          0,
+          0.07
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance of at least one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-7",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that at most one of 20 donors is O negative?",
+   "stimulus": "binomial-probabilities-s2",
+   "why": {
+    "correct": "$0.93^{20} + 20 \\times 0.07 \\times 0.93^{19} = 0.234 + 0.353 = 0.587$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      20,
+      0,
+      1,
+      0.07
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        20,
+        1,
+        0.07
+       ]
+      },
+      "why": "That is exactly one. Add the chance of none."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "binomial",
+         "args": [
+          20,
+          0,
+          0.07
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.07,
+          {
+           "fn": "pow",
+           "args": [
+            0.93,
+            19
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Any of the 20 donors can be the one. Multiply the second part by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-8",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many donors are needed for a chance of at least 95% that one or more is O negative? Give a whole number.",
+   "stimulus": "binomial-probabilities-s2",
+   "why": {
+    "correct": "We need $0.93^n \\le 0.05$, so $n \\ge \\frac{\\ln 0.05}{\\ln 0.93} = 41.3$. Round up to 42. You can also try values: $0.93^{41} = 0.051$ and $0.93^{42} = 0.047$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      41,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "With 20 donors the chance is 1 − 0.234 = 0.766."
+     },
+     {
+      "value": 41,
+      "why": "With 41 donors the chance is 0.949, just short of 0.95."
+     },
+     {
+      "value": 14,
+      "why": "That is about 1/0.07, the average wait for one. It gives a chance of just 64%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-9",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that exactly 6 bees choose blue?",
+   "stimulus": "binomial-probabilities-s3",
+   "why": {
+    "correct": "$P(X \\le 6) - P(X \\le 5) = 0.6098 - 0.4032 = 0.2066$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      15,
+      6,
+      0.4
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.6098,
+      "why": "That is the chance of 6 or fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-10",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that 9 or more bees choose blue?",
+   "stimulus": "binomial-probabilities-s3",
+   "why": {
+    "correct": "\"9 or more\" is everything except \"8 or fewer\": $1 - 0.9050 = 0.0950$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      15,
+      9,
+      15,
+      0.4
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        15,
+        10,
+        15,
+        0.4
+       ]
+      },
+      "why": "You subtracted the row for 9, so 9 itself got lost. Use the row for 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-11",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the probability that 5, 6, 7 or 8 bees choose blue?",
+   "stimulus": "binomial-probabilities-s3",
+   "why": {
+    "correct": "$P(X \\le 8) - P(X \\le 4) = 0.9050 - 0.2173 = 0.6877$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      15,
+      5,
+      8,
+      0.4
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        15,
+        6,
+        8,
+        0.4
+       ]
+      },
+      "why": "You subtracted the row for 5, which removes 5 itself. Use the row for 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-12",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which expression gives the chance that <i>more than</i> 7 bees choose blue?",
+   "stimulus": "binomial-probabilities-s3",
+   "options": [
+    "P(X ≤ 7)",
+    "1 − P(X ≤ 6)",
+    "P(X ≤ 8) − P(X ≤ 7)",
+    "1 − P(X ≤ 7)"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Say in words which counts you want: 8, 9, 10 and up. Then take away the row that ends just before them.",
+    "options": [
+     "That is 7 or fewer.",
+     "That is 7 or more. It includes 7 itself.",
+     "That is exactly 8.",
+     "Right: everything above 7, which is 1 − 0.7869 = 0.2131."
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-13",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In how many ways can you choose 3 of 8 field plots to receive fertilizer?",
+   "why": {
+    "correct": "$\\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = \\frac{336}{6} = 56$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      8,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 336,
+      "why": "That counts each set of 3 plots in all 6 orders. Divide by 3! = 6."
+     },
+     {
+      "value": 24,
+      "why": "Do not multiply 8 by 3. Count the sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-14",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which counts follow a binomial distribution, at least closely? Select all that apply.",
+   "options": [
+    "The number of rainy days next week",
+    "The number of left-handed people in a random sample of 50 from a large city",
+    "The number of traps you check until you find a shrew",
+    "The number of heads in 30 tosses of a bent coin"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Check four things: a fixed number of trials, two outcomes, the same chance each time, independent trials.",
+    "options": [
+     "Weather on one day depends on the day before, so the trials are not independent.",
+     "Right: fixed <i>n</i>, two outcomes, and a sample far below 10% of the city.",
+     "The number of trials is not fixed.",
+     "Right: the chance need not be 0.5. It just has to stay the same."
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-15",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A box holds 12 vials, 3 of them cracked. You take out 5 without putting any back. Why is the number of cracked vials in your hand not binomial?",
+   "options": [
+    "The number of vials taken is not fixed in advance",
+    "Each vial has more than two possible states",
+    "Each vial taken changes the chances for the next",
+    "The chance of a cracked vial is not one half"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The hypergeometric distribution, two topics ahead, handles small boxes like this one.",
+    "options": [
+     "It is fixed: 5.",
+     "A vial is cracked or not. That makes two.",
+     "Right: 5 is far more than 10% of 12, so the trials are clearly not independent.",
+     "A binomial distribution works for any chance."
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-16",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose 4% of plants carry a mutation. How does the shape of the binomial distribution change as you go from 10 plants to 1,000 plants?",
+   "options": [
+    "It stays strongly skewed to the right",
+    "It becomes nearly symmetric, like a bell",
+    "It becomes flat, with equal chances",
+    "It becomes skewed to the left"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With 10 plants, most samples have no mutant at all, and the bars pile up at 0.",
+    "options": [
+     "That is true for 10 plants. With 1,000 the mean is 40, far from the wall at 0.",
+     "Right: when both <i>np</i> and <i>n</i>(1 − <i>p</i>) are large, the two sides look alike.",
+     "The counts near the mean stay the most likely ones.",
+     "That happens for small samples when the chance of success is near 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-binomial-probabilities-17",
+   "unit": "distributions",
+   "topic": "binomial-probabilities",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a large population, 20% of people have a certain blood marker. You draw 100 people at random. Complete the statement.",
+   "why": {
+    "correct": "Mean ± 2 standard deviations is 12 to 28. Most samples fall there."
+   },
+   "specific": {
+    "frame": "The mean number with the marker is ___ and the standard deviation is ___. A count of 35 would be ___.",
+    "slots": {
+     "a": {
+      "label": "Mean",
+      "options": [
+       "20",
+       "80"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the mean number without the marker."
+      }
+     },
+     "b": {
+      "label": "Standard deviation",
+      "options": [
+       "4",
+       "16",
+       "4.5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the variance. Take the square root.",
+       "2": "You left out the factor 1 − p."
+      }
+     },
+     "c": {
+      "label": "How unusual",
+      "options": [
+       "very surprising",
+       "quite ordinary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It lies 15 above the mean, almost 4 standard deviations."
+      }
+     }
+    },
+    "model": "The mean number with the marker is 20 and the standard deviation is 4. A count of 35 would be very surprising."
+   }
+  }
+ ]
+}
