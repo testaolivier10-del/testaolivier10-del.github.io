@@ -2167,7 +2167,9 @@
    "cortisol",
    "estrogen",
    "testosterone",
-   "neuron"
+   "neuron",
+   "hormone",
+   "hormones"
   ]
  },
  "concepts": [
@@ -3387,12 +3389,10 @@
    ]
   },
   {
-   "id": "hormone",
-   "term": "hormone",
+   "id": "endocrine-signaling",
+   "term": "endocrine signaling",
    "aliases": [
-    "endocrine signal",
-    "endocrine signaling",
-    "hormonal"
+    "endocrine signal"
    ],
    "taughtIn": "types-of-signals",
    "dependsOn": [
@@ -3414,7 +3414,7 @@
    "aliases": [],
    "taughtIn": "types-of-signals",
    "dependsOn": [
-    "hormone",
+    "endocrine-signaling",
     "neurotransmitter"
    ]
   },
@@ -4074,6 +4074,54 @@
    "taughtIn": "contractility-afterload",
    "dependsOn": [
     "contractility"
+   ]
+  },
+  {
+   "id": "pressure-volume-loop",
+   "term": "pressure-volume loop",
+   "aliases": [
+    "PV loop"
+   ],
+   "taughtIn": "pressure-volume-loops",
+   "dependsOn": [
+    "isovolumetric-contraction",
+    "isovolumetric-relaxation"
+   ]
+  },
+  {
+   "id": "stroke-work",
+   "term": "stroke work",
+   "aliases": [],
+   "taughtIn": "pressure-volume-loops",
+   "dependsOn": [
+    "pressure-volume-loop",
+    "stroke-volume"
+   ]
+  },
+  {
+   "id": "espvr",
+   "term": "end-systolic pressure-volume relationship",
+   "aliases": [
+    "ESPVR",
+    "end-systolic pressure-volume line"
+   ],
+   "taughtIn": "pressure-volume-loops",
+   "dependsOn": [
+    "contractility",
+    "end-systolic-volume"
+   ]
+  },
+  {
+   "id": "edpvr",
+   "term": "end-diastolic pressure-volume relationship",
+   "aliases": [
+    "EDPVR",
+    "end-diastolic pressure-volume curve"
+   ],
+   "taughtIn": "pressure-volume-loops",
+   "dependsOn": [
+    "preload",
+    "end-diastolic-volume"
    ]
   }
  ],
