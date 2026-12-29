@@ -1,0 +1,71 @@
+{
+ "topic": "comparing-variances",
+ "hook": "A pill with 200 mg on average sounds fine. But if one pill holds 120 mg and the next 280 mg, the average helps no one. Sometimes the spread is the question itself.",
+ "prereq": [
+  {
+   "q": "What is the variance of a sample?",
+   "options": [
+    "The sum of squares divided by n − 1",
+    "The sum of squares divided by the mean",
+    "The square root of the standard deviation"
+   ],
+   "correct": 0,
+   "why": "It is the square of the standard deviation.",
+   "review": "standard-deviation-variance"
+  },
+  {
+   "q": "Why does the Welch test exist?",
+   "options": [
+    "Two groups may differ in spread",
+    "Two groups may be paired",
+    "Two groups may have the same mean"
+   ],
+   "correct": 0,
+   "why": "It does not assume equal variances.",
+   "review": "welch-t"
+  }
+ ],
+ "figure": {
+  "figure": "variances-levene-distances",
+  "caption": "Both wards have the same median wait. Only the spread tells them apart."
+ },
+ "chain": [
+  {
+   "cause": "A sample variance is built from squared distances",
+   "effect": "it can never fall below 0, but it can be very large"
+  },
+  {
+   "cause": "So sample variances are skewed to the right",
+   "effect": "the normal curve and t do not fit them"
+  },
+  {
+   "cause": "The chi-square and F distributions have that skewed shape",
+   "effect": "they give critical values and intervals for variances"
+  },
+  {
+   "cause": "Both lean heavily on normal data",
+   "effect": "with other shapes, Levene's test is the safer choice"
+  }
+ ],
+ "ideas": [
+  "One variance: $\\chi^2 = \\frac{(n - 1)s^2}{\\sigma_0^2}$ with n − 1 degrees of freedom.",
+  "Two variances: $F = \\frac{s_1^2}{s_2^2}$ with $n_1 - 1$ and $n_2 - 1$ degrees of freedom. The null value is 1.",
+  "Levene's test compares the mean distance from the center of each group.",
+  "Not finding a difference in spread does not show that the spreads are equal."
+ ],
+ "misconception": {
+  "wrong": "With a large sample, tests of variances work for data of any shape.",
+  "right": "That is true for means, thanks to the central limit theorem. The chi-square test and the F-test for variances stay misleading for skewed data, however large the sample."
+ },
+ "check": [
+  "bst-comparing-variances-1",
+  "bst-comparing-variances-2",
+  "bst-comparing-variances-3",
+  "bst-comparing-variances-5",
+  "bst-comparing-variances-6",
+  "bst-comparing-variances-8",
+  "bst-comparing-variances-13",
+  "bst-comparing-variances-14"
+ ],
+ "summary": "Spread can be the question or a condition for another test. Use $\\chi^2 = \\frac{(n - 1)s^2}{\\sigma_0^2}$ for one variance and $F = \\frac{s_1^2}{s_2^2}$ for two, both for normal data. Levene's test is the safer choice when the shape is in doubt."
+}
