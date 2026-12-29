@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "length-tension-force-velocity-s1": {
+   "kind": "quantitative",
+   "title": "Pulling on a frog muscle fiber",
+   "text": "A single fiber was held at a fixed sarcomere length and stimulated to a tetanus. The corner points of the classic measurement are listed. Between 2.25 and 3.65 µm the force falls in a straight line.",
+   "source": "A. M. Gordon, A. F. Huxley and F. J. Julian, Journal of Physiology 184:170, 1966",
+   "table": {
+    "caption": "Active force at five lengths, rounded",
+    "cols": [
+     "Sarcomere length (µm)",
+     "Active force (% of maximum)"
+    ],
+    "rows": [
+     [
+      "1.27",
+      "0"
+     ],
+     [
+      "1.67",
+      "84"
+     ],
+     [
+      "2.00",
+      "100"
+     ],
+     [
+      "2.25",
+      "100"
+     ],
+     [
+      "3.65",
+      "0"
+     ]
+    ]
+   }
+  },
+  "length-tension-force-velocity-s2": {
+   "kind": "quantitative",
+   "title": "Rest and tetanus",
+   "text": "A whole muscle is set to five lengths. At each one the force is read at rest and then during a tetanus. Length is given in % of the length with the best active force.",
+   "invented": true,
+   "table": {
+    "caption": "Force at rest and in tetanus (invented data for practice)",
+    "cols": [
+     "Length (%)",
+     "Force at rest (N)",
+     "Force in tetanus (N)"
+    ],
+    "rows": [
+     [
+      "70",
+      "0",
+      "45"
+     ],
+     [
+      "85",
+      "0",
+      "85"
+     ],
+     [
+      "100",
+      "2",
+      "102"
+     ],
+     [
+      "120",
+      "18",
+      "93"
+     ],
+     [
+      "140",
+      "55",
+      "88"
+     ]
+    ]
+   }
+  },
+  "length-tension-force-velocity-s3": {
+   "kind": "quantitative",
+   "title": "Lifting loads",
+   "text": "A muscle that can hold at most 400 N lifts different loads. The speed of shortening is measured at the start of the movement.",
+   "invented": true,
+   "table": {
+    "caption": "Load, speed and power (invented data for practice)",
+    "cols": [
+     "Load (N)",
+     "Speed (m/s)",
+     "Power (W)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.20",
+      "0"
+     ],
+     [
+      "40",
+      "0.77",
+      "31"
+     ],
+     [
+      "120",
+      "0.38",
+      "?"
+     ],
+     [
+      "200",
+      "0.20",
+      "40"
+     ],
+     [
+      "320",
+      "0.057",
+      "18"
+     ],
+     [
+      "400",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-length-tension-force-velocity-1",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What active force do you expect at 2.95 µm, in % of the maximum?",
+   "stimulus": "length-tension-force-velocity-s1",
+   "why": {
+    "correct": "(3.65 − 2.95)/(3.65 − 2.25) = 0.70/1.40 = 0.50, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.65,
+          2.95
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          3.65,
+          2.25
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2.25,
+          2.95
+         ]
+        }
+       ]
+      },
+      "why": "The force does not fall in proportion to 1/length. Use the straight line down to zero at 3.65 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-2",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there no active force at 3.65 µm?",
+   "stimulus": "length-tension-force-velocity-s1",
+   "options": [
+    "Ca<sup>2+</sup> is no longer released",
+    "The thick filaments have been pulled apart",
+    "Thick and thin filaments no longer overlap",
+    "The thin filaments from both sides block one another"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The force follows the number of heads that can reach a thin filament.",
+    "options": [
+     "Release does not depend on this length. The fiber is stimulated as before.",
+     "They keep their length and stay whole.",
+     "Right: no head can reach actin.",
+     "That happens at short lengths."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-3",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between 2.00 and 2.25 µm the force stays flat, although the overlap grows. What explains this?",
+   "stimulus": "length-tension-force-velocity-s1",
+   "options": [
+    "Titin pushes the filaments apart",
+    "The middle of the thick filament has no heads",
+    "The heads get tired at short lengths",
+    "ATP runs short"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The flat top was strong evidence that each head pulls on its own.",
+    "options": [
+     "Titin is slack at these lengths.",
+     "Right: extra overlap in this bare zone adds no cross-bridges.",
+     "Each length is measured on its own.",
+     "ATP is plentiful in the fiber."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-4",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the active force at 120%, in newtons?",
+   "stimulus": "length-tension-force-velocity-s2",
+   "why": {
+    "correct": "Active = total − passive = 93 − 18 = 75 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      93,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 93,
+      "why": "That is the total. Subtract what the muscle pulls with at rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-5",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pulls with 55 N at 140% when the muscle is not stimulated?",
+   "stimulus": "length-tension-force-velocity-s2",
+   "options": [
+    "Cross-bridges that failed to let go",
+    "A slow tetanus from the spinal cord",
+    "The weight of the muscle",
+    "Titin and connective tissue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Passive force rises steeply once a muscle is long.",
+    "options": [
+     "A resting muscle has practically none attached.",
+     "The muscle is not stimulated.",
+     "The weight does not change with length.",
+     "Right: they are stretched like springs."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-6",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which of the five lengths do the springs of the muscle pull harder than its cross-bridges?",
+   "stimulus": "length-tension-force-velocity-s2",
+   "options": [
+    "70%",
+    "100%",
+    "120%",
+    "140%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the reading at rest with the difference between the two readings.",
+    "options": [
+     "The springs are slack there, and the reading at rest is 0 N.",
+     "2 N passive against 100 N active.",
+     "18 N passive against 75 N active.",
+     "Right: 55 N passive against 88 − 55 = 33 N active."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-7",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 140% the total force is 88 N, almost as much as at 100%. How has its make-up changed?",
+   "stimulus": "length-tension-force-velocity-s2",
+   "options": [
+    "Most of it is now passive",
+    "Most of it is now active",
+    "It is half active and half passive",
+    "It has the same make-up as before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A curve of total force can hide what the cross-bridges do. Measure at rest first.",
+    "options": [
+     "Right: 55 N is passive and 33 N active. At 100% nearly all of it was active.",
+     "The active part is 88 − 55 = 33 N.",
+     "55 N against 33 N is not half and half.",
+     "At 100% the passive part was 2 N of 102 N."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-8",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the power at 120 N, in watts?",
+   "stimulus": "length-tension-force-velocity-s3",
+   "why": {
+    "correct": "Power = force × speed = 120 × 0.38 = 46 W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120,
+      0.38
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        120,
+        0.38
+       ]
+      },
+      "why": "Power is force times speed. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-9",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which load is the power highest, as a fraction of the largest force?",
+   "stimulus": "length-tension-force-velocity-s3",
+   "options": [
+    "At no load, where the speed is highest",
+    "At about 0.3 of the largest force",
+    "At 0.8 of the largest force",
+    "At the largest force"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gears on a bicycle keep your legs near this best load.",
+    "options": [
+     "Without a load the force is zero, and so is the power.",
+     "Right: 120 N of 400 N gives 46 W, more than the other rows.",
+     "320 N gives just 18 W.",
+     "There the speed is zero, and so is the power."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-10",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The points follow the equation speed = 1.20 × (1 − <i>f</i>)/(1 + 4<i>f</i>), where <i>f</i> is the load divided by 400 N. What is the speed at 100 N, in m/s?",
+   "stimulus": "length-tension-force-velocity-s3",
+   "why": {
+    "correct": "<i>f</i> = 100/400 = 0.25. Speed = 1.20 × 0.75/2.0 = 0.45 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.2,
+      {
+       "fn": "div",
+       "args": [
+        0.75,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        0.75
+       ]
+      },
+      "why": "You used the top of the fraction. Divide by 1 + 4 × 0.25 = 2.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-11",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens when a load of 440 N is hung on the muscle while it is fully active?",
+   "stimulus": "length-tension-force-velocity-s3",
+   "options": [
+    "The muscle shortens, but very slowly",
+    "The muscle stays at its length",
+    "The muscle gets longer while it pulls",
+    "The muscle stops pulling"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An active muscle can resist more than it can lift.",
+    "options": [
+     "At 400 N the speed is already zero.",
+     "That is the case at exactly 400 N.",
+     "Right: the load is larger than its isometric force. This is an eccentric contraction.",
+     "The cross-bridges keep working and hold on hard."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-12",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the force-velocity relationship say?",
+   "options": [
+    "A longer muscle shortens faster",
+    "A muscle that is stimulated more often gets faster",
+    "The heavier the load, the faster the muscle has to shorten",
+    "The heavier the load, the more slowly a muscle shortens"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can throw a ball fast and push a car slowly, not the other way round.",
+    "options": [
+     "That is true, but it concerns sarcomeres in a row.",
+     "That concerns summation.",
+     "It is the reverse.",
+     "Right: at the largest load the speed is zero."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-13",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The biceps pulls on the forearm 4.0 cm from the elbow joint. A bag of 50 N hangs in the hand, 32 cm from the joint. The forearm is level, and its own weight is ignored. Write the setup for the force of the biceps. Then give the number in newtons.",
+   "why": {
+    "correct": "Both sides turn equally strongly: force × 4.0 cm = 50 N × 32 cm. The force is 400 N, 8 times the weight of the bag."
+   },
+   "setup": {
+    "answer": "50 * 32 / 4.0",
+    "mistakes": [
+     {
+      "expr": "50 * 4.0 / 32",
+      "why": "The muscle is closer to the joint than the bag, so it has to pull harder than the bag."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         50,
+         32
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-14",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the body gain from this poor lever?",
+   "options": [
+    "The hand moves farther and faster than the muscle shortens",
+    "The muscle needs less ATP",
+    "The joint carries less force",
+    "The muscle can work at its longest length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Levers trade force for distance and speed.",
+    "options": [
+     "Right: 1 cm of shortening moves the hand by 8 cm, in the same time.",
+     "It has to pull harder, and that costs more.",
+     "A strong pull of the muscle presses the joint together more.",
+     "The lever does not decide the length."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-15",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You walk down a long staircase, and your thighs are sore two days later. Which statements belong to the explanation? Select all that apply.",
+   "options": [
+    "The soreness is caused by lactate that stays in the muscle",
+    "Going down, the thigh muscles are active while they are stretched",
+    "Such contractions put a high force on few cross-bridges and tear fine structures",
+    "Going down costs more ATP than going up"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Eccentric work is cheap in energy and hard on the fibers that are not used to it.",
+    "options": [
+     "Lactate is gone within an hour or so.",
+     "Right: they brake the fall of the body.",
+     "Right: repair and inflammation follow, and they are felt after a day or two.",
+     "It costs less. That is why it feels easy at first."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-16",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A muscle works inside the body, attached to bones. Which statement is right? Select all that apply.",
+   "options": [
+    "It is normally stretched to twice its best length",
+    "It gives the same force at each angle of the joint",
+    "Its passive force is large in the middle of its range",
+    "Its sarcomeres stay in the range with a good overlap for most movements"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "That is why gripping is weak when your wrist is bent all the way forward: the finger muscles are then too short.",
+    "options": [
+     "The skeleton keeps most muscles near their best length.",
+     "Both its length and its lever arm change with the angle.",
+     "It matters mostly near the end of the range, when the muscle is long.",
+     "Right: the bones limit how far it can be stretched or shortened."
+    ]
+   }
+  },
+  {
+   "id": "hph-length-tension-force-velocity-17",
+   "unit": "muscle-physiology",
+   "topic": "length-tension-force-velocity",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a muscle that starts from a very short length.",
+   "why": {
+    "correct": "Both too short and too long are weak, for different reasons."
+   },
+   "specific": {
+    "frame": "The thin filaments from both ends ___. So fewer cross-bridges pull well, and the active force is ___. The passive force is ___.",
+    "slots": {
+     "a": {
+      "label": "Filaments",
+      "options": [
+       "get in each other’s way",
+       "no longer reach the thick ones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens when the muscle is stretched too far."
+      }
+     },
+     "b": {
+      "label": "Active force",
+      "options": [
+       "low",
+       "at its highest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The best length lies in the middle."
+      }
+     },
+     "c": {
+      "label": "Passive force",
+      "options": [
+       "about zero",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The springs are slack at a short length."
+      }
+     }
+    },
+    "model": "The thin filaments from both ends get in each other’s way. So fewer cross-bridges pull well, and the active force is low. The passive force is about zero."
+   }
+  }
+ ]
+}
