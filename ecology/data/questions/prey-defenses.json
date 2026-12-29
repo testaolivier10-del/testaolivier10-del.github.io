@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "prey-defenses-s1": {
+   "kind": "quantitative",
+   "title": "Clay caterpillars",
+   "text": "A class makes 400 caterpillars of soft clay, half green and half brown. They pin 100 of each color to green leaves and 100 of each to brown bark. After three days they count the caterpillars with peck marks from birds.",
+   "invented": true,
+   "table": {
+    "caption": "Peck marks (invented data for practice)",
+    "cols": [
+     "Background",
+     "Green pecked (of 100)",
+     "Brown pecked (of 100)"
+    ],
+    "rows": [
+     [
+      "Green leaves",
+      "12",
+      "36"
+     ],
+     [
+      "Brown bark",
+      "40",
+      "10"
+     ]
+    ]
+   }
+  },
+  "prey-defenses-s2": {
+   "kind": "quantitative",
+   "title": "Three bad-tasting beetles",
+   "text": "In a valley live 40 young birds. Each one has to taste 3 beetles of a pattern before it leaves that pattern alone. Three species of beetles taste equally bad.",
+   "invented": true,
+   "table": {
+    "caption": "Beetles in the valley (invented data for practice)",
+    "cols": [
+     "Species",
+     "Number of beetles"
+    ],
+    "rows": [
+     [
+      "A",
+      "2,000"
+     ],
+     [
+      "B",
+      "600"
+     ],
+     [
+      "C",
+      "150"
+     ]
+    ]
+   }
+  },
+  "prey-defenses-s3": {
+   "kind": "quantitative",
+   "title": "To bite or not to bite",
+   "text": "A harmless hoverfly looks like a stinging wasp. A bird gains 10 J from a hoverfly. Attacking a wasp costs it 40 J. It cannot tell them apart.",
+   "invented": true,
+   "table": {
+    "caption": "Average gain or loss for the bird (invented data for practice)",
+    "cols": [
+     "Hoverflies among the look-alikes",
+     "Average result of an attack"
+    ],
+    "rows": [
+     [
+      "20%",
+      "−30 J"
+     ],
+     [
+      "50%",
+      "?"
+     ],
+     [
+      "80%",
+      "0 J"
+     ],
+     [
+      "90%",
+      "+5 J"
+     ]
+    ]
+   }
+  },
+  "prey-defenses-s4": {
+   "kind": "quantitative",
+   "title": "Helmets on demand",
+   "text": "Some water fleas grow a pointed helmet when the water smells of predators. A team tests a line with helmets and a line without in both kinds of water.",
+   "invented": true,
+   "table": {
+    "caption": "Survival and eggs (invented data for practice)",
+    "cols": [
+     "Water",
+     "Line",
+     "Share alive after a week",
+     "Eggs per survivor"
+    ],
+    "rows": [
+     [
+      "With predators",
+      "helmet",
+      "0.60",
+      "12"
+     ],
+     [
+      "With predators",
+      "no helmet",
+      "0.35",
+      "15"
+     ],
+     [
+      "No predators",
+      "helmet",
+      "0.80",
+      "12"
+     ],
+     [
+      "No predators",
+      "no helmet",
+      "0.80",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-prey-defenses-1",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On leaves, how many times as often are brown caterpillars attacked as green ones?",
+   "stimulus": "prey-defenses-s1",
+   "why": {
+    "correct": "$\\frac{36}{12} = 3$ times as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the difference. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-2",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On bark, what is the survival of green caterpillars divided by the survival of brown ones?",
+   "stimulus": "prey-defenses-s1",
+   "why": {
+    "correct": "Survivors: $100 - 40 = 60$ green and $100 - 10 = 90$ brown. $\\frac{60}{90} = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You compared the pecked ones. Use those that were not pecked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-3",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows show together?",
+   "stimulus": "prey-defenses-s1",
+   "options": [
+    "Birds prefer brown food to green food",
+    "Green is the safer color for a caterpillar",
+    "Safety comes from matching the background",
+    "Color makes no difference to a bird"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With one background, you could not have told color from match.",
+    "options": [
+     "On bark they took four times as many green ones.",
+     "On bark it is the more dangerous one.",
+     "Right: each color does well in one place and badly in the other.",
+     "The differences are three and four times."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-4",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is a good reason to use clay models and not living caterpillars?",
+   "stimulus": "prey-defenses-s1",
+   "options": [
+    "Models differ in color alone",
+    "Models show how many caterpillars birds eat in nature",
+    "Birds learn faster from clay than from real food",
+    "Clay models can evolve during the experiment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The price is realism. That is why such tests are often followed by studies of living animals.",
+    "options": [
+     "Right: living green and brown caterpillars may also behave differently.",
+     "Clay does not move or smell, so the rate may be quite different.",
+     "Clay is no food. Birds may soon lose interest.",
+     "Models have no offspring."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-5",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that each species has its own pattern. What percent of species C is lost while the birds learn?",
+   "stimulus": "prey-defenses-s2",
+   "why": {
+    "correct": "The birds take $40 \\times 3 = 120$ beetles of each pattern. For C that is $\\frac{120}{150} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        3
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the number lost. Divide by 150."
+     },
+     {
+      "value": 2,
+      "why": "You used 3 beetles in all. Each of the 40 birds has to learn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-6",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now all three species have the same pattern. Write the setup for the percent of beetles lost. Then give the number.",
+   "stimulus": "prey-defenses-s2",
+   "why": {
+    "correct": "The birds still take 120 in all, now from $2{,}000 + 600 + 150 = 2{,}750$ beetles: $\\frac{120}{2750} = 4.4\\%$."
+   },
+   "setup": {
+    "answer": "100 * 40 * 3 / (2000 + 600 + 150)",
+    "mistakes": [
+     {
+      "expr": "100 * 40 * 3 * 3 / (2000 + 600 + 150)",
+      "why": "There is one pattern to learn, not three."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       120,
+       2750
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "eco-prey-defenses-7",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which species gains most from sharing a pattern?",
+   "stimulus": "prey-defenses-s2",
+   "options": [
+    "A, since it has the most members to protect",
+    "B, since it lies between the other two",
+    "They gain the same, since the loss is 4.4% for each",
+    "C, since it was the rarest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So the rarest species is under the strongest selection to look like the common one.",
+    "options": [
+     "A drops from 6% to 4.4%, a small gain.",
+     "B drops from 20% to 4.4%, less than C.",
+     "The loss is the same now. It was very different before.",
+     "Right: its loss falls from 80% to 4.4%."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-8",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this kind of likeness called?",
+   "stimulus": "prey-defenses-s2",
+   "options": [
+    "Batesian mimicry",
+    "Müllerian mimicry",
+    "Camouflage",
+    "Convergence by chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask one question: is each partner really harmful?",
+    "options": [
+     "There, one of the partners is harmless.",
+     "Right: all partners are harmful, and all gain.",
+     "These beetles are easy to see. That is the point.",
+     "Selection by the birds favors the likeness."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-9",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average result, in J, when 50% of the look-alikes are hoverflies?",
+   "stimulus": "prey-defenses-s3",
+   "why": {
+    "correct": "$0.50 \\times 10 + 0.50 \\times (-40) = 5 - 20 = -15$ J. The bird does better if it leaves them alone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        10
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        -40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": -30,
+      "why": "You added the two values. Take half of each."
+     },
+     {
+      "value": 25,
+      "why": "The wasp is a loss, so its 40 J count as negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-10",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the hoverflies if they become much more common than the wasps?",
+   "stimulus": "prey-defenses-s3",
+   "options": [
+    "They are safer, since there are more of them to share the risk",
+    "They start to sting",
+    "Their protection fails, since attacks begin to pay",
+    "The wasps gain, since the birds turn to the flies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A Batesian mimic does best when it is rare compared with its model.",
+    "options": [
+     "Dilution may help a little, but the birds now gain by attacking.",
+     "Looking like a wasp does not provide a sting.",
+     "Right: above 80% hoverflies, the average attack brings a gain.",
+     "Birds cannot tell them apart, so wasps are attacked more as well."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-11",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new kind of wasp is more painful, so an attack now costs 90 J. Up to which share of hoverflies does the pattern still protect?",
+   "stimulus": "prey-defenses-s3",
+   "options": [
+    "Up to 80%, as before",
+    "Up to 90%",
+    "Up to 50%",
+    "Up to 10%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The nastier the model, the more mimics it can cover.",
+    "options": [
+     "At 80% the average is now 0.80 × 10 − 0.20 × 90 = −10 J, so the limit is higher.",
+     "Right: 0.90 × 10 = 9 and 0.10 × 90 = 9, so gain and loss cancel at this share.",
+     "A more painful model protects more mimics, not fewer.",
+     "That is the share of wasps at the limit, not of hoverflies."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-12",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "With predators, how many eggs does a water flea with a helmet leave on average, counted per animal at the start?",
+   "stimulus": "prey-defenses-s4",
+   "why": {
+    "correct": "$0.60 \\times 12 = 7.2$ eggs. Without a helmet it is $0.35 \\times 15 = 5.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "eggs",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is per survivor. Not all of them survive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-13",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it better to grow a helmet just when predators are near?",
+   "stimulus": "prey-defenses-s4",
+   "options": [
+    "A helmet costs eggs, so it pays only if it saves lives",
+    "A helmet is of no use when predators are near",
+    "Water fleas want to look like adults of another species",
+    "The smell of predators feeds the growth of the helmet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inducible defenses are favored where danger comes and goes, there is a reliable signal and the defense has a cost.",
+    "options": [
+     "Right: without predators, helmets give 9.6 eggs and no helmets give 12.",
+     "With predators it raises survival from 0.35 to 0.60.",
+     "No plan or wish is needed, and nothing here is about looks.",
+     "The smell is a signal. It is not food."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-14",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A water flea that cannot switch lives in a lake where a share <i>x</i> of the weeks has predators. For which <i>x</i> do both lines leave the same number of eggs?",
+   "stimulus": "prey-defenses-s4",
+   "why": {
+    "correct": "Helmet: $12(0.60x + 0.80(1 - x)) = 9.6 - 2.4x$. No helmet: $15(0.35x + 0.80(1 - x)) = 12 - 6.75x$. They are equal at $4.35x = 2.4$, so $x = 0.55$. With more danger than that, always wearing a helmet wins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.4,
+      4.35
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Half and half gives 8.4 against 8.6. The point is a little higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-15",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many tiger moths have bright hindwings and taste bad. A naive bird attacks one and spits it out. Complete the statement.",
+   "why": {
+    "correct": "A warning is a deal: a clear signal with a real cost behind it."
+   },
+   "specific": {
+    "frame": "The color is ___. It works because the bird ___, and it would fail if ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of signal",
+      "options": [
+       "warning coloration",
+       "camouflage",
+       "Batesian mimicry"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A bright wing is easy to find.",
+       "2": "These moths taste bad themselves."
+      }
+     },
+     "b": {
+      "label": "Why it works",
+      "options": [
+       "remembers the pattern",
+       "does not see the moth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It saw and attacked the moth."
+      }
+     },
+     "c": {
+      "label": "Would fail if",
+      "options": [
+       "most moths with this pattern tasted good",
+       "the birds could see in color"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Seeing color is what lets them learn the pattern."
+      }
+     }
+    },
+    "model": "The color is warning coloration. It works because the bird remembers the pattern, and it would fail if most moths with this pattern tasted good."
+   }
+  },
+  {
+   "id": "eco-prey-defenses-16",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are examples of camouflage? Select all that apply.",
+   "options": [
+    "A yellow and black salamander with poison in its skin",
+    "A moth with the pattern of bark that rests on trunks",
+    "A harmless snake with the rings of a venomous one",
+    "A porcupine that raises its quills"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Hidden and mistaken are two different things.",
+    "options": [
+     "Those colors are easy to see and warn of poison.",
+     "Right: it is hard to find against its background.",
+     "It is seen, and taken for something dangerous. That is mimicry.",
+     "That is a weapon and a threat. It is not hidden."
+    ]
+   }
+  },
+  {
+   "id": "eco-prey-defenses-17",
+   "unit": "predation-herbivory",
+   "topic": "prey-defenses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Durrell Kapan (2001) moved butterflies of a bad-tasting species in Ecuador between places where different warning patterns were common. Butterflies whose pattern did not match the local one survived less well. Why?",
+   "options": [
+    "They tasted better than the local butterflies",
+    "They could not find food in a new place",
+    "They were easier to see than the local ones",
+    "Local birds had not learned their pattern"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A rare pattern pays the full price of teaching. That keeps the patterns of an area alike.",
+    "options": [
+     "They belong to the same bad-tasting species.",
+     "Butterflies with the matching pattern were moved as well, and did better.",
+     "Warning patterns are all easy to see.",
+     "Right: a warning protects just where predators know it."
+    ]
+   }
+  }
+ ]
+}

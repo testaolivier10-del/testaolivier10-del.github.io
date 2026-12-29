@@ -5693,6 +5693,71 @@
    ]
   },
   {
+   "id": "herbivory",
+   "term": "herbivory",
+   "aliases": [],
+   "taughtIn": "herbivory-plant-defenses",
+   "dependsOn": []
+  },
+  {
+   "id": "secondary-compound",
+   "term": "secondary compound",
+   "aliases": [
+    "secondary metabolite",
+    "plant toxin"
+   ],
+   "taughtIn": "herbivory-plant-defenses",
+   "dependsOn": [
+    "herbivory"
+   ]
+  },
+  {
+   "id": "constitutive-defense",
+   "term": "constitutive defense",
+   "aliases": [],
+   "taughtIn": "herbivory-plant-defenses",
+   "dependsOn": [
+    "herbivory",
+    "inducible-defense"
+   ]
+  },
+  {
+   "id": "plant-tolerance",
+   "term": "tolerance of herbivory",
+   "aliases": [
+    "compensatory growth",
+    "overcompensation"
+   ],
+   "taughtIn": "herbivory-plant-defenses",
+   "dependsOn": [
+    "herbivory"
+   ]
+  },
+  {
+   "id": "mast-seeding",
+   "term": "mast seeding",
+   "aliases": [
+    "masting",
+    "mast year"
+   ],
+   "taughtIn": "herbivory-plant-defenses",
+   "dependsOn": [
+    "predator-satiation"
+   ]
+  },
+  {
+   "id": "resource-availability-hypothesis",
+   "term": "resource availability hypothesis",
+   "aliases": [
+    "growth-defense trade-off"
+   ],
+   "taughtIn": "herbivory-plant-defenses",
+   "dependsOn": [
+    "herbivory",
+    "allocation-principle"
+   ]
+  },
+  {
    "id": "species-composition",
    "term": "species composition",
    "aliases": [],
@@ -5774,6 +5839,74 @@
    "dependsOn": [
     "open-community",
     "transect"
+   ]
+  },
+  {
+   "id": "species-richness",
+   "term": "species richness",
+   "aliases": [
+    "richness"
+   ],
+   "taughtIn": "species-richness-rarefaction",
+   "dependsOn": [
+    "species-composition"
+   ]
+  },
+  {
+   "id": "species-accumulation-curve",
+   "term": "species accumulation curve",
+   "aliases": [
+    "accumulation curve"
+   ],
+   "taughtIn": "species-richness-rarefaction",
+   "dependsOn": [
+    "species-richness",
+    "quadrat"
+   ]
+  },
+  {
+   "id": "rarefaction",
+   "term": "rarefaction",
+   "aliases": [
+    "rarefied",
+    "rarefy",
+    "rarefaction curve"
+   ],
+   "taughtIn": "species-richness-rarefaction",
+   "dependsOn": [
+    "species-richness",
+    "species-accumulation-curve"
+   ]
+  },
+  {
+   "id": "singleton-species",
+   "term": "singleton",
+   "aliases": [
+    "singletons"
+   ],
+   "taughtIn": "species-richness-rarefaction",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "chao1-estimator",
+   "term": "Chao1",
+   "aliases": [
+    "Chao1 estimator"
+   ],
+   "taughtIn": "species-richness-rarefaction",
+   "dependsOn": [
+    "singleton-species"
+   ]
+  },
+  {
+   "id": "species-density",
+   "term": "species density",
+   "aliases": [],
+   "taughtIn": "species-richness-rarefaction",
+   "dependsOn": [
+    "species-richness"
    ]
   }
  ],
