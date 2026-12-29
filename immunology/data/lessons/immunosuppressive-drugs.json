@@ -1,0 +1,72 @@
+{
+ "topic": "immunosuppressive-drugs",
+ "hook": "A soil sample from Norway, taken home by a biologist on vacation in 1969, held a fungus. A drug company tested it against bacteria, and it was no use. It had an odd side effect: T cells stopped working while the marrow stayed healthy. Within fifteen years this substance, cyclosporine, had turned heart and liver transplants from experiments into treatment.",
+ "prereq": [
+  {
+   "q": "What does calcineurin do in an activated T cell?",
+   "options": [
+    "It removes phosphate from NFAT",
+    "It adds phosphate to STAT proteins",
+    "It cuts DNA between gene segments"
+   ],
+   "correct": 0,
+   "why": "NFAT can then enter the nucleus and switch on the IL-2 gene.",
+   "review": "t-cell-receptor-signaling"
+  },
+  {
+   "q": "What makes a T cell with the high-affinity IL-2 receptor divide?",
+   "options": [
+    "IL-2, partly through mTOR",
+    "CTLA-4",
+    "The invariant chain"
+   ],
+   "correct": 0,
+   "why": "IL-2 is the third signal on the way to division.",
+   "review": "il2-clonal-expansion"
+  }
+ ],
+ "figure": {
+  "figure": "immunosuppressive-drugs-map",
+  "caption": "Trace the signal and stop at each red bar."
+ },
+ "chain": [
+  {
+   "cause": "Donor MHC binds the T cell receptor",
+   "effect": "calcineurin frees NFAT, unless tacrolimus blocks it"
+  },
+  {
+   "cause": "CD80 and CD86 give the second signal",
+   "effect": "CD28 supports IL-2, unless belatacept is in the way"
+  },
+  {
+   "cause": "IL-2 binds its receptor",
+   "effect": "mTOR starts the cell cycle, unless sirolimus blocks it"
+  },
+  {
+   "cause": "The cell copies its DNA",
+   "effect": "a clone arises, unless mycophenolate takes away the building blocks"
+  }
+ ],
+ "ideas": [
+  "<b>Tacrolimus, cyclosporine:</b> calcineurin, so no IL-2.",
+  "<b>Sirolimus:</b> mTOR, so no answer to IL-2.",
+  "<b>Mycophenolate, azathioprine:</b> no building blocks for DNA.",
+  "<b>Prednisone:</b> many genes in many cells.",
+  "The drugs cannot tell a graft from a virus. Infections and cancers are the price."
+ ],
+ "misconception": {
+  "wrong": "Drugs against rejection act on the T cells that attack the graft and leave the others alone.",
+  "right": "They hold back all T cells that use the blocked step. This is why infections and some cancers are more common."
+ },
+ "check": [
+  "imm-immunosuppressive-drugs-1",
+  "imm-immunosuppressive-drugs-2",
+  "imm-immunosuppressive-drugs-3",
+  "imm-immunosuppressive-drugs-6",
+  "imm-immunosuppressive-drugs-8",
+  "imm-immunosuppressive-drugs-10",
+  "imm-immunosuppressive-drugs-13",
+  "imm-immunosuppressive-drugs-15"
+ ],
+ "summary": "Immunosuppressive drugs stop T cells at different steps: calcineurin, CD28, the IL-2 receptor, mTOR and the making of DNA. Glucocorticoids act on many genes at once, and depleting antibodies remove T cells. Strong induction is followed by a combination for years. Too little leads to rejection, and too much to infection, cancer and organ damage. The goal for the future is tolerance: a graft that is accepted without drugs."
+}

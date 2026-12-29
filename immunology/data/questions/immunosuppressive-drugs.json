@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "immunosuppressive-drugs-s1": {
+   "kind": "quantitative",
+   "title": "Where is the brake?",
+   "text": "Human T cells are activated through their receptor and CD28. Each dish holds one drug. Two days later the lab looks at NFAT, IL-2 and division. In a second round it adds something to try to undo the effect of the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Three drugs that stop T cells (invented data for practice)",
+    "cols": [
+     "Dish",
+     "NFAT in the nucleus",
+     "IL-2 released (% of control)",
+     "Cells divide?",
+     "Divide after IL-2 is added?",
+     "Divide after guanosine is added?"
+    ],
+    "rows": [
+     [
+      "no drug",
+      "yes",
+      "100",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "drug 1",
+      "no",
+      "6",
+      "hardly",
+      "yes",
+      "hardly"
+     ],
+     [
+      "drug 2",
+      "yes",
+      "92",
+      "hardly",
+      "hardly",
+      "hardly"
+     ],
+     [
+      "drug 3",
+      "yes",
+      "97",
+      "hardly",
+      "hardly",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "immunosuppressive-drugs-s2": {
+   "kind": "quantitative",
+   "title": "How much is enough?",
+   "text": "A center looks back at 800 people with a new kidney. It groups them by their lowest tacrolimus level of the day, measured just before the next dose (trough level).",
+   "invented": true,
+   "table": {
+    "caption": "Drug level and outcome (invented data for practice)",
+    "cols": [
+     "Trough level (ng/mL)",
+     "Acute rejection in year 1 (%)",
+     "Kidney damage by the drug (%)",
+     "Serious infection (%)"
+    ],
+    "rows": [
+     [
+      "below 4",
+      "22",
+      "4",
+      "9"
+     ],
+     [
+      "4 to 7",
+      "11",
+      "6",
+      "11"
+     ],
+     [
+      "8 to 10",
+      "6",
+      "9",
+      "13"
+     ],
+     [
+      "above 12",
+      "5",
+      "27",
+      "29"
+     ]
+    ]
+   }
+  },
+  "immunosuppressive-drugs-s3": {
+   "kind": "quantitative",
+   "title": "What people really get",
+   "text": "A national report covers 27,660 adults who got a kidney in one year.",
+   "source": "OPTN/SRTR 2024 Annual Data Report: Kidney",
+   "table": {
+    "caption": "Treatment of adults with a new kidney, United States, 2024",
+    "cols": [
+     "Treatment",
+     "Share (%)"
+    ],
+    "rows": [
+     [
+      "any induction treatment",
+      "94.3"
+     ],
+     [
+      "at the start: tacrolimus, mycophenolate and steroids",
+      "70.4"
+     ],
+     [
+      "at the start: tacrolimus and mycophenolate without steroids",
+      "23.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-immunosuppressive-drugs-1",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does tacrolimus block in a T cell?",
+   "options": [
+    "Calcineurin",
+    "The IL-2 receptor",
+    "mTOR",
+    "CD28"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tacrolimus and cyclosporine bind different helper proteins but hit the same enzyme.",
+    "options": [
+     "Right: NFAT then stays in the cytoplasm, and the gene for IL-2 is not switched on.",
+     "The antibody basiliximab blocks CD25, a chain of this receptor.",
+     "Sirolimus blocks this one.",
+     "CTLA4-Ig keeps CD28 from getting its signal, by covering CD80 and CD86."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-2",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug acts like tacrolimus?",
+   "stimulus": "immunosuppressive-drugs-s1",
+   "options": [
+    "Drug 1",
+    "Drug 3",
+    "Drugs 1, 2 and 3 alike",
+    "Drug 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Added IL-2 works because the receptor and the steps behind it are intact.",
+    "options": [
+     "Right: NFAT stays outside the nucleus, IL-2 is missing, and added IL-2 brings back division.",
+     "Signals and IL-2 are normal here. A building block of DNA is missing.",
+     "They all stop division, but the other columns differ.",
+     "NFAT and IL-2 are normal here. The cells do not respond to IL-2."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-3",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drug 2 leaves IL-2 normal, and adding more IL-2 does not help. Where does it act?",
+   "stimulus": "immunosuppressive-drugs-s1",
+   "options": [
+    "At the T cell receptor, before calcium rises",
+    "At CD80 on the dendritic cell",
+    "Behind the IL-2 receptor, as on mTOR",
+    "At the gene for IL-2 in the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The step before works and the step after fails. The brake lies in between.",
+    "options": [
+     "Then NFAT would not reach the nucleus.",
+     "Without CD28 signals IL-2 would be low.",
+     "Right: the cell makes the signal and does not carry it out. This is what sirolimus does.",
+     "Then little IL-2 would be released."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-4",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Guanosine undoes the effect of drug 3. Which drug fits, and why does it hit lymphocytes harder than most cells?",
+   "stimulus": "immunosuppressive-drugs-s1",
+   "options": [
+    "Tacrolimus: lymphocytes have more calcineurin than other cells",
+    "Mycophenolate: lymphocytes depend on making guanine themselves",
+    "Basiliximab: lymphocytes use guanosine as a growth signal",
+    "Prednisone: lymphocytes alone have a receptor for this drug"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mycophenolate blocks the enzyme IMPDH, which makes guanine nucleotides.",
+    "options": [
+     "NFAT is in the nucleus, so calcineurin works in this dish.",
+     "Right: most other cells can also reuse old guanine from their surroundings.",
+     "Guanosine is a building block. Basiliximab blocks CD25.",
+     "Nearly all cells have this receptor, and guanosine would not undo it."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-5",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do patients usually get drugs with different targets at lower doses instead of one drug at a high dose?",
+   "stimulus": "immunosuppressive-drugs-s1",
+   "options": [
+    "T cells become resistant to drugs by mutation within days",
+    "The effects add up, while the side effects differ",
+    "One drug makes the other pass through the body unused",
+    "Two drugs are cheaper than one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "HIV treatment also combines drugs, but for another reason: resistance.",
+    "options": [
+     "This happens in viruses and bacteria. T cells hardly do it.",
+     "Right: each drug can be kept below the dose at which it does much harm.",
+     "That would be a harm, not a benefit.",
+     "Cost is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-6",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which level gives the best balance in this group of patients?",
+   "stimulus": "immunosuppressive-drugs-s2",
+   "options": [
+    "4 to 7",
+    "Above 12",
+    "8 to 10",
+    "Below 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The range between too little and too much is the therapeutic window. Some centers would accept 4 to 7 later on, when the risk of rejection is lower.",
+    "options": [
+     "Rejection is almost twice as common as at 8 to 10, while the harm is only a little lower.",
+     "Rejection falls by one more point, but damage and infections double or triple.",
+     "Right: rejection is nearly as low as at the highest level, with far less damage and infection.",
+     "Damage is lowest, but more than one in five people has a rejection."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-7",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose 200 people had a level below 4 and 200 had 8 to 10. How many more rejections were there in the first group?",
+   "stimulus": "immunosuppressive-drugs-s2",
+   "why": {
+    "correct": "$200 \\times 0.22 = 44$ and $200 \\times 0.06 = 12$. The difference is 32."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "sub",
+       "args": [
+        0.22,
+        0.06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the difference in percentage points. Take it of 200 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-8",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman with a trough level of 9.0 ng/mL runs out of tacrolimus. In her body the half-life is 18 hours. What is her level 36 hours after that measurement?",
+   "stimulus": "immunosuppressive-drugs-s2",
+   "why": {
+    "correct": "36 hours are two half-lives: $9.0 \\rightarrow 4.5 \\rightarrow 2.25$ ng/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      9.0,
+      36,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "ng/mL",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That is after one half-life. 36 hours are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-9",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two answers together say about missed doses?",
+   "stimulus": "immunosuppressive-drugs-s2",
+   "options": [
+    "The graft is accepted after a year, so doses can be left out",
+    "The drug stays in the body for weeks, so a gap does not matter",
+    "Two missed days can leave the graft hardly protected",
+    "A missed dose is best made up with a triple dose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Missed doses are among the main causes of late rejection, above all in teenagers and young adults.",
+    "options": [
+     "Memory T cells and new antibodies can attack after many years.",
+     "Its half-life is less than a day.",
+     "Right: the level falls below 4 within two days, into the group with most rejections.",
+     "That could push the level above 12, where harm is common."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-10",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of these adults started with tacrolimus and mycophenolate, with or without steroids?",
+   "stimulus": "immunosuppressive-drugs-s3",
+   "why": {
+    "correct": "70.4% + 23.0% = 93.4%. $27{,}660 \\times 0.934 = 25{,}800$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      27660,
+      {
+       "fn": "add",
+       "args": [
+        0.704,
+        0.23
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        27660,
+        0.704
+       ]
+      },
+      "why": "Add the group without steroids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-11",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do nearly all get a strong treatment in the first days and a milder one later?",
+   "stimulus": "immunosuppressive-drugs-s3",
+   "options": [
+    "The immune system of the patient is replaced within a few weeks",
+    "The kidney carries foreign HLA during the first weeks and then loses it",
+    "The drugs lose their effect if they are given in small doses early on",
+    "Donor dendritic cells and tissue damage peak at the start"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "First induction, then maintenance.",
+    "options": [
+     "It is held back, not replaced.",
+     "It carries the HLA of the donor for as long as it lives.",
+     "Small doses are too weak at the start. They do not lose their effect later.",
+     "Right: the direct route is strongest then, and danger signals are high."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-12",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "Most induction uses rabbit antibodies against human T cells. A smaller share uses basiliximab, which blocks CD25. What is the main difference?",
+   "stimulus": "immunosuppressive-drugs-s3",
+   "options": [
+    "The first acts on the kidney, the second on the blood",
+    "One removes T cells, the other blocks a receptor",
+    "The first is a small molecule, the second is an antibody",
+    "The first blocks one receptor, the second removes B cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Stronger treatment means fewer early rejections and more infections. The choice depends on the risk.",
+    "options": [
+     "Both act on T cells.",
+     "Right: antithymocyte globulin contains many antibodies and depletes T cells for months. Basiliximab holds back those that need IL-2.",
+     "Both are antibodies.",
+     "It is a mixture of antibodies against many molecules of T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-13",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which problems are more common in people who take these drugs for many years? Select all that apply.",
+   "options": [
+    "Hay fever",
+    "Skin cancer",
+    "Autoimmune attack on the thyroid",
+    "Old herpesviruses that wake up"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Weaker T cells mean more viruses and more tumors, some of them caused by viruses.",
+    "options": [
+     "It is not increased by drugs that hold back immunity.",
+     "T cells normally remove many early tumor cells, and sunlight adds to the risk.",
+     "These drugs tend to lower autoimmune attack.",
+     "T cells hold them in check."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-14",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Belatacept is a form of CTLA4-Ig. In trials there were more rejections in the first year than with cyclosporine, but the kidneys worked better years later. Which explanation fits?",
+   "options": [
+    "Memory T cells need less CD28, and the drug spares the kidney",
+    "Rejection in the first year makes a kidney stronger",
+    "Belatacept removes the T cells, and this helps the kidney to grow",
+    "Belatacept blocks calcineurin more strongly than cyclosporine does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A drug can lose on one measure and win on another. Look at both the early and the late result.",
+    "options": [
+     "Right: cells that do not need CD28 can break through early. Cyclosporine harms kidney tissue over the years.",
+     "Rejection does harm. The better function came in spite of it.",
+     "It blocks a signal. It does not remove T cells.",
+     "It acts outside the cell, on CD80 and CD86."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-15",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the action of prednisone.",
+   "why": {
+    "correct": "It acts on many kinds of cell at once. This makes it strong, and it explains the long list of side effects."
+   },
+   "specific": {
+    "frame": "Prednisone passes through the membrane and binds a receptor in the ___. The pair enters the nucleus and lowers the reading of genes that ___ switches on, so there is ___ of cytokines such as TNF and IL-1.",
+    "slots": {
+     "a": {
+      "label": "Place",
+      "options": [
+       "cytoplasm",
+       "cell membrane",
+       "lysosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The receptor for glucocorticoids that matters here is inside the cell.",
+       "2": "Lysosomes digest. They do not hold this receptor."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "NF-κB",
+       "RAG",
+       "C3 convertase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "RAG cuts receptor genes in young lymphocytes.",
+       "2": "That is an enzyme of complement."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "less",
+       "more",
+       "an unchanged amount"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The drug lowers inflammation.",
+       "2": "The drug has a strong effect on these genes."
+      }
+     }
+    },
+    "model": "The receptor is in the cytoplasm. The drug holds back genes that NF-κB switches on, so there is less of cytokines such as TNF."
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-16",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In people who took one of these drug combinations for 10 years, 72 of 900 had a skin cancer. In a group of 900 people of the same age without a transplant there were 6. How many times higher was the rate?",
+   "why": {
+    "correct": "$\\frac{72/900}{6/900} = \\frac{0.080}{0.0067} = 12$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        72,
+        900
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6,
+        900
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 66,
+      "why": "That is the difference in the number of people. Divide the two rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunosuppressive-drugs-17",
+   "unit": "transplant-immunology",
+   "topic": "immunosuppressive-drugs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug is matched to the right target? Select all that apply.",
+   "options": [
+    "Cyclosporine and CD25",
+    "Mycophenolate and NF-κB",
+    "Sirolimus and mTOR",
+    "Antithymocyte globulin and complement C5"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Signal 1: calcineurin. Signal 2: CD28. Signal 3: IL-2 and mTOR. Then DNA.",
+    "options": [
+     "Cyclosporine blocks calcineurin. Basiliximab binds CD25.",
+     "Mycophenolate stops the making of guanine nucleotides.",
+     "The cell hears IL-2 but does not start to divide.",
+     "It binds molecules on T cells. Eculizumab binds C5."
+    ]
+   }
+  }
+ ]
+}
