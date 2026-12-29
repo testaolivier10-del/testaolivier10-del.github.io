@@ -1,0 +1,70 @@
+{
+ "topic": "type-i-type-ii",
+ "hook": "A smoke alarm can go wrong in two ways. It can shriek at burnt toast, or it can stay silent during a fire. Make it less jumpy, and it will miss more fires. Statistical tests have the same problem.",
+ "prereq": [
+  {
+   "q": "A test at α = 0.05 gives p = 0.03. What is the decision?",
+   "options": [
+    "Reject the null hypothesis",
+    "Fail to reject the null hypothesis"
+   ],
+   "correct": 0,
+   "why": "0.03 is at or below 0.05.",
+   "review": "significance-critical-values"
+  },
+  {
+   "q": "What is a false positive in a screening test?",
+   "options": [
+    "A healthy person who tests positive",
+    "A sick person who tests negative",
+    "A sick person who tests positive"
+   ],
+   "correct": 0,
+   "why": "The test says yes, and the truth is no.",
+   "review": "sensitivity-specificity"
+  }
+ ],
+ "figure": {
+  "figure": "type-i-type-ii-dots",
+  "caption": "Each dot is one study. Nobody can see from the outside which column of dots a study belongs to."
+ },
+ "chain": [
+  {
+   "cause": "Samples vary by chance",
+   "effect": "now and then a sample points the wrong way"
+  },
+  {
+   "cause": "No effect is there, but the sample looks unusual",
+   "effect": "the test rejects: a Type I error"
+  },
+  {
+   "cause": "An effect is there, but the sample looks ordinary",
+   "effect": "the test does not reject: a Type II error"
+  },
+  {
+   "cause": "You make the cutoff stricter",
+   "effect": "false alarms become rarer and misses more common"
+  }
+ ],
+ "ideas": [
+  "Type I: reject a true null hypothesis. Its rate is α, which you choose.",
+  "Type II: fail to reject a false null hypothesis. Its rate is β, which depends on the true effect and on the data.",
+  "For the same data, lowering α raises β. More data lowers β and leaves α alone.",
+  "After a decision, one kind of error is possible, not both."
+ ],
+ "misconception": {
+  "wrong": "With α = 0.05, 5% of significant results are wrong.",
+  "right": "With α = 0.05, 5% of tests of <b>true null hypotheses</b> give a significant result. That is a different group."
+ },
+ "check": [
+  "bst-type-i-type-ii-1",
+  "bst-type-i-type-ii-2",
+  "bst-type-i-type-ii-3",
+  "bst-type-i-type-ii-4",
+  "bst-type-i-type-ii-8",
+  "bst-type-i-type-ii-9",
+  "bst-type-i-type-ii-10",
+  "bst-type-i-type-ii-13"
+ ],
+ "summary": "A test can go wrong in two ways. A Type I error rejects a true null hypothesis, and a Type II error misses a real effect. You set the first rate by choosing α. The second, β, depends on α, the size of the effect, the scatter and the amount of data. Which mistake costs more depends on the study."
+}

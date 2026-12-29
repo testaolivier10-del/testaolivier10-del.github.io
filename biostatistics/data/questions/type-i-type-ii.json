@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "type-i-type-ii-s1": {
+   "kind": "quantitative",
+   "title": "A vaccine refrigerator",
+   "text": "A clinic keeps vaccines at a mean temperature of 5.0 °C. Each week a technician takes a set of readings and tests the null hypothesis \"the mean is 5.0 °C\" against \"the mean is above 5.0 °C\". If the test rejects, the whole stock is thrown away and the refrigerator is repaired.",
+   "invented": true,
+   "table": {
+    "caption": "The truth and the decision (invented data for practice)",
+    "cols": [
+     "",
+     "Mean is 5.0 °C",
+     "Mean is above 5.0 °C"
+    ],
+    "rows": [
+     [
+      "Test rejects",
+      "?",
+      "Correct decision"
+     ],
+     [
+      "Test does not reject",
+      "Correct decision",
+      "?"
+     ]
+    ]
+   }
+  },
+  "type-i-type-ii-s2": {
+   "kind": "quantitative",
+   "title": "Testing 500 plant extracts",
+   "text": "A lab tests 500 plant extracts, each once, for an effect on a fungus. Unknown to the lab, 460 of them do nothing and 40 really work. Each test uses α = 0.05. When an extract works, the test finds it with probability 0.75.",
+   "invented": true,
+   "table": {
+    "caption": "What is true for the 500 extracts (invented data for practice)",
+    "cols": [
+     "",
+     "Extract does nothing",
+     "Extract works"
+    ],
+    "rows": [
+     [
+      "Number of extracts",
+      "460",
+      "40"
+     ],
+     [
+      "Chance that the test rejects",
+      "0.05",
+      "0.75"
+     ]
+    ]
+   }
+  },
+  "type-i-type-ii-s3": {
+   "kind": "quantitative",
+   "title": "Where to put the cutoff",
+   "text": "Twenty mice each choose between two tubes, one of them lined with a new nesting material. The null hypothesis is that they choose at random (0.5). The team compares three cutoffs. Suppose that the true proportion is 0.8 if mice do like the material.",
+   "invented": true,
+   "table": {
+    "caption": "Three cutoffs for 20 mice (invented data for practice)",
+    "cols": [
+     "Reject if this many or more choose it",
+     "Chance of that if the true value is 0.5",
+     "Chance of that if the true value is 0.8"
+    ],
+    "rows": [
+     [
+      "14",
+      "0.058",
+      "0.913"
+     ],
+     [
+      "15",
+      "0.021",
+      "0.804"
+     ],
+     [
+      "16",
+      "0.006",
+      "0.630"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-type-i-type-ii-1",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a Type I error?",
+   "options": [
+    "Failing to reject a null hypothesis that is false",
+    "Making a mistake in the arithmetic of a test",
+    "Rejecting a null hypothesis that is true",
+    "Choosing a significance level that is too low"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Type I is a false alarm. It comes from an unlucky sample, not from careless work.",
+    "options": [
+     "That is a Type II error, a miss.",
+     "The arithmetic can be perfect and the error can still happen.",
+     "Right: the test announces an effect that is not there.",
+     "That is a choice in the design. A Type I error is a wrong decision about one null hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-2",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What would a Type I error be here?",
+   "stimulus": "type-i-type-ii-s1",
+   "options": [
+    "Good vaccine is thrown away although the mean is still 5.0 °C",
+    "Warm vaccine is kept and used for a week because the test did not reject",
+    "Warm vaccine is thrown away after the test has rejected",
+    "The technician writes down one of the readings wrongly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say what is true first, then what the test did, then what follows from it.",
+    "options": [
+     "Right: the null hypothesis is true, and the test rejects it.",
+     "That is a Type II error.",
+     "That is a correct decision.",
+     "A recording mistake is a different kind of problem."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-3",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What would a Type II error be here?",
+   "stimulus": "type-i-type-ii-s1",
+   "options": [
+    "The mean is 5.0 °C, and the test does not reject",
+    "The mean is 5.0 °C, and the test rejects",
+    "The mean is above 5.0 °C, and so the test does reject it",
+    "The mean is above 5.0 °C, and the test does not reject"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A Type II error is a miss: the problem is real, and the test does not flag it.",
+    "options": [
+     "That is a correct decision.",
+     "That is a Type I error.",
+     "That is a correct decision.",
+     "Right: a warm refrigerator goes unnoticed."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-4",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clinic decides that using warm vaccine is far worse than wasting good vaccine. Which change fits that view, with the same number of readings?",
+   "stimulus": "type-i-type-ii-s1",
+   "options": [
+    "Lower α from 0.05 to 0.01",
+    "Raise α from 0.05 to 0.10",
+    "Keep α and round the readings down",
+    "Swap to \"the mean is below 5.0 °C\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With a fixed sample size, you lower one error rate by raising the other. Costs decide which matters more.",
+    "options": [
+     "That makes it harder to reject, so more warm weeks would be missed.",
+     "Right: more false alarms, but fewer warm weeks missed.",
+     "Rounding down hides warm readings.",
+     "That test looks for a refrigerator that is too cold."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-5",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many Type I errors should the lab expect?",
+   "stimulus": "type-i-type-ii-s2",
+   "why": {
+    "correct": "Only the 460 extracts that do nothing can give a false alarm: $460 \\times 0.05 = 23$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      460,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.05
+       ]
+      },
+      "why": "You used all 500. A Type I error needs a true null hypothesis, and 40 extracts really work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-6",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many Type II errors should the lab expect?",
+   "stimulus": "type-i-type-ii-s2",
+   "why": {
+    "correct": "25% of the 40 working extracts are missed: $40 \\times 0.25 = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.75
+       ]
+      },
+      "why": "That is the number found. The errors are the ones that were missed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-7",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of the 500 tests should come out statistically significant?",
+   "stimulus": "type-i-type-ii-s2",
+   "why": {
+    "correct": "False alarms and real finds both count: $23 + 30 = 53$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        460,
+        0.05
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Those are the real finds. Add the 23 false alarms, which look the same to the lab."
+     },
+     {
+      "value": 25,
+      "why": "That is 5% of 500. It leaves out that 40 of the extracts really work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-8",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab repeats the project with α = 0.01 and the same amount of data for each extract. What should it expect?",
+   "stimulus": "type-i-type-ii-s2",
+   "options": [
+    "Fewer false alarms and fewer misses",
+    "More false alarms and fewer misses",
+    "Fewer false alarms and more misses",
+    "The same number of each kind of error"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A smaller α moves the cutoff outward. That blocks more false alarms and more real effects.",
+    "options": [
+     "A stricter cutoff on the same data misses more.",
+     "That is what a larger α does.",
+     "Right: about 5 false alarms in place of 23, but some working extracts now fall short.",
+     "Both error rates depend on the cutoff."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-9",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the Type I error rate if the team rejects at 15 or more? Give at least three decimal places.",
+   "stimulus": "type-i-type-ii-s3",
+   "why": {
+    "correct": "If mice choose at random, 15 or more has a chance of 0.021. That is the false alarm rate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      20,
+      15,
+      20,
+      0.5
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        20,
+        14,
+        20,
+        0.5
+       ]
+      },
+      "why": "That is the row for 14."
+     },
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        20,
+        15,
+        20,
+        0.8
+       ]
+      },
+      "why": "A Type I error happens when the null hypothesis is true, so use the column for 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-10",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Type II error rate β for the same cutoff, if the true proportion is 0.8?",
+   "stimulus": "type-i-type-ii-s3",
+   "why": {
+    "correct": "The test rejects with probability 0.804, so it misses with probability $1 - 0.804 = 0.196$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "binomialRange",
+       "args": [
+        20,
+        15,
+        20,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomialRange",
+       "args": [
+        20,
+        15,
+        20,
+        0.8
+       ]
+      },
+      "why": "That is the chance of finding the effect. The error is not finding it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-11",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cutoff has the smallest Type II error rate and still keeps the Type I error rate at or below 0.05?",
+   "stimulus": "type-i-type-ii-s3",
+   "options": [
+    "14 or more",
+    "15 or more",
+    "16 or more",
+    "15 and 16 tie"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Counts move in steps, so an exact test often has a Type I error rate below the α that you chose.",
+    "options": [
+     "Its Type I error rate is 0.058, just too high.",
+     "Right: 0.021 is allowed, and it misses less often than a cutoff of 16.",
+     "It is allowed, but it misses 37% of the time and 15 misses 20%.",
+     "Both are allowed, but 16 misses more often."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-12",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A test of a harmless food dye gives p = 0.02 at α = 0.05. In truth, the dye has no effect. Complete the statement.",
+   "why": {
+    "correct": "Truth, decision, name."
+   },
+   "specific": {
+    "frame": "The null hypothesis is ___, and the test ___ it. This is a ___.",
+    "slots": {
+     "a": {
+      "label": "Truth",
+      "options": [
+       "true",
+       "false"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The dye has no effect, which is what the null hypothesis says."
+      }
+     },
+     "b": {
+      "label": "Decision",
+      "options": [
+       "rejects",
+       "fails to reject"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.02 is below 0.05."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "Type I error",
+       "Type II error",
+       "correct decision"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs a false null hypothesis that was not rejected.",
+       "2": "The test found an effect that is not there."
+      }
+     }
+    },
+    "model": "The null hypothesis is true, and the test rejects it. This is a Type I error."
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-13",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study fails to reject its null hypothesis. Which kind of error is still possible?",
+   "options": [
+    "A Type I error",
+    "A Type II error",
+    "Either type of error",
+    "Neither type of error"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After a rejection, the possible error is Type I. After a failure to reject, it is Type II.",
+    "options": [
+     "That needs a rejection.",
+     "Right: a real effect may have been missed.",
+     "Once you know the decision, one type is ruled out.",
+     "A miss is possible whenever a test does not reject."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-14",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which reading of α = 0.05 is right?",
+   "options": [
+    "Of tests in which the null hypothesis is true, about 5% reject it",
+    "Of tests that reject the null hypothesis, about 5% are wrong",
+    "Of the tests that get run, about 5% end with an error of some kind or other",
+    "Of tests that fail to reject, about 5% have missed something"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "α is a rate among true null hypotheses, not among significant results.",
+    "options": [
+     "Right: the condition is a true null hypothesis.",
+     "That share depends on how many of the tested ideas are true. It can be much larger.",
+     "Misses count as errors too, and their rate is not set by α.",
+     "That mixes in Type II errors. Their rate is β."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-15",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team keeps the same null hypothesis. Which changes make a Type II error <i>less</i> likely? Select all that apply.",
+   "options": [
+    "Using α = 0.001 and not 0.05",
+    "Measuring more animals",
+    "Looking for a smaller true effect",
+    "Using a more precise instrument"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "More information lowers β without raising α.",
+    "options": [
+     "A stricter cutoff misses more real effects.",
+     "Right: the statistic varies less, so a real effect stands out.",
+     "Small effects are easier to miss.",
+     "Right: less scatter means a smaller standard error."
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-16",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A journal has 60 studies in which the null hypothesis happens to be true. Each tested it once at α = 0.05. How many of them do you expect to report a statistically significant result?",
+   "why": {
+    "correct": "$60 \\times 0.05 = 3$ false alarms, with no mistake by anyone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "A true null hypothesis is still rejected 5% of the time."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        0.95
+       ]
+      },
+      "why": "That is the number that correctly fail to reject."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-type-i-type-ii-17",
+   "unit": "hypothesis-tests",
+   "topic": "type-i-type-ii",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "For a certain true effect, a test has β = 0.12. If 50 labs each run this test, how many do you expect to find the effect?",
+   "why": {
+    "correct": "Each lab misses with probability 0.12 and finds the effect with probability 0.88: $50 \\times 0.88 = 44$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.12
+       ]
+      },
+      "why": "That is the expected number of misses."
+     }
+    ]
+   }
+  }
+ ]
+}
