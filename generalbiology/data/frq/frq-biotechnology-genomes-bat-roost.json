@@ -1,0 +1,179 @@
+{
+ "id": "frq-biotechnology-genomes-bat-roost",
+ "type": "problem",
+ "points": 8,
+ "title": "DNA from the floor of a bat roost",
+ "units": [
+  "biotechnology-genomes"
+ ],
+ "topics": [
+  "pcr-gel-electrophoresis",
+  "sequencing-genomes",
+  "biotechnology-uses"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two bat species in one attic",
+  "text": "Two bat species roost in old buildings in the same county. Species A is common. Species B is rare and protected, and the two look almost alike in flight. A survey team sweeps droppings from the floor of an attic, pulls DNA from the sample and runs a PCR. One primer pair matches a stretch of DNA that both species share; it gives 420 base pairs in species A and 310 in species B, because species B has a shorter stretch between the primers. Every reaction also contains a second primer pair that copies a 900 base pair stretch found in all bats.",
+  "table": {
+   "caption": "What each lane showed (invented data for practice)",
+   "cols": [
+    "Lane",
+    "Sample",
+    "Bands (base pairs)"
+   ],
+   "rows": [
+    [
+     "1",
+     "attic floor",
+     "900, 420, 310"
+    ],
+    [
+     "2",
+     "known species A",
+     "900, 420"
+    ],
+    [
+     "3",
+     "known species B",
+     "900, 310"
+    ],
+    [
+     "4",
+     "water, no DNA",
+     "none"
+    ],
+    [
+     "5",
+     "attic floor, repeat",
+     "900, 420"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the second primer pair for, and what does lane 4 test? Say what lane 4 would mean if it had shown bands.",
+   "rubric": [
+    {
+     "point": "The 900 band shows that the reaction worked, so a missing 420 or 310 band means the species was absent rather than the PCR failing.",
+     "accept": [
+      "a control for a working reaction"
+     ]
+    },
+    {
+     "point": "Lane 4 is a negative control; bands there would mean that DNA had contaminated the reagents or the bench.",
+     "accept": [
+      "negative control for contamination"
+     ]
+    }
+   ],
+   "sample": "The 900 base pair product is an internal control: it appears whenever the reaction works, so an empty place where a species band would be can be read as absence rather than failure. Lane 4 has no DNA added. Bands there would mean that stray DNA had got into the water, the reagents or the tubes, and the whole run could not be trusted."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What do lanes 1 and 5 together show about the two species in this attic? Explain why the two lanes differ.",
+   "rubric": [
+    {
+     "point": "Lane 1 shows both species, so species B was present in the sample.",
+     "accept": [
+      "both bands means both species"
+     ]
+    },
+    {
+     "point": "Lane 5 missed species B because its DNA was scarce and the sweep caught little or none of it, not because B had gone.",
+     "accept": [
+      "low amount of DNA in a sample explains the missed band"
+     ]
+    }
+   ],
+   "sample": "Lane 1 has a 420 and a 310 band, so droppings of both species were in that sample. Lane 5 has only the 420 band. Both samples worked, because both show the 900 band. The most likely reason is that species B leaves far fewer droppings, so a second sweep can easily collect none of its DNA. A missed band is evidence of a small amount, not proof of absence."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "One PCR starts from 8 copies of the species B stretch. If every cycle doubled it, how many copies would there be after 25 cycles?",
+   "rubric": [
+    {
+     "point": "8 × 2²⁵.",
+     "accept": [
+      "uses 8 times 2 to the 25"
+     ]
+    },
+    {
+     "point": "About 2.7 × 10⁸ copies.",
+     "accept": [
+      "2.7 × 10^8"
+     ]
+    }
+   ],
+   "sample": "Each cycle doubles the target, so after 25 cycles there are $8 \\times 2^{25} = 8 \\times 33{,}554{,}432 = 2.7 \\times 10^8$ copies. Real reactions fall short of perfect doubling, so this is an upper estimate.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pcrCopies",
+      "args": [
+       8,
+       25
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         8,
+         2,
+         25
+        ]
+       },
+       "why": "You multiplied by 2 × 25. Twenty-five doublings are 2 to the power 25."
+      },
+      {
+       "from": {
+        "fn": "pow",
+        "args": [
+         2,
+         25
+        ]
+       },
+       "why": "That is for a start of one copy. Multiply by 8."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The team wants to be sure that the 310 band really is species B and not a similar bat from the next county. Describe one further test and the result that would settle it.",
+   "rubric": [
+    {
+     "point": "Sequence the 310 base pair product from the attic sample.",
+     "accept": [
+      "sequence the band"
+     ]
+    },
+    {
+     "point": "Compare that sequence with published sequences of both species; a match to species B along its length settles it.",
+     "accept": [
+      "compare with known sequences of the two species"
+     ]
+    }
+   ],
+   "sample": "Cut the 310 band out of the gel and sequence it. Then compare the sequence with published sequences of species B and of the other bat. A gel measures only length, and two different stretches can be the same length, so the letters are the evidence that decides. A full match to species B, and clear differences from the other species, would settle it."
+  }
+ ]
+}
