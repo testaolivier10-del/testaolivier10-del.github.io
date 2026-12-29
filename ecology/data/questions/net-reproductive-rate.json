@@ -1,0 +1,842 @@
+{
+ "stimuli": {
+  "net-reproductive-rate-s1": {
+   "kind": "quantitative",
+   "title": "Ground squirrels on a slope",
+   "text": "Females are followed from birth. Births count daughters only.",
+   "invented": true,
+   "table": {
+    "caption": "Squirrel life table (invented data for practice)",
+    "cols": [
+     "Age <i>x</i> (years)",
+     "<i>l<sub>x</sub></i>",
+     "<i>m<sub>x</sub></i> (daughters per female)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.00",
+      "0"
+     ],
+     [
+      "1",
+      "0.50",
+      "0.8"
+     ],
+     [
+      "2",
+      "0.30",
+      "2.0"
+     ],
+     [
+      "3",
+      "0.15",
+      "2.4"
+     ],
+     [
+      "4",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "net-reproductive-rate-s2": {
+   "kind": "quantitative",
+   "title": "Fast and slow breeders",
+   "text": "Three types of a small crustacean are raised in the lab. No type loses any females before they breed, and each breeds once.",
+   "invented": true,
+   "table": {
+    "caption": "Three types of crustacean (invented data for practice)",
+    "cols": [
+     "Type",
+     "Age at breeding (weeks)",
+     "Daughters"
+    ],
+    "rows": [
+     [
+      "Early",
+      "2",
+      "4"
+     ],
+     [
+      "Middle",
+      "4",
+      "8"
+     ],
+     [
+      "Late",
+      "6",
+      "12"
+     ]
+    ]
+   }
+  },
+  "net-reproductive-rate-s3": {
+   "kind": "quantitative",
+   "title": "Two colonies of a seabird",
+   "text": "Biologists collect the same data in two colonies. Females of this seabird lay one egg a year, and half of the chicks are female.",
+   "invented": true,
+   "table": {
+    "caption": "Seabird colonies (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Colony P",
+     "Colony Q"
+    ],
+    "rows": [
+     [
+      "Share of female chicks that live to first breeding",
+      "0.40",
+      "0.25"
+     ],
+     [
+      "Mean number of breeding years of a female that starts",
+      "8",
+      "6"
+     ],
+     [
+      "Chicks that hatch and count as newborn, per female per year",
+      "0.75",
+      "0.75"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-net-reproductive-rate-1",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does <i>R</i><sub>0</sub> = 1.3 mean in a life table for females?",
+   "options": [
+    "A newborn female has 1.3 daughters in her life, on average",
+    "The population grows by 30% each year, whatever the species",
+    "An adult female has 1.3 daughters each year she is alive",
+    "Each female leaves 1.3 young of both sexes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>R</i><sub>0</sub> is per generation. To get a rate per year you also need the generation time.",
+    "options": [
+     "Right: it is the lifetime total, with early deaths counted in.",
+     "It grows 1.3 times per generation. A generation can be days or decades.",
+     "That is births at one age, <i>m<sub>x</sub></i>. <i>R</i><sub>0</sub> covers a whole life.",
+     "Only daughters are counted in this table."
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-2",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>R</i><sub>0</sub>. Then give the number.",
+   "stimulus": "net-reproductive-rate-s1",
+   "why": {
+    "correct": "$R_0 = \\sum l_x m_x = 0.40 + 0.60 + 0.36 = 1.36$ daughters per newborn female."
+   },
+   "setup": {
+    "answer": "0.50*0.8+0.30*2.0+0.15*2.4",
+    "mistakes": [
+     {
+      "expr": "0.8+2.0+2.4",
+      "why": "That assumes that all females live through age 3. Multiply each by <i>l<sub>x</sub></i>."
+     },
+     {
+      "expr": "(0.50+0.30+0.15)*(0.8+2.0+2.4)",
+      "why": "Multiply age by age, and then add the products."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "R0life",
+      "args": [
+       [
+        1,
+        0.5,
+        0.3,
+        0.15
+       ],
+       [
+        0,
+        0.8,
+        2.0,
+        2.4
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-3",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the generation time <i>T</i>, in years?",
+   "stimulus": "net-reproductive-rate-s1",
+   "why": {
+    "correct": "$T = \\frac{\\sum x\\,l_x m_x}{R_0} = \\frac{1(0.40) + 2(0.60) + 3(0.36)}{1.36} = \\frac{2.68}{1.36} = 1.97$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "genTime",
+     "args": [
+      [
+       1,
+       0.5,
+       0.3,
+       0.15
+      ],
+      [
+       0,
+       0.8,
+       2.0,
+       2.4
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 2.68,
+      "why": "That is the top of the fraction. Divide by <i>R</i><sub>0</sub>."
+     },
+     {
+      "value": 2,
+      "why": "Close, but this is the middle of the ages 1, 2 and 3. Weigh each age by its share of the births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-4",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate <i>r</i>, per year, from <i>R</i><sub>0</sub> and <i>T</i>.",
+   "stimulus": "net-reproductive-rate-s1",
+   "why": {
+    "correct": "$r \\approx \\frac{\\ln R_0}{T} = \\frac{\\ln 1.36}{1.97} = \\frac{0.307}{1.97} = 0.156$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rApprox",
+     "args": [
+      [
+       1,
+       0.5,
+       0.3,
+       0.15
+      ],
+      [
+       0,
+       0.8,
+       2.0,
+       2.4
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.36,
+          1
+         ]
+        },
+        1.97
+       ]
+      },
+      "why": "Take the natural log of <i>R</i><sub>0</sub>, not <i>R</i><sub>0</sub> − 1."
+     },
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        1.36
+       ]
+      },
+      "why": "That is growth per generation. Divide by <i>T</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-5",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Badgers move in, and all <i>l<sub>x</sub></i> values from age 1 on fall by 30%. What is the new <i>R</i><sub>0</sub>?",
+   "stimulus": "net-reproductive-rate-s1",
+   "why": {
+    "correct": "Each product is 0.70 times the old one: $0.70 \\times 1.36 = 0.95$. That is below 1, so the squirrels now decline."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.7,
+      1.36
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 1.06,
+      "why": "You subtracted 0.30. The survival values are multiplied by 0.70."
+     },
+     {
+      "value": 1.36,
+      "why": "Fewer females reach each breeding age, so fewer daughters are born per newborn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-6",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>r</i> for the early type, per week?",
+   "stimulus": "net-reproductive-rate-s2",
+   "why": {
+    "correct": "All births come at one age, so <i>T</i> = 2 and $r = \\frac{\\ln 4}{2} = \\frac{1.386}{2} = 0.69$ per week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "per week",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "4 daughters over 2 weeks is not a rate of growth. Take the log first."
+     },
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        4
+       ]
+      },
+      "why": "Divide by the 2 weeks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-7",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which type grows fastest, and why?",
+   "stimulus": "net-reproductive-rate-s2",
+   "options": [
+    "Late, because it has the highest <i>R</i><sub>0</sub>",
+    "Early, because its daughters breed so soon",
+    "Middle, because it is a balance of the two",
+    "The three are equal, since each has 2 daughters per week of waiting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a growing population, an early daughter is worth more than a late one.",
+    "options": [
+     "Its <i>r</i> is ln 12/6 = 0.41, the lowest.",
+     "Right: <i>r</i> is 0.69, against 0.52 for the middle type and 0.41 for the late one.",
+     "ln 8/4 = 0.52 is between the others.",
+     "Daughters per week is the same, but early daughters start their own families sooner."
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-8",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many daughters would the late type need to match <i>r</i> = 0.693 per week?",
+   "stimulus": "net-reproductive-rate-s2",
+   "why": {
+    "correct": "$R_0 = e^{rT} = e^{0.693 \\times 6} = e^{4.16} = 64$. The early type goes 4 × 4 × 4 = 64 in the same 6 weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "ln",
+           "args": [
+            4
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is what it has now, and it gives <i>r</i> = 0.41. Three generations of the early type multiply: 4 × 4 × 4, not 4 × 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-9",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is <i>R</i><sub>0</sub> in colony P?",
+   "stimulus": "net-reproductive-rate-s3",
+   "why": {
+    "correct": "A breeder has $0.75 \\times 0.5 = 0.375$ daughters a year for 8 years, or 3.0. A newborn has a 0.40 chance to become a breeder: $0.40 \\times 3.0 = 1.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "Half of the chicks are male. Count daughters."
+     },
+     {
+      "value": 3,
+      "why": "That is per breeder. A newborn may die before it breeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-10",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the outlook for colony Q, if no birds arrive or leave?",
+   "stimulus": "net-reproductive-rate-s3",
+   "options": [
+    "It grows, since each breeder has more than two daughters",
+    "It is steady, since births per year are the same as in P",
+    "It shrinks, since <i>R</i><sub>0</sub> is about 0.56",
+    "It shrinks by 56% each year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Below 1, each generation is smaller than the last.",
+    "options": [
+     "Each breeder has 2.25 daughters, but three of four young females never breed.",
+     "Births per breeder are equal. Survival is not.",
+     "Right: 0.25 × 6 × 0.375 = 0.56, below 1.",
+     "<i>R</i><sub>0</sub> is per generation, and seabird generations are long."
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-11",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What share of female chicks in Q would have to live to first breeding for <i>R</i><sub>0</sub> to be 1? Give a decimal.",
+   "stimulus": "net-reproductive-rate-s3",
+   "why": {
+    "correct": "A breeder in Q has $6 \\times 0.375 = 2.25$ daughters. So $s \\times 2.25 = 1$ and $s = 0.44$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "Six breeding years do not give six daughters. Each year gives 0.375."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-12",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a population with <i>R</i><sub>0</sub> = 1.",
+   "why": {
+    "correct": "Three ways to say \"steady\": <i>R</i><sub>0</sub> = 1, <i>r</i> = 0, λ = 1."
+   },
+   "specific": {
+    "frame": "Each female is replaced by ___ on average. <i>r</i> is ___, and λ is ___.",
+    "slots": {
+     "a": {
+      "label": "Replaced by",
+      "options": [
+       "one daughter",
+       "one young of either sex",
+       "two daughters"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One young is half a daughter, on average.",
+       "2": "That would double the population each generation."
+      }
+     },
+     "b": {
+      "label": "r",
+      "options": [
+       "0",
+       "1",
+       "−1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is fast growth, 2.7 times per unit of time.",
+       "2": "That is a steep decline."
+      }
+     },
+     "c": {
+      "label": "λ",
+      "options": [
+       "1",
+       "0",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then nothing would be left after one step.",
+       "2": "That is doubling in each step."
+      }
+     }
+    },
+    "model": "Each female is replaced by one daughter on average. r is 0, and λ is 1."
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-13",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes raise <i>r</i> without any change in <i>R</i><sub>0</sub>? Select all that apply.",
+   "options": [
+    "Each female has one more daughter at age 3",
+    "More females live to the first age of breeding",
+    "The same daughters are born earlier, in a population that grows",
+    "Old females live longer after their last birth"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "<i>r</i> depends on how many daughters and on how soon.",
+    "options": [
+     "That raises <i>R</i><sub>0</sub>.",
+     "That raises <i>R</i><sub>0</sub> too.",
+     "Right: a shorter <i>T</i> means more generations per year.",
+     "Survival with no more births changes neither <i>R</i><sub>0</sub> nor <i>T</i>."
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-14",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student uses eggs laid as <i>m<sub>x</sub></i> and starts <i>l<sub>x</sub></i> at 1 for newly hatched young. Half of the eggs never hatch. What is wrong with the <i>R</i><sub>0</sub> of the student?",
+   "options": [
+    "Nothing, as long as the ages are treated alike",
+    "It is too low, since eggs are more numerous than young",
+    "It is wrong if the eggs differ in size",
+    "It is too high, since eggs that fail count as births"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Either start <i>l</i> at the egg, or count hatchlings as births.",
+    "options": [
+     "The two columns use different starting points.",
+     "More eggs make the products larger, not smaller.",
+     "Size does not enter the table.",
+     "Right: births must be counted at the same stage at which <i>l</i> is 1."
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-15",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An invasive snail has <i>R</i><sub>0</sub> = 20 and a generation time of 0.5 years. By what factor does its number grow in one year?",
+   "why": {
+    "correct": "One year holds 2 generations: $20^2 = 400$. The same comes from $r = \\frac{\\ln 20}{0.5} = 6.0$ and $e^{6.0} = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      20,
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "Generations multiply. Two of them give 20 × 20."
+     },
+     {
+      "value": 10,
+      "why": "A shorter generation makes yearly growth faster, not slower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-16",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A whale population has <i>R</i><sub>0</sub> = 1.8 and a generation time of 24 years. Estimate λ per year. Give three decimals.",
+   "why": {
+    "correct": "$r \\approx \\frac{\\ln 1.8}{24} = 0.0245$ per year, so $\\lambda = e^{0.0245} = 1.025$. That is growth of 2.5% a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          1.8
+         ]
+        },
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "That is growth per generation, 24 years. λ here is per year."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          0.8,
+          24
+         ]
+        }
+       ]
+      },
+      "why": "You shared out 0.8 evenly over 24 years. Growth builds on itself, so use the log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-17",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a moth, a test value of <i>r</i> = 0.10 per day gives Σ<i>l<sub>x</sub>m<sub>x</sub></i>e<sup>−<i>rx</i></sup> = 1.20, and all births come at day 30. What is the exact <i>r</i>, per day?",
+   "why": {
+    "correct": "With all births at day 30, $R_0 e^{-3} = 1.20$, so $R_0 = 1.20e^3 = 24.1$ and $r = \\frac{\\ln 24.1}{30} = 0.106$. A sum above 1 means that the tested <i>r</i> was too low."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          1.2
+         ]
+        },
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "per day",
+    "askUnit": false,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        1.2
+       ]
+      },
+      "why": "The sum does not scale with <i>r</i>. It holds e<sup>−30<i>r</i></sup>, so use a log."
+     },
+     {
+      "value": 0.094,
+      "why": "You went the wrong way. A larger <i>r</i> makes the sum smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-net-reproductive-rate-18",
+   "unit": "life-tables-histories",
+   "topic": "net-reproductive-rate",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fund can help a declining lizard in one of two ways. Plan 1 lets a female that reaches age 5 have twice as many daughters then. Plan 2 lets twice as many hatchlings reach age 1, the first breeding age. Which raises <i>R</i><sub>0</sub> more?",
+   "options": [
+    "Plan 2, since it doubles each product <i>l<sub>x</sub>m<sub>x</sub></i> from age 1 on",
+    "Plan 1, since old females tend to have the most daughters each",
+    "The two are equal, since each doubles one number in the table",
+    "Neither, since <i>R</i><sub>0</sub> is a fixed trait of the species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A change early in life runs through all later ages.",
+    "options": [
+     "Right: later survivorship is built on the first year, so the whole sum doubles.",
+     "Few reach age 5, so that product is a small part of the sum.",
+     "One doubles a single product. The other doubles them all.",
+     "It is worked out from survival and births, and both can change."
+    ]
+   }
+  }
+ ]
+}
