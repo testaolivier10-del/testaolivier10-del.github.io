@@ -4,9 +4,8 @@
    "kind": "quantitative",
    "title": "Three organs side by side",
    "text": "Blood leaves the large arteries at a mean pressure of 92 mmHg and reaches the large veins at 4 mmHg. The three organs lie side by side, so each has the same pressure difference. The flows are typical values for a resting adult, rounded.",
-   "invented": true,
    "table": {
-    "caption": "Blood flow at rest (invented data for practice)",
+    "caption": "Blood flow at rest",
     "cols": [
      "Organ",
      "Blood flow (L/min)"
@@ -25,7 +24,8 @@
       "0.30"
      ]
     ]
-   }
+   },
+   "source": "Typical textbook values for a resting adult, rounded"
   },
   "gradients-flow-resistance-s2": {
    "kind": "quantitative",
@@ -574,21 +574,21 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Vessel J has 120 mmHg at its start and 110 mmHg at its end. Vessel K has 60 and 20 mmHg. Their resistances are the same. What is true?",
+   "q": "Blood runs through vessel J from 95 to 35 mmHg against a resistance of 20 mmHg per L/min. In vessel K it runs from 60 to 15 mmHg against a resistance of 5 mmHg per L/min. What is true?",
    "options": [
     "J has more flow, because its pressures are higher",
-    "Both have the same flow, because their resistances are the same",
-    "K has 4 times the flow of J",
-    "K has a third of the flow of J"
+    "J has 1.3 times the flow of K",
+    "K has 3 times the flow of J",
+    "K has 4 times the flow of J"
    ],
    "correct": 2,
    "why": {
-    "correct": "Always subtract first.",
+    "correct": "Subtract first, then divide: $\\frac{60}{20} = 3$ L/min in J and $\\frac{45}{5} = 9$ L/min in K.",
     "options": [
-     "The levels do not count. The difference in J is only 10 mmHg.",
-     "Equal resistance gives equal flow only with equal differences.",
-     "Right: the differences are 40 and 10 mmHg.",
-     "This compares the average pressures, 40 and 115 mmHg."
+     "The levels do not count. J does have the larger difference, but its resistance is larger still.",
+     "That compares the differences, 60 and 45 mmHg, and leaves out the resistances.",
+     "Right: 9 L/min against 3 L/min.",
+     "That compares the resistances, 20 and 5, and leaves out the differences in pressure."
     ]
    }
   },
