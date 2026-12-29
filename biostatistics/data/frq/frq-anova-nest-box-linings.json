@@ -1,0 +1,258 @@
+{
+ "id": "frq-anova-nest-box-linings",
+ "type": "problem",
+ "points": 10,
+ "title": "Four linings for nest boxes",
+ "units": [
+  "anova-one-way"
+ ],
+ "topics": [
+  "anova-table-f",
+  "post-hoc-planned",
+  "anova-assumptions"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Nest boxes and chick mass",
+  "invented": true,
+  "text": "A bird group hangs up 32 nest boxes. Lots decide which of four linings each box gets, 8 boxes for each lining. When the chicks are 12 days old, the group weighs all the chicks in a box and records one number for the box: the mean mass of its chicks. They use α = 0.05. For 4 groups and 28 degrees of freedom, the Tukey value is <i>q</i> = 3.86. The critical value of F for 3 and 28 degrees of freedom is 2.95.",
+  "table": {
+   "caption": "Mean chick mass in a box (invented data for practice)",
+   "cols": [
+    "Lining",
+    "Boxes",
+    "Mean (g)",
+    "Standard deviation (g)"
+   ],
+   "rows": [
+    [
+     "None",
+     "8",
+     "14.0",
+     "1.6"
+    ],
+    [
+     "Wood chips",
+     "8",
+     "15.0",
+     "1.6"
+    ],
+    [
+     "Sheep wool",
+     "8",
+     "17.0",
+     "1.4"
+    ],
+    [
+     "Dry grass",
+     "8",
+     "14.0",
+     "1.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "State the null and the alternative hypothesis. Then explain why the group records one number for a box and not one for each chick.",
+   "rubric": [
+    {
+     "point": "$H_0$: the four population mean masses are equal. $H_A$: at least one differs from another.",
+     "accept": [
+      "the same in symbols"
+     ]
+    },
+    {
+     "point": "Chicks in one box share parents, food and lining, so they are not independent. The box is the unit that got the lining.",
+     "accept": [
+      "pseudoreplication",
+      "the lining was assigned to boxes"
+     ]
+    }
+   ],
+   "sample": "$H_0: \\mu_{none} = \\mu_{chips} = \\mu_{wool} = \\mu_{grass}$. $H_A$: at least one population mean differs from another. The linings were assigned to boxes, so the box is the experimental unit. Chicks in one box share parents and food, so they are not independent, and counting each chick would make the sample look larger than it is."
+  },
+  {
+   "label": "b",
+   "points": 4,
+   "prompt": "Build the ANOVA table: find the mean square between groups, the mean square within groups, and F. Give both numbers of degrees of freedom.",
+   "rubric": [
+    {
+     "point": "MS between is $\\frac{8[(14 - 15)^2 + (15 - 15)^2 + (17 - 15)^2 + (14 - 15)^2]}{3} = \\frac{48}{3} = 16$.",
+     "accept": [
+      "SS between = 48 with 3 df"
+     ]
+    },
+    {
+     "point": "MS within is $\\frac{1.6^2 + 1.6^2 + 1.4^2 + 1.5^2}{4} = 2.33$.",
+     "accept": [
+      "SS within = 65.3 with 28 df"
+     ]
+    },
+    {
+     "point": "Degrees of freedom are 3 and 28.",
+     "accept": [
+      "3 between, 28 within"
+     ]
+    },
+    {
+     "point": "F is about 6.86.",
+     "accept": [
+      "6.8 to 6.9"
+     ]
+    }
+   ],
+   "sample": "The grand mean is 15 g. $SS_{between} = 8(1 + 0 + 4 + 1) = 48$ with 3 degrees of freedom, so $MS_{between} = 16$. The groups have equal sizes, so $MS_{within}$ is the average variance: $\\frac{2.56 + 2.56 + 1.96 + 2.25}{4} = 2.33$, with $32 - 4 = 28$ degrees of freedom. $F = \\frac{16}{2.33} = 6.86$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "anovaSummary",
+      "args": [
+       [
+        14,
+        15,
+        17,
+        14
+       ],
+       [
+        1.6,
+        1.6,
+        1.4,
+        1.5
+       ],
+       [
+        8,
+        8,
+        8,
+        8
+       ]
+      ],
+      "pick": "f"
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         48,
+         {
+          "fn": "mul",
+          "args": [
+           28,
+           2.3325
+          ]
+         }
+        ]
+       },
+       "why": "That divides the sums of squares. Divide each by its degrees of freedom first."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2,
+         2.3325
+        ]
+       },
+       "why": "Multiply the variance of the four means by the 8 boxes in each group."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the Tukey method to find which linings differ.",
+   "rubric": [
+    {
+     "point": "HSD is $3.86\\sqrt{\\frac{2.33}{8}} = 2.08$ g.",
+     "accept": [
+      "2.1 g"
+     ]
+    },
+    {
+     "point": "Wool differs from no lining and from dry grass (3 g each). No other pair differs, since the next gap is 2 g.",
+     "accept": [
+      "wool a, chips ab, none b, grass b"
+     ]
+    }
+   ],
+   "sample": "$HSD = 3.86\\sqrt{\\frac{2.33}{8}} = 2.08$ g. Wool is 3 g above no lining and 3 g above dry grass, so both of those pairs differ significantly. Wool and wood chips are 2 g apart, just short of the cutoff, and all other gaps are 1 g or 0.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hsd",
+      "args": [
+       3.86,
+       2.3325,
+       8
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "hsd",
+        "args": [
+         3.86,
+         2.3325,
+         32
+        ]
+       },
+       "why": "Divide by the number of boxes in each group, 8, not by all 32."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         3.86,
+         {
+          "fn": "div",
+          "args": [
+           2.3325,
+           8
+          ]
+         }
+        ]
+       },
+       "why": "Take the square root of MS within ÷ n."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Write the conclusion for the bird group. Include one thing that the study does not show.",
+   "rubric": [
+    {
+     "point": "F is beyond the critical value, and chicks are heavier with wool than with no lining or dry grass. The random assignment supports a claim that the lining caused it.",
+     "accept": [
+      "reject, with wool heavier than none and grass"
+     ]
+    },
+    {
+     "point": "One limit: it does not show that wool beats wood chips, or that wood chips are the same as no lining, or that more chicks survive.",
+     "accept": [
+      "any one sensible limit, such as other species or places"
+     ]
+    }
+   ],
+   "sample": "Mean chick mass is not the same for all four linings (F(3, 28) = 6.86, p = 0.001). Chicks in boxes with wool were about 3 g heavier than chicks in boxes with no lining or dry grass. Lots decided the linings, so the lining is a fair explanation. The study does not show that wool is better than wood chips: that gap of 2 g could be chance. It also says nothing about how many chicks survive."
+  }
+ ]
+}
