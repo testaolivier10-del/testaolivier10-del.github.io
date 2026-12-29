@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "type-iv-hypersensitivity-s1": {
+   "kind": "quantitative",
+   "title": "Four people, one skin test",
+   "text": "Four people receive the same injection of tuberculin into the skin of the forearm. The firm area is measured at 48 hours. The usual cutoffs are 5 mm for people at highest risk, such as those with HIV or a recent close contact, 10 mm for people with other risks, such as recent arrival from a country where tuberculosis is common, and 15 mm for people with no known risk.",
+   "invented": true,
+   "table": {
+    "caption": "Tuberculin results and how they are read (invented data for practice)",
+    "cols": [
+     "Person",
+     "Situation",
+     "Firm area at 48 hours"
+    ],
+    "rows": [
+     [
+      "A",
+      "nurse, no known risk",
+      "12 mm"
+     ],
+     [
+      "B",
+      "shares a flat with a patient with active tuberculosis",
+      "7 mm"
+     ],
+     [
+      "C",
+      "no known risk, had BCG vaccine as a baby",
+      "16 mm"
+     ],
+     [
+      "D",
+      "living with HIV",
+      "4 mm"
+     ]
+    ]
+   }
+  },
+  "type-iv-hypersensitivity-s2": {
+   "kind": "quantitative",
+   "title": "A hairdresser with sore hands",
+   "text": "A hairdresser has an itchy, blistered rash on both hands. Six substances are held against her back under small discs for two days. The skin is read when the discs come off at 48 hours and again at 96 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Patch test read twice (invented data for practice)",
+    "cols": [
+     "Substance",
+     "48 hours",
+     "96 hours"
+    ],
+    "rows": [
+     [
+      "hair dye chemical",
+      "firm, blistered",
+      "firm, larger"
+     ],
+     [
+      "nickel",
+      "firm",
+      "firm, same size"
+     ],
+     [
+      "a shampoo detergent",
+      "red, not firm",
+      "nearly gone"
+     ],
+     [
+      "rubber glove chemical",
+      "firm",
+      "firm, larger"
+     ],
+     [
+      "petroleum jelly (control)",
+      "nothing",
+      "nothing"
+     ],
+     [
+      "water (control)",
+      "nothing",
+      "nothing"
+     ]
+    ]
+   }
+  },
+  "type-iv-hypersensitivity-s3": {
+   "kind": "quantitative",
+   "title": "Serum or cells?",
+   "text": "In a classic kind of experiment, guinea pigs are sensitized to a small chemical painted on the skin. Serum or purified T cells from these animals are transferred to animals that have never met it. Two days later the new animals are painted with the chemical and the skin is scored from 0 to 4.",
+   "invented": true,
+   "table": {
+    "caption": "Transfer of sensitivity (invented scores) (invented data for practice)",
+    "cols": [
+     "What was transferred",
+     "Score at 48 hours"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "0.2"
+     ],
+     [
+      "serum",
+      "0.3"
+     ],
+     [
+      "T cells",
+      "3.1"
+     ],
+     [
+      "T cells first treated with an antibody that kills CD4 cells",
+      "0.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-type-iv-hypersensitivity-1",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these results counts as positive?",
+   "stimulus": "type-iv-hypersensitivity-s1",
+   "options": [
+    "B and C",
+    "Each of the four",
+    "C alone",
+    "A and C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same millimeters mean different things depending on how likely infection was to begin with. Some classes teach only the 10 mm cutoff; follow the one your class uses and say which.",
+    "options": [
+     "Right: B passes the 5 mm cutoff for a close contact, and C passes 15 mm.",
+     "D has 4 mm, which is below the lowest cutoff of the three.",
+     "B is read against the 5 mm cutoff because of the close contact.",
+     "A has 12 mm with no known risk, which is below the 15 mm cutoff used there."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-2",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person C had BCG as a baby. How should that change the reading?",
+   "stimulus": "type-iv-hypersensitivity-s1",
+   "options": [
+    "The test should be repeated weekly until it turns negative",
+    "Little: BCG given in infancy rarely explains 16 mm decades later",
+    "The result should be called negative, since BCG explains any size",
+    "BCG leaves the skin unable to react, so 16 mm is an error"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the main reason the blood test was developed.",
+    "options": [
+     "Repeating the injection can even boost the reaction.",
+     "Right: a blood test that uses proteins missing from BCG can settle it.",
+     "BCG can add a few millimeters, mostly in the years right after it is given.",
+     "People who had BCG react to tuberculin, which is the difficulty here."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-3",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A clinic tests 180 recent arrivals and 45 have a firm area of 10 mm or more. What percentage is that?",
+   "stimulus": "type-iv-hypersensitivity-s1",
+   "why": {
+    "correct": "$\\frac{45}{180} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the count, not a percentage."
+     },
+     {
+      "value": 4,
+      "why": "That is how many times 45 fits into 180, not the percentage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-4",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the reaction read at 48 hours rather than at 20 minutes?",
+   "stimulus": "type-iv-hypersensitivity-s1",
+   "options": [
+    "The skin needs two days to make new mast cell granules",
+    "Antibody against tuberculin takes two days to appear",
+    "The injected protein takes two days to spread through the skin",
+    "T cells have to be recruited and then activate macrophages"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A reaction at 20 minutes at the same spot would be a different mechanism altogether.",
+    "options": [
+     "Mast cell granules are not the actor here.",
+     "No antibody is involved in this reaction.",
+     "It spreads within minutes; the delay is in the response.",
+     "Right: that recruitment and the swelling it causes take a day or more."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-5",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the detergent result point to irritation rather than allergy?",
+   "stimulus": "type-iv-hypersensitivity-s2",
+   "options": [
+    "It was red but not firm, and it faded by 96 hours",
+    "Detergents do not act as haptens in people",
+    "It was tested under a disc, which irritates the skin",
+    "Redness without blisters shows an IgE reaction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reading twice is the point of the test: irritation fades, allergy holds or grows.",
+    "options": [
+     "Right: an allergic reaction is firm and usually grows or holds between the two readings.",
+     "Many chemicals in a workplace can act as haptens; the reading here is what separates them.",
+     "Every substance was under a disc, including the two controls.",
+     "An IgE reaction would come within minutes, not over two days."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-6",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How did a small chemical from hair dye become a target for T cells?",
+   "stimulus": "type-iv-hypersensitivity-s2",
+   "options": [
+    "It is large enough to be shown on MHC by itself",
+    "It bound skin proteins, and T cells read the pair",
+    "It bound IgE on mast cells in her skin",
+    "It killed skin cells, which released their own antigens"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From <i>Antigens, epitopes and haptens</i>: the chemical is the hapten and her own skin protein is the carrier.",
+    "options": [
+     "A molecule that small carries no peptide for a receptor to read.",
+     "Right: a hapten too small to be seen alone becomes part of something a T cell can read.",
+     "That route gives hives within minutes, not blisters after two days.",
+     "Damage alone would hit everyone who used the dye, not only her."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-7",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She has never worn rubber gloves outside work and used this dye for six years. What explains her becoming allergic only now?",
+   "stimulus": "type-iv-hypersensitivity-s2",
+   "options": [
+    "She has lost her regulatory cells this year",
+    "Sensitization is slow and can take years",
+    "The dye changed its chemistry this year",
+    "Her skin barrier improved, letting less chemical through"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both type I and type IV start with a silent phase. What differs is what is built: IgE or T cells.",
+    "options": [
+     "Nothing here measures those cells, and the usual explanation is simpler.",
+     "Right: the first contacts prime T cells silently, as the first exposures to an allergen build IgE.",
+     "Possible, but the usual story is a long, quiet build-up in the person.",
+     "A better barrier would let less through, not more."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-8",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Her rash is worst on the backs of the hands and spares the palms. Why?",
+   "stimulus": "type-iv-hypersensitivity-s2",
+   "options": [
+    "The chemical is washed off the palms by water",
+    "T cells do not enter the skin of the palm",
+    "The palms carry no MHC class II anywhere in the skin",
+    "The barrier is thinner there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Where the chemical gets in decides where the rash appears.",
+    "options": [
+     "She washes the backs of her hands as well.",
+     "Palms have the same kinds of vessels and cells.",
+     "Cells that show antigen are present in palm skin too.",
+     "Right: more chemical gets in, while the thick skin of the palms keeps most of it out."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-9",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the serum row show?",
+   "stimulus": "type-iv-hypersensitivity-s3",
+   "options": [
+    "The chemical destroys antibody in the skin",
+    "The serum was too dilute to act",
+    "Antibody does not carry this sensitivity",
+    "Antibody needs T cells present to work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This kind of experiment is how the fourth type was separated from the first three.",
+    "options": [
+     "Then transferred T cells would fail as well.",
+     "The same volume of serum carries plenty of antibody for other transfers.",
+     "Right: serum holds the antibody, and it transferred almost nothing.",
+     "The animals receiving serum had their own T cells, just not sensitized ones."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-10",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is the score with transferred T cells higher than with serum?",
+   "stimulus": "type-iv-hypersensitivity-s3",
+   "why": {
+    "correct": "$\\frac{3.1}{0.3} = 10.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      0.3,
+      3.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2.8,
+      "why": "That is the difference between the scores. A factor is one divided by the other."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        3.1,
+        0.3
+       ]
+      },
+      "why": "You divided the other way round, which gives the serum share of the T cell score."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-11",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "type-iv-hypersensitivity-s3",
+   "options": [
+    "CD4 cells carry the chemical to the skin",
+    "The antibody used was toxic to the skin",
+    "CD8 T cells play no part in reactions of this kind",
+    "Much of the reaction rests on CD4 T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Helper T cells call in and activate the macrophages that do most of the damage here.",
+    "options": [
+     "The chemical was painted on afterwards.",
+     "It was used on the cells before transfer, not on the animal.",
+     "The score did not fall to zero, and in some contact reactions CD8 cells do much of the killing.",
+     "Right: removing them takes the score down most of the way."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-12",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features separate a type IV reaction from a type I reaction at the same spot? Select all that apply.",
+   "options": [
+    "It is firm rather than soft and fluid-filled",
+    "It is treated first with injected epinephrine",
+    "It needs IgE on mast cells to begin",
+    "It can be transferred with T cells and not with serum",
+    "It peaks at 24 to 72 hours rather than within an hour"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Time, texture and what transfers it: three ways to tell them apart.",
+    "options": [
+     "Cells in the tissue give induration; leaked fluid gives a soft wheal.",
+     "That is the treatment for a severe type I reaction.",
+     "No antibody of any class is needed.",
+     "This was the experiment that separated them.",
+     "Recruiting T cells and macrophages takes that long."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-13",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is measured when a tuberculin test is read?",
+   "options": [
+    "The width of the red area around the injection",
+    "The width of the firm area, across the forearm",
+    "The height of the bump raised by the injection itself",
+    "The itch the person reports two days later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feel the edges with a finger, mark them, and measure between the marks.",
+    "options": [
+     "Redness alone can appear without any firm swelling.",
+     "Right: induration is measured, and redness around it is not counted.",
+     "That bump is made by the fluid injected and fades within an hour.",
+     "Itch is not part of the reading at all."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-14",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blood test mixes a patient’s cells with tuberculosis proteins and measures the interferon gamma released. What advantage does it have over the skin test?",
+   "options": [
+    "It gives an answer within fifteen minutes in the clinic",
+    "It tells active disease from a past infection",
+    "It uses proteins that BCG lacks, so vaccination does not confuse it",
+    "It works in people with no T cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same question, different route: does this person have T cells that remember these proteins?",
+    "options": [
+     "The blood goes to a laboratory and the result takes a day or more.",
+     "Neither test does this, which is a real limitation of both.",
+     "Right: it also needs one visit rather than two.",
+     "With too few working T cells, both tests can be falsely negative."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-15",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person with few working T cells has a tuberculin test and a blood test, and both are negative, yet the chest film is abnormal. What follows? Select all that apply.",
+   "options": [
+    "The person was vaccinated at some point",
+    "Both tests should be repeated with a larger dose",
+    "A negative result here does not rule out infection",
+    "The chest film was mislabeled"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Any test that reads a response fails in a person who cannot respond.",
+    "options": [
+     "Vaccination would tend to make the skin test larger, not smaller.",
+     "The problem is the response, not the dose.",
+     "Both tests read a T cell response that this person may not be able to make.",
+     "A test that cannot work is the weaker evidence here."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-16",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are type IV reactions? Select all that apply.",
+   "options": [
+    "A blistering rash two days after a new hair dye",
+    "The firm swelling of a positive tuberculin test",
+    "Joint pain and protein in the urine ten days after antivenom",
+    "A rash with fever a week after starting a new drug, with T cells in the skin",
+    "Dark urine minutes after a mismatched unit of blood"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask what does the damage, then ask how long it took.",
+    "options": [
+     "T cells against the dye bound to skin proteins.",
+     "T cells and macrophages, read at 48 hours.",
+     "Complexes of soluble antigen and antibody: type III.",
+     "Some drug rashes are T cell reactions of this kind.",
+     "Antibody on a cell surface: type II."
+    ]
+   }
+  },
+  {
+   "id": "imm-type-iv-hypersensitivity-17",
+   "unit": "allergy-hypersensitivity",
+   "topic": "type-iv-hypersensitivity",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the two phases of a contact rash.",
+   "why": {
+    "correct": "Silent first, firm and itchy second."
+   },
+   "specific": {
+    "frame": "In the first phase the chemical binds ___ in the skin and T cells against the pair are primed in ___. In the second phase, a later contact brings those T cells back within ___ to make a firm, itchy rash.",
+    "slots": {
+     "a": {
+      "label": "What it binds",
+      "options": [
+       "skin proteins",
+       "IgE on mast cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That route gives a reaction within minutes, not days."
+      }
+     },
+     "b": {
+      "label": "Where",
+      "options": [
+       "the draining lymph node",
+       "the bone marrow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T cells are primed where dendritic cells bring the antigen, in the node."
+      }
+     },
+     "c": {
+      "label": "How long",
+      "options": [
+       "24 to 72 hours",
+       "5 to 15 minutes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Minutes would be a mast cell reaction."
+      }
+     }
+    },
+    "model": "The chemical binds skin proteins, T cells are primed in the draining lymph node, and a later contact gives a rash within 24 to 72 hours."
+   }
+  }
+ ]
+}
