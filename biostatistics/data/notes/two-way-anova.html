@@ -1,0 +1,74 @@
+<p>A biologist raises water fleas at two temperatures, cool and warm, with little or plenty of food. Each of the four combinations gets 3 animals, by lot. She counts the young of each (invented data):</p>
+<table class="compare">
+<thead><tr><th></th><th>Little food</th><th>Plenty of food</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><th>Cool</th><td>4, 5, 6 (mean 5)</td><td>8, 9, 10 (mean 9)</td><td>7</td></tr>
+<tr><th>Warm</th><td>7, 8, 9 (mean 8)</td><td>12, 13, 14 (mean 13)</td><td>10.5</td></tr>
+<tr><th>Mean</th><td>6.5</td><td>11</td><td>8.75</td></tr>
+</tbody>
+</table>
+<p>This is a factorial design, which you met in the chapter on study design. Its analysis is the <b>two-way ANOVA</b>. "Two-way" counts the factors, not the levels.</p>
+
+<h2>Three questions, one study</h2>
+<ol>
+<li><b>Does temperature matter, on average over the foods?</b> This is the <b>main effect</b> of temperature. Compare the row means, 7 and 10.5.</li>
+<li><b>Does food matter, on average over the temperatures?</b> This is the main effect of food. Compare the column means, 6.5 and 11.</li>
+<li><b>Does the effect of food depend on the temperature?</b> If so, the two factors show an <b>interaction</b>. Plenty of food adds 4 young when it is cool and 5 when it is warm. Is that gap of 1 more than chance?</li>
+</ol>
+<p>The mean of one combination is a <b>cell mean</b>. The averages along the edges of the table are <b>marginal means</b>.</p>
+<figure id="fig-grid" data-fig="two-way-anova-grid"><figcaption>A second example, used below: cuttings of ivy with or without a rooting hormone in three soils.</figcaption></figure>
+
+<h2>Four parts of the variation</h2>
+<p>Factor A has <i>a</i> levels, factor B has <i>b</i> levels, and each cell has <i>n</i> units.</p>
+<table class="compare">
+<thead><tr><th>Source</th><th>Sum of squares</th><th>df</th></tr></thead>
+<tbody>
+<tr><th>Factor A</th><td>$bn \sum (\text{A mean} - \text{grand mean})^2$</td><td>$a - 1$</td></tr>
+<tr><th>Factor B</th><td>$an \sum (\text{B mean} - \text{grand mean})^2$</td><td>$b - 1$</td></tr>
+<tr><th>A × B</th><td>what the cell means show beyond A and B</td><td>$(a - 1)(b - 1)$</td></tr>
+<tr><th>Within cells</th><td>distances of the values from their cell mean</td><td>$ab(n - 1)$</td></tr>
+<tr><th>Total</th><td>distances from the grand mean</td><td>$abn - 1$</td></tr>
+</tbody>
+</table>
+<p>The number in front is always the number of values behind each mean. Every line has its own mean square, and each is divided by the mean square within cells. So there are three F-tests.</p>
+
+<div class="worked">
+<p><b>Worked problem: water fleas.</b> Fill in the ANOVA table and draw a conclusion.</p>
+<p><b>1. Temperature.</b> Each row mean stands for 6 animals: $6[(7 - 8.75)^2 + (10.5 - 8.75)^2] = 36.75$, 1 df.</p>
+<p><b>2. Food.</b> $6[(6.5 - 8.75)^2 + (11 - 8.75)^2] = 60.75$, 1 df.</p>
+<p><b>3. Within cells.</b> In each cell the squared distances are 1, 0 and 1. Four cells give 8, with $4 \times 2 = 8$ df. The mean square is 1.</p>
+<p><b>4. Interaction.</b> All four cells together: $3[(5 - 8.75)^2 + (9 - 8.75)^2 + (8 - 8.75)^2 + (13 - 8.75)^2] = 98.25$. Take away the two main effects: $98.25 - 36.75 - 60.75 = 0.75$, 1 df.</p>
+<p><b>5. F ratios.</b> Interaction 0.75 (p = 0.41), temperature 36.75 (p = 0.0003), food 60.75 (p = 0.00005), each with 1 and 8 df.</p>
+<p><b>6. Conclude.</b> There is no clear sign that the effect of food depends on the temperature. On average, warmth adds 3.5 young and plenty of food adds 4.5.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: ivy, from cell means.</b> The grid above has 6 cuttings per cell, and the standard deviation is 4 mm in every cell. Test the three effects.</p>
+<p><b>1. Hormone.</b> $18[(25 - 28)^2 + (31 - 28)^2] = 324$, 1 df, mean square 324.</p>
+<p><b>2. Soil.</b> $12[(22 - 28)^2 + (29 - 28)^2 + (33 - 28)^2] = 744$, 2 df, mean square 372.</p>
+<p><b>3. Interaction.</b> The six cells together give $6(64 + 4 + 1 + 16 + 16 + 81) = 1092$. Then $1092 - 324 - 744 = 24$, 2 df, mean square 12.</p>
+<p><b>4. Within cells.</b> The mean square is the common variance, $4^2 = 16$, with $6 \times 5 = 30$ df.</p>
+<p><b>5. F ratios.</b> Interaction $\frac{12}{16} = 0.75$ (p = 0.48). Hormone $\frac{324}{16} = 20.3$ (p = 0.0001). Soil $\frac{372}{16} = 23.3$ (p &lt; 0.0001).</p>
+<p><b>6. Conclude.</b> The hormone adds about 6 mm of root on average. Root length also differs among the soils. The data give no clear sign that the hormone works better in one soil than in another.</p>
+</div>
+
+<h2>Why not two separate studies?</h2>
+<ul>
+<li><b>Each unit works twice.</b> All 36 cuttings tell you about the hormone, and all 36 about the soil.</li>
+<li><b>Less noise.</b> The effect of the second factor is taken out of the scatter, as with blocks. In a block design the second factor is a nuisance. Here it is a question of its own.</li>
+<li><b>You can see an interaction.</b> A study of the hormone in one soil would never show whether other soils give another answer.</li>
+</ul>
+
+<h2>Read the interaction first</h2>
+<p>A main effect is an average. If the hormone helped in peat and did harm in sand, the average could be zero, and "no main effect" would hide two real effects. So look at the interaction before the main effects. The next topic is about what to do when it is there.</p>
+<p>The conditions are those of one-way ANOVA, applied to the cells: independent units, similar spreads and roughly normal values. For pairs of levels, use the Tukey method on the marginal means, or on the cell means if there is an interaction.</p>
+<p>Try to keep the cells equal in size. With unequal cells the parts no longer add up neatly, and programs offer several types of sums of squares (I, II and III) that can give different answers. Say which one you used.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting levels in place of factors.</b> Three soils are one factor.</li>
+<li><b>Using the cell size as the multiplier for main effects.</b> Count all the values behind the marginal mean.</li>
+<li><b>One unit per cell.</b> Then there is no scatter within cells, and the interaction cannot be tested.</li>
+<li><b>Saying "no interaction" when p is large.</b> Say "no clear sign of one". Small studies often miss interactions.</li>
+<li><b>Calling an effect of age, sex or species a cause.</b> Nobody assigned those.</li>
+</ul>
