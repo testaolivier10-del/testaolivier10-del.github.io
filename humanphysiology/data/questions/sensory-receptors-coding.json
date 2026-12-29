@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "sensory-receptors-coding-s1": {
+   "kind": "quantitative",
+   "title": "Pulling on a stretch receptor",
+   "text": "A receptor in an isolated muscle is pulled with a steady force. An electrode near its ending reads the receptor potential, and a second one farther along the axon counts action potentials.",
+   "invented": true,
+   "table": {
+    "caption": "Force, voltage and firing (invented data for practice)",
+    "cols": [
+     "Force (mN)",
+     "Receptor potential (mV)",
+     "Action potentials per second"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "0"
+     ],
+     [
+      "2",
+      "10",
+      "10"
+     ],
+     [
+      "4",
+      "18",
+      "42"
+     ],
+     [
+      "8",
+      "28",
+      "82"
+     ],
+     [
+      "16",
+      "40",
+      "130"
+     ]
+    ]
+   }
+  },
+  "sensory-receptors-coding-s2": {
+   "kind": "quantitative",
+   "title": "Ten seconds of pressure",
+   "text": "A blunt probe is pressed on the skin at 0 seconds, held still, and lifted at 10 seconds. Action potentials are recorded from two sensory axons that end below the probe.",
+   "invented": true,
+   "table": {
+    "caption": "Firing of two axons (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Axon 1 (per second)",
+     "Axon 2 (per second)"
+    ],
+    "rows": [
+     [
+      "Just after contact",
+      "120",
+      "90"
+     ],
+     [
+      "1 s",
+      "2",
+      "48"
+     ],
+     [
+      "5 s",
+      "0",
+      "40"
+     ],
+     [
+      "Just before lifting",
+      "0",
+      "38"
+     ],
+     [
+      "Just after lifting",
+      "95",
+      "0"
+     ]
+    ]
+   }
+  },
+  "sensory-receptors-coding-s3": {
+   "kind": "quantitative",
+   "title": "Finding the edge",
+   "text": "The edge of a ruler presses on a row of six receptors. Each one drives a neuron in the spinal cord. The neuron’s output is its own input minus 0.2 times the input of each direct neighbor. Two outputs are left for you.",
+   "invented": true,
+   "table": {
+    "caption": "Input and output across the edge (invented data for practice)",
+    "cols": [
+     "Position",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Input (per second)",
+      "50",
+      "50",
+      "50",
+      "10",
+      "10",
+      "10"
+     ],
+     [
+      "Output (per second)",
+      "not used",
+      "30",
+      "?",
+      "?",
+      "6",
+      "not used"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-sensory-receptors-coding-1",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A pull of 1 mN gives a receptor potential but no action potentials. Why?",
+   "stimulus": "sensory-receptors-coding-s1",
+   "options": [
+    "The receptor did not sense such a weak pull",
+    "The change was too small to reach threshold",
+    "The action potentials were too small to be seen",
+    "The axon was still in its refractory period"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The receptor potential is graded, and the action potential is not.",
+    "options": [
+     "It did: its membrane changed by 4 mV.",
+     "Right: a receptor potential is graded, so it can be too small to start an action potential.",
+     "Action potentials have the same size each time. A weak pull does not give small ones.",
+     "There was no action potential before it."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-2",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Above threshold, firing here rises in a straight line with the receptor potential. How many action potentials per second do you expect at 23 mV?",
+   "stimulus": "sensory-receptors-coding-s1",
+   "why": {
+    "correct": "From 18 to 28 mV firing rises by 40 per second, which is 4 for each mV. 23 mV is 5 mV above 18, so 42 + 5 × 4 = 62 per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      42,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "/s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        23,
+        4
+       ]
+      },
+      "why": "The line does not pass through zero. Start from a point on it, such as 18 mV and 42 per second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-3",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The force doubles from 8 to 16 mN. What do the receptor potential and the firing do?",
+   "stimulus": "sensory-receptors-coding-s1",
+   "options": [
+    "Both of them double",
+    "Neither of them changes, as the receptor is at its limit",
+    "The receptor potential grows and the size of each action potential grows with it",
+    "Both rise, but by much less than double"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many receptors squeeze a wide range of strengths into a small range of voltages.",
+    "options": [
+     "28 to 40 mV is less than double, and so is 82 to 130.",
+     "Both still rise.",
+     "Action potentials do not grow. They come more often.",
+     "Right: each doubling of the force adds roughly 10 to 12 mV. That lets one receptor cover a wide range."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-4",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A toxin that blocks voltage-gated Na<sup>+</sup> channels is added. The pull is 8 mN. What will the two electrodes show?",
+   "stimulus": "sensory-receptors-coding-s1",
+   "options": [
+    "No receptor potential and no action potentials",
+    "No receptor potential, but 82 action potentials per second",
+    "A receptor potential of about 28 mV and no action potentials",
+    "A receptor potential of about 28 mV and 82 action potentials per second"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two steps with two sets of channels. The stimulus opens the first set, and voltage opens the second.",
+    "options": [
+     "Stretch opens other channels, which the toxin leaves alone.",
+     "Without a receptor potential nothing would start the action potentials.",
+     "Right: stretch-gated channels still open. The next step, which needs voltage-gated channels, is missing.",
+     "Action potentials need voltage-gated Na<sup>+</sup> channels."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-5",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of receptor does axon 1 come from?",
+   "stimulus": "sensory-receptors-coding-s2",
+   "options": [
+    "A phasic, rapidly adapting one",
+    "A tonic, slowly adapting one",
+    "One that is damaged after 1 second",
+    "One that senses heat, not pressure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It reports change: on and off.",
+    "options": [
+     "Right: it fires when the pressure changes and is silent while the pressure is steady.",
+     "That fits axon 2, which keeps firing as long as the probe presses.",
+     "It fires again when the probe is lifted, so it still works.",
+     "It responded to contact and to lifting."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-6",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the firing of axon 2 fall from just after contact to just before lifting?",
+   "stimulus": "sensory-receptors-coding-s2",
+   "why": {
+    "correct": "(90 − 38)/90 = 0.58, so it falls by 58%. It adapts too, just slowly and in part."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          38
+         ]
+        },
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          38,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "That is the percentage that is left. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-7",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question can the brain answer from axon 2 but not from axon 1?",
+   "stimulus": "sensory-receptors-coding-s2",
+   "options": [
+    "Did something touch the skin?",
+    "When did the probe leave the skin?",
+    "Is the probe still pressing after 8 seconds?",
+    "Is the probe hot or cold?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tonic receptors tell the brain how strong a steady stimulus is and that it goes on.",
+    "options": [
+     "Both axons fire at contact.",
+     "Axon 1 marks that moment with a burst.",
+     "Right: from 5 to 10 seconds axon 1 is silent, and axon 2 fires at about 40 per second.",
+     "Neither recording tells you about temperature."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-8",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The probe now vibrates 100 times a second. Which axon follows it better, and why?",
+   "stimulus": "sensory-receptors-coding-s2",
+   "options": [
+    "Axon 2, because it has the higher firing during steady pressure",
+    "Axon 1, because each push is a new change",
+    "Axon 2, because it adapts more slowly",
+    "Neither, because vibration is too weak to reach threshold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fast adaptation is a feature: it makes a receptor a detector of change.",
+    "options": [
+     "Steady firing does not show the rhythm of a vibration.",
+     "Right: it answers each change with new action potentials. A vibration is nothing but change.",
+     "Slow adaptation is an advantage for steady pressure.",
+     "Both reached threshold with ordinary contact."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-9",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the output at position 3, just inside the edge?",
+   "stimulus": "sensory-receptors-coding-s3",
+   "why": {
+    "correct": "Its neighbors have inputs of 50 and 10. 50 − 0.2 × (50 + 10) = 50 − 12 = 38 per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        {
+         "fn": "add",
+         "args": [
+          50,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "/s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "That uses 50 for both neighbors. The one on the right has an input of 10."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          50
+         ]
+        }
+       ]
+      },
+      "why": "Subtract a share for both neighbors, not for one of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-10",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the output at position 4, just outside the edge. Then give the number that the formula gives.",
+   "stimulus": "sensory-receptors-coding-s3",
+   "why": {
+    "correct": "10 − 0.2 × (50 + 10) = 10 − 12 = −2. A neuron cannot fire less than zero times, so it is silent."
+   },
+   "setup": {
+    "answer": "10 - 0.2 * (50 + 10)",
+    "mistakes": [
+     {
+      "expr": "10 - 0.2 * (10 + 10)",
+      "why": "That is position 5. The left neighbor of position 4 has an input of 50."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       10,
+       {
+        "fn": "mul",
+        "args": [
+         0.2,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-11",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the outputs compare with the inputs across the edge?",
+   "stimulus": "sensory-receptors-coding-s3",
+   "options": [
+    "The step between the two sides disappears",
+    "Each output is simply its own input made 20% smaller",
+    "The outputs move the edge one position to the right",
+    "The strongest and the weakest output lie side by side at the edge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lateral inhibition turns up the contrast at borders.",
+    "options": [
+     "The step gets clearer. Inputs go from 50 to 10, outputs from 38 to 0.",
+     "The two positions beside the edge change by a different amount than the others.",
+     "The largest jump is still between positions 3 and 4.",
+     "Right: 38 is above the 30 farther in, and 0 is below the 6 farther out."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-12",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does sensory transduction mean?",
+   "options": [
+    "Turning a stimulus into a voltage change",
+    "Sending action potentials to the brain",
+    "Making a weak stimulus stronger",
+    "Becoming aware of a stimulus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pressure, light, sound and odors are all turned into the same currency.",
+    "options": [
+     "Right: whatever the energy of the stimulus was, the nervous system works with membrane potentials.",
+     "That comes later. It is conduction along the axon.",
+     "Some receptors do amplify, but that is not what the word means.",
+     "Awareness needs the cortex. Plenty of sensory signals never get that far."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-13",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You rub your closed eyes and see spots of light, although no light has entered. Which idea explains it?",
+   "options": [
+    "Receptor adaptation",
+    "Lateral inhibition",
+    "Labeled lines",
+    "A graded receptor potential"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The adequate stimulus for the eye is light, but strong pressure can set it off too. The brain reads the line, not the cause.",
+    "options": [
+     "That would make a response fade. Here one appears.",
+     "That sharpens edges between neighbors.",
+     "Right: pressure set off the visual pathway, and activity there is felt as light.",
+     "That explains strength, not kind."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-14",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A touch on the skin gets firmer. Which changes tell the brain that it is stronger? Select all that apply.",
+   "options": [
+    "Each active axon fires more often",
+    "Each action potential gets taller",
+    "More axons become active",
+    "Action potentials travel faster along the axon"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Strength is coded by how often and by how many.",
+    "options": [
+     "Right: this is a frequency code.",
+     "Action potentials are all-or-none.",
+     "Right: receptors farther away and less sensitive ones join in. This is a population code.",
+     "Speed depends on the diameter and the myelin, not on the stimulus."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-15",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two sensory neurons serve a patch of skin. The receptive fields of neurons on the fingertip are far smaller than those on the back. What follows? Select all that apply.",
+   "options": [
+    "A touch on the back gives larger action potentials",
+    "Two points close together are told apart better on the fingertip",
+    "The fingertip has fewer axons for each square centimeter",
+    "The back has no sense of touch"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Many small fields give a sharp map.",
+    "options": [
+     "Size does not depend on the field.",
+     "Right: they fall into two different fields there, and into one field on the back.",
+     "Small fields need more axons to cover the same area.",
+     "It has one. It is less good at saying where."
+    ]
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-16",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for a touch receptor.",
+   "why": {
+    "correct": "Most human receptors depolarize when they are stimulated. The light receptors of the eye are the famous exception."
+   },
+   "specific": {
+    "frame": "The push opens ___. The current that follows is ___, and it makes a ___ receptor potential.",
+    "slots": {
+     "a": {
+      "label": "What opens",
+      "options": [
+       "stretch-gated channels",
+       "voltage-gated channels"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These open next, once the voltage has changed."
+      }
+     },
+     "b": {
+      "label": "Direction of the current",
+      "options": [
+       "inward",
+       "outward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive ions enter down their electrochemical gradient."
+      }
+     },
+     "c": {
+      "label": "Kind of change",
+      "options": [
+       "graded, depolarizing",
+       "all-or-none, depolarizing",
+       "graded, hyperpolarizing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes the action potential, one step later.",
+       "2": "Positive charge entering makes the inside less negative."
+      }
+     }
+    },
+    "model": "The push opens stretch-gated channels. The current that follows is inward, and it makes a graded, depolarizing receptor potential."
+   }
+  },
+  {
+   "id": "hph-sensory-receptors-coding-17",
+   "unit": "sensory-physiology",
+   "topic": "sensory-receptors-coding",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person holding 300 g just notices a change when 9 g are added. If the smallest noticeable change is a constant fraction of the starting weight, how many grams must be added to 1200 g?",
+   "why": {
+    "correct": "The fraction is 9/300 = 0.03. For 1200 g that is 0.03 × 1200 = 36 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1200,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The rule keeps the fraction the same, not the number of grams."
+     }
+    ]
+   }
+  }
+ ]
+}
