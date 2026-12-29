@@ -2597,6 +2597,81 @@
    ]
   },
   {
+   "id": "organelle",
+   "term": "organelle",
+   "aliases": [
+    "organelles"
+   ],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": []
+  },
+  {
+   "id": "cytosol",
+   "term": "cytosol",
+   "aliases": [],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": [
+    "organelle"
+   ]
+  },
+  {
+   "id": "endoplasmic-reticulum",
+   "term": "endoplasmic reticulum",
+   "aliases": [
+    "rough ER",
+    "smooth ER"
+   ],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": [
+    "organelle"
+   ]
+  },
+  {
+   "id": "golgi-apparatus",
+   "term": "Golgi apparatus",
+   "aliases": [
+    "Golgi"
+   ],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": [
+    "organelle"
+   ]
+  },
+  {
+   "id": "gene-expression",
+   "term": "gene expression",
+   "aliases": [
+    "expressed gene"
+   ],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": []
+  },
+  {
+   "id": "transcription",
+   "term": "transcription",
+   "aliases": [],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": [
+    "gene-expression"
+   ]
+  },
+  {
+   "id": "translation",
+   "term": "translation",
+   "aliases": [],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": [
+    "transcription"
+   ]
+  },
+  {
+   "id": "mitosis",
+   "term": "mitosis",
+   "aliases": [],
+   "taughtIn": "cells-genes-proteins",
+   "dependsOn": []
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [
@@ -3122,9 +3197,10 @@
   },
   {
    "id": "transcellular-transport",
-   "term": "transcellular",
+   "term": "transcellular route",
    "aliases": [
-    "transcellular route"
+    "transcellular transport",
+    "transcellular path"
    ],
    "taughtIn": "epithelial-transport",
    "dependsOn": [
@@ -3225,6 +3301,78 @@
    "taughtIn": "nernst-equilibrium-potential",
    "dependsOn": [
     "equilibrium-potential"
+   ]
+  },
+  {
+   "id": "driving-force",
+   "term": "driving force",
+   "aliases": [
+    "driving forces",
+    "electrochemical driving force"
+   ],
+   "taughtIn": "driving-force-conductance",
+   "dependsOn": [
+    "equilibrium-potential",
+    "membrane-potential"
+   ]
+  },
+  {
+   "id": "conductance",
+   "term": "conductance",
+   "aliases": [
+    "conductances",
+    "membrane conductance"
+   ],
+   "taughtIn": "driving-force-conductance",
+   "dependsOn": [
+    "ion-channel",
+    "resistance"
+   ]
+  },
+  {
+   "id": "inward-current",
+   "term": "inward current",
+   "aliases": [
+    "inward currents"
+   ],
+   "taughtIn": "driving-force-conductance",
+   "dependsOn": [
+    "driving-force"
+   ]
+  },
+  {
+   "id": "outward-current",
+   "term": "outward current",
+   "aliases": [
+    "outward currents"
+   ],
+   "taughtIn": "driving-force-conductance",
+   "dependsOn": [
+    "driving-force"
+   ]
+  },
+  {
+   "id": "current-voltage-relationship",
+   "term": "current-voltage relationship",
+   "aliases": [
+    "I-V curve",
+    "current-voltage curve"
+   ],
+   "taughtIn": "driving-force-conductance",
+   "dependsOn": [
+    "conductance",
+    "driving-force"
+   ]
+  },
+  {
+   "id": "reversal-potential",
+   "term": "reversal potential",
+   "aliases": [
+    "reversal potentials"
+   ],
+   "taughtIn": "driving-force-conductance",
+   "dependsOn": [
+    "current-voltage-relationship"
    ]
   },
   {
@@ -3631,6 +3779,65 @@
    "taughtIn": "frank-starling",
    "dependsOn": [
     "frank-starling-relationship"
+   ]
+  },
+  {
+   "id": "contractility",
+   "term": "contractility",
+   "aliases": [
+    "inotropy",
+    "inotropic effect"
+   ],
+   "taughtIn": "contractility-afterload",
+   "dependsOn": [
+    "calcium-induced-calcium-release"
+   ]
+  },
+  {
+   "id": "afterload",
+   "term": "afterload",
+   "aliases": [],
+   "taughtIn": "contractility-afterload",
+   "dependsOn": [
+    "stroke-volume"
+   ]
+  },
+  {
+   "id": "ventricular-wall-stress",
+   "term": "wall stress",
+   "aliases": [],
+   "taughtIn": "contractility-afterload",
+   "dependsOn": [
+    "afterload"
+   ]
+  },
+  {
+   "id": "phospholamban",
+   "term": "phospholamban",
+   "aliases": [],
+   "taughtIn": "contractility-afterload",
+   "dependsOn": [
+    "contractility"
+   ]
+  },
+  {
+   "id": "chronotropic-effect",
+   "term": "chronotropic effect",
+   "aliases": [],
+   "taughtIn": "contractility-afterload",
+   "dependsOn": [
+    "sinoatrial-node"
+   ]
+  },
+  {
+   "id": "cardiac-glycoside",
+   "term": "cardiac glycoside",
+   "aliases": [
+    "digoxin"
+   ],
+   "taughtIn": "contractility-afterload",
+   "dependsOn": [
+    "contractility"
    ]
   }
  ],

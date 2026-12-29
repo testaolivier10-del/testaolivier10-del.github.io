@@ -1,0 +1,729 @@
+{
+ "stimuli": {
+  "driving-force-conductance-s1": {
+   "kind": "quantitative",
+   "title": "One channel of an unknown kind",
+   "text": "A patch of membrane that holds a single channel is sealed onto a glass tube. The voltage is stepped, and the current is read while the channel is open. In this dish <i>E</i><sub>K</sub> is −85 mV, <i>E</i><sub>Cl</sub> is −60 mV and <i>E</i><sub>Na</sub> is +48 mV.",
+   "invented": true,
+   "table": {
+    "caption": "Current through one channel (invented data for practice)",
+    "cols": [
+     "Membrane potential (mV)",
+     "Current while open (pA)"
+    ],
+    "rows": [
+     [
+      "−80",
+      "−3.2"
+     ],
+     [
+      "−40",
+      "−2.2"
+     ],
+     [
+      "0",
+      "−1.2"
+     ],
+     [
+      "+40",
+      "−0.2"
+     ],
+     [
+      "+80",
+      "+0.8"
+     ]
+    ]
+   }
+  },
+  "driving-force-conductance-s2": {
+   "kind": "visual",
+   "title": "Two currents in one cell",
+   "text": "The graph shows the K<sup>+</sup> current and the Na<sup>+</sup> current of one cell. Each has a constant conductance over this range.",
+   "invented": true,
+   "figure": "driving-force-conductance-two-lines"
+  },
+  "driving-force-conductance-s3": {
+   "kind": "quantitative",
+   "title": "Chloride in three cells",
+   "text": "Cl<sup>−</sup> can leave a cell or enter it. The table gives the membrane potential, the equilibrium potential for Cl<sup>−</sup> and the Cl<sup>−</sup> conductance in three cells.",
+   "invented": true,
+   "table": {
+    "caption": "Chloride in three cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Membrane potential (mV)",
+     "<i>E</i><sub>Cl</sub> (mV)",
+     "Cl<sup>−</sup> conductance (nS)"
+    ],
+    "rows": [
+     [
+      "Airway cell",
+      "−50",
+      "−30",
+      "6.0"
+     ],
+     [
+      "Airway cell with a faulty Cl<sup>−</sup> channel",
+      "−50",
+      "−30",
+      "0.3"
+     ],
+     [
+      "Nerve cell",
+      "−65",
+      "−75",
+      "3.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-driving-force-conductance-1",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the conductance of the open channel, in pS? (1 pA divided by 1 mV is 1 nS, or 1000 pS.)",
+   "stimulus": "driving-force-conductance-s1",
+   "why": {
+    "correct": "Conductance is the slope: $\\frac{0.8 - (-3.2)}{80 - (-80)} = \\frac{4.0\\ \\text{pA}}{160\\ \\text{mV}} = 0.025$ nS = 25 pS."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.8,
+          -3.2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          80,
+          -80
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pS",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That divides the current at −80 mV by −80 mV. The line does not pass through 0 mV, so use the slope."
+     },
+     {
+      "value": 0.025,
+      "why": "That is in nS. Multiply by 1000 for pS."
+     },
+     {
+      "value": 40000,
+      "why": "You divided the voltage by the current. Conductance is current over voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-2",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what membrane potential would the current be zero, in mV?",
+   "stimulus": "driving-force-conductance-s1",
+   "why": {
+    "correct": "From +40 mV the current must rise by 0.2 pA. The slope is 0.025 pA per mV, so that takes 8 mV: +48 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.025
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "The current is zero closer to +40 than to +80. Use the slope, not the midpoint."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-3",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ion does this channel let through?",
+   "stimulus": "driving-force-conductance-s1",
+   "options": [
+    "K<sup>+</sup>",
+    "Cl<sup>−</sup>",
+    "Na<sup>+</sup>",
+    "K<sup>+</sup> and Na<sup>+</sup> equally"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The voltage where the current flips is a fingerprint of the ion.",
+    "options": [
+     "Its current would change direction at −85 mV.",
+     "Its current would change direction at −60 mV.",
+     "Right: the current changes direction at +48 mV, the equilibrium potential of Na<sup>+</sup> in this dish.",
+     "The current would then change direction about halfway between −85 and +48 mV."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-4",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which of the five voltages does Na<sup>+</sup> flow into the cell fastest?",
+   "stimulus": "driving-force-conductance-s1",
+   "options": [
+    "−80 mV",
+    "0 mV",
+    "+40 mV",
+    "+80 mV"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The conductance is the same at each voltage. The driving force is what changes.",
+    "options": [
+     "Right: it is farthest below +48 mV, so the driving force is largest.",
+     "The driving force here is 48 mV. At −80 mV it is 128 mV.",
+     "Only 8 mV of driving force is left here.",
+     "Above +48 mV Na<sup>+</sup> flows out."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-5",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the conductance for K<sup>+</sup>, in nS?",
+   "stimulus": "driving-force-conductance-s2",
+   "why": {
+    "correct": "From −90 mV to +10 mV the K<sup>+</sup> current goes from 0 to +400 pA: 400/100 = 4 nS."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "nS",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the slope of the sodium line."
+     },
+     {
+      "value": 40,
+      "why": "That divides 400 by 10. The line starts at −90 mV, not at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-6",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At −40 mV, which way does each ion flow?",
+   "stimulus": "driving-force-conductance-s2",
+   "options": [
+    "K<sup>+</sup> in, Na<sup>+</sup> out",
+    "Both ions flow in",
+    "Both ions flow out",
+    "K<sup>+</sup> out, Na<sup>+</sup> in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Above the zero line is outward, and below it is inward.",
+    "options": [
+     "Both are reversed.",
+     "The K<sup>+</sup> line is above zero at −40 mV, so K<sup>+</sup> leaves.",
+     "The Na<sup>+</sup> line is below zero at −40 mV, so Na<sup>+</sup> enters.",
+     "Right: the K<sup>+</sup> current is positive and the Na<sup>+</sup> current is negative."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-7",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the total of the two currents at −40 mV, in pA?",
+   "stimulus": "driving-force-conductance-s2",
+   "why": {
+    "correct": "K<sup>+</sup>: 4 × (−40 + 90) = +200 pA. Na<sup>+</sup>: 2 × (−40 − 60) = −200 pA. They add up to 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "ohmCurrent",
+       "args": [
+        4,
+        -40,
+        -90
+       ]
+      },
+      {
+       "fn": "ohmCurrent",
+       "args": [
+        2,
+        -40,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pA",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "The two currents have opposite signs, so they cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-8",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With no electrode holding it, the voltage of this cell is free to move. Where does it go?",
+   "stimulus": "driving-force-conductance-s2",
+   "options": [
+    "To −90 mV, because K<sup>+</sup> has the larger conductance",
+    "To −40 mV, because the two currents cancel there",
+    "To 0 mV, because the charges will even out",
+    "To −15 mV, halfway between the two zero points"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The voltage of a cell settles where the total current is zero. The next topic builds on this.",
+    "options": [
+     "At −90 mV K<sup>+</sup> has no net flow but Na<sup>+</sup> still enters, so the voltage would rise.",
+     "Right: anywhere else the net current pushes the voltage back toward −40 mV.",
+     "At 0 mV the outward current is larger, so the inside turns more negative.",
+     "Halfway needs equal conductances. Here K<sup>+</sup> pulls twice as hard."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-9",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Cl<sup>−</sup> current in the first airway cell, in pA? Give the sign.",
+   "stimulus": "driving-force-conductance-s3",
+   "why": {
+    "correct": "<i>I</i> = 6.0 nS × (−50 − (−30)) mV = 6.0 × (−20) = −120 pA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ohmCurrent",
+     "args": [
+      6,
+      -50,
+      -30
+     ]
+    },
+    "prob": false,
+    "unit": "pA",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "The driving force is −50 − (−30) = −20 mV. Keep the sign."
+     },
+     {
+      "value": -480,
+      "why": "−30 is negative, so subtracting it adds 30: −50 + 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-10",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Cl<sup>−</sup> current in the first airway cell is negative. Which way do Cl<sup>−</sup> ions move?",
+   "stimulus": "driving-force-conductance-s3",
+   "options": [
+    "Out of the cell",
+    "Into the cell",
+    "Neither way, since the current is negative",
+    "Out through half the channels and in through half"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The names inward and outward follow positive charge. For Cl<sup>−</sup> the ions go the other way. In the airway this Cl<sup>−</sup> draws water after it and keeps mucus wet.",
+    "options": [
+     "Right: negative charge leaving counts the same as positive charge entering.",
+     "Cl<sup>−</sup> entering would carry negative charge in, which is an outward current.",
+     "The sign shows the direction. It does not mean zero.",
+     "That would give a current of zero."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-11",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does so little Cl<sup>−</sup> leave the cell with the faulty channel?",
+   "stimulus": "driving-force-conductance-s3",
+   "options": [
+    "Its driving force is smaller",
+    "Its equilibrium potential has moved",
+    "Its conductance is 20 times lower",
+    "Its membrane potential is less negative"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Current needs both a push and a path. Cystic fibrosis is a loss of the path for Cl<sup>−</sup>.",
+    "options": [
+     "Both airway cells have the same 20 mV.",
+     "It is −30 mV in both.",
+     "Right: the push is the same, but the path is narrow.",
+     "It is −50 mV in both."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-12",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the Cl<sup>−</sup> current in the nerve cell. Then give the number in pA.",
+   "stimulus": "driving-force-conductance-s3",
+   "why": {
+    "correct": "3.0 × (−65 + 75) = 3.0 × 10 = +30 pA. It is outward, so Cl<sup>−</sup> enters and the inside turns more negative."
+   },
+   "setup": {
+    "answer": "3.0 * (-65 - (-75))",
+    "mistakes": [
+     {
+      "expr": "3.0 * (-75 - (-65))",
+      "why": "The order is the membrane potential minus the equilibrium potential."
+     },
+     {
+      "expr": "3.0 * (-65 - 75)",
+      "why": "The equilibrium potential is −75, so subtracting it adds 75."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ohmCurrent",
+      "args": [
+       3,
+       -65,
+       -75
+      ]
+     },
+     "prob": false,
+     "unit": "pA",
+     "askUnit": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-13",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the driving force on an ion?",
+   "options": [
+    "The number of its channels that are open",
+    "The membrane potential minus its equilibrium potential",
+    "Its concentration outside minus its concentration inside",
+    "The charge on the ion times the membrane potential"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a voltage difference, in millivolts.",
+    "options": [
+     "That sets the conductance.",
+     "Right: it is how far the ion is from balance.",
+     "That leaves out the electrical pull.",
+     "That leaves out the concentration gradient."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-14",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell sits at −70 mV, and <i>E</i><sub>Na</sub> is +60 mV. What is the driving force on Na<sup>+</sup>, in mV?",
+   "why": {
+    "correct": "−70 − 60 = −130 mV. The minus sign means inward for a positive ion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "drivingForce",
+     "args": [
+      -70,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "The order is membrane potential minus equilibrium potential, which gives a negative number here."
+     },
+     {
+      "value": -10,
+      "why": "60 is positive, so subtract it: −70 − 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-15",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell has 2000 K<sup>+</sup> channels of 10 pS each, and 15% are open on average. <i>E</i><sub>K</sub> is −95 mV and the cell is at −35 mV. What is the K<sup>+</sup> current, in pA?",
+   "why": {
+    "correct": "Open channels: 300. Conductance: 300 × 10 pS = 3000 pS = 3.0 nS. Driving force: 60 mV. Current: 3.0 × 60 = 180 pA outward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ohmCurrent",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2000,
+          0.15,
+          10
+         ]
+        },
+        1000
+       ]
+      },
+      -35,
+      -95
+     ]
+    },
+    "prob": false,
+    "unit": "pA",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 1200,
+      "why": "Only 15% of the channels are open at any moment."
+     },
+     {
+      "value": 180000,
+      "why": "10 pS is 0.010 nS. Change to nS before you multiply by mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-16",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "K<sup>+</sup> channels are open in a cell at −70 mV, and <i>E</i><sub>K</sub> is −90 mV. Which changes would make more K<sup>+</sup> leave each second? Select all that apply.",
+   "options": [
+    "More K<sup>+</sup> channels open",
+    "K<sup>+</sup> outside rises, so <i>E</i><sub>K</sub> becomes −75 mV",
+    "The membrane potential is held at −90 mV",
+    "The membrane potential is moved to −30 mV"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Raise the conductance or raise the driving force.",
+    "options": [
+     "Right: the conductance rises.",
+     "The driving force falls from 20 to 5 mV, so less leaves.",
+     "The driving force is then zero.",
+     "Right: the driving force rises from 20 to 60 mV."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-17",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many Na<sup>+</sup> channels are open in a cell at the instant when its membrane potential equals <i>E</i><sub>Na</sub>. Which statements are right? Select all that apply.",
+   "options": [
+    "The Na<sup>+</sup> conductance is zero",
+    "The Na<sup>+</sup> concentrations inside and outside are equal",
+    "The net Na<sup>+</sup> current is zero",
+    "The Na<sup>+</sup> driving force is at its largest"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Zero current can mean no path or no push. Here it is no push.",
+    "options": [
+     "Not right: the channels are open, so the path is wide.",
+     "Not right: they are far apart, and the voltage balances them.",
+     "Right: there is a path but no driving force.",
+     "Not right: it is zero at this voltage."
+    ]
+   }
+  },
+  {
+   "id": "hph-driving-force-conductance-18",
+   "unit": "electrical-signals",
+   "topic": "driving-force-conductance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement for a cell at −60 mV with open Ca²⁺ channels. E for Ca²⁺ is about +120 mV.",
+   "why": {
+    "correct": "A flowing ion takes the cell toward its own equilibrium potential."
+   },
+   "specific": {
+    "frame": "The driving force is ___. Ca²⁺ flows ___, and the inside becomes more ___.",
+    "slots": {
+     "a": {
+      "label": "Driving force",
+      "options": [
+       "−180 mV",
+       "+60 mV",
+       "−60 mV"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Subtract: −60 − 120, not −60 + 120.",
+       "2": "That is the membrane potential. Subtract +120 from it."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "in",
+       "out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The inside is far below +120 mV, so both forces draw Ca²⁺ in."
+      }
+     },
+     "c": {
+      "label": "Inside",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive charge is coming in."
+      }
+     }
+    },
+    "model": "The driving force is −180 mV. Ca²⁺ flows in, and the inside becomes more positive."
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<p>A nerve cell sits at −70 mV. Potassium is almost balanced there, since <i>E</i><sub>K</sub> is about −96 mV. Sodium is nowhere near balance, with <i>E</i><sub>Na</sub> at about +66 mV. Open the same number of channels for each, and about five times as much Na<sup>+</sup> enters as K<sup>+</sup> leaves. To predict a current you need both the path and the push.</p>
+
+<h2>The push: driving force</h2>
+<p>From "The Nernst equation": each ion has a voltage at which it is balanced. The <b>driving force</b> is how far the cell is from it.</p>
+<p>$$driving\ force = V_m - E_{ion}$$</p>
+<figure id="fig-ladder" data-fig="driving-force-conductance-ladder"><figcaption>A cell at −70 mV. The arrows are the driving forces, drawn to scale.</figcaption></figure>
+<p>For Na<sup>+</sup> at −70 mV: −70 − 66 = −136 mV. For K<sup>+</sup>: −70 − (−96) = +26 mV. For a positive ion a negative driving force means inward, and a positive one means outward.</p>
+
+<h2>The path: conductance</h2>
+<p><b>Conductance</b>, <i>g</i>, says how easily an ion gets through. It is the reverse of resistance: <i>g</i> = 1/<i>R</i>. The unit is the siemens (S). One open channel has a conductance of around 5 to 200 picosiemens (pS). For a whole cell we add up the open channels, and the total is usually in nanosiemens (nS).</p>
+<p>So opening channels raises conductance. It does not change the driving force by itself.</p>
+
+<h2>Put together: current</h2>
+<p>This is the rule from "Flow down gradients" in electrical form, and it is a version of Ohm's law:</p>
+<p>$$I = g \times (V_m - E)$$</p>
+<p>The units work out neatly: nS × mV = pA.</p>
+<table class="compare">
+<thead><tr><th></th><th>Inward current</th><th>Outward current</th></tr></thead>
+<tbody>
+<tr><th>Sign</th><td>Negative</td><td>Positive</td></tr>
+<tr><th>Charge</th><td>Positive in, or negative out</td><td>Positive out, or negative in</td></tr>
+<tr><th>Effect on the inside</th><td>More positive</td><td>More negative</td></tr>
+<tr><th>Examples</th><td>Na<sup>+</sup> or Ca<sup>2+</sup> entering</td><td>K<sup>+</sup> leaving, Cl<sup>−</sup> entering</td></tr>
+</tbody>
+</table>
+<p>Cl<sup>−</sup> is the one that catches people. When Cl<sup>−</sup> <i>enters</i>, negative charge comes in, and that counts as an <i>outward</i> current.</p>
+<div class="worked">
+<p><b>Worked problem: two currents at once.</b> A cell at −60 mV has 5 nS of K<sup>+</sup> conductance (<i>E</i><sub>K</sub> = −90 mV) and 0.5 nS of Na<sup>+</sup> conductance (<i>E</i><sub>Na</sub> = +60 mV). Find each current and the total.</p>
+<p><b>1. K<sup>+</sup>.</b> 5 × (−60 − (−90)) = 5 × 30 = +150 pA, outward.</p>
+<p><b>2. Na<sup>+</sup>.</b> 0.5 × (−60 − 60) = 0.5 × (−120) = −60 pA, inward.</p>
+<p><b>3. Total.</b> +150 − 60 = +90 pA, outward.</p>
+<p><b>4. What happens next.</b> Positive charge is leaving overall, so the inside becomes more negative. As it does, the K<sup>+</sup> push shrinks and the Na<sup>+</sup> push grows, until the two currents cancel.</p>
+</div>
+
+<h2>Reading an I-V graph</h2>
+<p>Hold a membrane at one voltage after another, measure the current each time and plot it. That is a <b>current-voltage relationship</b>, or I-V curve.</p>
+<figure id="fig-iv" data-fig="driving-force-conductance-two-lines"><figcaption>Each line crosses zero at the equilibrium potential of its ion. The steeper line has the higher conductance.</figcaption></figure>
+<p>Read it in three steps:</p>
+<ol>
+<li><b>Where does it cross zero?</b> That is the <b>reversal potential</b>. For a channel that passes one ion, it is the equilibrium potential of that ion, so it tells you which ion it is.</li>
+<li><b>How steep is it?</b> The slope is the conductance.</li>
+<li><b>Is it straight?</b> A straight line means the conductance is the same at each voltage. A bend means that channels open or close with voltage. You will meet those soon.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: identify a channel.</b> A current is −45 pA at −60 mV and +15 pA at −20 mV, on a straight line. What are the conductance and the reversal potential?</p>
+<p><b>1. Slope.</b> (15 − (−45)) / (−20 − (−60)) = 60/40 = 1.5 nS.</p>
+<p><b>2. Zero crossing.</b> From −20 mV the current must fall by 15 pA. That takes 15/1.5 = 10 mV, so the reversal potential is −30 mV.</p>
+<p><b>3. Meaning.</b> In most nerve cells no common ion has its equilibrium potential at −30 mV. The channel may let more than one ion through, and its reversal potential then lies between theirs.</p>
+</div>
+
+<h2>Path and push are separate</h2>
+<p>A current of zero can have two causes. The channels may be closed, so there is no path. Or the cell may sit at the equilibrium potential, so there is no push. To tell them apart, change the voltage. If the channels are open, a current appears.</p>
+<p>One more rule will carry you through the next chapters. <b>An ion that flows takes the cell toward its own equilibrium potential.</b> Open Na<sup>+</sup> channels and the inside heads for +66 mV. Open K<sup>+</sup> channels and it heads for −96 mV. How close it gets depends on which other channels are open.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing current by the membrane potential.</b> Divide by the driving force, or take the slope of the line.</li>
+<li><b>Losing a sign.</b> Subtracting a negative number adds it.</li>
+<li><b>Reading a negative current as "ions leaving".</b> Negative means positive charge comes in.</li>
+<li><b>Mixing pS and nS.</b> 1000 pS = 1 nS.</li>
+</ul>

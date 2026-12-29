@@ -1,0 +1,72 @@
+{
+ "topic": "driving-force-conductance",
+ "hook": "Open one sodium channel in a nerve cell and millions of ions a second pour in. Open one potassium channel in the same cell and only a trickle leaves. The pores are much alike. The difference is the push.",
+ "prereq": [
+  {
+   "q": "K<sup>+</sup> is at its equilibrium potential. What is its net flow through open channels?",
+   "options": [
+    "Zero",
+    "Inward",
+    "Outward"
+   ],
+   "correct": 0,
+   "why": "At that voltage the electrical pull cancels the concentration gradient.",
+   "review": "nernst-equilibrium-potential"
+  },
+  {
+   "q": "A pressure difference stays the same and resistance doubles. What happens to flow?",
+   "options": [
+    "It halves",
+    "It doubles",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Flow is the driving difference divided by resistance.",
+   "review": "gradients-flow-resistance"
+  }
+ ],
+ "figure": {
+  "figure": "driving-force-conductance-ladder",
+  "caption": "The same cell pulls hard on Na<sup>+</sup> and Ca<sup>2+</sup>, and only gently on K<sup>+</sup>."
+ },
+ "chain": [
+  {
+   "cause": "The cell sits away from an ion's equilibrium potential",
+   "effect": "there is a driving force on that ion"
+  },
+  {
+   "cause": "Channels for that ion open",
+   "effect": "its conductance rises"
+  },
+  {
+   "cause": "Driving force times conductance",
+   "effect": "gives the current"
+  },
+  {
+   "cause": "The current moves charge",
+   "effect": "the voltage shifts toward that ion's equilibrium potential"
+  }
+ ],
+ "ideas": [
+  "Driving force = <i>V</i><sub>m</sub> − <i>E</i>, in mV.",
+  "Current: <i>I</i> = <i>g</i> × (<i>V</i><sub>m</sub> − <i>E</i>). With <i>g</i> in nS and voltage in mV, the answer is in pA.",
+  "A negative current is <b>inward</b>: positive charge enters, or negative charge leaves.",
+  "On an I-V graph the slope is the conductance, and the zero crossing is the reversal potential.",
+  "No current can mean closed channels or no driving force."
+ ],
+ "misconception": {
+  "wrong": "If a channel is open, its ion must be flowing.",
+  "right": "An open channel is only a path. At the ion's equilibrium potential there is no push, so there is no net flow."
+ },
+ "check": [
+  "hph-driving-force-conductance-1",
+  "hph-driving-force-conductance-3",
+  "hph-driving-force-conductance-4",
+  "hph-driving-force-conductance-6",
+  "hph-driving-force-conductance-7",
+  "hph-driving-force-conductance-8",
+  "hph-driving-force-conductance-13",
+  "hph-driving-force-conductance-17"
+ ],
+ "summary": "An ion flows across a membrane when it has a path and a push. The path is its conductance. The push is the driving force, the distance between the membrane potential and the ion's equilibrium potential. Multiply them to get the current. Any ion that flows takes the cell toward its own equilibrium potential."
+}
