@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "nervous-systems-reflexes-s1": {
+   "kind": "visual",
+   "title": "Four animals, four designs",
+   "text": "The figure shows the nervous systems of a hydra, a flatworm, an insect and a salamander.",
+   "invented": true,
+   "figure": "nervous-systems-reflexes-animals"
+  },
+  "nervous-systems-reflexes-s2": {
+   "kind": "quantitative",
+   "title": "A tap and a word",
+   "text": "A volunteer is tapped below the knee, and the leg kicks. In a second test, the volunteer kicks on purpose as soon as a tone sounds. Sensors time each part.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to kick (invented data for practice)",
+    "cols": [
+     "Part",
+     "Knee-jerk",
+     "Kick after a tone"
+    ],
+    "rows": [
+     [
+      "Signal travels to the CNS (ms)",
+      "8",
+      "12"
+     ],
+     [
+      "Work inside the CNS (ms)",
+      "1",
+      "130"
+     ],
+     [
+      "Signal travels to the muscle (ms)",
+      "9",
+      "10"
+     ],
+     [
+      "Muscle starts to pull (ms)",
+      "6",
+      "6"
+     ]
+    ]
+   },
+   "figure": "nervous-systems-reflexes-knee"
+  },
+  "nervous-systems-reflexes-s3": {
+   "kind": "quantitative",
+   "title": "The heart of a badger",
+   "text": "A vet measures the heart rate of a resting badger, then gives drugs that block the nerves of the autonomic nervous system.",
+   "invented": true,
+   "table": {
+    "caption": "Heart rate at rest (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Heart rate (beats per minute)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "90"
+     ],
+     [
+      "Sympathetic signals blocked",
+      "82"
+     ],
+     [
+      "Parasympathetic signals blocked",
+      "148"
+     ],
+     [
+      "Both blocked",
+      "128"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-nervous-systems-reflexes-1",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes up the central nervous system of a vertebrate?",
+   "options": [
+    "Brain and cranial nerves",
+    "Brain and spinal cord",
+    "Spinal cord and ganglia",
+    "Sensory and motor nerves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CNS: brain and spinal cord. PNS: everything outside them.",
+    "options": [
+     "Nerves lie outside the central part, even those that leave the brain.",
+     "Right: they put information together and send out orders.",
+     "Ganglia lie outside the brain and spinal cord.",
+     "These belong to the peripheral nervous system."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-2",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hydra has no brain. How does it react when something touches it from any side?",
+   "stimulus": "nervous-systems-reflexes-s1",
+   "options": [
+    "It does not react, since no brain gives an order",
+    "Its cells respond without any neurons",
+    "A ganglion at its foot takes the place of a brain",
+    "Its nerve net spreads the signal all around"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Radial symmetry goes with a net. No side is the front.",
+    "options": [
+     "Hydras pull in and shorten when touched.",
+     "It has neurons. They form a net.",
+     "The net has no such center.",
+     "Right: this suits an animal that meets the world on every side."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-3",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the flatworm, the insect and the salamander share that the hydra lacks?",
+   "stimulus": "nervous-systems-reflexes-s1",
+   "options": [
+    "Neurons crowded in front",
+    "A nerve cord on the back side",
+    "Exactly two nerve cords",
+    "Myelin around their axons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Animals that move head first have sense organs and neurons at the front.",
+    "options": [
+     "Right: this is cephalization. The front end meets new things first.",
+     "The insect has its cord on the belly side.",
+     "The salamander has one.",
+     "Myelin like ours is a trait of jawed vertebrates."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-4",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An insect loses its head. Its legs can still make steps for a while. Which feature explains this?",
+   "stimulus": "nervous-systems-reflexes-s1",
+   "options": [
+    "A nerve net in the skin of the legs",
+    "A second brain at the end of the abdomen",
+    "Ganglia near the legs that can run them",
+    "Muscle cells that beat on their own, like a heart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In many invertebrates, control is spread along the cord.",
+    "options": [
+     "Insects have a nerve cord, not a net like that of a hydra.",
+     "There are ganglia there, but they do not run the legs.",
+     "Right: each ganglion handles much of the work of its own segment.",
+     "Leg muscles need signals from motor neurons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-5",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does the whole knee-jerk take, from tap to pull, in ms?",
+   "stimulus": "nervous-systems-reflexes-s2",
+   "why": {
+    "correct": "$8 + 1 + 9 + 6 = 24$ ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      1,
+      9,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "You counted the travel and the work in the CNS. Add the 6 ms that the muscle needs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-6",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the time of the kick after a tone is spent inside the CNS?",
+   "stimulus": "nervous-systems-reflexes-s2",
+   "why": {
+    "correct": "The whole kick takes $12 + 130 + 10 + 6 = 158$ ms. $\\frac{130}{158} = 82\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        130,
+        {
+         "fn": "add",
+         "args": [
+          12,
+          130,
+          10,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "That is the time in ms. Divide it by the whole time, 158 ms."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          130,
+          28
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the other parts. Divide by the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-7",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the knee-jerk so much faster inside the CNS?",
+   "stimulus": "nervous-systems-reflexes-s2",
+   "options": [
+    "Its axons are far shorter",
+    "It crosses a single synapse",
+    "It uses hormones in place of neurons",
+    "It starts in the brain before the tap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hearing, deciding and planning use many synapses. A reflex skips them.",
+    "options": [
+     "The travel times are nearly the same in both tests.",
+     "Right: the sensory neuron meets the motor neuron directly, in the spinal cord.",
+     "Hormones take seconds or longer.",
+     "The reflex begins with the stretch of the muscle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-8",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The brain does take note of the tap, a moment after the kick. What does this show about the sensory neuron?",
+   "stimulus": "nervous-systems-reflexes-s2",
+   "options": [
+    "It carries its signal in two directions at the same time",
+    "It waits for the brain before it fires",
+    "It branches in the spinal cord",
+    "It ends in the brain, not in the spinal cord"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You feel a reflex after it has happened.",
+    "options": [
+     "Its signals run one way, from the muscle to the spinal cord.",
+     "The kick would then come late.",
+     "Right: one branch meets the motor neuron, and another sends the news up to the brain.",
+     "Then the reflex could not be handled in the spinal cord."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-9",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pace of the heart without any nerve signals?",
+   "stimulus": "nervous-systems-reflexes-s3",
+   "options": [
+    "82 beats per minute",
+    "90 beats per minute",
+    "148 beats per minute",
+    "128 beats per minute"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The SA node fires without orders (from The heart, blood vessels and blood pressure).",
+    "options": [
+     "Here the parasympathetic nerve still slows the heart.",
+     "Both divisions act on it here.",
+     "Here the sympathetic nerves still speed it up.",
+     "Right: with both blocked, the pacemaker cells run at their own pace."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-10",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which division has the stronger effect on this resting heart?",
+   "stimulus": "nervous-systems-reflexes-s3",
+   "options": [
+    "The parasympathetic one",
+    "The sympathetic one",
+    "Both have the same effect",
+    "Neither, since the heart beats without nerves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At rest, the brake is on.",
+    "options": [
+     "Right: blocking it changes the rate by 58, and blocking the other by 8.",
+     "Blocking it lowers the rate by just 8 beats per minute.",
+     "58 and 8 beats per minute are not the same.",
+     "It does, but at 128. At rest it beats at 90, so nerves slow it down."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-11",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dog barks at the badger’s den. Which change do you expect first?",
+   "stimulus": "nervous-systems-reflexes-s3",
+   "options": [
+    "More parasympathetic signals to the gut",
+    "Fewer sympathetic signals to the heart",
+    "More sympathetic signals to the heart",
+    "Fewer signals from motor neurons to the legs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Alarm: the sympathetic division takes the lead.",
+    "options": [
+     "That fits rest after a meal, not alarm.",
+     "They would increase.",
+     "Right: fight or flight. The heart speeds up, and the airways widen.",
+     "Its leg muscles get ready to work."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-12",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dentist numbs a nerve in the jaw. The patient can still move the lip but does not feel it. Which axons were blocked best?",
+   "options": [
+    "Those of motor neurons",
+    "Those of sensory neurons",
+    "Those of interneurons",
+    "Those of the autonomic nervous system"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thin axons are blocked first by many numbing drugs. Most axons for pain are thin.",
+    "options": [
+     "The lip still moves, so motor signals get through.",
+     "Right: nothing is felt, so signals toward the brain are stopped.",
+     "They lie in the brain and spinal cord, not in this nerve.",
+     "They control glands and vessels. They do not move or feel the lip."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-13",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects belong to the sympathetic division? Select all that apply.",
+   "options": [
+    "Wider airways in the lungs",
+    "More movement of the gut",
+    "Wider pupils",
+    "A slower heart"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask whether the effect helps in an emergency.",
+    "options": [
+     "Right: more air for hard work.",
+     "Not right: that is a job of the parasympathetic division.",
+     "Right: more light reaches the eye.",
+     "Not right: the sympathetic division speeds the heart up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-14",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You step barefoot on a sharp shell and pull your foot up before you feel pain. Which statements are right? Select all that apply.",
+   "options": [
+    "The order to lift the foot comes from the brain",
+    "Interneurons in the spinal cord take part",
+    "The path has no synapses, which is why it is fast",
+    "The muscles are told by the autonomic nervous system"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "At the same time, other interneurons make the opposite leg stiffen, so you do not fall.",
+    "options": [
+     "Not right: it comes from the spinal cord. The brain hears of it a moment later.",
+     "Right: they link the sensory neuron to motor neurons of several muscles.",
+     "Not right: it has a few. Fewer synapses mean less delay.",
+     "Not right: motor neurons of the voluntary, somatic part drive skeletal muscles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-15",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person’s spinal cord is cut through at chest height. Tapping the knee still makes the leg kick. Why?",
+   "options": [
+    "The cut ends grew together again",
+    "The brain sends its order through the blood",
+    "The muscle feels the tap and contracts on its own",
+    "The whole reflex path lies below the cut"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The person cannot feel the tap or kick on purpose, since both need a link to the brain.",
+    "options": [
+     "Axons of the human spinal cord hardly regrow.",
+     "The kick comes far too fast for that.",
+     "The reflex needs its nerve. Cut the nerve, and it is gone.",
+     "Right: muscle, sensory neuron, lower spinal cord and motor neuron are still linked."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-16",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A signal runs 0.9 m from the foot to the spinal cord at 60 m/s and 0.9 m back at 90 m/s. Three synapses take 0.5 ms each. Set up the total time in ms.",
+   "why": {
+    "correct": "In: 15 ms. Out: 10 ms. Synapses: 1.5 ms. Total: 26.5 ms."
+   },
+   "setup": {
+    "answer": "0.9/60*1000+0.9/90*1000+3*0.5",
+    "mistakes": [
+     {
+      "expr": "1.8/150*1000+3*0.5",
+      "why": "Do not add the speeds. Work out the time of each stretch."
+     },
+     {
+      "expr": "0.9/60*1000+0.9/90*1000+0.5",
+      "why": "There are three synapses, so count 0.5 ms three times."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.9,
+           60
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.9,
+           90
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         3,
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-nervous-systems-reflexes-17",
+   "unit": "nervous-system",
+   "topic": "nervous-systems-reflexes",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Sort the parts of the nervous system.",
+   "why": {
+    "correct": "Somatic: skeletal muscles. Autonomic: inner organs."
+   },
+   "specific": {
+    "frame": "Orders to skeletal muscles travel in the ___ part of the peripheral nervous system. Orders to the gut travel in the ___ part. After a meal, the ___ division is the more active one.",
+    "slots": {
+     "a": {
+      "label": "Skeletal muscles",
+      "options": [
+       "somatic (voluntary)",
+       "autonomic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That part controls inner organs and glands."
+      }
+     },
+     "b": {
+      "label": "Gut",
+      "options": [
+       "autonomic",
+       "somatic (voluntary)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You cannot tell your gut to move. That part drives skeletal muscles."
+      }
+     },
+     "c": {
+      "label": "After a meal",
+      "options": [
+       "parasympathetic",
+       "sympathetic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That division slows digestion."
+      }
+     }
+    },
+    "model": "Skeletal muscles get orders through the somatic part and the gut through the autonomic part. After a meal, the parasympathetic division is the more active one."
+   }
+  }
+ ]
+}
