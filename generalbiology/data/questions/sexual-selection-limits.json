@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "sexual-selection-limits-s1": {
+   "kind": "quantitative",
+   "title": "A cricket that sings",
+   "text": "Male crickets sing from burrows. Researchers recorded 240 males, measured how long each sang per night, and counted the females that came to each male and the males taken by a parasitic fly that homes in on the song. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "One population over one season (invented data for practice)",
+    "cols": [
+     "Singing (minutes per night)",
+     "Males",
+     "Females attracted per male",
+     "Males killed by the fly (%)"
+    ],
+    "rows": [
+     [
+      "0 to 30",
+      "62",
+      "0.4",
+      "3"
+     ],
+     [
+      "31 to 60",
+      "75",
+      "1.5",
+      "9"
+     ],
+     [
+      "61 to 90",
+      "68",
+      "2.6",
+      "21"
+     ],
+     [
+      "91 to 120",
+      "35",
+      "3.4",
+      "38"
+     ]
+    ]
+   }
+  },
+  "sexual-selection-limits-s2": {
+   "kind": "quantitative",
+   "title": "Two alleles that both stay",
+   "text": "In regions where one kind of malaria is common, a blood protein gene has two alleles. People with two copies of one allele have a serious disease. People with one copy of each are protected against severe malaria. (Protection figures from published reviews; the frequencies are from one invented survey.)",
+   "source": "Protection figures from Taylor and others, 2012; frequencies invented",
+   "table": {
+    "caption": "One gene, three genotypes",
+    "cols": [
+     "Genotype",
+     "Effect",
+     "Share of the surveyed population"
+    ],
+    "rows": [
+     [
+      "Two usual alleles",
+      "no protection against severe malaria",
+      "74%"
+     ],
+     [
+      "One of each",
+      "about 80% less likely to get severe malaria",
+      "24%"
+     ],
+     [
+      "Two of the other allele",
+      "sickle cell disease",
+      "2%"
+     ]
+    ]
+   }
+  },
+  "sexual-selection-limits-s3": {
+   "kind": "quantitative",
+   "title": "Two shell patterns and a thrush",
+   "text": "A snail comes in a banded and a plain form. Thrushes hunt them by sight. In an invented study, plots were set up in which the banded form made up different shares, and the share of each form taken by thrushes was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Four plots, one week each (invented data for practice)",
+    "cols": [
+     "Banded snails in the plot",
+     "Banded taken (%)",
+     "Plain taken (%)"
+    ],
+    "rows": [
+     [
+      "20%",
+      "7",
+      "19"
+     ],
+     [
+      "40%",
+      "12",
+      "16"
+     ],
+     [
+      "60%",
+      "17",
+      "12"
+     ],
+     [
+      "80%",
+      "23",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-sexual-selection-limits-1",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes sexual selection different from the rest of natural selection?",
+   "options": [
+    "It comes from competing for mates",
+    "It acts on males and not on females",
+    "It does not change allele frequencies",
+    "It is a feature of birds alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leaving offspring takes both surviving and mating. Sometimes the two pull in opposite directions.",
+    "options": [
+     "Right: the trait raises the number of mates, even if it lowers survival.",
+     "Females are under it too, and in some species more strongly.",
+     "It changes them like any other selection.",
+     "It is found across animals and in some plants."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-2",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pattern in the table?",
+   "stimulus": "sexual-selection-limits-s1",
+   "options": [
+    "Singing more attracts fewer females",
+    "Singing more lowers the risk from the fly",
+    "More singing, more females and more risk",
+    "Singing has no effect on either column"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the shape of almost every sexually selected trait.",
+    "options": [
+     "It attracts more.",
+     "The risk rises with singing.",
+     "Right: 0.4 to 3.4 females, and 3% to 38% killed.",
+     "Both change by a large factor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-3",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among males singing 91 to 120 minutes, how many of the 35 were killed by the fly?",
+   "stimulus": "sexual-selection-limits-s1",
+   "why": {
+    "correct": "$35 \\times 0.38 = 13$ males."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      35,
+      0.38
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 38,
+      "why": "That is the percent, not the number."
+     },
+     {
+      "value": 35,
+      "why": "That is all the males in the class."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-4",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take the females attracted as a measure of mating and count only males that survive. For the 61 to 90 class, what is the expected number of females per male, counting the 21% that are killed as attracting none?",
+   "stimulus": "sexual-selection-limits-s1",
+   "why": {
+    "correct": "$2.6 \\times (1 - 0.21) = 2.05$ females per male."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.6,
+      0.79
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.6,
+      "why": "That ignores the males that were killed."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.6,
+        0.21
+       ]
+      },
+      "why": "That is the part lost to the fly, not what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-5",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Using the same method, the four classes give about 0.39, 1.37, 2.05 and 2.11. What does that suggest about how the trait will change?",
+   "stimulus": "sexual-selection-limits-s1",
+   "options": [
+    "Singing time will fall, since the fly kills the loud males",
+    "Singing time rises, with a smaller gain at the top",
+    "Singing time will stay exactly as it is",
+    "The fly will become extinct"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sexual selection pushes a trait until the cost in survival cancels the gain in mating.",
+    "options": [
+     "The loudest class still does best on this measure.",
+     "Right: 2.05 and 2.11 are close, so the advantage nearly disappears at the loud end.",
+     "The lowest class does far worse than the others.",
+     "Nothing in the data is about the fly’s numbers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-6",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do females in such species often prefer long singers?",
+   "stimulus": "sexual-selection-limits-s1",
+   "options": [
+    "Because long singers live longer",
+    "Because preferring them is harmless to the female",
+    "Because long singers carry better genes, as shown in each species studied",
+    "Because song may show condition, and preferences can spread on their own"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Say which explanation the evidence supports, and how strongly.",
+    "options": [
+     "They are killed more often here.",
+     "Preference costs time and risk.",
+     "That has been hard to show in many species, and preferences can also run on their own.",
+     "Right: both explanations are supported in different species, and biologists still weigh them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-7",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does the second allele stay in the population here?",
+   "stimulus": "sexual-selection-limits-s2",
+   "options": [
+    "Mutation keeps making it at a high rate",
+    "Heterozygotes leave more offspring",
+    "It is dominant over the usual allele",
+    "People choose partners with the same genotype"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selection removes both homozygotes here, so neither allele can take over.",
+    "options": [
+     "Mutation is far too slow to hold it at this level.",
+     "Right: that is heterozygote advantage, and it keeps both alleles here.",
+     "Dominance does not decide whether an allele spreads.",
+     "That would make homozygotes more common, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-8",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect in a region where this malaria does not occur?",
+   "stimulus": "sexual-selection-limits-s2",
+   "options": [
+    "The allele would become more common",
+    "Both alleles would stay at the same frequencies",
+    "The allele would slowly become rarer",
+    "Everyone would become heterozygous"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same allele is favored in one place and not in another. That is why its frequency differs across regions.",
+    "options": [
+     "Nothing would favor it there.",
+     "The advantage of heterozygotes is gone.",
+     "Right: with no protection to gain, two copies still bring the disease.",
+     "Heterozygotes cannot breed true."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-9",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the surveyed population, what percent of all copies of the gene are the second allele?",
+   "stimulus": "sexual-selection-limits-s2",
+   "why": {
+    "correct": "Per 100 people there are 200 copies. The second allele appears once in each of 24 heterozygotes and twice in each of 2 others: $24 + 4 = 28$, so $\\frac{28}{200} = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        24,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2
+         ]
+        }
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the percent of people carrying at least one copy, not of gene copies."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        28,
+        100
+       ]
+      },
+      "why": "There are two copies per person, so divide by 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-10",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the clearest sign that this gene is not simply drifting?",
+   "stimulus": "sexual-selection-limits-s2",
+   "options": [
+    "It is common where this malaria is",
+    "The allele causes a disease",
+    "Three genotypes are found",
+    "The allele is found in many countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Matching the map of the pressure is strong evidence.",
+    "options": [
+     "Right: a frequency that tracks a condition across regions points to selection, not chance.",
+     "A harmful allele can also be kept by mutation alone, at a much lower frequency.",
+     "That is true of most genes with two alleles.",
+     "So are many alleles that drift."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-11",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pattern?",
+   "stimulus": "sexual-selection-limits-s3",
+   "options": [
+    "The commoner form is taken less",
+    "The rarer form is taken less",
+    "Banded snails are the safer form",
+    "The two forms are taken equally everywhere"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thrushes learn to look for whatever they meet most often.",
+    "options": [
+     "It is taken more in every plot.",
+     "Right: at 20% banded, the banded are taken least; at 80%, the plain are.",
+     "They are taken most where they are common.",
+     "The percents differ by up to three times."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-12",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this do to the two forms over time?",
+   "stimulus": "sexual-selection-limits-s3",
+   "options": [
+    "The banded form is driven out",
+    "The plain form is driven out",
+    "One form takes over, but slowly",
+    "Both forms are kept"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An advantage that disappears as a type becomes common keeps both types around.",
+    "options": [
+     "It does best whenever it is rare.",
+     "It too does best when rare.",
+     "Each form gains as it becomes rare, which stops a takeover.",
+     "Right: this is frequency-dependent selection, a kind of balancing selection."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-13",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what share of banded snails would the two forms be taken at about the same rate?",
+   "stimulus": "sexual-selection-limits-s3",
+   "options": [
+    "About 20%",
+    "About 50%",
+    "About 80%",
+    "No share makes the two rates equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That crossing point is where the population settles, as long as nothing else changes.",
+    "options": [
+     "There the banded are taken at 7% and the plain at 19%.",
+     "Right: between the 40% and 60% plots the two columns cross.",
+     "There the banded are taken at 23% and the plain at 8%.",
+     "The two columns swap places between 40% and 60%, so they cross."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-14",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the human body not better built, if selection has had so long? Select all that apply.",
+   "options": [
+    "Selection can only work on the variation that arises",
+    "Evolution is still working toward a perfect design",
+    "Improving one thing often makes another worse",
+    "Humans stopped evolving when farming began"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Add two more reasons: history limits what can be changed, and chance fixes some things that are no better.",
+    "options": [
+     "Right: it cannot invent a part that no mutation has offered.",
+     "Not right: there is no goal, and conditions keep changing.",
+     "Right: a wider birth canal and an efficient upright stride pull against each other.",
+     "Not right: measurable changes have happened in the last few thousand years."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-15",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nerves and blood vessels in the human eye run across the front of the retina, which creates a blind spot. An octopus eye does not have this. What does the comparison show?",
+   "options": [
+    "Octopus eyes are more evolved",
+    "Human eyes work poorly",
+    "Each eye uses what its ancestors had",
+    "The blind spot has a hidden use"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A history of changes to an existing structure explains designs that no engineer would choose.",
+    "options": [
+     "No species is more evolved than another.",
+     "They work very well, blind spot and all.",
+     "Right: the two eyes arose separately, and each is shaped by its own history.",
+     "Nothing suggests that, and the brain simply fills the gap."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-16",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about what keeps two alleles in a population.",
+   "why": {
+    "correct": "Both keep variation instead of removing it."
+   },
+   "specific": {
+    "frame": "When heterozygotes leave more offspring than either homozygote, it is called ___. When a type does better while it is rare, it is called ___. Both are kinds of ___ selection.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "heterozygote advantage",
+       "frequency dependence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about how common a type is, not about genotypes."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "frequency-dependent selection",
+       "heterozygote advantage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That compares genotypes, whatever their frequencies."
+      }
+     },
+     "c": {
+      "label": "Both",
+      "options": [
+       "balancing",
+       "directional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Directional selection removes one of the alleles in the end."
+      }
+     }
+    },
+    "model": "When heterozygotes leave more offspring than either homozygote, it is called heterozygote advantage. When a type does better while it is rare, it is called frequency-dependent selection. Both are kinds of balancing selection."
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-17",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about sexual dimorphism are right? Select all that apply.",
+   "options": [
+    "It can arise when one sex competes for mates and the other does not",
+    "It shows that one sex is more evolved",
+    "Species of animals show it as a rule",
+    "A trait favored by mate choice can lower survival"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Which sex competes, and which chooses, differs across species.",
+    "options": [
+     "Right: size and weapons often grow in the competing sex.",
+     "Not right: that phrase has no meaning in biology.",
+     "Not right: in many species the sexes look alike.",
+     "Right: bright colors and loud songs attract predators and parasites as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sexual-selection-limits-18",
+   "unit": "evolution-populations",
+   "topic": "sexual-selection-limits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a population, females with two copies of an allele leave 0.6 surviving young on average, heterozygotes 1.5 and the other homozygotes 1.2. What is the relative fitness of the second homozygote, with the best type set to 1?",
+   "why": {
+    "correct": "$\\frac{1.2}{1.5} = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the average number of young."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.6,
+        1.5
+       ]
+      },
+      "why": "That is the first homozygote, 0.40."
+     }
+    ]
+   }
+  }
+ ]
+}
