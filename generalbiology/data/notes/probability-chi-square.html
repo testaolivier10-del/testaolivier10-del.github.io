@@ -1,0 +1,54 @@
+<p>You expect a 3:1 ratio among 400 basil seedlings, so 100 should be green. You count 82. Your lab partner counts another tray and gets 94. Is either count a sign that something is wrong? To answer you need two tools: the rules of probability, which tell you what to expect, and a test that tells you how far from the expected a count may fall.</p>
+
+<h2>Two rules of probability</h2>
+<p><b>Product rule.</b> The chance that two independent events both happen is the product of their chances. Independent means that one does not affect the other. An <i>Aa</i> mother gives <i>a</i> with a chance of 1/2, and so does an <i>Aa</i> father. The chance of an <i>aa</i> child is $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$.</p>
+<p><b>Sum rule.</b> The chance that one or the other of two events happens is the sum of their chances, if both cannot happen at once. An <i>Aa</i> child can come about in two ways: <i>A</i> from the mother and <i>a</i> from the father, or the reverse. So the chance is $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$.</p>
+<figure id="fig-coins" data-fig="probability-chi-square-coins"><figcaption>Two alleles meeting is like two coin flips. Rows 2 and 3 both give <i>Aa</i>.</figcaption></figure>
+<p>Two habits save time. For “at least one”, work out the chance of none and subtract it from 1. For “exactly one of three”, find the chance of one order and multiply by the number of orders.</p>
+<div class="worked">
+<p><b>Worked problem: a family of four.</b> Two parents each carry one copy of a recessive allele for a kind of deafness. They plan four children. What is the chance that at least one is deaf?</p>
+<p><b>1. One child.</b> Deaf 1/4, hearing 3/4.</p>
+<p><b>2. None deaf.</b> All four are hearing: $\left(\frac{3}{4}\right)^4 = \frac{81}{256} = 0.32$.</p>
+<p><b>3. At least one.</b> $1 - 0.32 = 0.68$.</p>
+<p>Adding 1/4 four times would give 1, as if a deaf child were certain. It is not.</p>
+</div>
+
+<h2>Expected is not promised</h2>
+<p>A ratio gives a chance for each seedling. Real counts scatter around it. The graph shows what happens if 3:1 is exactly right and you grow 400 seedlings again and again.</p>
+<figure id="fig-spread" data-fig="probability-chi-square-spread"><figcaption>The height of a bar shows how often that count comes up. The red counts together make up between 5% and 6%.</figcaption></figure>
+<p>A count of 94 is nothing special. A count of 82 is rare enough to raise doubt.</p>
+
+<h2>The chi-square test</h2>
+<p>The <b>chi-square test</b> turns the gaps into one number. It starts from a <b>null hypothesis</b>: the offspring follow the expected ratio, and gaps are due to chance.</p>
+<p>$$\chi^2 = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}$$</p>
+<p>The symbol $\chi$ is the Greek letter chi, and $\sum$ means “add up over all classes”. Next you need the <b>degrees of freedom</b>, which for a fixed ratio is the number of classes minus 1. Then look up the <b>critical value</b>, usually at the 5% level.</p>
+<table class="compare">
+<caption>Critical values at the 5% level</caption>
+<thead><tr><th>Degrees of freedom</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th>Critical value</th><td>3.84</td><td>5.99</td><td>7.81</td><td>9.49</td></tr></tbody>
+</table>
+<ul>
+<li>Chi-square <b>above</b> the critical value: reject the null hypothesis. The gaps are too large to put down to chance.</li>
+<li>Chi-square <b>below</b> it: fail to reject. The data fit the ratio.</li>
+</ul>
+<p>The <b>p-value</b> says the same thing as a chance: how often a gap this large or larger comes up if the null hypothesis is true. Above the critical value, p is below 0.05. It is not the chance that the null hypothesis is true.</p>
+<div class="worked">
+<p><b>Worked problem: test a 9:3:3:1 ratio.</b> A cross of two <i>AaBb</i> beans gives 240 plants: 150 tall green, 36 tall yellow, 42 short green and 12 short yellow. Do they fit 9:3:3:1?</p>
+<p><b>1. Expected counts.</b> $\frac{240}{16} = 15$ for each part: 135, 45, 45 and 15.</p>
+<p><b>2. Gaps.</b> +15, −9, −3, −3. They add to 0, as they must.</p>
+<p><b>3. Chi-square.</b> $\frac{225}{135} + \frac{81}{45} + \frac{9}{45} + \frac{9}{15} = 1.67 + 1.80 + 0.20 + 0.60 = 4.27$.</p>
+<p><b>4. Degrees of freedom.</b> $4 - 1 = 3$, so the critical value is 7.81.</p>
+<p><b>5. Decide.</b> 4.27 is below 7.81. Fail to reject. The data are consistent with two independent genes.</p>
+</div>
+
+<h2>What the test can and cannot say</h2>
+<p>Rejecting a ratio does not tell you why it failed. Perhaps some seeds did not sprout, or the genes do not assort independently. Failing to reject does not prove the ratio either. With few offspring, many ratios would pass.</p>
+<p>The test needs counts, not percents. It also works poorly when an expected count is very small. A common rule asks for at least 5 in each class.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the observed count.</b> The expected count goes below the line.</li>
+<li><b>Taking the number of offspring for the degrees of freedom.</b> Count the classes.</li>
+<li><b>Saying “accept” or “prove”.</b> Say “fail to reject” or “the data are consistent with”.</li>
+<li><b>Thinking that a child is “due”.</b> After three hearing children, the chance for the next is the same as for the first.</li>
+</ul>
