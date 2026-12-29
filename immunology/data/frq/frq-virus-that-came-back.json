@@ -1,0 +1,194 @@
+{
+ "id": "frq-virus-that-came-back",
+ "type": "problem",
+ "points": 9,
+ "title": "The virus that came back",
+ "units": [
+  "immunodeficiency-hiv"
+ ],
+ "topics": [
+  "hiv-infection",
+  "aids-progression-treatment"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three years with HIV",
+  "invented": true,
+  "text": "A woman starts treatment with two reverse transcriptase inhibitors and an integrase inhibitor. During year 2 she loses her insurance and takes the pills only on some days. In month 27 the lab reads the viral genes and finds a change in the gene for integrase. She then gets a new combination that includes a protease inhibitor.",
+  "table": {
+   "caption": "Viral load and CD4 T cells (invented data for practice)",
+   "cols": [
+    "Month",
+    "Viral load (copies per mL)",
+    "CD4 T cells per µL"
+   ],
+   "rows": [
+    [
+     "0",
+     "250,000",
+     "170"
+    ],
+    [
+     "6",
+     "below 20",
+     "290"
+    ],
+    [
+     "12",
+     "below 20",
+     "380"
+    ],
+    [
+     "24",
+     "6,000",
+     "360"
+    ],
+    [
+     "27",
+     "40,000",
+     "310"
+    ],
+    [
+     "36",
+     "below 20",
+     "410"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 1,
+   "prompt": "Did she have AIDS at month 0? Use a number.",
+   "rubric": [
+    {
+     "point": "Yes, 170 CD4 T cells per µL is below 200.",
+     "accept": [
+      "CD4 count under 200"
+     ]
+    }
+   ],
+   "sample": "Yes. Her CD4 count was 170 per µL, below the limit of 200."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the step that a reverse transcriptase inhibitor blocks and the step that an integrase inhibitor blocks.",
+   "rubric": [
+    {
+     "point": "Reverse transcriptase: copying viral RNA into DNA.",
+     "accept": [
+      "RNA to DNA"
+     ]
+    },
+    {
+     "point": "Integrase: joining the viral DNA to a chromosome.",
+     "accept": [
+      "forming the provirus"
+     ]
+    }
+   ],
+   "sample": "A reverse transcriptase inhibitor stops viral RNA from being copied into DNA. An integrase inhibitor stops this DNA from being joined to a chromosome of the cell."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "By how many powers of ten did the viral load fall between month 0 and month 6? Use 20 copies per mL for month 6.",
+   "rubric": [
+    {
+     "point": "About 4.1 (log10 of 250,000/20).",
+     "accept": [
+      "4.1 log",
+      "12,500 times"
+     ]
+    }
+   ],
+   "sample": "250,000 / 20 = 12,500, and log10 of 12,500 is 4.1. The fall is at least this large, since the value is below 20.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "log10",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         250000,
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 12500,
+       "why": "That is the factor. Take its log."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain how taking the pills on some days led to a virus that resists the integrase inhibitor.",
+   "rubric": [
+    {
+     "point": "With low drug levels the virus copies itself again, and reverse transcriptase makes mistakes, so mutants arise.",
+     "accept": [
+      "replication with errors makes variants"
+     ]
+    },
+    {
+     "point": "In the presence of some drug, mutants with a changed integrase multiply better than the others.",
+     "accept": [
+      "selection of resistant virus"
+     ]
+    }
+   ],
+   "sample": "When drug levels are low, the virus starts to copy itself again. Reverse transcriptase makes many mistakes, so viruses with a changed integrase arise by chance. Some drug is still there, and it holds back the usual virus more than these mutants. The mutants take over. The drug did not cause the change. It selected it."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Why was the rise in viral load seen before a clear fall in CD4 T cells?",
+   "rubric": [
+    {
+     "point": "The virus multiplies within days to weeks, while CD4 T cells are lost slowly over months to years.",
+     "accept": [
+      "viral load reacts first"
+     ]
+    }
+   ],
+   "sample": "The virus can multiply within days. The loss of CD4 T cells adds up slowly, over months and years. So the viral load is the early sign."
+  },
+  {
+   "label": "f",
+   "points": 2,
+   "prompt": "At month 36 the virus cannot be found in her blood. Is she cured? Explain with the idea of the reservoir.",
+   "rubric": [
+    {
+     "point": "No.",
+     "accept": [
+      "not cured"
+     ]
+    },
+    {
+     "point": "Resting memory T cells carry a silent provirus that drugs and immune cells do not reach, and it can start again when treatment stops.",
+     "accept": [
+      "latent reservoir"
+     ]
+    }
+   ],
+   "sample": "No. Some resting memory T cells carry a provirus and make no viral protein. The drugs block steps that these cells are not using, and the immune system cannot see them. If she stops, some of them start to make virus again, and the viral load returns within weeks."
+  }
+ ]
+}

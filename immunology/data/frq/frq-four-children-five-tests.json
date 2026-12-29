@@ -1,0 +1,209 @@
+{
+ "id": "frq-four-children-five-tests",
+ "type": "problem",
+ "points": 9,
+ "title": "Four children, five tests",
+ "units": [
+  "immunodeficiency-hiv"
+ ],
+ "topics": [
+  "phagocyte-complement-defects",
+  "antibody-deficiencies",
+  "scid-t-cell-defects"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Which part is missing?",
+  "invented": true,
+  "text": "Four boys have repeated infections. All are 10 months old, and none has had treatment. The first row gives usual values at this age in the same lab. The dye test counts neutrophils that make reactive oxygen species.",
+  "table": {
+   "caption": "Blood tests (invented data for practice)",
+   "cols": [
+    "Child",
+    "T cells per µL",
+    "B cells per µL",
+    "NK cells per µL",
+    "IgG (g/L)",
+    "Neutrophils that glow in the dye test (%)"
+   ],
+   "rows": [
+    [
+     "usual",
+     "3,000",
+     "1,000",
+     "500",
+     "5.0",
+     "above 95"
+    ],
+    [
+     "Emil",
+     "25",
+     "1,050",
+     "6",
+     "0.3",
+     "98"
+    ],
+    [
+     "Farid",
+     "3,100",
+     "4",
+     "480",
+     "0.2",
+     "97"
+    ],
+    [
+     "Goro",
+     "2,900",
+     "1,100",
+     "510",
+     "7.9",
+     "1"
+    ],
+    [
+     "Hugo",
+     "40",
+     "8",
+     "520",
+     "0.2",
+     "96"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the most likely disease of Farid and of Goro.",
+   "rubric": [
+    {
+     "point": "Farid: X-linked agammaglobulinemia.",
+     "accept": [
+      "XLA",
+      "a lack of BTK"
+     ]
+    },
+    {
+     "point": "Goro: chronic granulomatous disease.",
+     "accept": [
+      "CGD",
+      "a lack of NADPH oxidase"
+     ]
+    }
+   ],
+   "sample": "Farid has T cells and NK cells but almost no B cells and no IgG. This fits X-linked agammaglobulinemia. Goro has all lymphocytes and plenty of IgG, but his neutrophils make no reactive oxygen species. This fits chronic granulomatous disease."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Emil has a usual number of B cells and very little IgG. Explain why, and say which protein is most likely missing.",
+   "rubric": [
+    {
+     "point": "His B cells get no help, because T cells are missing.",
+     "accept": [
+      "no helper T cells, so no class switching"
+     ]
+    },
+    {
+     "point": "The common gamma chain (the X-linked form) or JAK3, because T cells and NK cells are both missing.",
+     "accept": [
+      "common gamma chain",
+      "IL2RG or JAK3"
+     ]
+    }
+   ],
+   "sample": "Most B cells need helper T cells to switch class and become long-lived plasma cells. Emil has hardly any T cells, so his B cells make little IgG. T cells need IL-7 and NK cells need IL-15. Both receptors use the common gamma chain, so this chain, or JAK3 behind it, is missing."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Hugo has no T cells and no B cells, but his NK cells are normal. Which step of development fails, and why are the NK cells spared?",
+   "rubric": [
+    {
+     "point": "The rearrangement of receptor genes fails (RAG or an enzyme that joins the DNA).",
+     "accept": [
+      "V, D and J segments are not joined",
+      "RAG1, RAG2 or Artemis"
+     ]
+    },
+    {
+     "point": "NK cells do not rearrange receptor genes.",
+     "accept": [
+      "NK receptors are read from genes as they are"
+     ]
+    }
+   ],
+   "sample": "T cells and B cells both have to rearrange receptor genes. If RAG or a joining enzyme such as Artemis is missing, neither can develop. NK cells use receptors that need no rearrangement, so they are present."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Which of the boys would have been found by newborn screening with TRECs?",
+   "rubric": [
+    {
+     "point": "Emil and Hugo.",
+     "accept": [
+      "the two boys without T cells"
+     ]
+    }
+   ],
+   "sample": "Emil and Hugo. TRECs come from new T cells of the thymus, and both boys have almost none. Farid and Goro make T cells, so their test would be normal."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Farid gets IgG from donors. His level is 9.0 g/L right after a dose. What is it 21 days later, if the half-life is 21 days and he makes none himself?",
+   "rubric": [
+    {
+     "point": "4.5 g/L.",
+     "accept": [
+      "half of 9.0"
+     ]
+    }
+   ],
+   "sample": "After one half-life the level is half of 9.0, which is 4.5 g/L.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "halfLife",
+      "args": [
+       9.0,
+       21,
+       21
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "unit": "g/L",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 0,
+       "why": "One half-life removes half, not all."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Would a transplant of healthy blood stem cells be a logical treatment for Goro? Give the reason.",
+   "rubric": [
+    {
+     "point": "Yes, because neutrophils come from blood stem cells, so new ones would have a working oxidase.",
+     "accept": [
+      "new stem cells give rise to normal phagocytes"
+     ]
+    }
+   ],
+   "sample": "Yes. Neutrophils and macrophages arise from blood stem cells. Healthy stem cells would give rise to phagocytes with a working NADPH oxidase."
+  }
+ ]
+}
