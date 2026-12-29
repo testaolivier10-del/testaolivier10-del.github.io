@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "cardiac-output-s1": {
+   "kind": "quantitative",
+   "title": "Three people at rest",
+   "text": "Ultrasound measured the left ventricle of three invented adults lying quietly.",
+   "invented": true,
+   "table": {
+    "caption": "Left ventricle at rest (invented data for practice)",
+    "cols": [
+     "Person",
+     "Heart rate (beats/min)",
+     "End-diastolic volume (mL)",
+     "End-systolic volume (mL)"
+    ],
+    "rows": [
+     [
+      "Kim",
+      "72",
+      "125",
+      "50"
+     ],
+     [
+      "Lou",
+      "45",
+      "190",
+      "70"
+     ],
+     [
+      "Max",
+      "90",
+      "220",
+      "160"
+     ]
+    ]
+   }
+  },
+  "cardiac-output-s2": {
+   "kind": "quantitative",
+   "title": "A Fick measurement",
+   "text": "An invented patient has catheters in an artery and in the pulmonary artery. The oxygen taken up is measured at the mouth.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen measurements (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Rest",
+     "Cycling"
+    ],
+    "rows": [
+     [
+      "Oxygen taken up (mL/min)",
+      "270",
+      "2380"
+     ],
+     [
+      "Oxygen in arterial blood (mL per L)",
+      "195",
+      "195"
+     ],
+     [
+      "Oxygen in pulmonary artery blood (mL per L)",
+      "145",
+      "55"
+     ],
+     [
+      "Heart rate (beats/min)",
+      "75",
+      "170"
+     ]
+    ]
+   }
+  },
+  "cardiac-output-s3": {
+   "kind": "visual",
+   "title": "Pacing a heart",
+   "text": "In an invented study, volunteers lay at rest while a wire in the right atrium set their heart rate. On another day the same people cycled, and the rate rose on its own.",
+   "invented": true,
+   "figure": "cardiac-output-pacing"
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cardiac-output-1",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does ejection fraction compare?",
+   "options": [
+    "The blood ejected in a minute with the blood in the body",
+    "The output of the left ventricle with that of the right",
+    "The time of ejection with the time of filling in one beat",
+    "The blood ejected in a beat with the blood held before it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a fraction of the filled ventricle, so the bottom number is the end-diastolic volume.",
+    "options": [
+     "That would tell you how often the blood goes around.",
+     "Over time those two are equal.",
+     "Ejection fraction is about volume, not time.",
+     "Right: stroke volume over end-diastolic volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-2",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cardiac output of Kim, in L/min?",
+   "stimulus": "cardiac-output-s1",
+   "why": {
+    "correct": "Stroke volume is 125 − 50 = 75 mL. Then 72 × 75 = 5400 mL/min = 5.4 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cardiacOutput",
+     "args": [
+      72,
+      {
+       "fn": "strokeVolume",
+       "args": [
+        125,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That uses the end-diastolic volume. Some of that blood stays behind, so subtract the end-systolic volume."
+     },
+     {
+      "value": 3.6,
+      "why": "That uses the blood left behind. The stroke volume is what leaves: 125 − 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-3",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ejection fraction of Max, in percent?",
+   "stimulus": "cardiac-output-s1",
+   "why": {
+    "correct": "Stroke volume is 220 − 160 = 60 mL. Then 60/220 = 27%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "ejectionFraction",
+       "args": [
+        220,
+        160
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          160,
+          220
+         ]
+        }
+       ]
+      },
+      "why": "That is the share left behind. The ejection fraction is the share that leaves."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          60,
+          160
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the end-diastolic volume, the most the ventricle holds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-4",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Work out the cardiac output of all three. What do the results show?",
+   "stimulus": "cardiac-output-s1",
+   "options": [
+    "Max pumps the most, because his ventricle holds the most blood",
+    "All three pump the same, by very different routes",
+    "Lou pumps the least, because a slow heart moves little blood",
+    "Kim pumps the most, because the ejection fraction is highest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A resting cardiac output can look the same in an athlete and in a person with a weak heart. It takes the parts to see the difference.",
+    "options": [
+     "His ventricle holds the most and ejects the least: 60 mL.",
+     "Right: 72 × 75, 45 × 120 and 90 × 60 all give 5.4 L/min.",
+     "Lou ejects 120 mL per beat, which makes up for the low rate.",
+     "Lou has the highest, 63%, and Kim has 60%. Output depends on rate and stroke volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-5",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Max starts to climb stairs. Why will his output fall behind that of Kim?",
+   "stimulus": "cardiac-output-s1",
+   "options": [
+    "His rate is already raised and his ventricle ejects little per beat",
+    "His ventricle holds more blood, which makes it too heavy to beat fast",
+    "His resting output is lower, so he starts from further behind",
+    "His ejection fraction is so high that it has no room to go higher"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reserve is what counts in exercise. A person can feel well at rest and still have very little of it.",
+    "options": [
+     "Right: both ways of raising output are partly used up at rest, so he has a small reserve.",
+     "The extra blood is not the limit on the rate. The SA node sets that.",
+     "All three have the same resting output, 5.4 L/min.",
+     "It is 27%, the lowest of the three."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-6",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the cardiac output at rest. Then give the number, in L/min.",
+   "stimulus": "cardiac-output-s2",
+   "why": {
+    "correct": "Each liter of blood gains 195 − 145 = 50 mL of oxygen in the lungs. To gain 270 mL a minute, 270/50 = 5.4 L must pass each minute."
+   },
+   "setup": {
+    "answer": "270 / (195 - 145)",
+    "mistakes": [
+     {
+      "expr": "270 / (195 + 145)",
+      "why": "Subtract the two contents. Each liter gains 195 − 145."
+     },
+     {
+      "expr": "(195 - 145) / 270 * 1",
+      "why": "Upside down. Oxygen per minute goes on top and oxygen per liter below."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "fickOutput",
+      "args": [
+       270,
+       195,
+       145
+      ]
+     },
+     "prob": false,
+     "unit": "L/min",
+     "tol": 0.06
+    },
+    "units": [
+     "mL",
+     "L",
+     "min"
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-7",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the cardiac output during cycling, in L/min?",
+   "stimulus": "cardiac-output-s2",
+   "why": {
+    "correct": "The gain is 195 − 55 = 140 mL per liter. 2380/140 = 17 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fickOutput",
+     "args": [
+      2380,
+      195,
+      55
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fickOutput",
+       "args": [
+        2380,
+        195,
+        145
+       ]
+      },
+      "why": "That uses the resting value for pulmonary artery blood. It falls to 55 in exercise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-8",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the stroke volume during cycling, in mL?",
+   "stimulus": "cardiac-output-s2",
+   "why": {
+    "correct": "17 L/min is 17,000 mL/min. 17,000/170 = 100 mL. At rest it was 5400/75 = 72 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "fickOutput",
+         "args": [
+          2380,
+          195,
+          55
+         ]
+        },
+        170
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is in liters. Multiply by 1000."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          17,
+          75
+         ]
+        }
+       ]
+      },
+      "why": "That uses the resting heart rate. It is 170 during cycling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-9",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Oxygen use rose almost 9 times, but cardiac output rose only about 3 times. Where did the rest come from?",
+   "stimulus": "cardiac-output-s2",
+   "options": [
+    "The arteries carried far more oxygen in each liter of blood",
+    "The muscles used up oxygen that the lungs had stored earlier",
+    "Each liter of blood gave up nearly 3 times as much oxygen",
+    "The blood went around faster and so picked up oxygen twice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Oxygen use is cardiac output times the oxygen taken from each liter. Both rise in exercise, and the two rises multiply.",
+    "options": [
+     "Arterial oxygen was 195 mL per liter both times.",
+     "The measurement is steady uptake at the mouth, and the lungs store little.",
+     "Right: 140 mL per liter against 50, and 3.1 × 2.8 is about 8.8.",
+     "Going around faster is the rise in cardiac output, which is already counted."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-10",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By mistake, someone uses blood from a vein of a busy arm (120 mL of oxygen per liter) in place of pulmonary artery blood at rest. What happens to the result?",
+   "stimulus": "cardiac-output-s2",
+   "options": [
+    "It comes out too low, because the difference looks too large",
+    "It comes out too high, because the difference looks too large",
+    "It comes out too high, because the arm uses a lot of oxygen",
+    "It comes out the same, because one vein is as good as another"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method needs mixed venous blood. It is fully mixed only after the right ventricle has stirred it.",
+    "options": [
+     "Right: 270/75 = 3.6 L/min instead of 5.4.",
+     "A larger number below the line gives a smaller result.",
+     "The oxygen uptake on top does not change. The difference below does.",
+     "Each organ takes a different share. Only the pulmonary artery holds the full mix."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-11",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With pacing at 150 beats per minute, about what is the stroke volume, in mL?",
+   "stimulus": "cardiac-output-s3",
+   "why": {
+    "correct": "The pacing curve reads about 5.4 L/min at 150. 5400/150 = 36 mL, half of the 72 mL at a rate of 75."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        5.4,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          15,
+          150
+         ]
+        }
+       ]
+      },
+      "why": "That is the exercise curve. Use the pacing curve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-12",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With pacing, output is nearly flat between 75 and 150. What must be happening to each beat?",
+   "stimulus": "cardiac-output-s3",
+   "options": [
+    "Each beat ejects more, in step with the rate",
+    "Each beat ejects the same amount as before",
+    "Each beat takes the same time to fill as before",
+    "Each beat ejects less, in step with the rate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Output is rate times stroke volume. If one doubles and the product stays put, the other has halved.",
+    "options": [
+     "Then output would climb about four times.",
+     "Then output would double when the rate doubles.",
+     "Beats are closer together, so diastole is shorter.",
+     "Right: twice the beats with half the stroke volume leaves the output unchanged."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-13",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does output climb in exercise when pacing to the same rate does so little?",
+   "stimulus": "cardiac-output-s3",
+   "options": [
+    "The rate is set by the SA node in exercise and by a wire in pacing",
+    "The ventricle gets more time to fill in exercise than in pacing",
+    "More blood comes back to the heart, and it squeezes harder",
+    "The arteries hold back the output in pacing by closing down"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The heart can pump only what comes back to it. Raising the rate alone does not bring back more blood.",
+    "options": [
+     "Where the rate comes from does not fill the ventricle.",
+     "At the same rate, the time for a beat is the same.",
+     "Right: muscles push blood back and nerves raise the force, so stroke volume holds up as the rate rises.",
+     "Output is limited here by how little blood arrives to fill each beat."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-14",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person has a cardiac output of 5.9 L/min and a body surface area of 1.9 m<sup>2</sup>. What is the cardiac index, in L/min/m<sup>2</sup>?",
+   "why": {
+    "correct": "5.9/1.9 = 3.1 L/min/m<sup>2</sup>, inside the usual range of 2.5 to 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5.9,
+      1.9
+     ]
+    },
+    "prob": false,
+    "unit": "L/min/m2",
+    "units": [
+     "L/min per m2"
+    ],
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.9,
+        1.9
+       ]
+      },
+      "why": "Divide by the surface area. The index is output for each square meter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-15",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A nurse injects 6.0 mg of dye into a vein. Downstream, the dye passes in 0.50 minute with an average concentration of 2.0 mg/L. What is the cardiac output, in L/min?",
+   "why": {
+    "correct": "All the dye passes the detector: amount = flow × concentration × time. So flow = 6.0/(2.0 × 0.50) = 6.0 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That leaves out the time. In half a minute 3.0 L went by, so in a full minute 6.0 L."
+     },
+     {
+      "value": 1.5,
+      "why": "Divide by the time. Do not multiply by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-16",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes, each on its own, raise cardiac output? Select all that apply.",
+   "options": [
+    "A higher end-systolic volume with the same end-diastolic volume",
+    "A higher end-diastolic volume with the same end-systolic volume",
+    "A lower end-systolic volume with the same end-diastolic volume",
+    "A larger body surface area with the same rate and volumes"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Stroke volume is EDV minus ESV. Raise the first or lower the second.",
+    "options": [
+     "Not right: more blood stays behind, so stroke volume falls.",
+     "Right: the ventricle starts fuller and ends the same, so more leaves.",
+     "Right: the ventricle empties further.",
+     "Not right: this changes the cardiac index, not the output."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-output-17",
+   "unit": "heart-physiology",
+   "topic": "cardiac-output",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about ejection fraction is right? Select all that apply.",
+   "options": [
+    "It can be usual even when stroke volume is low",
+    "It reaches 100% in a very fit heart",
+    "It is the same as cardiac output divided by heart rate",
+    "It rises when a ventricle fills more and ejects the same"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It is a share, not an amount. Always look at the volume it is a share of.",
+    "options": [
+     "Right: a small, stiff ventricle that holds 80 mL and ejects 48 has 60%, but only 48 mL per beat.",
+     "Not right: some blood is left even in a hard sprint.",
+     "Not right: that is stroke volume, in mL per beat.",
+     "Not right: the same amount from a larger volume is a smaller share."
+    ]
+   }
+  }
+ ]
+}
