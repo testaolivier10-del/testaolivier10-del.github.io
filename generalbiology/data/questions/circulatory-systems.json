@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "circulatory-systems-s1": {
+   "kind": "quantitative",
+   "title": "Snail and squid",
+   "text": "Both animals are mollusks. A snail has an open circulatory system, and a squid has a closed one. A lab measures an animal of each kind with about the same body mass.",
+   "invented": true,
+   "table": {
+    "caption": "Two mollusks of about 200 g (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Blood or hemolymph (mL)",
+     "Pumped by the heart (mL per minute)",
+     "Oxygen use (mL per hour)"
+    ],
+    "rows": [
+     [
+      "Snail",
+      "80",
+      "10",
+      "6"
+     ],
+     [
+      "Squid",
+      "20",
+      "40",
+      "90"
+     ]
+    ]
+   }
+  },
+  "circulatory-systems-s2": {
+   "kind": "quantitative",
+   "title": "Where the pressure goes",
+   "text": "Blood pressure falls as blood pushes through narrow vessels. The table gives the mean pressure in two resting animals at three points, in millimeters of mercury (mmHg), a common unit of pressure.",
+   "invented": true,
+   "table": {
+    "caption": "Mean blood pressure along the route (invented data for practice)",
+    "cols": [
+     "Point",
+     "Carp (mmHg)",
+     "Duck (mmHg)"
+    ],
+    "rows": [
+     [
+      "Blood leaves the heart for the breathing organ",
+      "30",
+      "20"
+     ],
+     [
+      "Blood leaves the breathing organ",
+      "21",
+      "8"
+     ],
+     [
+      "Blood enters the arteries of the body",
+      "21",
+      "140"
+     ]
+    ]
+   },
+   "figure": "circulatory-systems-loops"
+  },
+  "circulatory-systems-s3": {
+   "kind": "quantitative",
+   "title": "A turtle goes under",
+   "text": "A turtle has two atria and one ventricle. Its ventricle can send more or less blood to the lungs. Flow is measured at the surface and after ten minutes under water.",
+   "invented": true,
+   "table": {
+    "caption": "Output of one turtle’s ventricle (invented data for practice)",
+    "cols": [
+     "Blood flow (mL per minute)",
+     "Breathing at the surface",
+     "Diving"
+    ],
+    "rows": [
+     [
+      "To the lungs",
+      "60",
+      "12"
+     ],
+     [
+      "To the body",
+      "50",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-circulatory-systems-1",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many minutes does the snail’s heart need to pump a volume equal to all its hemolymph?",
+   "stimulus": "circulatory-systems-s1",
+   "why": {
+    "correct": "Volume divided by volume per minute gives minutes: $\\frac{80}{10} = 8$ minutes."
+   },
+   "setup": {
+    "answer": "80/10",
+    "mistakes": [
+     {
+      "expr": "10/80",
+      "why": "That is upside down. It gives the share pumped in one minute."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       80,
+       10
+      ]
+     },
+     "prob": false,
+     "unit": "min",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-2",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as fast does the squid turn over its blood as the snail? Compare the times for one full trip.",
+   "stimulus": "circulatory-systems-s1",
+   "why": {
+    "correct": "Snail: $\\frac{80}{10} = 8$ minutes. Squid: $\\frac{20}{40} = 0.5$ minute. So the squid is $\\frac{8}{0.5} = 16$ times as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        80,
+        10
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        20,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That compares the pumping alone. The squid also has a quarter of the volume to move."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the squid’s time in minutes. Compare it with the snail’s time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-3",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the oxygen column best?",
+   "stimulus": "circulatory-systems-s1",
+   "options": [
+    "The squid has more blood, so it can store more oxygen",
+    "Closed vessels make oxygen of their own, and open vessels do not",
+    "Fast delivery through closed vessels can feed busy muscles",
+    "The snail loses its oxygen as hemolymph leaks out of the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An active swimmer needs oxygen quickly. A closed system gives higher pressure, faster flow and control over where blood goes.",
+    "options": [
+     "The table shows the opposite: it has a quarter of the snail’s volume.",
+     "Vessels carry oxygen. They do not make it.",
+     "Right: a small volume that comes round every half minute brings oxygen quickly.",
+     "Hemolymph leaves the vessels, not the body. It washes over the organs and returns."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-4",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A classmate concludes: “So an open system is a faulty closed system.” What is the best reply?",
+   "stimulus": "circulatory-systems-s1",
+   "options": [
+    "Right, and that is why open systems have nearly died out",
+    "It costs little energy, which suits a slow animal",
+    "Right, because the cells in an open system get no oxygen",
+    "It is the better system, since each cell touches moving fluid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what a structure must do for this animal, not which one is most advanced.",
+    "options": [
+     "Insects and other arthropods have open systems, and they are the largest group of animals.",
+     "Right: a cheap system that meets the need is a good fit.",
+     "The snail uses 6 mL of oxygen an hour, so its cells are supplied.",
+     "Better for what? The squid’s oxygen use would be out of reach at such slow flow."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-5",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its starting pressure has the carp’s blood lost when it leaves the gills?",
+   "stimulus": "circulatory-systems-s2",
+   "why": {
+    "correct": "It loses $30 - 21 = 9$ mmHg out of 30: $\\frac{9}{30} = 0.30$, or 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        21
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        30
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the share lost."
+     },
+     {
+      "value": 9,
+      "why": "That is the loss in mmHg. Divide it by the starting pressure, 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-6",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the duck, pressure jumps from 8 to 140 mmHg. What happens in between?",
+   "stimulus": "circulatory-systems-s2",
+   "options": [
+    "The lungs squeeze the blood onward",
+    "Narrow arteries raise the pressure of the blood that enters them",
+    "Oxygen makes the blood push harder",
+    "Blood returns to the heart, and the left ventricle pumps it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the gain from double circulation: the body gets blood straight from a pump.",
+    "options": [
+     "Lungs do not pump blood. The pressure fell from 20 to 8 while blood crossed them.",
+     "Narrow vessels cause a loss of pressure along the way. They add no energy.",
+     "Oxygen carried in blood does not raise its pressure.",
+     "Right: the second pass through the heart gives new pressure."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-7",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose a duck’s lungs got blood at 140 mmHg too. What is the most likely harm?",
+   "stimulus": "circulatory-systems-s2",
+   "options": [
+    "Fluid would be forced out of the capillaries",
+    "The lungs would take up too much oxygen",
+    "Blood would flow backward into the right side of the heart",
+    "The rest of the body would be left without blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two pumps allow two pressures: low for the delicate lungs, high for the long way round the body.",
+    "options": [
+     "Right: walls thin enough for gas exchange cannot hold back such a pressure.",
+     "The amount depends on the air and the blood, and more oxygen is not the problem here.",
+     "High pressure ahead of the lungs drives blood onward, not back.",
+     "Blood would still pass the lungs and reach the left side of the heart."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-8",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements does the table support? Select all that apply.",
+   "stimulus": "circulatory-systems-s2",
+   "options": [
+    "In the carp, one push of the heart serves two sets of capillaries",
+    "Fish have three heart chambers",
+    "The duck’s two circuits run at very different pressures",
+    "The carp’s heart stops while blood is in the gills"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Read the rows in the order in which the blood travels.",
+    "options": [
+     "Right: blood goes from the gills straight to the body, with no new push.",
+     "Not right: the table says nothing about chambers, and a fish has one atrium and one ventricle.",
+     "Right: 20 mmHg to the lungs and 140 mmHg to the body.",
+     "Not right: these are mean pressures over many beats."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-9",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the ventricle’s output goes to the lungs during the dive?",
+   "stimulus": "circulatory-systems-s3",
+   "why": {
+    "correct": "The ventricle pumps $12 + 36 = 48$ mL per minute, and $\\frac{12}{48} = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      {
+       "fn": "add",
+       "args": [
+        12,
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        60
+       ]
+      },
+      "why": "That compares the dive with the surface. Divide by the whole output during the dive."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        36
+       ]
+      },
+      "why": "You divided by the flow to the body. The whole output is 12 + 36."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-10",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this change useful to the turtle?",
+   "stimulus": "circulatory-systems-s3",
+   "options": [
+    "Its body needs more blood under water than at the surface",
+    "Lungs without fresh air have little oxygen to give",
+    "It keeps oxygen-rich and oxygen-poor blood fully apart",
+    "It gives the lungs time to take up oxygen from the water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A single ventricle looks like a flaw, yet it lets the animal choose where the blood goes.",
+    "options": [
+     "Flow to the body fell too, from 50 to 36.",
+     "Right: blood is sent where it still does some good.",
+     "A single ventricle allows mixing. Sending blood past the lungs even adds to it.",
+     "A turtle’s lungs hold air. Water does not enter them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-11",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A diving seal is a mammal. Why can its heart not make the same change?",
+   "stimulus": "circulatory-systems-s3",
+   "options": [
+    "Seals have a single circulation",
+    "Its lungs hold oxygen for the whole dive, so blood has to go there",
+    "Its two ventricles have to pump equal amounts per minute",
+    "Its heart has no valves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a four-chambered heart the two circuits are joined end to end. In the long run the flow through both is equal.",
+    "options": [
+     "Mammals have a double circulation.",
+     "The reason lies in how the heart is built, not in the oxygen in the lungs.",
+     "Right: all blood that leaves the right side arrives at the left side. Neither can be skipped.",
+     "A mammal’s heart has four valves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-12",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "A flatworm 0.3 mm thick has no heart and no blood vessels. Why can it do without them?",
+   "options": [
+    "Its cells do not need oxygen",
+    "It moves so slowly that it has no use for nutrients",
+    "Water carries oxygen into its vessels",
+    "Each cell is close enough to the water or gut"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Diffusion time grows with the square of the distance. Large animals need a fluid that flows.",
+    "options": [
+     "Animal cells need oxygen for cellular respiration.",
+     "Every living cell uses nutrients.",
+     "It has no vessels.",
+     "Right: diffusion is quick over a fraction of a millimeter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-13",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small molecule takes about 1 second to diffuse 0.1 mm in water. Diffusion time grows with the square of the distance. About how many seconds does it take over 2 mm?",
+   "why": {
+    "correct": "The distance is $\\frac{2}{0.1} = 20$ times as long, so the time is $20^2 = 400$ times as long: about 400 seconds, close to 7 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2,
+          0.1
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "You let time grow in step with distance. It grows with the square: $20^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-14",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The vessel from the heart to the lungs carries oxygen-poor blood. Is it an artery or a vein?",
+   "options": [
+    "An artery, since it leads away from the heart",
+    "A vein, since its blood is low in oxygen",
+    "A vein, since it runs to the lungs",
+    "Neither, since it is capillaries that reach the lungs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Artery: away from the heart. Vein: back to the heart.",
+    "options": [
+     "Right: direction decides the name, not oxygen.",
+     "Oxygen does not decide. Veins from the lungs carry oxygen-rich blood.",
+     "Veins are vessels that lead back to the heart.",
+     "A large vessel leads there and then branches into capillaries."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-15",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these animals has an open circulatory system? Select all that apply.",
+   "options": [
+    "Earthworm",
+    "Trout",
+    "Crayfish",
+    "Octopus"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Arthropods and most mollusks have open systems. Annelids, vertebrates, octopuses and squids have closed ones.",
+    "options": [
+     "Not right: its blood stays in vessels all the way round.",
+     "Not right: all vertebrates have a closed system.",
+     "Right: like other arthropods, it pumps hemolymph out over its organs.",
+     "Not right: octopuses and squids are mollusks with a closed system."
+    ]
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-16",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the blood of a rabbit.",
+   "why": {
+    "correct": "Right side for the lungs, left side for the body."
+   },
+   "specific": {
+    "frame": "Blood from the body enters the right ___. The right ventricle pumps it to the ___. It comes back to the ___ side of the heart, which pumps it to the body.",
+    "slots": {
+     "a": {
+      "label": "Chamber",
+      "options": [
+       "atrium",
+       "ventricle",
+       "artery"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blood reaches the ventricle second. An atrium receives it first.",
+       "2": "An artery leads away from the heart."
+      }
+     },
+     "b": {
+      "label": "Organ",
+      "options": [
+       "lungs",
+       "brain",
+       "liver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The brain is part of the body circuit, which the left ventricle supplies.",
+       "2": "The liver is part of the body circuit."
+      }
+     },
+     "c": {
+      "label": "Side",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The right side receives blood from the body, not from the lungs."
+      }
+     }
+    },
+    "model": "Blood from the body enters the right atrium, goes to the lungs from the right ventricle, and returns to the left side."
+   }
+  },
+  {
+   "id": "gbi-circulatory-systems-17",
+   "unit": "circulation-gas-exchange",
+   "topic": "circulatory-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby is born with a hole between the two ventricles. The left ventricle pushes harder than the right. What happens to the blood?",
+   "options": [
+    "Blood moves from right to left and skips the lungs",
+    "Some oxygen-rich blood goes back to the lungs, so the heart pumps it twice",
+    "Blood stops in both ventricles",
+    "The baby has a single circulation like a fish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fluids flow from high to low pressure. The leak wastes work and floods the lungs.",
+    "options": [
+     "It would have to flow from low to high pressure.",
+     "Right: blood takes the way from high to low pressure, from left to right.",
+     "Both ventricles still push blood into the arteries.",
+     "Both circuits are still there, with a leak between them."
+    ]
+   }
+  }
+ ]
+}
