@@ -1,0 +1,750 @@
+{
+ "stimuli": {
+  "hydrogen-bonds-water-s1": {
+   "kind": "quantitative",
+   "title": "A pond and the rocks beside it",
+   "text": "The same sun shines on a pond, a granite boulder and a patch of dry sand.",
+   "source": "Standard values, rounded",
+   "table": {
+    "caption": "Specific heat",
+    "cols": [
+     "Substance",
+     "Specific heat (J per g per °C)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "4.18"
+     ],
+     [
+      "Dry sand",
+      "0.84"
+     ],
+     [
+      "Granite",
+      "0.79"
+     ]
+    ]
+   }
+  },
+  "hydrogen-bonds-water-s2": {
+   "kind": "quantitative",
+   "title": "Cooling by evaporation",
+   "text": "When a liquid turns into gas it takes heat with it. The table gives the heat taken by each gram near skin temperature.",
+   "source": "Standard values, rounded",
+   "table": {
+    "caption": "Heat taken by evaporation",
+    "cols": [
+     "Liquid",
+     "Heat of vaporization (kJ per g)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "2.43"
+     ],
+     [
+      "Ethanol (an alcohol)",
+      "0.92"
+     ]
+    ]
+   }
+  },
+  "hydrogen-bonds-water-s3": {
+   "kind": "quantitative",
+   "title": "A lake in January",
+   "text": "A hole is drilled through the ice of a deep lake and the temperature is read on the way down.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature under the ice (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Temperature (°C)",
+     "State"
+    ],
+    "rows": [
+     [
+      "0.2",
+      "−1.0",
+      "Ice"
+     ],
+     [
+      "0.5",
+      "0.3",
+      "Water"
+     ],
+     [
+      "3",
+      "2.6",
+      "Water"
+     ],
+     [
+      "12",
+      "4.0",
+      "Water"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-hydrogen-bonds-water-1",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is a hydrogen bond in liquid water?",
+   "options": [
+    "Between the oxygen and one of the hydrogens of the same molecule",
+    "Between a hydrogen of one molecule and the oxygen of another",
+    "Between the two hydrogen atoms of the same molecule",
+    "Between two oxygen atoms of neighboring water molecules"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Covalent bonds hold a molecule together. Hydrogen bonds hold on to its neighbors.",
+    "options": [
+     "That is a polar covalent bond. It is about twenty times stronger.",
+     "Right: the slightly positive H is attracted to the slightly negative O of a neighbor.",
+     "Both are slightly positive, so they push each other away.",
+     "Both are slightly negative, so they push each other away."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-2",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy warms 500 g of water by 3.0 °C, in joules?",
+   "stimulus": "hydrogen-bonds-water-s1",
+   "why": {
+    "correct": "Energy = mass × specific heat × change in temperature = 500 × 4.18 × 3.0 = 6,270 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      4.18,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        4.18
+       ]
+      },
+      "why": "That warms the water by 1 °C. Multiply by the 3.0 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.79,
+        3
+       ]
+      },
+      "why": "That is for granite. Water has a specific heat of 4.18."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-3",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many degrees would the same 6,270 J warm 500 g of granite?",
+   "stimulus": "hydrogen-bonds-water-s1",
+   "why": {
+    "correct": "Change = energy ÷ (mass × specific heat) = 6,270 ÷ (500 × 0.79) = 6,270 ÷ 395 = 15.9 °C. The water warmed by 3.0 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6270,
+      {
+       "fn": "mul",
+       "args": [
+        500,
+        0.79
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the change for water. Granite needs far less energy for each degree."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6270,
+        500
+       ]
+      },
+      "why": "The specific heat, 0.79, is missing from the division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-4",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Towns by the ocean have milder summers and winters than towns far inland. What explains this?",
+   "stimulus": "hydrogen-bonds-water-s1",
+   "options": [
+    "Ocean water is warmer than the land beside it in each season",
+    "Salt in the ocean keeps sunlight from reaching the shore",
+    "Water reflects heat away in summer and in winter alike",
+    "Water takes up and releases much heat with little change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A high specific heat makes water slow to warm and slow to cool. The same thing steadies the temperature of your body.",
+    "options": [
+     "In summer the ocean is usually cooler than the land.",
+     "Salt does not block sunlight.",
+     "That would make the winters colder, not milder.",
+     "Right: the ocean soaks up heat in summer and gives it back in winter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-5",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A horse sweats on a hot day, and 800 g of the sweat evaporates. How much heat does this carry away, in kJ? Treat sweat as water.",
+   "stimulus": "hydrogen-bonds-water-s2",
+   "why": {
+    "correct": "800 × 2.43 = 1,944 kJ, or about 1,900 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      800,
+      2.43
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        800,
+        0.92
+       ]
+      },
+      "why": "That uses the value for ethanol."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        800,
+        2.43
+       ]
+      },
+      "why": "Each gram takes 2.43 kJ, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-6",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hiker needs to lose 1,215 kJ of extra heat. How many grams of sweat have to evaporate?",
+   "stimulus": "hydrogen-bonds-water-s2",
+   "why": {
+    "correct": "1,215 ÷ 2.43 = 500 g, which is half a liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1215,
+      2.43
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1215,
+        2.43
+       ]
+      },
+      "why": "Each gram removes 2.43 kJ, so divide the heat by 2.43."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1215,
+        0.92
+       ]
+      },
+      "why": "That uses the value for ethanol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-7",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a very humid day sweat drips off the hiker and little of it evaporates. What happens to the cooling?",
+   "stimulus": "hydrogen-bonds-water-s2",
+   "options": [
+    "It gets weaker, because drops that fall take little heat",
+    "It gets stronger, because more sweat leaves the skin",
+    "It stays the same, because the same mass of sweat is lost",
+    "It gets stronger, because humid air holds more heat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evaporation is what cools. That is why hot, humid days are more dangerous than hot, dry ones.",
+    "options": [
+     "Right: the heat goes with the molecules that turn into gas.",
+     "Leaving as a liquid does not carry off the 2.43 kJ per gram.",
+     "What counts is the mass that evaporates, not the mass that is lost.",
+     "Humid air slows evaporation, and that is the problem."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-8",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a gram of water take more heat to evaporate than a gram of ethanol?",
+   "stimulus": "hydrogen-bonds-water-s2",
+   "options": [
+    "Water molecules are heavier than ethanol molecules",
+    "Water has to break its O–H covalent bonds to become gas",
+    "Water has more hydrogen bonds to break in each gram",
+    "Water boils at a lower temperature than ethanol does"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Evaporating means pulling molecules apart from one another, not pulling a molecule apart.",
+    "options": [
+     "They are lighter: 18 daltons against 46.",
+     "Water vapor is still H<sub>2</sub>O. Its covalent bonds stay whole.",
+     "Right: each small molecule can take part in up to four, and all have to let go.",
+     "It boils at a higher one: 100 °C against 78 °C."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-9",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fresh water is densest at 4 °C. How do the readings show this?",
+   "stimulus": "hydrogen-bonds-water-s3",
+   "options": [
+    "The ice at −1.0 °C lies on top of the coldest water",
+    "The 4.0 °C water is at the bottom, where dense water sinks",
+    "The water gets steadily colder from the bottom to the surface",
+    "The water just under the ice is close to its freezing point"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most liquids get denser all the way down to freezing. Water is densest at about 4 °C, a little above its freezing point.",
+    "options": [
+     "That shows that ice is less dense than water. It says nothing about 4 °C.",
+     "Right: colder water is less dense than this and stays above it.",
+     "True, but the link to density is that the densest layer lies lowest.",
+     "That follows from touching the ice."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-10",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water has a density of 1.00 g/mL and ice 0.917 g/mL. What volume does 1,000 g of water take up after it freezes, in mL?",
+   "stimulus": "hydrogen-bonds-water-s3",
+   "why": {
+    "correct": "Volume = mass ÷ density = 1,000 ÷ 0.917 = 1,091 mL. The water took up 1,000 mL, so it grew by about 9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      0.917
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 917,
+      "why": "That multiplies. Volume is mass divided by density, and ice takes up more space than water."
+     },
+     {
+      "value": 1000,
+      "why": "That is the volume before freezing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-11",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is ice less dense than liquid water?",
+   "stimulus": "hydrogen-bonds-water-s3",
+   "options": [
+    "Water molecules shrink when they get very cold",
+    "Air is trapped in the ice whenever a lake freezes over",
+    "The hydrogen bonds disappear when water turns to ice",
+    "Hydrogen bonds hold the molecules farther apart in ice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In liquid water the bonds keep breaking and the molecules slip closer together. In ice they are locked at arm's length.",
+    "options": [
+     "The molecules keep their size. The space between them changes.",
+     "Ice with no air bubbles floats too.",
+     "Ice has more lasting hydrogen bonds than liquid water.",
+     "Right: in ice each molecule is held by four neighbors in an open pattern with gaps."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-12",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would most likely happen to deep lakes in cold regions if ice sank?",
+   "stimulus": "hydrogen-bonds-water-s3",
+   "options": [
+    "They could freeze from the bottom up, with little left for fish",
+    "They would stay warmer, since ice would no longer cover them",
+    "They would not freeze, since ice would melt at the bottom",
+    "They would be no different, since ice has the same mass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A lid of ice slows further freezing, so fish and other life survive in liquid water below.",
+    "options": [
+     "Right: floating ice shields the water below. Sinking ice would leave the surface open to freeze again and again.",
+     "The open surface would lose heat to the cold air all winter.",
+     "The bottom is at about 4 °C and would soon be chilled by the ice.",
+     "Mass is not the point. Where the ice lies is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-13",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A water strider stands on a pond without breaking the surface. Which statement explains it best?",
+   "options": [
+    "The insect floats, because it is less dense than water",
+    "Adhesion pulls its legs up from the water",
+    "Cohesion makes the surface act like a stretched skin",
+    "The water under its legs has turned solid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High surface tension comes from hydrogen bonds between water molecules.",
+    "options": [
+     "Pushed through the surface, many would sink. Its legs only dent the surface.",
+     "Adhesion would make water cling to the legs. The legs repel water.",
+     "Right: surface molecules are pulled sideways and down by their neighbors, and the surface resists breaking.",
+     "It is still liquid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-14",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish tank holds 40 kg of water. A heater adds 836 kJ. The specific heat of water is 4.18 kJ per kg per °C. Write the setup for the rise in temperature, then the number.",
+   "why": {
+    "correct": "Change = energy ÷ (mass × specific heat) = 836 ÷ 167.2 = 5.0 °C."
+   },
+   "setup": {
+    "answer": "836 / (40*4.18)",
+    "mistakes": [
+     {
+      "expr": "836 * 4.18 / 40",
+      "why": "Specific heat belongs on the bottom, next to the mass."
+     },
+     {
+      "expr": "(40*4.18) / 836",
+      "why": "That is upside down. Energy goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       836,
+       {
+        "fn": "mul",
+        "args": [
+         40,
+         4.18
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.015
+    },
+    "units": [
+     "kJ",
+     "kg"
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-15",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One hydrogen bond lasts a tiny fraction of a second and is weak. How can hydrogen bonds matter so much?",
+   "options": [
+    "Each bond turns into a covalent bond after a short time",
+    "There are huge numbers of them at any moment",
+    "They are weak in a gas and stronger than covalent bonds in water",
+    "They pull on hydrogen atoms far away in the liquid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Weak and many: a theme you will see again in DNA and in the shapes of large molecules.",
+    "options": [
+     "They break and form again. They do not turn into covalent bonds.",
+     "Right: as one breaks, another forms, so together they hold strongly, like many threads in a rope.",
+     "In liquid water they are still about twenty times weaker than an O–H covalent bond.",
+     "They act between close neighbors."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-16",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gecko can walk up smooth glass. Its toes have millions of tiny hairs that end in even finer tips. Which attraction do they mainly use?",
+   "options": [
+    "Ionic bonds between the toe hairs and the glass",
+    "Covalent bonds that form with each new step",
+    "Surface tension of a layer of water on the toes",
+    "Van der Waals interactions across a huge contact area"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Van der Waals interactions act between any molecules that are very close. Very fine hairs bring a large area close enough.",
+    "options": [
+     "That would need charged ions on both sides. Geckos also stick to surfaces without charge.",
+     "The gecko lifts its foot in a fraction of a second. Covalent bonds would not let go.",
+     "Geckos hold on to dry surfaces too.",
+     "Right: each one is tiny, but billions of tips lie very close to the surface."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-17",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these depend on cohesion between water molecules? Select all that apply.",
+   "options": [
+    "Water in a glass can bulge a little above the rim",
+    "Water spreads out on clean glass and wets it",
+    "Water has a mass of 1 gram per milliliter",
+    "A column of water in a tall tree does not break apart"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Cohesion: water to water. Adhesion: water to something else.",
+    "options": [
+     "Right: the molecules at the surface hold on to one another.",
+     "Not right: that is adhesion, water clinging to another material.",
+     "Not right: density is not a result of cohesion alone, and this unit was built around water.",
+     "Right: each molecule pulls the next one up behind it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-18",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these pairs can form a hydrogen bond? Select all that apply.",
+   "options": [
+    "An H on the carbon of one methane and the C of another",
+    "An H on the N of ammonia and the O of water",
+    "The O of one water molecule and the O of another",
+    "An H of one water molecule and an H of another"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "You need an H attached to O or N, and an O or N with a partial negative charge to receive it.",
+    "options": [
+     "Not right: C–H is nearly nonpolar, so its H is not positive enough.",
+     "Right: the H is slightly positive because N pulls its electrons, and O is slightly negative.",
+     "Not right: both are slightly negative.",
+     "Not right: both are slightly positive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hydrogen-bonds-water-19",
+   "unit": "atoms-water",
+   "topic": "hydrogen-bonds-water",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Water climbs a paper towel that dips into a glass. Complete the statement.",
+   "why": {
+    "correct": "Together these two make capillary action, the climb of a liquid in a narrow space."
+   },
+   "specific": {
+    "frame": "Water molecules cling to the paper by ___. They pull others up behind them by ___. Both come from ___.",
+    "slots": {
+     "a": {
+      "label": "Water to paper",
+      "options": [
+       "adhesion",
+       "cohesion",
+       "evaporation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cohesion is water holding on to water. Paper is a different material.",
+       "2": "Evaporation takes water away from the paper."
+      }
+     },
+     "b": {
+      "label": "Water to water",
+      "options": [
+       "cohesion",
+       "adhesion",
+       "density"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Adhesion is water holding on to a different material.",
+       "2": "Density is mass for each unit of volume, not a pull."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "hydrogen bonds",
+       "ionic bonds",
+       "covalent bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neither water nor paper is made of ions here.",
+       "2": "Those hold the atoms inside each molecule together."
+      }
+     }
+    },
+    "model": "Water molecules cling to the paper by adhesion. They pull others up behind them by cohesion. Both come from hydrogen bonds."
+   }
+  }
+ ]
+}
