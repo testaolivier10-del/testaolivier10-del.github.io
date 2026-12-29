@@ -1,0 +1,737 @@
+{
+ "stimuli": {
+  "fluid-mosaic-model-s1": {
+   "kind": "quantitative",
+   "title": "Two sheets or one?",
+   "text": "A student wants to know how thick a membrane is, counted in lipid molecules. She collects red blood cells from human blood, whose only membrane is the one around the cell. She takes out the lipids and lets them spread over water in a layer one molecule thick.",
+   "invented": true,
+   "table": {
+    "caption": "Lipids from red blood cells (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Number of cells",
+      "5.0 × 10<sup>9</sup>"
+     ],
+     [
+      "Surface of one cell",
+      "140 µm<sup>2</sup>"
+     ],
+     [
+      "Area covered by the lipids, one molecule thick",
+      "1.4 m<sup>2</sup>"
+     ]
+    ]
+   }
+  },
+  "fluid-mosaic-model-s2": {
+   "kind": "quantitative",
+   "title": "Shaving a protein",
+   "text": "Protein M has a mass of 90 kilodaltons (kDa). It sits in the plasma membrane. A cutting enzyme digests any part of a protein it can reach, but it cannot enter the oily middle of the membrane.",
+   "invented": true,
+   "table": {
+    "caption": "What the enzyme leaves behind (invented data for practice)",
+    "cols": [
+     "Where the enzyme is placed",
+     "Mass of protein M left in the membrane (kDa)"
+    ],
+    "rows": [
+     [
+      "No enzyme",
+      "90"
+     ],
+     [
+      "Outside whole cells",
+      "62"
+     ],
+     [
+      "On both sides, after the cells are opened",
+      "22"
+     ]
+    ]
+   }
+  },
+  "fluid-mosaic-model-s3": {
+   "kind": "quantitative",
+   "title": "Needles in summer and winter",
+   "text": "A spruce tree keeps its needles all year. A scientist takes phospholipids from the needles in three months and counts the tails that have at least one cis double bond.",
+   "invented": true,
+   "table": {
+    "caption": "Tails in the membranes of spruce needles (invented data for practice)",
+    "cols": [
+     "Month",
+     "Average air temperature (°C)",
+     "Tails with a double bond (%)"
+    ],
+    "rows": [
+     [
+      "July",
+      "17",
+      "61"
+     ],
+     [
+      "October",
+      "5",
+      "70"
+     ],
+     [
+      "January",
+      "−9",
+      "79"
+     ]
+    ]
+   }
+  },
+  "fluid-mosaic-model-s4": {
+   "kind": "quantitative",
+   "title": "Following a bead",
+   "text": "Tiny glowing beads are tied to single proteins in the outer membrane of a living cell. A camera records how far each bead drifts in 10 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "Drift of beads on the cell surface (invented data for practice)",
+    "cols": [
+     "Bead tied to",
+     "Temperature (°C)",
+     "Average distance in 10 s (µm)"
+    ],
+    "rows": [
+     [
+      "Protein F",
+      "37",
+      "2.4"
+     ],
+     [
+      "Protein F",
+      "10",
+      "0.6"
+     ],
+     [
+      "Protein G",
+      "37",
+      "0.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fluid-mosaic-model-1",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the words \"fluid\" and \"mosaic\" describe in the fluid mosaic model?",
+   "options": [
+    "Fluid: water fills the middle of the membrane. Mosaic: the lipids form a fixed pattern",
+    "Fluid: the cell can flow from place to place. Mosaic: cells fit together like tiles",
+    "Fluid: the molecules drift sideways. Mosaic: many proteins are set in the sheet",
+    "Fluid: the proteins are dissolved in water. Mosaic: each protein is built from many pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fluid is about movement. Mosaic is about the mix of parts.",
+    "options": [
+     "The middle is oily and holds very little water. The lipids keep moving.",
+     "The model is about one membrane, not about whole cells.",
+     "Right: a moving sheet made of many kinds of piece.",
+     "The proteins sit in or on the bilayer. The mosaic is the mix of molecules in the sheet."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-2",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total surface of all the cells, in square meters? (1 µm<sup>2</sup> = 10<sup>−12</sup> m<sup>2</sup>)",
+   "stimulus": "fluid-mosaic-model-s1",
+   "why": {
+    "correct": "5.0 × 10<sup>9</sup> × 140 µm<sup>2</sup> = 7.0 × 10<sup>11</sup> µm<sup>2</sup>. Times 10<sup>−12</sup> that is 0.70 m<sup>2</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5000000000.0,
+        140
+       ]
+      },
+      1e-12
+     ]
+    },
+    "prob": false,
+    "unit": "m^2",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5000000000.0,
+          140
+         ]
+        },
+        1e-06
+       ]
+      },
+      "why": "A micrometer is 10<sup>−6</sup> m, so a square micrometer is 10<sup>−12</sup> m<sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-3",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many layers of lipid cover each cell?",
+   "stimulus": "fluid-mosaic-model-s1",
+   "why": {
+    "correct": "$\\frac{1.4}{0.70} = 2$. There is enough lipid to cover each cell twice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.4,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5000000000.0,
+          140
+         ]
+        },
+        1e-12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5000000000.0,
+            140
+           ]
+          },
+          1e-12
+         ]
+        },
+        1.4
+       ]
+      },
+      "why": "That is upside down. Divide the lipid area by the cell area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-4",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose she had used cells that also have a nucleus and many inner membranes, and had measured only the outer surface. What would she have found?",
+   "stimulus": "fluid-mosaic-model-s1",
+   "options": [
+    "A ratio below 2, since inner membranes take up lipid from the outer one",
+    "A ratio above 2, since lipids from inner membranes are counted as well",
+    "A ratio of 2, since each membrane in a cell is a double layer",
+    "A ratio of 1, since inner membranes are a single layer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The method works because these red blood cells have just one membrane. Choosing the right cell is half of the experiment.",
+    "options": [
+     "The lipids of the inner membranes are collected too, so the total area goes up.",
+     "Right: more lipid is divided by the same outer surface.",
+     "Each one is a double layer, but only the outer surface went into the bottom of the fraction.",
+     "Inner membranes are double layers as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-5",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What mass of protein M sticks out of the cell, in kDa?",
+   "stimulus": "fluid-mosaic-model-s2",
+   "why": {
+    "correct": "The enzyme outside whole cells removes just the outer part: 90 − 62 = 28 kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      62
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is what is left. Subtract it from the whole protein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-6",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of protein M faces the inside of the cell, in kDa?",
+   "stimulus": "fluid-mosaic-model-s2",
+   "why": {
+    "correct": "Opening the cells lets the enzyme take the inner part as well: 62 − 22 = 40 kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      62,
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        22
+       ]
+      },
+      "why": "That is the outer and inner parts together. Take away the outer 28 kDa."
+     },
+     {
+      "value": 22,
+      "why": "That is the part in the oily middle, which the enzyme cannot reach."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-7",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of protein is M?",
+   "stimulus": "fluid-mosaic-model-s2",
+   "options": [
+    "A peripheral protein on the outer surface",
+    "A peripheral protein on the inner surface",
+    "A free protein in the fluid inside the cell",
+    "An integral protein, crossing the membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three pieces in three places means the chain crosses the bilayer.",
+    "options": [
+     "Then the enzyme outside would have removed it all, and nothing would be inside.",
+     "Then the enzyme outside whole cells would have changed nothing.",
+     "Then no part of it would be protected by the membrane.",
+     "Right: it has a part outside, a part inside, and a protected part between."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-8",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 22 kDa piece left in the membrane is studied. Which side chains should cover its surface where it touches the lipid tails?",
+   "stimulus": "fluid-mosaic-model-s2",
+   "options": [
+    "Mostly nonpolar ones, such as leucine and valine",
+    "Mostly charged ones, such as lysine and aspartic acid",
+    "Mostly polar ones, such as serine and threonine",
+    "Mostly ones with sugar chains attached"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rule from Amino acids and protein structure still holds: nonpolar parts gather away from water. Here the lipid tails give them a place to do it.",
+    "options": [
+     "Right: nonpolar side chains sit well beside nonpolar tails.",
+     "Charged side chains are pulled toward water and fit badly among oily tails.",
+     "Polar side chains would lose their hydrogen bonds with water there.",
+     "Sugars are polar. They are found on the side facing out of the cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-9",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a sample of 4,000 tails from January, how many have no double bond?",
+   "stimulus": "fluid-mosaic-model-s3",
+   "why": {
+    "correct": "100% − 79% = 21% have no double bond. 0.21 × 4,000 = 840."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.79
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4000,
+        0.79
+       ]
+      },
+      "why": "Those are the tails with a double bond. The question asks for the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-10",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the change from July to January do for the needles?",
+   "stimulus": "fluid-mosaic-model-s3",
+   "options": [
+    "It makes the membranes stiffer, so that ice does not bend or break them",
+    "It keeps the membranes fluid in the cold",
+    "It warms the membranes, since double bonds give off heat",
+    "It makes the membranes thicker, so less heat escapes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cold slows and stiffens a membrane. Bent tails loosen it. The two changes roughly cancel.",
+    "options": [
+     "More bent tails make a membrane less stiff.",
+     "Right: bent tails pack loosely, which makes up for the slower movement in the cold.",
+     "A double bond in a tail is not a source of heat.",
+     "Bent tails do not make a thicker layer, and a sheet this thin holds in no heat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-11",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A needle picked in July is chilled to −9 °C in one hour. Compared with a January needle at the same temperature, its membranes should be",
+   "stimulus": "fluid-mosaic-model-s3",
+   "options": [
+    "more fluid, because summer needles are used to moving faster",
+    "the same, because the temperature is the same",
+    "more fluid, because fewer double bonds mean looser packing",
+    "less fluid, because more of its tails are straight"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changing the lipids takes days or weeks. A sudden frost does more harm than a slow autumn.",
+    "options": [
+     "What counts is the lipids it has now. It has more straight tails.",
+     "Temperature is one cause. The tails are the other, and they differ.",
+     "Fewer double bonds mean straighter tails, which pack more tightly.",
+     "Right: it had no time to change its lipids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-12",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times farther does protein F drift at 37 °C than at 10 °C?",
+   "stimulus": "fluid-mosaic-model-s4",
+   "why": {
+    "correct": "$\\frac{2.4}{0.6} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.4,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.4,
+        0.6
+       ]
+      },
+      "why": "That is the difference in micrometers. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-13",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the fluid mosaic model do the two rows for protein F support?",
+   "stimulus": "fluid-mosaic-model-s4",
+   "options": [
+    "Proteins move sideways in a fluid sheet, and cold makes it less fluid",
+    "Proteins flip from one face of the sheet to the other when warm",
+    "Proteins are fixed in place, and warmth makes the whole cell crawl",
+    "Proteins leave the sheet when it is cold and return when it is warm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same protein, one change. The difference comes from the temperature of the sheet.",
+    "options": [
+     "Right: the protein drifts, and it drifts less in the cold.",
+     "The beads were followed along the surface. Flipping was not measured.",
+     "Then protein G at 37 °C would have moved as far as protein F.",
+     "The beads were still on the cell at both temperatures."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-14",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 37 °C protein G hardly moves. A drug that breaks down the protein fibers just inside the membrane lets G drift 2.1 µm in 10 s. What was holding G?",
+   "stimulus": "fluid-mosaic-model-s4",
+   "options": [
+    "Cholesterol packed tightly around it",
+    "Sugar chains that tie it to its neighbors",
+    "Its attachment to the cytoskeleton",
+    "A lack of bent tails in that cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many membrane proteins drift, but some are held. Cells anchor some of them to keep them where they are needed.",
+    "options": [
+     "The drug acted on fibers inside the cell, not on lipids.",
+     "Those are on the outer face and were not touched by the drug.",
+     "Right: cut the fibers and the protein is free to drift.",
+     "F drifts well in the same kind of membrane, so the sheet is fluid enough."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-15",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cholesterol is found among the phospholipids of animal cells. Complete the statement.",
+   "why": {
+    "correct": "The same molecule holds back movement when it is warm and holds the tails apart when it is cold."
+   },
+   "specific": {
+    "frame": "In a warm membrane, cholesterol makes the lipids move ___. In a cold one, it keeps the tails from ___. So over a range of temperatures it makes fluidity ___.",
+    "slots": {
+     "a": {
+      "label": "When warm",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its stiff rings get in the way of moving tails."
+      }
+     },
+     "b": {
+      "label": "When cold",
+      "options": [
+       "packing tightly",
+       "coming apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the cold the danger is close packing, not falling apart."
+      }
+     },
+     "c": {
+      "label": "Overall",
+      "options": [
+       "steadier",
+       "more extreme"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It works against both extremes."
+      }
+     }
+    },
+    "model": "In a warm membrane, cholesterol makes the lipids move less. In a cold one, it keeps the tails from packing tightly. So over a range of temperatures it makes fluidity steadier."
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-16",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these are jobs done by membrane proteins? Select all that apply.",
+   "options": [
+    "Carrying a substance across the membrane",
+    "Storing the cell's genetic information",
+    "Receiving a signal from outside the cell",
+    "Forming the double layer that is the base of the membrane"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Phospholipids make the sheet. Proteins do most of its special work, so different cells carry different sets.",
+    "options": [
+     "Right: transport proteins do this.",
+     "Not this one. That is the job of DNA.",
+     "Right: the signal fits a protein on the surface.",
+     "Not this one. Phospholipids do that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-17",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vesicle has a glycoprotein in its membrane, with the sugar chains pointing into the vesicle. The vesicle fuses with the plasma membrane. Which statements about the sugars are then true? Select all that apply.",
+   "options": [
+    "They point into the cell",
+    "They face the fluid outside the cell",
+    "They lie among the lipid tails",
+    "They have moved to the inner face by flipping over"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Picture the vesicle opening like a pocket turned out. This is why a cell's sugars are on its outer face.",
+    "options": [
+     "Not true. The inside of the vesicle opens to the outside of the cell.",
+     "Right: what was inside the vesicle ends up outside.",
+     "Not true. Sugars are polar and stay out of the oily middle.",
+     "Not true. A glycoprotein almost never flips across the bilayer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fluid-mosaic-model-18",
+   "unit": "membranes-transport",
+   "topic": "fluid-mosaic-model",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A phospholipid trades places with a neighbor in the same layer millions of times a second, yet it seldom flips to the other layer without help. Why is flipping so rare?",
+   "options": [
+    "Its tails would have to pass through the water between the layers",
+    "Its charged head would have to pass through the oily middle",
+    "Its neighbors are joined to it by covalent bonds",
+    "Its head is too large to fit between the proteins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sideways, a lipid keeps its head in water and its tails in oil. Flipping makes the head cross the oil.",
+    "options": [
+     "There is no water between the layers. The tails already sit in the middle.",
+     "Right: that breaks its attraction to water with nothing to replace it.",
+     "Lipids in a membrane are not bonded to each other. That is why the sheet is fluid.",
+     "The bare bilayer behaves the same way, with no proteins in it."
+    ]
+   }
+  }
+ ]
+}
