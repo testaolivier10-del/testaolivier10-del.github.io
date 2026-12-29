@@ -1,0 +1,172 @@
+{
+ "id": "frq-gecko-tail-signal",
+ "type": "problem",
+ "points": 10,
+ "title": "A signal that regrows a gecko’s tail",
+ "units": [
+  "signaling-division"
+ ],
+ "topics": [
+  "cell-cycle-control",
+  "signal-transduction",
+  "signals-receptors",
+  "chromosomes-cell-cycle"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Cells from a gecko tail",
+  "invented": true,
+  "text": "When a gecko loses its tail, cells at the stump release a small protein called T. A lab grows stump cells in dishes. It adds T alone, or T with one of two drugs. Drug 1 blocks the outside part of a membrane receptor. Drug 2 blocks a protein kinase inside the cell. The lab measures how much of the kinase’s target protein carries a phosphate group, and how many cells are in S phase.",
+  "table": {
+   "caption": "Stump cells after 24 hours (invented data for practice)",
+   "cols": [
+    "Added",
+    "Target protein with phosphate (%)",
+    "Cells in S phase (%)"
+   ],
+   "rows": [
+    [
+     "Nothing",
+     "4",
+     "3"
+    ],
+    [
+     "T",
+     "72",
+     "27"
+    ],
+    [
+     "T + drug 1",
+     "5",
+     "3"
+    ],
+    [
+     "T + drug 2",
+     "6",
+     "4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "T acts on cells close to those that release it. Name this kind of signaling, and explain why T needs a receptor in the plasma membrane.",
+   "rubric": [
+    {
+     "point": "Paracrine (local) signaling.",
+     "accept": [
+      "local signaling"
+     ]
+    },
+    {
+     "point": "T is a protein, too large and too polar to cross the membrane.",
+     "accept": [
+      "proteins cannot pass the nonpolar middle of the membrane"
+     ]
+    }
+   ],
+   "sample": "This is paracrine signaling, because T acts on nearby cells. T is a protein. It is too large and polar to pass through the nonpolar middle of the plasma membrane, so it has to bind a receptor that faces the outside."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By how many times does T raise the share of cells in S phase? Show your work, and say which two rows you compare.",
+   "rubric": [
+    {
+     "point": "Compares T with nothing added.",
+     "accept": [
+      "27% and 3%"
+     ]
+    },
+    {
+     "point": "27/3 = 9 times.",
+     "accept": [
+      "ninefold",
+      "9 times as many"
+     ]
+    }
+   ],
+   "sample": "Compare the dish with T to the dish with nothing added: $\\frac{27}{3} = 9$. T raises the share of cells in S phase 9 times.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       27,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 24,
+       "why": "That is the difference in percentage points. “How many times” asks for a ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Put these in order: kinase switched on, T binds its receptor, cells enter S phase. Use the rows with drug 1 and drug 2 to support the order.",
+   "rubric": [
+    {
+     "point": "T binds the receptor, then the kinase is switched on, then cells enter S phase.",
+     "accept": [
+      "receptor, kinase, S phase"
+     ]
+    },
+    {
+     "point": "Drug 1 stops the phosphate from being added, so the receptor comes before the kinase.",
+     "accept": [
+      "with the receptor blocked, the phosphate stays at 5%"
+     ]
+    },
+    {
+     "point": "Drug 2 keeps cells out of S phase although T can still bind, so the kinase comes before S phase.",
+     "accept": [
+      "with the kinase blocked, S phase stays at 4%"
+     ]
+    }
+   ],
+   "sample": "T binds its receptor, the kinase is switched on, and then cells enter S phase. With drug 1 the receptor is blocked, and only 5% of the target carries a phosphate, so the kinase needs the receptor. With drug 2, T can still bind, but only 4% of cells are in S phase, so S phase needs the kinase."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "In a changed line of stump cells the kinase is stuck in the “on” form. Predict the share of cells in S phase with nothing added, and with T plus drug 1. Explain why such cells could be dangerous to the animal.",
+   "rubric": [
+    {
+     "point": "With nothing added, the share is high, near 27%.",
+     "accept": [
+      "about as high as with T"
+     ]
+    },
+    {
+     "point": "With T plus drug 1 it is also high, because the kinase comes after the receptor.",
+     "accept": [
+      "the drug acts before the step that is stuck on"
+     ]
+    },
+    {
+     "point": "The cells pass the G1 checkpoint and divide without a signal, which can lead to a cancer.",
+     "accept": [
+      "uncontrolled division",
+      "they no longer wait for a go signal"
+     ]
+    }
+   ],
+   "sample": "Both shares should be near 27%. The kinase is on without T, and drug 1 has no effect, because it blocks a step before the kinase. Such cells go past the G1 checkpoint without waiting for a signal. Division without control can lead to a cancer."
+  }
+ ]
+}

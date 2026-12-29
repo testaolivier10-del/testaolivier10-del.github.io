@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "cell-cycle-control-s1": {
+   "kind": "quantitative",
+   "title": "Two dishes of skin cells",
+   "text": "A lab puts the same number of cells into two dishes. One dish has ordinary mouse skin cells. The other has line Z, which came from a mouse with cancer. Both get fresh food each day.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in two dishes (invented data for practice)",
+    "cols": [
+     "Day",
+     "Ordinary cells per cm²",
+     "Line Z cells per cm²"
+    ],
+    "rows": [
+     [
+      "0",
+      "5,000",
+      "5,000"
+     ],
+     [
+      "2",
+      "20,000",
+      "20,000"
+     ],
+     [
+      "4",
+      "80,000",
+      "80,000"
+     ],
+     [
+      "6",
+      "100,000",
+      "320,000"
+     ],
+     [
+      "8",
+      "100,000",
+      "1,280,000"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-control-s2": {
+   "kind": "quantitative",
+   "title": "Three proteins in the eggs of a sea star",
+   "text": "Fertilized eggs of a sea star divide at the same time. A lab measured two proteins, 1 and 2, and how active a protein kinase was.",
+   "invented": true,
+   "table": {
+    "caption": "Amounts in units, in eggs that divide together (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Protein 1",
+     "Protein 2",
+     "Kinase activity",
+     "Eggs in mitosis (%)"
+    ],
+    "rows": [
+     [
+      "10",
+      "20",
+      "50",
+      "2",
+      "0"
+     ],
+     [
+      "30",
+      "55",
+      "51",
+      "6",
+      "3"
+     ],
+     [
+      "50",
+      "90",
+      "49",
+      "95",
+      "85"
+     ],
+     [
+      "60",
+      "12",
+      "50",
+      "4",
+      "6"
+     ],
+     [
+      "80",
+      "50",
+      "50",
+      "5",
+      "2"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-control-s3": {
+   "kind": "quantitative",
+   "title": "The last chromosome",
+   "text": "In dividing cells, a lab counted the kinetochores that had no microtubules attached. Then it timed how long the cell waited before the sister chromatids separated. In one group it destroyed the last free kinetochore with a laser.",
+   "invented": true,
+   "table": {
+    "caption": "Waiting time in three groups of cells (invented data for practice)",
+    "cols": [
+     "Group",
+     "Free kinetochores",
+     "Time until the sisters separate (min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "21"
+     ],
+     [
+      "2",
+      "1",
+      "still waiting after 180"
+     ],
+     [
+      "3",
+      "1, then destroyed by laser",
+      "23"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-cell-cycle-control-1",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a checkpoint in the cell cycle?",
+   "options": [
+    "A place in the nucleus where DNA copying starts",
+    "A protein that pulls chromosomes to the poles",
+    "The time at which a cell is oldest",
+    "A point where the cycle waits until conditions are right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cycle does not run like a clock. It waits for its own steps to be finished.",
+    "options": [
+     "A checkpoint is a moment in the cycle, not a place on the DNA.",
+     "That is the work of the spindle.",
+     "Age is not what the cell checks.",
+     "Right: a “stop” that is lifted by a “go” signal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-2",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times did line Z cells double between day 0 and day 4?",
+   "stimulus": "cell-cycle-control-s1",
+   "why": {
+    "correct": "From 5,000 to 80,000 is 16 times as many. $2 \\times 2 \\times 2 \\times 2 = 16$, so 4 doublings, or one each day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          80000,
+          5000
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is how many times as many cells there are. It takes 4 doublings to get there."
+     },
+     {
+      "value": 8,
+      "why": "Each doubling multiplies by 2. Eight doublings would give 256 times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-3",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the ordinary cells stop at 100,000 per cm²?",
+   "stimulus": "cell-cycle-control-s1",
+   "options": [
+    "They run out of food",
+    "They have covered the dish and stop when they touch",
+    "They have lost the ability to divide",
+    "Old cells die on day 6 as fast as new cells form in the dish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Crowded cells get a “stop” from their neighbors and less growth factor each.",
+    "options": [
+     "They get fresh food each day, and line Z grows on with the same food.",
+     "Right: this is density-dependent inhibition.",
+     "They would divide again if there were space. They are waiting.",
+     "The number stays the same, and nothing suggests that they died."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-4",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 8 a lab scrapes a clean stripe through the layer of ordinary cells. What happens next?",
+   "stimulus": "cell-cycle-control-s1",
+   "options": [
+    "Cells at the edge of the stripe divide until it is filled",
+    "The stripe stays empty, because the cells have stopped for good",
+    "Cells far from the stripe divide, and those at its edge do not",
+    "Cells pile up in the stripe in many layers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how a scrape on your skin heals.",
+    "options": [
+     "Right: they have space again, so the stop is lifted there.",
+     "They stopped because of crowding, and they wait in G1 or G0.",
+     "Cells far from the stripe are still crowded. The ones at the edge have space.",
+     "That is what line Z would do. Ordinary cells stop at one layer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-5",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On day 8, how many times as many line Z cells as ordinary cells are there?",
+   "stimulus": "cell-cycle-control-s1",
+   "why": {
+    "correct": "$\\frac{1{,}280{,}000}{100{,}000} = 12.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1280000,
+      100000
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is how much line Z grew since day 6. Compare the two dishes on day 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-6",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein behaves like a cyclin?",
+   "stimulus": "cell-cycle-control-s2",
+   "options": [
+    "Protein 1, because it builds up and then drops",
+    "Protein 1, because there is more of it",
+    "Protein 2, because its amount is steady",
+    "Protein 2, because it is needed for mitosis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cyclins cycle. Their partner kinases stay.",
+    "options": [
+     "Right: the name comes from this cycle of rising and falling.",
+     "At 10 and 60 minutes there is less of it than of protein 2.",
+     "That fits the kinase, which is there the whole time.",
+     "Both may be needed. The rise and fall is the mark of a cyclin."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-7",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein 2 is the kinase. Its amount hardly changes. Why does its activity jump at 50 minutes?",
+   "stimulus": "cell-cycle-control-s2",
+   "options": [
+    "The eggs make much more of it just before",
+    "The kinase is copied together with the DNA",
+    "Enough cyclin has built up to switch it on",
+    "Mitosis has ended, which sets it free"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The amount of a protein and its activity are two different things.",
+    "options": [
+     "The amount is 49 to 51 units at each time.",
+     "Proteins are not copied with DNA.",
+     "Right: the kinase works only with cyclin attached.",
+     "At 50 minutes most eggs are in the middle of mitosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-8",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lab gives eggs a changed protein 1 that cannot be broken down. What will the eggs do?",
+   "stimulus": "cell-cycle-control-s2",
+   "options": [
+    "Skip mitosis",
+    "Copy their DNA twice before each division",
+    "Divide normally, but more slowly",
+    "Enter mitosis and get stuck there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cell enters mitosis when the kinase goes on. It leaves when the cyclin is destroyed.",
+    "options": [
+     "They would enter mitosis, since the kinase is switched on.",
+     "They are held in mitosis, so they do not get back to S phase.",
+     "The table shows that the drop in protein 1 comes with the end of mitosis.",
+     "Right: the kinase stays on, so the cell cannot leave."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-9",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does group 2 show?",
+   "stimulus": "cell-cycle-control-s3",
+   "options": [
+    "One free kinetochore is too few to notice",
+    "A single free kinetochore is enough to hold the cell back",
+    "Cells with a free kinetochore separate sooner",
+    "The laser harms the cell and keeps it from finishing mitosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The check is strict, because one wrong chromosome can ruin both new cells.",
+    "options": [
+     "The cell did notice: it waited for more than three hours.",
+     "Right: the cell does not go on until each one is attached.",
+     "They had not separated after 180 minutes.",
+     "Group 2 had no laser."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-10",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In group 3 one chromosome was still not attached correctly, yet the cells went on. What is the best explanation?",
+   "stimulus": "cell-cycle-control-s3",
+   "options": [
+    "The laser attached the last chromosome to the spindle in the right way",
+    "The laser destroyed the spindle",
+    "A free kinetochore sends out a “wait” signal, and it was gone",
+    "The cells had waited for 180 minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Removing the source of the signal removed the stop.",
+    "options": [
+     "It destroyed a kinetochore. It did not build an attachment.",
+     "Then the sisters could not have moved apart.",
+     "Right: the cell listens for that signal, not for the chromosome itself.",
+     "They went on after 23 minutes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-11",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many times as long as group 1 had the cells of group 2 waited when the count ended?",
+   "stimulus": "cell-cycle-control-s3",
+   "why": {
+    "correct": "$\\frac{180}{21} \\approx 8.6$ times, and they were still waiting."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 159,
+      "why": "That is the difference in minutes. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-12",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each checkpoint with the question it asks.",
+   "why": {
+    "correct": "Each check comes just before a step that cannot be taken back."
+   },
+   "specific": {
+    "frame": "G1 checkpoint: ___? G2 checkpoint: ___? M checkpoint: ___?",
+    "slots": {
+     "a": {
+      "label": "G1",
+      "options": [
+       "is the cell large enough, fed and told to divide",
+       "are all chromosomes attached to the spindle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no spindle in G1."
+      }
+     },
+     "b": {
+      "label": "G2",
+      "options": [
+       "is the DNA copied and undamaged",
+       "has the cytoplasm divided"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes after mitosis."
+      }
+     },
+     "c": {
+      "label": "M",
+      "options": [
+       "are all chromosomes attached to the spindle",
+       "is there enough food to copy the DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The DNA was copied hours before M."
+      }
+     }
+    },
+    "model": "G1 checkpoint: is the cell large enough, fed and told to divide? G2 checkpoint: is the DNA copied and undamaged? M checkpoint: are all chromosomes attached to the spindle?"
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-13",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell has not divided for a year. After part of the liver is removed, it divides. In which state had it been?",
+   "options": [
+    "In S phase, with about half of its DNA copied so far",
+    "In metaphase, waiting for its chromosomes",
+    "Dead, and then replaced by another cell",
+    "In G0, outside the cycle but able to return"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "G0 is not the end for each cell. Liver cells can return. Most nerve cells do not.",
+    "options": [
+     "Cells do not stop for a year in the middle of copying.",
+     "That wait lasts minutes, not a year.",
+     "The same cell divided.",
+     "Right: many liver cells rest in G0 and can be called back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-14",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the edge of a wound, 200 cells get a growth factor, and each of them goes through 4 rounds of division. No cell dies. Write the setup for the number of <i>extra</i> cells. Then give the number.",
+   "why": {
+    "correct": "There are $200 \\times 2^4 = 3{,}200$ cells in the end. The extra ones are $3{,}200 - 200 = 3{,}000$."
+   },
+   "setup": {
+    "answer": "200*2^4 - 200",
+    "mistakes": [
+     {
+      "expr": "200*2^4",
+      "why": "That is the total. The 200 cells you started with are not extra."
+     },
+     {
+      "expr": "200*2*4",
+      "why": "Each round doubles the last number, so use 2 to the 4th power."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         200,
+         {
+          "fn": "pow",
+          "args": [
+           2,
+           4
+          ]
+         }
+        ]
+       },
+       200
+      ]
+     },
+     "prob": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-15",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ordinary animal cells float in a liquid that has food and growth factors. They do not divide. What could explain this? Select all that apply.",
+   "options": [
+    "They have passed the G1 checkpoint",
+    "Their cyclins are not broken down",
+    "They are not attached to a surface",
+    "They have too much space"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "This is anchorage dependence. It helps keep a loose cell from growing in the wrong place.",
+    "options": [
+     "Not an explanation: cells past it would go on to divide.",
+     "Not an explanation: that would hold cells in mitosis, not keep them from starting.",
+     "Right: most animal cells need a hold before they pass G1.",
+     "Not an explanation: space favors division."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-16",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would push a cell toward dividing when it should not? Select all that apply.",
+   "options": [
+    "A growth factor receptor that is on without its signal",
+    "A cyclin gene that no longer works",
+    "A drug that blocks a cyclin-dependent kinase",
+    "A G1 checkpoint that no longer stops damaged cells"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Too much “go” or a broken “stop” has the same result.",
+    "options": [
+     "Right: the cell acts as if it were told to divide.",
+     "Not this: without cyclin the kinase stays off.",
+     "Not this: it stops the cycle. Some cancer medicines work this way.",
+     "Right: cells with damaged DNA go on dividing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-cycle-control-17",
+   "unit": "signaling-division",
+   "topic": "cell-cycle-control",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between a cyclin and a growth factor?",
+   "options": [
+    "A cyclin comes from other cells, and a growth factor is made by the cell itself",
+    "A growth factor is a signal from outside, and a cyclin works inside the cell",
+    "A cyclin stops division, and a growth factor starts it",
+    "A growth factor is an enzyme, and a cyclin is a receptor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Outside signals set the inside machinery in motion.",
+    "options": [
+     "It is the other way round: growth factors mostly come from other cells.",
+     "Right: the growth factor often leads the cell to make cyclin.",
+     "Cyclins push the cycle forward.",
+     "Neither fits. A growth factor is a signal, and a cyclin switches on a kinase."
+    ]
+   }
+  }
+ ]
+}

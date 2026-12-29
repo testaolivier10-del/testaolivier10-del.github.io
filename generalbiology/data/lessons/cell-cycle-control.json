@@ -1,0 +1,75 @@
+{
+ "topic": "cell-cycle-control",
+ "hook": "Take out two thirds of a rat’s liver, and the rest grows back to nearly full size within about two weeks. Then it stops. Cells that had not divided for months started, and they knew when to quit. What tells a cell “go”, and what tells it “enough”?",
+ "prereq": [
+  {
+   "q": "What does a protein kinase do?",
+   "options": [
+    "It adds a phosphate group to another protein",
+    "It breaks a protein into amino acids",
+    "It carries a signal through the blood"
+   ],
+   "correct": 0,
+   "why": "The phosphate often switches the other protein on.",
+   "review": "signal-transduction"
+  },
+  {
+   "q": "What separates in anaphase of mitosis?",
+   "options": [
+    "Sister chromatids",
+    "The two strands of each DNA molecule",
+    "The two nuclei"
+   ],
+   "correct": 0,
+   "why": "The sisters move to opposite poles, so each new cell gets a copy.",
+   "review": "mitosis-stages"
+  }
+ ],
+ "figure": {
+  "figure": "cell-cycle-control-checkpoints",
+  "caption": "Three stops. Each one asks a question before the cell goes on."
+ },
+ "chain": [
+  {
+   "cause": "A growth factor binds its receptor",
+   "effect": "a signaling pathway tells the cell to make cyclin"
+  },
+  {
+   "cause": "Cyclin builds up and attaches to a Cdk",
+   "effect": "the kinase is switched on"
+  },
+  {
+   "cause": "The kinase adds phosphate groups to many proteins",
+   "effect": "the next phase begins"
+  },
+  {
+   "cause": "The cyclin is broken down",
+   "effect": "the kinase goes off, and the cell can move on"
+  },
+  {
+   "cause": "Something is wrong with the DNA or the spindle",
+   "effect": "a checkpoint holds the cell where it is"
+  }
+ ],
+ "ideas": [
+  "G1: should I divide? G2: is the DNA ready? M: are the chromosomes attached?",
+  "Cyclin rises and falls. The Cdk is there all the time but works only with cyclin.",
+  "Growth factors, space and a surface to hold on to tell a cell to divide.",
+  "A cell that is not needed can wait in G0."
+ ],
+ "misconception": {
+  "wrong": "Cancer cells divide faster than any other cells.",
+  "right": "Many healthy cells, such as those of the gut lining, divide <i>faster</i>. The trouble with cancer cells is that they divide without the right signals and do not stop."
+ },
+ "check": [
+  "gbi-cell-cycle-control-1",
+  "gbi-cell-cycle-control-2",
+  "gbi-cell-cycle-control-3",
+  "gbi-cell-cycle-control-4",
+  "gbi-cell-cycle-control-5",
+  "gbi-cell-cycle-control-13",
+  "gbi-cell-cycle-control-14",
+  "gbi-cell-cycle-control-15"
+ ],
+ "summary": "The cell cycle is driven by cyclin-dependent kinases, which work only when a cyclin is attached. Checkpoints in G1, G2 and M hold the cycle until conditions are right. Signals from outside, such as growth factors, crowding and contact with a surface, decide whether a cell divides at all. Cells that escape these controls can form a cancer."
+}
