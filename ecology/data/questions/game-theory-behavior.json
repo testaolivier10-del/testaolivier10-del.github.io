@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "game-theory-behavior-s1": {
+   "kind": "quantitative",
+   "title": "Ducks and bread",
+   "text": "In the winter of 1979 to 1980, David Harper threw bread to the 33 mallards on a small lake in Cambridge, England. Two people stood 20 m apart and threw pieces of the same size at steady rates.",
+   "source": "Harper, Animal Behaviour 30 (1982)",
+   "table": {
+    "caption": "Two bread throwers",
+    "cols": [
+     "Bread thrown",
+     "What the ducks did"
+    ],
+    "rows": [
+     [
+      "Same rate at both places",
+      "About half of the flock went to each place"
+     ],
+     [
+      "Twice as much at one place",
+      "Two groups formed in little more than a minute"
+     ],
+     [
+      "Bread at one place, one thrower",
+      "Six dominant ducks took nearly 60% of it"
+     ]
+    ]
+   }
+  },
+  "game-theory-behavior-s2": {
+   "kind": "quantitative",
+   "title": "Is the territory worth it?",
+   "text": "A honeyeater feeds on nectar. Each day has 10 hours. Feeding costs 4.0 kJ per hour, chasing rivals 12 kJ per hour and sitting 1.5 kJ per hour. On a territory the flowers hold more nectar, so the bird needs less time to fill up.",
+   "invented": true,
+   "table": {
+    "caption": "A day in the life of a honeyeater (invented data for practice)",
+    "cols": [
+     "",
+     "Feeding (h)",
+     "Chasing (h)",
+     "Sitting (h)"
+    ],
+    "rows": [
+     [
+      "No territory",
+      "8.0",
+      "0",
+      "2.0"
+     ],
+     [
+      "Territory",
+      "5.0",
+      "0.5",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  "game-theory-behavior-s3": {
+   "kind": "quantitative",
+   "title": "Two spiders, one web site",
+   "text": "Spiders meet in pairs at good web sites. A site is worth 5 units of fitness, and losing a fight costs 20. Hawks fight. Doves display and leave when attacked. Two doves share: each gets the site half of the time.",
+   "invented": true,
+   "table": {
+    "caption": "What you gain, on average (invented data for practice)",
+    "cols": [
+     "You play",
+     "Rival is a hawk",
+     "Rival is a dove"
+    ],
+    "rows": [
+     [
+      "Hawk",
+      "?",
+      "5"
+     ],
+     [
+      "Dove",
+      "0",
+      "2.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-game-theory-behavior-1",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a home range and a territory?",
+   "options": [
+    "A home range is larger than the territory of any other species",
+    "A territory is defended, and a home range need not be",
+    "A home range is used in winter and a territory in summer",
+    "A territory belongs to a group and a home range to one animal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for defense: fights, displays, song, scent marks.",
+    "options": [
+     "Size is not the difference. It varies in both.",
+     "Right: many animals have a home range and share parts of it in peace.",
+     "Both words apply in any season.",
+     "Single animals and groups can have either."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-2",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "With twice as much bread at one place, how many of the 33 ducks should be there if each duck goes where it gets most?",
+   "stimulus": "game-theory-behavior-s1",
+   "why": {
+    "correct": "Two of three parts of the bread fall there, so $33 \\times \\frac{2}{3} = 22$ ducks. The other 11 are at the second place. That is close to what Harper counted."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      33,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ducks",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 16.5,
+      "why": "That is for equal rates."
+     },
+     {
+      "value": 33,
+      "why": "If all 33 went there, a duck alone at the other place would get far more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-3",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose 12 pieces a minute fall at the rich place and 6 at the poor one, with 22 and 11 ducks. How many pieces per minute does a duck get at the rich place, on average?",
+   "stimulus": "game-theory-behavior-s1",
+   "why": {
+    "correct": "$\\frac{12}{22} = 0.55$. At the poor place it is $\\frac{6}{11} = 0.55$ as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        33
+       ]
+      },
+      "why": "Divide by the ducks that are there."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        22,
+        12
+       ]
+      },
+      "why": "Divide pieces by ducks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-4",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to a duck that leaves the rich place for the poor one now?",
+   "stimulus": "game-theory-behavior-s1",
+   "options": [
+    "It gets more, since there are fewer ducks there",
+    "It gets the same, whatever it does",
+    "It gets more, since the others stay behind",
+    "It gets less, as the poor place fills up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When no one gains by moving, the spread is stable.",
+    "options": [
+     "There are also fewer pieces: 6 for what would be 12 ducks.",
+     "The rates are equal before it moves, not after.",
+     "They stay with twice as much bread.",
+     "Right: $\\frac{6}{12} = 0.50$ is below 0.55."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-5",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The numbers at the two places fit the model. Yet with a single thrower, six ducks took nearly 60% of the bread. Which assumption of the model fails?",
+   "stimulus": "game-theory-behavior-s1",
+   "options": [
+    "That all ducks compete equally well",
+    "That the ducks can move between the places",
+    "That the ducks notice how much bread falls",
+    "That the pieces are worth eating"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A model can give the right pattern although one of its assumptions is wrong. Check the parts, too.",
+    "options": [
+     "Right: the <i>average</i> per duck is equal at both places, but the shares inside a group are not.",
+     "They did, within a minute or so.",
+     "Their numbers matched the bread, so they did.",
+     "They were all eaten quickly."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-6",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the energy spent in a day with a territory. Then give the number in kJ.",
+   "stimulus": "game-theory-behavior-s2",
+   "why": {
+    "correct": "$20 + 6 + 6.75 = 32.75$ kJ."
+   },
+   "setup": {
+    "answer": "5.0*4.0 + 0.5*12 + 4.5*1.5",
+    "mistakes": [
+     {
+      "expr": "5.0*4.0 + 0.5*12",
+      "why": "Sitting costs energy too. Add 4.5 h at 1.5 kJ per hour."
+     },
+     {
+      "expr": "8.0*4.0 + 2.0*1.5",
+      "why": "That is the day without a territory."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         12
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         4.5,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-7",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kJ does the bird save in one day by having the territory?",
+   "stimulus": "game-theory-behavior-s2",
+   "why": {
+    "correct": "Without a territory: $8.0 \\times 4.0 + 2.0 \\times 1.5 = 35$ kJ. Saving: $35 - 32.75 = 2.25$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      35,
+      32.75
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the saving on feeding alone. Take the chasing and the sitting into account."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-8",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "More rivals arrive. The chasing takes 1.0 h, and the bird sits 4.0 h. How many kJ does the day with a territory cost now?",
+   "stimulus": "game-theory-behavior-s2",
+   "why": {
+    "correct": "$20 + 12 + 6 = 38$ kJ, more than the 35 kJ without a territory. The bird should give it up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        4
+       ]
+      },
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        32.75,
+        6
+       ]
+      },
+      "why": "The extra half hour of chasing replaces half an hour of sitting. Take off 0.75 kJ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-9",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a week of rain all flowers are full of nectar. A bird fills up in 3 hours with or without a territory. What should it do?",
+   "stimulus": "game-theory-behavior-s2",
+   "options": [
+    "Defend a larger area, since there is more to gain",
+    "Defend the same area as before",
+    "Stop defending, since the gain is gone",
+    "Leave the area, since rivals will come"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Territories pay at middle levels of food. With too little, they cannot cover their cost. With plenty, they are not needed.",
+    "options": [
+     "More nectar than it can use brings no gain.",
+     "Defense still costs, but it no longer saves feeding time.",
+     "Right: chasing costs 12 kJ per hour and buys nothing.",
+     "There is enough for all. The bird can stay and share."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-10",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing number, for a hawk that meets a hawk?",
+   "stimulus": "game-theory-behavior-s3",
+   "why": {
+    "correct": "Half of the time it wins 5, half of the time it loses 20: $\\frac{5 - 20}{2} = -7.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        20
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5,
+        20
+       ]
+      },
+      "why": "It wins half of the fights. Take the average."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        2
+       ]
+      },
+      "why": "That leaves out the cost of losing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-11",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "All spiders are doves. One hawk appears. What happens?",
+   "stimulus": "game-theory-behavior-s3",
+   "options": [
+    "It does badly, since hawks get hurt",
+    "It gains 5 a meeting to 2.5 for doves, and spreads",
+    "It does as well as the doves",
+    "It drives the doves out, and a population of hawks is left"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test a strategy, let one rare rival in and compare their gains.",
+    "options": [
+     "It meets doves, and they leave.",
+     "Right: doves alone are not stable.",
+     "It wins every site, and doves win half of them.",
+     "Once hawks are common they meet each other and pay for it."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-12",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of hawks is stable?",
+   "stimulus": "game-theory-behavior-s3",
+   "why": {
+    "correct": "With hawks at share <i>p</i>: $-7.5p + 5(1 - p) = 2.5(1 - p)$, so $2.5 = 10p$ and $p = 0.25$. This equals $\\frac{V}{C} = \\frac{5}{20}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hawkDove",
+     "args": [
+      5,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You turned the fraction over. A share lies between 0 and 1."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the share of doves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-13",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a dry year good sites are rare, and one is worth 15. The cost of losing stays at 20. What share of hawks is stable now?",
+   "stimulus": "game-theory-behavior-s3",
+   "why": {
+    "correct": "$\\frac{15}{20} = 0.75$. When more is at stake, more fighting is stable."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hawkDove",
+     "args": [
+      15,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is for a site worth 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-14",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes a strategy evolutionarily stable?",
+   "options": [
+    "It gives the population the highest mean fitness",
+    "It has not changed for a very long time",
+    "It wins against each rival in a single fight",
+    "No rare alternative does better once it is common"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stable does not mean best for all.",
+    "options": [
+     "Often it does not. A population of doves would do better on average.",
+     "Age is not the test.",
+     "A strategy can win fights and still be costly.",
+     "Right: this is the test, and it explains why the outcome is not always the best for the group."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-15",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Warblers in a wood hold large territories, and some birds find no place there. Those birds nest in a hedge, where they raise fewer young. Which statement fits?",
+   "options": [
+    "Birds in the wood keep others out, so success is not equal",
+    "The birds are spread so that those in both places do equally well",
+    "The hedge is the better habitat, since birds choose it",
+    "The birds in the hedge are of another species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Free\" in ideal free means free to settle. Owners that defend their place take this freedom away.",
+    "options": [
+     "Right: this is called an ideal despotic distribution.",
+     "Then birds in the hedge would raise as many young as those in the wood.",
+     "They were left no other choice. The number of young says it is worse.",
+     "They are the same species with less luck or strength."
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-16",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three feeders in a pond release 5, 3 and 2 pellets a minute. Sixty perch spread out in an ideal free way. How many are at the feeder with 3 pellets a minute?",
+   "why": {
+    "correct": "The feeder gives 3 of 10 pellets, so $60 \\times 0.30 = 18$ perch."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "perch",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is a third of the fish. The feeders are not equal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-game-theory-behavior-17",
+   "unit": "evolution-behavior",
+   "topic": "game-theory-behavior",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When does defending a food source pay best? Select all that apply.",
+   "options": [
+    "When the food is spread thinly over a huge area",
+    "When the food comes in small rich patches",
+    "When the food renews itself in the same place",
+    "When hundreds of rivals arrive at once"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Compare the gain from having the food alone with the cost of keeping others out.",
+    "options": [
+     "The area would be too large to patrol.",
+     "Right: much to gain and little to guard.",
+     "Right: the owner can come back to it.",
+     "The cost of chasing them all is higher than the gain."
+    ]
+   }
+  }
+ ]
+}

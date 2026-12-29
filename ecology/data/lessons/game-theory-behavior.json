@@ -1,0 +1,71 @@
+{
+ "topic": "game-theory-behavior",
+ "hook": "Two people throw bread to 33 ducks on a pond in England. One of them throws twice as fast. Within a minute or so, about two thirds of the ducks sit in front of the fast one and one third in front of the slow one. No duck has counted anything. How do they get it right?",
+ "prereq": [
+  {
+   "q": "When should an animal leave a patch of food?",
+   "options": [
+    "when its rate there drops to the average of the area",
+    "when the food is gone",
+    "when another animal arrives"
+   ],
+   "correct": 0,
+   "why": "That is the marginal value theorem.",
+   "review": "optimal-foraging"
+  },
+  {
+   "q": "Why do real groups often grow past the best size?",
+   "options": [
+    "a newcomer gains by joining, even if the members lose",
+    "members invite others to join",
+    "large groups are safe from attack"
+   ],
+   "correct": 0,
+   "why": "What is best for a group is not always stable.",
+   "review": "group-living-kin"
+  }
+ ],
+ "figure": {
+  "figure": "game-ideal-free-ducks",
+  "caption": "Bread falls twice as fast on the left. The ducks spread out until none can do better by moving."
+ },
+ "chain": [
+  {
+   "cause": "What you gain depends on what others do",
+   "effect": "the best choice can change as others change theirs"
+  },
+  {
+   "cause": "One strategy becomes common",
+   "effect": "a rare one may do better against it"
+  },
+  {
+   "cause": "Two strategies do equally well at some mix",
+   "effect": "the mix is stable"
+  },
+  {
+   "cause": "A resource is worth more than its defense costs",
+   "effect": "animals defend a territory"
+  }
+ ],
+ "ideas": [
+  "Ideal free: numbers match the food and every animal gets the same rate.",
+  "Defend when the gain from sole use is larger than the cost of defense.",
+  "Hawk-dove: if a fight costs more than the prize is worth, the stable share of hawks is <i>V</i>/<i>C</i>.",
+  "Evolutionarily stable means that no rare alternative does better. It does not mean best for all."
+ ],
+ "misconception": {
+  "wrong": "Animals hold back in fights so that their species does not suffer.",
+  "right": "They hold back when fighting costs more than it brings to them. In the model, hawks spread among doves although all would do better without hawks."
+ },
+ "check": [
+  "eco-game-theory-behavior-2",
+  "eco-game-theory-behavior-4",
+  "eco-game-theory-behavior-5",
+  "eco-game-theory-behavior-6",
+  "eco-game-theory-behavior-8",
+  "eco-game-theory-behavior-10",
+  "eco-game-theory-behavior-12",
+  "eco-game-theory-behavior-13"
+ ],
+ "summary": "In many situations the best thing to do depends on what others do. Ducks spread out to match the bread. Rivals fight or hold back depending on the prize and the cost. Defense of a territory pays when food is neither too scarce nor too plentiful. A strategy is evolutionarily stable when nothing else can spread against it."
+}

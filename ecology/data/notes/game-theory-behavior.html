@@ -1,0 +1,53 @@
+<p>In the winter of 1979, David Harper stood beside a small lake in the botanic garden of Cambridge, England, and threw bread to 33 mallards. A helper did the same 20 m away. When both threw at the same rate, the flock split in half. When one threw twice as much, about two thirds of the ducks went there. They sorted themselves out in little more than a minute, before most of them had eaten a single piece.</p>
+
+<h2>Going where the food is, and the others are not</h2>
+<p>The best place for a duck depends on the bread <i>and</i> on the other ducks. If all go to the rich place, a duck alone at the poor place does better. So ducks move until no one can gain by moving. This is the <b>ideal free distribution</b>. "Ideal" means that the animals know what each place offers. "Free" means that nobody stops them from settling.</p>
+<figure id="fig-ducks" data-fig="game-ideal-free-ducks"><figcaption>At the stable point the average gain per duck is the same at both places.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: spread the bees.</b> Three flower beds give 60, 30 and 10 mg of nectar per hour. There are 40 bees. Where do they go, and what does each get?</p>
+<p><b>1. Total nectar:</b> 100 mg per hour.</p>
+<p><b>2. Match the shares:</b> 60%, 30% and 10% of 40 bees: 24, 12 and 4.</p>
+<p><b>3. Check:</b> $\frac{60}{24} = \frac{30}{12} = \frac{10}{4} = 2.5$ mg per hour for each bee.</p>
+<p><b>4. What if half of the bees leave?</b> The shares stay the same, 12, 6 and 2, and each bee gets 5 mg.</p>
+</div>
+<p>Real animals often come close, but poor places tend to be a bit too full. Animals make mistakes, and strong ones take more than their share. When Harper's flock had a single thrower, six dominant ducks took nearly 60% of the bread. When the strong keep others out of the good places altogether, ecologists speak of an ideal despotic distribution. Then success is not equal: the losers do worse in a poorer place.</p>
+
+<h2>When is an area worth defending?</h2>
+<p>The area an animal uses in daily life is its <b>home range</b>. If it keeps others out, it shows <b>territoriality</b>, and the defended area is its territory. Defense costs time and energy and can cause injuries. It pays when the gain from sole use is larger. That is the idea of <b>economic defendability</b>.</p>
+<table class="compare">
+<thead><tr><th>Food is</th><th>Gain from defending</th><th>Cost of defending</th><th>Expect</th></tr></thead>
+<tbody>
+<tr><th>Very scarce</th><td>Small, even if you own it all</td><td>High: a huge area is needed</td><td>No territory</td></tr>
+<tr><th>At a middle level, in patches</th><td>Large</td><td>Moderate</td><td>Territory</td></tr>
+<tr><th>Very plentiful</th><td>None: there is enough for all</td><td>High: many rivals come</td><td>No territory</td></tr>
+</tbody>
+</table>
+<p>Golden-winged sunbirds in East Africa fit this picture. Frank Gill and Larry Wolf found in the 1970s that they defend flowers when this saves more energy in feeding than it costs in chasing.</p>
+
+<h2>To fight or not to fight</h2>
+<p>When success depends on what others do, biologists use <b>game theory</b>. John Maynard Smith and George Price brought it into biology in 1973. Their best known model is the <b>hawk-dove game</b>. Both strategies belong to the same species.</p>
+<ul>
+<li>A <i>hawk</i> fights until it wins or is hurt.</li>
+<li>A <i>dove</i> displays, and leaves if it is attacked. Two doves share, or each wins half of the time.</li>
+</ul>
+<p>The prize is worth <i>V</i>, and losing a fight costs <i>C</i>, both in fitness. Two hawks each win half of their fights, so a hawk that meets a hawk gets $\frac{V - C}{2}$ on average. Against a dove it gets <i>V</i>. A dove gets 0 against a hawk and $\frac{V}{2}$ against a dove.</p>
+<div class="worked">
+<p><b>Worked problem: how many hawks?</b> Hermit crabs meet at empty shells. A shell is worth 9 and a lost fight costs 30. Find the stable share of hawks, <i>p</i>.</p>
+<p><b>1. Hawk against hawk:</b> $\frac{9 - 30}{2} = -10.5$. Dove against dove: 4.5.</p>
+<p><b>2. Mean gain of a hawk:</b> $-10.5p + 9(1 - p)$. Of a dove: $4.5(1 - p)$.</p>
+<p><b>3. Set them equal:</b> $4.5(1 - p) = 10.5p$, so $4.5 = 15p$ and $p = 0.30$.</p>
+<p><b>4. Shortcut:</b> $p = \frac{V}{C} = \frac{9}{30} = 0.30$.</p>
+<p><b>5. Is it stable?</b> With fewer hawks, hawks gain more and increase. With more hawks, doves gain more. So the population comes back to 0.30.</p>
+</div>
+<figure id="fig-hd" data-fig="game-hawk-dove-lines"><figcaption>Drawn for V = 5 and C = 20. The lines cross at V/C = 0.25.</figcaption></figure>
+<p>If <i>V</i> is larger than <i>C</i>, the lines do not cross and all play hawk. Expect hard fights when the prize is worth a lifetime of breeding.</p>
+<p>A strategy, or a mix, that no rare alternative can beat once it is common is an <b>evolutionarily stable strategy</b>, or ESS. The mix can come about in two ways: 30% of the animals are hawks, or each animal plays hawk 30% of the time.</p>
+<p>Another way to settle contests cheaply is a simple rule: the owner stays and the visitor leaves. If the owner is known, both save the cost of a fight. In many animals owners do win most contests. Often they are also stronger, or have more to lose, so the rule is hard to prove.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Sending all animals to the best patch.</b> Crowding makes it worse. Match shares.</li>
+<li><b>Using V/C when V is larger than C.</b> Then the share is 1, not more.</li>
+<li><b>Taking stable for best.</b> In the crab example each gets 3.15 at the stable mix. Among doves alone it would be 4.5.</li>
+<li><b>Calling every home range a territory.</b> Look for defense.</li>
+</ul>
