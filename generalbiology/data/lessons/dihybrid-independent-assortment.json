@@ -1,0 +1,71 @@
+{
+ "topic": "dihybrid-independent-assortment",
+ "hook": "A plant breeder has a pepper that resists a mold but tastes bitter, and another that is sweet but gets sick. Can one plant have both good traits? It depends on whether the two genes travel together or are dealt out separately.",
+ "prereq": [
+  {
+   "q": "What gametes does an <i>Aa</i> plant make?",
+   "options": [
+    "Half <i>A</i> and half <i>a</i>",
+    "All <i>Aa</i>",
+    "Three quarters <i>A</i> and one quarter <i>a</i>"
+   ],
+   "correct": 0,
+   "why": "The two alleles separate, and each is equally likely.",
+   "review": "mendel-segregation"
+  },
+  {
+   "q": "In metaphase I, what decides which way a tetrad faces?",
+   "options": [
+    "Chance, separately for each tetrad",
+    "The tetrad beside it",
+    "Which alleles are dominant"
+   ],
+   "correct": 0,
+   "why": "Each pair faces either way, whatever the others do.",
+   "review": "sexual-life-cycles-variation"
+  }
+ ],
+ "figure": {
+  "figure": "dihybrid-independent-assortment-fork",
+  "caption": "Two easy one-gene problems, multiplied."
+ },
+ "chain": [
+  {
+   "cause": "Two genes sit on different chromosome pairs",
+   "effect": "their tetrads face either way, one without regard to the other"
+  },
+  {
+   "cause": "An <i>AaBb</i> parent makes four kinds of gametes",
+   "effect": "<i>AB</i>, <i>Ab</i>, <i>aB</i> and <i>ab</i>, 1/4 each"
+  },
+  {
+   "cause": "Any two gametes can meet",
+   "effect": "16 equal boxes in a square"
+  },
+  {
+   "cause": "Full dominance hides some genotypes",
+   "effect": "you see 9:3:3:1"
+  }
+ ],
+ "ideas": [
+  "Solve one gene at a time, then multiply.",
+  "A gamete has one allele of each gene: <i>AaBb</i> makes <i>AB</i>, <i>Ab</i>, <i>aB</i>, <i>ab</i>.",
+  "<i>AaBb</i> × <i>AaBb</i> gives 9:3:3:1. <i>AaBb</i> × <i>aabb</i> gives 1:1:1:1.",
+  "The law holds for genes on different chromosome pairs, or very far apart on one."
+ ],
+ "misconception": {
+  "wrong": "The gametes of an <i>AaBb</i> plant are <i>Aa</i> and <i>Bb</i>.",
+  "right": "Each gamete has one allele of <i>every</i> gene, so the gametes are <i>AB</i>, <i>Ab</i>, <i>aB</i> and <i>ab</i>."
+ },
+ "check": [
+  "gbi-dihybrid-independent-assortment-1",
+  "gbi-dihybrid-independent-assortment-2",
+  "gbi-dihybrid-independent-assortment-3",
+  "gbi-dihybrid-independent-assortment-4",
+  "gbi-dihybrid-independent-assortment-5",
+  "gbi-dihybrid-independent-assortment-10",
+  "gbi-dihybrid-independent-assortment-11",
+  "gbi-dihybrid-independent-assortment-12"
+ ],
+ "summary": "Alleles of genes on different chromosome pairs go into gametes independently, because each tetrad lines up on its own. A cross of two double heterozygotes gives a 9:3:3:1 ratio, which is two 3:1 ratios multiplied. For several genes, solve each gene alone and multiply the fractions."
+}

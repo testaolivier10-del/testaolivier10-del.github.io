@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "dihybrid-independent-assortment-s1": {
+   "kind": "quantitative",
+   "title": "Radish plants with two traits",
+   "text": "In a line of radishes, hairy leaves (<i>H</i>) are dominant over smooth (<i>h</i>), and purple stems (<i>P</i>) over green (<i>p</i>). The genes are on different chromosomes. Plants that are <i>HhPp</i> were crossed with each other.",
+   "invented": true,
+   "table": {
+    "caption": "320 offspring of HhPp × HhPp (invented data for practice)",
+    "cols": [
+     "Phenotype",
+     "Number of plants"
+    ],
+    "rows": [
+     [
+      "Hairy, purple",
+      "178"
+     ],
+     [
+      "Hairy, green",
+      "62"
+     ],
+     [
+      "Smooth, purple",
+      "59"
+     ],
+     [
+      "Smooth, green",
+      "21"
+     ]
+    ]
+   }
+  },
+  "dihybrid-independent-assortment-s2": {
+   "kind": "quantitative",
+   "title": "Four pairs of parakeets",
+   "text": "In a line of parakeets, a crest (<i>C</i>) is dominant over no crest (<i>c</i>), and spotted wings (<i>S</i>) over plain wings (<i>s</i>). The genes are on different chromosomes. A breeder added up the chicks of four pairs over several years.",
+   "invented": true,
+   "table": {
+    "caption": "Chicks of four pairs (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Crest, spotted",
+     "Crest, plain",
+     "No crest, spotted",
+     "No crest, plain"
+    ],
+    "rows": [
+     [
+      "1",
+      "14",
+      "13",
+      "12",
+      "14"
+     ],
+     [
+      "2",
+      "28",
+      "9",
+      "30",
+      "10"
+     ],
+     [
+      "3",
+      "41",
+      "0",
+      "13",
+      "0"
+     ],
+     [
+      "4",
+      "27",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-dihybrid-independent-assortment-1",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the law of independent assortment say?",
+   "options": [
+    "The two alleles of one gene go into different gametes",
+    "Which allele of one gene a gamete gets does not affect which allele of another it gets",
+    "Two genes that came from one parent go into a gamete together",
+    "Dominant alleles of different genes go into the same gamete more often"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Segregation is about one gene. Independent assortment is about two.",
+    "options": [
+     "That is the law of segregation. It is about one gene.",
+     "Right: the two choices are separate, like two coin flips.",
+     "That is the opposite of independent.",
+     "Dominance has no effect on how alleles are dealt out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-2",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many smooth, green plants does the 9:3:3:1 ratio predict among 320?",
+   "stimulus": "dihybrid-independent-assortment-s1",
+   "why": {
+    "correct": "One part in 16 is <i>hhpp</i>: $\\frac{320}{16} = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      320,
+      [
+       9,
+       3,
+       3,
+       1
+      ],
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "One quarter is the share of plants that are smooth. Only a quarter of those are green as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        320,
+        9
+       ]
+      },
+      "why": "The ratio has 16 parts in all: 9 + 3 + 3 + 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-3",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hairy, purple plants does it predict?",
+   "stimulus": "dihybrid-independent-assortment-s1",
+   "why": {
+    "correct": "Nine parts in 16: $320 \\times \\frac{9}{16} = 180$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      320,
+      [
+       9,
+       3,
+       3,
+       1
+      ],
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is the number of hairy plants of either stem color, 3/4 of 320."
+     },
+     {
+      "value": 178,
+      "why": "That is the number counted. The question asks for the prediction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-4",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Look at leaves alone, and ignore stem color. What do the data show?",
+   "stimulus": "dihybrid-independent-assortment-s1",
+   "options": [
+    "9 hairy plants to 1 smooth plant",
+    "178 hairy plants to 21 smooth plants",
+    "As many hairy plants as smooth plants",
+    "3 hairy plants to 1 smooth plant"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A 9:3:3:1 ratio is two 3:1 ratios at the same time.",
+    "options": [
+     "Add both stem colors for each leaf type first.",
+     "That leaves out the plants with the other stem color.",
+     "There are 240 hairy and 80 smooth plants.",
+     "Right: 178 + 62 = 240 hairy and 59 + 21 = 80 smooth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-5",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What fraction of the hairy, green plants should breed true for both traits?",
+   "stimulus": "dihybrid-independent-assortment-s1",
+   "why": {
+    "correct": "They are all <i>pp</i>. For leaves they are 1 <i>HH</i> to 2 <i>Hh</i>, so 1/3 are <i>HHpp</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is their share of all offspring. The question asks about the hairy, green ones."
+     },
+     {
+      "value": 0.25,
+      "why": "A quarter of <i>all</i> plants are <i>HH</i>. Smooth plants are left out here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-6",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the genotypes of pair 1?",
+   "stimulus": "dihybrid-independent-assortment-s2",
+   "options": [
+    "<i>CcSs</i> × <i>ccss</i>",
+    "<i>CcSs</i> × <i>CcSs</i>",
+    "<i>CCSS</i> × <i>ccss</i>",
+    "<i>CcSs</i> × <i>CCss</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Four equal classes come from 1:1 for each gene.",
+    "options": [
+     "Right: a testcross of a double heterozygote gives four equal classes.",
+     "That would give about 9:3:3:1.",
+     "All of the chicks would be crested with spots.",
+     "Every chick would have a crest."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-7",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In pair 2 both parents have spotted wings. What are their genotypes?",
+   "stimulus": "dihybrid-independent-assortment-s2",
+   "options": [
+    "<i>CcSs</i> × <i>CcSs</i>",
+    "<i>CcSS</i> × <i>ccSs</i>",
+    "<i>CcSs</i> × <i>ccSs</i>",
+    "<i>ccSs</i> × <i>ccSs</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take one gene at a time. A 1:1 comes from <i>Cc</i> × <i>cc</i>, a 3:1 from two heterozygotes.",
+    "options": [
+     "Crest would then be 3:1. Here 37 have a crest and 40 do not.",
+     "Then no chick would have plain wings.",
+     "Right: crest is 37 to 40, about 1:1, and spots are 58 to 19, about 3:1.",
+     "Then no chick would have a crest."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-8",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which gene of pair 3 can you work out fully from the chicks?",
+   "stimulus": "dihybrid-independent-assortment-s2",
+   "options": [
+    "Wing pattern: one parent is <i>SS</i> and the other <i>ss</i>",
+    "Crest: the 41 to 13 split shows <i>Cc</i> × <i>Cc</i>",
+    "Both of them, since two classes are missing",
+    "Neither, since the breeder counted too few chicks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some ratios have one explanation. “None of them are recessive” often has several.",
+    "options": [
+     "<i>SS</i> × <i>SS</i> and <i>SS</i> × <i>Ss</i> would also give no plain chicks.",
+     "Right: that is about 3:1. For wings you only know that at least one parent is <i>SS</i>.",
+     "Missing plain chicks fit more than one pair of genotypes.",
+     "There are 54 chicks, enough to tell a 3:1 split from a 1:1 split."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-9",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chick with the genotype <i>CcSs</i> grows up and is mated with a <i>ccSs</i> bird. What is the chance that a chick has no crest and plain wings?",
+   "stimulus": "dihybrid-independent-assortment-s2",
+   "why": {
+    "correct": "No crest: 1/2 from <i>Cc</i> × <i>cc</i>. Plain wings: 1/4 from <i>Ss</i> × <i>Ss</i>. Together: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      0.25
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That fits <i>CcSs</i> × <i>CcSs</i>. Here one parent is <i>cc</i>."
+     },
+     {
+      "value": 0.75,
+      "why": "You added. The chick needs both, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-10",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many different kinds of gametes can a plant with the genotype <i>AaBBCcDd</i> make? The genes are on different chromosomes.",
+   "why": {
+    "correct": "Three genes are heterozygous and offer 2 choices each. <i>BB</i> offers 1: $2 \\times 1 \\times 2 \\times 2 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gameteTypes",
+     "args": [
+      "Aa BB Cc Dd"
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "<i>BB</i> gives the same allele to every gamete, so it adds no choice."
+     },
+     {
+      "value": 6,
+      "why": "Multiply the choices. Do not add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-11",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two <i>AaBbDd</i> plants are crossed. All genes are on different chromosomes. Write the setup for the chance of an offspring that shows the dominant trait for <i>A</i> and the recessive traits for <i>B</i> and <i>D</i>. Then give the number.",
+   "why": {
+    "correct": "Take each gene alone: 3/4 for <i>A</i>_, 1/4 for <i>bb</i>, 1/4 for <i>dd</i>. Multiply: $\\frac{3}{64}$."
+   },
+   "setup": {
+    "answer": "3/4 * 1/4 * 1/4",
+    "mistakes": [
+     {
+      "expr": "3/4 + 1/4 + 1/4",
+      "why": "The offspring must meet all three conditions, so multiply. A chance above 1 is a warning sign."
+     },
+     {
+      "expr": "1/4 * 1/4 * 1/4",
+      "why": "For <i>A</i> both <i>AA</i> and <i>Aa</i> count, so use 3/4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Aa Bb Dd",
+       "Aa Bb Dd",
+       "A_ bb dd"
+      ]
+     },
+     "prob": true,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-12",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which event in meiosis explains the law of independent assortment?",
+   "options": [
+    "Copying of the DNA before the first division",
+    "Pairing of each chromosome with its homolog",
+    "Separation of sister chromatids in the second division",
+    "The random facing of each tetrad in metaphase I"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Genes on different pairs are dealt out separately because the pairs line up separately.",
+    "options": [
+     "Copying gives each chromosome two matching chromatids. It does not mix genes.",
+     "Pairing sets up the event, but the mix depends on how the pairs face.",
+     "Sisters carry the same alleles, apart from crossed-over pieces.",
+     "Right: how one pair faces does not affect the others."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-13",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "specific",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each cross with its phenotype ratio. The genes are independent, with full dominance.",
+   "why": {
+    "correct": "Each two-gene ratio is two one-gene ratios multiplied."
+   },
+   "specific": {
+    "frame": "<i>AaBb</i> × <i>AaBb</i> gives ___. <i>AaBb</i> × <i>aabb</i> gives ___. <i>AABB</i> × <i>aabb</i> gives ___.",
+    "slots": {
+     "a": {
+      "label": "Two double heterozygotes",
+      "options": [
+       "9:3:3:1",
+       "1:1:1:1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs a partner that gives only recessive alleles."
+      }
+     },
+     "b": {
+      "label": "Testcross",
+      "options": [
+       "1:1:1:1",
+       "9:3:3:1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs 3:1 for each gene, so both parents must be heterozygous."
+      }
+     },
+     "c": {
+      "label": "Two true-breeding lines",
+      "options": [
+       "all alike",
+       "3:1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first offspring are all <i>AaBb</i>, so they look the same."
+      }
+     }
+    },
+    "model": "<i>AaBb</i> × <i>AaBb</i> gives 9:3:3:1. <i>AaBb</i> × <i>aabb</i> gives 1:1:1:1. <i>AABB</i> × <i>aabb</i> gives offspring that are all alike."
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-14",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are possible gametes of a plant with the genotype <i>GgTt</i>? Select all that apply.",
+   "options": [
+    "<i>Gg</i>",
+    "<i>Gt</i>",
+    "<i>GgTt</i>",
+    "<i>gT</i>"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A gamete has exactly one allele of every gene.",
+    "options": [
+     "Not a gamete: these are two alleles of one gene and none of the other.",
+     "Right: one allele of each gene.",
+     "Not a gamete: that is the diploid genotype.",
+     "Right: one allele of each gene."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-15",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A plant with the genotype <i>AaBb</i> is testcrossed. The four kinds of offspring number 88, 12, 11 and 89. What do these counts suggest? Select all that apply.",
+   "options": [
+    "Gene <i>A</i> does not segregate",
+    "The two genes do not assort independently",
+    "One of the alleles is neither dominant nor recessive",
+    "The plant has the genotype <i>AABb</i>"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Two large and two small classes mean that some allele pairs travel together. The next chapter shows why.",
+    "options": [
+     "Not right: each gene can still give 1:1 here, with 88 + 12 against 11 + 89.",
+     "Right: independent genes would give about 50 of each kind.",
+     "Not right: a testcross shows four clear classes here.",
+     "Not right: that would give two kinds of offspring."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-16",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A breeder wants plants that breed true for two recessive traits, <i>aabb</i>. She crosses <i>AABB</i> with <i>aabb</i>, and then crosses the offspring with each other. About how many plants must she grow in the second generation to expect 10 of them?",
+   "options": [
+    "160",
+    "40",
+    "90",
+    "20"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One box in 16 has all four recessive alleles.",
+    "options": [
+     "Right: 1 in 16 is <i>aabb</i>, and 160/16 = 10.",
+     "That uses 1/4, the share for one gene.",
+     "That uses 1/9, but 9 is the number of dominant parts, not the total.",
+     "That uses 1/2, the share for one gene in a testcross."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dihybrid-independent-assortment-17",
+   "unit": "meiosis-mendel",
+   "topic": "dihybrid-independent-assortment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two <i>AaBb</i> plants are crossed. What is the chance that an offspring shows exactly one of the two dominant traits?",
+   "why": {
+    "correct": "Two classes fit: <i>A</i>_<i>bb</i> with 3/16 and <i>aaB</i>_ with 3/16. Together that is $\\frac{6}{16} = \\frac{3}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "A_ bb"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "aa B_"
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That is one of the two classes. The other dominant trait alone counts as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "That is the class with both dominant traits."
+     }
+    ]
+   }
+  }
+ ]
+}
