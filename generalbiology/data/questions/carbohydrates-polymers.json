@@ -1,0 +1,786 @@
+{
+ "stimuli": {
+  "carbohydrates-polymers-s1": {
+   "kind": "quantitative",
+   "title": "Counting mass in a chain",
+   "text": "A lab joins simple sugars into straight chains with no branches. Masses are rounded to whole numbers.",
+   "source": "Standard molecular masses, rounded",
+   "table": {
+    "caption": "Masses of three molecules",
+    "cols": [
+     "Molecule",
+     "Mass (daltons)"
+    ],
+    "rows": [
+     [
+      "Glucose, a simple sugar",
+      "180"
+     ],
+     [
+      "Xylose, a simple sugar",
+      "150"
+     ],
+     [
+      "Water",
+      "18"
+     ]
+    ]
+   }
+  },
+  "carbohydrates-polymers-s2": {
+   "kind": "quantitative",
+   "title": "Four unlabeled jars",
+   "text": "A student finds four jars of pure polysaccharide powder: starch, glycogen, cellulose and chitin, in an unknown order. Iodine solution turns blue-black with starch, reddish brown with glycogen, and stays yellow-brown with the others. The student also tests for nitrogen and checks whether human saliva breaks the powder down.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on four powders (invented data for practice)",
+    "cols": [
+     "Jar",
+     "Color with iodine",
+     "Contains nitrogen",
+     "Broken down by saliva"
+    ],
+    "rows": [
+     [
+      "1",
+      "Yellow-brown",
+      "No",
+      "No"
+     ],
+     [
+      "2",
+      "Blue-black",
+      "No",
+      "Yes"
+     ],
+     [
+      "3",
+      "Yellow-brown",
+      "Yes",
+      "No"
+     ],
+     [
+      "4",
+      "Reddish brown",
+      "No",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "carbohydrates-polymers-s3": {
+   "kind": "quantitative",
+   "title": "Free ends and speed",
+   "text": "Muscle cells release glucose from a storage chain one unit at a time, and only from the free ends. In this model, every free end gives up 2 glucose per second at the start.",
+   "invented": true,
+   "table": {
+    "caption": "Three storage molecules of the same size (invented data for practice)",
+    "cols": [
+     "Storage molecule",
+     "Glucose units",
+     "Free ends"
+    ],
+    "rows": [
+     [
+      "K",
+      "6,000",
+      "1"
+     ],
+     [
+      "L",
+      "6,000",
+      "75"
+     ],
+     [
+      "M",
+      "6,000",
+      "300"
+     ]
+    ]
+   }
+  },
+  "carbohydrates-polymers-s4": {
+   "kind": "quantitative",
+   "title": "Who digests the wood?",
+   "text": "A biologist feeds three groups of termites on wood for two weeks. Group 2 is treated so that the microbes in its gut die. Group 3 is treated in the same way, then given gut microbes from healthy termites.",
+   "invented": true,
+   "table": {
+    "caption": "Cellulose broken down by three groups of termites (invented data for practice)",
+    "cols": [
+     "Group",
+     "Treatment",
+     "Cellulose broken down (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "None",
+      "84"
+     ],
+     [
+      "2",
+      "Gut microbes killed",
+      "7"
+     ],
+     [
+      "3",
+      "Gut microbes killed, then replaced",
+      "78"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-carbohydrates-polymers-1",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in a dehydration reaction?",
+   "options": [
+    "A molecule is dried out, so it loses the water dissolved around it",
+    "A water molecule is used to split a covalent bond between two monomers",
+    "Two molecules join by a covalent bond, and a water molecule is released",
+    "Two molecules are held together by the hydrogen bonds of a water molecule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dehydration builds and gives off water. Hydrolysis breaks and uses up water.",
+    "options": [
+     "The water does not come from around the molecule. It is made from parts of the two molecules.",
+     "That is hydrolysis, the reverse.",
+     "Right: one gives an –OH and the other gives an –H.",
+     "The new bond is covalent, and the water leaves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-2",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many water molecules are released when 25 glucose molecules join into one straight chain?",
+   "stimulus": "carbohydrates-polymers-s1",
+   "why": {
+    "correct": "Each new bond releases one water, and 25 links in a line need 24 bonds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "The first glucose has nothing to join to. A line of 25 has 24 joints."
+     },
+     {
+      "value": 50,
+      "why": "One water is released per bond, not per glucose end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-3",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of that chain of 25 glucose molecules, in daltons?",
+   "stimulus": "carbohydrates-polymers-s1",
+   "why": {
+    "correct": "25 × 180 = 4500 for the sugars. Take away 24 waters: 24 × 18 = 432. The chain is 4068 daltons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        25,
+        180
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        24,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "daltons",
+    "units": [
+     "dalton",
+     "Da"
+    ],
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 4500,
+      "why": "That forgets the water that leaves each time two sugars join."
+     },
+     {
+      "value": 4050,
+      "why": "That takes away 25 waters. A line of 25 has 24 bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-4",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mass, in daltons, of a straight chain of 8 xylose molecules. Then give the number.",
+   "stimulus": "carbohydrates-polymers-s1",
+   "why": {
+    "correct": "8 × 150 − 7 × 18 = 1200 − 126 = 1074 daltons."
+   },
+   "setup": {
+    "answer": "8*150 - 7*18",
+    "mistakes": [
+     {
+      "expr": "8*150 - 8*18",
+      "why": "A chain of 8 has 7 bonds, so 7 waters leave."
+     },
+     {
+      "expr": "8*150 + 7*18",
+      "why": "Water leaves as the chain is built, so its mass is taken away."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         8,
+         150
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         7,
+         18
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-5",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hydrolysis splits one straight chain of 40 glucose molecules into pieces that are each 5 glucose long. How many water molecules are used?",
+   "stimulus": "carbohydrates-polymers-s1",
+   "why": {
+    "correct": "The chain becomes 40/5 = 8 pieces. Making 8 pieces out of one takes 7 cuts, and each cut uses one water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        40,
+        5
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of pieces. One chain needs one cut fewer than the pieces it makes."
+     },
+     {
+      "value": 39,
+      "why": "That would be the number for splitting it all the way into single glucose molecules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-6",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which jar holds a material that could have come from a crab shell?",
+   "stimulus": "carbohydrates-polymers-s2",
+   "options": [
+    "Jar 1",
+    "Jar 2",
+    "Jar 3",
+    "Jar 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chitin is in crab shells, insect coats and fungi. Its sugar carries a group with nitrogen.",
+    "options": [
+     "No nitrogen and no reaction with iodine fits cellulose, from plants.",
+     "Blue-black with iodine is starch, from plants.",
+     "Right: chitin is the one of the four with nitrogen in its sugars.",
+     "Reddish brown fits glycogen, which animals and fungi store."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-7",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Jars 1 and 2 both hold chains of glucose. Why does saliva break down only one of them?",
+   "stimulus": "carbohydrates-polymers-s2",
+   "options": [
+    "The bond between the glucose units points a different way, and the proteins in saliva fit one shape",
+    "The chains in jar 1 contain a sugar with nitrogen, and saliva has no protein that works on nitrogen",
+    "The chains in jar 1 are held together by ions, while the chains in jar 2 are held by covalent bonds",
+    "The chains in jar 2 have already been split into single glucose molecules before the saliva is added"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same monomer, different bond. The shape of the bond decides which proteins can split it.",
+    "options": [
+     "Right: starch has alpha bonds and cellulose has beta bonds.",
+     "Jar 1 has no nitrogen. Jar 3 has.",
+     "Both are chains of covalent bonds.",
+     "Then iodine would not turn blue-black."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-8",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jar holds the storage carbohydrate found in liver and muscle?",
+   "stimulus": "carbohydrates-polymers-s2",
+   "options": [
+    "Jar 1",
+    "Jar 2",
+    "Jar 3",
+    "Jar 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Animals store glucose as glycogen. Plants store it as starch.",
+    "options": [
+     "That is cellulose, a building material of plants.",
+     "That is starch, which plants store.",
+     "That is chitin, a building material.",
+     "Right: reddish brown with iodine and broken down by saliva fits glycogen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-9",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many glucose molecules per second does molecule M release at the start?",
+   "stimulus": "carbohydrates-polymers-s3",
+   "why": {
+    "correct": "300 ends × 2 per second = 600 glucose per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "glucose/s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is the number of ends. Each one gives up 2 per second."
+     },
+     {
+      "value": 2,
+      "why": "That is the rate at one end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-10",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How long would molecule K need to release 100 glucose, in seconds?",
+   "stimulus": "carbohydrates-polymers-s3",
+   "why": {
+    "correct": "One end releases 2 per second, so $\\frac{100}{2} = 50$ s. Molecule M needs about 0.17 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Divide the amount by the rate. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-11",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glycogen looks most like molecule M. Why does that suit a running animal?",
+   "stimulus": "carbohydrates-polymers-s3",
+   "options": [
+    "Many branches make the molecule lighter, so it is easier to carry",
+    "Many branches give many free ends, so glucose comes out fast",
+    "Many branches hold more glucose in each molecule of storage",
+    "Many branches make the bonds between glucose units weaker"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Structure fits function: branching turns one slow exit into hundreds.",
+    "options": [
+     "The three molecules have the same number of glucose units, so their masses are about the same.",
+     "Right: the speed depends on the number of ends.",
+     "All three hold 6,000 units.",
+     "They are the same kind of covalent bond. There are just more places to start."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-12",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more cellulose did group 1 break down than group 2?",
+   "stimulus": "carbohydrates-polymers-s4",
+   "why": {
+    "correct": "$\\frac{84}{7} = 12$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 77,
+      "why": "That is the difference in percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-13",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does group 3 add to the experiment?",
+   "stimulus": "carbohydrates-polymers-s4",
+   "options": [
+    "It shows that termites can live on wood without any microbes",
+    "It shows that the treatment made the wood easier to break down",
+    "It shows that the drop came from losing the microbes, not from harm done to the termites by the treatment",
+    "It shows that microbes of any kind can break down cellulose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Putting back the missing part is a strong check that the missing part was the cause.",
+    "options": [
+     "Group 3 has microbes again, and group 2 did poorly without them.",
+     "The same treatment in group 2 went with much less breakdown.",
+     "Right: put the microbes back and the ability returns.",
+     "The microbes came from healthy termites. Other kinds were not tested."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-14",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Group 2 is now fed starch in place of wood. What is the best prediction?",
+   "stimulus": "carbohydrates-polymers-s4",
+   "options": [
+    "The termites break down much more, because many animals make proteins that split the alpha bonds of starch",
+    "The termites break down almost nothing, because starch and cellulose are both made of glucose",
+    "The termites break down about 7% again, because the microbes are still missing",
+    "The termites turn the starch into cellulose before they can use it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask which bond has to be split, alpha or beta.",
+    "options": [
+     "Right: animals generally can split alpha bonds. Beta bonds are the hard ones.",
+     "The same monomer does not mean the same bond.",
+     "The microbes were needed for cellulose. Starch has a different bond.",
+     "Animals do not make cellulose from starch as a step in feeding."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-15",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose and fructose are both C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>. In glucose the carbonyl group is at the end of the chain, and in fructose it is inside. What are they?",
+   "options": [
+    "Two names for one and the same sugar",
+    "Structural isomers of each other",
+    "Mirror images of each other",
+    "A monomer and its own polymer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This uses isomers from Carbon, isomers and functional groups.",
+    "options": [
+     "They have different structures, and fructose tastes sweeter.",
+     "Right: one formula, with the atoms joined in a different order.",
+     "Mirror images have their atoms joined in the same order.",
+     "Both are single sugars."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-16",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two molecules of C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> join by one dehydration reaction. How many hydrogen atoms does the product have?",
+   "why": {
+    "correct": "2 × 12 = 24, and one H<sub>2</sub>O leaves with two of them: 22. The product is C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        12
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "One water molecule leaves, and it takes two hydrogens with it."
+     },
+     {
+      "value": 23,
+      "why": "Water carries away two hydrogens, one from each part of H–O–H."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-17",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these polysaccharides are mainly for strength rather than for storing energy? Select all that apply.",
+   "options": [
+    "Starch",
+    "Cellulose",
+    "Glycogen",
+    "Chitin"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Beta bonds give straight chains that line up into fibers. Alpha bonds give coils that are easy to store and to open.",
+    "options": [
+     "Not this one. Plants store glucose in it.",
+     "Right: it makes the tough fibers around plant cells.",
+     "Not this one. Animals store glucose in it.",
+     "Right: it stiffens insect coats, crab shells and fungi."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-18",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these happen when your gut hydrolyzes a molecule of maltose, which is two glucose units joined together? Select all that apply.",
+   "options": [
+    "One water molecule is used up",
+    "One water molecule is released",
+    "The rings of both glucose units break open",
+    "Two molecules of fructose are formed"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Hydro means water and lysis means splitting.",
+    "options": [
+     "Right: its parts end up on the two new ends.",
+     "Not true. That happens when the bond forms.",
+     "Not true. Only the bond between the units is split.",
+     "Not true. The products are two glucose molecules."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbohydrates-polymers-19",
+   "unit": "molecules-of-life",
+   "topic": "carbohydrates-polymers",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare starch and cellulose. Complete the statement.",
+   "why": {
+    "correct": "The direction of one bond changes the shape of the whole chain."
+   },
+   "specific": {
+    "frame": "Both are chains of ___. Starch has ___ bonds and coils up. Cellulose has ___ bonds, stays straight, and packs into strong fibers.",
+    "slots": {
+     "a": {
+      "label": "Monomer",
+      "options": [
+       "glucose",
+       "fructose",
+       "amino acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fructose is in table sugar, not in these two chains.",
+       "2": "Those are the monomers of proteins, not of carbohydrates."
+      }
+     },
+     "b": {
+      "label": "Bond in starch",
+      "options": [
+       "alpha",
+       "beta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Beta bonds are the ones your own gut proteins cannot split."
+      }
+     },
+     "c": {
+      "label": "Bond in cellulose",
+      "options": [
+       "beta",
+       "alpha"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Alpha bonds make the chain curl, as in starch."
+      }
+     }
+    },
+    "model": "Both are chains of glucose. Starch has alpha bonds and coils up. Cellulose has beta bonds, stays straight, and packs into strong fibers."
+   }
+  }
+ ]
+}
