@@ -6036,6 +6036,95 @@
    ]
   },
   {
+   "id": "phosphocreatine",
+   "term": "phosphocreatine",
+   "aliases": [
+    "creatine phosphate",
+    "creatine kinase"
+   ],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "atp-hydrolysis"
+   ]
+  },
+  {
+   "id": "muscle-fatigue",
+   "term": "muscle fatigue",
+   "aliases": [
+    "central fatigue",
+    "peripheral fatigue"
+   ],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "excitation-contraction-coupling"
+   ]
+  },
+  {
+   "id": "slow-twitch-fiber",
+   "term": "slow-twitch fiber",
+   "aliases": [
+    "type I fiber",
+    "slow oxidative"
+   ],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "muscle-twitch",
+    "aerobic-metabolism"
+   ]
+  },
+  {
+   "id": "fast-twitch-fiber",
+   "term": "fast-twitch fiber",
+   "aliases": [
+    "type II fiber",
+    "type IIa",
+    "type IIx",
+    "fast glycolytic",
+    "fast oxidative"
+   ],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "muscle-twitch",
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "myoglobin",
+   "term": "myoglobin",
+   "aliases": [],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "aerobic-metabolism"
+   ]
+  },
+  {
+   "id": "epoc",
+   "term": "excess post-exercise oxygen consumption",
+   "aliases": [
+    "EPOC",
+    "oxygen debt",
+    "oxygen deficit"
+   ],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "phosphocreatine",
+    "aerobic-metabolism"
+   ]
+  },
+  {
+   "id": "muscle-hypertrophy",
+   "term": "hypertrophy",
+   "aliases": [
+    "muscle hypertrophy",
+    "muscle atrophy",
+    "atrophy"
+   ],
+   "taughtIn": "muscle-energy-fiber-types",
+   "dependsOn": [
+    "myofibril"
+   ]
+  },
+  {
    "id": "reflex-arc",
    "term": "reflex arc",
    "aliases": [
@@ -8627,6 +8716,95 @@
    "taughtIn": "loop-of-henle-countercurrent",
    "dependsOn": [
     "nephron"
+   ]
+  },
+  {
+   "id": "principal-cell",
+   "term": "principal cell",
+   "aliases": [
+    "principal cells"
+   ],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "tubule-segments"
+   ]
+  },
+  {
+   "id": "v2-receptor",
+   "term": "V2 receptor",
+   "aliases": [
+    "V2 receptors"
+   ],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "principal-cell",
+    "g-protein-coupled-receptor"
+   ]
+  },
+  {
+   "id": "aquaporin-2",
+   "term": "aquaporin-2",
+   "aliases": [
+    "AQP2"
+   ],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "aquaporin",
+    "v2-receptor",
+    "exocytosis"
+   ]
+  },
+  {
+   "id": "obligatory-urine-volume",
+   "term": "obligatory urine volume",
+   "aliases": [
+    "obligatory water loss"
+   ],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "medullary-gradient"
+   ]
+  },
+  {
+   "id": "osmolar-clearance",
+   "term": "osmolar clearance",
+   "aliases": [],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "renal-clearance",
+    "osmolality"
+   ]
+  },
+  {
+   "id": "free-water-clearance",
+   "term": "free water clearance",
+   "aliases": [
+    "free water"
+   ],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "osmolar-clearance"
+   ]
+  },
+  {
+   "id": "water-diuresis",
+   "term": "water diuresis",
+   "aliases": [],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "aquaporin-2"
+   ]
+  },
+  {
+   "id": "vasopressin-deficiency",
+   "term": "AVP deficiency",
+   "aliases": [
+    "AVP resistance",
+    "diabetes insipidus"
+   ],
+   "taughtIn": "adh-urine-concentration",
+   "dependsOn": [
+    "v2-receptor"
    ]
   }
  ],
