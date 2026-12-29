@@ -1,0 +1,764 @@
+{
+ "stimuli": {
+  "choosing-a-test-s1": {
+   "kind": "quantitative",
+   "title": "Five questions at an owl hospital",
+   "text": "A center that cares for injured owls plans five small studies.",
+   "invented": true,
+   "table": {
+    "caption": "Studies at the owl hospital (invented data for practice)",
+    "cols": [
+     "Study",
+     "What is recorded",
+     "Owls"
+    ],
+    "rows": [
+     [
+      "1",
+      "Weight on arrival, and again after 2 weeks",
+      "the same 24 owls"
+     ],
+     [
+      "2",
+      "Kind of injury (fracture or bruise) and result (released or not)",
+      "130 owls"
+     ],
+     [
+      "3",
+      "Weight on arrival of owls from four regions",
+      "15 owls from each region, 60 in all"
+     ],
+     [
+      "4",
+      "Days until the owl flies again, with two kinds of bandage. 11 owls had not flown when the study ended.",
+      "62 owls"
+     ],
+     [
+      "5",
+      "Appetite, rated 0, 1, 2 or 3 by a keeper, on two diets",
+      "14 owls on each diet, 28 in all"
+     ]
+    ]
+   }
+  },
+  "choosing-a-test-s2": {
+   "kind": "quantitative",
+   "title": "Standing desks in six classrooms",
+   "text": "By lot, three classrooms get standing desks and three keep ordinary ones. Each classroom has 20 pupils, and a sensor records how long each of them sits in a school day. The table shows the mean of each classroom.",
+   "invented": true,
+   "table": {
+    "caption": "Mean sitting time (invented data for practice)",
+    "cols": [
+     "Classroom",
+     "Desks",
+     "Mean sitting time (min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "standing",
+      "215"
+     ],
+     [
+      "2",
+      "standing",
+      "199"
+     ],
+     [
+      "3",
+      "standing",
+      "228"
+     ],
+     [
+      "4",
+      "ordinary",
+      "236"
+     ],
+     [
+      "5",
+      "ordinary",
+      "229"
+     ],
+     [
+      "6",
+      "ordinary",
+      "246"
+     ]
+    ]
+   }
+  },
+  "choosing-a-test-s3": {
+   "kind": "quantitative",
+   "title": "Notes of a reviewer",
+   "text": "A journal asks a statistician to check the tests in four short papers.",
+   "invented": true,
+   "table": {
+    "caption": "Tests in four papers (invented data for practice)",
+    "cols": [
+     "Paper",
+     "Data",
+     "What the authors did"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pain score at 4 visits for each of 12 patients",
+      "One-way ANOVA with 48 values"
+     ],
+     [
+      "2",
+      "Two-by-two table of 19 patients, smallest expected count 2.1",
+      "Chi-square test"
+     ],
+     [
+      "3",
+      "Weight loss on 3 diets, 25 people on each",
+      "Three two-sample t-tests, each at α = 0.05"
+     ],
+     [
+      "4",
+      "Blood pressure and age of 90 adults",
+      "Split the adults at the median age, then a two-sample t-test"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-choosing-a-test-1",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which test fits study 1, if the changes in weight look roughly normal?",
+   "stimulus": "choosing-a-test-s1",
+   "options": [
+    "A two-sample t-test",
+    "A one-way ANOVA",
+    "A paired t-test",
+    "A chi-square test of independence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Numerical outcome, two values, linked by the owl.",
+    "options": [
+     "That needs two separate groups. Here each owl gives both values.",
+     "That compares separate groups, usually three or more.",
+     "Right: two numerical values from each owl, so test the mean of the 24 differences.",
+     "That is for counts in categories. Weight is a number."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-2",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which method fits study 4?",
+   "stimulus": "choosing-a-test-s1",
+   "options": [
+    "A log-rank test",
+    "A two-sample t-test on the days",
+    "A paired t-test on the days",
+    "A linear regression of days on bandage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When the outcome is a time and some units have not had the event, use a survival method.",
+    "options": [
+     "Right: the outcome is a time, and 11 of the times are censored.",
+     "The 11 owls that had not flown have no number of days yet. Leaving them out would favor the slower bandage.",
+     "No owl wore both bandages, so nothing is paired.",
+     "Like the t-test, this cannot use the 11 unfinished times."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-3",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which test fits study 5?",
+   "stimulus": "choosing-a-test-s1",
+   "options": [
+    "A Wilcoxon signed-rank test",
+    "A Spearman rank correlation",
+    "McNemar's test",
+    "A Mann-Whitney test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A rating of 0 to 3 has an order, but the steps need not be equal. Ranks use the order alone.",
+    "options": [
+     "That is for pairs or one sample. These are two separate groups.",
+     "That needs two measurements on each owl, and one of these is just the name of a diet.",
+     "That is for paired yes or no data.",
+     "Right: an ordinal rating in two independent groups. Software will correct for the many ties."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-4",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Study 3 will use a one-way ANOVA. How many degrees of freedom does the variation within groups have?",
+   "stimulus": "choosing-a-test-s1",
+   "why": {
+    "correct": "Total owls minus groups: $60 - 4 = 56$. Between groups there are 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      60,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 59,
+      "why": "That is the total, n − 1. One mean is estimated for each of the four regions."
+     },
+     {
+      "value": 3,
+      "why": "That is the value between groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-5",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom does the test in study 1 have?",
+   "stimulus": "choosing-a-test-s1",
+   "why": {
+    "correct": "The sample is the 24 differences: $24 - 1 = 23$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That treats the 48 weights as two separate groups of 24."
+     },
+     {
+      "value": 47,
+      "why": "There are 48 weights but just 24 owls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-6",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the unit of analysis for the effect of the desks?",
+   "stimulus": "choosing-a-test-s2",
+   "options": [
+    "The pupil, so there are 120 units",
+    "The classroom, so there are 6 units",
+    "The minute, since that is what the sensor counts",
+    "The school, so there is 1 unit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what was assigned as a whole. That is the unit.",
+    "options": [
+     "Pupils in one room share a teacher, a timetable and one toss of the lot.",
+     "Right: the lot gave desks to whole rooms.",
+     "The minute is the unit of measurement, not a thing that was sampled.",
+     "The school is where it all happens. The treatments differ between rooms."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-7",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two kinds of desks with a two-sample t-test on the classroom means. What is <i>t</i> (standing minus ordinary)?",
+   "stimulus": "choosing-a-test-s2",
+   "why": {
+    "correct": "The means are 214 and 237 min, with $s = 14.5$ and $8.5$. The standard error is $\\sqrt{\\frac{211}{3} + \\frac{73}{3}} = 9.73$, so $t = \\frac{-23}{9.73} = -2.36$. Pooled and Welch agree here, because the groups have the same size."
+   },
+   "numeric": {
+    "from": {
+     "fn": "t2",
+     "args": [
+      214,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         215,
+         199,
+         228
+        ]
+       ]
+      },
+      3,
+      237,
+      {
+       "fn": "sd",
+       "args": [
+        [
+         236,
+         229,
+         246
+        ]
+       ]
+      },
+      3
+     ],
+     "pick": "t"
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -23,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            211,
+            73
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Divide each variance by the number of classrooms, 3, before you add."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "t2",
+         "args": [
+          214,
+          {
+           "fn": "sd",
+           "args": [
+            [
+             215,
+             199,
+             228
+            ]
+           ]
+          },
+          3,
+          237,
+          {
+           "fn": "sd",
+           "args": [
+            [
+             236,
+             229,
+             246
+            ]
+           ]
+          },
+          3
+         ],
+         "pick": "t"
+        }
+       ]
+      },
+      "why": "The size is right. Standing minus ordinary is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-8",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom does the pooled test have?",
+   "stimulus": "choosing-a-test-s2",
+   "why": {
+    "correct": "$n_1 + n_2 - 2 = 3 + 3 - 2 = 4$, counting classrooms. The two-sided p-value is 0.08."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 118,
+      "why": "That counts pupils. The desks were given to classrooms."
+     },
+     {
+      "value": 5,
+      "why": "Two means are estimated, so subtract 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-9",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A colleague runs the test on all 120 pupils and gets p < 0.001. Why is that p-value too small?",
+   "stimulus": "choosing-a-test-s2",
+   "options": [
+    "Pupils of one room are alike, so 120 values are not 120 units",
+    "A t-test is made for small samples, and 60 pupils per group are too many for it",
+    "With 120 pupils the test should have been one-sided",
+    "The sensor measures pupils more exactly than it measures rooms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Methods with random effects can use all 120 values, if the classroom is in the model.",
+    "options": [
+     "Right: the standard error comes out too small. This is pseudoreplication.",
+     "Large samples are fine for a t-test. Linked ones are not.",
+     "The number of pupils has nothing to do with the direction.",
+     "The measurement is the same. The mistake is in what counts as one unit."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-10",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the authors of paper 1 use?",
+   "stimulus": "choosing-a-test-s3",
+   "options": [
+    "The same ANOVA with a smaller α",
+    "A repeated measures method, such as the Friedman test",
+    "A chi-square test of independence on the 48 separate pain scores",
+    "A log-rank test on the 4 visits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "48 values, but 12 patients. A repeated measures ANOVA is another good answer if the scores behave well.",
+    "options": [
+     "A stricter cutoff does not repair values that are linked.",
+     "Right: the four scores come from the same patients.",
+     "The scores are not counts in categories.",
+     "Nobody is waiting for an event here."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-11",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What should replace the test in paper 2?",
+   "stimulus": "choosing-a-test-s3",
+   "options": [
+    "A paired t-test",
+    "A z-test for two proportions",
+    "A linear regression",
+    "Fisher's exact test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A common rule asks for expected counts of 5 or more. Here one is 2.1.",
+    "options": [
+     "The data are counts, not differences.",
+     "It relies on the same large counts as the chi-square test.",
+     "The outcome is a category, not a number.",
+     "Right: it needs no large expected counts."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-12",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In paper 3, suppose that the diets do not differ. If the three tests were independent, what would be the chance of at least one false alarm?",
+   "stimulus": "choosing-a-test-s3",
+   "why": {
+    "correct": "$1 - 0.95^3 = 0.143$. One ANOVA, followed by Tukey comparisons, keeps it at 0.05."
+   },
+   "numeric": {
+    "from": {
+     "fn": "familyError",
+     "args": [
+      0.05,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is the risk of a single test."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05,
+        3
+       ]
+      },
+      "why": "Adding the risks gives an upper limit of 0.15. The chance itself is 1 − 0.95³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-13",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is regression better than the split in paper 4?",
+   "stimulus": "choosing-a-test-s3",
+   "options": [
+    "Regression needs no conditions, and the t-test does",
+    "A split at the median makes two groups of different size",
+    "The split throws away the exact ages",
+    "The t-test is not made for an outcome such as blood pressure in adults"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Do not turn a number into two categories unless there is a good reason.",
+    "options": [
+     "Regression has conditions too, such as a straight pattern and even scatter.",
+     "It makes two halves of equal size.",
+     "Right: ages 51 and 80 count the same, so information and power are lost.",
+     "It can. Blood pressure is numerical."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-14",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three facts about a study narrow down the choice of a test most?",
+   "options": [
+    "The kind of outcome, the number of groups, and whether they are linked",
+    "The sample size, the p-value, and the size of the effect",
+    "The software, the journal, and the usual test in that field",
+    "The mean, the median, and the mode"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After these three, check the conditions of the test that you found.",
+    "options": [
+     "Right: these lead you to one cell of a test selection chart.",
+     "Two of these are known after the test. You choose before it.",
+     "Habit is a poor guide.",
+     "These describe the data. They do not tell you the design."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-15",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which studies need a method for paired or repeated data? Select all that apply.",
+   "options": [
+    "The left and the right eye of 30 people, one eye with a new lens",
+    "30 people with a new lens and 30 others with an old one",
+    "The age and the lens strength of 60 people",
+    "Reading speed of 20 people under each of three lamps"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether one value tells you something about another value because they share a person, a plant or a place.",
+    "options": [
+     "Right: the two eyes of one person are a pair.",
+     "Not right: different people, so two independent groups.",
+     "Not right: two variables on each person call for correlation or regression.",
+     "Right: each person is measured three times."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-16",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "900 patients got one of two kinds of catheter, not at random. The outcome is infection, yes or no. The analysis should adjust for age and diabetes. Which method fits?",
+   "options": [
+    "Linear regression",
+    "A two-proportion z-test",
+    "Logistic regression",
+    "A two-way ANOVA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The kind of outcome picks the kind of regression: number, yes or no, or time.",
+    "options": [
+     "That is for a numerical outcome.",
+     "It compares the two kinds, but it cannot adjust for age and diabetes.",
+     "Right: a yes or no outcome with several explanatory variables.",
+     "That needs a numerical outcome too."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-17",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which is a good reason to choose the Mann-Whitney test over a two-sample t-test? Select all that apply.",
+   "options": [
+    "The t-test gave p = 0.07 and Mann-Whitney gives 0.04",
+    "There are 9 units per group, and earlier data show strong skew",
+    "The two groups have different sizes",
+    "The same people were measured twice"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A good reason comes from the design, or from what the data look like. It does not come from the result.",
+    "options": [
+     "Not right: picking a test by its p-value breaks the promise of α.",
+     "Right: with small, skewed samples the t-test can go wrong, and the reason was known in advance.",
+     "Not right: a t-test allows that. Welch is the safe version.",
+     "Not right: neither of the two tests fits linked data."
+    ]
+   }
+  },
+  {
+   "id": "bst-choosing-a-test-18",
+   "unit": "evidence-practice",
+   "topic": "choosing-a-test",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team will compare the lung volume of 40 swimmers and 40 cyclists. Complete the analysis plan.",
+   "why": {
+    "correct": "A plan names the outcome, the test and the backup before anyone sees the data."
+   },
+   "specific": {
+    "frame": "The outcome is ___. The test is ___. If the spreads turn out to differ, we will ___.",
+    "slots": {
+     "a": {
+      "label": "Outcome",
+      "options": [
+       "lung volume in liters, a numerical variable",
+       "swimmer or cyclist, a categorical variable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the explanatory variable, the one that makes the groups."
+      }
+     },
+     "b": {
+      "label": "Test",
+      "options": [
+       "Welch's two-sample t-test, two-sided, α = 0.05",
+       "a paired t-test, two-sided, α = 0.05",
+       "whichever test gives the smallest p-value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Swimmers and cyclists are different people.",
+       "2": "Then α loses its meaning."
+      }
+     },
+     "c": {
+      "label": "Backup",
+      "options": [
+       "keep the same test, since Welch allows for it",
+       "leave out the people with extreme values"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Real values are not removed because they are inconvenient."
+      }
+     }
+    },
+    "model": "The outcome is lung volume in liters, a numerical variable. The test is Welch's two-sample t-test, two-sided, α = 0.05. If the spreads turn out to differ, we will keep the same test, since Welch allows for it."
+   }
+  }
+ ]
+}

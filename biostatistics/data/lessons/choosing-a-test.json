@@ -1,0 +1,71 @@
+{
+ "topic": "choosing-a-test",
+ "hook": "Your data are in, and the program offers you forty tests in a menu. You do not need to know them all. Three questions lead you to the right one, and it is best to ask them before the first measurement.",
+ "prereq": [
+  {
+   "q": "What is an experimental unit?",
+   "options": [
+    "The smallest thing that can get its own treatment",
+    "Each number in the data table",
+    "The person who does the experiment"
+   ],
+   "correct": 0,
+   "why": "If whole classrooms get a treatment, the classroom is the unit.",
+   "review": "observational-experimental"
+  },
+  {
+   "q": "When do you use a paired t-test?",
+   "options": [
+    "When each unit gives two numerical values",
+    "When two groups have the same size",
+    "When there are two categorical variables"
+   ],
+   "correct": 0,
+   "why": "The test works on the difference within each unit.",
+   "review": "paired-t"
+  }
+ ],
+ "figure": {
+  "figure": "choosing-four-data-shapes",
+  "caption": "Does wind stunt dune grass? The way you record it decides the test."
+ },
+ "chain": [
+  {
+   "cause": "You name the outcome and see what kind of variable it is",
+   "effect": "you know the family: means, ranks, counts or times"
+  },
+  {
+   "cause": "You count the groups, or see that the explanatory variable is a number",
+   "effect": "you know if you compare groups or fit a line"
+  },
+  {
+   "cause": "You ask if values are linked",
+   "effect": "you choose between the paired and the independent version"
+  },
+  {
+   "cause": "You check the conditions",
+   "effect": "you keep the test or move to a backup that you named in advance"
+  }
+ ],
+ "ideas": [
+  "Numerical outcome: t-tests, ANOVA, regression. Ordinal or badly skewed: rank tests. Categories: chi-square and its relatives. Time to an event: survival methods.",
+  "Linked values (same person, same plot, same litter) need a paired or repeated measures method.",
+  "The sample size is the number of units of analysis, not the number of values in the file.",
+  "Write the plan before you look at the results."
+ ],
+ "misconception": {
+  "wrong": "Try several tests and report the one that shows the difference most clearly.",
+  "right": "Choose the test from the question and the design, before you see any p-value. If you choose by the p-value, false alarms are far more common than α."
+ },
+ "check": [
+  "bst-choosing-a-test-1",
+  "bst-choosing-a-test-2",
+  "bst-choosing-a-test-3",
+  "bst-choosing-a-test-6",
+  "bst-choosing-a-test-8",
+  "bst-choosing-a-test-14",
+  "bst-choosing-a-test-16",
+  "bst-choosing-a-test-17"
+ ],
+ "summary": "To choose a test, ask what kind of outcome you have, what you compare, and whether values are linked. That leads to one cell of the chart. Then check the conditions, and use the number of independent units as the sample size. Put the choice in writing before you see the data."
+}
