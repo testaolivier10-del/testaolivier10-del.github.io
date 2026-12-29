@@ -1,0 +1,184 @@
+{
+ "id": "frq-plant-form-transport-pear-heat-wave",
+ "type": "problem",
+ "points": 10,
+ "title": "A pear tree in a heat wave",
+ "units": [
+  "plant-form-transport"
+ ],
+ "topics": [
+  "water-potential",
+  "transpiration-stomata",
+  "phloem-sugar-transport"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A pear tree in a heat wave",
+  "text": "A pear tree stands 12 m tall. Workers measure the soil and a leaf at the top on a mild morning and on a hot afternoon after three dry weeks. In both cases the sun is up.",
+  "table": {
+   "caption": "Soil and top leaf (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Mild morning",
+    "Hot, dry afternoon"
+   ],
+   "rows": [
+    [
+     "Water potential of the soil (MPa)",
+     "−0.10",
+     "−0.90"
+    ],
+    [
+     "Solute potential of the leaf cells (MPa)",
+     "−1.50",
+     "−1.80"
+    ],
+    [
+     "Pressure potential of the leaf cells (MPa)",
+     "1.00",
+     "0.05"
+    ],
+    [
+     "Stomata (% open)",
+     "80",
+     "10"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the water potential of the leaf cells at both times.",
+   "rubric": [
+    {
+     "point": "Morning: −1.50 + 1.00 = −0.50 MPa.",
+     "accept": [
+      "-0.50"
+     ]
+    },
+    {
+     "point": "Afternoon: −1.80 + 0.05 = −1.75 MPa.",
+     "accept": [
+      "-1.75"
+     ]
+    }
+   ],
+   "sample": "Ψ = Ψ<sub>s</sub> + Ψ<sub>p</sub>. Morning: −1.50 + 1.00 = −0.50 MPa. Afternoon: −1.80 + 0.05 = −1.75 MPa.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "waterPotential",
+      "args": [
+       -1.8,
+       0.05
+      ]
+     },
+     "prob": false,
+     "unit": "MPa",
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": -1.85,
+       "why": "The pressure is positive, so it raises the potential."
+      },
+      {
+       "value": 1.75,
+       "why": "Keep the sign. The sum is below zero."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Raising water costs about 0.02 MPa for each meter, for gravity and friction together. Show whether the morning difference between soil and leaf is large enough for this tree.",
+   "rubric": [
+    {
+     "point": "Needed: 12 × 0.02 = 0.24 MPa.",
+     "accept": [
+      "0.24"
+     ]
+    },
+    {
+     "point": "There is −0.10 − (−0.50) = 0.40 MPa, which is enough.",
+     "accept": [
+      "0.40 is more than 0.24"
+     ]
+    }
+   ],
+   "sample": "The tree needs 12 × 0.02 = 0.24 MPa. The difference between soil and leaf is −0.10 − (−0.50) = 0.40 MPa. That is more than 0.24, so water reaches the top."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the leaves droop in the afternoon, even though water still moves toward them.",
+   "rubric": [
+    {
+     "point": "Water leaves the leaf faster than it arrives, because the hot, dry air pulls hard and the soil is dry.",
+     "accept": [
+      "loss is greater than supply"
+     ]
+    },
+    {
+     "point": "The pressure in the cells is close to zero, so they no longer hold the leaf up.",
+     "accept": [
+      "low turgor pressure",
+      "cells are limp"
+     ]
+    }
+   ],
+   "sample": "The dry soil gives up water slowly, and the hot, dry air took it from the leaf faster than it was replaced. The cells lost water until their pressure was just 0.05 MPa. Limp cells cannot hold a leaf up."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe what happened in the guard cells as the stomata closed, and name one cost to the tree.",
+   "rubric": [
+    {
+     "point": "Potassium ions left the guard cells, water followed, and they went limp.",
+     "accept": [
+      "K+ out, water out, guard cells limp"
+     ]
+    },
+    {
+     "point": "Less CO<sub>2</sub> comes in, so there is less photosynthesis. (Or: less evaporation, so the leaf heats up.)",
+     "accept": [
+      "less sugar made",
+      "less cooling"
+     ]
+    }
+   ],
+   "sample": "The guard cells let K<sup>+</sup> out. Their water potential rose, water left, and the limp cells closed the pore. That saves water, but less CO<sub>2</sub> enters, so the Calvin cycle slows."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The pears grow very little during the heat wave. Use pressure flow to explain why.",
+   "rubric": [
+    {
+     "point": "Less sugar is made and loaded into the phloem at the leaves, so less water enters the sieve tubes.",
+     "accept": [
+      "less loading at the source"
+     ]
+    },
+    {
+     "point": "The pressure at the source is lower, so less sap flows to the fruits, which are sinks.",
+     "accept": [
+      "smaller pressure difference, slower flow to the sink"
+     ]
+    }
+   ],
+   "sample": "With the stomata nearly closed, the leaves make less sugar, so less is loaded into the sieve tubes. Less water then follows from the xylem, which is under a strong pull. The pressure at the source falls, and less sap flows to the pears, which are sinks."
+  }
+ ]
+}
