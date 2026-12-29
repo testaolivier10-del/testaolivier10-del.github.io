@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "pancreas-bile-liver-s1": {
+   "kind": "quantitative",
+   "title": "Pancreatic juice at two speeds",
+   "text": "Juice was collected from the duct of an invented volunteer. The flow was changed with drips of two hormones.",
+   "invented": true,
+   "table": {
+    "caption": "Juice from the pancreas (invented data for practice)",
+    "cols": [
+     "Drip",
+     "Flow (mL/h)",
+     "HCO<sub>3</sub><sup>−</sup> (mmol/L)",
+     "Cl<sup>−</sup> (mmol/L)",
+     "Enzyme (units/mL)"
+    ],
+    "rows": [
+     [
+      "None",
+      "15",
+      "30",
+      "110",
+      "90"
+     ],
+     [
+      "Hormone P",
+      "150",
+      "135",
+      "10",
+      "95"
+     ],
+     [
+      "Hormone Q",
+      "28",
+      "35",
+      "108",
+      "640"
+     ],
+     [
+      "P and Q together",
+      "165",
+      "130",
+      "15",
+      "560"
+     ]
+    ]
+   }
+  },
+  "pancreas-bile-liver-s2": {
+   "kind": "quantitative",
+   "title": "Following the bile acids",
+   "text": "An invented study gave a marked bile acid by mouth and followed it. The pool is 3.2 g and goes around the loop 6 times a day.",
+   "invented": true,
+   "table": {
+    "caption": "Where the marked bile acid is (invented data for practice)",
+    "cols": [
+     "Place",
+     "Share of the marked bile acid found (%)"
+    ],
+    "rows": [
+     [
+      "Gallbladder before the meal",
+      "78"
+     ],
+     [
+      "Small intestine 30 min after the meal",
+      "71"
+     ],
+     [
+      "End of the ileum, 3 h after",
+      "12"
+     ],
+     [
+      "Portal blood, 3 h after",
+      "9"
+     ],
+     [
+      "Feces each day",
+      "6"
+     ]
+    ]
+   }
+  },
+  "pancreas-bile-liver-s3": {
+   "kind": "quantitative",
+   "title": "Four people with yellow skin",
+   "text": "Blood tests in four invented adults. The liver makes bilirubin water-soluble before putting it into bile; the lab reports that part separately.",
+   "invented": true,
+   "table": {
+    "caption": "Bilirubin and what it looks like (invented data for practice)",
+    "cols": [
+     "Person",
+     "Total bilirubin (mg/dL)",
+     "Water-soluble share (%)",
+     "Urine color",
+     "Stool color"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "0.8",
+      "30",
+      "Normal",
+      "Brown"
+     ],
+     [
+      "Rae",
+      "5.2",
+      "8",
+      "Normal",
+      "Brown"
+     ],
+     [
+      "Sam",
+      "9.4",
+      "72",
+      "Dark",
+      "Pale"
+     ],
+     [
+      "Tam",
+      "6.0",
+      "65",
+      "Dark",
+      "Brown"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-pancreas-bile-liver-1",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do pancreatic protein cutters leave the pancreas switched off?",
+   "options": [
+    "Because they need bile acids before they can work",
+    "Because the pH of the stomach suits them",
+    "Because they would digest the pancreas itself",
+    "Because the duct would be blocked by active enzymes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same trick as pepsinogen in the stomach.",
+    "options": [
+     "Bile acts on fat, not on these enzymes.",
+     "They work best in the neutral duodenum.",
+     "Right: they are switched on in the duodenum, away from the cells that made them.",
+     "The enzymes are dissolved in the juice either way."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-2",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which hormone is secretin?",
+   "stimulus": "pancreas-bile-liver-s1",
+   "options": [
+    "Q",
+    "P",
+    "Neither, since both raise the flow",
+    "Both, since they work together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Acid in the duodenum releases it, and bicarbonate answers the acid.",
+    "options": [
+     "It raises the enzyme, which is what CCK does.",
+     "Right: much more fluid and far more bicarbonate.",
+     "Only one raises the flow tenfold.",
+     "They have different main effects."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-3",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much bicarbonate leaves per hour with hormone P, in mmol?",
+   "stimulus": "pancreas-bile-liver-s1",
+   "why": {
+    "correct": "0.150 L/h × 135 mmol/L = 20 mmol/h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.15,
+      135
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/h",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.015,
+        30
+       ]
+      },
+      "why": "That is the resting rate."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        135
+       ]
+      },
+      "why": "Turn mL into L first, or the answer is a thousand times too large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-4",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chloride falls as bicarbonate rises. What does this suggest about the duct cells?",
+   "stimulus": "pancreas-bile-liver-s1",
+   "options": [
+    "One is swapped for the other",
+    "Chloride appears in the juice at rest",
+    "Chloride is taken back by the stomach",
+    "The two ions are measured with the same test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A carrier puts bicarbonate out and takes chloride in, and chloride comes back through a channel.",
+    "options": [
+     "Right: 30 + 110 and 135 + 10 both come to about 140 mmol/L.",
+     "Chloride is still 10 mmol/L at the high flow, so it does not disappear.",
+     "The juice goes toward the duodenum, not back.",
+     "They are measured separately."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-5",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The stomach sends 50 mmol of acid into the duodenum in an hour. If the juice holds 135 mmol/L of bicarbonate and nothing else neutralizes the acid, how many mL of juice are needed?",
+   "stimulus": "pancreas-bile-liver-s1",
+   "why": {
+    "correct": "50/135 = 0.37 L, which is 370 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        50,
+        135
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        135,
+        50
+       ]
+      },
+      "why": "Volume is amount divided by concentration."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        135,
+        50
+       ]
+      },
+      "why": "That is upside down, and it is in liters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-6",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of bile acid reach the duodenum in a day?",
+   "stimulus": "pancreas-bile-liver-s2",
+   "why": {
+    "correct": "3.2 g × 6 trips = 19 g a day, although the body holds only 3.2 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.2,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "That is the pool. Each gram makes the trip six times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.2,
+        6
+       ]
+      },
+      "why": "Multiply by the number of trips."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-7",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much must the liver make each day to keep the pool steady, in g? Use the share lost in feces and the size of the pool.",
+   "stimulus": "pancreas-bile-liver-s2",
+   "why": {
+    "correct": "6% of 3.2 g is 0.19 g a day. The liver makes it from cholesterol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.06,
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.06,
+        19.2
+       ]
+      },
+      "why": "The 6% is of the pool, not of the whole daily flow."
+     },
+     {
+      "value": 6,
+      "why": "That is a percentage. Take 6% of 3.2 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-8",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has the last part of the ileum removed. What happens to the bile acids?",
+   "stimulus": "pancreas-bile-liver-s2",
+   "options": [
+    "The pool grows, since fewer are used up",
+    "Nothing changes, since the liver makes more",
+    "They are taken back in the colon instead",
+    "More are lost in the stool"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bile acids that reach the colon also pull water in, which is one cause of diarrhea after such an operation.",
+    "options": [
+     "Losing them in the stool makes the pool smaller.",
+     "The liver can raise production, but only a few times over.",
+     "Only a little is taken back there, and the rest is lost.",
+     "Right: the end of the ileum is where they are carried back, so the pool shrinks and fat is digested less well."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-9",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a loop like this worth having at all?",
+   "stimulus": "pancreas-bile-liver-s2",
+   "options": [
+    "Because bile acids have to keep moving",
+    "Making them from cholesterol is costly",
+    "Because the gallbladder holds just a little bile",
+    "Because the liver has no way to make bile acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The kidney does the same with bicarbonate: reclaim nearly all of it, and make only what was lost.",
+    "options": [
+     "They are stored in the gallbladder between meals, so they do not.",
+     "Right: using 3.2 g six times is far cheaper than making 19 g a day.",
+     "Its size is a result of the system, not the reason for it.",
+     "It makes them every day, about 0.2 g."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-10",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose bile duct is blocked by a stone?",
+   "stimulus": "pancreas-bile-liver-s3",
+   "options": [
+    "Rae",
+    "Tam",
+    "Sam",
+    "Rae and Tam together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pale stool and dark urine together point to a block after the liver cell.",
+    "options": [
+     "Almost none of the bilirubin is water-soluble, so it has not passed through the liver cell yet.",
+     "The stool is brown, so bile still reaches the gut.",
+     "Right: the liver has done its work, but the finished pigment cannot get out. The stool loses its color.",
+     "Neither has a pale stool."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-11",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rae breaks down red cells faster than usual. Why is so little of the bilirubin water-soluble?",
+   "stimulus": "pancreas-bile-liver-s3",
+   "options": [
+    "The liver cannot keep up with the load",
+    "The liver has stopped making bile acids",
+    "The kidney removes the water-soluble form first",
+    "Faster breakdown makes a different kind of pigment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Too much arriving, or a liver cell that works poorly, both leave the share low.",
+    "options": [
+     "Right: the pigment waits in the blood before the liver can work on it.",
+     "Bile acids are a different part of bile.",
+     "It does remove some, but that would not change the share this much.",
+     "It is the same pigment, only more of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-12",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the urine dark in Sam and Tam but not in Rae?",
+   "stimulus": "pancreas-bile-liver-s3",
+   "options": [
+    "Just one of the two forms has a color",
+    "Only the water-soluble form is filtered",
+    "The kidneys of Rae are not working",
+    "Rae drinks more water than the other two"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A protein-bound molecule does not pass the filter: the same rule as with drugs and calcium.",
+    "options": [
+     "Both forms are colored.",
+     "Right: the other travels bound to albumin, which does not pass the filter.",
+     "Nothing suggests that.",
+     "That is not in the table, and it would not explain the pattern."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-13",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug is swallowed. The gut absorbs 90% of the dose, and the liver removes 60% of what reaches it before the blood carries it on. What percentage of the dose reaches the rest of the body?",
+   "why": {
+    "correct": "0.90 × 0.40 = 0.36, which is 36%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        0.9,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          0.9,
+          0.6
+         ]
+        }
+       ]
+      },
+      "why": "The two steps follow one after the other, so multiply the shares that get through."
+     },
+     {
+      "value": 90,
+      "why": "The liver removes part of it on the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-14",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the exocrine pancreas are right? Select all that apply.",
+   "options": [
+    "Acinar cells make the enzymes",
+    "Duct cells make the enzymes and acinar cells the water",
+    "Enteropeptidase on the gut lining switches on trypsin",
+    "The juice is acid, to match the stomach"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two cell types, two products, two hormones.",
+    "options": [
+     "Right, and they store them in granules until a signal comes.",
+     "Not right: it is the other way round.",
+     "Right, and trypsin then switches on the rest.",
+     "Not right: it is alkaline, to neutralize the acid."
+    ]
+   }
+  },
+  {
+   "id": "hph-pancreas-bile-liver-15",
+   "unit": "digestive-physiology",
+   "topic": "pancreas-bile-liver",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs does the liver do for the rest of the body? Select all that apply.",
+   "options": [
+    "It checks and changes what the gut has absorbed",
+    "It makes bile acids from cholesterol",
+    "It makes the enzymes that digest starch and fat",
+    "It stores bile between meals"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "It also stores glucose, makes plasma proteins and handles wastes.",
+    "options": [
+     "Right: all of that blood passes through it first.",
+     "Right, about 0.2 g a day.",
+     "Not right: the pancreas and the gut lining do that.",
+     "Not right: the gallbladder does."
+    ]
+   }
+  }
+ ]
+}
