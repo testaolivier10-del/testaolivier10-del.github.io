@@ -1,0 +1,220 @@
+{
+ "id": "frq-a-virus-among-island-foxes",
+ "type": "problem",
+ "points": 10,
+ "title": "A virus among island foxes",
+ "units": [
+  "parasites-mutualists"
+ ],
+ "topics": [
+  "sir-model",
+  "disease-ecology",
+  "parasites-parasitoids"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Foxes and a virus from dogs",
+  "invented": true,
+  "text": "A small fox lives on one island and nowhere else. A dog that comes ashore from a boat carries a virus that the foxes have never met. New infections per day are <i>βSI</i>. Foxes that recover are immune for life.",
+  "table": {
+   "caption": "Values for the fox population (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Foxes, all susceptible at first",
+     "400"
+    ],
+    [
+     "Transmission rate, <i>β</i>",
+     "0.0004 per infected fox per day"
+    ],
+    [
+     "Recovery rate",
+     "0.05 per day"
+    ],
+    [
+     "Death rate from the virus",
+     "0.03 per day"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find <i>R</i><sub>0</sub> when the virus arrives, and say what it means here.",
+   "rubric": [
+    {
+     "point": "<i>R</i><sub>0</sub> = 0.0004 × 400/(0.05 + 0.03) = 2.",
+     "accept": [
+      "2.0 with work shown"
+     ]
+    },
+    {
+     "point": "Each infected fox infects two others at first, so the virus spreads.",
+     "accept": [
+      "above 1, so there is an outbreak"
+     ]
+    }
+   ],
+   "sample": "<i>R</i><sub>0</sub> = <i>βS</i>/(recovery + death) = 0.16/0.08 = 2. At the start each infected fox passes the virus to two others on average, so the number of infected foxes rises.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "epiR0",
+      "args": [
+       0.0004,
+       400,
+       0.08
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 3.2,
+       "why": "You divided by the recovery rate alone. Death ends an infection too, so add 0.03."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many susceptible foxes are left when the number of infected foxes is at its peak? Will every fox be infected before the outbreak ends? Explain.",
+   "rubric": [
+    {
+     "point": "200 foxes, where <i>βS</i> equals 0.08.",
+     "accept": [
+      "0.08/0.0004"
+     ]
+    },
+    {
+     "point": "No. Below 200 susceptible foxes each case causes less than one new case, so the outbreak ends while some foxes are still susceptible.",
+     "accept": [
+      "the chain of infection breaks before all are reached"
+     ]
+    }
+   ],
+   "sample": "At the peak, new infections equal losses: 0.0004 × <i>S</i> = 0.08, so <i>S</i> = 200. After that each case leads to less than one new case. The infected group shrinks to zero before the last susceptible foxes are found.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.08,
+       0.0004
+      ]
+     },
+     "prob": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "value": 125,
+       "why": "You used the recovery rate alone. Infected foxes also leave the group by dying."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Before the virus arrives on a second island with the same number of foxes and the same values, the foxes can be vaccinated. The vaccine protects 80% of those that get it. What percent must be vaccinated?",
+   "rubric": [
+    {
+     "point": "At least 1 − 1/2 = 50% must be immune.",
+     "accept": [
+      "200 of 400"
+     ]
+    },
+    {
+     "point": "0.50/0.80 = 62.5% must be vaccinated.",
+     "accept": [
+      "about 63%",
+      "250 foxes"
+     ]
+    }
+   ],
+   "sample": "The immune share must be at least 1 − 1/<i>R</i><sub>0</sub> = 0.50. Since the vaccine works in 80%, 0.50/0.80 = 0.625 of the foxes, or 62.5%, have to get it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         0.5,
+         0.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 40,
+       "why": "You multiplied by 0.80. More foxes have to be treated than have to be immune, so divide."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The virus dies out among the foxes, but it stays in the dogs of the mainland. Name the role of the dogs and the event on the beach, and explain why the foxes remain at risk.",
+   "rubric": [
+    {
+     "point": "The dogs are the reservoir host, and the infection of the first fox is a spillover.",
+     "accept": [
+      "both terms used correctly"
+     ]
+    },
+    {
+     "point": "New visits can bring the virus back, and new foxes are born without immunity.",
+     "accept": [
+      "births raise the number of susceptible foxes above 200 again"
+     ]
+    }
+   ],
+   "sample": "The dogs are the reservoir host. The jump from the dog to a fox was a spillover, and it can happen again with any boat. Meanwhile fox cubs are born without immunity, so the number of susceptible foxes climbs back above the threshold of 200."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A second disease of the foxes is passed on by mating. Explain why it could be a greater danger to the survival of the species than the virus, although it spreads more slowly.",
+   "rubric": [
+    {
+     "point": "Spread by mating depends on the share of infected partners, not on density: frequency-dependent transmission.",
+     "accept": [
+      "foxes look for mates even when they are few"
+     ]
+    },
+    {
+     "point": "So there is no threshold density, and the disease can go on while the foxes become rare.",
+     "accept": [
+      "it does not fade out as the population shrinks"
+     ]
+    }
+   ],
+   "sample": "Foxes seek mates even when few are left. The spread then depends on the share of infected foxes and not on their density. There is no threshold below which the disease fades, so it can keep killing foxes until very few or none are left."
+  }
+ ]
+}
