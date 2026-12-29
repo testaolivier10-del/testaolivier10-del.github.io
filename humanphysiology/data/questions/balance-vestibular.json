@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "balance-vestibular-s1": {
+   "kind": "quantitative",
+   "title": "Sixty seconds on a turning chair",
+   "text": "Kai sits upright with eyes closed. The chair starts to turn to the left, keeps a constant speed for 60 seconds, and stops. Electrodes in an animal in the same situation would give the values below for the nerves of the two horizontal canals.",
+   "invented": true,
+   "table": {
+    "caption": "Firing of the canal nerves (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Left nerve (per second)",
+     "Right nerve (per second)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "90",
+      "90"
+     ],
+     [
+      "Chair speeds up to the left",
+      "140",
+      "40"
+     ],
+     [
+      "After 60 s at constant speed",
+      "90",
+      "90"
+     ],
+     [
+      "Chair stops",
+      "40",
+      "140"
+     ]
+    ]
+   }
+  },
+  "balance-vestibular-s2": {
+   "kind": "quantitative",
+   "title": "Head and eyes",
+   "text": "In a quick test the head is turned while the person looks at a dot on the wall. Head and eye speed are measured at the same moment. Turns to the right are positive.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of head and eyes (invented data for practice)",
+    "cols": [
+     "Person",
+     "Head (degrees/s)",
+     "Eyes in the head (degrees/s)"
+    ],
+    "rows": [
+     [
+      "Person 1",
+      "+150",
+      "−147"
+     ],
+     [
+      "Person 2, head to the right",
+      "+150",
+      "−60"
+     ],
+     [
+      "Person 2, head to the left",
+      "−150",
+      "+144"
+     ]
+    ]
+   }
+  },
+  "balance-vestibular-s3": {
+   "kind": "quantitative",
+   "title": "Tilting and pushing",
+   "text": "A hair cell in the utricle responds to the part of a push or pull that runs along its sheet of crystals. For a head tilted back by an angle, that part of gravity is 9.8 m/s² × sin(angle).",
+   "invented": true,
+   "table": {
+    "caption": "One axon from the utricle (invented data for practice)",
+    "cols": [
+     "Situation",
+     "Pull along the sheet (m/s²)",
+     "Firing (per second)"
+    ],
+    "rows": [
+     [
+      "Upright, at rest",
+      "0",
+      "60"
+     ],
+     [
+      "Head tilted back 20°",
+      "3.4",
+      "94"
+     ],
+     [
+      "Head tilted back 90°",
+      "9.8",
+      "158"
+     ],
+     [
+      "Upright, speeding up at 3.4 m/s²",
+      "3.4",
+      "94"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-balance-vestibular-1",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How do the two nerves say “turning to the left”?",
+   "stimulus": "balance-vestibular-s1",
+   "options": [
+    "Both fire faster than at rest",
+    "The left nerve fires faster and the right one falls silent",
+    "The left one speeds up, the right one slows down",
+    "Both fire more slowly than at rest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Firing at rest makes it possible to signal both directions: up and down from 90.",
+    "options": [
+     "The right nerve slows from 90 to 40.",
+     "The right nerve still fires 40 times a second.",
+     "Right: the canals work as a pair, and the brain reads the difference.",
+     "The left nerve speeds up from 90 to 140."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-2",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are both nerves back at 90 per second after a minute of steady turning?",
+   "stimulus": "balance-vestibular-s1",
+   "options": [
+    "The hair cells have used up their transmitter during the turn",
+    "The fluid has caught up with the canal",
+    "The brain has turned the nerves off",
+    "The otolith organs have taken over the signal for steady turning"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The canals detect angular acceleration, that is, speeding up and slowing down.",
+    "options": [
+     "They respond at once when the chair stops.",
+     "Right: the hair bundles stand straight again. Canals respond to a change in speed. At a constant speed there is none.",
+     "The change happens in the canal, not in the brain.",
+     "They sense tilt and straight-line acceleration. An upright turn gives them little to report."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-3",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Kai feel when the chair stops?",
+   "stimulus": "balance-vestibular-s1",
+   "options": [
+    "Nothing, since the chair no longer moves",
+    "Still turning to the left, but more slowly",
+    "A tilt toward the floor",
+    "Turning to the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signals are true for the fluid and false for the person.",
+    "options": [
+     "The table shows a strong signal at that moment.",
+     "The left nerve has slowed, which stands for the other direction.",
+     "Tilt is reported by the otolith organs.",
+     "Right: the fluid keeps moving and bends the bundles the other way. That is the pattern of a turn to the right."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-4",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the brain takes 2 degrees per second of turning for each unit of difference between left and right. What speed does it work out as the chair speeds up, in degrees per second?",
+   "stimulus": "balance-vestibular-s1",
+   "why": {
+    "correct": "The difference is 140 − 40 = 100 per second. 100 × 2 = 200 degrees per second to the left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        140,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "sub",
+         "args": [
+          140,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "That compares the left nerve with its value at rest. The brain compares left with right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-5",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "As the turning goes on, the extra firing of the left nerve (140 − 90 = 50 per second) fades with a time constant of 15 s. How much of it is left after 30 s?",
+   "stimulus": "balance-vestibular-s1",
+   "why": {
+    "correct": "30 s is two time constants: 50 × e<sup>−2</sup> = 50 × 0.135 = 6.8 per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "spread",
+     "args": [
+      50,
+      30,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "/s",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Each time constant leaves 37%. After two of them 14% is still there."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.25
+       ]
+      },
+      "why": "That would be two halvings. One time constant leaves 37%, not half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-6",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gain of the reflex is eye speed divided by head speed, without the sign. What is the gain of person 2 for a turn to the right?",
+   "stimulus": "balance-vestibular-s2",
+   "why": {
+    "correct": "60/150 = 0.40. A gain of 1 would keep the view perfectly still."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        60
+       ]
+      },
+      "why": "Divide the speed of the eyes by the speed of the head."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        147,
+        150
+       ]
+      },
+      "why": "That is the gain of person 1. Use the row of person 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-7",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The view slips over the retina at the speed of the head plus the speed of the eyes in the head. Write the setup for person 2 turning to the right. Then give the number in degrees per second.",
+   "stimulus": "balance-vestibular-s2",
+   "why": {
+    "correct": "150 + (−60) = 90 degrees per second. At that speed the view is a blur."
+   },
+   "setup": {
+    "answer": "150 + (-60)",
+    "mistakes": [
+     {
+      "expr": "150 + 60",
+      "why": "The eyes move opposite to the head, so their speed is negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       150,
+       -60
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-8",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which part is most likely damaged in person 2?",
+   "stimulus": "balance-vestibular-s2",
+   "options": [
+    "The canals or the vestibular nerve on the right",
+    "The canals or the vestibular nerve on the left",
+    "The muscles that move the eyes",
+    "The retina of the right eye"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each side mostly reports turns toward itself, since firing can rise much more than it can fall.",
+    "options": [
+     "Right: turning to the right excites the right side, and just that turn has a weak response.",
+     "Then a turn to the left would have the weak response.",
+     "The same muscles work well when the head turns to the left.",
+     "The test measures movement, not sight."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-9",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will person 2 complain about?",
+   "stimulus": "balance-vestibular-s2",
+   "options": [
+    "Food has less flavor than before",
+    "High tones can no longer be heard",
+    "Street signs blur during a walk",
+    "A slow bird in the sky is hard to follow with the eyes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The reflex keeps the image still whenever the head moves.",
+    "options": [
+     "That concerns smell.",
+     "That is the cochlea. The canals can fail alone.",
+     "Right: each step shakes the head, and the reflex no longer makes up for it. Standing still, the person reads them well.",
+     "Following a slow target uses vision, not the canals."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-10",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pull along the sheet for a tilt of 45°, in m/s²?",
+   "stimulus": "balance-vestibular-s3",
+   "why": {
+    "correct": "9.8 × sin 45° = 9.8 × 0.707 = 6.9 m/s²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.8,
+      {
+       "fn": "sqrt",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s^2",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4.9,
+      "why": "Half the angle does not give half the pull. Use the sine: sin 45° is 0.707."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-11",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The second and the last row give the same firing. What does that mean?",
+   "stimulus": "balance-vestibular-s3",
+   "options": [
+    "The utricle measures the angle of the head and is blind to movement",
+    "This axon cannot tell a tilt from an acceleration",
+    "The utricle adapts completely in both situations",
+    "Speeding up tilts the crystals by 90°"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gravity and acceleration are the same to any device that weighs things. Pilots in clouds can be fooled by this.",
+    "options": [
+     "Then speeding up while upright would leave it at 60.",
+     "Right: the same pull gives the same signal. The brain needs the canals and the eyes to decide.",
+     "Then both would be back at 60.",
+     "The firing is that of a 20° tilt."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-12",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pilot flies level in thick cloud and speeds up strongly. What may the pilot feel?",
+   "stimulus": "balance-vestibular-s3",
+   "options": [
+    "That the nose of the plane is pointing up",
+    "That the plane is turning to one side",
+    "That the plane is standing still",
+    "That the plane is upside down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pilots are trained to trust their instruments and not this feeling.",
+    "options": [
+     "Right: the crystals slide backward, as they do when the head tips back. With no horizon in view, nothing corrects it.",
+     "Turning is reported by the canals, and they are quiet.",
+     "The utricle reports a strong pull.",
+     "That would need a pull toward the head."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-13",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which organ detects a nod that is just beginning?",
+   "options": [
+    "The cochlea",
+    "The basilar membrane",
+    "The retina",
+    "A semicircular canal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three canals in three planes cover any turn.",
+    "options": [
+     "It detects sound.",
+     "It is part of the cochlea.",
+     "It would work only with the eyes open, and it senses light.",
+     "Right: a nod is a turn of the head, and one pair of canals lies in that plane."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-14",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the hair cells of the canals and of the cochlea have in common? Select all that apply.",
+   "options": [
+    "They answer to vibration at hundreds of hertz",
+    "K<sup>+</sup> enters when the tip links pull channels open",
+    "They release transmitter even when nothing moves",
+    "They have long axons to the brainstem"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "One kind of receptor cell serves hearing and balance. What differs is what bends the bundle.",
+    "options": [
+     "Canals answer to slow movements of the head.",
+     "Right: both have their bundles in endolymph.",
+     "Right: that lets them signal both directions.",
+     "Neither kind has an axon. The nerve carries the signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-15",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Crystals from the utricle have fallen into a canal. The person is well as long as the head is still. What happens when the person rolls over in bed? Select all that apply.",
+   "options": [
+    "The crystals sink and drag the fluid along, so the room seems to spin",
+    "Hearing fades on that side for a minute",
+    "The utricle stops working on that side",
+    "The feeling goes on for as long as the head stays in the new position"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "This is a common cause of brief vertigo, often called BPPV. Moving the head through a set of positions can bring the crystals back out.",
+    "options": [
+     "Right: the canal reports a turn that goes on after the head has stopped.",
+     "The cochlea is not involved.",
+     "It loses a few crystals and works on.",
+     "It stops within about a minute, when the crystals have settled."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-16",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two passengers feel sick below deck in a storm. Which advice follows from the mechanism?",
+   "options": [
+    "Read a book, so that the eyes have something to do",
+    "Shake the head, so that the canals get used to it",
+    "Go on deck and look at the horizon",
+    "Cover one ear, so that one side is silent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Motion sickness comes from senses that contradict each other.",
+    "options": [
+     "The page stands still for the eyes while the ears report rolling. The conflict grows.",
+     "That adds more signals that do not match.",
+     "Right: then the eyes report the same movement as the ears.",
+     "The organs of balance work without sound."
+    ]
+   }
+  },
+  {
+   "id": "hph-balance-vestibular-17",
+   "unit": "sensory-physiology",
+   "topic": "balance-vestibular",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An infection silences the vestibular nerve on the left. The right nerve fires at its resting rate. Complete the statement.",
+   "why": {
+    "correct": "Slow drift plus quick jump is nystagmus. The brain adjusts over days to weeks, and the vertigo fades."
+   },
+   "specific": {
+    "frame": "The brain reads the difference as a turn to the ___. The reflex drives the eyes slowly to the ___, and quick jumps bring them back.",
+    "slots": {
+     "a": {
+      "label": "Felt direction",
+      "options": [
+       "right",
+       "left"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More firing on the right than on the left is the pattern of a turn to the right."
+      }
+     },
+     "b": {
+      "label": "Slow eye movement",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The eyes move opposite to the turn that the brain believes in."
+      }
+     }
+    },
+    "model": "The brain reads the difference as a turn to the right. The reflex drives the eyes slowly to the left, and quick jumps bring them back."
+   }
+  }
+ ]
+}
