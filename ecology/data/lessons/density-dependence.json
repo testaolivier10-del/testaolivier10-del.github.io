@@ -1,0 +1,71 @@
+{
+ "topic": "density-dependence",
+ "hook": "On the small Canadian island of Mandarte, song sparrows were counted year after year. In crowded years each pair raised few young. In one such year, 1985, researchers gave some pairs extra food. Those pairs raised nearly four times as many young as their neighbors.",
+ "prereq": [
+  {
+   "q": "What happens to growth per head in the logistic model as <i>N</i> rises?",
+   "options": [
+    "It falls in a straight line to 0 at <i>K</i>",
+    "It stays at <i>r</i>",
+    "It rises until <i>K</i>/2"
+   ],
+   "correct": 0,
+   "why": "It starts at <i>r</i> and reaches 0 at <i>K</i>.",
+   "review": "logistic-growth"
+  },
+  {
+   "q": "What does <i>r</i> equal, in births and deaths?",
+   "options": [
+    "<i>b</i> − <i>d</i>",
+    "<i>b</i> + <i>d</i>",
+    "<i>b</i>/<i>d</i>"
+   ],
+   "correct": 0,
+   "why": "Births add and deaths remove, per head and per unit of time.",
+   "review": "exponential-growth"
+  }
+ ],
+ "figure": {
+  "figure": "density-dependence-birth-death-lines",
+  "caption": "Births and deaths per head for an island rodent. The arrows show where numbers move."
+ },
+ "chain": [
+  {
+   "cause": "A population becomes crowded",
+   "effect": "its members compete for food, space or light"
+  },
+  {
+   "cause": "Each one gets less",
+   "effect": "births per head fall and deaths per head rise"
+  },
+  {
+   "cause": "The two rates meet",
+   "effect": "the population stops changing: this is <i>K</i>"
+  },
+  {
+   "cause": "A storm pushes the number below <i>K</i>",
+   "effect": "births again exceed deaths, and the number climbs back"
+  }
+ ],
+ "ideas": [
+  "Density dependent: the rate <i>per head</i> changes with density. Density independent: it does not.",
+  "Only density dependent rates can hold a population near a level. That is population regulation.",
+  "Scramble: all share and all go short. Contest: some get enough and others get nothing.",
+  "Plants respond in size. Total mass per area levels off (constant final yield), and in crowded stands some plants die as others grow (self-thinning)."
+ ],
+ "misconception": {
+  "wrong": "A frost that kills 5,000 insects in a crowded field and 50 in a sparse one is density dependent.",
+  "right": "Compare shares. If it killed half in both fields, it is density independent."
+ },
+ "check": [
+  "eco-density-dependence-2",
+  "eco-density-dependence-3",
+  "eco-density-dependence-4",
+  "eco-density-dependence-5",
+  "eco-density-dependence-9",
+  "eco-density-dependence-10",
+  "eco-density-dependence-11",
+  "eco-density-dependence-12"
+ ],
+ "summary": "Crowding makes members of one species compete. When that lowers births or raises deaths per head, the rate is density dependent, and it pulls the population back toward a level. Weather and other density independent factors move numbers up and down without such a pull. Always compare rates per head. In plants, crowding shows as smaller plants and, in the end, as fewer of them."
+}

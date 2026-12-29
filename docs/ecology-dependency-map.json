@@ -2129,6 +2129,82 @@
    ]
   },
   {
+   "id": "ecological-model",
+   "term": "ecological model",
+   "aliases": [
+    "ecological models"
+   ],
+   "taughtIn": "ecological-models",
+   "dependsOn": []
+  },
+  {
+   "id": "state-variable",
+   "term": "state variable",
+   "aliases": [],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "ecological-model"
+   ]
+  },
+  {
+   "id": "model-parameter",
+   "term": "parameter",
+   "aliases": [],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "ecological-model"
+   ]
+  },
+  {
+   "id": "equilibrium-model",
+   "term": "equilibrium",
+   "aliases": [
+    "equilibria"
+   ],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "state-variable"
+   ]
+  },
+  {
+   "id": "negative-feedback",
+   "term": "negative feedback",
+   "aliases": [],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "state-variable"
+   ]
+  },
+  {
+   "id": "positive-feedback",
+   "term": "positive feedback",
+   "aliases": [],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "state-variable"
+   ]
+  },
+  {
+   "id": "sensitivity-analysis",
+   "term": "sensitivity analysis",
+   "aliases": [],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "model-parameter"
+   ]
+  },
+  {
+   "id": "stochastic-model",
+   "term": "stochastic model",
+   "aliases": [
+    "stochastic"
+   ],
+   "taughtIn": "ecological-models",
+   "dependsOn": [
+    "ecological-model"
+   ]
+  },
+  {
    "id": "geometric-growth",
    "term": "geometric growth",
    "aliases": [
@@ -2293,6 +2369,72 @@
    "taughtIn": "density-dependence",
    "dependsOn": [
     "density-dependence"
+   ]
+  },
+  {
+   "id": "time-lag",
+   "term": "time lag",
+   "aliases": [
+    "delayed density dependence"
+   ],
+   "taughtIn": "population-cycles",
+   "dependsOn": [
+    "density-dependence"
+   ]
+  },
+  {
+   "id": "overshoot",
+   "term": "overshoot",
+   "aliases": [
+    "overshoots"
+   ],
+   "taughtIn": "population-cycles",
+   "dependsOn": [
+    "carrying-capacity",
+    "time-lag"
+   ]
+  },
+  {
+   "id": "damped-oscillation",
+   "term": "damped oscillation",
+   "aliases": [],
+   "taughtIn": "population-cycles",
+   "dependsOn": [
+    "overshoot"
+   ]
+  },
+  {
+   "id": "limit-cycle",
+   "term": "stable limit cycle",
+   "aliases": [
+    "limit cycle"
+   ],
+   "taughtIn": "population-cycles",
+   "dependsOn": [
+    "overshoot"
+   ]
+  },
+  {
+   "id": "population-cycle",
+   "term": "population cycle",
+   "aliases": [
+    "cyclic population"
+   ],
+   "taughtIn": "population-cycles",
+   "dependsOn": [
+    "time-lag"
+   ]
+  },
+  {
+   "id": "deterministic-chaos",
+   "term": "deterministic chaos",
+   "aliases": [
+    "chaotic",
+    "chaos"
+   ],
+   "taughtIn": "population-cycles",
+   "dependsOn": [
+    "limit-cycle"
    ]
   }
  ],
