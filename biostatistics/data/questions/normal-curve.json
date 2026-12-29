@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "normal-curve-s1": {
+   "kind": "quantitative",
+   "title": "A monkey and a fig tree",
+   "text": "A ranger waits under a fig tree. A monkey will come at some moment in the next 40 minutes, and each moment is equally likely. Let <i>X</i> be the waiting time in minutes.",
+   "invented": true,
+   "table": {
+    "caption": "A uniform distribution (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Earliest time",
+      "0 minutes"
+     ],
+     [
+      "Latest time",
+      "40 minutes"
+     ],
+     [
+      "Shape of the density curve",
+      "flat"
+     ]
+    ]
+   }
+  },
+  "normal-curve-s2": {
+   "kind": "visual",
+   "title": "When seedlings break the soil",
+   "text": "The curve shows a model for the day on which a seedling breaks the soil. The line rises steadily from 0 at day 0 to 0.2 at day 10.",
+   "invented": true,
+   "figure": "density-curve-triangle"
+  },
+  "normal-curve-s3": {
+   "kind": "quantitative",
+   "title": "Birth weights of seal pups",
+   "text": "The birth weight of seal pups on an island is close to a normal distribution with a mean of 10.0 kg and a standard deviation of 1.2 kg. Use the 68-95-99.7 rule.",
+   "invented": true,
+   "table": {
+    "caption": "Birth weights (invented data for practice)",
+    "cols": [
+     "Distance from the mean",
+     "Range (kg)"
+    ],
+    "rows": [
+     [
+      "1 standard deviation",
+      "8.8 to 11.2"
+     ],
+     [
+      "2 standard deviations",
+      "7.6 to 12.4"
+     ],
+     [
+      "3 standard deviations",
+      "6.4 to 13.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-normal-curve-1",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "On a density curve, what stands for a probability?",
+   "options": [
+    "The height of the curve at a value",
+    "The area under the curve between two values",
+    "The width of the curve at its base",
+    "The slope of the curve at a value"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For counts, you add up bars. For measurements, you take an area.",
+    "options": [
+     "Height is density: chance per unit. It can even be larger than 1.",
+     "Right: and the whole area is 1.",
+     "The width shows the range of values.",
+     "The slope just says whether the curve goes up or down there."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-2",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How high is the density curve?",
+   "stimulus": "normal-curve-s1",
+   "why": {
+    "correct": "The whole area has to be 1, so the height is $\\frac{1}{40} = 0.025$ per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The area is 1, not the height. The width is 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-3",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability of waiting between 12 and 22 minutes?",
+   "stimulus": "normal-curve-s1",
+   "why": {
+    "correct": "A rectangle 10 wide and 0.025 high: $10 \\times 0.025 = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        22,
+        40
+       ]
+      },
+      "why": "That is the chance of waiting at most 22 minutes. Take away the first 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-4",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of the waiting time, in minutes? For a uniform distribution, σ is the width divided by √12.",
+   "stimulus": "normal-curve-s1",
+   "why": {
+    "correct": "$\\frac{40}{\\sqrt{12}} = 11.5$ minutes. The mean is 20 minutes, the middle of the range."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      {
+       "fn": "sqrt",
+       "args": [
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        12
+       ]
+      },
+      "why": "Divide by the square root of 12, which is 3.46."
+     },
+     {
+      "value": 20,
+      "why": "That is the mean, the middle of the range. The spread is 40 divided by √12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-5",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ranger has waited 30 minutes. What is the chance that the monkey comes in the next 5 minutes?",
+   "stimulus": "normal-curve-s1",
+   "options": [
+    "0.125, as for any stretch of 5 minutes",
+    "0.875, since most of the time has passed",
+    "0.5, since 5 of the 10 minutes left would do",
+    "0.25, as for the last 10 minutes at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a conditional probability: (5/40)/(10/40).",
+    "options": [
+     "That holds at the start. Now just 10 minutes are left in which the monkey can come.",
+     "That is 35 out of 40. It answers another question.",
+     "Right: the monkey is sure to come within the 40 minutes.",
+     "That is the chance, at the start, of waiting more than 30 minutes."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-6",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total area under the line from day 0 to day 10?",
+   "stimulus": "normal-curve-s2",
+   "why": {
+    "correct": "It is a triangle: $\\frac{1}{2} \\times 10 \\times 0.2 = 1$, as it must be for a density curve."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is a rectangle. A triangle has half of that area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-7",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that a seedling breaks the soil before day 5?",
+   "stimulus": "normal-curve-s2",
+   "why": {
+    "correct": "At day 5 the line is at 0.1. The small triangle has the area $\\frac{1}{2} \\times 5 \\times 0.1 = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Day 5 is halfway along, but the line is lower on the left, so there is less area there."
+     },
+     {
+      "value": 0.1,
+      "why": "That is the height at day 5. A probability is an area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-8",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By which day have half of the seedlings broken the soil? Give the day with one decimal place.",
+   "stimulus": "normal-curve-s2",
+   "why": {
+    "correct": "At day <i>d</i> the height is 0.02<i>d</i>, so the area up to there is $\\frac{1}{2} \\times d \\times 0.02d = 0.01d^2$. Set it to 0.5: $d = \\sqrt{50} = 7.1$. This is the median."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Day 5 has a quarter of the area on its left. The half point has to lie further to the right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-9",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the mean and the median of this distribution compare?",
+   "stimulus": "normal-curve-s2",
+   "options": [
+    "The mean is smaller than the median",
+    "The mean is larger than the median",
+    "The two are equal",
+    "Nobody can tell without the raw data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The median splits the area in half. The mean is the balance point.",
+    "options": [
+     "Right: the tail points to the left and pulls the mean that way. (The mean is 6.67 and the median 7.07.)",
+     "That happens with a tail to the right.",
+     "They are equal when the curve is symmetric.",
+     "The shape is enough to say which is larger."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-10",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what proportion of pups weigh more than 12.4 kg?",
+   "stimulus": "normal-curve-s3",
+   "why": {
+    "correct": "95% lie between 7.6 and 12.4. The other 5% split into two equal tails: 2.5% above 12.4 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.95
+       ]
+      },
+      2
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is both tails together. Take the upper one."
+     },
+     {
+      "value": 0.16,
+      "why": "That is the part above 11.2 kg, one standard deviation up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-11",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About what proportion of pups weigh between 7.6 and 11.2 kg?",
+   "stimulus": "normal-curve-s3",
+   "why": {
+    "correct": "From 7.6 to 10.0 is half of 95%: 47.5%. From 10.0 to 11.2 is half of 68%: 34%. Together 81.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.475,
+      0.34
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.95,
+      "why": "That runs up to 12.4 kg."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.95,
+        0.68
+       ]
+      },
+      "why": "Take half of each, since each side of the mean is just one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-12",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 16% of pups are lighter than which weight, in kg?",
+   "stimulus": "normal-curve-s3",
+   "why": {
+    "correct": "68% lie within 1 standard deviation, so 32% lie outside and 16% below. The line is at $10.0 - 1.2 = 8.8$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7.6,
+      "why": "About 2.5% are lighter than 7.6 kg."
+     },
+     {
+      "value": 11.2,
+      "why": "About 16% are <i>heavier</i> than that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-13",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On a second island the mean is also 10.0 kg, but the standard deviation is 0.6 kg. How does its curve look on the same axes?",
+   "stimulus": "normal-curve-s3",
+   "options": [
+    "Shifted to the left and just as wide",
+    "Lower and wider",
+    "The same height, but narrower",
+    "Twice as tall and half as wide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mean: where the curve sits. Standard deviation: how wide it is.",
+    "options": [
+     "The mean fixes the position, and it is the same.",
+     "A smaller standard deviation makes the curve narrower.",
+     "Then its area would be less than 1.",
+     "Right: the area has to stay 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-14",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A model says that the wing length of a butterfly is normally distributed. What is the chance that a wing is <i>exactly</i> 30 mm long, with endless zeros after the point?",
+   "options": [
+    "0",
+    "The height of the curve at 30 mm",
+    "0.5, if the mean is 30 mm",
+    "It depends on the standard deviation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why \"less than 30\" and \"at most 30\" have the same probability here. For counts, they do not. A wing measured as \"30 mm\" really means somewhere from 29.5 to 30.5.",
+    "options": [
+     "Right: a single value has no width, so there is no area above it.",
+     "Height is not a probability.",
+     "That is the chance of being below 30 mm.",
+     "For a single exact value, the answer is the same for each standard deviation."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-15",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which variables would you expect to be roughly normal? Select all that apply.",
+   "options": [
+    "Hospital bills of the patients in one year",
+    "Number of ticks per deer, with a mean of 0.8",
+    "Heights of women aged 20 to 29 in one country",
+    "Ages at death in a rich country"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Many biological measurements are not normal. Look at a histogram before you use a normal curve.",
+    "options": [
+     "A few huge bills make a long tail to the right.",
+     "Small counts pile up at 0 and cannot go below it.",
+     "Right: many genes and conditions each add a little, and nothing cuts the range off.",
+     "Most deaths come late in life, so the tail points to the left."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-16",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are many body measurements close to normal?",
+   "options": [
+    "Because nature favors the average animal over the others",
+    "Because they add up many small, mostly independent effects",
+    "Because large samples turn any variable into a normal one",
+    "Because the people who measure round to the nearest unit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When effects multiply in place of adding, as in growth, the result is skewed to the right.",
+    "options": [
+     "Selection can do that, but it does not make a bell shape by itself.",
+     "Right: the pluses and minuses mostly cancel, and extreme sums need nearly all of them on one side.",
+     "A large sample shows the true shape better. It does not change it.",
+     "Rounding does not create the shape."
+    ]
+   }
+  },
+  {
+   "id": "bst-normal-curve-17",
+   "unit": "distributions",
+   "topic": "normal-curve",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Resting heart rates in a group of athletes are normal with a mean of 56 and a standard deviation of 5 beats per minute. Complete the statement.",
+   "why": {
+    "correct": "Draw the curve, mark the mean and count standard deviations."
+   },
+   "specific": {
+    "frame": "About 95% of the athletes lie between ___ and ___ beats per minute. About ___ of them are above 61.",
+    "slots": {
+     "a": {
+      "label": "Lower end",
+      "options": [
+       "46",
+       "51",
+       "41"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1 standard deviation down. For 95% go 2 down.",
+       "2": "That is 3 standard deviations down."
+      }
+     },
+     "b": {
+      "label": "Upper end",
+      "options": [
+       "66",
+       "61"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1 standard deviation up."
+      }
+     },
+     "c": {
+      "label": "Above 61",
+      "options": [
+       "16%",
+       "32%",
+       "34%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is both tails outside 51 to 61.",
+       "2": "That is the part between 56 and 61."
+      }
+     }
+    },
+    "model": "About 95% of the athletes lie between 46 and 66 beats per minute. About 16% of them are above 61."
+   }
+  }
+ ]
+}

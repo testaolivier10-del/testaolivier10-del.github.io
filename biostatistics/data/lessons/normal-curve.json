@@ -1,0 +1,71 @@
+{
+ "topic": "normal-curve",
+ "hook": "Your ruler says 30 mm. A better one says 29.8, and a better one still 29.83. If any number is possible, no list of bars can hold them all. For measurements we trade the bars for a curve.",
+ "prereq": [
+  {
+   "q": "What do the bars of a probability distribution add up to?",
+   "options": [
+    "1",
+    "The mean",
+    "The number of values"
+   ],
+   "correct": 0,
+   "why": "The area under a curve will do the same.",
+   "review": "random-variable-mean-variance"
+  },
+  {
+   "q": "In a bell-shaped histogram, how much of the data lies within 2 standard deviations of the mean?",
+   "options": [
+    "About 95%",
+    "About 68%",
+    "About 50%"
+   ],
+   "correct": 0,
+   "why": "We use this rule again here.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "density-curve-from-histogram",
+  "caption": "More data and thinner bars lead to a smooth curve. The shaded area is a probability."
+ },
+ "chain": [
+  {
+   "cause": "A variable can take any value in a range",
+   "effect": "a single exact value has a probability of 0"
+  },
+  {
+   "cause": "You ask about a range of values",
+   "effect": "the probability is an area under the density curve"
+  },
+  {
+   "cause": "Many small, independent effects add up",
+   "effect": "the curve is often close to normal"
+  },
+  {
+   "cause": "You know the mean and the standard deviation",
+   "effect": "the whole normal curve is fixed"
+  }
+ ],
+ "ideas": [
+  "Total area under a density curve: 1.",
+  "Uniform from <i>a</i> to <i>b</i>: height 1/(<i>b</i> − <i>a</i>), mean (<i>a</i> + <i>b</i>)/2.",
+  "Normal: symmetric, one peak, fixed by μ and σ.",
+  "Within 1, 2 and 3 σ of the mean: 68%, 95% and 99.7%."
+ ],
+ "misconception": {
+  "wrong": "The height of the curve at 60 mm is the probability of 60 mm.",
+  "right": "Height is density. A probability needs a width: it is the area over a range."
+ },
+ "check": [
+  "bst-normal-curve-1",
+  "bst-normal-curve-2",
+  "bst-normal-curve-3",
+  "bst-normal-curve-10",
+  "bst-normal-curve-11",
+  "bst-normal-curve-13",
+  "bst-normal-curve-14",
+  "bst-normal-curve-16"
+ ],
+ "summary": "A density curve describes a measurement. The area under it between two values is a probability, and the whole area is 1. A uniform distribution is flat. A normal distribution is a symmetric bell, fixed by its mean and standard deviation, and it often fits when many small effects add up. Many real variables are not normal, so look first."
+}
