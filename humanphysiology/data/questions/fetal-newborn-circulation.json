@@ -1,0 +1,768 @@
+{
+ "stimuli": {
+  "fetal-newborn-circulation-s1": {
+   "kind": "quantitative",
+   "title": "Flows in real fetuses",
+   "text": "Magnetic resonance imaging measured blood flow in healthy human fetuses late in pregnancy. Flows are given as a percentage of the output of both ventricles together. The rest of the left output feeds the heart itself.",
+   "source": "Reference ranges of blood flow in the major vessels of the normal human fetal circulation at term by phase-contrast MRI (Prsa and colleagues, 2014), means",
+   "table": {
+    "caption": "Fetal blood flow",
+    "cols": [
+     "Vessel",
+     "Mean flow (% of combined output)"
+    ],
+    "rows": [
+     [
+      "Main pulmonary artery",
+      "56"
+     ],
+     [
+      "Ductus arteriosus",
+      "41"
+     ],
+     [
+      "Lungs",
+      "16"
+     ],
+     [
+      "Foramen ovale",
+      "29"
+     ],
+     [
+      "Ascending aorta",
+      "41"
+     ],
+     [
+      "Umbilical vein",
+      "29"
+     ]
+    ]
+   }
+  },
+  "fetal-newborn-circulation-s2": {
+   "kind": "quantitative",
+   "title": "Oxygen before birth",
+   "text": "Blood was compared in an invented mother and her fetus near term.",
+   "invented": true,
+   "table": {
+    "caption": "Two bloods (invented data for practice)",
+    "cols": [
+     "",
+     "Mother, artery",
+     "Fetus, umbilical vein"
+    ],
+    "rows": [
+     [
+      "P<sub>O2</sub> (mmHg)",
+      "98",
+      "32"
+     ],
+     [
+      "Hemoglobin (g/dL)",
+      "12",
+      "17"
+     ],
+     [
+      "Saturation (%)",
+      "98",
+      "80"
+     ]
+    ]
+   }
+  },
+  "fetal-newborn-circulation-s3": {
+   "kind": "quantitative",
+   "title": "The first day",
+   "text": "Pressures in an invented newborn were measured with thin catheters. All are means in mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "Pressures around birth (invented data for practice)",
+    "cols": [
+     "Time",
+     "Right atrium",
+     "Left atrium",
+     "Pulmonary artery",
+     "Aorta"
+    ],
+    "rows": [
+     [
+      "Just before birth",
+      "5",
+      "3",
+      "48",
+      "46"
+     ],
+     [
+      "1 hour after birth",
+      "3",
+      "6",
+      "38",
+      "48"
+     ],
+     [
+      "24 hours after birth",
+      "3",
+      "7",
+      "20",
+      "52"
+     ]
+    ]
+   }
+  },
+  "fetal-newborn-circulation-s4": {
+   "kind": "quantitative",
+   "title": "Two sick newborns",
+   "text": "Two invented newborns were examined. The right hand gets blood from the aorta before the ductus arteriosus. The foot gets blood from beyond it.",
+   "invented": true,
+   "table": {
+    "caption": "Findings (invented data for practice)",
+    "cols": [
+     "",
+     "Newborn 1",
+     "Newborn 2"
+    ],
+    "rows": [
+     [
+      "Age",
+      "2 days, born at term",
+      "10 days, born at 27 weeks"
+     ],
+     [
+      "Saturation, right hand (%)",
+      "93",
+      "96"
+     ],
+     [
+      "Saturation, foot (%)",
+      "78",
+      "96"
+     ],
+     [
+      "Saturation, veins before the lungs (%)",
+      "not measured",
+      "70"
+     ],
+     [
+      "Saturation, pulmonary artery (%)",
+      "not measured",
+      "83"
+     ],
+     [
+      "Heart sound",
+      "no murmur",
+      "murmur in systole and diastole"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-fetal-newborn-circulation-1",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which vessel carries the blood with the most oxygen in a fetus?",
+   "options": [
+    "The pulmonary vein, coming from the lungs",
+    "The umbilical artery, which comes from the aorta",
+    "The aorta, coming from the left ventricle",
+    "The umbilical vein, coming from the placenta"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Artery and vein tell you the direction of flow, not the amount of oxygen.",
+    "options": [
+     "The lungs of a fetus take up no oxygen.",
+     "Arteries lead away from the heart. This one takes used blood to the placenta.",
+     "Its blood is already mixed with blood that has less oxygen.",
+     "Right: in the fetus the placenta does the work of the lungs."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-2",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the blood in the main pulmonary artery takes the ductus arteriosus?",
+   "stimulus": "fetal-newborn-circulation-s1",
+   "why": {
+    "correct": "41/56 = 73%. Less than a third goes to the lungs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      41,
+      56
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 41,
+      "why": "That is the share of the combined output. The question asks for the share of the pulmonary artery."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-3",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which flow enters the left atrium in all, in percent of the combined output?",
+   "stimulus": "fetal-newborn-circulation-s1",
+   "why": {
+    "correct": "29 through the foramen ovale and 16 from the lungs: 45. The left ventricle pumps about the same out, 41 to the aorta and a few to the heart muscle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      29,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "Blood that returns from the lungs enters the left atrium too."
+     },
+     {
+      "value": 57,
+      "why": "Blood of the ductus arteriosus enters the aorta, not the left atrium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-4",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an adult, all of the output of the right ventricle goes through the lungs. What keeps lung flow so low in a fetus?",
+   "stimulus": "fetal-newborn-circulation-s1",
+   "options": [
+    "Lung vessels constrict in low oxygen",
+    "The right ventricle is too weak to pump",
+    "The pulmonary valve stays shut in a fetus",
+    "The lungs have not formed any vessels so far"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hypoxic vasoconstriction helps an adult lung to match flow to air. In a fetus it closes down the whole lung.",
+    "options": [
+     "Right: the lungs are filled with liquid, so resistance is very high.",
+     "It pumps more than the left one here.",
+     "Then nothing would flow in the pulmonary artery.",
+     "They have, and 16% of the output flows through them."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-5",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the oxygen content of the blood in the umbilical vein, in mL/dL? Each gram of hemoglobin binds 1.34 mL. Dissolved oxygen is 0.003 mL/dL per mmHg.",
+   "stimulus": "fetal-newborn-circulation-s2",
+   "why": {
+    "correct": "1.34 × 17 × 0.80 + 0.003 × 32 = 18.2 + 0.1 = 18.3 mL/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "o2content",
+     "args": [
+      17,
+      0.8,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "o2content",
+       "args": [
+        17,
+        1,
+        32
+       ]
+      },
+      "why": "That is with full saturation. Multiply by 0.80."
+     },
+     {
+      "from": {
+       "fn": "o2content",
+       "args": [
+        12,
+        0.8,
+        32
+       ]
+      },
+      "why": "That uses the hemoglobin of the mother."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-6",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Her arterial blood holds 16.1 mL/dL. How can fetal blood hold more at one third of the partial pressure?",
+   "stimulus": "fetal-newborn-circulation-s2",
+   "options": [
+    "The placenta pumps oxygen into the fetal capillaries",
+    "Fetal plasma can dissolve far more oxygen than hers",
+    "It has more hemoglobin, and this binds oxygen tighter",
+    "It gives off hardly any oxygen on the way through the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Content depends on the amount of hemoglobin and on its curve. Partial pressure is only one part of it.",
+    "options": [
+     "Oxygen diffuses. Fetal P<sub>O2</sub> stays below hers.",
+     "Dissolved oxygen is only about 0.1 mL/dL here.",
+     "Right: 17 against 12 g/dL, and 80% full at just 32 mmHg.",
+     "The fetus uses oxygen all the time."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-7",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood from the umbilical vein is guided through the foramen ovale to the left side. Which organs gain most?",
+   "stimulus": "fetal-newborn-circulation-s2",
+   "options": [
+    "The lungs and the liver",
+    "The heart and the brain",
+    "The legs and the kidneys",
+    "The placenta and the gut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The order of the branches matters: heart and brain first, then the ductus joins in.",
+    "options": [
+     "The lungs get blood from the right ventricle.",
+     "Right: the first branches of the aorta receive the blood with the most oxygen.",
+     "They lie beyond the ductus arteriosus and get blood with less oxygen.",
+     "They are supplied from the descending aorta."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-8",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way could blood move through the foramen ovale at 1 hour?",
+   "stimulus": "fetal-newborn-circulation-s3",
+   "options": [
+    "From left to right, but the flap is shut",
+    "From right to left, as before birth",
+    "Back and forth, in turn, with each heartbeat",
+    "From left to right, and the flap is pushed open"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It works like a door that opens one way. More blood from the lungs raises the left side, and loss of the placenta lowers the right side.",
+    "options": [
+     "Right: pressure is now higher on the left, and the flap closes against the wall.",
+     "Before birth the right side was higher. This has turned around.",
+     "The mean pressures differ clearly.",
+     "The flap lies on the left side. Pressure from there closes it."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-9",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ductus arteriosus is still a little open at 24 hours. Which way does blood flow through it?",
+   "stimulus": "fetal-newborn-circulation-s3",
+   "options": [
+    "From pulmonary artery to aorta, as before birth",
+    "It stands still, as both ends are arteries",
+    "From aorta to right atrium",
+    "From aorta to pulmonary artery"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flow follows the pressure gradient, whatever the name of the vessel.",
+    "options": [
+     "Before birth 48 against 46 drove it that way. Now the aorta is higher.",
+     "The two arteries differ by 32 mmHg.",
+     "The ductus does not lead to the atrium.",
+     "Right: 52 against 20 mmHg. The flow has turned around."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-10",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lung blood flow was 0.30 L/min just before birth and is 1.2 L/min at 24 hours. Left atrial pressure is the pressure at the end of the lung circuit. By what factor has the resistance of the lung vessels fallen?",
+   "stimulus": "fetal-newborn-circulation-s3",
+   "why": {
+    "correct": "Before: (48 − 3)/0.30 = 150. After: (20 − 7)/1.2 = 10.8 mmHg per L/min. 150/10.8 = 14 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          48,
+          3
+         ]
+        },
+        0.3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          20,
+          7
+         ]
+        },
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        20
+       ]
+      },
+      "why": "That is the change in pressure alone. Resistance is the pressure difference divided by flow."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          48,
+          0.3
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          20,
+          1.2
+         ]
+        }
+       ]
+      },
+      "why": "Use the difference between pulmonary artery and left atrium, not the arterial pressure alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-11",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the difference between hand and foot mean in newborn 1?",
+   "stimulus": "fetal-newborn-circulation-s4",
+   "options": [
+    "Blood flows from the aorta into the pulmonary artery",
+    "The foot uses oxygen faster than the hand does",
+    "Blood from the pulmonary artery still enters the aorta",
+    "The foramen ovale has closed too early"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is persistent pulmonary hypertension of the newborn (PPHN).",
+    "options": [
+     "That would leave the foot as well supplied as the hand.",
+     "Arterial blood is measured before the tissues take their share.",
+     "Right: resistance in the lungs has stayed high, so the fetal route is still in use.",
+     "That would not make hand and foot differ."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-12",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which treatment acts on the cause of the low foot saturation?",
+   "stimulus": "fetal-newborn-circulation-s4",
+   "options": [
+    "A drug that raises heart rate",
+    "Nitric oxide in the air it breathes",
+    "A drug that constricts the lung vessels",
+    "More fluid through the umbilical vein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nitric oxide raises cGMP in smooth muscle. As a gas it acts where air arrives and is bound by hemoglobin before it reaches the rest of the body.",
+    "options": [
+     "More beats do not open the lung vessels.",
+     "Right: it relaxes vessels in the ventilated parts of the lung, and pulmonary pressure falls.",
+     "That would send still more blood past the lungs.",
+     "This raises filling but leaves the resistance high."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-13",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In newborn 2, blood flows from the aorta to the pulmonary artery. The ratio of lung flow to body flow is (hand − veins)/(pulmonary vein − pulmonary artery). Take 96% for the pulmonary vein. What is the ratio?",
+   "stimulus": "fetal-newborn-circulation-s4",
+   "why": {
+    "correct": "(96 − 70)/(96 − 83) = 26/13 = 2.0. The lungs receive twice the flow of the body."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        96,
+        70
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        96,
+        83
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is upside down. Lung flow is the larger one here."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        83
+       ]
+      },
+      "why": "This is the Fick principle: use differences in saturation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-14",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the first minutes.",
+   "why": {
+    "correct": "One breath starts a chain that turns two circuits in parallel into two in series."
+   },
+   "specific": {
+    "frame": "The first breaths fill the lungs with air. Oxygen rises, so lung vessels ___. More blood returns to the ___ atrium, and the flap over the foramen ovale ___.",
+    "slots": {
+     "a": {
+      "label": "Vessels",
+      "options": [
+       "relax",
+       "constrict"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They were constricted because oxygen was low."
+      }
+     },
+     "b": {
+      "label": "Side",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pulmonary veins open into the left atrium."
+      }
+     },
+     "c": {
+      "label": "Flap",
+      "options": [
+       "closes",
+       "opens wide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Higher pressure on the left pushes it against the wall."
+      }
+     }
+    },
+    "model": "The first breaths fill the lungs with air. Oxygen rises, so lung vessels relax. More blood returns to the left atrium, and the flap over the foramen ovale closes."
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-15",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the ductus arteriosus close after birth? Select all that apply.",
+   "options": [
+    "A rise in blood carbon dioxide",
+    "A rise in blood oxygen",
+    "A rise in progesterone",
+    "A fall in prostaglandins"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Drugs use the same two signals. Prostaglandin E<sub>1</sub> keeps it open. Drugs that block prostaglandin synthesis help to close it.",
+    "options": [
+     "Not right: it falls as breathing starts.",
+     "Right: its smooth muscle constricts when oxygen is high, the opposite of lung vessels.",
+     "Not right: this plays no part here.",
+     "Right: the placenta made much of them, and the lungs now remove them."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-16",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newborn’s aorta and pulmonary artery are switched: the aorta leaves the right ventricle and the pulmonary artery the left. Before surgery, doctors give prostaglandin E<sub>1</sub>. Why? Select all that apply.",
+   "options": [
+    "To raise the resistance of the lung vessels",
+    "To make the ventricles contract with more force",
+    "To keep the ductus open, so the two circuits can mix",
+    "To close the foramen ovale, so that the shunt stops"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In the fetus this heart causes no trouble, because the placenta supplies both circuits. After birth the shunts are the only link.",
+    "options": [
+     "Not right: it relaxes them.",
+     "Not right: this is not its effect here.",
+     "Right: otherwise oxygen-rich blood would circle through the lungs and never reach the body.",
+     "Not right: here a shunt keeps the child alive."
+    ]
+   }
+  },
+  {
+   "id": "hph-fetal-newborn-circulation-17",
+   "unit": "reproductive-physiology",
+   "topic": "fetal-newborn-circulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An adult has a small gap in the foramen ovale that usually lets nothing through. A clot from a leg vein reaches the right atrium while the person strains hard, which raises right atrial pressure. What could happen?",
+   "options": [
+    "The clot is carried to the liver by the old ductus venosus",
+    "The clot crosses to the left side and lodges in the brain",
+    "The clot is dissolved, since the right atrium has more oxygen",
+    "The clot returns to the leg, as the flow through the atrium turns"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Usually a clot from the legs ends in the lungs. A gap between the atria opens a second way.",
+    "options": [
+     "That vessel closed in the first weeks of life.",
+     "Right: for a moment the pressure is higher on the right, so the flap can open.",
+     "The right atrium receives blood with little oxygen, and this would not dissolve a clot.",
+     "Valves in the veins and the flow toward the heart prevent this."
+    ]
+   }
+  }
+ ]
+}
