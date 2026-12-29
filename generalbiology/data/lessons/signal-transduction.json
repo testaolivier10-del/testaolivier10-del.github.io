@@ -1,0 +1,75 @@
+{
+ "topic": "signal-transduction",
+ "hook": "A dog barks right behind you. Within seconds your heart pounds and your liver pours sugar into your blood. Adrenaline did that, and it did not enter a single liver cell. How does a message get in when the messenger stays out?",
+ "prereq": [
+  {
+   "q": "What happens to a receptor when its signal binds?",
+   "options": [
+    "It changes shape",
+    "It breaks into pieces",
+    "It leaves the cell"
+   ],
+   "correct": 0,
+   "why": "The change of shape is what starts the next step.",
+   "review": "signals-receptors"
+  },
+  {
+   "q": "What does ATP give away when it powers a job in the cell?",
+   "options": [
+    "A phosphate group",
+    "A sugar",
+    "An amino acid"
+   ],
+   "correct": 0,
+   "why": "ATP often hands its last phosphate group to another molecule.",
+   "review": "atp-energy-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "signal-transduction-cascade",
+  "caption": "One hormone molecule at the top, many glucose molecules at the bottom."
+ },
+ "chain": [
+  {
+   "cause": "A signal binds its receptor",
+   "effect": "the receptor changes shape and acts on a protein inside the cell"
+  },
+  {
+   "cause": "That protein switches on an enzyme that makes a second messenger, or the first of several kinases",
+   "effect": "one event becomes many"
+  },
+  {
+   "cause": "Each kinase adds phosphate groups to the next protein",
+   "effect": "the message is passed on and grows"
+  },
+  {
+   "cause": "The last protein does a job, or enters the nucleus and changes which genes are used",
+   "effect": "the cell responds"
+  },
+  {
+   "cause": "Phosphatases and other enzymes undo the steps",
+   "effect": "the cell is ready for the next signal"
+  }
+ ],
+ "ideas": [
+  "Three stages: reception, transduction, response.",
+  "Kinases add phosphate from ATP. Phosphatases take it off.",
+  "Second messengers, such as cAMP and calcium ions, spread the message quickly.",
+  "The same signal can cause different responses, because cells contain different proteins."
+ ],
+ "misconception": {
+  "wrong": "The hormone travels through the cell to the place where it is needed.",
+  "right": "Most hormones stay <i>outside</i>. What moves through the cell is a series of changes: a new shape, a phosphate group, a burst of cAMP."
+ },
+ "check": [
+  "gbi-signal-transduction-1",
+  "gbi-signal-transduction-2",
+  "gbi-signal-transduction-3",
+  "gbi-signal-transduction-14",
+  "gbi-signal-transduction-15",
+  "gbi-signal-transduction-16",
+  "gbi-signal-transduction-18",
+  "gbi-signal-transduction-19"
+ ],
+ "summary": "A signaling pathway carries a message from a receptor to a response. Protein kinases and second messengers relay it, and at many steps one active molecule switches on several more, so a weak signal can have a large effect. Phosphatases and other enzymes switch the pathway off. What a cell does depends on the proteins it has."
+}

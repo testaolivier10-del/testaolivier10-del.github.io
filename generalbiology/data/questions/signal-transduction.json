@@ -1,0 +1,726 @@
+{
+ "stimuli": {
+  "signal-transduction-s1": {
+   "kind": "quantitative",
+   "title": "Which protein comes first?",
+   "text": "A yeast cell gets ready to mate when it senses a signal from another yeast cell. Two proteins in the pathway are called J and K. A lab made strains that lack one of them, and strains with a version that is stuck in the “on” form.",
+   "invented": true,
+   "table": {
+    "caption": "Response of yeast strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Mating signal added?",
+     "Gets ready to mate?"
+    ],
+    "rows": [
+     [
+      "Usual yeast",
+      "no",
+      "no"
+     ],
+     [
+      "Usual yeast",
+      "yes",
+      "yes"
+     ],
+     [
+      "Lacks J",
+      "yes",
+      "no"
+     ],
+     [
+      "Lacks K",
+      "yes",
+      "no"
+     ],
+     [
+      "J stuck on, lacks K",
+      "no",
+      "no"
+     ],
+     [
+      "K stuck on, lacks J",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "signal-transduction-s2": {
+   "kind": "quantitative",
+   "title": "Fish that darken",
+   "text": "Some fish have skin cells filled with grains of dark pigment. A hormone makes the grains spread out, and the fish looks darker. The hormone binds a GPCR, and the cell makes cyclic AMP (cAMP). Drug X blocks the enzyme that breaks down cAMP. Drug Y blocks the enzyme that makes it.",
+   "invented": true,
+   "table": {
+    "caption": "Pigment cells of a fish (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "cAMP (units)",
+     "Skin covered by pigment (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "2",
+      "15"
+     ],
+     [
+      "Hormone",
+      "10",
+      "70"
+     ],
+     [
+      "Drug X",
+      "5",
+      "38"
+     ],
+     [
+      "Hormone + drug X",
+      "25",
+      "92"
+     ],
+     [
+      "Hormone + drug Y",
+      "2",
+      "14"
+     ]
+    ]
+   }
+  },
+  "signal-transduction-s3": {
+   "kind": "quantitative",
+   "title": "One hormone, different answers",
+   "text": "Adrenaline (also called epinephrine) is released when an animal is frightened. All of these cells have a GPCR that binds it.",
+   "source": "Standard human physiology",
+   "table": {
+    "caption": "Responses to adrenaline",
+    "cols": [
+     "Cell",
+     "What it does"
+    ],
+    "rows": [
+     [
+      "Liver cell",
+      "breaks down glycogen and releases glucose"
+     ],
+     [
+      "Heart muscle cell",
+      "contracts faster and harder"
+     ],
+     [
+      "Muscle cell around the airways",
+      "relaxes"
+     ],
+     [
+      "Muscle cell around small blood vessels in the skin",
+      "contracts"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-signal-transduction-1",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a second messenger?",
+   "options": [
+    "The second hormone that a gland releases",
+    "A small molecule or ion that spreads a signal inside the cell",
+    "A receptor that works as a pair with another receptor in the membrane",
+    "An enzyme that adds phosphate groups to proteins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first messenger is the signal outside. The second one carries the news on the inside.",
+    "options": [
+     "The word “second” refers to a step inside the cell, after the hormone has bound.",
+     "Right: cyclic AMP and calcium ions are the best known.",
+     "That describes a pair of receptors, such as an RTK pair.",
+     "That is a protein kinase."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-2",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the strains that lack one protein show?",
+   "stimulus": "signal-transduction-s1",
+   "options": [
+    "J and K do the same job, so one can replace the other",
+    "J works before K",
+    "The mating signal is not made",
+    "The pathway needs J, and it needs K too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A strain that lacks a part tells you whether the part is needed. It does not tell you the order.",
+    "options": [
+     "Then losing one would not matter.",
+     "Both strains look the same, so they cannot tell you the order.",
+     "The lab added the signal.",
+     "Right: without either one, there is no response."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-3",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the order of the two proteins?",
+   "stimulus": "signal-transduction-s1",
+   "options": [
+    "J acts first and switches on K",
+    "K acts first and switches on J",
+    "They act at the same step",
+    "These data do not settle the order"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A stuck-on protein skips every step before it. It cannot skip the steps after it.",
+    "options": [
+     "Right: K that is stuck on works without J, but J that is stuck on does nothing without K.",
+     "Then J stuck on would work in a cell that lacks K. It does not.",
+     "Then the last two rows would match each other.",
+     "The last two rows settle it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-4",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab makes yeast with both proteins, where K is stuck on. What will the cells do with no mating signal?",
+   "stimulus": "signal-transduction-s1",
+   "options": [
+    "Nothing, because the receptor is empty",
+    "Nothing, because J is off",
+    "Get ready to mate",
+    "Break down the mating signal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A part that is stuck on makes a cell act as if the signal were there.",
+    "options": [
+     "K comes after the receptor. It is on whatever the receptor does.",
+     "K no longer waits for J.",
+     "Right: K is on, and everything after it runs.",
+     "There is no signal here, and K’s job is to pass the message on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-5",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A third protein, L, works after K. Which cell would respond with no signal?",
+   "stimulus": "signal-transduction-s1",
+   "options": [
+    "Lacks K, with J stuck on",
+    "Lacks K, with L stuck on",
+    "Lacks L, with K stuck on",
+    "Lacks L, with J stuck on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask which steps come after the stuck-on part. Those still have to work.",
+    "options": [
+     "J needs K to pass the message on.",
+     "Right: L comes later, so it does not need K.",
+     "K has nothing to hand the message to.",
+     "The message stops where L is missing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-6",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The hormone alone raises cAMP to how many times its starting level?",
+   "stimulus": "signal-transduction-s2",
+   "why": {
+    "correct": "$\\frac{10}{2} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the difference in units. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-7",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drug X alone raises cAMP, with no hormone. What does that tell you?",
+   "stimulus": "signal-transduction-s2",
+   "options": [
+    "Drug X binds the receptor of the hormone",
+    "The hormone breaks down cAMP",
+    "The cell makes a little cAMP all the time",
+    "Pigment cells have no enzyme that makes cAMP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The level of a second messenger depends on how fast it is made and how fast it is removed.",
+    "options": [
+     "Its known job is to block the enzyme that breaks down cAMP. That is enough to explain the rise.",
+     "With the hormone, cAMP goes up.",
+     "Right: with the breakdown blocked, that small amount piles up.",
+     "Drug Y blocks that enzyme and lowers cAMP, so the cells have it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-8",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab adds a form of cAMP that can enter cells to cells that already have drug Y. What should happen?",
+   "stimulus": "signal-transduction-s2",
+   "options": [
+    "The skin darkens",
+    "The skin stays pale, since drug Y is still there",
+    "The skin stays pale, since there is no hormone",
+    "The hormone receptor is destroyed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If you add back what comes after the block, the rest of the pathway runs.",
+    "options": [
+     "Right: the added cAMP skips the blocked step.",
+     "Drug Y blocks the making of cAMP. Here the cAMP is supplied.",
+     "Hormone is needed to get cAMP made. The cells now have it already.",
+     "Nothing in this experiment harms the receptor."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-9",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hormone is washed away, and no drug is present. What brings the cells back to their pale state?",
+   "stimulus": "signal-transduction-s2",
+   "options": [
+    "The hormone leaves the inside of the cells",
+    "The enzyme that makes cAMP works faster",
+    "The pigment grains are broken down",
+    "An enzyme breaks down the cAMP that is left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every pathway needs an off switch, or the cell could not respond to the next signal.",
+    "options": [
+     "The hormone stayed outside, on the receptor.",
+     "That would keep the cells dark.",
+     "They gather again. The cell can darken many times.",
+     "Right: with no new cAMP being made, the level falls back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-10",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How can one hormone relax one muscle cell and make another contract?",
+   "stimulus": "signal-transduction-s3",
+   "options": [
+    "Adrenaline has a different shape in each tissue",
+    "The cells have different receptors and different proteins inside",
+    "The blood brings adrenaline to one tissue at a time",
+    "The cells have different genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal is like a doorbell. What happens next depends on who is home.",
+    "options": [
+     "It is the same molecule everywhere.",
+     "Right: the pathway belongs to the cell, not to the hormone.",
+     "It reaches all of them at about the same time.",
+     "Nearly all cells of a body have the same genes. They make different proteins from them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-11",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a frightened horse the heart rate rises from 40 to 130 beats per minute. By what percent does it rise?",
+   "stimulus": "signal-transduction-s3",
+   "why": {
+    "correct": "It rises by 90. $\\frac{90}{40} = 2.25$, or 225%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          130,
+          40
+         ]
+        },
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the rise in beats per minute. Divide it by the starting rate."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          90,
+          130
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting rate, 40, not by the final rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-12",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the receptor for adrenaline on heart cells, and it acts nowhere else. What would you expect in a frightened animal? Select all that apply.",
+   "stimulus": "signal-transduction-s3",
+   "options": [
+    "Less adrenaline in the blood",
+    "A smaller rise in heart rate",
+    "Airways that narrow",
+    "The usual release of glucose by the liver"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A receptor blocker changes only the cells whose receptor it blocks.",
+    "options": [
+     "Not expected: the drug acts on heart cells, not on the gland.",
+     "Right: heart cells cannot read the message.",
+     "Not expected: the cells around the airways still bind adrenaline.",
+     "Right: liver cells are not affected."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-13",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "One receptor switches on 40 G proteins. Each G protein switches on one enzyme, and each enzyme makes 500 molecules of cAMP. A protein kinase is switched on by 4 molecules of cAMP. Write the setup for the largest number of kinases that one receptor can switch on. Then give the number.",
+   "why": {
+    "correct": "cAMP: $40 \\times 1 \\times 500 = 20{,}000$. Kinases: $\\frac{20{,}000}{4} = 5{,}000$."
+   },
+   "setup": {
+    "answer": "40*1*500/4",
+    "mistakes": [
+     {
+      "expr": "40*500*4",
+      "why": "Four cAMP molecules are used for each kinase, so divide by 4."
+     },
+     {
+      "expr": "(40+1+500)/4",
+      "why": "Each molecule acts on many, so the steps multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       20000,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-14",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a phosphorylation cascade each kinase molecule switches on 30 molecules of the next kinase. One molecule of kinase 1 is on. How many molecules of kinase 3 get switched on?",
+   "why": {
+    "correct": "One kinase 1 switches on 30 of kinase 2. Each of those switches on 30 of kinase 3: $30 \\times 30 = 900$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      30,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "Multiply at each step. You multiplied 30 by 3."
+     },
+     {
+      "value": 27000,
+      "why": "That counts one step too many: it is the number for a fourth protein in the chain."
+     },
+     {
+      "value": 60,
+      "why": "Multiply at each step. You added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-15",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about protein switches.",
+   "why": {
+    "correct": "The two enzymes work against each other, so a protein can be switched on and off many times."
+   },
+   "specific": {
+    "frame": "A protein kinase ___ a phosphate group. The phosphate comes from ___. A phosphatase ___ the phosphate.",
+    "slots": {
+     "a": {
+      "label": "Kinase",
+      "options": [
+       "adds",
+       "removes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what a phosphatase does."
+      }
+     },
+     "b": {
+      "label": "Source",
+      "options": [
+       "ATP",
+       "DNA",
+       "the hormone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA has phosphate groups in its backbone, but it does not hand them to proteins.",
+       "2": "Hormones do not supply phosphate groups."
+      }
+     },
+     "c": {
+      "label": "Phosphatase",
+      "options": [
+       "removes",
+       "adds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what a kinase does."
+      }
+     }
+    },
+    "model": "A protein kinase adds a phosphate group. The phosphate comes from ATP. A phosphatase removes the phosphate."
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-16",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A changed G protein can pick up GTP but cannot cut it to GDP. What happens after a signal arrives?",
+   "options": [
+    "The pathway does not start",
+    "The pathway stays on after the signal is gone",
+    "The receptor binds the signal more tightly",
+    "The cell takes GTP from the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A G protein with a broken off switch keeps sending the message.",
+    "options": [
+     "The G protein can still pick up GTP, and that switches it on.",
+     "Right: cutting GTP is how the G protein turns itself off.",
+     "The change is in the G protein, not in the receptor’s binding site.",
+     "Cells make their own GTP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-17",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A duck has skin between its toes, and a chicken does not. In the embryos of both, skin first grows between the toes. In the chicken, signals then make those skin cells take themselves apart. What is this an example of? Select all that apply.",
+   "options": [
+    "Cells being killed by a wound",
+    "Cells that missed a signal",
+    "Apoptosis",
+    "Signal amplification"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Controlled death shapes bodies. It also separated your fingers.",
+    "options": [
+     "Not a fit: nothing has injured them. Signals started an orderly process.",
+     "Not a fit: signals started it.",
+     "Right: cells die in a controlled way, on a signal, and shape the foot.",
+     "Not a fit: that is the growth of a message along a pathway."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-18",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these help to turn a signaling pathway off? Select all that apply.",
+   "options": [
+    "The signal comes off its receptor",
+    "Protein kinases use ATP",
+    "More receptors are put into the membrane",
+    "Phosphatases remove phosphate groups"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Each step that is switched on has its own way to be switched off.",
+    "options": [
+     "Right: the receptor goes back to its resting shape.",
+     "Not an off switch: that is how kinases add phosphate groups.",
+     "Not an off switch: this makes the cell more sensitive.",
+     "Right: the relay proteins are reset."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signal-transduction-19",
+   "unit": "signaling-division",
+   "topic": "signal-transduction",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can one molecule of adrenaline lead to the release of millions of glucose molecules?",
+   "options": [
+    "Adrenaline is cut into many pieces, and each piece acts",
+    "Each molecule of adrenaline enters many cells",
+    "At several steps, one enzyme acts on many molecules",
+    "Liver cells have millions of nuclei"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Enzymes are not used up, so each active one can work again and again.",
+    "options": [
+     "It binds the receptor whole.",
+     "It stays outside and binds one receptor at a time.",
+     "Right: the steps multiply.",
+     "A liver cell has one or two."
+    ]
+   }
+  }
+ ]
+}

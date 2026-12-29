@@ -1,0 +1,58 @@
+<p>A dog barks right behind you. Your adrenal glands release adrenaline (also called epinephrine), and within seconds your liver is sending glucose into the blood. Adrenaline is polar. It cannot cross the plasma membrane, so it did not enter a single liver cell. It touched a receptor on the outside, and the message went in without it.</p>
+
+<h2>Three stages</h2>
+<ol>
+<li><b>Reception.</b> The signal binds its receptor (from Cell signals and receptors).</li>
+<li><b>Transduction.</b> Molecules inside the cell pass the message along. The whole set of steps is <b>signal transduction</b>.</li>
+<li><b>Response.</b> The cell does something: it makes sugar, contracts, divides or turns on a gene.</li>
+</ol>
+
+<h2>Passing the message with phosphate groups</h2>
+<p>The most common relay is a phosphate group. A <b>protein kinase</b> is an enzyme that moves a phosphate from ATP onto a protein. The phosphate has negative charges, so the protein shifts its shape. For many proteins this means “on”. For some it means “off”.</p>
+<p>A <b>phosphatase</b> takes the phosphate away and resets the protein.</p>
+<figure id="fig-switch" data-fig="signal-transduction-switch"><figcaption>A switch that can be used again and again. Kinase in one direction, phosphatase in the other.</figcaption></figure>
+<p>Often one kinase switches on a second kinase, which switches on a third. That chain is a <b>phosphorylation cascade</b>.</p>
+
+<h2>Second messengers</h2>
+<p>The signal outside is the first messenger. A <b>second messenger</b> is a small molecule or ion that spreads the news inside. It can diffuse through the cell in a moment.</p>
+<ul>
+<li><b>Cyclic AMP</b> (cAMP) is made from ATP by an enzyme in the membrane, adenylyl cyclase. Many GPCRs switch this enzyme on through a G protein. Another enzyme soon breaks cAMP down.</li>
+<li><b>Calcium ions</b> (Ca<sup>2+</sup>) are kept very scarce in the cytosol. Pumps push them out of the cell or into the ER. When a signal opens channels, they flood back, and proteins that bind calcium respond. This is how a muscle is told to contract.</li>
+</ul>
+
+<h2>From adrenaline to sugar</h2>
+<figure id="fig-cascade" data-fig="signal-transduction-cascade"><figcaption>The real numbers are far larger. The picture shows only the pattern: one hormone at the top, many glucose molecules at the bottom.</figcaption></figure>
+<p>Follow the picture from the top. Adrenaline binds a GPCR. A G protein switches on the enzyme that makes cAMP. The cAMP switches on a kinase called PKA. PKA switches on a second kinase, and that one switches on the enzyme that cuts glucose units from glycogen.</p>
+<p>Why so many steps? Each one can multiply the message. One active enzyme works on many molecules before it is turned off. This growth is <b>signal amplification</b>.</p>
+<div class="worked">
+<p><b>Worked problem: how much bigger?</b> One receptor switches on 10 G proteins. Each leads to one active enzyme, which makes 200 cAMP. Four cAMP switch on one PKA, and each PKA switches on 20 molecules of the next kinase. How many of those can one receptor switch on?</p>
+<p><b>1. cAMP.</b> $10 \times 1 \times 200 = 2{,}000$.</p>
+<p><b>2. PKA.</b> Four are used for each: $\frac{2{,}000}{4} = 500$.</p>
+<p><b>3. Next kinase.</b> $500 \times 20 = 10{,}000$.</p>
+<p><b>4. Check.</b> Steps multiply. The one division is there because cAMP is used in groups of four. The result is an upper limit, since in a cell some cAMP is broken down first.</p>
+</div>
+
+<h2>What the cell does with the message</h2>
+<p>Some responses happen in the cytosol: an enzyme is switched on, or a channel opens. These are quick. Others happen in the nucleus, where the last protein of the pathway turns genes on or off. These are slower and last longer.</p>
+<p>The same signal can get different answers. Adrenaline makes a heart cell contract harder and makes the muscle around your airways relax. The molecule is the same. The receptors and the relay proteins differ. Pathways also cross: one kinase may belong to two of them, so a cell weighs several signals at once.</p>
+<p>One possible answer is to die. In <b>apoptosis</b> a cell cuts up its own DNA and proteins and splits into small packets, which neighbors eat. Nothing spills out to harm them. Your fingers were once joined by skin, and apoptosis removed it. Cells that are badly damaged can go the same way.</p>
+
+<h2>Turning it off</h2>
+<p>A message that never ends is no longer a message. So the signal comes off the receptor, the G protein cuts its GTP to GDP, enzymes break down cAMP, pumps remove calcium, and phosphatases take off phosphate groups. If one of these fails, the response goes on too long. The cholera germ makes a toxin that keeps a G protein on in the gut. The cells keep pushing out salt, water follows, and severe diarrhea results.</p>
+
+<h2>Finding the order of a pathway</h2>
+<div class="worked">
+<p><b>Worked problem: who comes first?</b> A plant closes its pores when it gets a drought signal. The pathway needs proteins M and N. A plant with M stuck on and no N keeps its pores open. A plant with N stuck on and no M closes them, even with no signal. What is the order?</p>
+<p><b>1. Rule.</b> A part that is stuck on does not need the steps before it. It still needs the steps after it.</p>
+<p><b>2. N stuck on works without M.</b> So M is not needed after N.</p>
+<p><b>3. M stuck on fails without N.</b> So N is needed after M.</p>
+<p><b>4. Order.</b> Signal, then M, then N, then closed pores.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping kinase and phosphatase.</b> The kinase adds, the phosphatase takes away.</li>
+<li><b>Adding the steps.</b> If each molecule acts on 30 of the next, multiply.</li>
+<li><b>“Phosphate means on.”</b> Often it does. Some proteins are switched off by it.</li>
+<li><b>Calling cAMP a hormone.</b> It is made inside the cell and works there.</li>
+</ul>
