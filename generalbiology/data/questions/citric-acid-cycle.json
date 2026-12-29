@@ -600,6 +600,46 @@
     },
     "model": "An acetyl group with two carbons joins oxaloacetate, which has four carbons. The product, citrate, has six."
    }
+  },
+  {
+   "id": "gbi-citric-acid-cycle-17",
+   "unit": "cellular-respiration",
+   "topic": "citric-acid-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A muscle burns acetyl CoA from fat. The citric acid cycle in it releases 50 CO<sub>2</sub> molecules. How many NADH does the cycle load in that time?",
+   "why": {
+    "correct": "Each turn releases 2 CO<sub>2</sub>, so there were $\\frac{50}{2} = 25$ turns. Each turn loads 3 NADH: 25 × 3 = 75."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        50,
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Each turn releases two CO<sub>2</sub>. Halve the 50 to get the number of turns."
+     },
+     {
+      "value": 100,
+      "why": "The fourth pair of electrons in each turn goes to FADH<sub>2</sub>, not to NADH."
+     }
+    ]
+   }
   }
  ]
 }
