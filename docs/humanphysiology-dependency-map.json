@@ -5194,8 +5194,7 @@
    "id": "taste-bud",
    "term": "taste bud",
    "aliases": [
-    "taste receptor cell",
-    "taste cell"
+    "taste receptor cell"
    ],
    "taughtIn": "taste-smell",
    "dependsOn": [
@@ -5655,6 +5654,17 @@
    ]
   },
   {
+   "id": "troponin",
+   "term": "troponin",
+   "aliases": [
+    "tropomyosin"
+   ],
+   "taughtIn": "sliding-filament-crossbridge",
+   "dependsOn": [
+    "thin-filament"
+   ]
+  },
+  {
    "id": "sliding-filament-model",
    "term": "sliding filament model",
    "aliases": [
@@ -5845,15 +5855,6 @@
    "dependsOn": [
     "sarcoplasmic-reticulum",
     "dhp-receptor"
-   ]
-  },
-  {
-   "id": "troponin",
-   "term": "troponin",
-   "aliases": [],
-   "taughtIn": "excitation-contraction-coupling",
-   "dependsOn": [
-    "thin-filament"
    ]
   },
   {
@@ -6499,6 +6500,120 @@
    ]
   },
   {
+   "id": "cholinergic-adrenergic",
+   "term": "cholinergic",
+   "aliases": [
+    "adrenergic",
+    "cholinergic neuron",
+    "adrenergic neuron",
+    "adrenoceptor"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "acetylcholine-receptors",
+    "monoamine",
+    "autonomic-ganglion"
+   ]
+  },
+  {
+   "id": "alpha-receptor",
+   "term": "α1 receptor",
+   "aliases": [
+    "α receptor",
+    "α1",
+    "α2 receptor",
+    "α2",
+    "alpha receptor"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "cholinergic-adrenergic",
+    "phospholipase-c"
+   ]
+  },
+  {
+   "id": "beta-receptor",
+   "term": "β receptor",
+   "aliases": [
+    "β1 receptor",
+    "β2 receptor",
+    "β1",
+    "β2",
+    "β3",
+    "beta receptor"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "cholinergic-adrenergic",
+    "cyclic-amp"
+   ]
+  },
+  {
+   "id": "muscarinic-subtypes",
+   "term": "M2 receptor",
+   "aliases": [
+    "M3 receptor",
+    "M1 receptor"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "acetylcholine-receptors",
+    "g-protein"
+   ]
+  },
+  {
+   "id": "beta-blocker",
+   "term": "beta blocker",
+   "aliases": [
+    "β-blocker",
+    "β blocker",
+    "propranolol"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "beta-receptor",
+    "competitive-antagonist"
+   ]
+  },
+  {
+   "id": "atropine",
+   "term": "atropine",
+   "aliases": [
+    "muscarinic antagonist",
+    "muscarinic blocker"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "muscarinic-subtypes",
+    "receptor-antagonist"
+   ]
+  },
+  {
+   "id": "receptor-selectivity",
+   "term": "receptor selectivity",
+   "aliases": [
+    "selective drug",
+    "selectivity of a drug"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "affinity",
+    "receptor-antagonist"
+   ]
+  },
+  {
+   "id": "sympathomimetic",
+   "term": "sympathomimetic",
+   "aliases": [
+    "adrenergic agonist"
+   ],
+   "taughtIn": "autonomic-receptors",
+   "dependsOn": [
+    "cholinergic-adrenergic",
+    "agonist"
+   ]
+  },
+  {
    "id": "hematocrit",
    "term": "hematocrit",
    "aliases": [
@@ -7064,9 +7179,7 @@
   {
    "id": "costimulation",
    "term": "costimulation",
-   "aliases": [
-    "second signal"
-   ],
+   "aliases": [],
    "taughtIn": "t-cells-antigens",
    "dependsOn": [
     "antigen-presenting-cell"
