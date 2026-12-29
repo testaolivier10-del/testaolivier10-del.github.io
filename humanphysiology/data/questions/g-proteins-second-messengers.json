@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "g-proteins-second-messengers-s1": {
+   "kind": "quantitative",
+   "title": "Two signals and one strip of airway muscle",
+   "text": "A strip of airway muscle is given an invented inhaler drug, Salvane, the neurotransmitter acetylcholine, or an invented drug, Theolin, that blocks phosphodiesterase. Two messengers and the tension are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Messengers and tension, in percent of each scale (invented data for practice)",
+    "cols": [
+     "Added",
+     "cAMP",
+     "IP<sub>3</sub>",
+     "Tension"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "10",
+      "5",
+      "50"
+     ],
+     [
+      "Salvane",
+      "80",
+      "5",
+      "15"
+     ],
+     [
+      "Acetylcholine",
+      "10",
+      "60",
+      "95"
+     ],
+     [
+      "Theolin",
+      "25",
+      "5",
+      "36"
+     ],
+     [
+      "Theolin and Salvane",
+      "240",
+      "5",
+      "4"
+     ]
+    ]
+   }
+  },
+  "g-proteins-second-messengers-s2": {
+   "kind": "quantitative",
+   "title": "Turning the signal off",
+   "text": "A hormone that works through G<sub>s</sub> is washed away from two kinds of cell at time zero. The amount of cAMP that is left is followed. The two cells differ in one protein.",
+   "invented": true,
+   "table": {
+    "caption": "Turning the signal off (invented data for practice)",
+    "cols": [
+     "Time after washing (s)",
+     "cAMP in usual cells (%)",
+     "cAMP in changed cells (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100"
+     ],
+     [
+      "20",
+      "50",
+      "97"
+     ],
+     [
+      "40",
+      "25",
+      "94"
+     ],
+     [
+      "60",
+      "12.5",
+      "91"
+     ]
+    ]
+   }
+  },
+  "g-proteins-second-messengers-s3": {
+   "kind": "quantitative",
+   "title": "Calcium in numbers",
+   "text": "In a gland cell the free Ca<sup>2+</sup> in the cytosol is 100 nM at rest. A signal through G<sub>q</sub> raises it to 1000 nM. The fluid outside has 1.2 mM of free Ca<sup>2+</sup>. Proteins in the cytosol bind most Ca<sup>2+</sup> that enters: for each ion that stays free, 99 are bound.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium in numbers (invented data for practice)",
+    "cols": [
+     "Place",
+     "Free Ca<sup>2+</sup>"
+    ],
+    "rows": [
+     [
+      "Cytosol at rest",
+      "100 nM"
+     ],
+     [
+      "Cytosol during the signal",
+      "1000 nM"
+     ],
+     [
+      "Fluid outside the cell",
+      "1.2 mM"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-g-proteins-second-messengers-1",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which G protein does the receptor for Salvane most likely use?",
+   "stimulus": "g-proteins-second-messengers-s1",
+   "options": [
+    "G<sub>s</sub>",
+    "G<sub>i</sub>",
+    "G<sub>q</sub>",
+    "No G protein, since the drug acts inside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the messenger with the G protein: cAMP up means G<sub>s</sub>.",
+    "options": [
+     "Right: cAMP rises eightfold and IP<sub>3</sub> stays put.",
+     "This one lowers cAMP or keeps it from rising.",
+     "This one raises IP<sub>3</sub>, which did not change.",
+     "The table gives no sign of that, and a rise in cAMP is the mark of a G protein pathway."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-2",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does acetylcholine most likely raise the tension here?",
+   "stimulus": "g-proteins-second-messengers-s1",
+   "options": [
+    "Through G<sub>s</sub> and more cAMP",
+    "Through G<sub>i</sub> and less cAMP",
+    "Through G<sub>q</sub>, IP<sub>3</sub> and a release of Ca<sup>2+</sup>",
+    "Through phosphodiesterase and less IP<sub>3</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "G<sub>q</sub> turns on phospholipase C, which makes IP<sub>3</sub>.",
+    "options": [
+     "cAMP did not change.",
+     "cAMP did not change.",
+     "Right: IP<sub>3</sub> rises twelvefold, and Ca<sup>2+</sup> from stores makes the muscle contract.",
+     "Phosphodiesterase breaks down cAMP, and IP<sub>3</sub> went up."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-3",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Theolin does little by itself but has a large effect with Salvane. What is the best explanation?",
+   "stimulus": "g-proteins-second-messengers-s1",
+   "options": [
+    "Theolin turns on the same receptor as Salvane does",
+    "Theolin slows the loss of cAMP, which matters most when much is made",
+    "Theolin makes cAMP itself, and Salvane then carries it into the cell",
+    "Theolin takes away the IP<sub>3</sub> that would otherwise oppose Salvane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The level of a messenger depends on making and breaking. Speed up one and slow the other, and the effects multiply.",
+    "options": [
+     "Theolin alone would then raise cAMP much more than it does.",
+     "Right: with little made there is little to save.",
+     "Theolin blocks an enzyme that breaks cAMP down. It makes none.",
+     "The IP<sub>3</sub> level is 5 in each of these rows."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-4",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does cAMP rise when Salvane is added on top of Theolin, compared with Theolin alone?",
+   "stimulus": "g-proteins-second-messengers-s1",
+   "why": {
+    "correct": "240 ÷ 25 = 9.6 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That compares it with nothing added: 240 ÷ 10."
+     },
+     {
+      "value": 215,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-5",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the usual cells, what percent of the cAMP is left after 100 seconds?",
+   "stimulus": "g-proteins-second-messengers-s2",
+   "why": {
+    "correct": "The half-life is 20 s, so 100 s is five half-lives: 100 → 50 → 25 → 12.5 → 6.25 → 3.1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      100,
+      100,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Half of what is left goes every 20 s, so a little remains."
+     },
+     {
+      "value": 6.25,
+      "why": "That is the value at 80 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-6",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 60 seconds, how many times more cAMP is left in the changed cells than in the usual cells?",
+   "stimulus": "g-proteins-second-messengers-s2",
+   "why": {
+    "correct": "91 ÷ 12.5 = 7.3 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      91,
+      12.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 78.5,
+      "why": "That is the difference between the two. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-7",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change best explains the second cell type?",
+   "stimulus": "g-proteins-second-messengers-s2",
+   "options": [
+    "Its receptor binds the hormone much more weakly",
+    "Its adenylyl cyclase has lost its active site",
+    "Its phosphodiesterase works faster than usual",
+    "Its G<sub>s</sub> can no longer split GTP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A G protein turns itself off by splitting GTP. Lose that step and the signal runs on.",
+    "options": [
+     "A weak receptor would shorten the signal.",
+     "Then little cAMP would be made in the first place.",
+     "cAMP would then fall faster.",
+     "Right: the switch is stuck on, so cAMP is made with the hormone gone."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-8",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cholera toxin locks G<sub>s</sub> on in the cells that line the gut. cAMP opens channels that let Cl<sup>−</sup> out into the gut. What follows?",
+   "stimulus": "g-proteins-second-messengers-s2",
+   "options": [
+    "Cl<sup>−</sup> enters the blood, and water is absorbed faster",
+    "Salt collects in the gut, and water follows by osmosis",
+    "Cl<sup>−</sup> builds up in the cells until they burst",
+    "The cells run out of ATP, and transport of salt stops"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A switch stuck on, a channel stuck open, and water follows solute.",
+    "options": [
+     "The channels open toward the gut contents.",
+     "Right: Na<sup>+</sup> follows Cl<sup>−</sup>, water follows both, and the result is severe diarrhea.",
+     "The open channels let it out.",
+     "Transport goes on at a high rate. That is the problem."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-9",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is free Ca<sup>2+</sup> outside than in the resting cytosol?",
+   "stimulus": "g-proteins-second-messengers-s3",
+   "why": {
+    "correct": "1.2 mM is 1,200,000 nM. 1,200,000 ÷ 100 = 12,000 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1200000.0,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 150,
+    "mistakes": [
+     {
+      "value": 0.012,
+      "why": "Put the two in the same unit first. 1.2 mM is 1,200,000 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-10",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much Ca<sup>2+</sup> has to enter the cytosol in all to raise the free level from 100 to 1000 nM? Answer in μM.",
+   "stimulus": "g-proteins-second-messengers-s3",
+   "why": {
+    "correct": "Free Ca<sup>2+</sup> rises by 900 nM. Only 1 in 100 stays free, so 900 × 100 = 90,000 nM = 90 μM must enter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1000,
+          100
+         ]
+        },
+        100
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the free part. For each free ion, 99 more are bound."
+     },
+     {
+      "value": 100,
+      "why": "Count only the rise, from 100 to 1000 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-11",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cytosol holds 15 μM of calmodulin, and each molecule takes up 4 Ca<sup>2+</sup>. How much Ca<sup>2+</sup> would fill all of it, in μM?",
+   "stimulus": "g-proteins-second-messengers-s3",
+   "why": {
+    "correct": "15 × 4 = 60 μM. That is far more than the free level ever reaches, and one reason why so much of the Ca<sup>2+</sup> that enters ends up bound."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 3.75,
+      "why": "Each calmodulin takes four ions, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-12",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the very low resting level make Ca<sup>2+</sup> a good messenger?",
+   "stimulus": "g-proteins-second-messengers-s3",
+   "options": [
+    "It lets Ca<sup>2+</sup> pass through lipid without a channel",
+    "It keeps the pumps from using any ATP between signals",
+    "A small amount entering makes a large relative change",
+    "It means Ca<sup>2+</sup> has no effect outside the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare Na<sup>+</sup>: at 12 mM inside, the same number of ions would hardly be noticed.",
+    "options": [
+     "An ion does not cross lipid well at any level.",
+     "Pumps use ATP all the time to keep the level low.",
+     "Right: the level can rise tenfold in a moment.",
+     "Its effects outside have no bearing on this."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-13",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What turns a G protein on?",
+   "options": [
+    "It swaps GDP for GTP when the receptor is active",
+    "It gains a phosphate from protein kinase A",
+    "It splits GTP into GDP and phosphate",
+    "It binds the hormone on the outer side of the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "GTP on, GDP off.",
+    "options": [
+     "Right: GTP bound means on.",
+     "That describes the targets of the kinase, further along.",
+     "That is how it turns itself off.",
+     "The receptor binds the hormone. The G protein sits on the inner side."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-14",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One active receptor turns on 12 G proteins, and each keeps one adenylyl cyclase on. Each enzyme makes 500 cAMP. Four cAMP set free 2 active kinase units, and each unit adds phosphate to 40 proteins. How many proteins are changed for one bound hormone?",
+   "why": {
+    "correct": "12 × 500 = 6000 cAMP. 6000 × 2/4 = 3000 kinase units. 3000 × 40 = 120,000 proteins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      500,
+      "2/4",
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "proteins",
+    "askUnit": false,
+    "tol": 1000,
+    "mistakes": [
+     {
+      "value": 240000,
+      "why": "Four cAMP free two units, so there are half as many units as cAMP."
+     },
+     {
+      "value": 60000,
+      "why": "Four cAMP free two units, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-15",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these follow when G<sub>q</sub> is turned on? Select all that apply.",
+   "options": [
+    "Phospholipase C cuts a membrane lipid",
+    "Adenylyl cyclase makes more cAMP",
+    "Protein kinase A is set free",
+    "Ca<sup>2+</sup> leaves the stores of the endoplasmic reticulum"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "One lipid, two messengers: one goes to the store and one stays in the membrane.",
+    "options": [
+     "Right: this makes IP<sub>3</sub> and diacylglycerol.",
+     "That follows from G<sub>s</sub>.",
+     "That follows from a rise in cAMP.",
+     "Right: IP<sub>3</sub> opens a channel in the store."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-16",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that cannot enter cells turns on a G<sub>s</sub> receptor. Which other treatment should give much the same response? Select all that apply.",
+   "options": [
+    "A drug that blocks adenylyl cyclase",
+    "A form of cAMP that crosses the membrane",
+    "Pure protein kinase A added to the fluid outside",
+    "A form of IP<sub>3</sub> that crosses the membrane"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Any treatment that acts further along the same chain gives the same result.",
+    "options": [
+     "That would stop the response.",
+     "Right: it takes up the message after the receptor.",
+     "A protein that large does not enter the cell.",
+     "That belongs to the other pathway."
+    ]
+   }
+  },
+  {
+   "id": "hph-g-proteins-second-messengers-17",
+   "unit": "cell-signaling",
+   "topic": "g-proteins-second-messengers",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for a hormone that lowers cAMP.",
+   "why": {
+    "correct": "i for inhibits, s for stimulates."
+   },
+   "specific": {
+    "frame": "The hormone turns on a receptor that works with ___. This turns ___ down. With less cAMP, protein kinase A is ___ active.",
+    "slots": {
+     "a": {
+      "label": "G protein",
+      "options": [
+       "G<sub>i</sub>",
+       "G<sub>s</sub>",
+       "G<sub>q</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one raises cAMP.",
+       "2": "This one works through IP<sub>3</sub> and Ca<sup>2+</sup>."
+      }
+     },
+     "b": {
+      "label": "Enzyme",
+      "options": [
+       "adenylyl cyclase",
+       "phospholipase C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This enzyme makes IP3 and diacylglycerol, not cAMP."
+      }
+     },
+     "c": {
+      "label": "Kinase",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "cAMP turns this kinase on, so less cAMP means less activity."
+      }
+     }
+    },
+    "model": "The hormone turns on a receptor that works with Gi. This turns adenylyl cyclase down. With less cAMP, protein kinase A is less active."
+   }
+  }
+ ]
+}

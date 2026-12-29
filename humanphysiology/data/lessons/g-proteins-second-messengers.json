@@ -1,0 +1,72 @@
+{
+ "topic": "g-proteins-second-messengers",
+ "hook": "About a third of all approved medicines act on one family of receptors. The hormone never enters the cell. It touches the outside, and a tiny switch on the inside flips. Within seconds there may be a hundred thousand changed proteins.",
+ "prereq": [
+  {
+   "q": "What does an agonist do?",
+   "options": [
+    "Binds a receptor and turns it on",
+    "Binds a receptor and blocks it",
+    "Carries a signal into the cell"
+   ],
+   "correct": 0,
+   "why": "This topic follows what happens next.",
+   "review": "receptors-dose-response"
+  },
+  {
+   "q": "Where is free Ca<sup>2+</sup> lowest?",
+   "options": [
+    "In the cytosol",
+    "In the fluid outside cells",
+    "They are equal"
+   ],
+   "correct": 0,
+   "why": "Calcium pumps keep it about 10,000 times lower in the cytosol than outside.",
+   "review": "active-transport"
+  }
+ ],
+ "figure": {
+  "figure": "g-proteins-second-messengers-camp",
+  "caption": "Follow the numbers from the signal to the response."
+ },
+ "chain": [
+  {
+   "cause": "A signal turns the receptor on",
+   "effect": "a G protein swaps GDP for GTP"
+  },
+  {
+   "cause": "The G protein turns an enzyme on or down",
+   "effect": "the level of a second messenger changes"
+  },
+  {
+   "cause": "The messenger spreads through the cell",
+   "effect": "a kinase is turned on or Ca<sup>2+</sup> is released"
+  },
+  {
+   "cause": "GTP is split and the messenger is broken down",
+   "effect": "the signal ends"
+  }
+ ],
+ "ideas": [
+  "<b>G<sub>s</sub>:</b> adenylyl cyclase up, cAMP up, protein kinase A on.",
+  "<b>G<sub>i</sub>:</b> adenylyl cyclase down, cAMP down.",
+  "<b>G<sub>q</sub>:</b> phospholipase C on, IP<sub>3</sub> and DAG up, Ca<sup>2+</sup> up, protein kinase C on.",
+  "Each step can turn on many copies of the next. This is amplification.",
+  "To end it: the G protein splits GTP, phosphodiesterase breaks cAMP down, pumps clear Ca<sup>2+</sup> and phosphatases remove phosphate."
+ ],
+ "misconception": {
+  "wrong": "cAMP has one meaning in every cell, such as \"contract\" or \"release\".",
+  "right": "cAMP turns on the same kinase, but each cell has its own target proteins. It strengthens the heartbeat and relaxes airway muscle."
+ },
+ "check": [
+  "hph-g-proteins-second-messengers-1",
+  "hph-g-proteins-second-messengers-2",
+  "hph-g-proteins-second-messengers-3",
+  "hph-g-proteins-second-messengers-5",
+  "hph-g-proteins-second-messengers-7",
+  "hph-g-proteins-second-messengers-8",
+  "hph-g-proteins-second-messengers-13",
+  "hph-g-proteins-second-messengers-15"
+ ],
+ "summary": "Many receptors work through G proteins, switches that are on with GTP. G<sub>s</sub> raises cAMP, G<sub>i</sub> lowers it, and G<sub>q</sub> makes IP<sub>3</sub> and DAG and raises Ca<sup>2+</sup>. These messengers turn on kinases, and the cell's own proteins decide the response. Each step amplifies the signal, and each step has an off switch."
+}
