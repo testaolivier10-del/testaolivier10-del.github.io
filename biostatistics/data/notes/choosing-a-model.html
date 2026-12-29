@@ -24,7 +24,7 @@
 
 <h2>Overfitting: learning the noise</h2>
 <p>Add enough parameters, and a model can fit any data set perfectly. The figure shows eight roots. A curve with eight parameters hits each point. It has also learned the accidents of these eight plants.</p>
-<figure id="fig-overfit" data-fig="choosing-model-overfit"><figcaption>On new plants, the smooth curve misses by about 0.5 cm and the wiggly one by about 1.6 cm. One week later, at week 9, the wiggly curve predicts a depth of −92 cm.</figcaption></figure>
+<figure id="fig-overfit" data-fig="choosing-model-overfit"><figcaption>On new plants, the smooth curve misses by about 0.4 cm and the wiggly one by about 1.6 cm. One week later, at week 9, the wiggly curve predicts a depth of −92 cm.</figcaption></figure>
 <p>This is <b>overfitting</b>. The error on the data used for fitting falls with each parameter. The error on new data falls at first and then rises. The cure is to test the model on data that it has not seen. In <b>cross-validation</b> you split the data into, say, 10 parts. Fit the model to nine parts, predict the tenth, and repeat until each part has been left out once. Then average the errors.</p>
 
 <h2>A price for each parameter</h2>

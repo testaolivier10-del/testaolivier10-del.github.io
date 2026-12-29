@@ -3,7 +3,7 @@
   "logistic-regression-idea-s1": {
    "kind": "quantitative",
    "title": "Quiet fish for a quick tag",
-   "text": "Before trout get a tag, they swim in a bath with a sleep drug. A hatchery tries five strengths and notes how many fish lie still after three minutes. The fitted logistic regression is log odds of lying still = −3.585 + 0.0796 × dose, with the dose in milligrams per liter.",
+   "text": "Before trout get a tag, each fish swims alone in a bath with a sleep drug. A hatchery tries five strengths and notes how many fish lie still after three minutes. The fitted logistic regression is log odds of lying still = −3.585 + 0.0796 × dose, with the dose in milligrams per liter.",
    "invented": true,
    "table": {
     "caption": "Trout after three minutes in the bath, n = 199 (invented data for practice)",
@@ -366,7 +366,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "By the model, one more day in bed adds 0.011 to the probability after day 10 and 0.038 after day 20. Why are they different?",
+   "q": "By the model, one more day in bed adds 0.012 to the probability after day 10 and 0.035 after day 19. Why are they different?",
    "stimulus": "logistic-regression-idea-s2",
    "options": [
     "The curve is steeper where the probability is nearer to 0.5",
@@ -378,7 +378,7 @@
    "why": {
     "correct": "Equal steps in the log odds are unequal steps in the probability.",
     "options": [
-     "Right: 0.066 at day 10 is on the flat foot of the curve, and 0.29 at day 20 is on the slope.",
+     "Right: 0.066 at day 10 is on the flat foot of the curve, and 0.26 at day 19 is on the slope.",
      "The coefficient is one number, 0.176.",
      "One equation is used for all patients.",
      "Rounding changes the third digit, not the pattern."

@@ -1,4 +1,4 @@
-<p>A biologist measures 8 geckos on an island and 8 on the mainland (invented data). The island jaws are longer: 15.61 mm against 12.48 mm, a gap of 3.14 mm. But the island geckos are also bigger, 66 mm long against 58 mm. A big gecko has a big jaw anywhere. To compare fairly, compare geckos of equal length.</p>
+<p>A biologist measures 8 geckos on an island and 8 on the mainland (invented data). The island jaws are longer: 15.61 mm against 12.48 mm, a gap of 3.14 mm before rounding. But the island geckos are also bigger, 66 mm long against 58 mm. A big gecko has a big jaw anywhere. To compare fairly, compare geckos of equal length.</p>
 
 <h2>Turning a category into a number</h2>
 <p>A regression needs numbers, and "island" is not a number. An <b>indicator variable</b>, also called a dummy variable, solves this. It is 1 for units in the category and 0 for the others. The category without an indicator is the <b>reference level</b>.</p>
@@ -23,7 +23,7 @@
 <div class="worked">
 <p><b>Worked problem: adjusted means.</b> Compare the jaws at the mean length of all 16 geckos, 62 mm. The coefficient of island has a standard error of 0.248.</p>
 <p><b>1. Mainland.</b> $0.91 + 0.199 \times 62 = 13.25$ mm.</p>
-<p><b>2. Island.</b> $13.25 + 1.54 = 14.79$ mm. These two are the <b>adjusted means</b>.</p>
+<p><b>2. Island.</b> $13.25 + 1.54 = 14.79$ mm. These two are the <b>adjusted means</b>. Some programs call them least squares means or marginal means.</p>
 <p><b>3. Where did the rest go?</b> The island geckos are 8 mm longer, and $0.199 \times 8 = 1.59$. So $3.14 = 1.54 + 1.59$, apart from rounding: one part is special to the island, the other is body size.</p>
 <p><b>4. Test.</b> $t = \frac{1.54}{0.248} = 6.2$ with $16 - 2 - 1 = 13$ degrees of freedom, p below 0.001.</p>
 <p><b>5. Conclusion.</b> For the same body length, island geckos have jaws about 1.5 mm longer. The study does not say why. Food, ancestry and age could all differ.</p>
