@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "drift-gene-flow-s1": {
+   "kind": "quantitative",
+   "title": "Fifty bottles of flies",
+   "text": "Fruit flies with two alleles of a marker gene at 0.50 each were used to start many small cultures. Half the cultures held 8 flies and half held 200. After 12 generations the allele was counted in each. (Invented data of the kind such experiments give.)",
+   "invented": true,
+   "table": {
+    "caption": "Fifty cultures from one starting point (invented data for practice)",
+    "cols": [
+     "Result after 12 generations",
+     "Cultures of 8 flies",
+     "Cultures of 200 flies"
+    ],
+    "rows": [
+     [
+      "Allele lost (frequency 0)",
+      "9 of 25",
+      "0 of 25"
+     ],
+     [
+      "Allele fixed (frequency 1)",
+      "7 of 25",
+      "0 of 25"
+     ],
+     [
+      "Still between 0.2 and 0.8",
+      "4 of 25",
+      "23 of 25"
+     ],
+     [
+      "Mean frequency across cultures",
+      "0.49",
+      "0.50"
+     ]
+    ]
+   }
+  },
+  "drift-gene-flow-s2": {
+   "kind": "quantitative",
+   "title": "A flock that nearly disappeared",
+   "text": "An island bird was reduced to a handful of individuals by hunting and then protected. The table compares the island flock with a large mainland population of the same species at 14 genes. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "Two populations of one species (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Island flock",
+     "Mainland"
+    ],
+    "rows": [
+     [
+      "Smallest number of adults recorded",
+      "12",
+      "more than 40,000"
+     ],
+     [
+      "Adults today",
+      "600",
+      "more than 40,000"
+     ],
+     [
+      "Genes with more than one allele",
+      "4 of 14",
+      "13 of 14"
+     ],
+     [
+      "Share of individuals heterozygous, averaged over genes",
+      "0.07",
+      "0.31"
+     ],
+     [
+      "Eggs that hatch",
+      "61%",
+      "89%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-drift-gene-flow-1",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which process is the only source of new alleles?",
+   "options": [
+    "Genetic drift",
+    "Gene flow",
+    "Mutation",
+    "Natural selection"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Everything else works on the variation mutation supplies.",
+    "options": [
+     "Drift changes how common existing alleles are.",
+     "It moves alleles that already exist from one population to another.",
+     "Right: a change in DNA makes a sequence that was not there before.",
+     "It sorts the variation that is there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-2",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the small cultures did the allele reach 0 or 1?",
+   "stimulus": "drift-gene-flow-s1",
+   "why": {
+    "correct": "$\\frac{9 + 7}{25} \\times 100 = 64\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        25
+       ]
+      },
+      "why": "That counts only the losses. Add the cultures where it reached 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-3",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mean across the small cultures is still about 0.50. What does that tell you about drift?",
+   "stimulus": "drift-gene-flow-s1",
+   "options": [
+    "Drift pushes frequencies toward 0.5",
+    "Drift has no direction, and scatters cultures",
+    "Drift acts on rare alleles alone",
+    "Drift did not happen in these cultures"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selection has a direction. Drift does not, which is why it is read across many populations, not one.",
+    "options": [
+     "It pushed most cultures to 0 or 1.",
+     "Right: losses and fixations are about equally common, so the average hardly moves.",
+     "It acts on common ones too.",
+     "Most of them reached 0 or 1, which is drift."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-4",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the large cultures change so little?",
+   "stimulus": "drift-gene-flow-s1",
+   "options": [
+    "Their flies had fewer mutations",
+    "Selection was stronger in them",
+    "Their alleles were different from the small cultures",
+    "With more parents, chance differences average out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the same reason that a poll of 2,000 people is steadier than a poll of 20.",
+    "options": [
+     "Mutation is far too slow to matter over 12 generations.",
+     "Nothing in the setup selects on this gene.",
+     "They started identical, at 0.50.",
+     "Right: sampling 400 gene copies gives a far steadier result than sampling 16."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-5",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect if the experiment ran for 50 more generations?",
+   "stimulus": "drift-gene-flow-s1",
+   "options": [
+    "Almost every small culture would reach 0 or 1",
+    "The small cultures would return toward 0.5",
+    "The large cultures would stay unchanged forever",
+    "New alleles would appear and take over"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drift destroys variation inside a population and makes separate populations differ from each other.",
+    "options": [
+     "Right: drift keeps going until an allele is lost or fixed, and variation within each culture is gone.",
+     "Nothing pulls them back.",
+     "They drift too, just slowly.",
+     "New alleles appear rarely, and most are lost at once."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-6",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which process best explains the island flock’s low variation?",
+   "stimulus": "drift-gene-flow-s2",
+   "options": [
+    "Gene flow from the mainland",
+    "Selection favoring one allele at each gene",
+    "A bottleneck: alleles lost by chance",
+    "A high mutation rate on the island"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The flock grew back to 600, but the alleles that were lost did not come back.",
+    "options": [
+     "Gene flow would add variation, not remove it.",
+     "Selection acts gene by gene, and this affects all of them at once.",
+     "Right: with 12 adults, most alleles that were rare were simply not carried by any of them.",
+     "Mutation adds alleles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-7",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is the mainland heterozygosity than the island’s?",
+   "stimulus": "drift-gene-flow-s2",
+   "why": {
+    "correct": "$\\frac{0.31}{0.07} = 4.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.31,
+      0.07
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.24,
+      "why": "That is the difference. The question asks by what factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-8",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Numbers are back to 600. Why is the variation still low?",
+   "stimulus": "drift-gene-flow-s2",
+   "options": [
+    "Variation returns as soon as the population grows",
+    "Only mutation restores them, and it is slow",
+    "Drift adds alleles back in a large population",
+    "Selection will recreate the old alleles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why conservation biologists watch numbers long before a species is nearly gone.",
+    "options": [
+     "Growth copies the alleles that are left.",
+     "Right: a new allele appears at a gene once in many thousands of individuals per generation.",
+     "Drift never adds alleles.",
+     "Selection cannot create an allele that is not there."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-9",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Managers bring in 8 birds from the mainland, and they breed. Hatching rises over the next ten years. Name the process and one risk.",
+   "stimulus": "drift-gene-flow-s2",
+   "options": [
+    "Gene flow; their alleles may not suit the island",
+    "Genetic drift; the flock may shrink again",
+    "Mutation; the new birds may mutate faster",
+    "Selection; the newcomers will be chosen by the island"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adding a few individuals to a small, inbred population is used in conservation, and it is not free of risk.",
+    "options": [
+     "Right: it usually adds variation, and it can also break up a local fit.",
+     "Bringing birds in is not drift.",
+     "Mutation rates are not changed by moving animals.",
+     "Selection acts afterward on whatever arrives."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-10",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A storm blows twelve lizards from a mainland onto an empty island. Their descendants differ in allele frequencies from the mainland population. What is this called?",
+   "options": [
+    "A bottleneck effect",
+    "A founder effect",
+    "Gene flow",
+    "Directional selection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both the bottleneck and the founder effect are drift acting on a very small number of individuals.",
+    "options": [
+     "A bottleneck is a crash in an existing population.",
+     "Right: a few individuals start a new population with a chance sample of the alleles.",
+     "Gene flow needs breeding between two populations, and here there is no return.",
+     "Nothing yet says that any allele helps on the island."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-11",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A population has 40 breeding males and 10 breeding females. Its effective size is $\\frac{4 \\times 40 \\times 10}{40 + 10}$. What is it?",
+   "why": {
+    "correct": "$\\frac{4 \\times 40 \\times 10}{50} = 32$, well below the head count of 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effectiveN",
+     "args": [
+      40,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the head count. The unequal sex ratio lowers the effective size."
+     },
+     {
+      "value": 25,
+      "why": "That is the average of 40 and 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-12",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heterozygosity falls by a factor $1 - \\frac{1}{2N}$ each generation. Write the setup for the share of heterozygosity left after 20 generations in a population of 25. Then give the number.",
+   "why": {
+    "correct": "$\\left(1 - \\frac{1}{50}\\right)^{20} = 0.98^{20} = 0.67$, so a third of the variation is gone."
+   },
+   "setup": {
+    "answer": "(1 - 1 / (2 * 25))^20",
+    "mistakes": [
+     {
+      "expr": "1 - 20 / (2 * 25)",
+      "why": "The loss compounds, so raise the factor to the power 20."
+     },
+     {
+      "expr": "(1 - 1 / 25)^20",
+      "why": "The denominator is $2N$, because each individual carries two copies."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "driftHet",
+      "args": [
+       1,
+       25,
+       20
+      ]
+     },
+     "prob": true,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-13",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two populations of a plant are separated by a road, and pollen rarely crosses. What happens to the two gene pools over time?",
+   "options": [
+    "They become identical",
+    "They stay as they are",
+    "They gain new alleles faster",
+    "They drift apart, and selection may push them further"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gene flow is the process that keeps populations from going their own way.",
+    "options": [
+     "Gene flow is what makes populations alike, and here it has nearly stopped.",
+     "Drift and selection keep acting in each.",
+     "Mutation rates do not depend on the road.",
+     "Right: without gene flow, each population changes on its own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-14",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about the four processes.",
+   "why": {
+    "correct": "Four processes change a gene pool, and they do different jobs."
+   },
+   "specific": {
+    "frame": "Only ___ makes new alleles. ___ changes frequencies by chance. ___ makes two populations more alike. ___ is the only one that regularly makes organisms fit their surroundings.",
+    "slots": {
+     "a": {
+      "label": "New alleles",
+      "options": [
+       "mutation",
+       "drift"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Drift shuffles alleles that are already there."
+      }
+     },
+     "b": {
+      "label": "Chance",
+      "options": [
+       "genetic drift",
+       "gene flow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gene flow is movement between populations."
+      }
+     },
+     "c": {
+      "label": "More alike",
+      "options": [
+       "gene flow",
+       "drift"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Drift makes separate populations differ."
+      }
+     },
+     "d": {
+      "label": "Fit",
+      "options": [
+       "natural selection",
+       "mutation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mutation happens without regard to what would help."
+      }
+     }
+    },
+    "model": "Only mutation makes new alleles. Genetic drift changes frequencies by chance. Gene flow makes two populations more alike. Natural selection is the only one that regularly makes organisms fit their surroundings."
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-15",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A rare allele is found at 12% in one small valley population and at 0.3% everywhere else. Which explanations fit without assuming that the allele is useful? Select all that apply.",
+   "options": [
+    "The valley was founded by a few individuals, one of whom carried it",
+    "The allele mutates more often in the valley",
+    "The valley population is small, so drift has moved the frequency",
+    "People in the valley avoid marrying carriers"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Before claiming selection, ask whether chance and history explain the pattern.",
+    "options": [
+     "Right: a founder effect can raise a rare allele at a stroke.",
+     "Not a good fit: mutation at one gene is far too rare to build up 12%.",
+     "Right: drift moves frequencies a long way in small populations.",
+     "Not right: that would lower the frequency, not raise it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-drift-gene-flow-16",
+   "unit": "evolution-populations",
+   "topic": "drift-gene-flow",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about mutation are right? Select all that apply.",
+   "options": [
+    "Mutations arise because a population needs them",
+    "Most mutations in coding DNA are harmful or have no effect",
+    "Mutation alone changes allele frequencies very slowly",
+    "A mutation in a body cell is passed to the offspring"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Mutation supplies the raw material. The other three processes do most of the moving.",
+    "options": [
+     "Not right: they arise without regard to what would be useful.",
+     "Right: useful ones are a small minority.",
+     "Right: rates are about one in a hundred thousand to one in a million per gene per generation.",
+     "Not right: only changes in the cells that make gametes are inherited."
+    ]
+   }
+  }
+ ]
+}

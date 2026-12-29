@@ -1,0 +1,71 @@
+{
+ "topic": "drift-gene-flow",
+ "hook": "Fifty bottles of fruit flies, all started with the same two alleles at equal frequency. Nothing in the bottles favors either allele. Twelve generations later the large bottles have barely moved, and most of the small ones have lost one allele entirely. Nobody selected anything.",
+ "prereq": [
+  {
+   "q": "What is an allele frequency?",
+   "options": [
+    "The share of all copies of a gene that are one allele",
+    "The number of individuals with a trait",
+    "The chance that a gene mutates"
+   ],
+   "correct": 0,
+   "why": "From Gene pools and the Hardy-Weinberg equation.",
+   "review": "hardy-weinberg-gene-pools"
+  },
+  {
+   "q": "Which condition of Hardy-Weinberg equilibrium is about population size?",
+   "options": [
+    "The population must be large",
+    "Mating must be random",
+    "There must be no mutation"
+   ],
+   "correct": 0,
+   "why": "In a small population, chance alone shifts the frequencies.",
+   "review": "hardy-weinberg-gene-pools"
+  }
+ ],
+ "figure": {
+  "figure": "drift-gene-flow-lines",
+  "caption": "Each line is one population. Only the number of parents differs."
+ },
+ "chain": [
+  {
+   "cause": "A small number of parents pass on a sample of their alleles",
+   "effect": "the sample differs from the parents by chance"
+  },
+  {
+   "cause": "The difference carries over to the next sample",
+   "effect": "frequencies wander further with every generation"
+  },
+  {
+   "cause": "An allele that reaches 0 or 1 stays there",
+   "effect": "variation inside the population is gone"
+  },
+  {
+   "cause": "Individuals move between populations and breed",
+   "effect": "alleles are carried across, and the two pools become more alike"
+  }
+ ],
+ "ideas": [
+  "Drift is chance, and it is strongest in small populations. It has no direction.",
+  "A bottleneck and a founder effect are drift acting on very few individuals.",
+  "Gene flow makes populations more alike. Cutting it off lets them go their own way.",
+  "Mutation is the only source of new alleles, and it works slowly on its own."
+ ],
+ "misconception": {
+  "wrong": "Genetic drift is a weaker form of natural selection.",
+  "right": "They are different processes. Selection is caused by differences in surviving offspring that follow from the alleles. Drift is sampling, and it can lose a helpful allele."
+ },
+ "check": [
+  "gbi-drift-gene-flow-1",
+  "gbi-drift-gene-flow-2",
+  "gbi-drift-gene-flow-3",
+  "gbi-drift-gene-flow-5",
+  "gbi-drift-gene-flow-6",
+  "gbi-drift-gene-flow-9",
+  "gbi-drift-gene-flow-11",
+  "gbi-drift-gene-flow-15"
+ ],
+ "summary": "Allele frequencies change for four reasons. Mutation makes new alleles, slowly. Genetic drift changes frequencies by chance, hard in small populations, and bottlenecks and founder events are its most extreme forms. Gene flow carries alleles between populations and makes them more alike. Natural selection is the one that fits organisms to their surroundings."
+}

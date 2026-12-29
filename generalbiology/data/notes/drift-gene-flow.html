@@ -1,0 +1,50 @@
+<p>Take fifty bottles of fruit flies. Start every one with the same two alleles at equal frequency. Put eight flies in half the bottles and two hundred in the rest, and feed them all the same. Nothing in any bottle favors either allele. Twelve generations later the large bottles are still near the start, and in most of the small ones one allele is gone. That is <b>genetic drift</b>: change by chance alone.</p>
+
+<h2>Why small numbers wander</h2>
+<p>Which gametes make the next generation is a sample. If two parents produce four offspring, the alleles in those four need not match the parents’ frequencies, in the same way that four coin tosses need not give two heads. In a population of 8, the sample is 16 gene copies and the wobble is large. In a population of 200, it is 400 copies and the wobble is small.</p>
+<figure id="fig-lines" data-fig="drift-gene-flow-lines"><figcaption>Six populations in each panel, all starting at 0.5 and under no selection.</figcaption></figure>
+<p>Two things follow. Within a population, drift destroys variation: sooner or later an allele is lost (frequency 0) or fixed (frequency 1). Between populations, drift creates differences, because each one wanders its own way.</p>
+<div class="worked">
+<p><b>Worked problem: how fast is variation lost?</b> The share of heterozygosity that survives one generation is $1 - \frac{1}{2N}$. How much is left after 30 generations in a population of 20, and in one of 500?</p>
+<p><b>1. Population of 20.</b> $1 - \frac{1}{40} = 0.975$, and $0.975^{30} = 0.47$. Less than half is left.</p>
+<p><b>2. Population of 500.</b> $1 - \frac{1}{1000} = 0.999$, and $0.999^{30} = 0.97$. Almost nothing is lost.</p>
+<p><b>3. Read it.</b> The same number of generations costs the small population twenty times as much variation.</p>
+</div>
+<p>The <i>N</i> in that formula is the <b>effective population size</b>, not the head count. If few individuals breed, or if the sexes are unequal, the population drifts as fast as a smaller ideal one would. With <i>m</i> breeding males and <i>f</i> breeding females, $N_e = \frac{4mf}{m+f}$. Ten males and ten females give 20. Two males and fifty females give about 7.7.</p>
+
+<h2>Bottlenecks and founders</h2>
+<p>A <b>bottleneck effect</b> happens when a population is cut to a few individuals by hunting, disease, a storm or a lost habitat. The survivors carry a chance sample of the alleles, and rare ones are usually missing. Numbers can recover. The alleles do not, because only mutation can bring new ones, and that takes a very long time.</p>
+<p>A <b>founder effect</b> happens when a few individuals start a new population: the first finches on an island, a few plants on a new lava field, a small group of people settling a valley. The new population’s frequencies are a sample of the old one’s, and an allele that was rare can end up common.</p>
+<figure id="fig-bn" data-fig="drift-gene-flow-bottleneck-founder"><figcaption>Each color stands for one allele. Both routes end with a narrower gene pool.</figcaption></figure>
+<p>Both matter in conservation. A population with little variation has fewer options when conditions change, and close relatives breeding together raise the chance that two copies of a harmful recessive allele meet.</p>
+
+<h2>Gene flow</h2>
+<p><b>Gene flow</b> is the movement of alleles between populations: animals that disperse and breed, pollen carried by wind or bees, seeds in mud on a bird’s foot. Gene flow has one main effect: it makes populations more alike. It can also bring in an allele that is useful, or one that is not suited to the local conditions.</p>
+<p>Because of this, biologists ask how much flow there is before treating two groups as separate. Even a few migrants per generation are enough to keep two populations from drifting apart. In conservation, managers sometimes move a few individuals into a small, inbred population on purpose, to raise its variation.</p>
+<div class="worked">
+<p><b>Worked problem: how much do migrants shift a gene pool?</b> A valley population has an allele at <i>p</i> = 0.90. Each generation, 5% of its breeding adults are newcomers from a lowland population where <i>p</i> = 0.20. What is <i>p</i> in the valley after one generation of this?</p>
+<p><b>1. Split the pool.</b> 95% of the gene copies are local, 5% are from the newcomers.</p>
+<p><b>2. Weighted average.</b> $0.95 \times 0.90 + 0.05 \times 0.20 = 0.855 + 0.010 = 0.865$.</p>
+<p><b>3. Read it.</b> One generation moved the frequency by 0.035, toward the lowland value. Keep it up, and the two populations converge.</p>
+</div>
+
+<h2>Mutation: slow, but the source of everything</h2>
+<p>Mutation is the only process that makes a new allele. Rates are low, often around one in a hundred thousand to one in a million per gene per generation, so mutation on its own barely moves a frequency. Its importance is different: without it, selection and drift would run out of material. Only changes in the cells that make gametes are inherited.</p>
+<p>Mutations arise without regard to what would be useful. Most that change a protein are harmful or make no difference. The useful ones are rare, and they are the ones selection can spread.</p>
+<table class="compare">
+<thead><tr><th>Process</th><th>What it does to one population</th><th>What it does between populations</th></tr></thead>
+<tbody>
+<tr><th>Mutation</th><td>Adds new alleles, very slowly</td><td>Slowly makes them differ</td></tr>
+<tr><th>Genetic drift</th><td>Removes variation by chance</td><td>Makes them differ</td></tr>
+<tr><th>Gene flow</th><td>Can add alleles</td><td>Makes them more alike</td></tr>
+<tr><th>Natural selection</th><td>Fits the population to its surroundings</td><td>Either, depending on conditions</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling drift a kind of selection.</b> Drift has no direction and can remove a helpful allele.</li>
+<li><b>Expecting variation to return when numbers recover.</b> Only mutation and gene flow bring alleles back.</li>
+<li><b>Using the head count for <i>N</i>.</b> What matters is how many actually breed.</li>
+<li><b>Treating mutation as a response to need.</b> It happens whatever the conditions are.</li>
+</ul>
