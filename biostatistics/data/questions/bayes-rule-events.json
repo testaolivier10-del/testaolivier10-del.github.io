@@ -60,7 +60,7 @@
   "bayes-rule-events-s3": {
    "kind": "quantitative",
    "title": "One test, three woods",
-   "text": "A quick test for a root disease of oaks is positive in 90% of diseased trees and in 5% of healthy ones. A ranger uses it in three woods.",
+   "text": "A quick test for a root disease of oaks is positive in 85% of diseased trees and in 4% of healthy ones. A ranger uses it in three woods.",
    "invented": true,
    "table": {
     "caption": "The same test in three places (invented data for practice)",
@@ -78,12 +78,12 @@
      [
       "Middle",
       "0.10",
-      "0.67"
+      "0.70"
      ],
      [
       "South",
       "0.50",
-      "0.95"
+      "0.96"
      ]
     ]
    }
@@ -519,7 +519,7 @@
    "q": "What is the missing figure for the North wood?",
    "stimulus": "bayes-rule-events-s3",
    "why": {
-    "correct": "$\\frac{0.01 \\times 0.90}{0.01 \\times 0.90 + 0.99 \\times 0.05} = \\frac{0.009}{0.0585} = 0.154$. In 1,000 oaks: 9 true alarms and about 50 false ones."
+    "correct": "$\\frac{0.01 \\times 0.85}{0.01 \\times 0.85 + 0.99 \\times 0.04} = \\frac{0.0085}{0.0481} = 0.177$. In 10,000 oaks: 85 true alarms and 396 false ones."
    },
    "numeric": {
     "from": {
@@ -529,7 +529,7 @@
        "fn": "mul",
        "args": [
         0.01,
-        0.9
+        0.85
        ]
       },
       {
@@ -539,14 +539,14 @@
          "fn": "mul",
          "args": [
           0.01,
-          0.9
+          0.85
          ]
         },
         {
          "fn": "mul",
          "args": [
           0.99,
-          0.05
+          0.04
          ]
         }
        ]
@@ -557,7 +557,7 @@
     "tol": 0.004,
     "mistakes": [
      {
-      "value": 0.9,
+      "value": 0.85,
       "why": "That is P(positive | diseased). It is the same in all three woods."
      },
      {
@@ -568,14 +568,14 @@
          "fn": "mul",
          "args": [
           0.01,
-          0.9
+          0.85
          ]
         },
         {
          "fn": "mul",
          "args": [
           0.99,
-          0.05
+          0.04
          ]
         }
        ]
@@ -605,10 +605,10 @@
    "why": {
     "correct": "When something is rare, most alarms are false, even with a good test.",
     "options": [
-     "It is positive in 90% and 5% of the trees there too.",
+     "It is positive in 85% of diseased and 4% of healthy trees there too.",
      "The figures are probabilities. The number of trees does not enter.",
      "Nothing is said about how severe it is.",
-     "Right: 5% of 99 parts is more than 90% of one part."
+     "Right: 4% of 99 parts is more than 85% of one part."
     ]
    }
   },
@@ -620,7 +620,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 3,
-   "q": "In the North wood, what would raise the figure of 0.154 the most?",
+   "q": "In the North wood, what would raise the figure of 0.177 the most?",
    "stimulus": "bayes-rule-events-s3",
    "options": [
     "A test that finds 100% of the diseased trees",
@@ -632,9 +632,9 @@
    "why": {
     "correct": "For a rare condition, the false alarm rate decides what a positive test is worth.",
     "options": [
-     "That gives 0.010/0.0595 = 0.168. The false alarms remain.",
+     "That gives 0.010/0.0496 = 0.202. The false alarms remain.",
      "Both kinds of alarm would double.",
-     "Right: 0.009/(0.009 + 0.00495) = 0.645.",
+     "Right: 0.0085/(0.0085 + 0.00495) = 0.632.",
      "Nothing suggests that the figures would change."
     ]
    }
@@ -647,16 +647,16 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A partial DNA profile from a crime scene fits 1 person in 10,000. The city has 500,000 people. How many of them would you expect to fit by chance?",
+   "q": "A partial DNA profile from a crime scene fits 1 person in 20,000. The city has 900,000 people. How many of them would you expect to fit by chance?",
    "why": {
-    "correct": "$\\frac{500000}{10000} = 50$ people."
+    "correct": "$\\frac{900000}{20000} = 45$ people."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      500000,
-      10000
+      900000,
+      20000
      ]
     },
     "prob": false,
@@ -666,7 +666,7 @@
     "mistakes": [
      {
       "value": 1,
-      "why": "One in 10,000 is not one in the city. Divide 500,000 by 10,000."
+      "why": "One in 20,000 is not one in the city. Divide 900,000 by 20,000."
      }
     ]
    }
@@ -679,20 +679,20 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "A man fits that profile. There is no other evidence. A lawyer says, \"The chance that he is innocent is 1 in 10,000.\" What is wrong?",
+   "q": "A man fits that profile. There is no other evidence. A lawyer says, \"The chance that he is innocent is 1 in 20,000.\" What is wrong?",
    "options": [
     "The profile was measured with some error",
-    "1 in 10,000 is P(fit | innocent), not P(innocent | fit)",
-    "The city has more than 10,000 people who fit",
-    "The chance that he is innocent is 1 in 500,000"
+    "1 in 20,000 is P(fit | innocent), not P(innocent | fit)",
+    "The city has more than 20,000 people who fit",
+    "The chance that he is innocent is 1 in 900,000"
    ],
    "correct": 1,
    "why": {
     "correct": "This swap has misled juries. With other evidence pointing at him, the same profile would weigh a great deal.",
     "options": [
      "That may be, but the claim would be wrong even with a perfect profile.",
-     "Right: about 50 people in the city fit, and he is one of them.",
-     "About 50 fit.",
+     "Right: about 45 people in the city fit, and he is one of them.",
+     "About 45 fit.",
      "That would make the case against him even stronger, which is wrong as well."
     ]
    }
