@@ -1,0 +1,2 @@
+# encode.sh <gecko|frog>
+cd /home/claude/w1228/$1 && ffmpeg -v error -y -framerate 30 -i fr/f_%05d.jpg -c:v libx264 -preset veryfast -b:v 10M -maxrate 12M -bufsize 20M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf "scale=in_range=full:out_range=tv,format=yuv420p" -r 30 -movflags +faststart out/silent.mp4 && ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,bit_rate -show_entries format=duration -of csv out/silent.mp4
