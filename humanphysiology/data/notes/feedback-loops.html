@@ -1,0 +1,70 @@
+<p>Two adults lie in a cold room at 18 °C for two hours. One is awake, and the core cools by 0.2 °C. The other is under deep anesthesia, and the core cools by 2.0 °C. The room is the same. The difference is feedback. This topic shows how to recognize the kinds of control, and how to put a number on how good they are.</p>
+
+<h2>Negative feedback: push back</h2>
+<p>In <b>negative feedback</b> the response works against the change that started it. The core cools, so the body makes and saves heat, and the core warms. Follow the loop once around, and the first change has been made smaller. It works in both directions. After a rise the same system brings the value down.</p>
+<p>Look closely at the person who is awake: 36.7 °C, not 36.9 °C. The error is small, but it is not zero. It can't be zero as long as the room is cold. If the error vanished, the shivering would stop, and the cold would win again. An error is what keeps the response going.</p>
+
+<h2>Gain: how good is the control?</h2>
+<p>The <b>feedback gain</b> compares what the system corrected with what it left over:</p>
+<p>$$\text{gain} = \frac{\text{correction}}{\text{error left}}$$</p>
+<figure id="fig-gain" data-fig="feedback-gain-cold-room"><figcaption>The fall without control is split into a correction and an error that is left (invented data for practice).</figcaption></figure>
+<p>In the cold room, 2.0 °C would have been lost. The system prevented 1.8 °C and left 0.2 °C, so the gain is 9. Some books write −9 to show that the correction points the other way.</p>
+<div class="worked">
+<p><b>Worked problem: gain from two experiments.</b> A drug that narrows blood vessels raises blood pressure by 48 mmHg in an animal whose pressure sensors have been disconnected. In an intact animal, the same dose raises it by 16 mmHg. What is the gain?</p>
+<p><b>1. The change without control:</b> 48 mmHg.</p>
+<p><b>2. The error left with control:</b> 16 mmHg.</p>
+<p><b>3. The correction:</b> $48 - 16 = 32$ mmHg.</p>
+<p><b>4. Gain:</b> $\frac{32}{16} = 2$. The system removes two thirds of the disturbance.</p>
+</div>
+<p>You can also run it backward. A disturbance is shared between the correction and the error. With a gain of <i>G</i>, the correction gets <i>G</i> parts and the error gets 1 part:</p>
+<p>$$\text{error left} = \frac{\text{change without control}}{1 + G}$$</p>
+<div class="worked">
+<p><b>Worked problem: predict the error.</b> A system has a gain of 7. A disturbance would move the variable by 24 units if nothing opposed it. How far does it move?</p>
+<p><b>1. Count the parts:</b> 7 for the correction and 1 for the error, 8 in all.</p>
+<p><b>2. Divide:</b> $\frac{24}{8} = 3$ units.</p>
+<p><b>3. Check:</b> the correction is $24 - 3 = 21$, and $\frac{21}{3} = 7$. Good.</p>
+</div>
+
+<h2>When feedback comes late</h2>
+<p>News takes time to travel, and effectors take time to work. If the delay is long, the correction is still going when it is no longer needed, and the variable shoots past the set point. Then the system corrects the other way, late again. The value swings. You know this from a shower with a long pipe. Hormone systems and breathing can swing for the same reason.</p>
+<figure id="fig-traces" data-fig="feedback-three-traces"><figcaption>P is ordinary negative feedback. In Q the change feeds itself until something ends it. R is negative feedback with a delay.</figcaption></figure>
+
+<h2>Positive feedback: finish the job</h2>
+<p>In <b>positive feedback</b> the response adds to the change. The curve gets steeper and steeper. This can't hold anything steady, but it is the right tool for an event that has to go fast and to the end:</p>
+<ul>
+<li><b>Birth.</b> The baby's head stretches the opening of the uterus. The stretch leads to stronger contractions, which push the head harder. Birth ends the loop.</li>
+<li><b>A blood clot.</b> The first steps of clotting switch on more of the same steps, so a hole is plugged in minutes. Other molecules keep the clot from spreading.</li>
+<li><b>A nerve signal.</b> Sodium that enters the cell opens more gates for sodium. The gates then shut by themselves.</li>
+</ul>
+<p>Each one has an ending built in or waiting outside. Without an ending, positive feedback does harm. After severe blood loss, for example, a heart that gets too little blood pumps less, so it gets even less blood.</p>
+
+<h2>Feedforward: act before the error</h2>
+<p><b>Feedforward control</b> answers a sign that a change is coming. The smell of food starts the flow of saliva and stomach acid. Heart rate and breathing go up at the start of exercise, before the blood shows any lack of oxygen. Thirst fades within minutes of drinking, long before the water is in the blood.</p>
+<p>It is quick, and it keeps errors small. Its weakness is that it can be wrong, since the sign may come without the change. So feedforward works together with negative feedback, which checks the result.</p>
+
+<h2>Near or far, one signal or two</h2>
+<table class="compare">
+<thead><tr><th>Kind of control</th><th>How it works</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Local control</th><td>The tissue senses and responds by itself</td><td>Vessels in a working muscle widen when oxygen falls</td></tr>
+<tr><th>Reflex control</th><td>A sensor reports to an integrating center, which sends nerve signals or hormones to effectors elsewhere</td><td>Pressure sensors, brain, heart</td></tr>
+<tr><th>Antagonistic control</th><td>Two signals push in opposite directions</td><td>Some nerves speed the heart, others slow it</td></tr>
+</tbody>
+</table>
+<p>In this course <b>reflex control</b> covers both nerves and hormones. Some books use "reflex" only for nerves.</p>
+
+<h2>How to classify any loop</h2>
+<ol>
+<li>Write the first change with an arrow: ↑ or ↓.</li>
+<li>Write what follows, one arrow for each step.</li>
+<li>Go once around until you are back at the first variable.</li>
+<li>Is the new arrow opposite to the first? Negative. The same? Positive. Did the response start before the variable changed? Feedforward.</li>
+</ol>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking "negative" as "down".</b> Negative feedback raises a value that is too low.</li>
+<li><b>Dividing by the whole change.</b> For gain, divide by the error that is left.</li>
+<li><b>Calling each increase positive feedback.</b> Shivering increases when you cool, and yet it is part of a negative loop.</li>
+<li><b>Expecting an error of zero.</b> While the disturbance lasts, some error stays.</li>
+</ul>

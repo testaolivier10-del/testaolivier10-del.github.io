@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "feedback-loops-s1": {
+   "kind": "quantitative",
+   "title": "A cold operating room",
+   "text": "Three groups of adults lie in a room at 18 °C for two hours. One group is awake, one is lightly sedated, and one is under deep anesthesia. Assume that deep anesthesia blocks the control of temperature completely. All start at 36.9 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Core temperature after two hours (invented data for practice)",
+    "cols": [
+     "Group",
+     "Core temperature after 2 hours (°C)"
+    ],
+    "rows": [
+     [
+      "Awake",
+      "36.7"
+     ],
+     [
+      "Lightly sedated",
+      "36.1"
+     ],
+     [
+      "Deep anesthesia",
+      "34.9"
+     ]
+    ]
+   }
+  },
+  "feedback-loops-s2": {
+   "kind": "visual",
+   "title": "Three traces",
+   "text": "Each graph shows a variable in a different control system. The disturbance comes at the arrow.",
+   "invented": true,
+   "figure": "feedback-three-traces"
+  },
+  "feedback-loops-s3": {
+   "kind": "quantitative",
+   "title": "A drink of water",
+   "text": "People who had not drunk for a day were given water at time 0 and drank for four minutes. The table shows how thirsty they felt and the concentration of dissolved particles in their blood, as a percentage of their normal value.",
+   "invented": true,
+   "table": {
+    "caption": "Thirst and blood after drinking (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Thirst (0 to 10)",
+     "Particles in the blood (% of normal)"
+    ],
+    "rows": [
+     [
+      "0",
+      "8",
+      "103"
+     ],
+     [
+      "5",
+      "3",
+      "103"
+     ],
+     [
+      "15",
+      "2",
+      "102"
+     ],
+     [
+      "45",
+      "1",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-feedback-loops-1",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a feedback loop negative?",
+   "options": [
+    "Its result is harmful to the body",
+    "The response works against the change that started it",
+    "It lowers the regulated variable whatever the change was",
+    "It works without a sensor, so nothing is reported back"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of the sign: change × response is negative, because they point in opposite directions.",
+    "options": [
+     "Most negative feedback keeps you alive. The word is about direction, not value.",
+     "Right: a rise leads to a fall, and a fall leads to a rise.",
+     "After a fall, negative feedback raises the variable.",
+     "Without a report there would be no feedback at all."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-2",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which event is an example of feedforward control?",
+   "options": [
+    "Sweating after your core temperature has risen",
+    "Shivering once your core has cooled",
+    "Breathing faster after carbon dioxide has built up in the blood",
+    "Saliva flowing when you smell food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Feedback corrects an error. Feedforward acts on a sign, before there is an error.",
+    "options": [
+     "The variable has changed already, so this is feedback.",
+     "This too answers an error that already exists.",
+     "The change came first, so this is negative feedback.",
+     "Right: the food has not arrived yet. The smell is a sign that it will."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-3",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large is the correction made by the control system in the awake group, in °C? It is the fall without control minus the fall with control.",
+   "stimulus": "feedback-loops-s1",
+   "why": {
+    "correct": "Without control the core falls by $36.9 - 34.9 = 2.0$ °C. Awake, it falls by 0.2 °C. The correction is $2.0 - 0.2 = 1.8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36.9,
+        34.9
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        36.9,
+        36.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the whole fall without control. The awake group still lost 0.2 °C, so not all of it was corrected."
+     },
+     {
+      "value": 0.2,
+      "why": "That is the error that is left. The correction is what was prevented."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-4",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the feedback gain in the awake group? Give a positive number.",
+   "stimulus": "feedback-loops-s1",
+   "why": {
+    "correct": "$\\frac{\\text{correction}}{\\text{error left}} = \\frac{1.8}{0.2} = 9$. Some books write −9 to show that the feedback is negative."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.8,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        0.2
+       ]
+      },
+      "why": "You used the whole fall of 2.0 °C. Use the correction, 1.8 °C."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2,
+        1.8
+       ]
+      },
+      "why": "That is upside down. A strong system has a large gain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-5",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the feedback gain in the lightly sedated group. Then give the number.",
+   "stimulus": "feedback-loops-s1",
+   "why": {
+    "correct": "The core fell by $36.9 - 36.1 = 0.8$ °C. The correction is $2.0 - 0.8 = 1.2$ °C, so the gain is $\\frac{1.2}{0.8} = 1.5$."
+   },
+   "setup": {
+    "answer": "(2.0 - 0.8) / 0.8",
+    "mistakes": [
+     {
+      "expr": "(36.9 - 34.9) / 0.8",
+      "why": "The top should be the correction, 2.0 − 0.8, and not the whole fall."
+     },
+     {
+      "expr": "0.8 / (2.0 - 0.8)",
+      "why": "That is upside down. Divide the correction by the error that is left."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         2,
+         0.8
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "hph-feedback-loops-6",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A colder room would make the core fall by 4.0 °C without control. With the awake gain of 9, how far does it fall, in °C?",
+   "stimulus": "feedback-loops-s1",
+   "why": {
+    "correct": "Call the error left $x$. The correction is $9x$, and $x + 9x = 4.0$, so $x = 0.4$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        9
+       ]
+      },
+      "why": "The 4.0 °C is shared between the correction (9 parts) and the error (1 part). That makes 10 parts."
+     },
+     {
+      "value": 0.2,
+      "why": "That was for a disturbance of 2.0 °C. A larger one leaves a larger error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-7",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which trace shows positive feedback?",
+   "stimulus": "feedback-loops-s2",
+   "options": [
+    "Trace P, because the variable rises at first",
+    "Trace Q, because the rise keeps getting faster",
+    "Trace R, because the variable goes above its start",
+    "Traces Q and R, because both swing widely"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A curve that bends upward more and more steeply is the mark of a loop that feeds itself.",
+    "options": [
+     "It is pushed up by the disturbance and is then brought back.",
+     "Right: the more it rises, the faster it rises, until something stops it.",
+     "It also goes below, and it settles near the set point.",
+     "The swings in R shrink around the set point, so its feedback is negative."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-8",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What must be true at the point where trace Q suddenly drops?",
+   "stimulus": "feedback-loops-s2",
+   "options": [
+    "Something from outside the loop has ended it",
+    "The set point was reached, so the loop slowed down",
+    "The feedback has become stronger",
+    "The disturbance was taken away at that moment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Positive feedback needs an ending from outside, or it runs until its supplies are used up.",
+    "options": [
+     "Right: a loop that feeds itself does not turn around alone. Birth of the baby ends the loop of labor in this way.",
+     "The curve was at its steepest there. There was no slowing down.",
+     "Stronger positive feedback would make it rise faster still.",
+     "The loop had long been driving itself without it."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-9",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trace R has negative feedback, and yet it swings. What is the most likely cause?",
+   "stimulus": "feedback-loops-s2",
+   "options": [
+    "The effectors push in the same direction as the change",
+    "The set point has been lost",
+    "The response arrives late, so it overshoots",
+    "The gain is zero, so nothing is corrected"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A shower with a long pipe does the same: you turn the tap too far, wait, and turn it back too far.",
+    "options": [
+     "That would be positive feedback, and the swings would grow.",
+     "It settles around one level, so a set point is there.",
+     "Right: when the news is old, the correction goes on too long, first one way and then the other.",
+     "Without correction it would stay where the disturbance put it."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-10",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In trace P the variable ends slightly above its set point while the disturbance continues. Why does it not return all the way?",
+   "stimulus": "feedback-loops-s2",
+   "options": [
+    "The control system has been damaged by the disturbance",
+    "The set point has moved up to the new, higher level",
+    "The feedback has changed from negative to positive",
+    "An error has to remain in order to drive the response"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The higher the gain, the smaller the error that is left. In simple feedback it does not reach zero while the disturbance lasts.",
+    "options": [
+     "A small error that remains is normal in this kind of control.",
+     "This is possible in other cases, but here the dashed line stays where it was.",
+     "Then the variable would move further and further away.",
+     "Right: with no error, the response would stop and the disturbance would win."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-11",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for 5 minutes show?",
+   "stimulus": "feedback-loops-s3",
+   "options": [
+    "Thirst fell before the blood had changed",
+    "Water had reached the blood in full by then",
+    "Thirst does not depend on the blood",
+    "The volunteers had drunk too little"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Something other than the blood told the brain that water had been drunk. Signals from the mouth, throat and gut do this.",
+    "options": [
+     "Right: thirst went from 8 to 3 while the blood was still at 103%.",
+     "The blood was still at 103%, the same as at the start.",
+     "The two were high together at the start. The table shows only that the drop came first.",
+     "The blood returned to 100% by 45 minutes, so they had enough."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-12",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of control explains the early fall in thirst?",
+   "stimulus": "feedback-loops-s3",
+   "options": [
+    "Positive feedback, because each mouthful led to more drinking",
+    "Negative feedback from the blood",
+    "Feedforward: drinking is a sign of water to come",
+    "Local control in the blood vessels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The slower check, the blood itself, follows later. The two kinds of control work together.",
+    "options": [
+     "Drinking made the thirst smaller, so people stopped.",
+     "The blood had not changed yet, so it could not send a new signal.",
+     "Right: the brain acts on the sign and does not wait for the blood.",
+     "Thirst is made in the brain, far from where the water enters."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-13",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose thirst were controlled by the blood alone. What would most likely happen?",
+   "stimulus": "feedback-loops-s3",
+   "options": [
+    "People would stop drinking right after the first mouthful",
+    "People would drink for longer and take in too much",
+    "People would not feel thirst after a day without water",
+    "The blood would return to normal within a minute"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feedforward is most useful where the feedback is slow. It keeps the response from overshooting.",
+    "options": [
+     "Nothing would have changed in the blood by then, so thirst would go on.",
+     "Right: the blood needs many minutes to change, and drinking would go on until then.",
+     "The blood was at 103%, so the feeling would be there.",
+     "Water still has to pass through the stomach and be absorbed."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-14",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Heart rate is under antagonistic control. Complete the statement.",
+   "why": {
+    "correct": "Driving with both a gas pedal and a brake is easier than with a gas pedal alone."
+   },
+   "specific": {
+    "frame": "One set of nerves speeds the heart, and another ___. To raise the heart rate quickly, the brain sends more signals along the first and ___ along the second. This gives control that is ___ than with one set of nerves.",
+    "slots": {
+     "a": {
+      "label": "Second set of nerves",
+      "options": [
+       "slows it",
+       "speeds it too",
+       "measures it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the two would work together. Antagonistic means that they oppose each other.",
+       "2": "That is the job of a sensor."
+      }
+     },
+     "b": {
+      "label": "Signals along it",
+      "options": [
+       "fewer",
+       "more",
+       "the same number"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More of the slowing signal would work against the rise.",
+       "2": "This would work, but more slowly. The body changes both."
+      }
+     },
+     "c": {
+      "label": "Quality of control",
+      "options": [
+       "faster and finer",
+       "slower and coarser"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two opposite pushes let the rate go up or down at once."
+      }
+     }
+    },
+    "model": "One set of nerves speeds the heart, and another slows it. The brain sends more signals along the first and fewer along the second. This gives faster and finer control."
+   }
+  },
+  {
+   "id": "hph-feedback-loops-15",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A muscle in the forearm starts to work. Its cells use up oxygen, and the small vessels right beside them widen, even when all nerves to the arm are cut. What is this?",
+   "options": [
+    "Reflex control, because the vessels respond",
+    "Feedforward, because more blood flow will soon be needed by the cells",
+    "Local control, because the tissue senses and responds itself",
+    "Positive feedback, because the flow increases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sensor and effector sit side by side. Many tissues adjust their own blood flow in this way.",
+    "options": [
+     "A reflex goes through an integrating center. Here the nerves are cut.",
+     "The oxygen had already fallen, so this answers a change.",
+     "Right: no message leaves the area.",
+     "More flow brings back the oxygen that was missing, which opposes the change."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-16",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these are negative feedback? Select all that apply.",
+   "options": [
+    "Blood pressure falls, and nerves make the heart beat faster, which raises it",
+    "Pressure of the baby's head makes the uterus contract, which presses the head down harder",
+    "The heart rate rises while a runner waits for the start",
+    "Carbon dioxide builds up in the blood, and faster breathing removes it"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Follow the loop once around and ask whether the first change is made smaller or larger.",
+    "options": [
+     "Right: the response opposes the fall.",
+     "Not right: the response adds to the change, so this is positive feedback.",
+     "Not right: nothing has changed in the muscles yet. This is feedforward.",
+     "Right: the response removes what caused it."
+    ]
+   }
+  },
+  {
+   "id": "hph-feedback-loops-17",
+   "unit": "physiology-foundations",
+   "topic": "feedback-loops",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gland releases a hormone that raises blood calcium. High blood calcium slows the gland. A tumor of the gland ignores calcium. What do you expect?",
+   "options": [
+    "High calcium together with a high level of the hormone",
+    "High calcium together with a low level of the hormone",
+    "Low calcium together with a high level of the hormone",
+    "Normal calcium, because other loops take over"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a healthy loop, hormone and calcium move in opposite directions. When both are high, look for a gland that no longer listens.",
+    "options": [
+     "Right: the brake is gone, so the hormone stays high although calcium is high.",
+     "This is what a healthy gland would do if calcium came from another source.",
+     "The hormone raises calcium, so more of it does not lower calcium.",
+     "Other loops may help, but the text gives nothing that would cancel a steady excess."
+    ]
+   }
+  }
+ ]
+}

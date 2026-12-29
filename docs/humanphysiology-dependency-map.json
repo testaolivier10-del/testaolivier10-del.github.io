@@ -2344,6 +2344,78 @@
    ]
   },
   {
+   "id": "negative-feedback",
+   "term": "negative feedback",
+   "aliases": [],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "error-signal",
+    "effector"
+   ]
+  },
+  {
+   "id": "positive-feedback",
+   "term": "positive feedback",
+   "aliases": [],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "negative-feedback"
+   ]
+  },
+  {
+   "id": "feedforward-control",
+   "term": "feedforward control",
+   "aliases": [
+    "feedforward"
+   ],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "negative-feedback"
+   ]
+  },
+  {
+   "id": "feedback-gain",
+   "term": "feedback gain",
+   "aliases": [
+    "gain of the system",
+    "gain of a control system"
+   ],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "negative-feedback",
+    "error-signal"
+   ]
+  },
+  {
+   "id": "local-control",
+   "term": "local control",
+   "aliases": [],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "negative-feedback"
+   ]
+  },
+  {
+   "id": "reflex-control",
+   "term": "reflex control",
+   "aliases": [],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "integrating-center"
+   ]
+  },
+  {
+   "id": "antagonistic-control",
+   "term": "antagonistic control",
+   "aliases": [
+    "antagonistic effectors"
+   ],
+   "taughtIn": "feedback-loops",
+   "dependsOn": [
+    "effector"
+   ]
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [
@@ -2556,6 +2628,73 @@
    "taughtIn": "circulation-design",
    "dependsOn": [
     "systemic-circulation"
+   ]
+  },
+  {
+   "id": "intercalated-disc",
+   "term": "intercalated disc",
+   "aliases": [],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": []
+  },
+  {
+   "id": "pacemaker-cell",
+   "term": "pacemaker cell",
+   "aliases": [
+    "autorhythmic cell"
+   ],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": []
+  },
+  {
+   "id": "sinoatrial-node",
+   "term": "sinoatrial node",
+   "aliases": [
+    "SA node"
+   ],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": [
+    "pacemaker-cell"
+   ]
+  },
+  {
+   "id": "pacemaker-potential",
+   "term": "pacemaker potential",
+   "aliases": [],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": [
+    "pacemaker-cell"
+   ]
+  },
+  {
+   "id": "funny-current",
+   "term": "funny current",
+   "aliases": [
+    "HCN channel"
+   ],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": [
+    "pacemaker-potential"
+   ]
+  },
+  {
+   "id": "cardiac-plateau",
+   "term": "plateau phase",
+   "aliases": [
+    "L-type calcium channel"
+   ],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": []
+  },
+  {
+   "id": "calcium-induced-calcium-release",
+   "term": "calcium-induced calcium release",
+   "aliases": [
+    "CICR"
+   ],
+   "taughtIn": "cardiac-action-potentials",
+   "dependsOn": [
+    "cardiac-plateau"
    ]
   }
  ],

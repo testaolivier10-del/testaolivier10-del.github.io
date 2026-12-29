@@ -1,0 +1,72 @@
+{
+ "topic": "feedback-loops",
+ "hook": "Your body corrects its mistakes all day. It also does something smarter: it often starts to act before anything has gone wrong. Your heart speeds up while you are still tying your running shoes.",
+ "prereq": [
+  {
+   "q": "What is the error signal?",
+   "options": [
+    "The actual value minus the set point",
+    "The signal that damaged cells send out",
+    "The largest value measured in a day"
+   ],
+   "correct": 0,
+   "why": "It is the difference that drives a response.",
+   "review": "homeostasis"
+  },
+  {
+   "q": "Which part carries out a correction?",
+   "options": [
+    "The effector",
+    "The sensor",
+    "The integrating center"
+   ],
+   "correct": 0,
+   "why": "Sensors measure, the center compares, effectors act.",
+   "review": "homeostasis"
+  }
+ ],
+ "figure": {
+  "figure": "feedback-three-traces",
+  "caption": "P: negative feedback. Q: positive feedback with an ending from outside. R: negative feedback that comes late."
+ },
+ "chain": [
+  {
+   "cause": "A variable moves away from its set point",
+   "effect": "sensors report an error"
+  },
+  {
+   "cause": "Effectors push against the change",
+   "effect": "the variable moves back and the error shrinks"
+  },
+  {
+   "cause": "The error shrinks",
+   "effect": "the push gets weaker, so the system settles"
+  },
+  {
+   "cause": "A small error remains while the disturbance lasts",
+   "effect": "it keeps the response going"
+  }
+ ],
+ "ideas": [
+  "Negative feedback opposes the change. Positive feedback adds to it.",
+  "Positive feedback is used for jobs that have to be finished: birth, a blood clot, an electrical signal in a nerve.",
+  "Feedforward acts on a sign, before there is an error.",
+  "Gain = correction / error left. High gain means tight control.",
+  "A late response makes a system swing."
+ ],
+ "misconception": {
+  "wrong": "Positive feedback is good for you and negative feedback is bad.",
+  "right": "The words describe direction. Most control that keeps you alive is negative feedback. Positive feedback in the wrong place is dangerous."
+ },
+ "check": [
+  "hph-feedback-loops-1",
+  "hph-feedback-loops-2",
+  "hph-feedback-loops-3",
+  "hph-feedback-loops-4",
+  "hph-feedback-loops-7",
+  "hph-feedback-loops-9",
+  "hph-feedback-loops-11",
+  "hph-feedback-loops-14"
+ ],
+ "summary": "In negative feedback the response opposes the change, and a small error remains to drive it. Gain, the correction divided by the error left, says how tight the control is. In positive feedback the response adds to the change until something ends the loop. Feedforward acts on a sign of change to come. Control can be local or go through an integrating center."
+}
