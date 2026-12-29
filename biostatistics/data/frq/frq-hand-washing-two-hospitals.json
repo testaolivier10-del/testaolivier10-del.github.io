@@ -1,0 +1,163 @@
+{
+ "id": "frq-hand-washing-two-hospitals",
+ "type": "problem",
+ "points": 8,
+ "title": "Two hospitals and a poster",
+ "units": [
+  "graphs-summaries"
+ ],
+ "topics": [
+  "two-variable-graphs",
+  "misleading-graphs",
+  "frequency-tables-bar-graphs"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Hand cleaning before patient contact",
+  "invented": true,
+  "text": "Observers at two hospitals watched staff before patient contact and noted whether they cleaned their hands. For a poster, North Hospital draws two bars, 88% and 84%, on an axis that runs from 82% to 90%. The poster says, \"Twice as many of our staff clean their hands, and we had the most clean hands.\"",
+  "table": {
+   "caption": "Observed patient contacts (invented data for practice)",
+   "cols": [
+    "Hospital",
+    "Hands cleaned",
+    "Not cleaned",
+    "Total"
+   ],
+   "rows": [
+    [
+     "North",
+     "220",
+     "30",
+     "250"
+    ],
+    [
+     "South",
+     "756",
+     "144",
+     "900"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Show how the 88% and the 84% come from the table. Which kind of percent are they, row or column percents?",
+   "rubric": [
+    {
+     "point": "220/250 = 0.88 and 756/900 = 0.84.",
+     "accept": [
+      "correct division for both hospitals"
+     ]
+    },
+    {
+     "point": "They are row percents: each divides by the total of its own hospital.",
+     "accept": [
+      "percent within each hospital"
+     ]
+    }
+   ],
+   "sample": "North: 220/250 = 0.88. South: 756/900 = 0.84. They are row percents, because each count is divided by the total of its row, the hospital."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many times as tall as the bar for South is the bar for North on the poster? What is the true ratio of the two percents?",
+   "rubric": [
+    {
+     "point": "Drawn heights are 88 − 82 = 6 and 84 − 82 = 2, so 3 times as tall.",
+     "accept": [
+      "3"
+     ]
+    },
+    {
+     "point": "The true ratio is 88/84 = 1.05.",
+     "accept": [
+      "about 5% higher"
+     ]
+    }
+   ],
+   "sample": "The axis starts at 82, so the bars are 6 and 2 units tall. North looks 3 times as tall. The true ratio is 88/84 = 1.05.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         88,
+         82
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         84,
+         82
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 1.0476,
+       "why": "That is the true ratio of the percents. The drawn bars start at 82%, so subtract 82 from each."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Judge the two claims on the poster, \"twice as many of our staff\" and \"the most clean hands\".",
+   "rubric": [
+    {
+     "point": "The first is wrong: 88% is not twice 84%.",
+     "accept": [
+      "no measure in the table gives a factor of 2 in favor of North"
+     ]
+    },
+    {
+     "point": "The second is wrong as a count: South had 756 clean contacts and North had 220. North has the higher proportion.",
+     "accept": [
+      "confuses a count with a proportion"
+     ]
+    }
+   ],
+   "sample": "\"Twice as many\" fits nothing in the table: 88% is about 1.05 times 84%. \"The most clean hands\" is wrong as a count, since South had 756 and North 220. North does have the higher proportion."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe a better graph for these data.",
+   "rubric": [
+    {
+     "point": "Bars that start at 0% with percents within each hospital, or dots on a clearly labeled axis.",
+     "accept": [
+      "a mosaic plot",
+      "stacked bars to 100%"
+     ]
+    },
+    {
+     "point": "It labels the axis and gives the number of contacts for each hospital.",
+     "accept": [
+      "states n = 250 and n = 900"
+     ]
+    }
+   ],
+   "sample": "I would draw one bar for each hospital from 0 to 100%, split into cleaned and not cleaned, with \"250 contacts\" and \"900 contacts\" written below. Then the small gap of 4 percentage points looks small."
+  }
+ ]
+}

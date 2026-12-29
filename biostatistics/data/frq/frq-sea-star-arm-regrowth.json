@@ -1,0 +1,186 @@
+{
+ "id": "frq-sea-star-arm-regrowth",
+ "type": "problem",
+ "points": 10,
+ "title": "How fast does a sea star arm grow back?",
+ "units": [
+  "graphs-summaries"
+ ],
+ "topics": [
+  "mean-median-mode",
+  "standard-deviation-variance",
+  "quartiles-box-plots",
+  "histograms-shape"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Regrowth of an arm",
+  "invented": true,
+  "text": "Eight sea stars have each lost an arm. After six months a student measures how far the new arm has grown.",
+  "table": {
+   "caption": "New arm length after six months, in order (invented data for practice)",
+   "cols": [
+    "Animal",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "rows": [
+    [
+     "Length (mm)",
+     "14",
+     "17",
+     "18",
+     "20",
+     "21",
+     "23",
+     "24",
+     "55"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the mean and the median, with units.",
+   "rubric": [
+    {
+     "point": "The mean is 192/8 = 24 mm.",
+     "accept": [
+      "24 mm"
+     ]
+    },
+    {
+     "point": "The median is (20 + 21)/2 = 20.5 mm.",
+     "accept": [
+      "20.5 mm"
+     ]
+    }
+   ],
+   "sample": "The sum is 192, so the mean is 192/8 = 24 mm. The two middle values are 20 and 21, so the median is 20.5 mm.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mean",
+      "args": [
+       [
+        14,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        55
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "unit": "mm",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 20.5,
+       "why": "That is the median. For the mean, add the eight lengths and divide by 8."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find Q1, Q3 and the interquartile range. Say how you found the quartiles.",
+   "rubric": [
+    {
+     "point": "Q1 = 17.5 mm and Q3 = 23.5 mm, as the medians of the two halves.",
+     "accept": [
+      "values from another standard rule, if the rule is named, such as 17.75 and 23.25"
+     ]
+    },
+    {
+     "point": "IQR = 23.5 − 17.5 = 6 mm.",
+     "accept": [
+      "Q3 − Q1 worked out from the quartiles in the first line"
+     ]
+    }
+   ],
+   "sample": "The lower half is 14, 17, 18, 20, so Q1 = 17.5 mm. The upper half is 21, 23, 24, 55, so Q3 = 23.5 mm. The IQR is 6 mm."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the 1.5 × IQR rule to decide whether 55 mm is an outlier.",
+   "rubric": [
+    {
+     "point": "The upper limit is 23.5 + 1.5 × 6 = 32.5 mm.",
+     "accept": [
+      "the limit worked out from the quartiles in part b"
+     ]
+    },
+    {
+     "point": "55 is above the limit, so it is flagged as an outlier.",
+     "accept": [
+      "yes, because 55 > 32.5"
+     ]
+    }
+   ],
+   "sample": "The upper limit is 23.5 + 1.5 × 6 = 32.5 mm. Since 55 mm is larger, the rule flags it as an outlier."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The standard deviation of all eight lengths is 12.9 mm. Without animal 8 it is 3.5 mm. Explain why one animal has such a large effect, and say which measure of spread you would report for all eight.",
+   "rubric": [
+    {
+     "point": "Deviations from the mean are squared, so the one far value makes up most of the sum of squares.",
+     "accept": [
+      "squaring gives distant values extra weight"
+     ]
+    },
+    {
+     "point": "The IQR, because it is resistant to one extreme value.",
+     "accept": [
+      "IQR because it ignores the top and bottom quarter"
+     ]
+    }
+   ],
+   "sample": "The standard deviation is built from squared deviations. Animal 8 is 31 mm above the mean, and 31 squared is 961 out of a sum of squares of 1,172. I would report the IQR, 6 mm, because one extreme value hardly changes it."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A classmate wants to leave animal 8 out. What should be done first, and what should the report say?",
+   "rubric": [
+    {
+     "point": "Check the record and the animal for a mistake, such as measuring an old arm.",
+     "accept": [
+      "look for a typing or measuring error",
+      "check that it is the same species"
+     ]
+    },
+    {
+     "point": "If the value is real, keep it, or give results with and without it and say why.",
+     "accept": [
+      "do not delete it silently"
+     ]
+    }
+   ],
+   "sample": "First check the notes: was the right arm measured, and was the number copied correctly? If it is a proven slip, correct it and say so. If it is real, it stays in the data, and the report can give the results with and without it."
+  }
+ ]
+}
