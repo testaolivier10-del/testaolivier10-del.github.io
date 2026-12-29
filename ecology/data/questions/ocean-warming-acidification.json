@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "ocean-warming-acidification-s1": {
+   "kind": "quantitative",
+   "title": "Eight weeks on a reef",
+   "text": "The warmest month on this reef has an average of 29.0 °C. Heat stress counts in weeks when the water is at least 1.0 °C above that. For these weeks the excess over 29.0 is added up. The sum is given in degree heating weeks (°C-weeks).",
+   "invented": true,
+   "table": {
+    "caption": "Temperature of a reef (invented data for practice)",
+    "cols": [
+     "Week",
+     "Water (°C)"
+    ],
+    "rows": [
+     [
+      "1",
+      "29.4"
+     ],
+     [
+      "2",
+      "30.2"
+     ],
+     [
+      "3",
+      "30.6"
+     ],
+     [
+      "4",
+      "31.0"
+     ],
+     [
+      "5",
+      "31.3"
+     ],
+     [
+      "6",
+      "30.8"
+     ],
+     [
+      "7",
+      "29.7"
+     ],
+     [
+      "8",
+      "29.2"
+     ]
+    ]
+   }
+  },
+  "ocean-warming-acidification-s2": {
+   "kind": "quantitative",
+   "title": "The pH of the surface ocean",
+   "text": "pH is −log<sub>10</sub> of the concentration of hydrogen ions, H⁺, in mol per liter.",
+   "source": "Copernicus Marine Service, trend 1985 to 2024",
+   "table": {
+    "caption": "Average pH of the surface of the ocean",
+    "cols": [
+     "Year",
+     "Average pH at the surface"
+    ],
+    "rows": [
+     [
+      "1985",
+      "8.11"
+     ],
+     [
+      "2024",
+      "8.04"
+     ]
+    ]
+   }
+  },
+  "ocean-warming-acidification-s3": {
+   "kind": "quantitative",
+   "title": "Oyster larvae",
+   "text": "A hatchery raises oyster larvae in sea water pumped from the bay. Batches differ in the aragonite saturation state Ω.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of oyster larvae (invented data for practice)",
+    "cols": [
+     "Ω of the water",
+     "Larvae that survive the first week (%)"
+    ],
+    "rows": [
+     [
+      "0.9",
+      "8"
+     ],
+     [
+      "1.3",
+      "35"
+     ],
+     [
+      "1.8",
+      "64"
+     ],
+     [
+      "2.4",
+      "71"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-ocean-warming-acidification-1",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bleached coral is white. What has happened?",
+   "options": [
+    "It has lost the algae in its tissue",
+    "It has been covered by sand and shell pieces",
+    "It has died, and its skeleton has dissolved",
+    "It has grown a thicker skeleton"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without the algae it loses most of its food. If the heat ends soon, algae can return.",
+    "options": [
+     "Right: the tissue is clear, and the skeleton shows through.",
+     "Sand would hide it, not turn it white.",
+     "It is still alive at first, and the skeleton is there.",
+     "Growth stops during bleaching."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-2",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degree heating weeks are reached by week 8?",
+   "stimulus": "ocean-warming-acidification-s1",
+   "why": {
+    "correct": "Weeks 2 to 6 count: $1.2 + 1.6 + 2.0 + 2.3 + 1.8 = 8.9$ °C-weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.2,
+      1.6,
+      2.0,
+      2.3,
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.4,
+        1.2,
+        1.6,
+        2.0,
+        2.3,
+        1.8,
+        0.7,
+        0.2
+       ]
+      },
+      "why": "Weeks with less than 1.0 °C above the maximum do not count."
+     },
+     {
+      "value": 3.9,
+      "why": "You took 1 °C off each week. The whole excess counts once it reaches 1.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-3",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "As a rule of thumb, 4 °C-weeks bring marked bleaching, and 8 bring severe bleaching with many dead corals. What do you expect here?",
+   "stimulus": "ocean-warming-acidification-s1",
+   "options": [
+    "No bleaching, since the water stayed below 32 °C",
+    "Pale corals that recover within days",
+    "Severe bleaching, and some corals die",
+    "Bleaching in the cold season instead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The rule fits many reefs. Species differ: branching corals mostly bleach before massive ones.",
+    "options": [
+     "The limit depends on the place, not on one fixed number.",
+     "The sum is more than twice the lower threshold.",
+     "Right: 8.9 is above 8.",
+     "The stress has built up now."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-4",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reef in the Persian Gulf survives 33 °C each summer, while this one suffers at 31 °C. What follows?",
+   "stimulus": "ocean-warming-acidification-s1",
+   "options": [
+    "Temperature plays no part in bleaching",
+    "Corals are adapted to their own usual maximum",
+    "The Gulf has no algae in its corals",
+    "The thermometers used in the Gulf read too high by 2 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So corals can adjust to some degree. The open question is whether they can do it as fast as the sea warms.",
+    "options": [
+     "Excess heat is the main trigger of mass bleaching.",
+     "Right: stress starts about 1 °C above the usual summer maximum of a place.",
+     "Its corals have them too, partly other kinds.",
+     "A constant error would not be the simplest explanation."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-5",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A park near this reef cannot stop a heatwave. Which measure would help the reef most to recover afterwards?",
+   "stimulus": "ocean-warming-acidification-s1",
+   "options": [
+    "Painting the white corals so that they absorb less light",
+    "Feeding the fish of the reef with bread during the heat",
+    "Removing the dead skeletons at once",
+    "Protecting fish that graze on seaweed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Local care buys time. It cannot replace cooler water.",
+    "options": [
+     "It would smother the tissue.",
+     "It changes how fish behave and adds nutrients.",
+     "Young corals settle on hard skeletons.",
+     "Right: seaweed would otherwise take the space before young corals can settle."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-6",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the concentration of H⁺ rise from 1985 to 2024?",
+   "stimulus": "ocean-warming-acidification-s2",
+   "why": {
+    "correct": "$10^{8.11 - 8.04} = 10^{0.07} = 1.17$, so 17% more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      0.07
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8.11,
+        8.04
+       ]
+      },
+      "why": "pH is a logarithm. Raise 10 to the difference."
+     },
+     {
+      "value": 0.07,
+      "why": "That is the change in pH. The factor is 10 to this power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-7",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the pH keeps falling at the average rate of 1985 to 2024. Write the setup for the pH in 2060. Then give the number.",
+   "stimulus": "ocean-warming-acidification-s2",
+   "why": {
+    "correct": "Rate: $\\frac{0.07}{39} = 0.0018$ per year. In 36 years: 0.065. $8.04 - 0.065 = 7.98$."
+   },
+   "setup": {
+    "answer": "8.04 - (8.11 - 8.04)/(2024 - 1985) * (2060 - 2024)",
+    "mistakes": [
+     {
+      "expr": "8.04 - (8.11 - 8.04)/(2024 - 1985)",
+      "why": "That is the pH after a single year. Multiply by 36 years."
+     },
+     {
+      "expr": "8.04 + (8.11 - 8.04)/(2024 - 1985) * (2060 - 2024)",
+      "why": "The pH is falling, so subtract."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       8.04,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           0.07,
+           39
+          ]
+         },
+         36
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-8",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says: \"The sea is now acid.\" Is this right?",
+   "stimulus": "ocean-warming-acidification-s2",
+   "options": [
+    "No: at pH 8.04 it is still slightly basic",
+    "No: the pH has gone up since 1985",
+    "Yes: each fall in pH below 8.2 makes water an acid",
+    "Yes: sea water has had a pH below 7 since the ocean formed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What matters for shells is less the pH itself than the carbonate ions that disappear along with it.",
+    "options": [
+     "Right: neutral is about 7. \"Acidification\" names the direction.",
+     "It has gone down from 8.11 to 8.04.",
+     "Water is acid when it is below about 7.",
+     "It has been near 8 for a very long time."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-9",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Ω is [Ca²⁺] × [CO₃²⁻]/<i>K</i>. A batch has 0.0103 mol of Ca²⁺ and 0.000120 mol of CO₃²⁻ per kg, and <i>K</i> is 6.5 × 10<sup>−7</sup> mol² per kg². What is its Ω?",
+   "stimulus": "ocean-warming-acidification-s3",
+   "why": {
+    "correct": "$\\frac{0.0103 \\times 0.000120}{6.5 \\times 10^{-7}} = \\frac{1.236 \\times 10^{-6}}{6.5 \\times 10^{-7}} = 1.90$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.0103,
+        0.00012
+       ]
+      },
+      6.5e-07
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.5e-07,
+        {
+         "fn": "mul",
+         "args": [
+          0.0103,
+          0.00012
+         ]
+        }
+       ]
+      },
+      "why": "The fraction is upside down. The ions go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-10",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between which values of Ω does survival change most for each 0.1 of Ω?",
+   "stimulus": "ocean-warming-acidification-s3",
+   "options": [
+    "Between 1.8 and 2.4",
+    "Between 0.9 and 1.3",
+    "Between 1.3 and 1.8",
+    "It changes evenly over the whole range"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Larvae suffer well above Ω = 1. They have to build their first shell in about two days, with little stored energy.",
+    "options": [
+     "It gains 7 points in 0.6, about 1 for each 0.1.",
+     "Right: 27 points in 0.4, about 7 for each 0.1.",
+     "29 points in 0.5 is about 6 for each 0.1.",
+     "The gain is much smaller at the upper end."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-11",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a week of strong wind along the shore, cold water rich in CO₂ wells up from below. What should the hatchery expect and do?",
+   "stimulus": "ocean-warming-acidification-s3",
+   "options": [
+    "A higher Ω, so it can pump as much as it likes",
+    "No change, since the bay is open to the sea",
+    "A lower Ω, so it should wait or add carbonate",
+    "Warmer water, so it should cool the tanks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Larvae in the wild have no such help.",
+    "options": [
+     "More CO₂ lowers Ω.",
+     "That is how the deep water gets in.",
+     "Right: hatcheries in Oregon and Washington now measure the water and treat it.",
+     "Water that wells up is cold."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-12",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The batches also differed in temperature: water with low Ω was colder. How can the hatchery find out which factor matters?",
+   "stimulus": "ocean-warming-acidification-s3",
+   "options": [
+    "Add more batches of the same kind",
+    "Look at the two factors with a larger sample of the bay",
+    "Drop the coldest batches from the table",
+    "Set Ω and temperature separately in tanks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the sea several stresses come at once: heat, less oxygen and less carbonate. Tests of one factor can miss how they work together.",
+    "options": [
+     "The two factors would still change together.",
+     "A survey keeps them tied to each other.",
+     "This leaves fewer data and the same doubt.",
+     "Right: with each combination of the two in several tanks, the design shows each effect and whether they add up."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-13",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain of ocean acidification.",
+   "why": {
+    "correct": "Polar seas and deep upwelled water have the lowest saturation today."
+   },
+   "specific": {
+    "frame": "CO₂ from the air dissolves and forms a weak acid that gives off ___. These join with ___ ions, so fewer are left for shells. Cold water is affected first because it ___ CO₂.",
+    "slots": {
+     "a": {
+      "label": "Given off",
+      "options": [
+       "hydrogen ions",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acids give off hydrogen ions."
+      }
+     },
+     "b": {
+      "label": "They join with",
+      "options": [
+       "carbonate",
+       "calcium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both are positive and do not join."
+      }
+     },
+     "c": {
+      "label": "Cold water",
+      "options": [
+       "takes up more",
+       "gives off more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gases dissolve better in cold water."
+      }
+     }
+    },
+    "model": "The acid gives off hydrogen ions. They join with carbonate ions, and cold water takes up more CO₂."
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-14",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which effects does warming itself have on the ocean, without any change in pH? Select all that apply.",
+   "options": [
+    "Water expands, and sea level rises",
+    "Surface water mixes less with the water below",
+    "Carbonate ions are used up by hydrogen ions",
+    "Warm water can hold more oxygen"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Less mixing also means that less oxygen reaches the deep.",
+    "options": [
+     "Right: melting ice on land adds to it.",
+     "Right: a warm light layer floats on top, so fewer nutrients come up.",
+     "Not right: this follows from CO₂.",
+     "Not right: it holds less."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-15",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a bleaching event living coral covers 9% of a reef. It then grows exponentially at 0.12 per year. How many years does it take to get back to 27%?",
+   "why": {
+    "correct": "$t = \\frac{\\ln(27/9)}{0.12} = \\frac{1.10}{0.12} = 9.2$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        3
+       ]
+      },
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        0.12
+       ]
+      },
+      "why": "That treats growth as a straight line. Use the logarithm of the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-16",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "About what share of the extra heat from greenhouse gases has gone into the ocean?",
+   "options": [
+    "About 1%",
+    "About 25%",
+    "About 50%",
+    "More than 90%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heat that is stored in the deep will be felt for centuries.",
+    "options": [
+     "That is roughly the share of the air.",
+     "That is close to its share of the CO₂.",
+     "It is far more.",
+     "Right: water holds much heat, and there is a lot of it."
+    ]
+   }
+  },
+  {
+   "id": "eco-ocean-warming-acidification-17",
+   "unit": "global-change",
+   "topic": "ocean-warming-acidification",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Seagrass and kelp take up CO₂ by day. How could a kelp bed change conditions for mussels that live in it?",
+   "options": [
+    "By day pH rises among the kelp, which helps shells",
+    "By day pH falls among the kelp, since it gives off CO₂",
+    "pH stays the same, since kelp is not an animal",
+    "Mussels gain because kelp gives off carbonate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Coastal pH swings a lot within a day. The slow trend comes on top.",
+    "options": [
+     "Right: such places may offer some relief. At night, respiration works the other way.",
+     "In the light it takes up more than it gives off.",
+     "Any uptake of CO₂ changes the pH.",
+     "Kelp has no such role. It changes the CO₂."
+    ]
+   }
+  }
+ ]
+}
