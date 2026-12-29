@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "diversity-gradients-s1": {
+   "kind": "quantitative",
+   "title": "Fifty hectares of trees",
+   "text": "In some forests all woody plants above a size of 1 cm across have been named on plots of 50 to 52 hectares. All of the plots below are within 16° of the equator.",
+   "source": "Table of tropical forest plots, PLOS ONE, 2014 (article e0103268); forest types added",
+   "table": {
+    "caption": "Species per plot",
+    "cols": [
+     "Forest",
+     "Tree and shrub species"
+    ],
+    "rows": [
+     [
+      "Lambir, Malaysia (rainforest)",
+      "1,182"
+     ],
+     [
+      "Pasoh, Malaysia (rainforest)",
+      "814"
+     ],
+     [
+      "Korup, Cameroon (rainforest)",
+      "494"
+     ],
+     [
+      "Barro Colorado, Panama (moist forest)",
+      "299"
+     ],
+     [
+      "Huai Kha Khaeng, Thailand (dry season of 5 to 6 months)",
+      "251"
+     ],
+     [
+      "Mudumalai, India (dry forest)",
+      "72"
+     ]
+    ]
+   }
+  },
+  "diversity-gradients-s2": {
+   "kind": "quantitative",
+   "title": "Birth and death of species",
+   "text": "Two groups of beetles, one tropical and one of cool regions, have been traced with fossils and DNA. Rates are per species and per million years.",
+   "invented": true,
+   "table": {
+    "caption": "Rates in two groups (invented data for practice)",
+    "cols": [
+     "",
+     "Tropical group",
+     "Cool group"
+    ],
+    "rows": [
+     [
+      "Speciation rate",
+      "0.24",
+      "0.30"
+     ],
+     [
+      "Extinction rate",
+      "0.12",
+      "0.26"
+     ],
+     [
+      "Species now",
+      "900",
+      "60"
+     ]
+    ]
+   }
+  },
+  "diversity-gradients-s3": {
+   "kind": "quantitative",
+   "title": "Up a mountain",
+   "text": "Bats and plants are counted in bands of equal area on a tropical mountain whose foot is dry.",
+   "invented": true,
+   "table": {
+    "caption": "A mountain in bands (invented data for practice)",
+    "cols": [
+     "Height (m)",
+     "Mean temperature (°C)",
+     "Rain (mm a year)",
+     "Bat species"
+    ],
+    "rows": [
+     [
+      "200",
+      "27",
+      "600",
+      "24"
+     ],
+     [
+      "1,000",
+      "23",
+      "1,500",
+      "41"
+     ],
+     [
+      "1,800",
+      "18",
+      "2,100",
+      "33"
+     ],
+     [
+      "2,600",
+      "13",
+      "1,800",
+      "14"
+     ],
+     [
+      "3,400",
+      "8",
+      "900",
+      "3"
+     ]
+    ]
+   }
+  },
+  "diversity-gradients-s4": {
+   "kind": "quantitative",
+   "title": "Plants per square meter",
+   "text": "A grassland team harvests small plots of 1 m² at five sites and counts the plant species.",
+   "invented": true,
+   "table": {
+    "caption": "Growth and species at five sites (invented data for practice)",
+    "cols": [
+     "Site",
+     "Plant growth (g per m² a year)",
+     "Species per m²"
+    ],
+    "rows": [
+     [
+      "Salt flat",
+      "60",
+      "4"
+     ],
+     [
+      "Dry hill",
+      "220",
+      "19"
+     ],
+     [
+      "Old pasture",
+      "380",
+      "22"
+     ],
+     [
+      "River meadow",
+      "700",
+      "11"
+     ],
+     [
+      "Reed bed",
+      "1,400",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-diversity-gradients-1",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which group is an exception to the latitudinal diversity gradient?",
+   "options": [
+    "Trees",
+    "Land birds",
+    "Penguins",
+    "Bats"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most large groups follow the gradient. Smaller groups with a history in cool places can run against it.",
+    "options": [
+     "They have by far the most species near the equator.",
+     "They follow the gradient.",
+     "Right: most penguin species live in the cool south, and few near the equator.",
+     "They are richest in the tropics."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-2",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many species does Lambir have as Barro Colorado?",
+   "stimulus": "diversity-gradients-s1",
+   "why": {
+    "correct": "$\\frac{1182}{299} = 4.0$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1182,
+      299
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 883,
+      "why": "That is the difference. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-3",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these plots add to the statement \"the tropics are rich in species\"?",
+   "stimulus": "diversity-gradients-s1",
+   "options": [
+    "They show that the statement is wrong in most cases",
+    "Within the tropics, it differs more than tenfold",
+    "Richness falls steadily with the distance from the equator",
+    "Rainforests are alike in richness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pattern across the globe leaves plenty of variation within each zone.",
+    "options": [
+     "Even 299 tree species on 50 ha is far more than a northern forest has.",
+     "Right: from 72 to 1,182. Water and history matter as well as latitude.",
+     "No latitudes are listed, and all plots are tropical.",
+     "They run from 494 to 1,182."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-4",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it matter that the plots have nearly the same area?",
+   "stimulus": "diversity-gradients-s1",
+   "options": [
+    "Large plots hold older trees",
+    "Trees grow faster on small plots",
+    "It makes the number of stems the same",
+    "A larger area contains more species by itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even with equal areas, a forest with more stems has a head start. Rarefaction takes care of that.",
+    "options": [
+     "Age is not the issue here.",
+     "The size of a plot does not change growth.",
+     "Stems per hectare differ between forests.",
+     "Right: otherwise you would compare plot sizes, not forests."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-5",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the diversification rate of the tropical group, per million years?",
+   "stimulus": "diversity-gradients-s2",
+   "why": {
+    "correct": "$0.24 - 0.12 = 0.12$ per million years. For the cool group it is 0.04."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.24,
+      0.12
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.36,
+      "why": "Extinction takes species away. Subtract it."
+     },
+     {
+      "value": 2,
+      "why": "That is the ratio of the rates. The diversification rate is the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-6",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Both groups start with one species and grow exponentially at their diversification rate. How many million years does the tropical group need to reach 900 species?",
+   "stimulus": "diversity-gradients-s2",
+   "why": {
+    "correct": "$N = e^{rt}$, so $t = \\frac{\\ln 900}{0.12} = \\frac{6.80}{0.12} = 57$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        900
+       ]
+      },
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          900
+         ]
+        },
+        0.24
+       ]
+      },
+      "why": "Use the difference of the two rates, 0.12."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "log10",
+         "args": [
+          900
+         ]
+        },
+        0.12
+       ]
+      },
+      "why": "Use the natural logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-7",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the tropical group have more species, according to the table?",
+   "stimulus": "diversity-gradients-s2",
+   "options": [
+    "It loses fewer species",
+    "It forms new species faster",
+    "It has had hardly any extinction",
+    "It lives where beetles find more food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A region can be rich because it is a cradle of new species, a museum of old ones, or both.",
+    "options": [
+     "Right: its speciation rate is the lower one, but its extinction rate is less than half as high.",
+     "0.24 is lower than 0.30.",
+     "The rate is 0.12 per million years.",
+     "That may be so, but the table gives rates and not food."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-8",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why are extinction rates harder to measure than the number of species today?",
+   "stimulus": "diversity-gradients-s2",
+   "options": [
+    "Extinct species leave more fossils than living ones",
+    "Extinction happens in the tropics and hardly in cooler regions",
+    "Family trees of living species leave out dead lineages",
+    "Extinction rates do not change over time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is one reason why the causes of the gradient are still debated.",
+    "options": [
+     "Most species leave none at all.",
+     "It happens in each region.",
+     "Right: DNA comes from survivors, so losses have to be inferred.",
+     "They change a great deal, which makes it harder."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-9",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How does the number of bat species change with height?",
+   "stimulus": "diversity-gradients-s3",
+   "options": [
+    "It falls from the foot to the top",
+    "It peaks part of the way up",
+    "It stays about the same",
+    "It rises from the foot to the top"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Among vertebrates, such a peak at middle heights is the most common pattern, found in about 45% of the cases in one review (McCain and Grytnes, 2010). A steady fall came second.",
+    "options": [
+     "It rises first, from 24 to 41.",
+     "Right: 41 species at 1,000 m.",
+     "It runs from 3 to 41.",
+     "The top band has the fewest."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-10",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the peak best?",
+   "stimulus": "diversity-gradients-s3",
+   "options": [
+    "The number of species follows the temperature of the air",
+    "The number of species follows rain",
+    "The bands higher up are smaller",
+    "It takes warmth and water, and 1,000 m has both"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On mountains with a wet foot, the number of species more often falls from the bottom up.",
+    "options": [
+     "Then the warm foot would have the most.",
+     "Then the peak would be at 1,800 m, where it rains most.",
+     "The bands have equal area here.",
+     "Right: the foot is dry and the top is cold."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-11",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would show whether the peak is more than a mid-domain effect?",
+   "stimulus": "diversity-gradients-s3",
+   "options": [
+    "Comparing the counts with ranges placed at random",
+    "Counting the bats a second time in the band with 41 species",
+    "Measuring the temperature in more bands",
+    "Leaving out the species with wide ranges"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The effect predicts a smooth peak halfway up, near 1,800 m. The peak seen here is lower, which hints at another cause.",
+    "options": [
+     "Right: what geometry gives by itself is the null model.",
+     "That checks one count, not the cause of the pattern.",
+     "This says nothing about what geometry would give.",
+     "They are the ones that make the effect, so dropping them hides it."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-12",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A simple model for a region says that the number of tree species is $S = 0.12E - 20$, where <i>E</i> is evapotranspiration in mm a year. How many more species does it predict at 900 mm than at 500 mm? Write the setup, then give the number.",
+   "why": {
+    "correct": "At 900 mm: 88 species. At 500 mm: 40. The difference is 48. The −20 cancels."
+   },
+   "setup": {
+    "answer": "(0.12 * 900 - 20) - (0.12 * 500 - 20)",
+    "mistakes": [
+     {
+      "expr": "0.12 * 900 - 20",
+      "why": "That is the number at 900 mm. Subtract the number at 500 mm."
+     },
+     {
+      "expr": "0.12 * 400 - 20",
+      "why": "The −20 is in both predictions, so it cancels."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.12,
+       400
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-13",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fertilizer is spread on a poor meadow for ten years. Complete the statement.",
+   "why": {
+    "correct": "So more growth need not mean more species. Over whole continents the link is often positive, and on small plots it can be the reverse."
+   },
+   "specific": {
+    "frame": "Plant growth ___. The number of plant species ___. A likely reason is that tall plants take the ___.",
+    "slots": {
+     "a": {
+      "label": "Growth",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The meadow was short of nutrients."
+      }
+     },
+     "b": {
+      "label": "Species",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In many such tests small species vanish."
+      }
+     },
+     "c": {
+      "label": "What tall plants take",
+      "options": [
+       "light",
+       "fertilizer meant for animals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The small plants are shaded out."
+      }
+     }
+    },
+    "model": "Plant growth rises. The number of plant species falls. A likely reason is that tall plants take the light."
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-14",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are possible causes of the high number of species in the tropics? Select all that apply.",
+   "options": [
+    "Days are longer near the equator over the year",
+    "Fewer species were wiped out by ice ages there",
+    "Tropical species need to be many to fill the forest",
+    "More energy supports more individuals, so more species persist"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "These causes do not exclude each other. The debate is about how much each one counts.",
+    "options": [
+     "Each latitude gets about the same number of daylight hours in a year. The sun is higher near the equator.",
+     "Right: a museum effect.",
+     "Need does not cause species to form.",
+     "Right: this is one form of the species-energy hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-15",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What pattern do the five sites show?",
+   "stimulus": "diversity-gradients-s4",
+   "options": [
+    "A steady rise with growth",
+    "A steady fall with growth",
+    "A hump with a peak at medium growth",
+    "Numbers that jump up and down without order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such a hump appears in some surveys. A study of 48 grassland sites on five continents found no clear relation (Adler and others, 2011). The question remains open.",
+    "options": [
+     "The two most productive sites have few species.",
+     "The least productive site has few species as well.",
+     "Right: 22 species at 380 g.",
+     "The numbers rise and then fall in order."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-16",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much does the reed bed grow, compared with the old pasture?",
+   "stimulus": "diversity-gradients-s4",
+   "why": {
+    "correct": "$\\frac{1400}{380} = 3.7$ times as much, with 2 species in place of 22."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1400,
+      380
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1020,
+      "why": "That is the difference. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-gradients-17",
+   "unit": "biogeography-landscapes",
+   "topic": "diversity-gradients",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What probably keeps the number of species low at the two ends?",
+   "stimulus": "diversity-gradients-s4",
+   "options": [
+    "Too many seeds arrive at both ends",
+    "Salt at one end, shade from tall plants at the other",
+    "Shade from tall plants at one end, too little salt at the other",
+    "Grazers that remove the same species at both ends"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two different causes can shape the two sides of one curve.",
+    "options": [
+     "That would add species, not remove them.",
+     "Right: few species stand salt, and few get light under reeds.",
+     "The salt flat has too much salt, not the reed bed too little.",
+     "The table says nothing about grazers."
+    ]
+   }
+  }
+ ]
+}
