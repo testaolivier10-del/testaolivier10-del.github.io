@@ -1,0 +1,66 @@
+<p>In a trial, 240 people with a lung disease get a new or an old inhaler by lot, 120 each. The event is the first flare-up (invented data). The Kaplan-Meier estimates after 12 months are 69% free of a flare-up with the new inhaler and 53% with the old one. The log-rank test gives p = 0.003. So the curves differ. By how much? We want one number for the whole curve.</p>
+
+<h2>The hazard: a rate at a moment</h2>
+<p>The <b>hazard</b> is the rate at which the event happens at a given time, among those who have not had it yet. It is an incidence rate that may change from month to month. After an operation the hazard of death is high at first and then falls. For a light bulb it rises with age.</p>
+<p>If the hazard were constant, you could estimate it as events divided by person-time.</p>
+<table class="compare">
+<thead><tr><th>Inhaler</th><th>Flare-ups</th><th>Patient-months at risk</th><th>Rate per month</th></tr></thead>
+<tbody>
+<tr><th>New</th><td>60</td><td>1,972</td><td>0.030</td></tr>
+<tr><th>Old</th><td>81</td><td>1,621</td><td>0.050</td></tr>
+</tbody>
+</table>
+<p>The <b>hazard ratio</b> divides one by the other: $\frac{0.0304}{0.0500} = 0.61$. At any moment, patients with the new inhaler who are still well have a flare-up at about 0.6 times the rate.</p>
+
+<h2>Cox regression</h2>
+<p>Real hazards go up and down, and we may not know how. In 1972 David Cox found a way around this. Write the hazard of a unit as</p>
+<p>$$h(t) = h_0(t) \times e^{b_1 x_1 + b_2 x_2 + \dots}$$</p>
+<p>The first part, the <b>baseline hazard</b> $h_0(t)$, can have any shape and is left open. The second part holds the explanatory variables, as in logistic regression. When you compare two units at the same time, $h_0(t)$ cancels, and the ratio $e^b$ is left. There is no intercept in the output, because the baseline takes its place.</p>
+<table class="compare">
+<thead><tr><th>Term</th><th>Coefficient</th><th>Standard error</th><th>z</th><th>p</th></tr></thead>
+<tbody>
+<tr><th>New inhaler</th><td>−0.512</td><td>0.171</td><td>−3.00</td><td>0.003</td></tr>
+<tr><th>Age (years)</th><td>0.029</td><td>0.0097</td><td>3.00</td><td>0.003</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: the inhaler.</b> Find the hazard ratio with its 95% confidence interval, and say what it means.</p>
+<p><b>1. Estimate.</b> $e^{-0.512} = 0.60$.</p>
+<p><b>2. Interval.</b> $-0.512 \pm 1.96 \times 0.171$ gives −0.847 and −0.177. Raise e to both: 0.43 and 0.84.</p>
+<p><b>3. In words.</b> For equal age, the rate of a first flare-up was 40% lower with the new inhaler (hazard ratio 0.60, 95% confidence interval 0.43 to 0.84).</p>
+<p><b>4. Cause?</b> Lots decided who got which inhaler, so the inhaler is a fair explanation.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: ten years of age.</b> What is the hazard ratio for a patient who is ten years older?</p>
+<p><b>1. Multiply first.</b> $10 \times 0.029 = 0.29$.</p>
+<p><b>2. Raise e.</b> $e^{0.29} = 1.34$.</p>
+<p><b>3. In words.</b> With the same inhaler, a patient ten years older has a 34% higher rate of flare-ups. Age was not assigned, so other things may go with it.</p>
+</div>
+
+<h2>What a hazard ratio is not</h2>
+<figure id="fig-hr" data-fig="cox-hazard-ratio-curves"><figcaption>Constant hazards of 0.05 and 0.03 per month. The ratio is 0.60 all the time, while the gap between the curves changes.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>In the figure</th><th>Compare with 0.60</th></tr></thead>
+<tbody>
+<tr><th>Ratio of the risks by 12 months</th><td>0.30/0.45 = 0.67</td><td>closer to 1</td></tr>
+<tr><th>Ratio of the risks by 36 months</th><td>0.66/0.83 = 0.79</td><td>closer still: in the end nearly everyone has a flare-up</td></tr>
+<tr><th>Ratio of the medians</th><td>23.1/13.9 = 1.67</td><td>1/0.60, but just because these hazards are constant</td></tr>
+</tbody>
+</table>
+<p>So "40% fewer patients" is wrong, and "40% more time" is wrong too. For patients, add the plain numbers: 69% against 53% after a year.</p>
+<p>Look also at what the event is. If it is healing or going home, a hazard ratio above 1 is good news.</p>
+
+<h2>The assumption: proportional hazards</h2>
+<p>One number is enough if the ratio stays about the same over time. This is the assumption of <b>proportional hazards</b>. The hazards themselves may rise and fall.</p>
+<figure id="fig-ph" data-fig="cox-proportional-hazards"><figcaption>Left: both hazards fall, and one is always half the other. Right: the treatment is riskier at first and safer later.</figcaption></figure>
+<p>Look at the survival curves first. If they cross clearly, the hazards are not proportional. Programs offer a test and a plot of so-called Schoenfeld residuals against time, which should show no trend. If the assumption fails, give hazard ratios for separate periods, or compare survival at fixed times.</p>
+<p>Cox regression also assumes that censoring is not linked to the outlook, that units are independent, and that a numerical variable acts by a straight line in the exponent. The rough guide of 10 events for each coefficient applies here too. Events count, not patients.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a hazard ratio as a risk ratio.</b> They are close if the event is rare.</li>
+<li><b>Reading a hazard ratio of 0.5 as "lives twice as long".</b></li>
+<li><b>Looking for 0 in the interval.</b> For a ratio, look for 1.</li>
+<li><b>Forgetting which group is on the bottom.</b> Old against new would be $\frac{1}{0.60} = 1.67$.</li>
+<li><b>Using a variable that is measured later,</b> such as "finished the treatment", as if it were known at the start. Patients have to survive long enough to finish.</li>
+</ul>

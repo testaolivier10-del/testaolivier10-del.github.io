@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "hazard-ratio-cox-s1": {
+   "kind": "quantitative",
+   "title": "Elk and roads",
+   "text": "Biologists put radio collars on 180 elk and follow them for up to four years. The event is death, and 135 elk die. A Cox regression uses the length of road in the home range (km of road for each square km) and the sex of the elk.",
+   "invented": true,
+   "table": {
+    "caption": "Cox regression output, n = 180 (invented data for practice)",
+    "cols": [
+     "Term",
+     "Coefficient",
+     "Standard error",
+     "z",
+     "p"
+    ],
+    "rows": [
+     [
+      "Road density",
+      "0.397",
+      "0.101",
+      "3.92",
+      "below 0.001"
+     ],
+     [
+      "Male (1 = yes)",
+      "0.383",
+      "0.174",
+      "2.20",
+      "0.028"
+     ]
+    ]
+   }
+  },
+  "hazard-ratio-cox-s2": {
+   "kind": "quantitative",
+   "title": "Two rinses for a dialysis line",
+   "text": "Patients on dialysis need a line into a vein. Two rinses that should prevent infection are compared. Suppose that the hazard stays the same over time in each group. Then it can be estimated as events divided by the time at risk.",
+   "invented": true,
+   "table": {
+    "caption": "Infections and time at risk (invented data for practice)",
+    "cols": [
+     "Rinse",
+     "Infections",
+     "Patient-months at risk"
+    ],
+    "rows": [
+     [
+      "Salt water",
+      "45",
+      "500"
+     ],
+     [
+      "Citrate",
+      "24",
+      "400"
+     ]
+    ]
+   }
+  },
+  "hazard-ratio-cox-s3": {
+   "kind": "quantitative",
+   "title": "A ratio that will not stand still",
+   "text": "A trial compares a strong new treatment for a blood cancer with the standard one. The Cox regression gives a hazard ratio of 0.90 (new against standard), 95% confidence interval 0.74 to 1.09. A statistician then splits the time into three periods.",
+   "invented": true,
+   "table": {
+    "caption": "Hazard ratios for death by period (invented data for practice)",
+    "cols": [
+     "Period",
+     "Hazard ratio, new against standard",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "Months 0 to 6",
+      "1.90",
+      "1.31 to 2.76"
+     ],
+     [
+      "Months 7 to 12",
+      "1.10",
+      "0.75 to 1.61"
+     ],
+     [
+      "Months 13 to 36",
+      "0.50",
+      "0.36 to 0.69"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-hazard-ratio-cox-1",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the hazard ratio for one more km of road per square km.",
+   "stimulus": "hazard-ratio-cox-s1",
+   "why": {
+    "correct": "$e^{0.397} = 1.49$. For elk of the same sex, the hazard of death is about 49% higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      0.397
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 0.397,
+      "why": "That is the logarithm of the hazard ratio. Raise e to it."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        0.397
+       ]
+      },
+      "why": "The logarithm is the natural one, so use e and not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-2",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the upper end of the 95% confidence interval for the hazard ratio of males against females.",
+   "stimulus": "hazard-ratio-cox-s1",
+   "why": {
+    "correct": "$0.383 + 1.96 \\times 0.174 = 0.724$, and $e^{0.724} = 2.06$. The interval is 1.04 to 2.06."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.383,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.174
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          0.383
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.174
+         ]
+        }
+       ]
+      },
+      "why": "Find the end on the log scale first, then raise e to it."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.383,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.174
+         ]
+        }
+       ]
+      },
+      "why": "That is the end on the log scale. Raise e to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-3",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the hazard ratio of a male with 2 km of road per square km against a female with none. Then give its value.",
+   "stimulus": "hazard-ratio-cox-s1",
+   "why": {
+    "correct": "$e^{0.794 + 0.383} = e^{1.177} = 3.24$. The model multiplies the two hazard ratios."
+   },
+   "setup": {
+    "answer": "exp(0.397*2 + 0.383)",
+    "mistakes": [
+     {
+      "expr": "exp(0.397*2) + exp(0.383)",
+      "why": "Add the terms in the exponent. Hazard ratios multiply."
+     },
+     {
+      "expr": "0.397*2 + 0.383",
+      "why": "That is the logarithm of the hazard ratio. Raise e to it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "exp",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.397,
+           2
+          ]
+         },
+         0.383
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-4",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion is justified?",
+   "stimulus": "hazard-ratio-cox-s1",
+   "options": [
+    "Closing one road will cut the deaths of elk by 49%",
+    "Elk with more roads in their range died at a higher rate",
+    "Males live 1.47 times shorter than females",
+    "Roads have a stronger effect than sex, since 0.397 is above 0.383"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hunters, food and forest may go along with roads. The model holds sex constant and nothing else.",
+    "options": [
+     "Nobody closed a road in this study, and 49% is a rise in the hazard.",
+     "Right: this is an association, adjusted for sex.",
+     "A hazard ratio does not say how much shorter a life is.",
+     "The two coefficients have different units."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-5",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the hazard ratio, citrate against salt water.",
+   "stimulus": "hazard-ratio-cox-s2",
+   "why": {
+    "correct": "The hazards are $\\frac{24}{400} = 0.06$ and $\\frac{45}{500} = 0.09$ per month. The ratio is $\\frac{0.06}{0.09} = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        400
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        45,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        45
+       ]
+      },
+      "why": "Divide each number of infections by its time at risk first."
+     },
+     {
+      "value": 1.5,
+      "why": "The question puts citrate on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-6",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "With a constant hazard <i>h</i>, the survival function is $S(t) = e^{-ht}$. What proportion of patients in the citrate group is expected to be free of infection after 10 months?",
+   "stimulus": "hazard-ratio-cox-s2",
+   "why": {
+    "correct": "$e^{-0.06 \\times 10} = e^{-0.6} = 0.55$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      -0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "1 − 0.06 × 10 forgets that the group at risk shrinks each month."
+     },
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        -0.9
+       ]
+      },
+      "why": "That is the salt water group, with a hazard of 0.09."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-7",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A leaflet says: \"Citrate: 33% fewer patients get an infection.\" What does the hazard ratio of 0.67 say instead?",
+   "stimulus": "hazard-ratio-cox-s2",
+   "options": [
+    "Infections come 33% later on average",
+    "A third of the patients with citrate will stay free of infection",
+    "Citrate is right for 67% of patients",
+    "At any moment, those still well have a 33% lower rate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Over a long time nearly each patient in both groups gets an infection, and the ratio of the risks moves toward 1.",
+    "options": [
+     "A ratio of hazards is not a ratio of times in general.",
+     "It compares two groups. It gives no proportion for one of them.",
+     "A hazard ratio is not a share of patients.",
+     "Right: it compares rates among those who are still at risk."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-8",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is it reasonable to take the hazard as constant here? What would you check?",
+   "stimulus": "hazard-ratio-cox-s2",
+   "options": [
+    "Whether the infection rate is similar early and late",
+    "Whether both groups have the same number of patients",
+    "Whether the infection rates of the two groups are equal",
+    "Whether the patient-months follow a normal distribution"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cox regression avoids this assumption. It needs just the ratio to be constant.",
+    "options": [
+     "Right: compare the rate in, say, the first three months with the rate later.",
+     "Group size does not bear on the shape of the hazard.",
+     "That is the question of the study, not a condition.",
+     "Survival times are rarely normal, and this method does not need it."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-9",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which assumption fails?",
+   "stimulus": "hazard-ratio-cox-s3",
+   "options": [
+    "Independent patients",
+    "Random assignment",
+    "Proportional hazards",
+    "Noninformative censoring"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One ratio for the whole time is a mean of quite different values.",
+    "options": [
+     "Nothing suggests that patients influence each other.",
+     "It is a trial. Lots were drawn at the start.",
+     "Right: the ratio falls from 1.90 to 0.50 over time.",
+     "The table says nothing about patients who left."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-10",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three periods show about the new treatment?",
+   "stimulus": "hazard-ratio-cox-s3",
+   "options": [
+    "More deaths early on, and fewer after the first year",
+    "The same small benefit in each of the three periods",
+    "A benefit at first that wears off with the months",
+    "No effect at any time, as the overall interval from 0.74 to 1.09 shows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The survival curves will cross. Show them, and report the periods.",
+    "options": [
+     "Right: a harsh treatment can cost lives at first and save lives later.",
+     "The first period shows clear harm, not benefit.",
+     "It is the other way around.",
+     "The first and the last interval both exclude 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-11",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In months 13 to 36, by what percent is the rate of death lower with the new treatment? Give the largest reduction that the 95% interval allows.",
+   "stimulus": "hazard-ratio-cox-s3",
+   "why": {
+    "correct": "The lowest ratio in the interval is 0.36, so the largest reduction is $1 - 0.36 = 0.64$, or 64%. The estimate is 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the estimate. The question asks for the end of the interval."
+     },
+     {
+      "value": 31,
+      "why": "That is the smallest reduction, from the ratio 0.69."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-12",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps are sensible when hazards are not proportional? Select all that apply.",
+   "stimulus": "hazard-ratio-cox-s3",
+   "options": [
+    "Report the overall ratio, since the model gave one",
+    "Give hazard ratios for separate periods",
+    "Compare the estimated survival at fixed times, such as 3 years",
+    "Remove the patients who died early and fit the model again"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Some models let the ratio change over time. Restricted mean survival is another option.",
+    "options": [
+     "It hides the early harm and the late benefit.",
+     "Right: that shows how the ratio changes.",
+     "Right: this needs no constant ratio.",
+     "That bends the data to fit the model."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-13",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a hazard?",
+   "options": [
+    "The probability of having the event by the end of the study",
+    "The number of people at risk at a given time",
+    "The danger of a treatment, as judged by its doctors",
+    "The rate of the event at a moment, among those still free of it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Per month or per year: a hazard has a unit of time. A hazard ratio has none.",
+    "options": [
+     "That is 1 minus the survival function at the end.",
+     "That is the denominator, not the rate.",
+     "In statistics the word has a precise meaning, and the event may be a good one.",
+     "Right: it is an incidence rate that can change from moment to moment."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-14",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a broken wrist, the event is \"bone healed\". A new cast has a hazard ratio of 1.40 against the usual one. What does this mean?",
+   "options": [
+    "The new cast is worse, since a ratio above 1 means harm",
+    "Bones heal faster with the new cast",
+    "Forty percent more bones have healed at the end",
+    "Healing takes 1.40 times as long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read what the event is before you read the ratio.",
+    "options": [
+     "That holds if the event is bad. Here it is good.",
+     "Right: at any moment, unhealed bones have a 40% higher rate of healing.",
+     "Perhaps all bones heal in the end in both groups.",
+     "A higher rate means a shorter time."
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-15",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the standard group, 80% are free of a relapse after two years. The hazard ratio of a new drug is 0.50, and hazards are proportional. Then $S_{\\text{new}} = S_{\\text{standard}}^{HR}$. What proportion is free of a relapse after two years with the new drug?",
+   "why": {
+    "correct": "$0.80^{0.50} = 0.894$. The risk falls from 20% to about 11%, which is nearly half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.8,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        0.5
+       ]
+      },
+      "why": "The ratio is an exponent here, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-16",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A Cox regression with 4 coefficients is planned, with at least 10 events for each. About 25% of the patients are expected to have the event during the study. How many patients are needed?",
+   "why": {
+    "correct": "$4 \\times 10 = 40$ events are needed. With 25% having the event, that takes $\\frac{40}{0.25} = 160$ patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        10
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the number of events, not of patients."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.25
+       ]
+      },
+      "why": "Divide the 40 events by 0.25. You need more patients than events."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-hazard-ratio-cox-17",
+   "unit": "survival-analysis",
+   "topic": "hazard-ratio-cox",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial of a new pill reports for the time to a stroke: hazard ratio 0.78, 95% confidence interval 0.64 to 0.95. Complete the report.",
+   "why": {
+    "correct": "Rate, direction, interval. Add the absolute risks so that readers can judge the size."
+   },
+   "specific": {
+    "frame": "At any time during the trial, patients on the new pill had a ___ rate of stroke among those without one so far. The data are compatible with a reduction of the rate from ___. The result is ___ at the 5% level.",
+    "slots": {
+     "a": {
+      "label": "Estimate",
+      "options": [
+       "22% lower",
+       "78% lower",
+       "22% higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The rate is 78% of the other one, so it is 22% lower.",
+       "2": "A ratio below 1 means a lower rate."
+      }
+     },
+     "b": {
+      "label": "Interval",
+      "options": [
+       "5% to 36%",
+       "64% to 95%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are the ratios. The reductions are 1 minus them."
+      }
+     },
+     "c": {
+      "label": "Decision",
+      "options": [
+       "statistically significant",
+       "not statistically significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval does not contain 1."
+      }
+     }
+    },
+    "model": "At any time during the trial, patients on the new pill had a 22% lower rate of stroke among those without one so far. The data are compatible with a reduction of the rate from 5% to 36%. The result is statistically significant at the 5% level."
+   }
+  }
+ ]
+}
