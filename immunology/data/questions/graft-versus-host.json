@@ -221,7 +221,7 @@
    "why": {
     "correct": "Acceptance has a direction, and so does attack. Here one side is blind and the other is not.",
     "options": [
-     "Right: K cells carry k alone, and the F<sub>1</sub> mouse makes k itself. Radiation has also weakened its own T cells.",
+     "Right: K cells carry k alone, and the F<sub>1</sub> mouse makes k itself. Radiation has also weakened its own T cells. NK cells can resist such marrow, because it lacks type d, but a large dose gets past them.",
      "T cells against their own type d were removed in the thymus.",
      "Marrow cells carry MHC class I.",
      "T cells travel through the blood day and night."
@@ -566,46 +566,32 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A patient has three brothers and sisters with the same parents. What is the chance that at least one is HLA identical? Give a percentage.",
+   "q": "A center wants at least 4 million blood stem cells per kilogram of body weight. The patient weighs 70 kg, and the first collection from the donor gave 190 million. How many million more are needed?",
    "why": {
-    "correct": "Each fails to match with a chance of $\\frac{3}{4}$. $1 - \\left(\\frac{3}{4}\\right)^3 = 1 - 0.42 = 58\\%$."
+    "correct": "Needed: $70 \\times 4 = 280$ million. Still missing: $280 - 190 = 90$ million."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      100,
       {
-       "fn": "siblingMatch",
+       "fn": "mul",
        "args": [
-        3
+        70,
+        4
        ]
-      }
+      },
+      190
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.7,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 75,
-      "why": "You added three times 25%. With four siblings that would give 100%, which cannot be right."
-     },
-     {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "pow",
-         "args": [
-          0.75,
-          3
-         ]
-        }
-       ]
-      },
-      "why": "That is the chance that none matches."
+      "value": 280,
+      "why": "That is the whole dose. Take away what has been collected."
      }
     ]
    }
