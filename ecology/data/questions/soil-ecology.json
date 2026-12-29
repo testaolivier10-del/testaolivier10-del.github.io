@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "soil-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Water for plants in five soils",
+   "text": "Available water is what a soil can store for plants. The table gives it in inches of water for each foot of soil depth.",
+   "source": "Typical values, University of Minnesota Extension, from the NRCS Irrigation Guide",
+   "table": {
+    "caption": "Available water by texture",
+    "cols": [
+     "Soil texture",
+     "Available water (inches per foot of depth)"
+    ],
+    "rows": [
+     [
+      "Sand",
+      "0.25"
+     ],
+     [
+      "Sandy loam",
+      "1.45"
+     ],
+     [
+      "Loam",
+      "2.0"
+     ],
+     [
+      "Silt loam",
+      "2.4"
+     ],
+     [
+      "Clay",
+      "1.8"
+     ]
+    ]
+   }
+  },
+  "soil-ecology-s2": {
+   "kind": "visual",
+   "title": "Two pits",
+   "text": "The picture shows the walls of two soil pits. The left one is under grass in a dry region. The right one is under conifers in a cool, wet region.",
+   "invented": true,
+   "figure": "two-soil-profiles"
+  },
+  "soil-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Who holds the nutrients?",
+   "text": "Clay and humus carry negative charges that hold positive ions. The cation exchange capacity (CEC) of a soil is about the sum of the parts: the share of each part times its own CEC.",
+   "invented": true,
+   "table": {
+    "caption": "What two soils are made of (invented data for practice)",
+    "cols": [
+     "Part",
+     "Its own CEC (meq per 100 g)",
+     "Share in soil M",
+     "Share in soil N"
+    ],
+    "rows": [
+     [
+      "Kaolinite clay",
+      "10",
+      "20%",
+      "0%"
+     ],
+     [
+      "Smectite clay",
+      "90",
+      "0%",
+      "30%"
+     ],
+     [
+      "Humus",
+      "250",
+      "4%",
+      "2%"
+     ],
+     [
+      "Sand and silt",
+      "about 0",
+      "76%",
+      "68%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-soil-ecology-1",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list has the soil particles in order from largest to smallest?",
+   "options": [
+    "Clay, silt, sand",
+    "Silt, sand, clay",
+    "Sand, silt, clay",
+    "Sand, clay, silt"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sand is 0.05 to 2 mm across, silt 0.002 to 0.05 mm, and clay below 0.002 mm (U.S. system).",
+    "options": [
+     "That is from smallest to largest.",
+     "Sand is larger than silt.",
+     "Right: sand grains can be seen and felt, and clay particles are too small for an ordinary microscope to show well.",
+     "Clay is smaller than silt."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-2",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Roots reach 3.0 feet deep in a silt loam. How many inches of available water can that soil store for them?",
+   "stimulus": "soil-ecology-s1",
+   "why": {
+    "correct": "$2.4 \\times 3.0 = 7.2$ inches."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "in",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is for one foot of depth. The roots reach three feet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-3",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A meadow uses 0.30 inch of water a day. Write the setup for the number of days that a full silt loam with roots 3.0 feet deep can supply it without rain. Then give the days.",
+   "stimulus": "soil-ecology-s1",
+   "why": {
+    "correct": "$\\frac{7.2}{0.30} = 24$ days."
+   },
+   "setup": {
+    "answer": "2.4 * 3.0 / 0.30",
+    "mistakes": [
+     {
+      "expr": "2.4 * 3.0 * 0.30",
+      "why": "You multiplied by the daily use. Ask how many days of 0.30 inch fit into 7.2 inches."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2.4,
+         3
+        ]
+       },
+       0.3
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "eco-soil-ecology-4",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many days would a sand supply the same meadow with the same roots?",
+   "stimulus": "soil-ecology-s1",
+   "why": {
+    "correct": "$0.25 \\times 3.0 = 0.75$ inch, and $\\frac{0.75}{0.30} = 2.5$ days. The same dry spell that a silt loam bridges is a drought on sand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        3
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.25,
+        0.3
+       ]
+      },
+      "why": "That uses one foot of soil. The roots reach three feet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-5",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A clay can hold more water in all than a silt loam. Why does it have less available water?",
+   "stimulus": "soil-ecology-s1",
+   "options": [
+    "Clay lets the rain run straight through it to the rock",
+    "Clay grips much of its water too tightly",
+    "Clay has fewer pores than any other soil",
+    "Clay gives its water to the air before roots can use it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Total water and available water are different things.",
+    "options": [
+     "Water moves slowly through clay. Sand is the one that drains fast.",
+     "Right: in its tiny pores, water clings so strongly that plants wilt while the clay is still damp.",
+     "It has many. They are just very small.",
+     "Evaporation does not explain the difference between textures."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-6",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What made the pale E layer in the forest soil?",
+   "stimulus": "soil-ecology-s2",
+   "options": [
+    "Acid water washed iron and humus down",
+    "Snow bleached the ground from above in winter",
+    "White ash fell on the soil after a fire",
+    "Roots took up the colored minerals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the pair: a layer that lost something above a layer that gained it.",
+    "options": [
+     "Right: what is left is mostly pale quartz sand. The rusty layer below shows where the rest went.",
+     "Snow does not take the color out of soil.",
+     "The layer lies below the needles and the A layer, and the B layer below it holds what it lost.",
+     "Roots take up nutrients, but not enough iron to bleach a layer."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-7",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the dark layer so deep under the grass?",
+   "stimulus": "soil-ecology-s2",
+   "options": [
+    "Grass drops far more leaves than conifers drop needles",
+    "Dark dust from other places settles there each year",
+    "Fine roots die at depth and turn to humus",
+    "The parent material below grassland is black"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a conifer forest most dead matter lands on top, so the dark layer is thin.",
+    "options": [
+     "Leaves land on top. They would not darken the soil to half a meter.",
+     "Dust does not explain why the layer is full of old roots.",
+     "Right: organic matter is added inside the soil and not just on its surface.",
+     "The C layer in the picture is pale."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-8",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The climate of the grassland becomes much wetter for some thousands of years. What happens to the lime in its B layer?",
+   "stimulus": "soil-ecology-s2",
+   "options": [
+    "It moves up to the surface and forms a white crust",
+    "It stays where it is, since soils do not change",
+    "It turns into humus as more roots grow there",
+    "It is dissolved and washed down or away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lime in the profile is a sign that little water passes through. Wet climates leach it away.",
+    "options": [
+     "That happens in dry places, where water rises and evaporates.",
+     "Soils do change over such times. Climate is one of the forces that shape them.",
+     "Lime is a mineral. Humus comes from living things.",
+     "Right: more water moves down through the soil and carries dissolved lime with it."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-9",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the CEC of soil M, in meq per 100 g?",
+   "stimulus": "soil-ecology-s3",
+   "why": {
+    "correct": "Clay: $0.20 \\times 10 = 2$. Humus: $0.04 \\times 250 = 10$. Together 12 meq per 100 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        10
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.04,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 260,
+      "why": "You added the two CEC values. Weight each by its share of the soil."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        10
+       ]
+      },
+      "why": "That is the clay alone. Add the humus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-10",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of soil M's CEC comes from humus?",
+   "stimulus": "soil-ecology-s3",
+   "why": {
+    "correct": "$\\frac{10}{12} = 83\\%$, although humus is just 4% of the soil."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is humus as a share of the soil. The question asks for its share of the CEC."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-11",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Farming halves the humus in both soils. What percent of its CEC does soil N lose? Its CEC is 32 meq per 100 g before.",
+   "stimulus": "soil-ecology-s3",
+   "why": {
+    "correct": "Soil N: clay gives $0.30 \\times 90 = 27$, humus $0.02 \\times 250 = 5$. Halving the humus takes away 2.5: $\\frac{2.5}{32} = 7.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.5,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        12
+       ]
+      },
+      "why": "That is what soil M would lose: 5 of 12, or 42%."
+     },
+     {
+      "value": 50,
+      "why": "Half of the humus is lost, but most of the CEC of soil N comes from clay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-12",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which soil needs more care to keep its humus, and why?",
+   "stimulus": "soil-ecology-s3",
+   "options": [
+    "Soil N, because it has less humus to begin with",
+    "Soil M, because its clay holds few nutrients",
+    "Soil N, because smectite is the weaker clay",
+    "Neither, because sand and silt hold enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many old, strongly weathered soils of the wet tropics are like soil M. Their fertility sits in the humus and in the living plants.",
+    "options": [
+     "Its clay does most of the work, so it loses little.",
+     "Right: without humus it is left with a CEC of 2.",
+     "Smectite holds nine times as much as kaolinite here.",
+     "Sand and silt hold almost nothing."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-13",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Hans Jenny (1941) named factors that together form a soil. Which of these are among them? Select all that apply.",
+   "options": [
+    "Climate",
+    "The color of the soil",
+    "Living organisms",
+    "The number of horizons"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The five are climate, organisms, relief (the lie of the land), parent material and time.",
+    "options": [
+     "Right: water and warmth set how fast rock breaks down and what is washed out.",
+     "Not a factor: color is a result.",
+     "Right: roots, microbes and animals add, mix and change matter.",
+     "Not a factor: horizons are what the factors produce."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-14",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Soil is shaken with water in a jar and left to settle. After two days there are 4.5 cm of sand at the bottom, 3.5 cm of silt above it and 2.0 cm of clay on top. What percent of the soil is clay?",
+   "why": {
+    "correct": "The layers add to 10.0 cm. $\\frac{2.0}{10.0} = 20\\%$ clay. With 45% sand and 35% silt this is a loam."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        8
+       ]
+      },
+      "why": "You left the clay out of the total. Divide by all three layers, 10.0 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-15",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gardener spreads a nitrate fertilizer on sandy soil just before days of heavy rain. Where does most of the nitrate go?",
+   "options": [
+    "Onto the clay, which holds it for the roots",
+    "Down below the roots, with the water",
+    "Into the humus, where it stays for many years",
+    "Up to the surface, where it forms a crust"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small amounts at the time of growth lose less than one large dose before rain.",
+    "options": [
+     "Nitrate is negative, and clay is negative too. They repel each other, and sand has little clay.",
+     "Right: it is not held, and water passes quickly through sand.",
+     "Humus holds positive ions. Nitrate is a negative one.",
+     "Water is moving down in the rain and not up."
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-16",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A slope loses 0.80 mm of soil a year, while 0.05 mm of new soil forms. In how many years will 30 cm of topsoil be gone?",
+   "why": {
+    "correct": "The net loss is $0.80 - 0.05 = 0.75$ mm a year. 30 cm is 300 mm. $\\frac{300}{0.75} = 400$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        0.8
+       ]
+      },
+      "why": "You left out the new soil that forms each year."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        0.75
+       ]
+      },
+      "why": "Change 30 cm into 300 mm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-soil-ecology-17",
+   "unit": "climate-soils",
+   "topic": "soil-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each soil to its setting.",
+   "why": {
+    "correct": "In the U.S. system these are Oxisols, Mollisols and Histosols."
+   },
+   "specific": {
+    "frame": "Under old rainy tropical forest, soils are ___. Under dry-summer grassland, soils are ___. Where water stands all year, soils are ___.",
+    "slots": {
+     "a": {
+      "label": "Wet tropics",
+      "options": [
+       "deep, red and poor in nutrients",
+       "thin, black and rich in lime"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lime is washed out where so much rain falls."
+      }
+     },
+     "b": {
+      "label": "Grassland",
+      "options": [
+       "dark and fertile to some depth",
+       "pale and acid near the top"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is typical under conifers in cool, wet places."
+      }
+     },
+     "c": {
+      "label": "Standing water",
+      "options": [
+       "full of partly rotted plants",
+       "dry and salty at the surface"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Salt crusts form where water evaporates from dry ground."
+      }
+     }
+    },
+    "model": "Under old rainy tropical forest, soils are deep, red and poor in nutrients. Under grassland they are dark and fertile. Where water stands all year, they are full of partly rotted plants, as in peat."
+   }
+  }
+ ]
+}
