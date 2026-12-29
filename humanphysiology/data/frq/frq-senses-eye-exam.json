@@ -1,0 +1,215 @@
+{
+ "id": "frq-senses-eye-exam",
+ "type": "problem",
+ "points": 10,
+ "title": "Two findings in one eye exam",
+ "units": [
+  "sensory-physiology"
+ ],
+ "topics": [
+  "eye-optics",
+  "phototransduction-visual-pathways"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Results without glasses",
+  "invented": true,
+  "text": "Sam, an invented person of 50, says that road signs are blurred and that cars seem to “jump out” from both sides. The left and the right eye give the same distances. Each eye is then tested alone for gaps in the visual field.",
+  "table": {
+   "caption": "Eye exam (invented data for practice)",
+   "cols": [
+    "Test",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Far point",
+     "0.50 m"
+    ],
+    [
+     "Near point",
+     "0.25 m"
+    ],
+    [
+     "Visual field, left eye",
+     "Left half missing"
+    ],
+    [
+     "Visual field, right eye",
+     "Right half missing"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the refractive error. Find the lens that makes far things sharp, and the range of accommodation in diopters.",
+   "rubric": [
+    {
+     "point": "Myopia (nearsightedness), because the far point is close.",
+     "accept": [
+      "nearsighted",
+      "the focus lies in front of the retina"
+     ]
+    },
+    {
+     "point": "Lens: −1/0.50 = −2.0 D.",
+     "accept": [
+      "minus 2 D"
+     ]
+    },
+    {
+     "point": "Accommodation: 1/0.25 − 1/0.50 = 2.0 D.",
+     "accept": [
+      "4.0 − 2.0 = 2.0 D"
+     ]
+    }
+   ],
+   "sample": "The far point is only 0.50 m away, so Sam is nearsighted. A lens of −1/0.50 = −2.0 D makes far things appear at 0.50 m. From far point to near point the eye adds 1/0.25 − 1/0.50 = 4.0 − 2.0 = 2.0 D.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -1,
+       {
+        "fn": "div",
+        "args": [
+         1,
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "D",
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 2,
+       "why": "A nearsighted eye needs a lens that spreads light, so the sign is minus."
+      },
+      {
+       "value": -4,
+       "why": "That uses the near point. For far vision use the far point, 0.50 m."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Sam wears these glasses. Where is the near point now? Use it to explain why Sam takes the glasses off to read.",
+   "rubric": [
+    {
+     "point": "4.0 − 2.0 = 2.0 D is left, so the near point is 1/2.0 = 0.50 m.",
+     "accept": [
+      "0.50 m",
+      "50 cm"
+     ]
+    },
+    {
+     "point": "A book is held closer than that. Without glasses Sam sees sharply down to 0.25 m.",
+     "accept": [
+      "reading distance is closer than 0.50 m"
+     ]
+    }
+   ],
+   "sample": "The glasses take away 2.0 D. The most that eye and glasses reach together is 4.0 − 2.0 = 2.0 D, which is a distance of 0.50 m. A book is usually held at 0.3 to 0.4 m. Without the glasses the range reaches from 0.25 to 0.50 m, so the book is sharp.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sub",
+        "args": [
+         4,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "askUnit": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 0.25,
+       "why": "That is the near point without glasses. The glasses take away 2.0 D."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         6
+        ]
+       },
+       "why": "The lens is negative. Subtract 2.0 D from 4.0 D."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Where in the visual pathway is the fault that explains the visual fields? Say which axons are affected and which part of each retina they come from.",
+   "rubric": [
+    {
+     "point": "In the middle of the optic chiasm.",
+     "accept": [
+      "the chiasm"
+     ]
+    },
+    {
+     "point": "The axons that cross there are affected.",
+     "accept": [
+      "crossing axons"
+     ]
+    },
+    {
+     "point": "They come from the nasal (inner) half of each retina, which receives light from the outer half of the view.",
+     "accept": [
+      "nasal retina sees the outer field"
+     ]
+    }
+   ],
+   "sample": "The fault is in the middle of the optic chiasm. The axons that cross there come from the nasal half of each retina. The lens turns the image around, so the nasal half looks at the outer side: left for the left eye and right for the right eye. These are the missing halves."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A friend suggests stronger glasses for the gaps at the sides. Explain why this cannot work.",
+   "rubric": [
+    {
+     "point": "Glasses change where light is focused. The image on the retina is already complete.",
+     "accept": [
+      "the optics are not the problem for the gaps"
+     ]
+    },
+    {
+     "point": "The signals are lost behind the retina, on their way to the brain.",
+     "accept": [
+      "the axons do not conduct"
+     ]
+    }
+   ],
+   "sample": "A lens moves the focus onto the retina. Light from the sides does reach the retina, and the receptors respond to it. The message is lost later, where the crossing axons are damaged, and no lens can repair that."
+  }
+ ]
+}
