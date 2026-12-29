@@ -2,31 +2,36 @@
  "stimuli": {
   "pregnancy-birth-control-s1": {
    "kind": "quantitative",
-   "title": "A hormone that doubles",
-   "text": "In early pregnancy the level of hCG in the blood doubles about every 2 days. The table shows one person (invented).",
+   "title": "Who makes the progesterone?",
+   "text": "In a pregnancy progesterone comes from two places. The table shows how much each makes in four different weeks, counted from the last period.",
    "invented": true,
    "table": {
-    "caption": "hCG in the blood (invented data for practice)",
+    "caption": "Who makes the progesterone? (invented data for practice)",
     "cols": [
-     "Days after ovulation",
-     "hCG (units/L)"
+     "Week",
+     "Corpus luteum (mg per day)",
+     "Placenta (mg per day)"
     ],
     "rows": [
      [
-      "10",
-      "10"
+      "5",
+      "20",
+      "1"
+     ],
+     [
+      "8",
+      "16",
+      "14"
      ],
      [
       "12",
-      "20"
-     ],
-     [
-      "14",
+      "10",
       "40"
      ],
      [
-      "16",
-      "80"
+      "30",
+      "5",
+      "245"
      ]
     ]
    }
@@ -117,57 +122,30 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "If this goes on, on which day after ovulation will hCG reach 1,280 units/L?",
+   "q": "What percent of the progesterone comes from the placenta in week 12?",
    "stimulus": "pregnancy-birth-control-s1",
    "why": {
-    "correct": "$\\frac{1280}{10} = 128 = 2^7$, so 7 doublings, or 14 days: $10 + 14 = 24$."
+    "correct": "Both together make $10 + 40 = 50$ mg. $\\frac{40}{50} = 0.80$, or 80%."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "pct",
      "args": [
-      10,
-      {
-       "fn": "mul",
-       "args": [
-        2,
-        {
-         "fn": "div",
-         "args": [
-          {
-           "fn": "log10",
-           "args": [
-            {
-             "fn": "div",
-             "args": [
-              1280,
-              10
-             ]
-            }
-           ]
-          },
-          {
-           "fn": "log10",
-           "args": [
-            2
-           ]
-          }
-         ]
-        }
-       ]
-      }
+      40,
+      50
      ]
     },
     "prob": false,
-    "tol": 0.4,
+    "unit": "%",
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 14,
-      "why": "That is the time from day 10. Add the 10 days before."
+      "value": 40,
+      "why": "That is the amount in mg. Divide it by the total of both sources."
      },
      {
-      "value": 17,
-      "why": "Seven doublings take 14 days, not 7."
+      "value": 20,
+      "why": "That is the share of the corpus luteum."
      }
     ]
    }
@@ -180,22 +158,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "A home test turns positive at 25 units/L. She tests on day 11 and it is negative. What is the best reading?",
+   "q": "A woman has to have both ovaries removed. In which of these weeks would this most likely end the pregnancy, if she got no hormones?",
    "stimulus": "pregnancy-birth-control-s1",
    "options": [
-    "She is not pregnant",
-    "The test is broken",
-    "It was too early to tell",
-    "She has ovulated twice"
+    "In week 30",
+    "In week 12",
+    "In week 5",
+    "In no week of the four"
    ],
    "correct": 2,
    "why": {
-    "correct": "A negative test means that the level is below the limit of the test.",
+    "correct": "Look for the week in which there is no second source.",
     "options": [
-     "The table shows that hCG is present and rising.",
-     "It is working as it should at this level.",
-     "Right: the level is about 14 on day 11 and passes 25 between days 12 and 14.",
-     "Nothing points to that."
+     "The placenta makes 245 of the 250 mg by then.",
+     "The placenta already makes four times as much as the corpus luteum.",
+     "Right: nearly all progesterone comes from the corpus luteum, which is in an ovary.",
+     "That would need a placenta that is at work from the start."
     ]
    }
   },
@@ -207,22 +185,22 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "What does hCG do for the embryo?",
+   "q": "The level of hCG peaks around week 10 and then falls. Why does the pregnancy not end when it falls?",
    "stimulus": "pregnancy-birth-control-s1",
    "options": [
-    "It keeps the corpus luteum alive",
-    "It feeds the embryo with sugar",
-    "It sets off ovulation of a second egg",
-    "It starts the contractions of birth"
+    "The placenta makes the progesterone by then",
+    "The fetus can live without the lining by then",
+    "LH from the pituitary gland takes its place",
+    "The corpus luteum has turned into the placenta"
    ],
    "correct": 0,
    "why": {
-    "correct": "hCG acts on the same receptor as LH. It says: “I am here, keep the lining.”",
+    "correct": "hCG is a bridge. It holds until the placenta can take over.",
     "options": [
-     "Right: so progesterone stays high, and the lining is not shed.",
-     "It is a signal, not a food.",
-     "High progesterone prevents that.",
-     "Those come nine months later."
+     "Right: hCG keeps the corpus luteum alive, and that gland is no longer needed.",
+     "It depends on the uterus and the placenta until birth.",
+     "High progesterone and estrogen hold LH down during a pregnancy.",
+     "The placenta grows from outer cells of the embryo and from the lining of the uterus."
     ]
    }
   },
@@ -277,35 +255,41 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Assume that the risk with the condom stays at 13% each year. What is the chance of at least one pregnancy within 4 years?",
+   "q": "All 1,500 women change from the pill to a copper IUD. How many fewer pregnancies do you expect in a year?",
    "stimulus": "pregnancy-birth-control-s2",
    "why": {
-    "correct": "No pregnancy in 4 years: $0.87^4 = 0.573$. At least one: $1 - 0.573 = 0.43$."
+    "correct": "Pill: $15 \\times 7 = 105$. Copper IUD: $15 \\times 0.8 = 12$. The difference is $105 - 12 = 93$."
    },
    "numeric": {
     "from": {
-     "fn": "atLeastOne",
+     "fn": "sub",
      "args": [
-      0.13,
-      4
-     ]
-    },
-    "prob": true,
-    "tol": 0.01,
-    "mistakes": [
-     {
-      "value": 0.52,
-      "why": "Do not add the yearly risks. Multiply the chances of no pregnancy and subtract from 1."
-     },
-     {
-      "from": {
-       "fn": "pow",
+      {
+       "fn": "mul",
        "args": [
-        0.87,
-        4
+        15,
+        7
        ]
       },
-      "why": "That is the chance of no pregnancy at all."
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number with the copper IUD. Subtract it from the number with the pill."
+     },
+     {
+      "value": 6.2,
+      "why": "That is the difference for 100 women. Multiply by 15."
      }
     ]
    }

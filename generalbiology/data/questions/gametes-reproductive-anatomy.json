@@ -69,35 +69,31 @@
   },
   "gametes-reproductive-anatomy-s3": {
    "kind": "quantitative",
-   "title": "Three samples",
-   "text": "A clinic looks at three semen samples (invented). A sperm that swims forward is called progressive.",
+   "title": "Three rams before the mating season",
+   "text": "A vet examines three rams. All three make about 8 billion sperm a day. In a ram a sperm takes about 50 days to form.",
    "invented": true,
    "table": {
-    "caption": "Semen samples (invented data for practice)",
+    "caption": "Three rams before the mating season (invented data for practice)",
     "cols": [
-     "Sample",
-     "Volume (mL)",
-     "Sperm (million per mL)",
-     "Progressive (%)"
+     "Ram",
+     "Semen (mL)",
+     "What the microscope shows"
     ],
     "rows": [
      [
       "1",
-      "3.0",
-      "60",
-      "50"
+      "1.0",
+      "many sperm, most of them swim"
      ],
      [
       "2",
-      "1.5",
-      "80",
-      "10"
+      "0.9",
+      "fluid without sperm"
      ],
      [
       "3",
-      "4.0",
-      "0",
-      "none"
+      "1.1",
+      "many sperm, few of them swim"
      ]
     ]
    }
@@ -370,35 +366,29 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many million progressive sperm are in sample 1?",
+   "q": "About how many billion sperm are being made at any one time in ram 1, counting all stages?",
    "stimulus": "gametes-reproductive-anatomy-s3",
    "why": {
-    "correct": "$3.0 \\times 60 = 180$ million sperm, and half of them are progressive: 90 million."
+    "correct": "Each day 8 billion start, and each takes 50 days, so 50 days’ worth are under way: $8 \\times 50 = 400$ billion."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        3,
-        60
-       ]
-      },
-      0.5
+      8,
+      50
      ]
     },
     "prob": false,
-    "tol": 0.5,
+    "tol": 2,
     "mistakes": [
      {
-      "value": 180,
-      "why": "That is the total. Half of them swim forward."
+      "value": 8,
+      "why": "That is the number that is finished each day. Those that started on the 49 days before are still under way."
      },
      {
-      "value": 30,
-      "why": "That is per mL. The sample has 3.0 mL."
+      "value": 58,
+      "why": "You added. Each of the 50 days brings another 8 billion, so multiply."
      }
     ]
    }
@@ -411,7 +401,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Sample 3 has a normal volume but no sperm. The testes make sperm as usual. What fits best?",
+   "q": "Ram 2 makes sperm as usual, and the volume of its semen is normal. Why does the semen hold no sperm?",
    "stimulus": "gametes-reproductive-anatomy-s3",
    "options": [
     "The prostate is missing",
@@ -438,7 +428,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "In sample 2 the sperm have normal heads, but most do not swim. Under the electron microscope the middle piece looks empty. What is missing?",
+   "q": "The sperm of ram 3 have normal heads and tails, but the middle piece looks empty under the electron microscope. What is missing?",
    "stimulus": "gametes-reproductive-anatomy-s3",
    "options": [
     "Mitochondria",
