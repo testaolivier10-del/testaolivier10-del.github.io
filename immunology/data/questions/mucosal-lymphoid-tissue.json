@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "mucosal-lymphoid-tissue-s1": {
+   "kind": "quantitative",
+   "title": "Beads in the gut",
+   "text": "Tiny beads, the size of bacteria, are placed in a tied off piece of mouse intestine. After an hour the lab counts beads that have crossed the lining. Other mice of the same strains get an oral vaccine, and IgA in the gut is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of beads and response to an oral vaccine (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Beads crossing over a patch (per mm²)",
+     "Beads crossing elsewhere (per mm²)",
+     "IgA after the oral vaccine (units)"
+    ],
+    "rows": [
+     [
+      "ordinary",
+      "560",
+      "7",
+      "100"
+     ],
+     [
+      "without M cells",
+      "12",
+      "6",
+      "24"
+     ]
+    ]
+   }
+  },
+  "mucosal-lymphoid-tissue-s2": {
+   "kind": "quantitative",
+   "title": "Marked cells on a journey",
+   "text": "B cells and T cells in the Peyer's patches of a mouse are marked by light on day 0. An oral vaccine was given three days before. The lab looks for marked cells that were activated by the vaccine.",
+   "invented": true,
+   "table": {
+    "caption": "Marked activated cells by place and day (invented data for practice)",
+    "cols": [
+     "Place",
+     "Day 1",
+     "Day 2",
+     "Day 4",
+     "Day 7"
+    ],
+    "rows": [
+     [
+      "Peyer's patches",
+      "9,000",
+      "6,000",
+      "2,500",
+      "800"
+     ],
+     [
+      "mesenteric lymph nodes",
+      "400",
+      "3,200",
+      "1,100",
+      "300"
+     ],
+     [
+      "blood",
+      "20",
+      "500",
+      "900",
+      "100"
+     ],
+     [
+      "wall of the gut, outside the patches",
+      "30",
+      "200",
+      "4,800",
+      "9,500"
+     ],
+     [
+      "skin",
+      "0",
+      "2",
+      "5",
+      "4"
+     ]
+    ]
+   }
+  },
+  "mucosal-lymphoid-tissue-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to give one vaccine",
+   "text": "Volunteers get the same protein vaccine with a helper substance by one of three routes. Four weeks later antibody is measured in several fluids.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody by route, as a percentage of the highest value in each column (invented data for practice)",
+    "cols": [
+     "Route",
+     "IgA in the nose",
+     "IgA in the gut",
+     "IgG in the blood"
+    ],
+    "rows": [
+     [
+      "nose spray",
+      "80",
+      "6",
+      "35"
+     ],
+     [
+      "drink",
+      "9",
+      "90",
+      "20"
+     ],
+     [
+      "shot in the arm",
+      "3",
+      "2",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-mucosal-lymphoid-tissue-1",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In ordinary mice, how many times more beads cross over a patch than elsewhere?",
+   "stimulus": "mucosal-lymphoid-tissue-s1",
+   "why": {
+    "correct": "$\\frac{560}{7} = 80$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      560,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        560,
+        12
+       ]
+      },
+      "why": "You compared with mice without M cells. Stay in the first row."
+     },
+     {
+      "value": 553,
+      "why": "That is the difference. The question asks how many times more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-2",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "mucosal-lymphoid-tissue-s1",
+   "options": [
+    "M cells make the IgA that is measured in the gut",
+    "M cells are found in the whole lining at equal density",
+    "M cells keep the beads out and weaken the oral vaccine",
+    "M cells let the beads in and help the oral vaccine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A door for samples: few cells, and most of the traffic.",
+    "options": [
+     "IgA comes from plasma cells. M cells bring them the antigen.",
+     "Uptake elsewhere hardly changes, so few of them are there.",
+     "Without them fewer beads cross, not more.",
+     "Right: without them the beads stay out and IgA falls to about a quarter."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-3",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "IgA is lower without M cells, but it does not fall to zero. What fits best?",
+   "stimulus": "mucosal-lymphoid-tissue-s1",
+   "options": [
+    "Beads and vaccines are handled by different organs",
+    "Mice without M cells make M cells after a vaccine",
+    "Antigen is not needed for a response in the gut",
+    "Antigen also gets in by other, smaller routes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "M cells are the main way in for particles. They are not the sole one.",
+    "options": [
+     "Both are in the gut, and both lose when M cells are gone.",
+     "Nothing in the data points to that.",
+     "IgA rises after a vaccine because of the antigen.",
+     "Right: some passes through or between other lining cells, and dendritic cells reach for some."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-4",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some harmful bacteria and viruses infect the gut through M cells. Why can this happen at all?",
+   "stimulus": "mucosal-lymphoid-tissue-s1",
+   "options": [
+    "A cell that makes much mucus attracts microbes",
+    "A cell that kills microbes is attacked by them first",
+    "A door for samples is also a door for microbes",
+    "A cell that carries antibody binds each microbe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Taking samples has a price. Good defense right behind the door pays it.",
+    "options": [
+     "M cells have little mucus above them. That is one reason why microbes reach them.",
+     "M cells are not killers. They pass on what they take up.",
+     "Right: the door does not check who passes. The immune cells behind it do.",
+     "They do bind some IgA, but the entry of a microbe does not depend on that alone."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-5",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "order",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use the table to put the stations of the journey in order.",
+   "stimulus": "mucosal-lymphoid-tissue-s2",
+   "options": [
+    "Peyer's patch",
+    "mesenteric lymph node",
+    "blood",
+    "wall of the gut"
+   ],
+   "why": {
+    "correct": "Find the day on which each place peaks: day 1, day 2, day 4, day 7. The cells leave by lymph and come back by blood."
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-6",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 7, what percentage of the marked activated cells in the five places is in the wall of the gut?",
+   "stimulus": "mucosal-lymphoid-tissue-s2",
+   "why": {
+    "correct": "Total: $800 + 300 + 100 + 9{,}500 + 4 = 10{,}704$. Share: $\\frac{9{,}500}{10{,}704} = 0.888$, about 89%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9500,
+      {
+       "fn": "add",
+       "args": [
+        800,
+        300,
+        100,
+        9500,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9500,
+        9000
+       ]
+      },
+      "why": "You divided by the cells of day 1 in one place. Use all cells of day 7."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9500,
+        {
+         "fn": "add",
+         "args": [
+          9000,
+          400,
+          20,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "You used the total of day 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-7",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Skin has blood vessels too, and still the cells do not settle there. Why?",
+   "stimulus": "mucosal-lymphoid-tissue-s2",
+   "options": [
+    "They stay in the blood and do not enter tissues",
+    "They are kept in the gut by the mucus",
+    "They carry a homing molecule that fits vessels of the gut",
+    "They die as soon as they reach the blood vessels of the skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dendritic cells of the gut give out this address during activation.",
+    "options": [
+     "They leave it in the gut wall in large numbers.",
+     "They leave the blood from below. Mucus is on the other side of the lining.",
+     "Right: the α4β7 integrin holds on to MAdCAM-1, which skin vessels do not show.",
+     "No loss is shown. The cells are found in the gut instead."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-8",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mice now get an antibody that blocks α4β7. Which number of the table would change most?",
+   "stimulus": "mucosal-lymphoid-tissue-s2",
+   "options": [
+    "9,500 in the wall of the gut on day 7",
+    "4 in the skin on day 7",
+    "9,000 in Peyer's patches on day 1",
+    "3,200 in the mesenteric nodes on day 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A drug of this kind is used in inflammatory bowel disease. It acts mostly on the gut.",
+    "options": [
+     "Right: the cells could no longer stop in vessels of the gut and would stay in the blood or go elsewhere.",
+     "A small rise is possible, but the great loss is in the gut.",
+     "These cells were there when they were marked.",
+     "They arrive there by lymph, which needs no stop in a blood vessel."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-9",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus enters through the nose. Judging by this table, which route gives most antibody at the door?",
+   "stimulus": "mucosal-lymphoid-tissue-s3",
+   "options": [
+    "The three routes do about equally well",
+    "Shot in the arm",
+    "Drink",
+    "Nose spray"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Where a response starts decides much about where it ends.",
+    "options": [
+     "The values are 80, 9 and 3.",
+     "It gives most IgG in the blood, and 3 for IgA in the nose.",
+     "It works best in the gut and gives 9 in the nose.",
+     "Right: 80 for IgA in the nose, against 9 and 3."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-10",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the table say about the idea of one common system for all moist linings?",
+   "stimulus": "mucosal-lymphoid-tissue-s3",
+   "options": [
+    "It holds fully: a response in one lining covers the others",
+    "It fails: linings do not share anything",
+    "It holds in part: linings share a little and differ a lot",
+    "It is a matter that antibody levels say nothing about"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Breast milk is another shared case: it carries IgA against microbes of the mother's gut.",
+    "options": [
+     "Then the spray would give much more than 6 in the gut.",
+     "9 and 6 are above the values after a shot.",
+     "Right: a drink gives 9 in the nose, more than a shot, but far less than a spray.",
+     "Antibody at each lining is just what such an idea predicts."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-11",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shot gives little IgA at the linings, and most vaccines are shots. Why do they still protect well against many diseases?",
+   "stimulus": "mucosal-lymphoid-tissue-s3",
+   "options": [
+    "IgG in the blood turns into IgA when it reaches a lining",
+    "A shot closes the M cells, so that microbes stay outside",
+    "IgG in blood and tissue stops the microbe from spreading",
+    "A shot moves the plasma cells of the gut into the arm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Protection against illness and protection against carrying a microbe are two things.",
+    "options": [
+     "A finished antibody does not change its class.",
+     "A shot does not act on M cells.",
+     "Right: many diseases become severe only when the microbe goes beyond the lining. IgG also seeps into the lungs.",
+     "Plasma cells of the gut stay where they are."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-12",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is special about the lining over a Peyer's patch?",
+   "options": [
+    "A gap in the lining through which food reaches the blood",
+    "A double layer of cells that keeps antigen out",
+    "M cells, which cut antigen into peptides for T cells",
+    "M cells, with little mucus above and a pocket below"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the pocket under an M cell, dendritic cells and lymphocytes wait.",
+    "options": [
+     "There is no gap. The cells are joined as elsewhere.",
+     "The lining is a single layer, and here it lets samples in.",
+     "They pass antigen on mostly as it is. Dendritic cells cut it up.",
+     "Right: all of this makes it easy to pass samples through."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-13",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a piece of small intestine there is one intraepithelial lymphocyte for every 8 lining cells. The piece has 36,000 lining cells. In a sick gut the ratio is 1 to 2. How many more lymphocytes are in the lining of a sick piece of the same size?",
+   "why": {
+    "correct": "Healthy: $\\frac{36{,}000}{8} = 4{,}500$. Sick: $\\frac{36{,}000}{2} = 18{,}000$. The difference is 13,500."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        36000,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        36000,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 18000,
+      "why": "That is the number in the sick piece. Subtract the healthy one."
+     },
+     {
+      "value": 4500,
+      "why": "That is the number in the healthy piece."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-14",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does a Peyer's patch differ from a lymph node in the way antigen reaches it?",
+   "options": [
+    "It comes straight through the lining above",
+    "It comes by lymph vessels from the skin",
+    "It comes from the bone marrow with new B cells",
+    "It comes with the blood, as in the spleen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three organs, three sources: lymph for the node, blood for the spleen, the gut for the patch.",
+    "options": [
+     "Right: M cells pass it on. A lymph node gets its antigen by lymph vessels from the tissue around it.",
+     "Skin drains to lymph nodes, such as those in the armpit.",
+     "New B cells bring no antigen with them.",
+     "The spleen filters blood. The patch samples the gut."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-15",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person loses 5 cm of the last part of the small intestine, with a few patches in it, in an operation. What do you expect of IgA in the rest of the gut?",
+   "options": [
+    "A loss in the 5 cm next to the cut, since each patch serves its own spot",
+    "Little change, since other patches supply the whole gut",
+    "A complete loss, since IgA is made inside the patches",
+    "A rise, since patches hold the making of IgA back"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many starting places and one shared route make the system hard to break.",
+    "options": [
+     "The round trip through the blood spreads the cells.",
+     "Right: activated cells travel by blood and settle along the gut, wherever they started.",
+     "IgA is made by plasma cells all along the lamina propria.",
+     "Patches are where the makers of IgA start out."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-16",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where in the gut wall do immune responses to swallowed antigens start? Select all that apply.",
+   "options": [
+    "The tips of the villi",
+    "Peyer's patches",
+    "Isolated lymphoid follicles",
+    "The mucus",
+    "The muscle layer"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look for follicles: naive B cells need them. The rest of the wall is where the finished cells work.",
+    "options": [
+     "These absorb food. They hold effector cells and no follicles.",
+     "They have follicles, T cell areas and M cells.",
+     "They are small and many, and B cell responses start there too.",
+     "Mucus holds secreted IgA and microbes, not naive lymphocytes.",
+     "It moves the gut and has no lymphoid tissue for starting responses."
+    ]
+   }
+  },
+  {
+   "id": "imm-mucosal-lymphoid-tissue-17",
+   "unit": "mucosal-immunity",
+   "topic": "mucosal-lymphoid-tissue",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about intraepithelial lymphocytes is true? Select all that apply.",
+   "options": [
+    "They are B cells that release IgA into the gut",
+    "Many are CD8 T cells that stay in the lining and kill damaged cells",
+    "They carry antigen from the gut to the follicle",
+    "They are a sign of illness wherever they are found"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Some have gamma delta receptors, above all in mice.",
+    "options": [
+     "IgA comes from plasma cells in the lamina propria.",
+     "They sit among the lining cells and can act at once.",
+     "M cells and dendritic cells do that.",
+     "They are part of a healthy lining. A high number can be a sign of illness."
+    ]
+   }
+  }
+ ]
+}
