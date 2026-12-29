@@ -706,6 +706,52 @@
     },
     "model": "Assimilation efficiency is high. The production efficiency of the lioness is low, and most of her energy leaves as heat."
    }
+  },
+  {
+   "id": "eco-trophic-efficiency-pyramids-17",
+   "unit": "food-webs-energy",
+   "topic": "trophic-efficiency-pyramids",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A marsh makes 12,000 kJ of plant matter per m² a year. The trophic efficiency is 8% from plants to insects and 12% from insects to spiders. What is the yearly production of the spiders, in kJ per m²?",
+   "why": {
+    "correct": "Insects: $12{,}000 \\times 0.08 = 960$. Spiders: $960 \\times 0.12 = 115$ kJ per m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12000,
+      {
+       "fn": "mul",
+       "args": [
+        0.08,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/m²",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 960,
+      "why": "That is the production of the insects. Take one more step."
+     },
+     {
+      "value": 120,
+      "why": "You used 10% twice. The question gives a value for each step."
+     },
+     {
+      "value": 2400,
+      "why": "You added 8% and 12%. Efficiencies in a row are multiplied."
+     }
+    ]
+   }
   }
  ]
 }
