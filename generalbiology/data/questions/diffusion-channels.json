@@ -1,0 +1,766 @@
+{
+ "stimuli": {
+  "diffusion-channels-s1": {
+   "kind": "quantitative",
+   "title": "A dye spreading in gel",
+   "text": "Drops of blue dye are placed on a slab of clear gel. A student times how long the edge of the color takes to travel different distances.",
+   "invented": true,
+   "table": {
+    "caption": "Time for a small dye molecule to diffuse (invented data for practice)",
+    "cols": [
+     "Distance (µm)",
+     "Time (s)"
+    ],
+    "rows": [
+     [
+      "10",
+      "0.1"
+     ],
+     [
+      "100",
+      "10"
+     ],
+     [
+      "1,000",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "diffusion-channels-s2": {
+   "kind": "quantitative",
+   "title": "Breathing through the skin",
+   "text": "Some salamanders have no lungs. Oxygen diffuses in through their wet skin. The rate depends on three things: skin area × difference in oxygen ÷ thickness of the skin.",
+   "invented": true,
+   "table": {
+    "caption": "Three salamanders without lungs (invented data for practice)",
+    "cols": [
+     "Salamander",
+     "Skin area (cm<sup>2</sup>)",
+     "Difference in oxygen (units)",
+     "Skin thickness (µm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "30",
+      "8",
+      "20"
+     ],
+     [
+      "2",
+      "30",
+      "8",
+      "40"
+     ],
+     [
+      "3",
+      "45",
+      "4",
+      "20"
+     ]
+    ]
+   }
+  },
+  "diffusion-channels-s3": {
+   "kind": "quantitative",
+   "title": "Two ways into a cell",
+   "text": "A lab measures how fast two substances enter the same kind of cell at different outside concentrations. Inside the cell, both are used up at once, so the inside concentration stays near zero.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of two substances (mM is millimolar, a thousandth of a mole per liter) (invented data for practice)",
+    "cols": [
+     "Outside concentration (mM)",
+     "Fructose uptake (units)",
+     "Substance N uptake (units)"
+    ],
+    "rows": [
+     [
+      "5",
+      "20",
+      "3"
+     ],
+     [
+      "10",
+      "30",
+      "6"
+     ],
+     [
+      "20",
+      "40",
+      "12"
+     ],
+     [
+      "40",
+      "48",
+      "24"
+     ],
+     [
+      "80",
+      "53",
+      "48"
+     ]
+    ]
+   }
+  },
+  "diffusion-channels-s4": {
+   "kind": "quantitative",
+   "title": "Tunnel or ferry?",
+   "text": "Two purified transport proteins are placed in artificial membranes. Each is given a steep gradient of the ion or molecule that it carries.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of two transport proteins (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Particles moved per second by one protein"
+    ],
+    "rows": [
+     [
+      "P",
+      "2.0 × 10<sup>7</sup>"
+     ],
+     [
+      "Q",
+      "5.0 × 10<sup>2</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-diffusion-channels-1",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes sugar spread through still tea without stirring?",
+   "options": [
+    "The water pushes sugar toward the places that lack it",
+    "The random motion of the molecules",
+    "The attraction of the sugar molecules for each other",
+    "The energy released as the sugar reacts with the water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No molecule knows where to go. Spreading is what random motion looks like when many particles start in one place.",
+    "options": [
+     "Water does not seek out empty places. It bumps the sugar from all sides.",
+     "Right: random moves carry more sugar out of a crowded place than into it.",
+     "Attraction would hold them together, not spread them.",
+     "Sugar does not react with water here. Dissolved sugar is still sugar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-2",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "When the distance becomes 10 times longer, how many times longer does diffusion take?",
+   "stimulus": "diffusion-channels-s1",
+   "why": {
+    "correct": "$\\frac{10}{0.1} = 100$ times. The next step, from 10 s to 1,000 s, is 100 times again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That would be true if time grew in step with distance. Compare the times in the table."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-3",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Time grows with the square of the distance. How many seconds would the dye need for 400 µm?",
+   "stimulus": "diffusion-channels-s1",
+   "why": {
+    "correct": "400 µm is 4 times 100 µm, so the time is 4<sup>2</sup> = 16 times as long: 16 × 10 s = 160 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "pow",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        4
+       ]
+      },
+      "why": "Four times the distance takes 4 × 4 times as long, not 4 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-4",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data suggest about living things?",
+   "stimulus": "diffusion-channels-s1",
+   "options": [
+    "Large animals should have larger cells than small animals have",
+    "Diffusion is too slow to be of any use to a cell",
+    "Diffusion could carry oxygen from your lungs to your feet in a day",
+    "Diffusion serves a single cell well, but a large body needs a flow such as blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is one reason cells are small and large animals have hearts.",
+    "options": [
+     "A larger cell would have longer distances inside, and diffusion would be slower.",
+     "Across 10 µm it takes a tenth of a second.",
+     "That is over a meter. At a thousand times the last distance, the time is a million times longer.",
+     "Right: fast over micrometers, hopeless over a meter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-5",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find area × difference ÷ thickness for salamander 1.",
+   "stimulus": "diffusion-channels-s2",
+   "why": {
+    "correct": "$\\frac{30 \\times 8}{20} = 12$. This number has no use alone, but you can compare animals with it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        8
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          8
+         ]
+        },
+        20
+       ]
+      },
+      "why": "Thicker skin slows diffusion, so divide by the thickness."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-6",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times faster does oxygen enter salamander 1 than salamander 3? Write the setup, then the number.",
+   "stimulus": "diffusion-channels-s2",
+   "why": {
+    "correct": "Salamander 1 gives 12 and salamander 3 gives 9. $\\frac{12}{9} = 1.33$."
+   },
+   "setup": {
+    "answer": "(30*8/20) / (45*4/20)",
+    "mistakes": [
+     {
+      "expr": "(45*4/20) / (30*8/20)",
+      "why": "That compares salamander 3 with salamander 1. Put salamander 1 on top."
+     },
+     {
+      "expr": "(30*8*20) / (45*4/20)",
+      "why": "Thicker skin slows diffusion, so divide by the thickness in both animals."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           30,
+           8
+          ]
+         },
+         20
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           45,
+           4
+          ]
+         },
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-7",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Salamanders 1 and 2 differ in one way. What does the comparison show?",
+   "stimulus": "diffusion-channels-s2",
+   "options": [
+    "Doubling the thickness halves the rate",
+    "Doubling the thickness doubles the rate",
+    "Doubling the area halves the rate",
+    "Doubling the difference in oxygen doubles the rate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare animals that differ in one thing. Lungs, gills and thin skin all share the same plan: large area, short distance.",
+    "options": [
+     "Right: 12 falls to 6 when 20 µm becomes 40 µm.",
+     "The path is longer, so less oxygen arrives each second.",
+     "Their areas are equal, so this pair says nothing about area.",
+     "That is true in general, but these two have the same difference."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-8",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Salamander 1 moves into warm, still water that holds half as much oxygen. Its blood still carries little. What happens to its supply?",
+   "stimulus": "diffusion-channels-s2",
+   "options": [
+    "It rises, because warm molecules move faster and that outweighs the rest",
+    "It stays the same, because the skin area has not changed",
+    "It falls, because the oxygen difference across the skin is smaller",
+    "It falls, because the skin becomes thicker in warm water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many lungless salamanders live in cold, flowing streams, which hold more oxygen.",
+    "options": [
+     "Warmth speeds molecules by a few percent. Halving the oxygen matters far more.",
+     "Area is one of three things in the rate. The difference has fallen.",
+     "Right: a smaller gradient means slower diffusion.",
+     "Nothing in the question says that the skin changes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-9",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which substance crosses by way of a carrier protein, and how can you tell?",
+   "stimulus": "diffusion-channels-s3",
+   "options": [
+    "Substance N, because its uptake doubles each time the concentration doubles",
+    "Fructose, because its uptake levels off at high concentrations",
+    "Substance N, because its uptake is slower than fructose at the start",
+    "Fructose, because its uptake falls at high concentrations"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leveling off is called saturation. It is the mark of a limited number of proteins.",
+    "options": [
+     "That steady rise is what you see when there is no protein to fill up.",
+     "Right: once nearly all carriers are busy, more fructose cannot go faster.",
+     "Speed at one concentration does not tell you the route.",
+     "It does not fall. It rises by less and less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-10",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pattern continues, what is the uptake of substance N at 100 mM?",
+   "stimulus": "diffusion-channels-s3",
+   "why": {
+    "correct": "Uptake is 0.6 units for each mM: $\\frac{48}{80} = 0.6$. At 100 mM that is 60 units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        48,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        48,
+        20
+       ]
+      },
+      "why": "Add 0.6 units, not 1 unit, for each extra mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-11",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cell makes twice as many fructose carriers. What happens at 80 mM?",
+   "stimulus": "diffusion-channels-s3",
+   "options": [
+    "Fructose uptake stays near 53, because the outside concentration has not changed",
+    "Both uptakes double, because the membrane now has more ways through",
+    "Fructose uptake halves, because the carriers share the same fructose",
+    "Fructose uptake roughly doubles, and substance N stays near 48"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Muscle and fat cells do something similar with glucose: insulin makes them put more glucose carriers in the membrane.",
+    "options": [
+     "At 80 mM the carriers are the limit, and there are now more of them.",
+     "Substance N does not use the carrier.",
+     "There is plenty of fructose. Each carrier stays busy.",
+     "Right: more carriers raise the ceiling, for their own passenger."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-12",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which description fits substance N?",
+   "stimulus": "diffusion-channels-s3",
+   "options": [
+    "A small nonpolar molecule that slips between the lipids",
+    "A small ion with one positive charge",
+    "A large polar sugar that has six carbons",
+    "A protein that is released by a neighbor cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Straight line: no limit on the number of ways through, so it crosses the lipid itself.",
+    "options": [
+     "Right: it needs no protein, so its uptake follows the gradient in a straight line.",
+     "An ion is held back by the oily middle and needs a protein.",
+     "A sugar like fructose needs a carrier, and its uptake would level off.",
+     "A protein is far too large to slip through the bilayer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-13",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster is protein P than protein Q?",
+   "stimulus": "diffusion-channels-s4",
+   "why": {
+    "correct": "$\\frac{2.0 \\times 10^{7}}{5.0 \\times 10^{2}} = 4.0 \\times 10^{4}$, or 40,000 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20000000.0,
+      500.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500.0,
+        20000000.0
+       ]
+      },
+      "why": "That is upside down. Put the faster one on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-14",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein P is open for 0.0010 s. How many seconds does one protein Q need to move the same number of particles?",
+   "stimulus": "diffusion-channels-s4",
+   "why": {
+    "correct": "P moves 2.0 × 10<sup>7</sup> × 0.0010 = 2.0 × 10<sup>4</sup> particles. Q needs $\\frac{2.0 \\times 10^{4}}{5.0 \\times 10^{2}} = 40$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20000000.0,
+        0.001
+       ]
+      },
+      500.0
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20000000.0,
+        500.0
+       ]
+      },
+      "why": "That is for one full second of P. It was open for a thousandth of a second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-15",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the data is best?",
+   "stimulus": "diffusion-channels-s4",
+   "options": [
+    "P is a carrier, because carriers use energy to run faster",
+    "Q is a channel, because it lets few particles past at a time",
+    "P is a channel and Q is a carrier, because a carrier has to change shape for each passenger",
+    "P and Q are the same kind of protein, with P in a more fluid membrane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A tunnel beats a ferry. Nerve cells use channels when a signal has to be fast.",
+    "options": [
+     "In facilitated diffusion neither type uses energy from the cell.",
+     "A channel is an open tunnel, and it is the faster type.",
+     "Right: changing shape takes time, while an open tunnel lets a stream flow.",
+     "Fluidity could not explain a 40,000 fold difference."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-16",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solute is at equal concentrations on both sides of a membrane that it can cross. Which statements are true? Select all that apply.",
+   "options": [
+    "Its molecules have stopped moving",
+    "More of it moves in than out",
+    "It crosses in both directions at equal rates",
+    "The cell spends energy to keep it balanced"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Equilibrium means no <i>net</i> change. It does not mean no movement.",
+    "options": [
+     "Not true. Molecules keep moving at any temperature found in life.",
+     "Not true. The two rates are equal, so nothing changes overall.",
+     "Right: this is a dynamic equilibrium.",
+     "Not true. Balance is where diffusion ends by itself."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-17",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these need a transport protein to cross a membrane at a useful speed? Select all that apply.",
+   "options": [
+    "Oxygen, O<sub>2</sub>",
+    "Sodium ions, Na<sup>+</sup>",
+    "Carbon dioxide, CO<sub>2</sub>",
+    "Glucose"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask two things: is it charged or polar, and is it large?",
+    "options": [
+     "Not this one. It is small and nonpolar, so it slips through.",
+     "Right: a charge is held back by the oily middle.",
+     "Not this one. It is small and nonpolar.",
+     "Right: it is polar and fairly large."
+    ]
+   }
+  },
+  {
+   "id": "gbi-diffusion-channels-18",
+   "unit": "membranes-transport",
+   "topic": "diffusion-channels",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose enters a red blood cell through a carrier. Complete the statement.",
+   "why": {
+    "correct": "The carrier only offers a path. The gradient sets the direction."
+   },
+   "specific": {
+    "frame": "Glucose moves from ___ concentration, and the cell spends ___. If the outside and inside concentrations become equal, net movement ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "high to low",
+       "low to high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A passive carrier cannot move glucose up its gradient."
+      }
+     },
+     "b": {
+      "label": "Energy",
+      "options": [
+       "no energy",
+       "energy on each trip"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Facilitated diffusion is passive. The gradient does the work."
+      }
+     },
+     "c": {
+      "label": "At balance",
+      "options": [
+       "stops",
+       "continues inward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With no gradient there is no net movement either way."
+      }
+     }
+    },
+    "model": "Glucose moves from high to low concentration, and the cell spends no energy. If the outside and inside concentrations become equal, net movement stops."
+   }
+  }
+ ]
+}
