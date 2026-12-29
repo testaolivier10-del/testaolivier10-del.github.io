@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "fertilization-gastrulation-s1": {
+   "kind": "quantitative",
+   "title": "Smaller and smaller",
+   "text": "The eggs of a marine worm are watched after fertilization at 18 °C. The embryo does not change in size.",
+   "invented": true,
+   "table": {
+    "caption": "Cells of the embryo (invented data for practice)",
+    "cols": [
+     "Hours after fertilization",
+     "Cells",
+     "Mean cell diameter (µm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1",
+      "160"
+     ],
+     [
+      "3",
+      "8",
+      "80"
+     ],
+     [
+      "6",
+      "64",
+      "40"
+     ],
+     [
+      "9",
+      "512",
+      "20"
+     ]
+    ]
+   }
+  },
+  "fertilization-gastrulation-s2": {
+   "kind": "quantitative",
+   "title": "Eggs that lose their guard",
+   "text": "Sea urchin eggs are treated in different ways before or after sperm are added. A drug can block the release of calcium ions inside the egg. An injection can raise calcium ions without any sperm.",
+   "invented": true,
+   "table": {
+    "caption": "Sea urchin eggs (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Envelope rises?",
+     "Sperm inside, on average",
+     "Normal embryos (%)"
+    ],
+    "rows": [
+     [
+      "Sperm, no treatment",
+      "yes",
+      "1.0",
+      "94"
+     ],
+     [
+      "Drug, then sperm",
+      "no",
+      "5.2",
+      "2"
+     ],
+     [
+      "Calcium injected, then sperm",
+      "yes",
+      "0",
+      "0"
+     ],
+     [
+      "Calcium injected, no sperm",
+      "yes",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "fertilization-gastrulation-s3": {
+   "kind": "quantitative",
+   "title": "Three spots of dye",
+   "text": "On a frog blastula a harmless dye marks cells in three places. After gastrulation and some days of growth, the dye is found again.",
+   "invented": true,
+   "table": {
+    "caption": "Where the cells go (invented data for practice)",
+    "cols": [
+     "Spot on the blastula",
+     "Where the cells are after gastrulation",
+     "What they become"
+    ],
+    "rows": [
+     [
+      "Top",
+      "outside",
+      "skin and brain"
+     ],
+     [
+      "Belt around the middle",
+      "between the two others",
+      "muscle, blood and kidney"
+     ],
+     [
+      "Bottom",
+      "deep inside",
+      "lining of the gut and liver"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fertilization-gastrulation-1",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many rounds of division took place between hour 0 and hour 9?",
+   "stimulus": "fertilization-gastrulation-s1",
+   "why": {
+    "correct": "$512 = 2^9$, so 9 rounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        512
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 512,
+      "why": "That is the number of cells. Count how often you double 1 to reach 512."
+     },
+     {
+      "value": 3,
+      "why": "That is the number of steps in the table. Each step is a factor of 8, or three rounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-2",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes does one round take?",
+   "stimulus": "fertilization-gastrulation-s1",
+   "why": {
+    "correct": "$\\frac{9 \\times 60}{9} = 60$ minutes per round."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9,
+        60
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is the time between two rows. Each row is three rounds after the last."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-3",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is the total volume of all cells the same at hour 0 and hour 9? The volume of a ball goes with the diameter cubed.",
+   "stimulus": "fertilization-gastrulation-s1",
+   "options": [
+    "Yes: 512 cells with 1/512 of the volume each",
+    "No: the volume is 8 times smaller at hour 9",
+    "No: the volume is 512 times larger at hour 9",
+    "It is impossible to tell from diameters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cleavage cuts one big cell into many. It is division without growth.",
+    "options": [
+     "Right: the diameter is 8 times smaller, and $8^3 = 512$.",
+     "Each cell is 8 times narrower, but there are many more of them.",
+     "That would need growth, and each cell would have to keep its size.",
+     "For balls the diameter gives the volume."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-4",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this do for the cells?",
+   "stimulus": "fertilization-gastrulation-s1",
+   "options": [
+    "Each cell gets more yolk than the egg had",
+    "Each cell gets a smaller nucleus with less DNA",
+    "Each nucleus serves less cytoplasm",
+    "Each cell loses its membrane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surface area rises too, which helps with the exchange of oxygen.",
+    "options": [
+     "The yolk is shared out, so each gets less.",
+     "Each has a full diploid set.",
+     "Right: an egg is far too large for a single nucleus to supply for long.",
+     "Each has its own, and the total surface grows."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-5",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the envelope rise?",
+   "stimulus": "fertilization-gastrulation-s2",
+   "options": [
+    "The entry of a sperm as such",
+    "Calcium ions released in the egg",
+    "The DNA of the sperm",
+    "The first division of the zygote"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sperm starts it, and calcium is the signal inside the egg.",
+    "options": [
+     "It rises after an injection of calcium without any sperm.",
+     "Right: with the drug it does not rise, and with injected calcium it does.",
+     "In the last two rows no DNA came in.",
+     "The envelope rises within a minute, long before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-6",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do so few eggs in the second row develop?",
+   "stimulus": "fertilization-gastrulation-s2",
+   "options": [
+    "No sperm could get into these eggs",
+    "Calcium is needed to make DNA",
+    "The envelope feeds the embryo",
+    "Extra sperm bring extra chromosomes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is polyspermy, and it is deadly for nearly all animal embryos.",
+    "options": [
+     "On average 5.2 did.",
+     "The table does not test that.",
+     "It is a protective coat, not food.",
+     "Right: they bring extra centrosomes too. Chromosomes are then pulled in several directions, and cells get the wrong sets."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-7",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does nothing develop in the third row, although the eggs are healthy?",
+   "stimulus": "fertilization-gastrulation-s2",
+   "options": [
+    "The envelope rose before sperm came",
+    "Injected calcium had killed the sperm in the water",
+    "The eggs were fertilized by five sperm each",
+    "Sperm need an envelope to bind to"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The timing matters as much as the barrier.",
+    "options": [
+     "Right: the block works, but it came too early.",
+     "It was injected into the eggs, not into the water.",
+     "The table says 0.",
+     "In row one, sperm bind before the envelope has risen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-8",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which spot marked future mesoderm?",
+   "stimulus": "fertilization-gastrulation-s3",
+   "options": [
+    "The top",
+    "The belt around the middle",
+    "The bottom",
+    "The top and the bottom together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The names tell the place: ecto is outside, meso is middle, endo is inside.",
+    "options": [
+     "Skin and brain come from the ectoderm.",
+     "Right: muscle, blood and kidney come from the mesoderm, the middle layer.",
+     "The lining of the gut and the liver come from the endoderm.",
+     "Each spot became a different set of tissues."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-9",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What must have happened between the first and second columns?",
+   "stimulus": "fertilization-gastrulation-s3",
+   "options": [
+    "The cells at the bottom died and were replaced",
+    "The embryo turned upside down",
+    "Outer cells moved to the inside",
+    "The dye leaked from cell to cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cleavage makes cells. Gastrulation moves them to their places.",
+    "options": [
+     "The dye was found again, so these cells lived.",
+     "That would not bring outer cells to the inside.",
+     "Right: this movement is gastrulation.",
+     "Then it would be spread and not in three separate places."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-10",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells from the top are moved to the belt of another blastula of the same age. They later form muscle. What does that tell you about these cells at the time of the move?",
+   "stimulus": "fertilization-gastrulation-s3",
+   "options": [
+    "Their fate was not yet fixed",
+    "Their fate was already fixed",
+    "They were already muscle cells",
+    "They had lost the genes for skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A map of fates shows what normally happens, not what is possible.",
+    "options": [
+     "Right: they followed signals from their new neighbors.",
+     "Then they would have become skin or brain.",
+     "Left in place they would have made skin or brain.",
+     "Cells turn genes off. They do not lose them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-11",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the acrosome?",
+   "options": [
+    "The coat around the egg of a mammal",
+    "The hollow space inside a blastula",
+    "The opening made during gastrulation",
+    "A vesicle of enzymes at the tip of a sperm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No open acrosome, no way in.",
+    "options": [
+     "That is the zona pellucida.",
+     "That is the blastocoel.",
+     "That is the blastopore.",
+     "Right: its contents help the sperm through the coat of the egg."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-12",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the stages in order.",
+   "why": {
+    "correct": "Divide, hollow out, fold in."
+   },
+   "specific": {
+    "frame": "The zygote divides quickly in ___. The result is a ball of cells, the ___. Then cells move inward in ___, and three germ layers form.",
+    "slots": {
+     "a": {
+      "label": "Quick divisions",
+      "options": [
+       "cleavage",
+       "implantation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the settling of a mammal embryo in the uterus."
+      }
+     },
+     "b": {
+      "label": "Ball of cells",
+      "options": [
+       "blastula",
+       "gastrula"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the stage after the cells have moved."
+      }
+     },
+     "c": {
+      "label": "Moving inward",
+      "options": [
+       "gastrulation",
+       "ovulation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the release of an egg."
+      }
+     }
+    },
+    "model": "Cleavage gives a blastula, and gastrulation turns it into a gastrula with three germ layers."
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-13",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chicken egg cell is mostly yolk. How does its cleavage differ from that of a sea urchin egg, which has little?",
+   "options": [
+    "The yolk is divided into equal cells first",
+    "Just a disc on top divides",
+    "The chicken embryo skips cleavage",
+    "The chicken embryo divides without DNA copying"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Little yolk: the whole egg divides. Much yolk: a disc on top.",
+    "options": [
+     "Dense yolk is hard to divide, and in the chicken it stays whole.",
+     "Right: this is called meroblastic cleavage. The yolk stays whole and serves as food.",
+     "It goes through cleavage while the egg is still in the hen.",
+     "Each division needs copied DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-14",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens when a sperm fuses with a sea urchin egg? Select all that apply.",
+   "options": [
+    "Ions flow in, and the membrane voltage changes within seconds",
+    "The egg starts meiosis I",
+    "Vesicles under the membrane release their contents",
+    "Each other sperm nearby is swallowed"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A quick door latch first, then a lasting wall.",
+    "options": [
+     "Right: this fast block is thought to keep other sperm from fusing at first.",
+     "Not right: a sea urchin egg has finished meiosis by then.",
+     "Right: this cortical reaction lifts the envelope within about a minute.",
+     "Not right: they are kept out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-15",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sperm of one sea urchin species are mixed with eggs of another in the same bay. Few eggs are fertilized. What is the most likely reason?",
+   "options": [
+    "The sperm are not able to swim in that water",
+    "The eggs lack a nucleus of their own",
+    "The proteins do not match",
+    "The eggs already have an envelope"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In water full of gametes of many kinds, this lock and key keeps species apart.",
+    "options": [
+     "Both species live in the same bay.",
+     "They are normal eggs of their species.",
+     "Right: the sperm’s binding protein fits receptors on eggs of its own species.",
+     "It rises after a sperm has entered."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-16",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The body cells of a purple sea urchin have 42 chromosomes. Two sperm enter one egg. How many chromosomes come together?",
+   "why": {
+    "correct": "Egg and sperm have 21 each: $21 + 21 + 21 = 63$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        42,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 84,
+      "why": "You added a full set of 42 for the egg. Gametes are haploid, with 21."
+     },
+     {
+      "value": 42,
+      "why": "That is with one sperm. Here a second one brings 21 more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fertilization-gastrulation-17",
+   "unit": "reproduction-development",
+   "topic": "fertilization-gastrulation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "During cleavage a frog cell divides every 30 minutes. A skin cell of the adult frog takes a day or more. Which difference explains most of this?",
+   "options": [
+    "Cleaving cells divide without copying their DNA",
+    "Cleaving cells hardly grow between divisions",
+    "Cleaving cells have fewer chromosomes to share out",
+    "Cleaving cells split like bacteria, without a spindle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A well stocked egg pays for the speed.",
+    "options": [
+     "Each daughter cell gets a full copy, so it has to be made.",
+     "Right: they skip most of the growth phases and use proteins and mRNA stored in the egg.",
+     "They are diploid, like the skin cells.",
+     "They go through mitosis with a spindle."
+    ]
+   }
+  }
+ ]
+}
