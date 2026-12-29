@@ -1,0 +1,76 @@
+{
+ "topic": "monoclonal-polyclonal-antibodies",
+ "hook": "Immunize a rabbit, and its blood fills with a hundred different antibodies against your protein. They work well until the rabbit dies. In 1975 two researchers in Cambridge found a way to keep a single B cell clone alive for good.",
+ "prereq": [
+  {
+   "q": "What is true of the antibodies made by one B cell clone?",
+   "options": [
+    "They have the same binding site",
+    "They bind many different antigens",
+    "They change with each cell division"
+   ],
+   "correct": 0,
+   "why": "One cell, one specificity, and its daughters keep it.",
+   "review": "clonal-selection"
+  },
+  {
+   "q": "What is an epitope?",
+   "options": [
+    "The patch of an antigen that an antibody binds",
+    "The arm of an antibody",
+    "A small molecule that kills B cells"
+   ],
+   "correct": 0,
+   "why": "One protein carries many epitopes.",
+   "review": "antigens-epitopes"
+  }
+ ],
+ "figure": {
+  "figure": "hybridoma-steps",
+  "caption": "A colored rim shows which B cell a hybrid came from, and so which antibody it makes."
+ },
+ "chain": [
+  {
+   "cause": "An animal is immunized",
+   "effect": "many B cell clones respond, and its serum becomes polyclonal"
+  },
+  {
+   "cause": "B cells from its spleen are fused with myeloma cells",
+   "effect": "some hybrids can make antibody and divide without limit"
+  },
+  {
+   "cause": "HAT medium is added",
+   "effect": "unfused myeloma cells die at once, and unfused B cells within days"
+  },
+  {
+   "cause": "Hybrids are thinned to one cell per well",
+   "effect": "each growing well comes from one clone"
+  },
+  {
+   "cause": "The wells are tested on the antigen",
+   "effect": "one clone is kept, and it makes a monoclonal antibody for years"
+  }
+ ],
+ "ideas": [
+  "Polyclonal: many clones, many epitopes, forgiving, limited supply.",
+  "Monoclonal: one clone, one epitope, repeatable, endless supply.",
+  "HAT kills myeloma cells without HGPRT. B cells die by themselves.",
+  "Thin to well under one cell per well, or many wells will hold mixtures.",
+  "Newer ways use the antibody genes directly: phage display, or genes from single B cells."
+ ],
+ "misconception": {
+  "wrong": "A monoclonal antibody cannot cross-react, because it is pure.",
+  "right": "Pure means that all molecules are alike. If another antigen carries a similar epitope, all of them bind it."
+ },
+ "check": [
+  "imm-monoclonal-polyclonal-antibodies-1",
+  "imm-monoclonal-polyclonal-antibodies-2",
+  "imm-monoclonal-polyclonal-antibodies-3",
+  "imm-monoclonal-polyclonal-antibodies-4",
+  "imm-monoclonal-polyclonal-antibodies-7",
+  "imm-monoclonal-polyclonal-antibodies-10",
+  "imm-monoclonal-polyclonal-antibodies-12",
+  "imm-monoclonal-polyclonal-antibodies-17"
+ ],
+ "summary": "An antiserum holds polyclonal antibodies: many clones that bind many epitopes. A monoclonal antibody comes from one clone and binds one epitope. The classic way to make it is to fuse B cells with myeloma cells, select the hybrids in HAT medium, thin them to single cells and test each clone. Choose polyclonal for robust capture and monoclonal for sharp distinctions and repeatable results."
+}

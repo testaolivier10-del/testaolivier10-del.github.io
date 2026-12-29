@@ -1,0 +1,67 @@
+<p>Antibodies can find one protein among ten thousand others. That makes them the most useful tools that immunology has given to the rest of biology. This chapter is about those tools. The first question is where to get the antibody.</p>
+
+<h2>The old way: an antiserum</h2>
+<p>Inject a rabbit with your protein, repeat after some weeks, and take blood. After clotting, the clear fluid is an <b>antiserum</b>. You know what happened in the rabbit from Clonal selection: many B cells found an epitope they fit, and each grew into a clone. So the serum holds <b>polyclonal antibodies</b>, a mixture of many kinds that hold different parts of the protein.</p>
+<p>A mixture has strengths. If one epitope is damaged or changed, the others still work. Several antibodies on one protein also give a strong signal. But no two rabbits give the same mixture, and when the rabbit dies the supply ends.</p>
+<figure id="fig-two" data-fig="monoclonal-or-polyclonal"><figcaption>Color and shape show which antibody fits which epitope.</figcaption></figure>
+
+<h2>The idea of 1975</h2>
+<p>A single B cell makes one antibody, but it soon dies in a dish. A myeloma cell, a tumor cell of the same family, lives forever and makes nothing useful. Georges Köhler and César Milstein in Cambridge fused the two. The result, a <b>hybridoma</b>, makes the antibody of one parent and grows like the other. In 1984 they shared a Nobel Prize with Niels Jerne.</p>
+<ol>
+<li><b>Immunize</b> a mouse and take B cells from its spleen.</li>
+<li><b>Fuse</b> them with myeloma cells that lack the enzyme HGPRT and make no antibody of their own.</li>
+<li><b>Select</b> in <b>HAT medium</b>.</li>
+<li><b>Thin</b> the survivors until most wells receive one cell or none. This is <b>limiting dilution</b>.</li>
+<li><b>Test</b> each well for binding to the antigen, and keep the best clone.</li>
+</ol>
+<figure id="fig-hybridoma" data-fig="hybridoma-steps"><figcaption>Fuse, select, separate, test.</figcaption></figure>
+
+<h2>Why HAT works</h2>
+<p>A dividing cell needs DNA building blocks. It can make them from scratch, or it can recycle old ones. HAT contains aminopterin, which blocks the first route. It also contains hypoxanthine and thymidine, the raw materials for recycling. But recycling hypoxanthine takes HGPRT.</p>
+<table class="compare">
+<thead><tr><th>Cell</th><th>From scratch</th><th>Recycling</th><th>Endless growth</th><th>Fate in HAT</th></tr></thead>
+<tbody>
+<tr><th>Myeloma</th><td>blocked</td><td>no HGPRT</td><td>yes</td><td>dies soon</td></tr>
+<tr><th>B cell</th><td>blocked</td><td>works</td><td>no</td><td>dies within days</td></tr>
+<tr><th>Hybridoma</th><td>blocked</td><td>works, thanks to the B cell</td><td>yes, thanks to the myeloma</td><td>lives</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: how thin is thin enough?</b> You plan 0.2 cells per well on average. What share of the growing wells will come from a single cell?</p>
+<p><b>1. No cell:</b> $e^{-0.2} = 0.819$.</p>
+<p><b>2. Exactly one:</b> $0.2 \times 0.819 = 0.164$.</p>
+<p><b>3. Wells with growth:</b> $1 - 0.819 = 0.181$.</p>
+<p><b>4. Share with one cell:</b> $\frac{0.164}{0.181} = 0.90$.</p>
+<p>Nine in ten are single clones. The price is that 82% of the wells stay empty. Most labs accept this and then thin the chosen well once more.</p>
+</div>
+
+<h2>Which one do you need?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Polyclonal</th><th>Monoclonal</th></tr></thead>
+<tbody>
+<tr><th>Binds</th><td>many epitopes</td><td>one epitope</td></tr>
+<tr><th>If one epitope changes</th><td>loses a little</td><td>may lose everything</td></tr>
+<tr><th>Next batch</th><td>differs</td><td>the same</td></tr>
+<tr><th>Telling close relatives apart</th><td>hard, unless cleaned</td><td>easy with the right clone</td></tr>
+<tr><th>Cost and time</th><td>weeks, cheap</td><td>months, costly</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: which clones share an epitope?</b> Four monoclonal antibodies bind the same enzyme. You coat the enzyme with one antibody and then see if a second can still bind. Clone A blocks clone C, and clone C blocks clone A. Clones B and D bind whatever is there first, except that D cannot bind after D. How many separate places on the enzyme can you name?</p>
+<p><b>1. A with C:</b> each blocks the other, so they bind the same place or places that overlap.</p>
+<p><b>2. B:</b> nothing blocks it, so it has a place of its own.</p>
+<p><b>3. D:</b> it is blocked only by itself, so it has a place of its own too.</p>
+<p><b>4. Answer:</b> three places: one for A or C, one for B, one for D. To hold the enzyme with two antibodies at once, choose a pair from different places. You will need such pairs in the topic ELISA.</p>
+</div>
+
+<h2>Without a mouse</h2>
+<p>An antibody is defined by two genes. Today these genes can be read from a single B cell of a person who has recovered from an infection, and put into cells that grow in a tank. In <b>phage display</b>, billions of viruses of bacteria each carry a different antibody fragment on the coat. Pour them over the antigen, wash, and keep what sticks. The gene for each fragment is inside its virus.</p>
+<p>These ways also matter for medicine. The immune system of a patient can treat a mouse antibody as foreign, so drugs are now mostly human or nearly human antibodies. Chapter 20 is about them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that one animal means monoclonal.</b> One animal, many clones.</li>
+<li><b>Mixing up what HAT kills.</b> It kills the myeloma cells. The B cells die of age.</li>
+<li><b>Taking pure for specific.</b> A clone can cross-react.</li>
+<li><b>Using one cell per well on average.</b> Then more than four in ten growing wells hold a mixture.</li>
+</ul>
