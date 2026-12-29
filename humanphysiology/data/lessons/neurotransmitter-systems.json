@@ -1,0 +1,72 @@
+{
+ "topic": "neurotransmitter-systems",
+ "hook": "The brain has more than a hundred transmitters, but two of them do most of the fast work. One says go and one says stop. The rest set the mood of the conversation.",
+ "prereq": [
+  {
+   "q": "A synapse opens Cl<sup>−</sup> channels in a neuron. What does it do?",
+   "options": [
+    "Makes firing less likely",
+    "Makes firing more likely",
+    "Has no effect on firing"
+   ],
+   "correct": 0,
+   "why": "It causes an IPSP or a shunt.",
+   "review": "synaptic-integration"
+  },
+  {
+   "q": "What does a G protein do once a receptor has switched it on?",
+   "options": [
+    "It acts on enzymes or channels in the cell",
+    "It carries the transmitter into the cell",
+    "It opens the receptor as a pore"
+   ],
+   "correct": 0,
+   "why": "The G protein passes the message on.",
+   "review": "g-proteins-second-messengers"
+  }
+ ],
+ "figure": {
+  "figure": "neurotransmitter-systems-receptors",
+  "caption": "Same transmitter outside. Two very different paths inside."
+ },
+ "chain": [
+  {
+   "cause": "Transmitter binds an ionotropic receptor",
+   "effect": "a channel opens at once, for milliseconds"
+  },
+  {
+   "cause": "Transmitter binds a metabotropic receptor",
+   "effect": "a G protein starts a slower and longer response"
+  },
+  {
+   "cause": "A cell carries certain receptors",
+   "effect": "the same transmitter can excite one cell and inhibit another"
+  },
+  {
+   "cause": "A drug mimics, blocks or prolongs the transmitter",
+   "effect": "firing in that system goes up or down"
+  }
+ ],
+ "ideas": [
+  "<b>Glutamate</b>: main excitatory transmitter. AMPA receptors are fast. NMDA receptors need glutamate <i>and</i> depolarization, and let Ca<sup>2+</sup> in.",
+  "<b>GABA</b>: main inhibitory transmitter of the brain. Glycine does the job in much of the spinal cord.",
+  "<b>Acetylcholine</b>: nicotinic receptors are channels, muscarinic ones use G proteins.",
+  "Dopamine, norepinephrine and serotonin mostly modulate.",
+  "Peptides such as endorphins act slowly and are not recycled."
+ ],
+ "misconception": {
+  "wrong": "Each transmitter is either excitatory or inhibitory.",
+  "right": "The receptor decides. Acetylcholine excites skeletal muscle and slows the heart."
+ },
+ "check": [
+  "hph-neurotransmitter-systems-1",
+  "hph-neurotransmitter-systems-3",
+  "hph-neurotransmitter-systems-5",
+  "hph-neurotransmitter-systems-6",
+  "hph-neurotransmitter-systems-7",
+  "hph-neurotransmitter-systems-8",
+  "hph-neurotransmitter-systems-10",
+  "hph-neurotransmitter-systems-13"
+ ],
+ "summary": "Transmitters act on two families of receptors. Ionotropic receptors are channels and act within milliseconds. Metabotropic receptors use G proteins and act for longer. Glutamate drives most fast excitation in the brain and GABA most fast inhibition. Acetylcholine, the monoamines and peptides adjust how circuits work, and many drugs act on these systems."
+}

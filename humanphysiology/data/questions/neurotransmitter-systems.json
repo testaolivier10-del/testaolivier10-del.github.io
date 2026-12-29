@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "neurotransmitter-systems-s1": {
+   "kind": "visual",
+   "title": "One transmitter, two receptors",
+   "text": "A cell carries two receptors for the same transmitter. The transmitter is puffed on for a moment at time 0. Each response was recorded with the other receptor blocked.",
+   "invented": true,
+   "figure": "neurotransmitter-systems-speeds"
+  },
+  "neurotransmitter-systems-s2": {
+   "kind": "quantitative",
+   "title": "A channel with a plug",
+   "text": "The current through NMDA receptors is measured at five voltages with glutamate present. One bath has no Mg<sup>2+</sup>, and the other has the normal 1 mM.",
+   "invented": true,
+   "table": {
+    "caption": "NMDA receptor current (invented data for practice)",
+    "cols": [
+     "Membrane potential (mV)",
+     "Without Mg<sup>2+</sup> (pA)",
+     "With Mg<sup>2+</sup> (pA)"
+    ],
+    "rows": [
+     [
+      "−80",
+      "−40",
+      "−2"
+     ],
+     [
+      "−60",
+      "−30",
+      "−4"
+     ],
+     [
+      "−40",
+      "−20",
+      "−9"
+     ],
+     [
+      "−20",
+      "−10",
+      "−8"
+     ],
+     [
+      "+40",
+      "+20",
+      "+20"
+     ]
+    ]
+   }
+  },
+  "neurotransmitter-systems-s3": {
+   "kind": "quantitative",
+   "title": "Turning up inhibition",
+   "text": "Cl<sup>−</sup> current through GABA-A receptors is measured in a dish. Drug M and drug D are tested. Values are a percent of the largest response to GABA.",
+   "invented": true,
+   "table": {
+    "caption": "Response of GABA-A receptors (invented data for practice)",
+    "cols": [
+     "GABA (μM)",
+     "GABA alone",
+     "With drug M",
+     "With drug D"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0",
+      "55"
+     ],
+     [
+      "3",
+      "20",
+      "50",
+      "80"
+     ],
+     [
+      "10",
+      "50",
+      "78",
+      "96"
+     ],
+     [
+      "100",
+      "95",
+      "98",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-neurotransmitter-systems-1",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which response comes from a receptor that is itself an ion channel?",
+   "stimulus": "neurotransmitter-systems-s1",
+   "options": [
+    "Response 1, since it is over in milliseconds",
+    "Response 2, since it is the longer of the two",
+    "Both, since both change the membrane potential",
+    "Neither, since channels do not respond to transmitters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fast and brief: ionotropic. Slow and lasting: metabotropic.",
+    "options": [
+     "Right: the transmitter opens the channel directly, with no steps between.",
+     "A long, late response points to steps inside the cell.",
+     "A G protein pathway can open or close channels too.",
+     "Ligand-gated channels do just that."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-2",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many times longer does response 2 take to reach its peak than response 1? Response 1 peaks at 3 ms.",
+   "stimulus": "neurotransmitter-systems-s1",
+   "why": {
+    "correct": "Response 2 peaks at about 150 ms, and 150/3 = 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      150,
+      3
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That is the time of the peak in ms. Divide it by 3 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-3",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that locks G proteins in the off state is put into the cell. What happens to the two responses?",
+   "stimulus": "neurotransmitter-systems-s1",
+   "options": [
+    "Both are lost",
+    "Response 1 is lost, and 2 is unchanged",
+    "Response 2 is lost, 1 is unchanged",
+    "Both become slower"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From \"G proteins\": the receptor only passes the message on.",
+    "options": [
+     "Response 1 needs no G protein.",
+     "Response 1 comes from a channel that opens directly.",
+     "Right: a metabotropic receptor can do nothing without its G protein.",
+     "The drug does not affect the channel receptor."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-4",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without Mg<sup>2+</sup> the line is straight and crosses zero at 0 mV. What is the conductance, in nS?",
+   "stimulus": "neurotransmitter-systems-s2",
+   "why": {
+    "correct": "−40 pA / (−80 − 0) mV = 0.50 nS. Each row gives the same value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -40,
+      -80
+     ]
+    },
+    "prob": false,
+    "unit": "nS",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You divided the voltage by the current."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-5",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the current is blocked by Mg<sup>2+</sup> at −60 mV?",
+   "stimulus": "neurotransmitter-systems-s2",
+   "why": {
+    "correct": "4 of 30 pA is left: 13%. So 87% is blocked."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. Subtract it from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-6",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Mg<sup>2+</sup> stop blocking when the cell is depolarized?",
+   "stimulus": "neurotransmitter-systems-s2",
+   "options": [
+    "The cell has used up its Mg<sup>2+</sup>",
+    "Glutamate pushes Mg<sup>2+</sup> out of the pore",
+    "The receptors close at positive voltages",
+    "The inside no longer pulls Mg<sup>2+</sup> in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The plug is held in by voltage. Depolarize the cell and it pops out.",
+    "options": [
+     "The bath supplies it, and the level does not change.",
+     "Glutamate is present at each voltage in the table.",
+     "They pass +20 pA at +40 mV.",
+     "Right: Mg<sup>2+</sup> is positive, and the negative inside draws it in from the outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-7",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At a real synapse, when do NMDA receptors pass a lot of current?",
+   "stimulus": "neurotransmitter-systems-s2",
+   "options": [
+    "When glutamate arrives at a resting cell",
+    "When glutamate meets a depolarized cell",
+    "When the cell is depolarized without glutamate",
+    "When Mg<sup>2+</sup> is high and the cell is at rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The receptor detects two things at once. The topic on learning makes use of this.",
+    "options": [
+     "The Mg<sup>2+</sup> plug is still in place at rest.",
+     "Right: glutamate opens the gate, and depolarization clears the plug.",
+     "Without glutamate the gate stays shut.",
+     "That is when the plug holds best."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-8",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does drug M do?",
+   "stimulus": "neurotransmitter-systems-s3",
+   "options": [
+    "It opens the channel by itself",
+    "It lets a lower dose of GABA work",
+    "It raises the largest possible response",
+    "It competes with GABA for its binding site"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Benzodiazepines act in this way. They bind at a site of their own and help GABA.",
+    "options": [
+     "With no GABA, drug M gives 0.",
+     "Right: half of the largest response now needs 3 μM instead of 10 μM, and the top is the same.",
+     "The top is close to 100% with and without it.",
+     "Then more GABA would be needed, not less."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-9",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Large doses of drug D are much more dangerous than large doses of drug M. What in the table explains this?",
+   "stimulus": "neurotransmitter-systems-s3",
+   "options": [
+    "Drug D gives a higher peak at 100 μM GABA",
+    "Drug D blocks GABA once its concentration is high",
+    "Drug D opens channels without any GABA",
+    "Drug D wears off much more slowly than drug M"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Drug M depends on GABA that the brain has released, so its effect has a ceiling. Barbiturates at high doses act like drug D.",
+    "options": [
+     "98 and 100% are nearly the same.",
+     "The responses rise with GABA.",
+     "Right: it inhibits neurons everywhere, also those that keep a person breathing.",
+     "The table says nothing about time."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-10",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do open GABA-A receptors calm a neuron?",
+   "stimulus": "neurotransmitter-systems-s3",
+   "options": [
+    "They let Cl<sup>−</sup> through, which works against firing",
+    "They let K<sup>+</sup> in, which hyperpolarizes the cell",
+    "They let Ca<sup>2+</sup> in, which switches off the firing of the cell",
+    "They stop the sodium-potassium pump"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From \"Synaptic integration\": inhibition by Cl<sup>−</sup>.",
+    "options": [
+     "Right: an IPSP or a shunt, depending on where <i>E</i><sub>Cl</sub> lies.",
+     "K<sup>+</sup> would leave, and this channel passes Cl<sup>−</sup>.",
+     "Ca<sup>2+</sup> would depolarize the cell.",
+     "The pump is not involved."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-11",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main excitatory transmitter of the brain?",
+   "options": [
+    "GABA",
+    "Dopamine",
+    "Acetylcholine",
+    "Glutamate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glutamate goes, GABA stops.",
+    "options": [
+     "It is the main inhibitory one.",
+     "A small number of neurons use it, mostly as a modulator.",
+     "It excites skeletal muscle. In the brain it is mostly a modulator.",
+     "Right: most fast EPSPs in the brain come from it."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-12",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Acetylcholine speeds up skeletal muscle and slows the heart. How can one molecule do both?",
+   "options": [
+    "It comes in two forms, one for each organ",
+    "The two organs have different receptors for it",
+    "The heart gets a much smaller amount of it",
+    "It is changed by an enzyme before it reaches the heart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The receptor decides the effect, not the transmitter.",
+    "options": [
+     "It is the same molecule.",
+     "Right: nicotinic channels in skeletal muscle, muscarinic receptors with G proteins in the heart.",
+     "The amount would not reverse the effect.",
+     "The enzyme breaks it down and ends the signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-13",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A neuron releases 4000 molecules of serotonin. Within a second 90% is taken back up. Of the rest, half drifts away. A drug lowers reuptake to 60%, and half of the rest still drifts away. How many times more serotonin is left in the cleft with the drug?",
+   "why": {
+    "correct": "Without the drug: 4000 × 0.10 × 0.5 = 200. With it: 4000 × 0.40 × 0.5 = 800. That is 4 times as much."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4000,
+        0.4,
+        0.5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4000,
+        0.1,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "You compared 90 and 60%, the parts taken up. Compare what is left."
+     },
+     {
+      "value": 800,
+      "why": "That is the number of molecules left with the drug. Divide it by the 200 without the drug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-14",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An antagonist blocks muscarinic receptors and leaves nicotinic ones alone. Which effect of acetylcholine is lost?",
+   "options": [
+    "The fast EPSP in skeletal muscle",
+    "Its release from axon terminals",
+    "The slowing of the heart",
+    "Its breakdown in the cleft"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Atropine is such a drug. It raises the heart rate.",
+    "options": [
+     "That comes from nicotinic channels.",
+     "The drug acts on receptors, not on release.",
+     "Right: that effect runs through muscarinic receptors and a G protein.",
+     "An enzyme does that, and the drug does not touch it."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-15",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which describe neuropeptides such as the endorphins? Select all that apply.",
+   "options": [
+    "They are made in the cell body and shipped down the axon",
+    "They are taken back up and used again",
+    "They open ion channels directly within a millisecond",
+    "They act at low concentration and for a long time"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Small transmitters are refilled at the terminal. Peptides have to be sent for.",
+    "options": [
+     "Right: only the cell body has the ribosomes and the packing line.",
+     "They are cut up by enzymes outside the cell.",
+     "They act through G proteins.",
+     "Right: slow to start and slow to end."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-16",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Parkinson's disease, neurons that make dopamine die. Dopamine itself cannot get into the brain from the blood, but its precursor L-DOPA can. Which change would you expect to weaken the effect of L-DOPA? Select all that apply.",
+   "options": [
+    "A drug that slows the breakdown of dopamine in the brain",
+    "A drug that switches on dopamine receptors",
+    "The loss of the last neurons that turn L-DOPA into dopamine and store it",
+    "A drug that stops L-DOPA from being changed in the blood"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The path is L-DOPA, into the brain, into a neuron, to dopamine, to the receptor.",
+    "options": [
+     "It would make the effect stronger.",
+     "It would add to the effect.",
+     "Right: less can be made and released on time.",
+     "It would leave more for the brain, so the effect grows."
+    ]
+   }
+  },
+  {
+   "id": "hph-neurotransmitter-systems-17",
+   "unit": "synapses-brain",
+   "topic": "neurotransmitter-systems",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "The two families trade speed for reach."
+   },
+   "specific": {
+    "frame": "A receptor that is itself a channel is called ___. A receptor that acts through a G protein is ___, and its effect lasts ___.",
+    "slots": {
+     "a": {
+      "label": "Channel receptor",
+      "options": [
+       "ionotropic",
+       "metabotropic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Metabotropic receptors work through G proteins."
+      }
+     },
+     "b": {
+      "label": "G protein receptor",
+      "options": [
+       "metabotropic",
+       "ionotropic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ionotropic receptors are channels."
+      }
+     },
+     "c": {
+      "label": "How long",
+      "options": [
+       "longer",
+       "for less time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each step inside the cell adds time and keeps the effect going."
+      }
+     }
+    },
+    "model": "A receptor that is itself a channel is called ionotropic. A receptor that acts through a G protein is metabotropic, and its effect lasts longer."
+   }
+  }
+ ]
+}

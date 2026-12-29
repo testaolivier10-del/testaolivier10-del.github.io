@@ -4614,6 +4614,111 @@
    ]
   },
   {
+   "id": "ionotropic-receptor",
+   "term": "ionotropic receptor",
+   "aliases": [
+    "ionotropic"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "ligand-gated-channel",
+    "synapse"
+   ]
+  },
+  {
+   "id": "metabotropic-receptor",
+   "term": "metabotropic receptor",
+   "aliases": [
+    "metabotropic"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "synapse",
+    "ionotropic-receptor"
+   ]
+  },
+  {
+   "id": "glutamate-receptors",
+   "term": "AMPA and NMDA receptors",
+   "aliases": [
+    "AMPA receptor",
+    "NMDA receptor",
+    "NMDA",
+    "AMPA"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "ionotropic-receptor",
+    "epsp"
+   ]
+  },
+  {
+   "id": "gaba",
+   "term": "GABA",
+   "aliases": [
+    "GABA-A receptor",
+    "GABA(A)",
+    "glycine receptor"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "ionotropic-receptor",
+    "ipsp"
+   ]
+  },
+  {
+   "id": "acetylcholine-receptors",
+   "term": "nicotinic and muscarinic receptors",
+   "aliases": [
+    "nicotinic",
+    "muscarinic",
+    "nicotinic receptor",
+    "muscarinic receptor"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "ionotropic-receptor",
+    "metabotropic-receptor"
+   ]
+  },
+  {
+   "id": "monoamine",
+   "term": "monoamine",
+   "aliases": [
+    "catecholamine",
+    "dopamine",
+    "serotonin"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "metabotropic-receptor"
+   ]
+  },
+  {
+   "id": "neuropeptide",
+   "term": "neuropeptide",
+   "aliases": [
+    "opioid",
+    "endorphin",
+    "enkephalin"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "metabotropic-receptor"
+   ]
+  },
+  {
+   "id": "neuromodulator",
+   "term": "neuromodulator",
+   "aliases": [
+    "neuromodulation"
+   ],
+   "taughtIn": "neurotransmitter-systems",
+   "dependsOn": [
+    "metabotropic-receptor"
+   ]
+  },
+  {
    "id": "sensory-transduction",
    "term": "sensory transduction",
    "aliases": [],
@@ -4860,6 +4965,97 @@
    "dependsOn": [
     "odorant-receptor",
     "labeled-line"
+   ]
+  },
+  {
+   "id": "decibel",
+   "term": "decibel",
+   "aliases": [
+    "decibels",
+    "sound pressure level",
+    "dB SPL"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": []
+  },
+  {
+   "id": "ossicles",
+   "term": "ossicles",
+   "aliases": [
+    "middle ear bones",
+    "impedance matching"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": []
+  },
+  {
+   "id": "cochlea",
+   "term": "cochlea",
+   "aliases": [
+    "cochlear",
+    "organ of Corti"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "ossicles"
+   ]
+  },
+  {
+   "id": "basilar-membrane",
+   "term": "basilar membrane",
+   "aliases": [
+    "tonotopy",
+    "tonotopic"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "cochlea"
+   ]
+  },
+  {
+   "id": "hair-cell",
+   "term": "hair cell",
+   "aliases": [
+    "stereocilia",
+    "tip link",
+    "inner hair cell",
+    "outer hair cell"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "cochlea",
+    "sensory-receptor-classes"
+   ]
+  },
+  {
+   "id": "endolymph",
+   "term": "endolymph",
+   "aliases": [
+    "perilymph",
+    "endocochlear potential"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "cochlea",
+    "equilibrium-potential"
+   ]
+  },
+  {
+   "id": "conductive-hearing-loss",
+   "term": "conductive hearing loss",
+   "aliases": [],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "ossicles"
+   ]
+  },
+  {
+   "id": "sensorineural-hearing-loss",
+   "term": "sensorineural hearing loss",
+   "aliases": [],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "hair-cell"
    ]
   },
   {
