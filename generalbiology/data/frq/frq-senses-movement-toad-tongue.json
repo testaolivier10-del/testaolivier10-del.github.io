@@ -1,0 +1,204 @@
+{
+ "id": "frq-senses-movement-toad-tongue",
+ "type": "problem",
+ "points": 9,
+ "title": "A toad, a cricket and a tongue",
+ "units": [
+  "senses-movement"
+ ],
+ "topics": [
+  "ears-hearing-balance",
+  "vision-eyes",
+  "muscle-contraction",
+  "skeletons-locomotion"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Catching dinner",
+  "text": "A toad sees and hears a cricket and flips out its tongue. A lab films the strike and records from the muscle that flips the tongue. In a second trial, the muscle is treated with a drug that keeps the sarcoplasmic reticulum from releasing Ca<sup>2+</sup>.",
+  "table": {
+   "caption": "Two trials with one toad (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "No drug",
+    "With drug"
+   ],
+   "rows": [
+    [
+     "Action potentials in the motor neuron",
+     "yes",
+     "yes"
+    ],
+    [
+     "Action potentials in the muscle fibers",
+     "yes",
+     "yes"
+    ],
+    [
+     "Length of a sarcomere at rest (µm)",
+     "2.6",
+     "2.6"
+    ],
+    [
+     "Shortest length in the strike (µm)",
+     "2.0",
+     "2.6"
+    ],
+    [
+     "Distance the tongue tip travels (mm)",
+     "42",
+     "0"
+    ],
+    [
+     "Time for that distance (ms)",
+     "30",
+     "none"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the average speed of the tongue tip in the trial without the drug, in m/s? By what percent do the sarcomeres shorten?",
+   "rubric": [
+    {
+     "point": "42 mm in 30 ms is 1.4 m/s.",
+     "accept": [
+      "1.4 m/s"
+     ]
+    },
+    {
+     "point": "(2.6 − 2.0) ÷ 2.6 = 23%.",
+     "accept": [
+      "23%"
+     ]
+    }
+   ],
+   "sample": "$\\frac{42}{30} = 1.4$ mm per ms, which is 1.4 m/s. The sarcomeres shorten by $\\frac{2.6 - 2.0}{2.6} = 23\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       42,
+       30
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         30,
+         42
+        ]
+       },
+       "why": "That is time divided by distance. Turn it round."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         42,
+         30
+        ]
+       },
+       "why": "Speed is distance divided by time."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use the model of sliding filaments to explain what happens to the thick and the thin filaments while the sarcomere goes from 2.6 to 2.0 µm.",
+   "rubric": [
+    {
+     "point": "Thin filaments slide along the thick filaments toward the middle, pulled by myosin heads.",
+     "accept": [
+      "filaments slide past each other",
+      "more overlap"
+     ]
+    },
+    {
+     "point": "The filaments themselves keep their length.",
+     "accept": [
+      "neither filament shortens"
+     ]
+    }
+   ],
+   "sample": "Myosin heads bind to actin, pull and let go again and again. The thin filaments slide toward the middle of the sarcomere, so the overlap grows and the Z lines come closer. Thick and thin filaments both keep their length."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "With the drug, the muscle fibers still fire action potentials but do not shorten. Explain which steps fail between the action potential and the pull.",
+   "rubric": [
+    {
+     "point": "Without Ca<sup>2+</sup> from the sarcoplasmic reticulum, nothing binds to troponin.",
+     "accept": [
+      "no Ca2+ for troponin"
+     ]
+    },
+    {
+     "point": "Tropomyosin keeps covering the binding sites, so myosin heads cannot attach to actin.",
+     "accept": [
+      "binding sites stay covered",
+      "no cross-bridges"
+     ]
+    }
+   ],
+   "sample": "The action potential reaches the sarcoplasmic reticulum, but no Ca<sup>2+</sup> comes out. So troponin binds no Ca<sup>2+</sup>, tropomyosin stays over the binding sites, and no cross-bridges form. The filaments do not slide, and the sarcomere stays at 2.6 µm."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The toad strikes at dusk. Name the photoreceptors that do most of the work then. What happens to their membrane potential when light from the cricket reaches them?",
+   "rubric": [
+    {
+     "point": "Rods, since they respond to dim light.",
+     "accept": [
+      "rods"
+     ]
+    },
+    {
+     "point": "They are hyperpolarized, because Na<sup>+</sup> channels close.",
+     "accept": [
+      "the inside becomes more negative",
+      "less glutamate is released"
+     ]
+    }
+   ],
+   "sample": "In dim light the rods do most of the work. Light changes the shape of retinal in rhodopsin, cyclic GMP falls and Na<sup>+</sup> channels close. The inside becomes more negative: the rod is hyperpolarized, and it releases less glutamate."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The cricket’s call at 5,000 hertz and a frog’s call at 500 hertz reach the ear at the same time. In a mammal, how would the brain tell the two pitches apart?",
+   "rubric": [
+    {
+     "point": "The two pitches move different places of the basilar membrane, so different hair cells and neurons send signals.",
+     "accept": [
+      "place on the basilar membrane codes pitch"
+     ]
+    }
+   ],
+   "sample": "In a mammal, 5,000 hertz moves the basilar membrane most near the entrance of the cochlea, and 500 hertz moves it most farther in. Different hair cells bend, and the brain reads the pitch from which neurons fire. (Toads have simpler ears without a coiled cochlea.)"
+  }
+ ]
+}
