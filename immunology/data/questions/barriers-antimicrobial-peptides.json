@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "barriers-antimicrobial-peptides-s1": {
+   "kind": "quantitative",
+   "title": "Donor microbes and a stubborn infection",
+   "text": "<i>Clostridioides difficile</i> can overgrow the gut after antibiotics. In a trial in the Netherlands, patients with repeated infection were assigned at random to three treatments.",
+   "source": "van Nood and colleagues, New England Journal of Medicine, 2013",
+   "table": {
+    "caption": "Result after one round of treatment",
+    "cols": [
+     "Treatment",
+     "Patients",
+     "Cured without relapse"
+    ],
+    "rows": [
+     [
+      "Short antibiotic course, bowel wash, then donor stool",
+      "16",
+      "13"
+     ],
+     [
+      "Antibiotic for 14 days",
+      "13",
+      "4"
+     ],
+     [
+      "Antibiotic for 14 days and bowel wash",
+      "13",
+      "3"
+     ]
+    ]
+   }
+  },
+  "barriers-antimicrobial-peptides-s2": {
+   "kind": "quantitative",
+   "title": "One peptide, two membranes",
+   "text": "Invented data. Small bubbles made of membrane are filled with a dye. A positively charged peptide is added, and the dye that leaks out in 10 minutes is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Leak from membrane bubbles (invented data for practice)",
+    "cols": [
+     "Membrane",
+     "Salt",
+     "Dye leaked"
+    ],
+    "rows": [
+     [
+      "Like bacteria: many negative lipids, no cholesterol",
+      "low",
+      "88%"
+     ],
+     [
+      "Like animal cells: neutral outside, with cholesterol",
+      "low",
+      "6%"
+     ],
+     [
+      "Like bacteria",
+      "high",
+      "31%"
+     ],
+     [
+      "Like bacteria, no peptide",
+      "low",
+      "4%"
+     ]
+    ]
+   }
+  },
+  "barriers-antimicrobial-peptides-s3": {
+   "kind": "quantitative",
+   "title": "Keeping a distance",
+   "text": "Invented data. Three groups of mice live in the same room. The gap between gut bacteria and the lining is measured. Later the mice swallow a small dose of a gut pathogen.",
+   "invented": true,
+   "table": {
+    "caption": "Gut barrier in three groups (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Gap between bacteria and lining (µm)",
+     "Mice that fall ill"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "48",
+      "2 of 20"
+     ],
+     [
+      "No main mucus protein",
+      "0",
+      "17 of 20"
+     ],
+     [
+      "Paneth cells that cannot make active defensins",
+      "30",
+      "11 of 20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-barriers-antimicrobial-peptides-1",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do most antimicrobial peptides kill bacteria?",
+   "options": [
+    "They cut the bacterial DNA into pieces",
+    "They mark bacteria for B cells",
+    "They disrupt the bacterial membrane",
+    "They use up the oxygen around bacteria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Charge brings them to the membrane, and their fatty side lets them sink in.",
+    "options": [
+     "A few act inside the cell, but the usual target is on the outside.",
+     "They act directly, within minutes, with no help from lymphocytes.",
+     "Right: positive peptides stick to the negative surface and break it open.",
+     "They do not consume oxygen."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-2",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does lysozyme attack?",
+   "options": [
+    "The sugar chains of the cell wall",
+    "The proteins of the outer membrane",
+    "The coat of a virus",
+    "The ribosomes of bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It works best on bacteria whose wall lies open to the outside.",
+    "options": [
+     "Right: it cuts the bond that links the two alternating sugars.",
+     "Lysozyme cuts sugar chains, not proteins.",
+     "A virus has no cell wall.",
+     "Some antibiotics do that. Lysozyme works outside the cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-3",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients given donor stool were cured after one round?",
+   "stimulus": "barriers-antimicrobial-peptides-s1",
+   "why": {
+    "correct": "13/16 = 81%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the number of patients. Divide by 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-4",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did donor stool beat the antibiotic alone?",
+   "stimulus": "barriers-antimicrobial-peptides-s1",
+   "why": {
+    "correct": "81.3% − 30.8% = 50.5 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        13,
+        16
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        4,
+        13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13,
+        4
+       ]
+      },
+      "why": "The groups have different sizes. Compare percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-5",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the third group matter?",
+   "stimulus": "barriers-antimicrobial-peptides-s1",
+   "options": [
+    "It shows that the antibiotic is harmful",
+    "It shows how many patients recover with no treatment",
+    "It makes the trial large enough",
+    "It shows that washing the bowel is not the cure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is left as the active part is the living community of microbes.",
+    "options": [
+     "Its result is close to that of the antibiotic alone.",
+     "All three groups were treated.",
+     "Adding a group does not enlarge the others.",
+     "Right: the wash without donor stool cured 3 of 13."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-6",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these results say about defense in a healthy gut?",
+   "stimulus": "barriers-antimicrobial-peptides-s1",
+   "options": [
+    "The gut is free of bacteria until an infection starts",
+    "A normal microbiota keeps some pathogens out",
+    "Antibiotics strengthen the microbiota",
+    "Donor cells become part of the patient’s immune system"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This protection is called colonization resistance.",
+    "options": [
+     "A healthy gut holds trillions of bacteria.",
+     "Right: resident microbes use up food and space and make substances that hold others back.",
+     "They often damage it, which is how the infection got its chance.",
+     "The active material is microbes, not immune cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-7",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the peptide spare the membrane that is like an animal cell’s?",
+   "stimulus": "barriers-antimicrobial-peptides-s2",
+   "options": [
+    "Its outer face has little negative charge",
+    "It is too thick for any dye to cross",
+    "It holds receptors that destroy the peptide",
+    "It contains more water than the other kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A difference in lipids gives a difference in charge. That is how a peptide can tell the two apart.",
+    "options": [
+     "Right: the peptide is not pulled to it, and cholesterol also stiffens the membrane.",
+     "The dye stays in because no holes form. Thickness was not changed.",
+     "The bubbles are made of lipids and have no receptors.",
+     "Both kinds are filled in the same way."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-8",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times does high salt cut the leak caused by the peptide? Take off the leak without peptide first, and give one decimal place.",
+   "stimulus": "barriers-antimicrobial-peptides-s2",
+   "why": {
+    "correct": "88 − 4 = 84 and 31 − 4 = 27. The ratio is 84/27 = 3.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        88,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        88,
+        31
+       ]
+      },
+      "why": "You left in the 4% that leaks without any peptide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-9",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the salt result suggest about places in the body?",
+   "stimulus": "barriers-antimicrobial-peptides-s2",
+   "options": [
+    "Peptides work best in the salty outer layer of sweat",
+    "Salt turns the peptide into an enzyme",
+    "Some peptides may work less well in salty fluid",
+    "Salt is what kills bacteria on the skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is one of several ideas about why defense is weak in the airways in cystic fibrosis.",
+    "options": [
+     "High salt weakened the peptide in this test.",
+     "Nothing in the test shows a new activity.",
+     "Right: salt ions shield the charges, so the pull is weaker.",
+     "The test measured leaks and killed nothing."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-10",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the loss of the main mucus protein do?",
+   "stimulus": "barriers-antimicrobial-peptides-s3",
+   "options": [
+    "It kills the normal gut bacteria",
+    "It lets bacteria reach the lining",
+    "It stops Paneth cells from working",
+    "It makes the pathogen unable to grow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mucus is a barrier because it keeps a distance.",
+    "options": [
+     "The bacteria are there. They touch the lining.",
+     "Right: the gap falls from 48 µm to zero, and more mice fall ill.",
+     "The third group tests those cells. This row does not.",
+     "More of these mice fell ill, 17 of 20."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-11",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the share of ill mice when defensins are missing than in ordinary mice?",
+   "stimulus": "barriers-antimicrobial-peptides-s3",
+   "why": {
+    "correct": "55% / 10% = 5.5 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        11,
+        20
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        2,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11,
+        2
+       ]
+      },
+      "why": "That is the difference in mice. Divide the shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-12",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits all three rows?",
+   "stimulus": "barriers-antimicrobial-peptides-s3",
+   "options": [
+    "Mucus and defensins do the same job, so one is enough",
+    "Defensins matter more than mucus",
+    "Distance alone explains who falls ill",
+    "Several layers together keep the lining safe"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A barrier is a stack of defenses. Losing one weakens it, and losing the thickest one weakens it most.",
+    "options": [
+     "Losing either one raised the number of ill mice.",
+     "Loss of mucus had the larger effect here.",
+     "With defensins missing the gap is still 30 µm, but many mice fall ill.",
+     "Right: each layer does part of the work."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-13",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In strong stomach acid the number of living cells of a swallowed bacterium falls tenfold every 5 minutes. A meal carries 2,000,000 cells. How many are alive after 20 minutes? (Invented values.)",
+   "why": {
+    "correct": "20 minutes holds four steps of tenfold: 2,000,000 / 10<sup>4</sup> = 200 cells. A large enough dose, or weaker acid, lets some through."
+   },
+   "numeric": {
+    "from": {
+     "fn": "survivors",
+     "args": [
+      2000000.0,
+      20,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2000000.0,
+        40
+       ]
+      },
+      "why": "Four steps divide by 10 × 10 × 10 × 10, not by 10 × 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-14",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are chemical defenses at a body surface? Select all that apply.",
+   "options": [
+    "Acid in the stomach",
+    "Lysozyme in tears",
+    "Tight seals between lining cells",
+    "Cilia that sweep mucus upward"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Physical, chemical and microbial defenses overlap at every surface.",
+    "options": [
+     "Right: at pH 1.5 to 3.5 most swallowed bacteria die.",
+     "Right: it cuts bacterial cell walls.",
+     "They are a physical defense.",
+     "That is a mechanical defense."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-15",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person’s airway cilia do not beat. What do you expect? Select all that apply.",
+   "options": [
+    "Mucus is no longer made",
+    "Inhaled bacteria die sooner",
+    "Food is digested poorly",
+    "Mucus stays in the lungs and infections return again and again"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Trapping without removal is not a defense.",
+    "options": [
+     "Other cells make mucus, and they still work.",
+     "They stay longer, so they have more time to grow.",
+     "Cilia in the airways play no part in digestion.",
+     "Right: trapped microbes are not carried out."
+    ]
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-16",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description of the barrier in the small intestine.",
+   "why": {
+    "correct": "Seal, distance, chemistry."
+   },
+   "specific": {
+    "frame": "Cells of the lining are joined by ___, so little slips between them. Mucus keeps bacteria away, and ___ at the bottom of the pits release ___.",
+    "slots": {
+     "a": {
+      "label": "Seal",
+      "options": [
+       "tight junctions",
+       "cilia",
+       "disulfide bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cilia sweep the airways. They are not seals.",
+       "2": "These hold parts of one protein together."
+      }
+     },
+     "b": {
+      "label": "Cell",
+      "options": [
+       "Paneth cells",
+       "mast cells",
+       "red blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mast cells sit below the lining and release histamine.",
+       "2": "They stay in the vessels."
+      }
+     },
+     "c": {
+      "label": "Product",
+      "options": [
+       "defensins",
+       "histamine",
+       "digestive acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes from mast cells and basophils.",
+       "2": "Acid is made in the stomach."
+      }
+     }
+    },
+    "model": "Tight junctions seal the lining. Paneth cells at the bottom of the pits release defensins into the mucus."
+   }
+  },
+  {
+   "id": "imm-barriers-antimicrobial-peptides-17",
+   "unit": "innate-immune-recognition",
+   "topic": "barriers-antimicrobial-peptides",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A large burn removes the outer skin. Why is infection such a danger, even with normal white blood cells?",
+   "options": [
+    "Burned skin makes too much lysozyme",
+    "Microbes enter over a wide area at once",
+    "White blood cells stay away from burned skin",
+    "The microbiota turns into other species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most of the work of defense is done before any immune cell sees a microbe.",
+    "options": [
+     "Extra lysozyme would not be a danger, and burned skin makes less of everything.",
+     "Right: the barrier usually keeps out nearly all microbes, so the cells behind it are flooded.",
+     "They gather there in large numbers.",
+     "Species do not change, but skin bacteria can get in."
+    ]
+   }
+  }
+ ]
+}
