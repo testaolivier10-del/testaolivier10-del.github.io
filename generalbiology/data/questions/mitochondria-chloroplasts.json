@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "mitochondria-chloroplasts-s1": {
+   "kind": "quantitative",
+   "title": "How much of the cell?",
+   "text": "A lab measures what share of the volume of four mammal cells is taken up by mitochondria, and how fast each uses oxygen.",
+   "invented": true,
+   "table": {
+    "caption": "Mitochondria and oxygen use in four cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Mitochondria (% of volume)",
+     "Oxygen use (units)"
+    ],
+    "rows": [
+     [
+      "Heart muscle",
+      "35",
+      "70"
+     ],
+     [
+      "Liver",
+      "20",
+      "42"
+     ],
+     [
+      "Skin surface",
+      "4",
+      "6"
+     ],
+     [
+      "Red blood cell",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "mitochondria-chloroplasts-s2": {
+   "kind": "quantitative",
+   "title": "Folds inside",
+   "text": "A lab measures the two membranes of single mitochondria from a kidney cell, a heart cell, and a mutant heart cell.",
+   "invented": true,
+   "table": {
+    "caption": "Area of the two membranes (invented data for practice)",
+    "cols": [
+     "Mitochondrion",
+     "Outer membrane (µm²)",
+     "Inner membrane (µm²)"
+    ],
+    "rows": [
+     [
+      "Kidney",
+      "4.0",
+      "22"
+     ],
+     [
+      "Heart",
+      "4.0",
+      "52"
+     ],
+     [
+      "Mutant heart",
+      "4.0",
+      "9"
+     ]
+    ]
+   }
+  },
+  "mitochondria-chloroplasts-s3": {
+   "kind": "quantitative",
+   "title": "Three tubes from a spinach leaf",
+   "text": "A lab breaks open spinach cells and separates three kinds of organelle into tubes. Each tube gets what it needs to work.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on three tubes (invented data for practice)",
+    "cols": [
+     "Test",
+     "Tube 1",
+     "Tube 2",
+     "Tube 3"
+    ],
+    "rows": [
+     [
+      "Oxygen in the dark",
+      "Taken up",
+      "No change",
+      "No change"
+     ],
+     [
+      "Oxygen in bright light",
+      "Taken up",
+      "Given off",
+      "No change"
+     ],
+     [
+      "Breaks down added hydrogen peroxide",
+      "A little",
+      "A little",
+      "Very fast"
+     ]
+    ]
+   }
+  },
+  "mitochondria-chloroplasts-s4": {
+   "kind": "quantitative",
+   "title": "A drug made for bacteria",
+   "text": "A lab adds a drug that blocks the ribosomes of bacteria. It then measures how much protein is still built in three places.",
+   "invented": true,
+   "table": {
+    "caption": "Protein building with the drug present (invented data for practice)",
+    "cols": [
+     "Where protein is built",
+     "Protein still built (%)"
+    ],
+    "rows": [
+     [
+      "A bacterium",
+      "3"
+     ],
+     [
+      "Inside chloroplasts of a pea",
+      "6"
+     ],
+     [
+      "In the cytosol of a pea cell",
+      "98"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-mitochondria-chloroplasts-1",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in the mitochondria of a cell?",
+   "options": [
+    "Light energy is captured and used to build sugar",
+    "Energy from food is released with the help of oxygen",
+    "Proteins are sorted and packed for export",
+    "Germs that the cell has swallowed are digested"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mitochondria do not create energy. They move it from food into a form that the cell can spend.",
+    "options": [
+     "That is the work of a chloroplast.",
+     "Right: the cell then uses it for its other work.",
+     "That is the work of the Golgi apparatus.",
+     "That is the work of a lysosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-2",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A heart muscle cell in this sample has a volume of 24,000 µm³. What volume do its mitochondria take up, in µm³?",
+   "stimulus": "mitochondria-chloroplasts-s1",
+   "why": {
+    "correct": "0.35 × 24,000 = 8,400 µm³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.35,
+      24000
+     ]
+    },
+    "prob": false,
+    "unit": "µm³",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 840000,
+      "why": "Turn the percent into a fraction first: 35% is 0.35."
+     },
+     {
+      "value": 15600,
+      "why": "That is the rest of the cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-3",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is best supported by the table?",
+   "stimulus": "mitochondria-chloroplasts-s1",
+   "options": [
+    "Cells with more mitochondria are larger than other cells",
+    "Oxygen causes new mitochondria to form in a cell",
+    "Liver cells make most of the oxygen that heart cells use",
+    "Cells with a larger share of them use more oxygen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "State what the data show, and no more.",
+    "options": [
+     "The table gives shares of volume, not cell sizes.",
+     "The table shows that the two go together. It does not show which causes which.",
+     "Cells use oxygen here. None of these makes it.",
+     "Right: both columns fall in the same order."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-4",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Red blood cells carry oxygen. Why might it be an advantage that they have no mitochondria?",
+   "stimulus": "mitochondria-chloroplasts-s1",
+   "options": [
+    "They do not use up their cargo",
+    "They can make oxygen from the food in the blood",
+    "They can release their energy as heat",
+    "They have more room for a larger nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The missing parts leave more room for hemoglobin too.",
+    "options": [
+     "Right: mitochondria consume oxygen, so a carrier without them delivers its full load.",
+     "No animal cell makes oxygen from food.",
+     "Without mitochondria they release less energy from food, not more.",
+     "Mature red blood cells in mammals have no nucleus either."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-5",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poison stops mitochondria from working. Which of these four cells should be harmed least?",
+   "stimulus": "mitochondria-chloroplasts-s1",
+   "options": [
+    "Heart muscle, because it has mitochondria to spare",
+    "Liver, because it can break down any poison it meets",
+    "Red blood cells, because they have none to lose",
+    "Skin surface, because oxygen reaches it from the air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask which cell depends least on the part that stops.",
+    "options": [
+     "It uses the most oxygen, so it depends on them the most.",
+     "It has many mitochondria and would lose much of its energy supply.",
+     "Right: they already get their energy without mitochondria.",
+     "A supply of oxygen does not help if it cannot be used."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-6",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the heart mitochondrion, how many times larger is the inner membrane than the outer one?",
+   "stimulus": "mitochondria-chloroplasts-s2",
+   "why": {
+    "correct": "$\\frac{52}{4.0} = 13$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      52,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the difference in µm². Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-7",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can the inner membrane be larger than the outer membrane that surrounds it?",
+   "stimulus": "mitochondria-chloroplasts-s2",
+   "options": [
+    "It is thinner, so it stretches out much further",
+    "It is folded, so a lot of surface fits into a small space",
+    "It passes through the outer membrane into the cytosol",
+    "It is made of cellulose, which takes up less room"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a sleeping bag stuffed into its sack.",
+    "options": [
+     "Its area comes from its shape, not from being stretched.",
+     "Right: the folds are the cristae.",
+     "The inner membrane stays inside.",
+     "Both membranes are made of lipids and proteins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-8",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it make sense that heart mitochondria have more inner membrane than kidney ones here?",
+   "stimulus": "mitochondria-chloroplasts-s2",
+   "options": [
+    "The proteins that release energy sit in that membrane, and the heart beats without a rest",
+    "The inner membrane stores oxygen, and the heart has to hold it between beats",
+    "The inner membrane pushes on the cell from the inside, and this makes the heart beat",
+    "The heart is larger than a kidney, so each part inside its cells has to be larger too"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Structure fits function: work done on a surface needs more surface.",
+    "options": [
+     "Right: more membrane holds more of them.",
+     "Membranes do not store oxygen for later use.",
+     "The beat comes from muscle proteins, not from mitochondria pushing.",
+     "Organ size does not set the size of a membrane, and the outer ones are equal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-9",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If energy release goes up in step with inner membrane area, what percent of the usual heart value would the mutant reach?",
+   "stimulus": "mitochondria-chloroplasts-s2",
+   "why": {
+    "correct": "$\\frac{9}{52} = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 43,
+      "why": "That is the difference in µm². The question asks for a percent of 52."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        22
+       ]
+      },
+      "why": "That compares it with the kidney. The usual heart value is 52."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-10",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which organelles are in the tubes?",
+   "stimulus": "mitochondria-chloroplasts-s3",
+   "options": [
+    "1 chloroplasts, 2 mitochondria, 3 peroxisomes",
+    "1 peroxisomes, 2 chloroplasts, 3 mitochondria",
+    "1 mitochondria, 2 chloroplasts, 3 peroxisomes",
+    "1 mitochondria, 2 peroxisomes, 3 chloroplasts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Match one test at a time with the job of each organelle.",
+    "options": [
+     "Giving off oxygen in light is the sign of chloroplasts, and that is tube 2.",
+     "Breaking down hydrogen peroxide very fast points to peroxisomes, tube 3.",
+     "Right: 1 takes up oxygen, 2 gives it off in light, and 3 destroys hydrogen peroxide.",
+     "Tube 3 does nothing with oxygen in the light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-11",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab repeats this with cells from the white root of the spinach plant. Which tube should be nearly empty?",
+   "stimulus": "mitochondria-chloroplasts-s3",
+   "options": [
+    "Tube 1",
+    "Tube 2",
+    "Tube 3",
+    "Tubes 1 and 2 together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plants have mitochondria in all their living parts, and chloroplasts in the green ones.",
+    "options": [
+     "Root cells need energy and have mitochondria.",
+     "Right: roots grow in the dark and have few or no chloroplasts.",
+     "Root cells have peroxisomes.",
+     "Tube 1 would still fill up. Plant cells need mitochondria everywhere."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-12",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Whole leaf cells in bright light give off oxygen, although their mitochondria take it up. What does this tell you?",
+   "stimulus": "mitochondria-chloroplasts-s3",
+   "options": [
+    "Mitochondria stop working whenever there is light",
+    "Mitochondria in leaves give off oxygen in the light",
+    "Peroxisomes add most of the oxygen in the light",
+    "Chloroplasts give off more than the mitochondria take up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both run at once. In the light, one simply outpaces the other.",
+    "options": [
+     "Tube 1 took up oxygen in the light as well.",
+     "Tube 1 shows that they take it up.",
+     "Tube 3 showed no change in oxygen in the light.",
+     "Right: what you measure from outside is the difference between the two."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-13",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these results suggest about the ribosomes in chloroplasts?",
+   "stimulus": "mitochondria-chloroplasts-s4",
+   "options": [
+    "They resemble the ribosomes of bacteria",
+    "They resemble the ribosomes of the cytosol",
+    "They are made in the nucleus and sent out",
+    "They are missing, so no protein is built"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things that respond in the same way to a selective drug probably share a structure.",
+    "options": [
+     "Right: the drug stops both and leaves those of the cytosol alone.",
+     "The drug had almost no effect in the cytosol.",
+     "The table says nothing about where they are made.",
+     "Protein is built there when the drug is absent."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-14",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which other facts fit the idea that the ancestors of chloroplasts were free-living bacteria? Select all that apply.",
+   "stimulus": "mitochondria-chloroplasts-s4",
+   "options": [
+    "Chloroplasts have their own small loop of DNA",
+    "Chloroplasts are larger than ribosomes",
+    "Chloroplasts are found in plants and algae",
+    "Chloroplasts form when a chloroplast splits in two"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for features shared with bacteria that the rest of the cell does not need.",
+    "options": [
+     "Right: bacteria usually have a loop of DNA too.",
+     "This says nothing about where they came from.",
+     "This tells where they are, not what they came from.",
+     "Right: this is how bacteria divide."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-15",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the drug cut protein building inside the chloroplasts?",
+   "stimulus": "mitochondria-chloroplasts-s4",
+   "why": {
+    "correct": "Building fell from 100% to 6%, a drop of 94 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is what is left. The cut is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-16",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these organelles would you find in a green leaf cell? Select all that apply.",
+   "options": [
+    "Chloroplasts in place of mitochondria",
+    "Mitochondria",
+    "Peroxisomes",
+    "Cristae inside the chloroplasts"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A plant makes sugar and then uses it. It needs the tools for both.",
+    "options": [
+     "Not true. Chloroplasts do not replace them. Leaf cells need both.",
+     "Right: plants release energy from sugar, day and night.",
+     "Right: they are found in nearly all eukaryotic cells.",
+     "Not true. Cristae are folds in mitochondria. Chloroplasts have thylakoids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-17",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these organelles has two membranes around it but no thylakoids? Select all that apply.",
+   "options": [
+    "Lysosome",
+    "Peroxisome",
+    "Chloroplast",
+    "Mitochondrion"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The nucleus is also enclosed by two membranes.",
+    "options": [
+     "Not this one. It has one membrane.",
+     "Not this one. It has one membrane.",
+     "Not this one. It has two membranes, but it is full of thylakoids.",
+     "Right: an outer membrane and a folded inner membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-18",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cut potato fizzes when hydrogen peroxide is dripped on it. What is the gas, and why does it form?",
+   "options": [
+    "Carbon dioxide, because mitochondria are burning sugar faster",
+    "Oxygen, because a protein splits hydrogen peroxide",
+    "Oxygen, because the chloroplasts in the potato catch light",
+    "Hydrogen, because hydrogen peroxide breaks into hydrogen and air"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The name of the peroxisome comes from the hydrogen peroxide that it makes and destroys.",
+    "options": [
+     "The fizz needs hydrogen peroxide and starts at once. It is not from burning sugar.",
+     "Right: the products are water and oxygen. Peroxisomes are rich in this protein.",
+     "A white potato has hardly any chloroplasts, and it also fizzes in the dark.",
+     "Splitting it gives water and oxygen: 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-mitochondria-chloroplasts-19",
+   "unit": "cell-structure",
+   "topic": "mitochondria-chloroplasts",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the insides of two organelles. Complete the statement.",
+   "why": {
+    "correct": "Two organelles, two sets of names. You will need both when you study how cells handle energy."
+   },
+   "specific": {
+    "frame": "In a mitochondrion the inner membrane is folded into ___, and the fluid inside it is the ___. In a chloroplast the fluid around the thylakoids is the ___.",
+    "slots": {
+     "a": {
+      "label": "Folds",
+      "options": [
+       "cristae",
+       "grana"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Grana are stacks of thylakoids in a chloroplast."
+      }
+     },
+     "b": {
+      "label": "Fluid in a mitochondrion",
+      "options": [
+       "matrix",
+       "cytosol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cytosol is outside the organelle."
+      }
+     },
+     "c": {
+      "label": "Fluid in a chloroplast",
+      "options": [
+       "stroma",
+       "matrix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That name is used for a mitochondrion."
+      }
+     }
+    },
+    "model": "In a mitochondrion the inner membrane is folded into cristae, and the fluid inside it is the matrix. In a chloroplast the fluid around the thylakoids is the stroma."
+   }
+  }
+ ]
+}
