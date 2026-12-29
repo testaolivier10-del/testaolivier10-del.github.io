@@ -482,7 +482,7 @@ ${bodyOpen()}
     crumbs: [{ name: 'LevlPrep', href: '../index.html' }, { name: COURSE_NAME, href: 'index.html' }, { name: 'Glossary' }],
     courseHtml: COURSE_HTML, beta: false, chapterWord: 'chapter',
     lede: `${terms.length.toLocaleString('en-US')} terms${!map.chapters.every(chapterBuilt) ? ' so far' : ''}, in plain words. Each one links to the page that teaches it.`,
-    chapters: glossaryChapters(), terms, placeholder: 'e.g. testcross, allele, degrees of freedom', searchHref: 'search.html',
+    chapters: glossaryChapters(), terms, placeholder: 'e.g. homeostasis, stroke volume, clearance', searchHref: 'search.html',
   }) : '<header class="page-head"><h1>Glossary</h1><p>Terms appear here as chapters are published.</p></header>'}
   <p class="hph-report-page hph-nav-ref">Spot a mistake on this page? ${reportButton('glossary')}</p>
 </main>
@@ -499,7 +499,7 @@ ${glossaryScript('glossary-page.js', { up: '../', data: 'assets/glossary.json', 
   function learnPage() {
     const depth = '';
     const title = courseTitle('Textbook', [LABEL]);
-    const desc = clampDesc(`A full college humanphysiology textbook, free to read: ${map.chapters.length} chapters and ${topics.length} topics, from genes and meiosis through crosses, mapping, gene regulation and populations.`);
+    const desc = clampDesc(`A full college humanphysiology textbook, free to read: ${map.chapters.length} chapters and ${topics.length} topics, from membranes, nerves and muscle through the heart, lungs, kidneys, digestion, hormones and the whole body at work.`);
     const url = `${SITE}${BASE}learn.html`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': `${url}#learn`, name: 'All chapters', url, description: desc, isPartOf: { '@id': COURSE_ID } },
@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['hph-toc.js', 'hph-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College humanphysiology from the first cross to mapping and gene regulation: free notes, step by step lessons, and practice problems that check your reasoning.';
+    const desc = 'College human physiology from membranes to the whole body: free notes, step by step lessons, and practice problems with graphs and calculations.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),
