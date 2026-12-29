@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "autoinflammatory-diseases-s1": {
+   "kind": "quantitative",
+   "title": "Four people with repeated fevers",
+   "text": "Four people have fevers that come back again and again. CRP is a blood protein that rises with inflammation; it is given during an attack and between attacks. None of them has an autoantibody, and no infection has been found.",
+   "invented": true,
+   "table": {
+    "caption": "Four patterns of repeated fever (invented data for practice)",
+    "cols": [
+     "Person",
+     "Attack",
+     "Between attacks",
+     "Other features",
+     "Family"
+    ],
+    "rows": [
+     [
+      "E",
+      "fever 2 days, severe belly pain, CRP 180 mg/L",
+      "CRP 3 mg/L, well",
+      "pain also in one ankle",
+      "two cousins affected, parents well"
+     ],
+     [
+      "F",
+      "fever and rash hours after cold air, CRP 90 mg/L",
+      "CRP 22 mg/L, tired",
+      "hearing loss since childhood",
+      "mother and grandmother affected"
+     ],
+     [
+      "G",
+      "fever 5 days every 4 weeks since age 3",
+      "CRP 2 mg/L, well",
+      "sore throat and mouth ulcers in attacks",
+      "nobody else affected"
+     ],
+     [
+      "H",
+      "fever with joint pain lasting weeks",
+      "CRP 60 mg/L",
+      "antinuclear antibody positive, protein in urine",
+      "nobody else affected"
+     ]
+    ]
+   }
+  },
+  "autoinflammatory-diseases-s2": {
+   "kind": "quantitative",
+   "title": "Cells in a dish",
+   "text": "Blood cells from three people are put in dishes. Some dishes get a small dose of a bacterial molecule that normally gives signal 1 alone, with no second signal. The IL-1β released in 6 hours is measured.",
+   "invented": true,
+   "table": {
+    "caption": "IL-1β released by blood cells (invented data for practice)",
+    "cols": [
+     "Cells from",
+     "Nothing added",
+     "Bacterial molecule alone",
+     "Bacterial molecule with a second signal"
+    ],
+    "rows": [
+     [
+      "healthy donor",
+      "8 pg/mL",
+      "30 pg/mL",
+      "940 pg/mL"
+     ],
+     [
+      "person F",
+      "95 pg/mL",
+      "780 pg/mL",
+      "1,020 pg/mL"
+     ],
+     [
+      "person E",
+      "10 pg/mL",
+      "410 pg/mL",
+      "980 pg/mL"
+     ]
+    ]
+   }
+  },
+  "autoinflammatory-diseases-s3": {
+   "kind": "quantitative",
+   "title": "Two treatments, one disease",
+   "text": "Person E is given colchicine, a drug that acts on the cell skeleton and damps this kind of inflammation. The clinic counts attacks and measures the protein in the urine, which is the first sign of deposits in the kidney.",
+   "invented": true,
+   "table": {
+    "caption": "Twelve years of attacks, four periods shown (invented data for practice)",
+    "cols": [
+     "Period",
+     "Treatment",
+     "Attacks in 12 months",
+     "Protein in urine"
+    ],
+    "rows": [
+     [
+      "before",
+      "none",
+      "14",
+      "none"
+     ],
+     [
+      "year 1",
+      "colchicine daily",
+      "2",
+      "none"
+     ],
+     [
+      "year 2",
+      "stopped taking it",
+      "11",
+      "trace"
+     ],
+     [
+      "year 3",
+      "colchicine daily again",
+      "1",
+      "trace"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-autoinflammatory-diseases-1",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which person’s picture fits an autoimmune rather than an autoinflammatory disease?",
+   "stimulus": "autoinflammatory-diseases-s1",
+   "options": [
+    "E, whose attacks are the most severe of the four",
+    "H, with an autoantibody and protein in the urine",
+    "F, because the disease runs in the family",
+    "G, because the attacks are regular"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The question to ask is what the immune system is recognizing, not how ill the person is.",
+    "options": [
+     "Severity does not separate the two groups.",
+     "Right: autoinflammatory diseases run without autoantibodies, and this pattern fits a systemic autoimmune disease.",
+     "Inherited single-gene disease is typical of the autoinflammatory group.",
+     "Regular attacks fit the autoinflammatory side."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-2",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person E’s parents are well and two cousins are affected. What does that suggest, and what does person F’s family suggest?",
+   "stimulus": "autoinflammatory-diseases-s1",
+   "options": [
+    "E: two changed copies; F: one is enough",
+    "Neither is inherited; both follow infections",
+    "E: one changed copy is enough; F: both copies changed",
+    "Both are recessive, and F’s family was simply unlucky"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pattern in a family is often the first clue to which gene to test.",
+    "options": [
+     "Right: unaffected parents with affected cousins fit a recessive pattern, and three generations fit a dominant one.",
+     "No infection was found, and both families show a clear pattern.",
+     "Unaffected parents point away from a single dominant copy in E.",
+     "Three affected generations in a row is not the shape of a recessive disease."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-3",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is person E’s CRP higher during an attack than between attacks?",
+   "stimulus": "autoinflammatory-diseases-s1",
+   "why": {
+    "correct": "$\\frac{180}{3} = 60$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      3,
+      180
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 177,
+      "why": "That is the difference in mg/L. A factor divides one value by the other."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        90,
+        22
+       ]
+      },
+      "why": "Those are person F’s two values, divided the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-4",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person F’s CRP stays at 22 mg/L between attacks, while E’s returns to 3. What does that difference predict over many years?",
+   "stimulus": "autoinflammatory-diseases-s1",
+   "options": [
+    "F’s hearing will recover on its own",
+    "F may suffer lasting damage",
+    "E will develop autoantibodies in time",
+    "F will have fewer attacks as time passes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What happens between the attacks matters as much as the attacks.",
+    "options": [
+     "Hearing loss in this disease does not recover without treatment.",
+     "Right: inflammation that never fully settles can deposit an acute phase protein in the kidney.",
+     "Autoantibodies are not part of this group of diseases.",
+     "Nothing in the value predicts that."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-5",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is different about the cells of persons E and F?",
+   "stimulus": "autoinflammatory-diseases-s2",
+   "options": [
+    "They fail to respond to the bacterial molecule",
+    "They have lost caspase-1",
+    "They make more of the IL-1β precursor than healthy cells do",
+    "They build the inflammasome without a second signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From <i>Inflammasomes, RIG-I and cGAS-STING</i>: two signals are normally needed, and here one is enough.",
+    "options": [
+     "They respond to it far more strongly than the healthy cells.",
+     "Without it no mature IL-1β would be released at all.",
+     "With both signals, the three dishes reach a similar level.",
+     "Right: the step that normally needs a danger signal happens on its own."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-6",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the bacterial molecule alone, by what factor does person F’s release exceed the healthy donor’s?",
+   "stimulus": "autoinflammatory-diseases-s2",
+   "why": {
+    "correct": "$\\frac{780}{30} = 26$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      30,
+      780
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 750,
+      "why": "That is the difference in pg/mL."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        95,
+        8
+       ]
+      },
+      "why": "Those are the values with nothing added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-7",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What treatment would you expect to help both E and F?",
+   "stimulus": "autoinflammatory-diseases-s2",
+   "options": [
+    "A drug that removes B cells",
+    "A drug that blocks IgE",
+    "A drug that blocks IL-1",
+    "A drug that replaces a missing hormone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IL-1 blockade is the clearest case in immunology of a treatment chosen from the mechanism.",
+    "options": [
+     "No antibody is driving these diseases.",
+     "IgE has no part in this group of diseases.",
+     "Right: it is the cytokine their cells release too readily.",
+     "No hormone-making organ has failed."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-8",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One drug for these diseases is a copy of a protein the body already makes, which sits in the IL-1 receptor without switching it on. What is such a protein called?",
+   "stimulus": "autoinflammatory-diseases-s2",
+   "options": [
+    "A chemokine",
+    "A costimulatory molecule",
+    "A decoy receptor",
+    "A receptor antagonist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body makes its own brake for IL-1, and the drug is a copy of it.",
+    "options": [
+     "A chemokine attracts cells along a gradient.",
+     "That gives a second signal to a lymphocyte.",
+     "A decoy binds the cytokine itself rather than the receptor.",
+     "Right: IL-1Ra, from <i>Cytokines and their receptors</i>."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-9",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did the attacks fall in year 1 compared with the year before treatment?",
+   "stimulus": "autoinflammatory-diseases-s3",
+   "why": {
+    "correct": "$14 - 2 = 12$ fewer, and $\\frac{12}{14} = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the fall in the number of attacks, not a percentage."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        14
+       ]
+      },
+      "why": "That is the share of attacks that remained."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-10",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does year 2 add to the evidence that the drug works?",
+   "stimulus": "autoinflammatory-diseases-s3",
+   "options": [
+    "It shows the drug loses its effect after a year",
+    "It shows the disease was getting better by itself anyway",
+    "It shows that the drug cures the underlying fault",
+    "Attacks returned when it stopped and fell when it restarted"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A treatment that is stopped and started is a small experiment, and it is often the best available.",
+    "options": [
+     "It worked again in year 3.",
+     "Attacks rose from 2 to 11 in that year.",
+     "The fault is in a gene, and the attacks returned once the drug stopped.",
+     "Right: stopping and restarting with the same result is strong evidence in one patient."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-11",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The trace of protein in the urine appears in year 2 and remains in year 3. How should that be read?",
+   "stimulus": "autoinflammatory-diseases-s3",
+   "options": [
+    "Evidence that the kidney disease is a separate illness",
+    "Damage from the inflammation of year 2",
+    "A laboratory error, since the attacks are now controlled",
+    "A side effect of colchicine starting a year late"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Preventing this damage, rather than easing the attacks, is the main reason the drug is taken every day.",
+    "options": [
+     "It follows a year of uncontrolled inflammation, which is the known cause.",
+     "Right: deposits of an acute phase protein build up during active inflammation and clear slowly.",
+     "It was present in two separate years.",
+     "It appeared during the year the drug was stopped."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-12",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is colchicine taken every day rather than when an attack begins?",
+   "stimulus": "autoinflammatory-diseases-s3",
+   "options": [
+    "It builds up an antibody response over months",
+    "It works during a fever and at no other time",
+    "It takes about six hours to reach the blood",
+    "It prevents attacks, and so prevents the deposits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Daily prevention is the usual pattern in this group of diseases.",
+    "options": [
+     "No antibody is involved in how it works.",
+     "It is a preventive treatment, taken between attacks.",
+     "Its speed is not the reason for taking it daily.",
+     "Right: once an attack has begun, taking it then does little."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-13",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features point to an autoinflammatory rather than an autoimmune disease? Select all that apply.",
+   "options": [
+    "Damage limited to one gland",
+    "Attacks of fever from early childhood with normal periods between",
+    "No autoantibodies and no self-reactive T cells found",
+    "A clear response to blocking IL-1",
+    "A rising antinuclear antibody titer with a falling C3"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Two questions: what is recognized, and which arm is doing the damage.",
+    "options": [
+     "Organ-specific autoimmune disease looks like that.",
+     "This pattern is typical of the inherited autoinflammatory diseases.",
+     "The driving force is innate sensing rather than lymphocyte recognition.",
+     "That cytokine comes from the inflammasome route.",
+     "That pattern belongs to a systemic autoimmune disease."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-14",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gout is caused by crystals of uric acid in a joint, which activate NLRP3. Why is it discussed beside these inherited diseases?",
+   "options": [
+    "It also runs in three generations of a family",
+    "It is caused by the same gene change",
+    "It responds to removing B cells",
+    "It activates the same inflammasome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is also why blocking IL-1 helps in severe gout when other treatments cannot be used.",
+    "options": [
+     "Family patterns in gout are not of the single-gene kind.",
+     "Gout has no single gene change of that kind.",
+     "Removing B cells is not a treatment for gout.",
+     "Right: an outside trigger and an inherited change meet at one molecular step."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-15",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these follow from a cell building inflammasomes too readily? Select all that apply.",
+   "options": [
+    "More cells die by pyroptosis",
+    "More mature IL-1β is released",
+    "More class switching to IgE",
+    "A rise in the number of circulating B cells",
+    "Fever, since IL-1 acts on the temperature control of the brain"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Everything in this list comes from Chapter 2 and Chapter 3, now read as a disease.",
+    "options": [
+     "Gasdermin D is cut in the same step.",
+     "Caspase-1 cuts the precursor whenever the inflammasome forms.",
+     "That needs IL-4 from Th2 cells, which is a different route.",
+     "Inflammasome activity does not drive B cell numbers.",
+     "IL-1 is one of the pyrogens from Chapter 3."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-16",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single finding would most strongly place a new disease in the autoinflammatory group? Select all that apply.",
+   "options": [
+    "The patient has a fever during attacks",
+    "Attacks begin with no antigen-specific response found and settle on IL-1 blockade",
+    "The disease improves with rest",
+    "The patient is female"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Pick the finding that one group produces and the other does not.",
+    "options": [
+     "Fever appears in both groups and in infection.",
+     "It points at innate sensing and away from lymphocyte recognition.",
+     "That is true of many illnesses.",
+     "Sex ratios do not separate the groups."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-17",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient on long-term IL-1 blockade should be warned about which risk?",
+   "options": [
+    "Infections, since the same signal helps fight them",
+    "A fall in red blood cells from complement attack",
+    "Allergy to pollen, because IgE levels will rise",
+    "The loss of antibody production"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same sentence closes several topics in this chapter, because it is the general rule.",
+    "options": [
+     "Right: every blockade removes a defense, and bacterial infections are the concern here.",
+     "Nothing in this treatment coats red cells.",
+     "IL-1 blockade does not drive IgE production.",
+     "B cells and their help are untouched by it."
+    ]
+   }
+  },
+  {
+   "id": "imm-autoinflammatory-diseases-18",
+   "unit": "autoimmune-disease",
+   "topic": "autoinflammatory-diseases",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two kinds of disease.",
+   "why": {
+    "correct": "Who does the damage, and what set it off."
+   },
+   "specific": {
+    "frame": "In an autoimmune disease the damage is done by ___ aimed at a self molecule. In an autoinflammatory disease the fault is in ___, so attacks begin with ___.",
+    "slots": {
+     "a": {
+      "label": "Who does it",
+      "options": [
+       "lymphocytes and their antibodies",
+       "crystals in the blood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Crystals matter in gout and are not the general rule."
+      }
+     },
+     "b": {
+      "label": "Where the fault is",
+      "options": [
+       "innate sensing, often one gene",
+       "the thymus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A thymus fault would leave self-reactive T cells, which is the other group."
+      }
+     },
+     "c": {
+      "label": "How attacks start",
+      "options": [
+       "no antigen-specific trigger",
+       "a rising autoantibody titer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Autoantibodies are not a feature of this group."
+      }
+     }
+    },
+    "model": "Lymphocytes and antibodies, innate sensing, and no antigen-specific trigger."
+   }
+  }
+ ]
+}
