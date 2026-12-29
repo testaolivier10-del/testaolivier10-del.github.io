@@ -1,0 +1,72 @@
+{
+ "topic": "body-size-metabolism",
+ "hook": "A shrew that misses a few meals is dead by evening. A bear can lie in a den for months. Give the shrew the same share of fat and it still does not come close. The reason is a rule about size that holds from mice to elephants.",
+ "prereq": [
+  {
+   "q": "Why does a small endotherm lose heat fast?",
+   "options": [
+    "it has much surface for its volume",
+    "it has less fur per gram",
+    "it has a lower body temperature"
+   ],
+   "correct": 0,
+   "why": "Heat is made in the volume and lost through the surface.",
+   "review": "thermoregulation"
+  },
+  {
+   "q": "What is the thermoneutral zone?",
+   "options": [
+    "the range of air temperature where a resting endotherm spends least",
+    "the temperature of the body at rest",
+    "the coldest place an animal can live"
+   ],
+   "correct": 0,
+   "why": "There it needs no extra energy for warmth.",
+   "review": "thermoregulation"
+  }
+ ],
+ "figure": {
+  "figure": "metabolic-rate-body-mass",
+  "caption": "Both axes are log scales, so a power law is a straight line."
+ },
+ "chain": [
+  {
+   "cause": "Body mass goes up tenfold",
+   "effect": "energy use goes up about 5.6 times"
+  },
+  {
+   "cause": "Each kg then needs less energy",
+   "effect": "large animals can live on poorer food and fast for longer"
+  },
+  {
+   "cause": "Plant fiber is hard to digest",
+   "effect": "plant eaters house microbes in the foregut or the hindgut"
+  },
+  {
+   "cause": "Food gets tougher and scarcer",
+   "effect": "large animals and hindgut fermenters cope by eating more of it"
+  }
+ ],
+ "ideas": [
+  "$B = 70 M^{0.75}$ kcal a day for resting mammals, $M$ in kg.",
+  "Per kg, use falls with $M^{-0.25}$.",
+  "On a log-log graph the power is the slope.",
+  "Food gained = amount eaten × digestibility.",
+  "Small plant eaters pick rich food. Large ones can live on coarse food."
+ ],
+ "misconception": {
+  "wrong": "A mouse uses less energy than a horse, so its cells work more slowly.",
+  "right": "The mouse uses less in total. Per gram it uses more than ten times as much as the horse."
+ },
+ "check": [
+  "eco-body-size-metabolism-1",
+  "eco-body-size-metabolism-2",
+  "eco-body-size-metabolism-3",
+  "eco-body-size-metabolism-5",
+  "eco-body-size-metabolism-6",
+  "eco-body-size-metabolism-8",
+  "eco-body-size-metabolism-11",
+  "eco-body-size-metabolism-14"
+ ],
+ "summary": "Metabolic rate rises with about the 3/4 power of body mass, so large animals use more in total and less per kilogram. That gives them longer fasts and lets them live on poorer food. Plant eaters depend on microbes to break down fiber. Foregut fermentation is thorough and slow, hindgut fermentation is faster and copes better with large amounts of coarse food."
+}

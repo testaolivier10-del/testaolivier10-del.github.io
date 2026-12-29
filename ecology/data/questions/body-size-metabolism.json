@@ -1,0 +1,786 @@
+{
+ "stimuli": {
+  "body-size-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "Three resting mammals",
+   "text": "Values follow $B = 70 M^{0.75}$, where $B$ is the resting energy use in kcal a day and $M$ the body mass in kg.",
+   "invented": true,
+   "table": {
+    "caption": "Mass and resting energy use (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Mass (kg)",
+     "Resting energy use (kcal a day)"
+    ],
+    "rows": [
+     [
+      "Vole",
+      "0.020",
+      "3.7"
+     ],
+     [
+      "Marten",
+      "2.0",
+      "118"
+     ],
+     [
+      "Elk",
+      "200",
+      "3,720"
+     ]
+    ]
+   }
+  },
+  "body-size-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "How long can you go without food?",
+   "text": "Two resting mammals each carry fat worth 10% of their body mass. One gram of fat gives 9 kcal. Both use fat at their resting rate.",
+   "invented": true,
+   "table": {
+    "caption": "Reserves and use (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Mass",
+     "Fat",
+     "Resting energy use (kcal a day)"
+    ],
+    "rows": [
+     [
+      "Shrew",
+      "10 g",
+      "1.0 g",
+      "2.2"
+     ],
+     [
+      "Bear",
+      "100 kg",
+      "10 kg",
+      "2,210"
+     ]
+    ]
+   }
+  },
+  "body-size-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to eat hay",
+   "text": "Two grazing mammals of the same mass are offered good hay and then straw. The first ferments its food in the foregut, like a cow. The second ferments it in the hindgut, like a horse.",
+   "invented": true,
+   "table": {
+    "caption": "Intake and digestibility (invented data for practice)",
+    "cols": [
+     "Animal and food",
+     "Eaten (kg a day)",
+     "Digestibility (%)"
+    ],
+    "rows": [
+     [
+      "Foregut, good hay",
+      "9.0",
+      "60"
+     ],
+     [
+      "Hindgut, good hay",
+      "11.0",
+      "46"
+     ],
+     [
+      "Foregut, straw",
+      "4.0",
+      "45"
+     ],
+     [
+      "Hindgut, straw",
+      "10.0",
+      "33"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-body-size-metabolism-1",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Kleiber's law links metabolic rate to body mass. What does it say?",
+   "options": [
+    "Metabolic rate rises in direct proportion to mass",
+    "Metabolic rate falls in direct proportion to mass",
+    "Metabolic rate rises with the 3/4 power of mass",
+    "Metabolic rate is about equal in small and large animals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "As a formula for resting mammals: about $70 M^{0.75}$ kcal a day, with $M$ in kg.",
+    "options": [
+     "Then an animal of ten times the mass would need ten times the energy. It needs about 5.6 times.",
+     "The total rises. The amount per gram falls.",
+     "Right: the total goes up, more slowly than mass.",
+     "An elephant uses thousands of times as much as a mouse."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-2",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy does each kg of vole use in a day, in kcal?",
+   "stimulus": "body-size-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{3.7}{0.020} = 185$ kcal per kg a day. For the elk it is $\\frac{3720}{200} = 19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.7,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.7,
+        0.02
+       ]
+      },
+      "why": "Energy per kg is energy divided by mass."
+     },
+     {
+      "value": 3.7,
+      "why": "That is for the whole animal, which weighs only 0.020 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-3",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the formula give for a fox of 6.0 kg, in kcal a day?",
+   "stimulus": "body-size-metabolism-s1",
+   "why": {
+    "correct": "$6.0^{0.75} = 3.83$, and $70 \\times 3.83 = 268$ kcal a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "allometry",
+     "args": [
+      70,
+      6,
+      0.75
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        70,
+        6,
+        0.75
+       ]
+      },
+      "why": "0.75 is a power, not a factor."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        70,
+        6
+       ]
+      },
+      "why": "You left out the power of 0.75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-4",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show that the marten and the elk fit a power of 0.75. Write the setup for the slope on a log-log graph from these two animals, and give it.",
+   "stimulus": "body-size-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{3.571 - 2.072}{2.301 - 0.301} = \\frac{1.499}{2.000} = 0.75$."
+   },
+   "setup": {
+    "answer": "(log(3720) - log(118)) / (log(200) - log(2.0))",
+    "mistakes": [
+     {
+      "expr": "(3720 - 118) / (200 - 2.0)",
+      "why": "That is the slope on an ordinary graph. A power shows as the slope of the logs."
+     },
+     {
+      "expr": "(log(200) - log(2.0)) / (log(3720) - log(118))",
+      "why": "Energy use is on the vertical axis, so it goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "log10",
+          "args": [
+           3720
+          ]
+         },
+         {
+          "fn": "log10",
+          "args": [
+           118
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "log10",
+          "args": [
+           200
+          ]
+         },
+         {
+          "fn": "log10",
+          "args": [
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-5",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All the grass on a meadow could feed one elk of 200 kg or a crowd of voles. What total mass of voles could it feed?",
+   "stimulus": "body-size-metabolism-s1",
+   "options": [
+    "About 20 kg",
+    "About 200 kg",
+    "About 2,000 kg",
+    "About 2 kg"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "20 kg is a thousand voles. Compare 185 and 19 kcal per kg.",
+    "options": [
+     "Right: each kg of vole needs about ten times as much as a kg of elk.",
+     "That would need equal energy use per kg.",
+     "That is the wrong way around. Small animals need more per kg.",
+     "The difference per kg is a factor of 10, not 100."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-6",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many days does the fat of the bear last?",
+   "stimulus": "body-size-metabolism-s2",
+   "why": {
+    "correct": "10 kg is 10,000 g, or 90,000 kcal. $\\frac{90000}{2210} = 41$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10000,
+        9
+       ]
+      },
+      2210
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        2210
+       ]
+      },
+      "why": "10 kg is 10,000 g, and each gram gives 9 kcal."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10000,
+        2210
+       ]
+      },
+      "why": "Turn the fat into energy first: 9 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-7",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many days does the fat of the shrew last?",
+   "stimulus": "body-size-metabolism-s2",
+   "why": {
+    "correct": "$\\frac{1.0 \\times 9}{2.2} = 4.1$ days at rest. An active shrew uses far more and can starve within a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      2.2
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2.2
+       ]
+      },
+      "why": "Turn the fat into energy first: 9 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-8",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fat is 10% of the body in both. Why does the bear last ten times as long?",
+   "stimulus": "body-size-metabolism-s2",
+   "options": [
+    "Its fat holds more energy per gram",
+    "Its body is warmer than that of a shrew",
+    "Its fat makes up a larger share of its body",
+    "Its needs grow more slowly than its fat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\left(\\frac{100}{0.010}\\right)^{0.25} = 10$. That is why large animals can sit out a winter, and why some small ones use torpor.",
+    "options": [
+     "Fat gives about 9 kcal per gram in both.",
+     "The two are similar, and a warmer body would use more.",
+     "The share is 10% in both.",
+     "Right: fat rises with $M^{1}$ and energy use with $M^{0.75}$. The time rises with $M^{0.25}$."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-9",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kg of good hay does the foregut animal digest a day?",
+   "stimulus": "body-size-metabolism-s3",
+   "why": {
+    "correct": "$9.0 \\times 0.60 = 5.4$ kg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        0.4
+       ]
+      },
+      "why": "That is what leaves as feces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-10",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which animal does better on straw, and why?",
+   "stimulus": "body-size-metabolism-s3",
+   "options": [
+    "The foregut animal, because it digests a larger share",
+    "The hindgut animal, because it eats more of it",
+    "Both do equally well, since they have the same mass",
+    "Neither can digest straw, since it is mostly fiber"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the foregut, tough food has to stay until it is broken into small bits. That blocks the way for more.",
+    "options": [
+     "It does, but it takes in so little that it ends up with 1.8 kg.",
+     "Right: 3.3 kg a day against 1.8 kg. The food moves through faster.",
+     "They get 1.8 and 3.3 kg.",
+     "Microbes in both break down part of the fiber."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-11",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a dry season only tall, tough grass is left. Which grazers can live on it best?",
+   "stimulus": "body-size-metabolism-s3",
+   "options": [
+    "Small ones, because they need less food in total",
+    "Small ones, because their guts are short and quick",
+    "Large ones, because they need less energy per kg",
+    "Large ones, because they use no energy at rest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small antelopes pick buds, fruit and young leaves. Buffalo and elephants eat the coarse stuff.",
+    "options": [
+     "They do, but they need more energy per kg, and so richer food.",
+     "A short stay in the gut leaves tough fiber undigested.",
+     "Right: they can fill a large gut with poor food and hold it long enough.",
+     "All animals use energy at rest."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-12",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compared with a rabbit, what is true of a cow, going by the usual patterns with body size? Select all that apply.",
+   "options": [
+    "It uses less energy a day in total",
+    "It uses less energy for each kg of its body",
+    "Its heart beats faster",
+    "It lives longer, on average"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Many rates of the body scale with about the −1/4 power, and many times with the +1/4 power.",
+    "options": [
+     "It uses far more in total.",
+     "Right: the rate per kg falls with about $M^{-0.25}$.",
+     "Heart rate falls with size: about 200 beats a minute in a rabbit and 60 in a cow.",
+     "Right: lifespan tends to rise with size, with many exceptions such as bats."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-13",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leaves are plentiful, and yet few small birds live on leaves. What helps to explain this? Select all that apply.",
+   "options": [
+    "Leaves have no energy in them",
+    "Small birds use little energy per gram",
+    "Leaves need a large, heavy gut and a long time to digest",
+    "Leaves have too much protein for birds"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Geese do eat grass. They are large, take in a lot, and digest only a small part.",
+    "options": [
+     "They hold energy, much of it locked in fiber.",
+     "They use a great deal per gram.",
+     "Right: a small, light flier cannot carry a big fermentation chamber.",
+     "Leaves are poor in protein compared with insects or seeds."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-14",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does resting energy use rise if body mass is 16 times as large? Use the 3/4 power.",
+   "why": {
+    "correct": "$16^{0.75} = (16^{0.25})^3 = 2^3 = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      16,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "You multiplied 16 by 0.75. It is a power."
+     },
+     {
+      "value": 16,
+      "why": "That would be simple proportion."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-15",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A biologist finds that resting energy use fits $M^{0.68}$ in a large set of mammals, not $M^{0.75}$. Complete the statement.",
+   "why": {
+    "correct": "Biologists still argue about the exact power and about its cause."
+   },
+   "specific": {
+    "frame": "With either power, total use ___ with mass and use per kg ___. The difference between the powers matters most when you compare animals of ___ size.",
+    "slots": {
+     "a": {
+      "label": "Total",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A positive power means that it rises."
+      }
+     },
+     "b": {
+      "label": "Per kg",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Per kg the power is 0.68 − 1 = −0.32, which is negative."
+      }
+     },
+     "c": {
+      "label": "Matters most",
+      "options": [
+       "very different",
+       "nearly equal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For nearly equal masses both powers give nearly the same ratio."
+      }
+     }
+    },
+    "model": "With either power, total use rises with mass and use per kg falls. The difference between the powers matters most when you compare animals of very different size."
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-16",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "To compare the basal metabolic rate of a desert mouse and a forest mouse, which conditions are right?",
+   "options": [
+    "Both resting, fasting, neither cold nor hot",
+    "Both running on a wheel at the same speed",
+    "Both at 5 °C, right after a large meal",
+    "Each at the temperature of its own home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Basal\" is a set of rules that makes animals comparable.",
+    "options": [
+     "Right: then you measure the cost of staying alive and not of digesting, moving or keeping warm.",
+     "That adds the cost of running.",
+     "That adds the cost of warmth and of digestion.",
+     "Then a difference could come from the temperature."
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-17",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rabbit-sized plant eater needs 420 kcal a day. Its leaves hold 4.0 kcal per gram of dry matter, and it digests 50% of them. How many grams of dry leaves must it eat a day?",
+   "why": {
+    "correct": "Each gram gives $4.0 \\times 0.50 = 2.0$ kcal. $\\frac{420}{2.0} = 210$ g a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      420,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        420,
+        4
+       ]
+      },
+      "why": "It digests only half of what it eats, so it has to eat more than that."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          420,
+          4
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "Poor digestion raises the amount it needs. Divide by 0.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-body-size-metabolism-18",
+   "unit": "coping-environment",
+   "topic": "body-size-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rabbits eat some of their own soft droppings. What do they gain?",
+   "options": [
+    "Water that the large gut was unable to hold back",
+    "Fiber that they need to keep their teeth short",
+    "Heat from the warm droppings on cold mornings",
+    "Protein and vitamins made by microbes in the gut"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cow does not need this trick. Its microbes sit in front of the small gut.",
+    "options": [
+     "They could get water with less trouble from plants.",
+     "Their food has plenty of fiber.",
+     "The amount of heat is tiny.",
+     "Right: the microbes live behind the small gut, so their protein can be taken up only on a second pass."
+    ]
+   }
+  }
+ ]
+}
