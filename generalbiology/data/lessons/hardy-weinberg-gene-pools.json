@@ -1,0 +1,71 @@
+{
+ "topic": "hardy-weinberg-gene-pools",
+ "hook": "Mice living on a black lava flow in Mexico are mostly dark, and mice on the pale rock nearby are mostly light. To show that this is evolution rather than an accident of which mice were caught, biologists need a way to say what the numbers would look like if nothing were happening at all.",
+ "prereq": [
+  {
+   "q": "What is an allele?",
+   "options": [
+    "One of the different versions of a gene",
+    "A chromosome",
+    "A protein made by a gene"
+   ],
+   "correct": 0,
+   "why": "From Homologous chromosomes and meiosis.",
+   "review": "meiosis-stages"
+  },
+  {
+   "q": "In a chi-square test, what do you compare?",
+   "options": [
+    "Observed counts with expected counts",
+    "Percents with percents",
+    "Two allele frequencies"
+   ],
+   "correct": 0,
+   "why": "From Probability rules and the chi-square test: the test uses counts.",
+   "review": "probability-chi-square"
+  }
+ ],
+ "figure": {
+  "figure": "hardy-weinberg-gene-pools-pool",
+  "caption": "Count the alleles first. The genotype shares follow from them."
+ },
+ "chain": [
+  {
+   "cause": "Add up every allele in the population",
+   "effect": "you have the gene pool and its frequencies p and q"
+  },
+  {
+   "cause": "Let pairs form at random",
+   "effect": "the genotype shares are p², 2pq and q²"
+  },
+  {
+   "cause": "Nothing acts on the gene",
+   "effect": "the same p and q come back in the next generation"
+  },
+  {
+   "cause": "The counts do not match the expectation",
+   "effect": "selection, drift, gene flow or non-random mating is at work"
+  }
+ ],
+ "ideas": [
+  "$p + q = 1$ counts alleles. $p^2 + 2pq + q^2 = 1$ counts individuals.",
+  "From the recessive phenotype: $q = \\sqrt{q^2}$, then $p = 1 - q$, then $2pq$.",
+  "The five conditions: large population, random mating, no selection, no gene flow, no mutation at this gene.",
+  "The equation is a null model. Its value is in the cases where the data do not fit it."
+ ],
+ "misconception": {
+  "wrong": "A dominant allele becomes more common over time just because it is dominant.",
+  "right": "Dominance decides which phenotype shows, not which allele spreads. With no other process at work, both frequencies stay where they are."
+ },
+ "check": [
+  "gbi-hardy-weinberg-gene-pools-2",
+  "gbi-hardy-weinberg-gene-pools-3",
+  "gbi-hardy-weinberg-gene-pools-4",
+  "gbi-hardy-weinberg-gene-pools-5",
+  "gbi-hardy-weinberg-gene-pools-8",
+  "gbi-hardy-weinberg-gene-pools-9",
+  "gbi-hardy-weinberg-gene-pools-10",
+  "gbi-hardy-weinberg-gene-pools-16"
+ ],
+ "summary": "A gene pool is all the alleles of a population. The Hardy-Weinberg equation says what the genotype frequencies would be if no process changed the pool: $p^2 + 2pq + q^2 = 1$. It gives a baseline. When the real counts miss it, as in the pocket mice, something is acting on the gene, and microevolution means a change in these frequencies."
+}

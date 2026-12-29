@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "hardy-weinberg-gene-pools-s1": {
+   "kind": "quantitative",
+   "title": "Coat color in rock pocket mice",
+   "text": "On a black lava flow in the Pinacate region of Mexico, a gene that affects coat color has a dark allele <i>D</i> and a light allele <i>d</i>. <i>D</i> is dominant. Researchers caught mice and read the gene in each of them.",
+   "source": "Hoekstra and Nachman data on Chaetodipus intermedius, Pinacate site, 2003",
+   "table": {
+    "caption": "Twenty-nine mice from one site",
+    "cols": [
+     "Genotype",
+     "Number of mice",
+     "Coat"
+    ],
+    "rows": [
+     [
+      "<i>DD</i>",
+      "11",
+      "dark"
+     ],
+     [
+      "<i>Dd</i>",
+      "6",
+      "dark"
+     ],
+     [
+      "<i>dd</i>",
+      "12",
+      "light"
+     ]
+    ]
+   }
+  },
+  "hardy-weinberg-gene-pools-s2": {
+   "kind": "quantitative",
+   "title": "A gene in a tree frog",
+   "text": "In a large pond population of tree frogs, a gene has two alleles. Researchers find that 16% of the frogs show the recessive phenotype. The population mates at random and is not under selection at this gene. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "One pond (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Frogs sampled",
+      "900"
+     ],
+     [
+      "Showing the recessive phenotype",
+      "144"
+     ],
+     [
+      "Showing the dominant phenotype",
+      "756"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-1",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a gene pool?",
+   "options": [
+    "The complete set of genes in one individual",
+    "The set of genes a species shares with its relatives",
+    "The place where new alleles arise",
+    "Every allele carried by a population"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Individuals carry alleles. Populations have frequencies.",
+    "options": [
+     "That is a genome.",
+     "Shared genes are not a pool.",
+     "New alleles arise by mutation in individuals.",
+     "Right: evolution is described as change in this pool."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-2",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of the <i>D</i> allele?",
+   "stimulus": "hardy-weinberg-gene-pools-s1",
+   "why": {
+    "correct": "Each mouse has 2 copies, so there are 58. <i>D</i> copies: $2 \\times 11 + 6 = 28$. $\\frac{28}{58} = 0.48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alleleFreq",
+     "args": [
+      11,
+      6,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        29
+       ]
+      },
+      "why": "That is the share of dark mice. Count alleles, not animals."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11,
+        29
+       ]
+      },
+      "why": "That is the share of <i>DD</i> mice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-3",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If this population were in Hardy-Weinberg equilibrium, how many of the 29 mice would be heterozygous?",
+   "stimulus": "hardy-weinberg-gene-pools-s1",
+   "why": {
+    "correct": "$p = 0.483$, so $q = 0.517$ and $2pq = 0.499$. $29 \\times 0.499 = 14.5$ mice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      29,
+      {
+       "fn": "hw",
+       "args": [
+        {
+         "fn": "alleleFreq",
+         "args": [
+          11,
+          6,
+          12
+         ]
+        }
+       ],
+       "pick": "Aa"
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number counted, not the number expected."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        29,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "alleleFreq",
+           "args": [
+            11,
+            6,
+            12
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is $2p$, not $2pq$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-4",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Calculate chi-square for the three genotype counts against the Hardy-Weinberg expectation.",
+   "stimulus": "hardy-weinberg-gene-pools-s1",
+   "why": {
+    "correct": "Expected: $29p^2 = 6.8$, $29 \\times 2pq = 14.5$, $29q^2 = 7.7$. Chi-square $= \\frac{(11-6.8)^2}{6.8} + \\frac{(6-14.5)^2}{14.5} + \\frac{(12-7.7)^2}{7.7} = 9.9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwChiSquare",
+     "args": [
+      [
+       11,
+       6,
+       12
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         11,
+         6,
+         12
+        ],
+        [
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "That compares with equal numbers in the three classes. The expected counts come from the measured allele frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-5",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "There is 1 degree of freedom here, because the allele frequency was estimated from the same data. The critical value at the 5% level is 3.84. What do you conclude?",
+   "stimulus": "hardy-weinberg-gene-pools-s1",
+   "options": [
+    "The counts fit Hardy-Weinberg well",
+    "Reject it: too few heterozygotes",
+    "The gene lies on a sex chromosome",
+    "The sample is too small to say anything"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A poor fit is interesting: it says that something, such as selection or mixing of two groups, is at work.",
+    "options": [
+     "9.9 is far above 3.84.",
+     "Right: 6 were found where 14.5 were expected.",
+     "Nothing in the data points to that, and all three genotypes appear in the sample.",
+     "A deviation this large would be rare in a sample of 29 if the population fit."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-6",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light mice are easy to see on black lava and are taken by owls. How would that change the counts over generations?",
+   "stimulus": "hardy-weinberg-gene-pools-s1",
+   "options": [
+    "The <i>d</i> allele would become rarer",
+    "The <i>d</i> allele would disappear in one generation",
+    "Both alleles would stay at the same frequency",
+    "The <i>D</i> allele would become rarer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A recessive allele can stay in a population for a long time, hidden in heterozygotes.",
+    "options": [
+     "Right: light mice are <i>dd</i>, so selection against them removes <i>d</i> copies.",
+     "Heterozygotes carry <i>d</i> and look dark, so it is hidden from selection.",
+     "That needs no selection.",
+     "Dark mice are the ones that survive here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-7",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of the recessive allele?",
+   "stimulus": "hardy-weinberg-gene-pools-s2",
+   "why": {
+    "correct": "$q^2 = 0.16$, so $q = \\sqrt{0.16} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwQ",
+     "args": [
+      0.16
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.16,
+      "why": "That is $q^2$, the share of individuals. Take the square root for the allele frequency."
+     },
+     {
+      "value": 0.84,
+      "why": "That is the share with the dominant phenotype."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-8",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 900 frogs are expected to be heterozygous?",
+   "stimulus": "hardy-weinberg-gene-pools-s2",
+   "why": {
+    "correct": "$q = 0.4$, $p = 0.6$, $2pq = 0.48$. $900 \\times 0.48 = 432$ frogs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      900,
+      {
+       "fn": "hwCarrier",
+       "args": [
+        0.16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        900,
+        0.36
+       ]
+      },
+      "why": "That is $p^2$, the homozygous dominant frogs."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        900,
+        0.6
+       ]
+      },
+      "why": "That is $p$, not $2pq$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-9",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What share of the frogs with the dominant phenotype are heterozygous?",
+   "stimulus": "hardy-weinberg-gene-pools-s2",
+   "why": {
+    "correct": "$\\frac{2pq}{p^2 + 2pq} = \\frac{0.48}{0.84} = 0.57$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.48,
+      0.84
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.48,
+      "why": "That is the share of the whole population. The question asks about the dominant-looking frogs only."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.36,
+        0.84
+       ]
+      },
+      "why": "That is the share of them that are homozygous dominant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-10",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drought leaves only 40 of the 900 frogs. Which condition of the equilibrium is now broken?",
+   "stimulus": "hardy-weinberg-gene-pools-s2",
+   "options": [
+    "Random mating",
+    "No mutation",
+    "The population is large enough to ignore chance",
+    "No gene flow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The conditions are a list of what must be absent. Any one of them can be broken on its own.",
+    "options": [
+     "A smaller pond does not by itself make mating non-random.",
+     "Mutation rates do not change with a drought.",
+     "Right: in 40 frogs the allele frequencies can drift a long way by chance alone.",
+     "Gene flow is movement between populations, which the drought does not create."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-11",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conditions must hold for allele frequencies to stay the same at a gene? Select all that apply.",
+   "options": [
+    "Mating is random with respect to this gene",
+    "Each individual has the same number of offspring",
+    "The population is large",
+    "The two alleles are equally common"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The other two conditions are no gene flow and no mutation at this gene.",
+    "options": [
+     "Right: if carriers prefer each other, genotype frequencies shift.",
+     "Not right: offspring numbers can vary by chance, as long as the variation is not tied to the genotype.",
+     "Right: in a small one, chance changes the frequencies.",
+     "Not right: any pair of frequencies can stay steady."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-12",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a population of snails, the frequency of allele <i>B</i> is 0.7 and the population is in Hardy-Weinberg equilibrium. Write the setup for the share of snails that are heterozygous. Then give the number.",
+   "why": {
+    "correct": "$2pq = 2 \\times 0.7 \\times 0.3 = 0.42$."
+   },
+   "setup": {
+    "answer": "2 * 0.7 * 0.3",
+    "mistakes": [
+     {
+      "expr": "0.7 * 0.3",
+      "why": "That is $pq$. There are two ways to get a heterozygote, so multiply by 2."
+     },
+     {
+      "expr": "0.7^2",
+      "why": "That is $p^2$, the homozygous dominant share."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hw",
+      "args": [
+       0.7
+      ],
+      "pick": "Aa"
+     },
+     "prob": true,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-13",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A recessive condition affects 1 in 2,500 people in a population. What share of people are carriers?",
+   "why": {
+    "correct": "$q^2 = \\frac{1}{2500} = 0.0004$, so $q = 0.02$ and $p = 0.98$. Carriers: $2pq = 0.039$, about 1 in 25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwCarrier",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2500
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2500
+       ]
+      },
+      "why": "That is the share with the condition, $q^2$."
+     },
+     {
+      "value": 0.02,
+      "why": "That is $q$, the allele frequency. Carriers are $2pq$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-14",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the Hardy-Weinberg equation useful if real populations almost never meet all its conditions?",
+   "options": [
+    "Because most genes in most species do meet them",
+    "It says what to expect when nothing is happening",
+    "Because it predicts which allele will win",
+    "Because it measures how fast a population evolves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A null model is worth having even when you expect to reject it.",
+    "options": [
+     "Few genes meet them all for long.",
+     "Right: it is a baseline, like a control in an experiment.",
+     "It predicts no change at all.",
+     "It gives no rate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-15",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about the two equations.",
+   "why": {
+    "correct": "One equation counts alleles, the other counts individuals."
+   },
+   "specific": {
+    "frame": "In $p + q = 1$, the letters stand for ___. In $p^2 + 2pq + q^2 = 1$, the terms stand for ___. The middle term has a 2 because ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "allele frequencies",
+       "genotype frequencies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the squares and the cross term."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "genotype frequencies",
+       "allele frequencies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those add to 1 in the first equation."
+      }
+     },
+     "c": {
+      "label": "Why 2",
+      "options": [
+       "a heterozygote can get either allele from either parent",
+       "there are two alleles in the population"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true of the whole gene, not of this term alone."
+      }
+     }
+    },
+    "model": "In $p + q = 1$, the letters stand for allele frequencies. In $p^2 + 2pq + q^2 = 1$, the terms stand for genotype frequencies. The middle term has a 2 because a heterozygote can get either allele from either parent."
+   }
+  },
+  {
+   "id": "gbi-hardy-weinberg-gene-pools-16",
+   "unit": "evolution-populations",
+   "topic": "hardy-weinberg-gene-pools",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A population is found to fit Hardy-Weinberg proportions at one gene. What follows? Select all that apply.",
+   "options": [
+    "The population is not evolving",
+    "There is no selection on this gene",
+    "The counts fit random mating at this gene",
+    "The two alleles are equally common"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A fit is weak evidence of nothing happening. A poor fit is strong evidence that something is.",
+    "options": [
+     "Not right: a fit at one gene says nothing about the rest of the genome, and a single generation of random mating restores the proportions.",
+     "Not right: weak selection leaves proportions that are hard to tell from the expectation.",
+     "Right: that is what the test shows.",
+     "Not right: any pair of frequencies can fit."
+    ]
+   }
+  }
+ ]
+}

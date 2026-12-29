@@ -1,0 +1,59 @@
+<p>Rock pocket mice live on both black lava flows and pale desert rock in the southwest of North America. On the lava most of them are dark, and on the pale rock most are light. To say that natural selection did this, you first need to know what a population would look like if nothing at all were happening. That baseline is what this topic gives you.</p>
+
+<h2>Counting a population instead of an individual</h2>
+<p>A single organism has a genotype. A population has frequencies. <b>Population genetics</b> describes the <b>gene pool</b>: every allele of every gene carried by the population at one time.</p>
+<p>For one gene with two alleles, write <i>p</i> for the frequency of one allele and <i>q</i> for the other. Every copy is one or the other, so</p>
+<p>$$p + q = 1$$</p>
+<p>Each diploid individual carries two copies, so a sample of <i>N</i> individuals holds 2<i>N</i> copies.</p>
+<div class="worked">
+<p><b>Worked problem: from counts to frequencies.</b> A sample of 200 beetles holds 98 <i>AA</i>, 84 <i>Aa</i> and 18 <i>aa</i>. What are <i>p</i> and <i>q</i>?</p>
+<p><b>1. Total copies.</b> 2 × 200 = 400.</p>
+<p><b>2. Count <i>A</i>.</b> Each <i>AA</i> has two: 2 × 98 = 196. Each <i>Aa</i> has one: 84. Total 280.</p>
+<p><b>3. Divide.</b> <i>p</i> = 280/400 = 0.70, so <i>q</i> = 0.30.</p>
+<p><b>4. Check.</b> Count <i>a</i> directly: 2 × 18 + 84 = 120, and 120/400 = 0.30. The two add to 1.</p>
+</div>
+<p><b>Microevolution</b> is a change in these frequencies from one generation to the next. It is the smallest unit of evolution there is.</p>
+
+<h2>The Hardy-Weinberg equation</h2>
+<p>Suppose eggs and sperm meet at random. The chance that both carry the first allele is <i>p</i> × <i>p</i>. Both the second: <i>q</i> × <i>q</i>. One of each: <i>pq</i> either way round, so 2<i>pq</i>. That gives the <b>Hardy-Weinberg equation</b>:</p>
+<p>$$p^2 + 2pq + q^2 = 1$$</p>
+<figure id="fig-pool" data-fig="hardy-weinberg-gene-pools-pool"><figcaption>Alleles first, then individuals. The three shares always add to 1.</figcaption></figure>
+<p>G. H. Hardy, a mathematician, and Wilhelm Weinberg, a physician, published this independently in 1908. It answered a common objection of the time, that a dominant allele should take over a population. It does not. With nothing acting on the gene, <i>p</i> and <i>q</i> stay where they are forever. That state is <b>Hardy-Weinberg equilibrium</b>, and it needs five conditions:</p>
+<ol>
+<li>a large population, so that chance does not shift the frequencies;</li>
+<li>random mating with respect to this gene;</li>
+<li>no natural selection on it;</li>
+<li>no gene flow in or out;</li>
+<li>no mutation at it.</li>
+</ol>
+<figure id="fig-curves" data-fig="hardy-weinberg-gene-pools-curves"><figcaption>Heterozygotes are most common when the two alleles are equally frequent, and even then they are only half the population.</figcaption></figure>
+
+<h2>Working backward from the recessive phenotype</h2>
+<p>You usually cannot see the difference between <i>AA</i> and <i>Aa</i>. You can see <i>aa</i>. So start there.</p>
+<div class="worked">
+<p><b>Worked problem: carriers of a recessive condition.</b> A condition appears in 1 in 10,000 births in a large population. What share of people carry one copy?</p>
+<p><b>1. The recessive share.</b> $q^2 = 1/10{,}000 = 0.0001$.</p>
+<p><b>2. Allele frequency.</b> $q = \sqrt{0.0001} = 0.01$, so $p = 0.99$.</p>
+<p><b>3. Carriers.</b> $2pq = 2 \times 0.99 \times 0.01 = 0.0198$, about 1 in 50.</p>
+<p><b>4. Think about it.</b> One person in 10,000 is affected, and one in 50 carries the allele. Almost every copy of a rare recessive allele sits in a heterozygote, which is why such alleles disappear so slowly.</p>
+</div>
+
+<h2>Testing a real population</h2>
+<p>At the Pinacate lava flow, the mice were genotyped: 11 <i>DD</i>, 6 <i>Dd</i> and 12 <i>dd</i>. That gives <i>p</i> = 0.48 for the dark allele. The expected numbers in 29 mice are 6.8, 14.5 and 7.7. Only 6 heterozygotes were found where 14.5 were expected, and a chi-square test on those counts rejects the fit.</p>
+<p>The degrees of freedom here are 1, not 2: three classes, minus one, minus one more because the allele frequency was estimated from the same data.</p>
+<p>A poor fit does not say which condition failed. Selection against light mice on dark rock is one explanation. Mixing of mice from a dark population and a light one is another. The test tells you to look.</p>
+<table class="compare">
+<thead><tr><th>Finding</th><th>What you may say</th></tr></thead>
+<tbody>
+<tr><th>Counts fit the expectation</th><td>The data are consistent with random mating and no strong process at this gene. Weak selection would not show.</td></tr>
+<tr><th>Counts miss the expectation</th><td>Something is acting: selection, drift, gene flow, or non-random mating. Find out which.</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the share of individuals as an allele frequency.</b> With dominance, the recessive phenotype gives <i>q</i><sup>2</sup>, not <i>q</i>.</li>
+<li><b>Forgetting the 2 in 2<i>pq</i>.</b> A heterozygote can be made two ways.</li>
+<li><b>Answering “out of everyone” when the question says “among the dominant-looking ones”.</b> Divide by <i>p</i><sup>2</sup> + 2<i>pq</i>.</li>
+<li><b>Saying a fit proves that a population is not evolving.</b> It is consistent with that, which is weaker.</li>
+</ul>
