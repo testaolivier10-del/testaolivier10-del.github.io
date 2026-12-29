@@ -1,0 +1,76 @@
+{
+ "topic": "t-cells-antigens",
+ "hook": "Your body has lymphocytes that would fit a virus no person has ever met. Nobody designed them for it. They were made by chance, long before, and most will never be used.",
+ "prereq": [
+  {
+   "q": "What do the receptors of innate immunity bind?",
+   "options": [
+    "Patterns that many microbes share",
+    "One exact shape on one strain",
+    "Every protein of the body"
+   ],
+   "correct": 0,
+   "why": "They are few in kind and the same in each cell of a type.",
+   "review": "innate-immunity-inflammation"
+  },
+  {
+   "q": "What is a ligand?",
+   "options": [
+    "A molecule that binds a protein at a certain site",
+    "A protein that cuts others",
+    "A gate in the membrane"
+   ],
+   "correct": 0,
+   "why": "Fit and charge decide how tightly it binds.",
+   "review": "protein-binding-enzymes"
+  }
+ ],
+ "figure": {
+  "figure": "t-cells-antigens-display",
+  "caption": "Class I shows what is made inside. Class II shows what was taken up."
+ },
+ "chain": [
+  {
+   "cause": "A dendritic cell takes up a microbe and senses danger",
+   "effect": "it moves to a lymph node with peptides on its MHC proteins"
+  },
+  {
+   "cause": "A rare T cell fits and gets the second signal",
+   "effect": "it divides for days into a large clone"
+  },
+  {
+   "cause": "Helper T cells release cytokines",
+   "effect": "macrophages, B cells and cytotoxic T cells work better"
+  },
+  {
+   "cause": "Cytotoxic T cells find cells with the same peptide on class I",
+   "effect": "the infected cells are killed"
+  },
+  {
+   "cause": "The microbe is gone",
+   "effect": "most of the clone dies, and memory cells stay"
+  }
+ ],
+ "ideas": [
+  "Each lymphocyte has one kind of receptor. The antigen selects the cells that fit: <b>clonal selection</b>.",
+  "T cells see peptides on <b>MHC</b> proteins, never free antigen.",
+  "<b>CD8</b> reads class I and kills. <b>CD4</b> reads class II and helps.",
+  "A new T cell needs antigen plus a <b>second signal</b>. Antigen alone switches it off.",
+  "The <b>thymus</b> removes T cells that bind self strongly."
+ ],
+ "misconception": {
+  "wrong": "T cells learn the shape of a virus and then build a matching receptor.",
+  "right": "The receptors come first, by chance. The virus selects the T cells that already fit."
+ },
+ "check": [
+  "hph-t-cells-antigens-1",
+  "hph-t-cells-antigens-2",
+  "hph-t-cells-antigens-3",
+  "hph-t-cells-antigens-4",
+  "hph-t-cells-antigens-6",
+  "hph-t-cells-antigens-9",
+  "hph-t-cells-antigens-13",
+  "hph-t-cells-antigens-17"
+ ],
+ "summary": "Adaptive immunity rests on lymphocytes that each carry one receptor. Antigen selects those that fit, and they multiply. T cells read peptides on MHC proteins. Helper T cells with CD4 direct the response, cytotoxic T cells with CD8 kill infected cells, and regulatory T cells hold back. The thymus and the need for a second signal protect the own tissues."
+}

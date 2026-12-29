@@ -1,0 +1,68 @@
+<p>You had a cold in October. Your nose cleared in a week, and the same virus will have a hard time with you next month. During that week a handful of cells that fit the virus became an army. This topic is about how they were found and what they do.</p>
+
+<h2>Antigens and lymphocytes</h2>
+<p>An <b>antigen</b> is anything that a lymphocyte receptor or an antibody can bind. The spot that is bound, often just a few amino acids long, is an <b>epitope</b>. One virus carries many.</p>
+<p><b>Lymphocytes</b> are the cells of <b>adaptive immunity</b>. Both kinds start in the bone marrow. <b>B cells</b> also mature there and later make antibodies. <b>T cells</b> mature in the thymus, a gland behind the breastbone.</p>
+<table class="compare">
+<thead><tr><th></th><th>Innate</th><th>Adaptive</th></tr></thead>
+<tbody>
+<tr><th>Receptors</th><td>Few kinds, inherited as they are</td><td>Millions of kinds, put together by chance</td></tr>
+<tr><th>First response</th><td>Minutes to hours</td><td>Days</td></tr>
+<tr><th>Second response</th><td>Mostly the same</td><td>Faster and stronger</td></tr>
+</tbody>
+</table>
+
+<h2>Clonal selection</h2>
+<p>While a lymphocyte matures, it cuts and joins pieces of its receptor genes at random. Each cell ends up with one receptor type, in many copies. So the body holds cells for shapes it has never seen, but just a few for each.</p>
+<figure id="fig-clone" data-fig="t-cells-antigens-clone"><figcaption>The antigen does not shape the receptor. It chooses the cell.</figcaption></figure>
+<p>When an antigen meets a cell that fits, the cell divides again and again. All its daughters carry the same receptor. This is <b>clonal selection</b>. Later most of the clone dies, and some cells stay for years as <b>memory cells</b>.</p>
+<div class="worked">
+<p><b>Worked problem: how long to an army?</b> A lymph node holds 50 T cells that fit a peptide. After a delay of 2 days they double every 10 hours. How many are there on day 6?</p>
+<p><b>1. Time for growth.</b> 6 − 2 = 4 days = 96 hours.</p>
+<p><b>2. Doublings.</b> 96/10 = 9.6.</p>
+<p><b>3. Number.</b> 50 × 2<sup>9.6</sup> = 50 × 776 = 38,800 cells.</p>
+<p><b>4. With memory.</b> Starting from 5,000 cells and no delay, the same number takes log(38,800/5,000)/log 2 = 3.0 doublings, or 30 hours.</p>
+</div>
+
+<h2>T cells read displays</h2>
+<p>A T cell cannot see a free virus. It reads short peptides held up by <b>MHC proteins</b> on the surface of other cells. There are two classes, and they answer two questions.</p>
+<figure id="fig-display" data-fig="t-cells-antigens-display"><figcaption>CD8 and CD4 grip the MHC protein itself and make sure that the right T cell reads the right class.</figcaption></figure>
+<ul>
+<li><b>Class I: what is being made in this cell?</b> Nearly all cells with a nucleus show samples of their own proteins. If a virus is at work, some samples are viral. T cells with <b>CD8</b> read class I.</li>
+<li><b>Class II: what was found outside?</b> <b>Antigen-presenting cells</b> (dendritic cells, macrophages, B cells) take up material, cut it and show it. T cells with <b>CD4</b> read class II.</li>
+</ul>
+<p>MHC genes differ a great deal between people. This helps a population, because each type shows other peptides. It also makes transplants difficult. In humans the MHC proteins are also called HLA.</p>
+
+<h2>Starting a T cell</h2>
+<ol>
+<li>A <b>dendritic cell</b> in the skin takes up a microbe. Its toll-like receptors sense danger.</li>
+<li>It moves through lymph vessels to a <b>lymph node</b>. T cells stream through and test it.</li>
+<li>One fits: signal one. The alerted dendritic cell adds signal two, <b>costimulation</b>. Its cytokines are a third signal, which steers the type of response.</li>
+<li>The T cell makes interleukin-2, which makes it and its daughters divide.</li>
+</ol>
+<p>Without signal two the T cell is switched off. This protects the own tissues, which are shown all the time without any alarm.</p>
+
+<h2>What T cells do</h2>
+<ul>
+<li><b>Cytotoxic T cells</b> (CD8) bind a cell that shows their peptide. They release perforin, which opens the way in, and enzymes that start the cell's own death program. Then they move on to the next one. They also attack some tumor cells.</li>
+<li><b>Helper T cells</b> (CD4) kill little. They send cytokines. Th1 cells make macrophages digest better, Th2 cells support the defense against worms, and Th17 cells call in neutrophils. Others help B cells make antibodies.</li>
+<li><b>Regulatory T cells</b> (mostly CD4) hold the others back.</li>
+</ul>
+
+<h2>Learning to leave yourself alone</h2>
+<p>Random receptors include some that fit your own proteins. The thymus tests each young T cell twice. Those that cannot read your MHC at all die. Those that bind self peptides too strongly die as well, or become regulatory T cells. Only a few percent leave. The result is <b>self-tolerance</b>. The tests are not perfect, so the second signal and regulatory T cells matter for life.</p>
+<div class="worked">
+<p><b>Worked problem: predict the response.</b> A virus infects cells of the airway and turns off their class I genes. Who can still act?</p>
+<p><b>1. Cytotoxic T cells.</b> No class I, no peptide to read. They miss the cell.</p>
+<p><b>2. Natural killer cells.</b> Class I normally holds them back. Without it they attack.</p>
+<p><b>3. Helper T cells.</b> Dendritic cells still take up virus and debris and show them on class II, so help for antibodies goes on.</p>
+<p><b>4. Answer.</b> The virus escapes one arm, and two others still work.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping the classes.</b> 4 × 2 = 8 and 8 × 1 = 8.</li>
+<li><b>Letting helper T cells kill.</b> They direct others.</li>
+<li><b>Mixing up antigen and antibody.</b> The antigen is bound. The antibody binds.</li>
+<li><b>Skipping the second signal.</b> Antigen alone does not start a new T cell.</li>
+</ul>

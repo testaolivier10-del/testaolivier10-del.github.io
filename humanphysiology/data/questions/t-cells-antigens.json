@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "t-cells-antigens-s1": {
+   "kind": "quantitative",
+   "title": "T cells after a virus",
+   "text": "A person catches a mild virus on day 0. The cytotoxic T cells that recognize one of its peptides are counted in the blood.",
+   "invented": true,
+   "table": {
+    "caption": "T cells for one viral peptide (invented data for practice)",
+    "cols": [
+     "Day",
+     "Cells per mL"
+    ],
+    "rows": [
+     [
+      "0",
+      "30"
+     ],
+     [
+      "3",
+      "30"
+     ],
+     [
+      "5",
+      "480"
+     ],
+     [
+      "7",
+      "7,680"
+     ],
+     [
+      "8",
+      "15,360"
+     ],
+     [
+      "40",
+      "900"
+     ]
+    ]
+   }
+  },
+  "t-cells-antigens-s2": {
+   "kind": "quantitative",
+   "title": "Which cells are killed?",
+   "text": "Cytotoxic T cells come from Ina, who has recovered from virus V. They are mixed with target cells for 4 hours. Letters name the MHC class I type. Ina has type a.",
+   "invented": true,
+   "table": {
+    "caption": "Killing by T cells of Ina (invented data for practice)",
+    "cols": [
+     "Target cells",
+     "MHC class I",
+     "Virus",
+     "Killed (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "a",
+      "V",
+      "64"
+     ],
+     [
+      "2",
+      "a",
+      "none",
+      "3"
+     ],
+     [
+      "3",
+      "b",
+      "V",
+      "4"
+     ],
+     [
+      "4",
+      "a",
+      "W",
+      "3"
+     ],
+     [
+      "5",
+      "none on the surface",
+      "V",
+      "3"
+     ]
+    ]
+   }
+  },
+  "t-cells-antigens-s3": {
+   "kind": "quantitative",
+   "title": "Starting a new T cell",
+   "text": "T cells that have never met their antigen are kept in four dishes with cells that show it. Division is measured on day 3. Then all T cells move to a new dish with alerted dendritic cells and antigen, and division is measured again.",
+   "invented": true,
+   "table": {
+    "caption": "Division (units) (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Partner on day 0",
+     "Division, day 3",
+     "Division after the move"
+    ],
+    "rows": [
+     [
+      "1",
+      "None",
+      "2",
+      "870"
+     ],
+     [
+      "2",
+      "Resting cell with antigen",
+      "5",
+      "11"
+     ],
+     [
+      "3",
+      "Alerted dendritic cell with antigen",
+      "880",
+      "900"
+     ],
+     [
+      "4",
+      "As 3, plus regulatory T cells",
+      "220",
+      "860"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-t-cells-antigens-1",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a T cell receptor bind?",
+   "options": [
+    "A whole bacterium floating in the plasma",
+    "Any sugar found on the walls of bacteria",
+    "A peptide that floats freely between cells",
+    "A short peptide held by an MHC protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "T cells inspect cells, not fluids. The MHC protein is the display case.",
+    "options": [
+     "T cells need a cell that shows them a piece. Antibodies can bind free microbes.",
+     "That describes a pattern recognition receptor of innate immunity.",
+     "The peptide has to be held by an MHC protein.",
+     "Right: the receptor touches both the peptide and the protein that holds it."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-2",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times did these cells double between day 5 and day 7?",
+   "stimulus": "t-cells-antigens-s1",
+   "why": {
+    "correct": "7,680/480 = 16 = 2<sup>4</sup>, so 4 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      480,
+      7680
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the fold rise. Ask how many doublings give 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-3",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the doubling time from day 5 to day 7, in hours?",
+   "stimulus": "t-cells-antigens-s1",
+   "why": {
+    "correct": "48 hours / 4 doublings = 12 hours for each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      48,
+      480,
+      7680
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You divided 48 by the fold rise of 16. Divide by the number of doublings, 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-4",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there no rise in the blood for the first three days?",
+   "stimulus": "t-cells-antigens-s1",
+   "options": [
+    "Antigen must reach a lymph node and meet the few cells that fit",
+    "T cells do not divide, so new ones have to come from the thymus",
+    "The virus stays in the blood, where no T cell can be found at first",
+    "Innate immunity blocks T cells until it has finished its own work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The delay is the price of precision. Innate immunity covers these days.",
+    "options": [
+     "Right: dendritic cells travel there, a rare T cell has to come by, and it needs time to start dividing.",
+     "The rise later on shows that they divide quickly.",
+     "T cells pass through the blood all the time.",
+     "Innate cells start the T cell response. They do not hold it back."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-5",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On day 40 the count is far below the peak, yet 30 times the count on day 0. What are these cells mostly?",
+   "stimulus": "t-cells-antigens-s1",
+   "options": [
+    "Cytotoxic cells that still fight the same virus",
+    "New cells from the thymus that have not met it",
+    "Memory cells that can respond faster next time",
+    "Dendritic cells that still carry viral pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More cells and quicker cells: that is what memory means.",
+    "options": [
+     "The virus has been gone for weeks, and most of the fighters have died.",
+     "Those are the 30 per mL that were there at the start.",
+     "Right: a small share of the clone lives on for years.",
+     "The table counts T cells for one peptide."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-6",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare targets 1, 3 and 4. What does a T cell of Ina recognize?",
+   "stimulus": "t-cells-antigens-s2",
+   "options": [
+    "Any peptide of virus V, on any MHC type",
+    "A peptide of virus V, on MHC type a",
+    "Any virus peptide that sits on MHC type a",
+    "MHC type b, because it is foreign to Ina"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The receptor fits the pair. This double condition is called MHC restriction.",
+    "options": [
+     "Target 3 has the virus and was spared.",
+     "Right: change either the virus or the MHC type, and the killing stops.",
+     "Target 4 has type a with virus W and was spared.",
+     "Target 3 has type b and was not attacked in 4 hours."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-7",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Killing is measured by a dye that leaks from dying cells. For one target the signal is 830 units with T cells, 120 without them, and 1,220 when all cells are broken open. What percent did the T cells kill?",
+   "stimulus": "t-cells-antigens-s2",
+   "why": {
+    "correct": "(830 − 120)/(1,220 − 120) = 710/1,100 = 65%. The 120 units leak out without any T cell, so they are taken off both numbers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        830,
+        120
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1220,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        830,
+        1220
+       ]
+      },
+      "why": "Subtract the leak without T cells from both values."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        710,
+        1220
+       ]
+      },
+      "why": "Subtract the leak from the maximum as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-8",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some viruses keep MHC class I off the cell surface, as in target 5. Which defense is best placed to kill such a cell?",
+   "stimulus": "t-cells-antigens-s2",
+   "options": [
+    "Helper T cells, which read MHC class II",
+    "Cytotoxic T cells of another person",
+    "Neutrophils, which swallow whole cells",
+    "Natural killer cells, which notice what is missing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hiding from one layer of defense exposes the cell to the other.",
+    "options": [
+     "Most body cells do not carry class II.",
+     "They also need MHC class I to see a peptide.",
+     "Neutrophils take up microbes and debris, not living body cells.",
+     "Right: a lack of MHC class I removes a brake on them."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-9",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happened to the T cells in dish 2?",
+   "stimulus": "t-cells-antigens-s3",
+   "options": [
+    "Antigen without a second signal switched them off",
+    "They did not meet their antigen in the first dish",
+    "They used up their energy by dividing too early",
+    "They were killed by the resting cells next to them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a safety rule. Antigen seen without any sign of danger is probably the own body.",
+    "options": [
+     "Right: they did not divide, and later even a good partner could not start them.",
+     "Cells that met nothing, in dish 1, respond well later. Those in dish 2 had been changed.",
+     "They hardly divided: 5 units.",
+     "Nothing in the setup kills. A state of no response fits the data."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-10",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the regulatory T cells lower the division in dish 4 compared with dish 3?",
+   "stimulus": "t-cells-antigens-s3",
+   "why": {
+    "correct": "(880 − 220)/880 = 660/880 = 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        880,
+        220
+       ]
+      },
+      880
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is what is left. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-11",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What tells a dendritic cell to give the second signal?",
+   "stimulus": "t-cells-antigens-s3",
+   "options": [
+    "A peptide from any protein on its MHC",
+    "Contact with the first T cell that passes by",
+    "Microbial patterns bound by its innate receptors",
+    "The death of a red blood cell in the spleen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Here the two layers meet: innate immunity decides whether adaptive immunity should start.",
+    "options": [
+     "It shows self peptides too, all the time.",
+     "T cells test many dendritic cells without starting.",
+     "Right: toll-like receptors report danger, and the cell puts second signal proteins on its surface.",
+     "This happens millions of times a second in health."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-12",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose 1 in 400,000 T cells fits a certain peptide, and an adult has 4.0 × 10<sup>11</sup> T cells. How many fit?",
+   "why": {
+    "correct": "4.0 × 10<sup>11</sup> / 4.0 × 10<sup>5</sup> = 1.0 × 10<sup>6</sup>. A million cells sounds like many, but they are spread over the whole body."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400000000000.0,
+      400000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400000.0,
+        400000000000.0
+       ]
+      },
+      "why": "The division is upside down. Divide the number of T cells by 400,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-13",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented young animal, 6.0 × 10<sup>7</sup> new T cells start in the thymus each day. Of these 90% die because their receptor cannot read the own MHC, and two thirds of the rest die because they bind self too strongly. Write the setup for the number that leave each day. Then give the number.",
+   "why": {
+    "correct": "6.0 × 10<sup>7</sup> × 0.10 × 1/3 = 2.0 × 10<sup>6</sup>. Just 1 cell in 30 leaves."
+   },
+   "setup": {
+    "answer": "6.0e7*(1-0.90)*(1-2/3)",
+    "mistakes": [
+     {
+      "expr": "6.0e7*0.90*2/3",
+      "why": "Those are the shares that die. Multiply by the shares that live."
+     },
+     {
+      "expr": "6.0e7*(1-0.90-2/3)",
+      "why": "The second loss is two thirds of the rest, so multiply step by step."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       60000000.0,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         0.9
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         "2/3"
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-14",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby is born without a thymus. Which part of defense is most affected?",
+   "options": [
+    "Neutrophils, so splinters do not form pus",
+    "T cells, and with them many antibody responses",
+    "Complement, so bacteria are no longer coated",
+    "Platelets, so small wounds bleed for longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The T stands for thymus. A loss of helper T cells weakens nearly all of adaptive immunity.",
+    "options": [
+     "Neutrophils mature in the marrow.",
+     "Right: T cells mature in the thymus, and B cells need helper T cells for most antigens.",
+     "Complement proteins come mostly from the liver.",
+     "Platelets are shed by cells in the marrow."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-15",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell is infected with a virus. Which of these belong to the way cytotoxic T cells deal with it? Select all that apply.",
+   "options": [
+    "Viral peptides on MHC class I",
+    "Viral peptides on MHC class II",
+    "Perforin and enzymes from the T cell",
+    "Antibodies released by the T cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The virus is lost with the cell that builds it.",
+    "options": [
+     "Right: they are cut from proteins made inside the cell.",
+     "Not right: liver cells carry class I. Class II is for antigen-presenting cells.",
+     "Right: they enter the liver cell and start its death program.",
+     "Not right: antibodies come from cells of the B cell line."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-16",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about clonal selection is right? Select all that apply.",
+   "options": [
+    "An antigen reshapes a receptor until it fits",
+    "One lymphocyte carries receptors for many antigens",
+    "The gene pieces for a receptor are joined when a microbe arrives",
+    "The antigen picks cells that already fit, and they multiply"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Millions of different receptors are made in advance. The microbe finds its opponent.",
+    "options": [
+     "Not right: the receptors exist before the antigen arrives.",
+     "Not right: each cell has many copies of one receptor.",
+     "Not right: this happens during development, by chance.",
+     "Right: selection comes first, then copying."
+    ]
+   }
+  },
+  {
+   "id": "hph-t-cells-antigens-17",
+   "unit": "blood-immunity",
+   "topic": "t-cells-antigens",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two T cell types.",
+   "why": {
+    "correct": "A trick for memory: 4 × 2 = 8 and 8 × 1 = 8."
+   },
+   "specific": {
+    "frame": "Helper T cells carry CD4 and read MHC class ___. Cytotoxic T cells carry CD8 and read MHC class ___. The cytotoxic cells ___ the cell that shows the peptide.",
+    "slots": {
+     "a": {
+      "label": "Class for CD4",
+      "options": [
+       "II",
+       "I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class I goes with CD8. Check with the product rule: 4 × 2 = 8 and 8 × 1 = 8."
+      }
+     },
+     "b": {
+      "label": "Class for CD8",
+      "options": [
+       "I",
+       "II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class II goes with CD4. Check: 8 × 1 = 8."
+      }
+     },
+     "c": {
+      "label": "Action",
+      "options": [
+       "kill",
+       "feed",
+       "swallow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They release perforin and enzymes that start cell death.",
+       "2": "Taking up whole particles is the work of phagocytes."
+      }
+     }
+    },
+    "model": "Helper T cells carry CD4 and read MHC class II. Cytotoxic T cells carry CD8 and read MHC class I. The cytotoxic cells kill the cell that shows the peptide."
+   }
+  }
+ ]
+}
