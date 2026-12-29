@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "memory-b-cells-s1": {
+   "kind": "quantitative",
+   "title": "A booster, week by week",
+   "text": "A volunteer gets a vaccine on day 0 and the same vaccine again on day 180. A lab measures antibody against the vaccine protein, in units per mL, and the share of it that is IgG.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody before and after the booster (invented data for practice)",
+    "cols": [
+     "Day",
+     "Antibody (units/mL)",
+     "Share that is IgG (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "7",
+      "3",
+      "10"
+     ],
+     [
+      "14",
+      "90",
+      "55"
+     ],
+     [
+      "28",
+      "140",
+      "85"
+     ],
+     [
+      "180",
+      "22",
+      "95"
+     ],
+     [
+      "184",
+      "900",
+      "98"
+     ],
+     [
+      "194",
+      "5,600",
+      "99"
+     ]
+    ]
+   }
+  },
+  "memory-b-cells-s2": {
+   "kind": "quantitative",
+   "title": "Who answers the second dose?",
+   "text": "Mice are vaccinated. Six months later, cells are taken from them and given to mice that have no lymphocytes of their own. Each group of receiving mice gets one kind of cell, then the same antigen.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody in the receiving mice (invented data for practice)",
+    "cols": [
+     "Cells given",
+     "Antibody after 4 days (units)",
+     "Antibody after 14 days (units)"
+    ],
+    "rows": [
+     [
+      "none",
+      "0",
+      "0"
+     ],
+     [
+      "memory B cells only",
+      "2",
+      "40"
+     ],
+     [
+      "memory B cells and memory helper T cells",
+      "210",
+      "3,100"
+     ],
+     [
+      "memory helper T cells only",
+      "0",
+      "0"
+     ],
+     [
+      "naive B and naive T cells",
+      "0",
+      "60"
+     ]
+    ]
+   }
+  },
+  "memory-b-cells-s3": {
+   "kind": "quantitative",
+   "title": "A changed virus",
+   "text": "A virus has a surface protein with four epitopes, numbered 1 to 4. People meet strain A in year 1. In year 6 strain B arrives, which has changed epitope 1 and keeps the others. A lab measures the antibody that two groups make after meeting strain B.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody two weeks after strain B, in units (invented data for practice)",
+    "cols": [
+     "Group",
+     "Antibody against epitope 1 of A",
+     "Antibody against epitope 1 of B",
+     "Antibody against epitopes 2 to 4"
+    ],
+    "rows": [
+     [
+      "met strain A in year 1",
+      "3,000",
+      "260",
+      "5,800"
+     ],
+     [
+      "never met strain A",
+      "20",
+      "2,400",
+      "1,900"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-memory-b-cells-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the peak after the booster than the peak after the first dose?",
+   "stimulus": "memory-b-cells-s1",
+   "why": {
+    "correct": "$\\frac{5{,}600}{140} = 40$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      5600,
+      140
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 5460,
+      "why": "That is the difference. A factor is one value divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the clearest sign in this table that the response after day 180 is a secondary one?",
+   "stimulus": "memory-b-cells-s1",
+   "options": [
+    "Antibody is present on day 180",
+    "IgG is 99% of the antibody on day 194",
+    "900 units on day 184, four days later",
+    "The level falls between day 28 and day 180"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Speed, height and class all point the same way. Speed is clearest here.",
+    "options": [
+     "That is what is left of the first response. It does not show how fast the next one is.",
+     "IgG was already 95% before the booster, so this adds little.",
+     "Right: after the first dose it took about two weeks to go past 90 units.",
+     "Falling after a peak happens in a first response too."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between day 28 and day 180 the level falls from 140 to 22. Treat this as a steady halving. What is the half-life, in days?",
+   "stimulus": "memory-b-cells-s1",
+   "why": {
+    "correct": "$\\frac{140}{22} = 6.4$, which is $2^{2.67}$. The 152 days hold 2.67 half-lives: $\\frac{152}{2.67} = 57$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        180,
+        28
+       ]
+      },
+      {
+       "fn": "divisionsNeeded",
+       "args": [
+        22,
+        140
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 76,
+      "why": "You used two half-lives. The fall of 6.4 times is more than that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What keeps the 22 units in the blood on day 180?",
+   "stimulus": "memory-b-cells-s1",
+   "options": [
+    "Memory B cells releasing antibody slowly",
+    "The vaccine protein, which the test also counts",
+    "Antibody molecules from day 28 that are still there",
+    "Plasma cells that still release antibody"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two kinds of cell leave a response: plasma cells, which make the antibody of today, and memory B cells, which wait.",
+    "options": [
+     "Resting memory B cells release very little. They carry their antibody on the surface.",
+     "The test measures antibody that binds the protein.",
+     "IgG has a half-life of about three weeks. Little from day 28 would be left.",
+     "Right: antibody molecules last weeks, so a level months later needs cells that keep making it."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug removes all B cells, memory B cells included, on day 170. The booster is still given on day 180. What do you expect?",
+   "stimulus": "memory-b-cells-s1",
+   "options": [
+    "A rise to 5,600 units as before",
+    "Almost no rise, and the level near 22 for weeks",
+    "A fall to zero within days",
+    "A normal first response, peaking on day 194"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is seen with drugs that bind CD20. The old antibody stays. New responses are weak.",
+    "options": [
+     "There are no memory B cells to answer the booster.",
+     "Right: the recall needs memory B cells, and the long-lived plasma cells that hold the level do not carry the target of this drug.",
+     "Plasma cells in the marrow are not removed and keep making antibody.",
+     "A first response needs naive B cells, which are gone as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do memory B cells alone give so little?",
+   "stimulus": "memory-b-cells-s2",
+   "options": [
+    "They have lost the ability to release antibody",
+    "They have lost their grip on this antigen",
+    "They need T cell help for a protein",
+    "They die within hours outside the first mouse"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Memory lives in both cell types. Taking one away shows how much each contributes.",
+    "options": [
+     "With memory T cells present they give 3,100 units.",
+     "Their receptor is the same as before, and often better.",
+     "Right: the rule of linked recognition holds for memory cells too.",
+     "They work well in the group that also got memory T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more antibody do the full memory mice have on day 14 than the mice with naive cells?",
+   "stimulus": "memory-b-cells-s2",
+   "why": {
+    "correct": "$\\frac{3{,}100}{60} = 52$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      3100,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3040,
+      "why": "That is the difference in units, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the group with naive B and T cells add to the experiment?",
+   "stimulus": "memory-b-cells-s2",
+   "options": [
+    "A test of whether the receiving mice can make IgM",
+    "A check that the antigen is harmless",
+    "A first response to compare with",
+    "A source of memory helper T cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every experiment of this kind needs a line that shows the starting point.",
+    "options": [
+     "The group with memory cells shows that they can make antibody.",
+     "Harm is not measured here.",
+     "Right: it shows what the same antigen does without memory, in the same kind of mouse.",
+     "Naive cells have met no antigen."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect from a group that gets memory B cells and naive T cells?",
+   "stimulus": "memory-b-cells-s2",
+   "options": [
+    "A flat line, as with no cells",
+    "A middling, slower response",
+    "A response as fast as with memory T cells",
+    "More antibody than with memory T cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Predicting a group that was not run is a good way to test whether you understand the design.",
+    "options": [
+     "The B cells can take in antigen and show peptides, and naive T cells can be activated.",
+     "Right: the B cells are ready, and the T cell help still has to be built up over days.",
+     "Naive T cells need dendritic cells and several days of division.",
+     "Naive T cells are slower, not stronger."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the first row show about the people who had met strain A?",
+   "stimulus": "memory-b-cells-s3",
+   "options": [
+    "Their memory B cells have changed their receptor to fit B",
+    "They make no useful antibody to strain B",
+    "They make a better antibody against the new epitope than the others do",
+    "They answer strain B from old memory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This pull of the first meeting is called original antigenic sin, or imprinting.",
+    "options": [
+     "Their best antibody still fits the old epitope.",
+     "They have 260 units against the new epitope 1 and plenty against epitopes 2 to 4.",
+     "260 against 2,400 is far less.",
+     "Right: their strongest antibody fits the old form of epitope 1, which strain B does not carry."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more antibody against the new epitope 1 do the people who never met strain A have?",
+   "stimulus": "memory-b-cells-s3",
+   "why": {
+    "correct": "$\\frac{2{,}400}{260} = 9.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2400,
+      260
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2140,
+      "why": "That is the difference in units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For protection against strain B, which part of the first row is good news?",
+   "stimulus": "memory-b-cells-s3",
+   "options": [
+    "5,800 units against epitopes 2 to 4",
+    "3,000 units against the old epitope 1",
+    "That their response came from memory cells",
+    "The low level against the new epitope 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Imprinting is not all bad. Memory of shared parts still helps, which is one reason why people who have met earlier strains often get less ill.",
+    "options": [
+     "Right: strain B still carries those, so this antibody binds it.",
+     "Strain B has changed that epitope, so this antibody does not fit it well.",
+     "The source matters less than the target.",
+     "A low level is not good news by itself."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which design would show best whether imprinting makes the response to strain B weaker overall?",
+   "stimulus": "memory-b-cells-s3",
+   "options": [
+    "Compare the antibody against epitope 1 of strain A",
+    "Count memory B cells in both groups",
+    "Compare total binding to strain B between the two groups",
+    "Measure how fast each group answers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what the antibody has to bind in the end.",
+    "options": [
+     "Strain B does not carry that epitope.",
+     "Numbers of cells do not say what the antibody binds.",
+     "Right: add up what binds the new strain, since that is what protects.",
+     "Speed favors the group with memory and says nothing about the target."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the antibody in your blood come from today?",
+   "options": [
+    "Plasma cells",
+    "Memory T cells",
+    "Resting memory B cells",
+    "The liver, which builds it from amino acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The split explains a puzzle: antibody can stay high while memory B cells are few, and the other way round.",
+    "options": [
+     "Right: mainly long-lived ones in the bone marrow.",
+     "T cells make no antibody.",
+     "They keep their antibody on the surface and release very little.",
+     "The liver makes many blood proteins. Antibody is not one of them."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does a memory B cell differ from a naive B cell? Select all that apply.",
+   "options": [
+    "It often carries IgG instead of IgM on its surface",
+    "Its antibody usually binds the antigen more tightly",
+    "It no longer needs a second signal to respond",
+    "There are more cells with that one specificity",
+    "It can bind antigen without its receptor",
+    "It shows peptides on MHC class I instead of class II"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "More, better, faster, and easier to wake. Still subject to the usual checks.",
+    "options": [
+     "Class switching took place in the first response.",
+     "Affinity maturation improved it.",
+     "It still looks for T cell help or another second signal, but it is easier to switch on.",
+     "A clone has expanded.",
+     "The receptor is how any B cell binds antigen.",
+     "B cells show peptides to helper T cells on class II, before and after memory."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a vaccine, 1 B cell in 100,000 binds a protein. After two doses the share is 1 in 400. By what factor has the number of these cells risen?",
+   "why": {
+    "correct": "$\\frac{1/400}{1/100{,}000} = \\frac{100{,}000}{400} = 250$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        400
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        100000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 99600,
+      "why": "That is the difference between the two denominators."
+     },
+     {
+      "value": 0.0025,
+      "why": "That is the share after the vaccine, not the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A doctor wants to know whether a patient can respond to a vaccine that the patient had years ago. Which measurement answers it best?",
+   "options": [
+    "The number of B cells in the blood",
+    "The antibody level before the dose",
+    "The amount of IgM in the blood",
+    "The rise two weeks after a new dose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clinics use this test, often with tetanus or pneumococcal vaccine, to check whether a person can make antibody at all.",
+    "options": [
+     "That counts all B cells, not the ones that fit this antigen.",
+     "A low level can go with good memory, and a high one can come from a recent infection.",
+     "Total IgM says nothing about this antigen.",
+     "Right: a jump shows that memory cells are there and able to work."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-b-cells-18",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-b-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a tetanus booster still help someone whose antibody has fallen below the protective level?",
+   "options": [
+    "Memory T cells make antibody themselves",
+    "Memory B cells raise it within days",
+    "The booster removes the old antibody",
+    "The booster adds antibody to the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After a dirty wound a doctor may give both: a booster for later and ready-made antibody for now.",
+    "options": [
+     "T cells do not make antibody.",
+     "Right: that is faster than a first response, and faster than the toxin usually acts.",
+     "Nothing in it does that.",
+     "A vaccine brings antigen, not antibody."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "memory-b-cells",
+ "hook": "A tetanus booster is due every ten years. Not because the vaccine wears out, but because the antibody in your blood falls. The cells that can bring it back within three days are still there, and a single dose proves it: the level jumps a hundredfold in a week.",
+ "prereq": [
+  {
+   "q": "What happens to the antibody genes of a B cell in a germinal center?",
+   "options": [
+    "They mutate, and better binders are selected",
+    "They are cut out completely",
+    "They move to another chromosome"
+   ],
+   "correct": 0,
+   "why": "Somatic hypermutation plus selection gives tighter binding.",
+   "review": "somatic-hypermutation"
+  },
+  {
+   "q": "Which cell releases antibody into the blood?",
+   "options": [
+    "A plasma cell",
+    "A memory T cell",
+    "A follicular dendritic cell"
+   ],
+   "correct": 0,
+   "why": "Plasma cells are the factories; B cells carry their antibody on the surface.",
+   "review": "germinal-centers"
+  }
+ ],
+ "figure": {
+  "figure": "memory-b-cells-booster",
+  "caption": "The same vaccine twice. The axis goes up by factors of ten."
+ },
+ "chain": [
+  {
+   "cause": "A germinal center response ends",
+   "effect": "memory B cells and long-lived plasma cells remain"
+  },
+  {
+   "cause": "Plasma cells in the bone marrow release antibody all the time",
+   "effect": "a level stays in the blood for years"
+  },
+  {
+   "cause": "The antigen comes back",
+   "effect": "memory B cells bind it, show peptides and get help from memory T cells"
+  },
+  {
+   "cause": "They divide and become plasma cells within days",
+   "effect": "antibody rises much faster and higher than the first time"
+  }
+ ],
+ "ideas": [
+  "Memory B cells wait. Plasma cells make the antibody that is in the blood now.",
+  "A secondary response starts in days, climbs 10 to 100 times higher, and is mostly IgG with tighter binding.",
+  "Memory B cells can start a new germinal center and improve the antibody further.",
+  "A changed microbe can pull the response toward the first version it met. That is imprinting."
+ ],
+ "misconception": {
+  "wrong": "A high antibody level means good memory, and a low one means that memory is gone.",
+  "right": "The two are made by different cells. Memory B cells can be plentiful while the level is low, and a booster shows it."
+ },
+ "check": [
+  "imm-memory-b-cells-1",
+  "imm-memory-b-cells-2",
+  "imm-memory-b-cells-4",
+  "imm-memory-b-cells-5",
+  "imm-memory-b-cells-6",
+  "imm-memory-b-cells-13",
+  "imm-memory-b-cells-15",
+  "imm-memory-b-cells-16"
+ ],
+ "summary": "A response leaves memory B cells and long-lived plasma cells. The plasma cells hold the antibody level in the blood. The memory B cells rest with a switched, better-binding receptor on the surface and answer a second meeting within days, with help from memory T cells. The result is antibody that rises faster, climbs much higher and binds more tightly. When a microbe has changed, memory can also pull the new response toward the old version."
+}
