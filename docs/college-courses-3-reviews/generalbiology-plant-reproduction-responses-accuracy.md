@@ -10,6 +10,8 @@ Nothing here was checked against a source tonight.
 - plants-light-seasons notes: "need weeks of cold before they respond to anything" was wrong. Now "before they can flower".
 - plants-light-seasons notes: the sentence on the flash in the night was nearly the same as one in AP® Biology. Rewritten.
 - Figure seeds-fruits-asexual-seeds: the young root of the bean was drawn on top of the seed coat. The embryo now lies inside, and two lines were moved with it.
+- Order check: ears-hearing-balance claimed "statolith" as another name for statocyst, so the plant statoliths here failed. The word is taken off that term in the map,
+  since plants have statoliths too; the notes explain it in place.
 
 ## Generality
 Pistil or carpel, short-day or long-night, acid growth as a hypothesis, both flower types of corn: given. The embryo sac says "usually 7 cells".
