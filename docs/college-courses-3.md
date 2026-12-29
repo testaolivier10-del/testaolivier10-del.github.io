@@ -54,7 +54,30 @@ Outlines (2026-12-28), from public syllabi of 14 to 18 colleges each: General Bi
   report lists what was not searched. Do this pass before launch, written problems first.
 - **Facts from memory:** listed the same way ("Needs a source").
 
-## Progress (2026-12-29, 00:35)
-Written: Biostatistics complete; the other four within a few topics of complete (count `<key>/data/questions/`). Second read: Biostatistics complete, no wrong keys; the others under way (a chapter is
-read when `docs/college-courses-3-reviews/<key>-<chapter>-accuracy.md` exists).
-Next, in order: 1. finish writing and reading. 2. Percent answers: fixed in the five graders (`<px>-grade.js`): a key with no unit takes 16% for 0.16. The six live college courses still refuse it; not touched, ask Olivier. 3. Course wide order check. 4. Covers, tools, trial build of every page. 5. The searches listed above. 6. Olivier looks, then decides about going live.
+## Status (2026-12-29, 02:20 CT)
+
+| Course | Topics | Questions | Written problems | Figures files | Second reader |
+|---|---|---|---|---|---|
+| General Biology | 182 | 3,165 | 40 | 392 | all 36 chapters |
+| Biostatistics | 110 | 1,884 | 30 | 186 | all 18 |
+| Human Physiology | 140 | 2,428 | 44 | 308 | all 22 |
+| Ecology | 115 | 1,987 | 25 | 229 | all 19 |
+| Immunology | 117 | 2,049 | 35 | 212 | all 20 |
+
+**Done:** outlines, writing, second read (every question solved without the key), order and content checks (0 failing), covers, share images,
+manifests, and a trial build of every page with `scripts/trial-college-3.sh` (the branch itself stays unpublished): the site checker finds
+nothing, and about 1,400 pages at phone width and 670 at laptop width opened without an error.
+- Wrong keys found and fixed: 9 (General Biology 2; Immunology 7, all `fold(a, b)` written upside down, four of them missed by the chapter's
+  reader and found by comparing every calculated key with its explanation; that sweep is now clean in all five courses).
+- Percent answers: a key with no unit takes 16% for 0.16 in these five graders. The six live college courses and Genetics still refuse it.
+- Sets too close to our own other courses were the readers' most common find; rewritten. The rewritten sets had no third reader.
+
+**Left, in order:**
+1. Sources: no fact was looked up by the readers (the session's 1,000 searches were used up by the writers). Each
+   `docs/college-courses-3-reviews/<key>-<chapter>-accuracy.md` lists "Needs a source", health facts first, and "Lookalike search still to do",
+   written problems first. Needs a new session (new search allowance).
+2. Tools: none built. Pick with evidence first (`docs/college-science-tools.md`, `docs/tools-v2-standard.md`), about eight a course.
+3. Olivier looks: names, colors, covers, taglines, rank names, the outline, and `docs/college-courses-3-needs-author.md`.
+4. Launch, on his word only: merge main first (`git fetch --unshallow origin main`), then what `scripts/trial-college-3.sh` does on the branch
+   itself, `BROWSER=1 scripts/ci-local.sh`, the database migration, Polar products, `premium.js`, live flags
+   ("Launch record" in `docs/college-science-courses.md`). All five are on the sitemap hold list.
