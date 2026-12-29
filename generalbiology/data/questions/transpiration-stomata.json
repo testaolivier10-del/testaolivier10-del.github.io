@@ -2,36 +2,39 @@
  "stimuli": {
   "transpiration-stomata-s1": {
    "kind": "quantitative",
-   "title": "Grease on the leaves",
-   "text": "Four leafy twigs of lilac stand in tubes of water in the same light and wind. Grease that water cannot pass is spread on some leaf surfaces. The water lost in two hours is measured.",
+   "title": "Where the pores are",
+   "text": "A small cup with dry air is pressed on each side of a living leaf in the light, and the water vapor that it collects is weighed. The stomata on each side are counted as well.",
    "invented": true,
    "table": {
-    "caption": "Water lost in two hours (invented data for practice)",
+    "caption": "Both sides of three leaves (invented data for practice)",
     "cols": [
-     "Twig",
-     "Grease on",
-     "Water lost (g)"
+     "Plant",
+     "Stomata per mm², upper side",
+     "Stomata per mm², lower side",
+     "Water lost, upper side (mg per cm² each hour)",
+     "Water lost, lower side (mg per cm² each hour)"
     ],
     "rows": [
      [
-      "1",
-      "Nothing",
-      "8.0"
+      "Lilac",
+      "0",
+      "330",
+      "0.4",
+      "7.6"
      ],
      [
-      "2",
-      "Upper side",
-      "7.2"
+      "Corn",
+      "90",
+      "110",
+      "3.6",
+      "4.4"
      ],
      [
-      "3",
-      "Lower side",
-      "1.0"
-     ],
-     [
-      "4",
-      "Both sides",
-      "0.2"
+      "Nettle",
+      "60",
+      "240",
+      "1.7",
+      "6.3"
      ]
     ]
    }
@@ -165,10 +168,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By what percentage did grease on the lower side cut the water loss, compared with twig 1?",
+   "q": "What percentage of the water that a lilac leaf loses leaves from its lower side?",
    "stimulus": "transpiration-stomata-s1",
    "why": {
-    "correct": "$\\frac{8.0 - 1.0}{8.0} = 87.5\\%$."
+    "correct": "$\\frac{7.6}{0.4 + 7.6} = 95\\%$."
    },
    "numeric": {
     "from": {
@@ -177,14 +180,14 @@
       {
        "fn": "div",
        "args": [
+        7.6,
         {
-         "fn": "sub",
+         "fn": "add",
          "args": [
-          8,
-          1
+          0.4,
+          7.6
          ]
-        },
-        8
+        }
        ]
       },
       100
@@ -195,12 +198,8 @@
     "tol": 0.6,
     "mistakes": [
      {
-      "value": 12.5,
-      "why": "That is the share still lost. Take it from 100%."
-     },
-     {
-      "value": 7,
-      "why": "That is the drop in grams."
+      "value": 5,
+      "why": "That is the share from the upper side."
      }
     ]
    }
@@ -211,24 +210,24 @@
    "topic": "transpiration-stomata",
    "type": "single",
    "practice": "5",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "Where are most of the stomata of this lilac?",
+   "q": "The upper side of the lilac leaf has no stomata, yet it loses a little water. Where does this water get out?",
    "stimulus": "transpiration-stomata-s1",
    "options": [
-    "On the upper side",
-    "On the lower side",
-    "In equal numbers on both sides",
-    "On the stem"
+    "Through stomata that were too small to count",
+    "Through the wax of the cuticle",
+    "Through the cut ends of the xylem",
+    "Through root hairs on the leaf"
    ],
    "correct": 1,
    "why": {
-    "correct": "This is common in trees. The lower side is cooler and out of the sun.",
+    "correct": "Stomata are the plant’s adjustable exit. The cuticle is a slow leak that it cannot shut.",
     "options": [
-     "Covering the upper side changed little.",
-     "Right: covering it stopped most of the loss.",
-     "Then the two greased twigs would have lost similar amounts.",
-     "With both leaf sides greased, just 0.2 g was lost in all."
+     "The counts are given as zero, and nothing points to missed pores.",
+     "Right: wax slows water vapor a great deal but does not stop it.",
+     "The leaf is still on the living plant.",
+     "Root hairs grow on roots."
     ]
    }
   },
@@ -240,7 +239,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Twig 3 is left in the light for two days. What else would its leaves run short of?",
+   "q": "The lower side of a lilac leaf is sealed with grease and left in the light for two days. What would the leaf run short of?",
    "stimulus": "transpiration-stomata-s1",
    "options": [
     "Oxygen for the mitochondria",
@@ -253,7 +252,7 @@
     "correct": "That is the trade. A pore that keeps water in keeps CO<sub>2</sub> out.",
     "options": [
      "The light reactions make O<sub>2</sub> inside the leaf.",
-     "The grease is on the lower side, and the light comes from above.",
+     "The grease is below, and the light comes from above.",
      "With less loss there is more water in the leaf, not less.",
      "Right: the gas comes in by the same pores that let water out."
     ]
@@ -265,28 +264,43 @@
    "topic": "transpiration-stomata",
    "type": "numeric",
    "practice": "4",
-   "level": "analyze",
-   "diff": 3,
-   "q": "A classmate says: “Add what twigs 2 and 3 lost and you get what twig 1 lost.” How large is the sum, in grams?",
+   "level": "apply",
+   "diff": 2,
+   "q": "A corn leaf has an area of 30 cm² on each side. How many stomata does it have in all? (1 cm² is 100 mm².)",
    "stimulus": "transpiration-stomata-s1",
    "why": {
-    "correct": "7.2 + 1.0 = 8.2 g. That is close to 8.0 g but a little more, since the 0.2 g that escapes with both sides greased is counted twice."
+    "correct": "Each side is $30 \\times 100 = 3000$ mm². Both sides together: $(90 + 110) \\times 3000 = 600000$."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "mul",
      "args": [
-      7.2,
-      1
+      {
+       "fn": "add",
+       "args": [
+        90,
+        110
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        100
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "g",
-    "tol": 0.05,
+    "tol": 100,
     "mistakes": [
      {
-      "value": 6.2,
-      "why": "That is the difference. The classmate adds the two values."
+      "value": 6000,
+      "why": "Change cm² into mm² first."
+     },
+     {
+      "value": 270000,
+      "why": "That is the upper side alone. Add the lower side."
      }
     ]
    }
