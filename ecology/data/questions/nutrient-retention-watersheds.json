@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "nutrient-retention-watersheds-s1": {
+   "kind": "quantitative",
+   "title": "A valley without trees",
+   "text": "In the winter of 1965 to 1966 a whole forested valley at Hubbard Brook, New Hampshire, was cut. The wood was left on the ground, and herbicide kept plants from growing back. A forested valley nearby served as a control.",
+   "source": "Likens and colleagues (1970)",
+   "table": {
+    "caption": "The stream of the cut valley",
+    "cols": [
+     "Compared with the undisturbed state",
+     "First year",
+     "Second year"
+    ],
+    "rows": [
+     [
+      "Stream flow",
+      "39% higher",
+      "28% higher"
+     ],
+     [
+      "Nitrate concentration in the stream",
+      "41 times",
+      "56 times"
+     ]
+    ]
+   }
+  },
+  "nutrient-retention-watersheds-s2": {
+   "kind": "quantitative",
+   "title": "Three ages of a forest",
+   "text": "Nitrogen budgets of three watersheds that get the same rain. The amounts are kg of N per hectare per year.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrogen in three watersheds (invented data for practice)",
+    "cols": [
+     "Stand",
+     "In with rain and dust",
+     "Out with the stream"
+    ],
+    "rows": [
+     [
+      "4 years after a fire",
+      "8.0",
+      "10.4"
+     ],
+     [
+      "45 years old",
+      "8.0",
+      "1.2"
+     ],
+     [
+      "Over 200 years old",
+      "8.0",
+      "6.4"
+     ]
+    ]
+   }
+  },
+  "nutrient-retention-watersheds-s3": {
+   "kind": "quantitative",
+   "title": "A pulse in a brook",
+   "text": "A small extra amount of ammonium is added to a brook at a steady rate. The table shows the concentration above the natural level at points downstream. In such data the extra falls as $e^{-x/L}$, where <i>x</i> is the distance and <i>L</i> the uptake length.",
+   "invented": true,
+   "table": {
+    "caption": "Ammonium in a brook (invented data for practice)",
+    "cols": [
+     "Distance (m)",
+     "Extra ammonium (µg of N per liter)"
+    ],
+    "rows": [
+     [
+      "0",
+      "60"
+     ],
+     [
+      "100",
+      "36.4"
+     ],
+     [
+      "200",
+      "22.1"
+     ],
+     [
+      "300",
+      "13.4"
+     ]
+    ]
+   }
+  },
+  "nutrient-retention-watersheds-s4": {
+   "kind": "quantitative",
+   "title": "From the field to the stream",
+   "text": "Wells were set in a line from a maize field through a strip of alders to a stream. Chloride is an ion that plants and microbes hardly use.",
+   "invented": true,
+   "table": {
+    "caption": "Groundwater under a strip of alders (invented data for practice)",
+    "cols": [
+     "Place",
+     "Nitrate N (mg per liter)",
+     "Chloride (mg per liter)"
+    ],
+    "rows": [
+     [
+      "Edge of the field",
+      "14.0",
+      "21"
+     ],
+     [
+      "10 m into the alders",
+      "6.3",
+      "20"
+     ],
+     [
+      "At the stream, 30 m",
+      "1.4",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-nutrient-retention-watersheds-1",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What defines the edge of a watershed?",
+   "options": [
+    "The banks of the main river",
+    "The line at which the forest turns to grassland or farmland",
+    "The ridges that part one stream from the next",
+    "The border of the county or the farm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why a map with contour lines is the first tool.",
+    "options": [
+     "A river lies inside its watershed.",
+     "Vegetation does not decide where water flows.",
+     "Right: rain on one side drains to one stream, rain on the other side to another.",
+     "Water does not follow property lines."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-2",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the total nitrate carried away by the stream rise in the second year? (Export is concentration times flow.)",
+   "stimulus": "nutrient-retention-watersheds-s1",
+   "why": {
+    "correct": "Flow rose by a factor of 1.28. $56 \\times 1.28 = 72$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      56,
+      1.28
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        56,
+        0.28
+       ]
+      },
+      "why": "28% higher means a factor of 1.28."
+     },
+     {
+      "value": 56,
+      "why": "Not only the concentration rose. There was more water too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-3",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did more water leave the cut valley, though rain was the same?",
+   "stimulus": "nutrient-retention-watersheds-s1",
+   "options": [
+    "No leaves sent water back to the air",
+    "The dead wood gave off its water",
+    "The stream drew water from the control valley",
+    "Herbicide made the soil hold more water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mass balance: with the same input, less to the air means more to the stream.",
+    "options": [
+     "Right: transpiration stopped, and less rain was caught by leaves.",
+     "That is tiny next to a year of rain.",
+     "A ridge separates the two.",
+     "The soil was wetter because plants no longer dried it."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-4",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where did most of the nitrate come from?",
+   "stimulus": "nutrient-retention-watersheds-s1",
+   "options": [
+    "From the herbicide, which was made of nitrate",
+    "From rain, which had become richer in nitrate",
+    "From the bedrock, laid open by the cutting",
+    "From dead matter in the soil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The forest had been holding on to nitrogen, year after year, by taking it up as fast as it was set free.",
+    "options": [
+     "It was not a nitrate salt, and its amount was far too small.",
+     "The control valley got the same rain.",
+     "The ground was not dug up, and this rock holds little nitrogen.",
+     "Right: decay and nitrification went on, but nobody took up the products."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-5",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the main weakness of the design, seen from the topic on experiments?",
+   "stimulus": "nutrient-retention-watersheds-s1",
+   "options": [
+    "There was no control",
+    "There was one valley of each kind",
+    "There were no measurements before the cut",
+    "The valley was too large for the study of an ecosystem"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The effect was so large, and the two streams had been so alike before, that the main result is not in doubt. Later cuts elsewhere gave the same picture, mostly with smaller losses.",
+    "options": [
+     "A forested valley served as one.",
+     "Right: with no replicates, another difference between the two valleys could play a part.",
+     "Streams at Hubbard Brook had been measured for years before.",
+     "A whole valley is the right scale for this question."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-6",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its nitrogen input does the 45-year-old forest retain?",
+   "stimulus": "nutrient-retention-watersheds-s2",
+   "why": {
+    "correct": "$\\frac{8.0 - 1.2}{8.0} = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6.8,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the share that leaves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-7",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the forest of 200 years let more nitrogen go than the one of 45 years?",
+   "stimulus": "nutrient-retention-watersheds-s2",
+   "options": [
+    "Its trees no longer take up nitrogen from the soil",
+    "Its soil has lost the ability to hold any water",
+    "Its biomass hardly grows, so it stores little more",
+    "Its streams run faster than those of a young forest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Peter Vitousek and William Reiners proposed this in 1975. Some old forests retain more than the idea predicts, since their soils still gain nitrogen.",
+    "options": [
+     "They do, to replace leaves that fall.",
+     "Nothing in the table points to that.",
+     "Right: uptake and release are nearly equal, so the input passes through.",
+     "The slope of a valley does not change with the age of the trees."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-8",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rain with much more nitrogen falls on the 45-year-old forest for decades. What is the likely course?",
+   "stimulus": "nutrient-retention-watersheds-s2",
+   "options": [
+    "Nitrate leaks at once, in proportion to the rain",
+    "At first most is retained, later nitrate starts to leak",
+    "The forest retains the whole amount, since trees need nitrogen",
+    "The stream runs dry, since trees grow without end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leaching nitrate takes calcium and magnesium along, which makes soil more acid.",
+    "options": [
+     "At first plants and microbes can use much of the extra.",
+     "Right: this is nitrogen saturation.",
+     "Their need has an upper limit.",
+     "Growth is limited by other things, such as light and phosphorus."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-9",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the uptake length, in m?",
+   "stimulus": "nutrient-retention-watersheds-s3",
+   "why": {
+    "correct": "$L = \\frac{x}{\\ln(C_0/C)} = \\frac{100}{\\ln(60/36.4)} = \\frac{100}{0.500} = 200$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          36.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            36.4,
+            60
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You drew a straight line through the first two points. The fall is exponential."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-10",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the extra ammonium 500 m downstream, in µg of N per liter. Then give the number.",
+   "stimulus": "nutrient-retention-watersheds-s3",
+   "why": {
+    "correct": "$60 \\times e^{-500/200} = 60 \\times 0.082 = 4.9$."
+   },
+   "setup": {
+    "answer": "60 * e^(-500/200)",
+    "mistakes": [
+     {
+      "expr": "60 - 60*500/200",
+      "why": "A straight line would give a negative amount."
+     },
+     {
+      "expr": "60 * e^(-200/500)",
+      "why": "Distance goes on top, uptake length below."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       60,
+       {
+        "fn": "exp",
+        "args": [
+         -2.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-11",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the uptake length when a storm makes the brook deep and fast?",
+   "stimulus": "nutrient-retention-watersheds-s3",
+   "options": [
+    "It gets shorter, since the water touches more stones",
+    "It stays the same, since the microbes are the same",
+    "It falls to zero, since ammonium turns into gas",
+    "It gets longer, since atoms rush past the bed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Much of the yearly loss of nutrients happens in a few days of high water.",
+    "options": [
+     "Compared with its volume, the water touches less of the bed.",
+     "They get less time with each liter.",
+     "Ammonium in a brook does not escape this fast.",
+     "Right: most uptake happens in the slime on stones and mud."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-12",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the nitrate disappears on the way to the stream?",
+   "stimulus": "nutrient-retention-watersheds-s4",
+   "why": {
+    "correct": "$\\frac{14.0 - 1.4}{14.0} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12.6,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-13",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the team measure chloride as well?",
+   "stimulus": "nutrient-retention-watersheds-s4",
+   "options": [
+    "To check that nitrate was not just diluted by other water",
+    "To find out how much salt the maize plants need",
+    "To see whether chloride kills the bacteria in the soil",
+    "To measure how fast nitrate moves up into the leaves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A substance that nobody uses shows what mixing alone does.",
+    "options": [
+     "Right: chloride stays the same, so the fall in nitrate is real removal.",
+     "Chloride serves as a tracer here.",
+     "These amounts are harmless.",
+     "Chloride in groundwater does not show that."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-14",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a neighboring farm the strip is just as wide, yet the stream is full of nitrate. Pipes buried under the field drain straight into the stream. What explains the failure?",
+   "stimulus": "nutrient-retention-watersheds-s4",
+   "options": [
+    "Alders fix nitrogen, and a strip should not contain them",
+    "The pipes add nitrate that they take up from the clay of their own walls",
+    "The water passes below the strip, out of reach of roots",
+    "The strip needs to be ten times as wide to have any effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In such places a small wetland at the end of the pipe can do the job.",
+    "options": [
+     "The first strip has alders too, and it works.",
+     "Pipes hold no nitrate.",
+     "Right: a buffer works on water that seeps through it.",
+     "Width does not help if the water takes another way."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-15",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A watershed of 50 hectares has a yearly flow of 300,000 m³ with 1.2 mg of nitrogen per liter (1.2 g per m³). What is the export, in kg of N per hectare?",
+   "why": {
+    "correct": "$300{,}000 \\times 1.2 = 360{,}000$ g $= 360$ kg. $\\frac{360}{50} = 7.2$ kg per hectare."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        300,
+        1.2
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "That is the export of the whole watershed. Divide by 50 hectares."
+     },
+     {
+      "value": 7200,
+      "why": "You stayed in grams. Convert to kilograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-16",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the founders of the method choose valleys with tight rock below the soil?",
+   "options": [
+    "Tight rock is free of nutrients, so none are added from below",
+    "Trees grow taller on such rock, which makes them easier to count",
+    "Such valleys get more rain than others in the same region",
+    "Water leaves by the stream, where it can be measured"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A budget is as good as its weakest measurement.",
+    "options": [
+     "Rock such as granite does add calcium and potassium as it weathers.",
+     "Tree height is not the point.",
+     "The rock does not change the rain.",
+     "Right: water that seeps away through cracks would carry nutrients out unseen."
+    ]
+   }
+  },
+  {
+   "id": "eco-nutrient-retention-watersheds-17",
+   "unit": "nutrient-cycles",
+   "topic": "nutrient-retention-watersheds",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which processes lower the amount of nitrate that reaches a stream? Select all that apply.",
+   "options": [
+    "Uptake by the roots of growing trees",
+    "Denitrification in wet soil by the stream",
+    "Nitrification in well-aired soil",
+    "A warm winter without plants on the field"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Uptake stores nitrogen. Denitrification removes it.",
+    "options": [
+     "Right: it is the main path in a young forest.",
+     "Right: the nitrogen leaves as gas.",
+     "Not right: this makes nitrate.",
+     "Not right: release goes on and nothing takes up the nitrate."
+    ]
+   }
+  }
+ ]
+}
