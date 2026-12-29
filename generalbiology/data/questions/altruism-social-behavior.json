@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "altruism-social-behavior-s1": {
+   "kind": "quantitative",
+   "title": "To help or not to help?",
+   "text": "A female mongoose can skip breeding for a season and feed the pups of another female. She gives up C offspring of her own. The other female raises B more than she would alone.",
+   "invented": true,
+   "table": {
+    "caption": "Four chances to help; r is her relatedness to the female she helps (invented data for practice)",
+    "cols": [
+     "Who is helped",
+     "<i>r</i>",
+     "Extra young, <i>B</i>",
+     "Own young given up, <i>C</i>"
+    ],
+    "rows": [
+     [
+      "Her full sister",
+      "0.5",
+      "1.6",
+      "0.6"
+     ],
+     [
+      "Her half-sister",
+      "0.25",
+      "2.0",
+      "0.6"
+     ],
+     [
+      "Her first cousin",
+      "0.125",
+      "5.6",
+      "0.6"
+     ],
+     [
+      "A female that is no relation",
+      "0",
+      "8.0",
+      "0.6"
+     ]
+    ]
+   }
+  },
+  "altruism-social-behavior-s2": {
+   "kind": "quantitative",
+   "title": "Bridge swallows",
+   "text": "Swallows build mud nests side by side under bridges. A team counts blood-sucking bugs in the nests and the young that leave each nest.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies of four sizes (invented data for practice)",
+    "cols": [
+     "Nests in the colony",
+     "Bugs per nest",
+     "Young per nest"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "1.8"
+     ],
+     [
+      "20",
+      "6",
+      "2.6"
+     ],
+     [
+      "200",
+      "30",
+      "3.1"
+     ],
+     [
+      "2,000",
+      "240",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "altruism-social-behavior-s3": {
+   "kind": "quantitative",
+   "title": "Sisters in a beehive",
+   "text": "A honeybee queen’s eggs become females if fertilized and males if not. So a male has one set of chromosomes and gives all of it to every daughter. The queen gives each daughter half of hers. A worker is a daughter of the queen.",
+   "invented": true,
+   "table": {
+    "caption": "What two workers share (invented data for practice)",
+    "cols": [
+     "Pair of workers",
+     "Share from the father in common",
+     "Share from the mother in common"
+    ],
+    "rows": [
+     [
+      "Same father",
+      "all of it",
+      "half of it, on average"
+     ],
+     [
+      "Different fathers",
+      "none of it",
+      "half of it, on average"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-altruism-social-behavior-1",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is altruism in biology?",
+   "options": [
+    "An act that is meant kindly",
+    "An act that helps both animals at once",
+    "An act that helps the whole species survive",
+    "An act that costs the actor and helps another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Altruism is defined by its effect on fitness, not by intentions.",
+    "options": [
+     "Biologists cannot ask about motives. They measure the effects.",
+     "That is cooperation with a gain for each. No fitness is given up.",
+     "Selection does not favor an act for the good of the species.",
+     "Right: cost and gain are counted in offspring."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-2",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $rB$ if she helps her full sister?",
+   "stimulus": "altruism-social-behavior-s1",
+   "why": {
+    "correct": "$rB = 0.5 \\times 1.6 = 0.8$. For her alleles, the sister’s 1.6 extra young are worth as much as 0.8 young of her own."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      1.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "That is B. Multiply it by the relatedness."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.8,
+        0.6
+       ]
+      },
+      "why": "That is rB minus C. The question asks for rB alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-3",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases does Hamilton’s rule say that helping can spread? Select all that apply.",
+   "stimulus": "altruism-social-behavior-s1",
+   "options": [
+    "Helping her full sister",
+    "Helping her half-sister",
+    "Helping her first cousin",
+    "Helping the unrelated female"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Work out rB for each line and compare it with C. Distant kin can be worth helping if the gain is large.",
+    "options": [
+     "Right: 0.8 is more than 0.6.",
+     "Not right: $0.25 \\times 2.0 = 0.5$, which is less than 0.6.",
+     "Right: $0.125 \\times 5.6 = 0.7$, which is more than 0.6.",
+     "Not right: with $r = 0$ the product is 0, however large B is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-4",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many extra young would the half-sister have to raise for the help to break even?",
+   "stimulus": "altruism-social-behavior-s1",
+   "why": {
+    "correct": "At break-even $rB = C$, so $B = \\frac{C}{r} = \\frac{0.6}{0.25} = 2.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.25
+       ]
+      },
+      "why": "You multiplied. Solve $rB = C$ for B: divide C by r."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.6,
+        0.5
+       ]
+      },
+      "why": "That uses the r of a full sibling. Here r is 0.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-5",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the wild, some of these mongooses do feed the pups of unrelated females. What is the best next step?",
+   "stimulus": "altruism-social-behavior-s1",
+   "options": [
+    "Give up the idea of kin selection",
+    "Ask what the helper gains herself",
+    "Conclude that the females are generous",
+    "Assume that they are secret relatives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If kinship is ruled out, look for a direct gain or for favors returned.",
+    "options": [
+     "It explains other cases. One kind of help does not cancel them.",
+     "Right: a safer group, practice, a place to breed later or help in return would all do.",
+     "That names a motive and explains nothing about evolution.",
+     "DNA can test this. Do not assume it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-6",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which size does a pair raise the most young?",
+   "stimulus": "altruism-social-behavior-s2",
+   "options": [
+    "1 nest",
+    "20 nests",
+    "200 nests",
+    "2,000 nests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neither the smallest nor the largest group does best.",
+    "options": [
+     "1.8 is the lowest value in the table.",
+     "2.6 is good, but not the best.",
+     "Right: 3.1 young per nest.",
+     "It has dropped to 2.0."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-7",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the likely reason for the rise from 1 to 200 nests?",
+   "stimulus": "altruism-social-behavior-s2",
+   "options": [
+    "Many eyes find food and spot hawks",
+    "Bugs make the young grow faster",
+    "Larger colonies have fewer bugs",
+    "Each pair lays its eggs in several nests"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Living in groups has gains and costs. Both grow, but not at the same pace.",
+    "options": [
+     "Right: gains like these grow with the number of birds.",
+     "Bugs take blood. They are a cost.",
+     "They have more: 30 against 1.",
+     "Nothing in the data points to this."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-8",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could the team test whether bugs cause the drop at 2,000 nests?",
+   "stimulus": "altruism-social-behavior-s2",
+   "options": [
+    "Count the bugs in more colonies",
+    "Move the birds to a smaller bridge",
+    "Compare the drop with the weather",
+    "Kill the bugs in half of the nests"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An experiment changes the suspected cause and keeps the rest the same.",
+    "options": [
+     "More counts give a firmer pattern but do not show the cause.",
+     "Then size and place change together with the bugs.",
+     "This checks another cause, not this one.",
+     "Right: same colony, same size, and just the bugs differ."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-9",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Half of a worker’s genes come from the father and half from the mother. Write the setup for the relatedness of two workers with the same father. Then give the number.",
+   "stimulus": "altruism-social-behavior-s3",
+   "why": {
+    "correct": "The father’s half is fully shared: $0.5 \\times 1$. Of the mother’s half they share half: $0.5 \\times 0.5$. Together $r = 0.75$."
+   },
+   "setup": {
+    "answer": "0.5*1 + 0.5*0.5",
+    "mistakes": [
+     {
+      "expr": "0.5*0.5 + 0.5*0.5",
+      "why": "That treats the father like the mother. He has one set and gives all of it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         1
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-10",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A queen usually mates with many males. Suppose that 10% of the pairs of workers in a hive have the same father ($r = 0.75$) and 90% have different fathers ($r = 0.25$). What is the average relatedness between workers?",
+   "stimulus": "altruism-social-behavior-s3",
+   "why": {
+    "correct": "$0.1 \\times 0.75 + 0.9 \\times 0.25 = 0.075 + 0.225 = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        0.75
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.9,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "You averaged 0.75 and 0.25 as if both kinds were equally common. Weight them by 10% and 90%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-11",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some books explain the workers’ help by their high relatedness of 0.75. What do the last answer and the termites (ordinary diploid males and females, sterile helpers) say about this?",
+   "stimulus": "altruism-social-behavior-s3",
+   "options": [
+    "It is confirmed, since termites are insects too",
+    "It cannot be the whole explanation",
+    "It shows that workers are not related",
+    "It proves that kin selection is wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sealed nest worth defending and a helper’s poor chance to breed alone both make B large and C small.",
+    "options": [
+     "Termites have no 0.75. Their full siblings share 0.5.",
+     "Right: many hives average well below 0.75, and termites help without it. A low cost and a large gain matter too.",
+     "0.30 is still well above 0.",
+     "Kin selection needs $rB > C$, not $r = 0.75$."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-12",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two impalas nibble ticks off each other’s necks. One gives a few strokes, then the other gives about as many back. If one stops, the other soon stops too. The two are not related. What fits best?",
+   "options": [
+    "Kin selection",
+    "A dominance hierarchy",
+    "Reciprocal altruism",
+    "A eusocial group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Help between strangers can spread if it is returned and cheaters get none.",
+    "options": [
+     "They are not related, so r is 0.",
+     "Nobody goes first to food or mates here.",
+     "Right: each act costs little, is returned, and ends if it is not.",
+     "Both can breed, and neither gives that up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-13",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes reciprocal altruism more likely to evolve? Select all that apply.",
+   "options": [
+    "The animals meet just once",
+    "They recognize each other and remember",
+    "The help costs more than it brings",
+    "They live in a stable group for years"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Repeated meetings, recognition, memory, and help that is cheap to give and valuable to get.",
+    "options": [
+     "Not right: then nobody can return the favor.",
+     "Right: that is how cheaters are found out.",
+     "Not right: then the pair as a whole loses.",
+     "Right: there are many chances to give and take."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-14",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which set of features makes a species eusocial?",
+   "options": [
+    "Shared care, sterile helpers, overlapping generations",
+    "Large herds, shared grazing, yearly migration",
+    "Pairs for life, shared nests, long childhood",
+    "Loud signals, wide territories, strict ranks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ants, termites, many bees and wasps, naked mole-rats and some snapping shrimps are eusocial.",
+    "options": [
+     "Right: and the group lives around one or a few breeders.",
+     "Herds are groups, but all adults may breed.",
+     "That is monogamy with care by both parents.",
+     "Many species that are not eusocial have these."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-15",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a flock of hens, hen 1 pecks all others, hen 2 pecks all but hen 1, and so on. After the first days there are few real fights. Why can such an order benefit even low-ranking hens?",
+   "options": [
+    "They get the best food in the end",
+    "They become the parents of most chicks",
+    "They will be on top on the next day",
+    "They avoid fights that they would lose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A stable order saves all of them time and wounds. A hen that does badly in it may still do worse alone.",
+    "options": [
+     "The highest hens go first.",
+     "Rank usually works the other way.",
+     "Ranks tend to last.",
+     "Right: giving way costs less than an injury."
+    ]
+   }
+  },
+  {
+   "id": "gbi-altruism-social-behavior-16",
+   "unit": "animal-behavior",
+   "topic": "altruism-social-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lookout meerkat stands on a mound while the others dig for food. It often does so when it is already full, and it is usually the first to reach a burrow when it gives the alarm. What does this suggest?",
+   "options": [
+    "That standing guard is a clear case of altruism",
+    "That it may stand guard for its own good",
+    "That the lookout is the mother of the group",
+    "That lookouts are caught more often than others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Measure cost and benefit before you call a behavior altruism.",
+    "options": [
+     "For altruism the lookout would have to pay a cost.",
+     "Right: a full animal loses little and gains an early warning.",
+     "The text says nothing about kinship.",
+     "They reach the burrow first."
+    ]
+   }
+  }
+ ]
+}
