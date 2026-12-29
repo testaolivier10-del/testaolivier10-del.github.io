@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "regulatory-t-cells-s1": {
+   "kind": "quantitative",
+   "title": "A mouse without them",
+   "text": "Invented data in the style of the classic experiments. Mice with no lymphocytes receive CD4 T cells from a healthy donor, with or without the CD25-positive part of them.",
+   "invented": true,
+   "table": {
+    "caption": "Mice 10 weeks after the transfer (invented data for practice)",
+    "cols": [
+     "Cells given",
+     "Inflamed organs at 10 weeks",
+     "Weight change (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "0 of 5 mice",
+      "+8"
+     ],
+     [
+      "CD4 cells with CD25-positive cells removed",
+      "5 of 5 mice",
+      "-19"
+     ],
+     [
+      "all CD4 cells",
+      "0 of 5 mice",
+      "+7"
+     ],
+     [
+      "CD4 cells without CD25-positive cells, plus CD25-positive cells added back",
+      "1 of 5 mice",
+      "+4"
+     ]
+    ]
+   }
+  },
+  "regulatory-t-cells-s2": {
+   "kind": "quantitative",
+   "title": "How do they hold cells back?",
+   "text": "Responder T cells are mixed with regulatory T cells in a dish and stimulated. Each well also gets one blocking antibody or drug.",
+   "invented": true,
+   "table": {
+    "caption": "Division of responder T cells (invented data for practice)",
+    "cols": [
+     "What was added",
+     "Division of the responder cells (% of the stimulated control)"
+    ],
+    "rows": [
+     [
+      "no regulatory T cells",
+      "100"
+     ],
+     [
+      "regulatory T cells",
+      "18"
+     ],
+     [
+      "regulatory T cells, with IL-2 added in excess",
+      "62"
+     ],
+     [
+      "regulatory T cells, with IL-10 blocked",
+      "34"
+     ],
+     [
+      "regulatory T cells, with CTLA-4 blocked",
+      "55"
+     ],
+     [
+      "regulatory T cells, with both IL-10 and CTLA-4 blocked",
+      "79"
+     ]
+    ]
+   }
+  },
+  "regulatory-t-cells-s3": {
+   "kind": "quantitative",
+   "title": "Two origins",
+   "text": "Invented data. Regulatory T cells are sorted from three places in a mouse and tested. Helios is a protein found mostly in cells that became regulatory in the thymus.",
+   "invented": true,
+   "table": {
+    "caption": "Regulatory T cells in three places (invented data for practice)",
+    "cols": [
+     "Place",
+     "Regulatory cells (% of CD4 cells)",
+     "Share with Helios (%)",
+     "Mostly recognize"
+    ],
+    "rows": [
+     [
+      "thymus",
+      "4",
+      "96",
+      "self peptides"
+     ],
+     [
+      "blood",
+      "8",
+      "75",
+      "self peptides"
+     ],
+     [
+      "large intestine",
+      "28",
+      "20",
+      "food and microbiota"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-regulatory-t-cells-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "regulatory-t-cells-s1",
+   "options": [
+    "Mice without lymphocytes fall ill by themselves",
+    "The transfer itself damages the organs",
+    "CD25-positive cells cause disease",
+    "Removing the CD25 group causes disease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the experiment that convinced many people that a suppressing cell exists.",
+    "options": [
+     "The first row shows that they stay healthy.",
+     "The third row uses the same transfer and stays healthy.",
+     "Adding them back prevents it.",
+     "Right: the same healthy cells are harmless as a whole and harmful without one part."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the purpose of the last row?",
+   "stimulus": "regulatory-t-cells-s1",
+   "options": [
+    "To raise the number of cells given",
+    "To show that the missing cells were the cause",
+    "To show that CD25 is needed on the target cells",
+    "To test whether the mice can gain weight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove, observe, put back: the standard way to show that one part is responsible.",
+    "options": [
+     "Numbers can be matched without using this group.",
+     "Right: putting them back prevents the disease.",
+     "The added cells are the suppressors, not the targets.",
+     "The first and third rows already show that."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The CD4 cells given are 4 million, and 7% of them are CD25-positive. How many cells are removed in the second row?",
+   "stimulus": "regulatory-t-cells-s1",
+   "why": {
+    "correct": "$0.07 \\times 4{,}000{,}000 = 280{,}000$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      4000000.0,
+      [
+       7
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "value": 3720000,
+      "why": "That is the number left after the removal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the disease in the second row spread over several organs?",
+   "stimulus": "regulatory-t-cells-s1",
+   "options": [
+    "The transfer reached several organs at once",
+    "CD25 is made in those organs",
+    "The donor mice had several infections",
+    "Cells for many tissues were set free"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A broad brake, broadly removed, gives broad disease. The same pattern appears in people with a damaged FOXP3 gene.",
+    "options": [
+     "Cells given into the blood reach every organ in both groups.",
+     "CD25 is a receptor on the T cells that were removed.",
+     "The donor cells are harmless when given whole.",
+     "Right: the suppression that was removed is not aimed at one organ."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does blocking CTLA-4 raise the division of the responder cells?",
+   "stimulus": "regulatory-t-cells-s2",
+   "why": {
+    "correct": "$55 - 18 = 37$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      55,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3.1,
+      "why": "That is the ratio 55/18, not a difference in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last three rows together suggest?",
+   "stimulus": "regulatory-t-cells-s2",
+   "options": [
+    "IL-10 carries the suppression by itself",
+    "The responder cells need IL-10 to divide",
+    "Several routes act at the same time",
+    "CTLA-4 works by making IL-2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That redundancy is why a single blocking experiment rarely gives a clean answer.",
+    "options": [
+     "Blocking it alone leaves most of the suppression in place.",
+     "Blocking IL-10 here raises their division.",
+     "Right: blocking one lifts part of the suppression, and blocking two lifts more.",
+     "CTLA-4 binds CD80 and CD86 on other cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does adding extra IL-2 lift the suppression?",
+   "stimulus": "regulatory-t-cells-s2",
+   "options": [
+    "They use up the IL-2",
+    "IL-2 kills regulatory T cells",
+    "IL-2 blocks CTLA-4 on the regulatory cells",
+    "IL-2 turns responder cells into regulatory cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Taking away a growth factor is one of the gentlest ways to hold a response back.",
+    "options": [
+     "Right: their CD25 binds it tightly, and flooding the dish makes that matter less.",
+     "Regulatory cells depend on IL-2 themselves.",
+     "It binds its own receptor, not CTLA-4.",
+     "Then their division would fall, not rise."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Treat the suppression as the drop from 100. What fraction of the suppression is left when both IL-10 and CTLA-4 are blocked?",
+   "stimulus": "regulatory-t-cells-s2",
+   "why": {
+    "correct": "Full suppression is $100 - 18 = 82$ points. With both blocked, $100 - 79 = 21$ points are left. $\\frac{21}{82} = 0.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        79
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.79,
+      "why": "That is the division of the responders, not the share of suppression left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A drug blocks CTLA-4 in a cancer patient. Using this table, predict two effects.",
+   "stimulus": "regulatory-t-cells-s2",
+   "options": [
+    "Stronger responses, and inflamed healthy tissue",
+    "No change, since other routes make up for it",
+    "Weaker T cell responses, and less autoimmunity",
+    "Stronger responses, with no risk to healthy tissue"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Checkpoint drugs work for this reason, and cause inflammation of gut, skin and thyroid for the same reason.",
+    "options": [
+     "Right: a brake used by regulatory and by responder cells is taken off everywhere.",
+     "Blocking CTLA-4 alone lifts a large part of the suppression here.",
+     "Blocking a brake raises responses.",
+     "The same brake protects healthy tissue, so side effects are expected."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the gut numbers suggest about where those cells were made?",
+   "stimulus": "regulatory-t-cells-s3",
+   "options": [
+    "In the liver of the adult mouse",
+    "Mostly in the thymus",
+    "In the bone marrow, from B cells",
+    "Mostly outside the thymus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "TGF-β and a quiet gut environment turn naive CD4 cells into regulatory cells on the spot.",
+    "options": [
+     "Nothing here points to the liver, and T cells mature in the thymus.",
+     "Then most would carry Helios, as in the thymus itself.",
+     "B cells do not become T cells.",
+     "Right: few carry Helios, and their targets are things the thymus never shows."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The large intestine of this mouse holds 500,000 CD4 T cells. How many of them are regulatory cells made outside the thymus, if the Helios share marks the thymic ones?",
+   "stimulus": "regulatory-t-cells-s3",
+   "why": {
+    "correct": "Regulatory cells: $0.28 \\times 500{,}000 = 140{,}000$. Of these, 80% lack Helios: $0.80 \\times 140{,}000 = 112{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      500000,
+      [
+       28,
+       80
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 200,
+    "mistakes": [
+     {
+      "value": 140000,
+      "why": "That is all regulatory cells there, thymic ones included."
+     },
+     {
+      "value": 28000,
+      "why": "That is 20% of the regulatory cells, the thymic group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the gut need so many regulatory T cells?",
+   "stimulus": "regulatory-t-cells-s3",
+   "options": [
+    "Its T cells have no receptors of their own",
+    "It has no barrier against microbes",
+    "It meets harmless foreign material daily",
+    "Its lining cells are hard to replace"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tolerance in the gut is active work, not an absence of contact.",
+    "options": [
+     "They have receptors, aimed at food and the microbiota.",
+     "It has a strong barrier, which Chapter 13 covers.",
+     "Right: food proteins and the microbiota would otherwise start a response every day.",
+     "The gut lining is replaced within days."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice are raised germ free and eat one purified protein. How would you expect the gut numbers to change?",
+   "stimulus": "regulatory-t-cells-s3",
+   "options": [
+    "Fewer regulatory cells without Helios",
+    "More regulatory cells without Helios",
+    "The same numbers as before",
+    "More cells with Helios in the thymus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Germ free mice have been used to show exactly this, which is one reason why the gut microbiota gets a topic of its own in Chapter 13.",
+    "options": [
+     "Right: the microbiota and varied food are what drive their making in the gut.",
+     "There is less to tolerate, not more.",
+     "The targets named in the last column are gone.",
+     "The thymus does not see gut antigens."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two markers are most used to identify regulatory T cells?",
+   "options": [
+    "CD19 and IgM",
+    "CD25 and FOXP3",
+    "CD16 and NKG2D",
+    "CD8 and perforin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CD25 alone is not enough: any recently activated T cell raises it. FOXP3 is the more reliable mark, and it is read inside the cell.",
+    "options": [
+     "Those are B cell markers.",
+     "Right: CD25 on the surface and FOXP3 inside the nucleus.",
+     "Those belong to natural killer cells.",
+     "Those mark cytotoxic T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A boy develops severe gut inflammation, type 1 diabetes and a skin rash in his first months. His FOXP3 gene is damaged. Why is the disease so broad?",
+   "options": [
+    "The regulatory program fails everywhere",
+    "The gene is on chromosome 1 next to immune genes",
+    "FOXP3 belongs to the gut and pancreas",
+    "He is missing his T cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This disease is called IPEX. It is rare, and it shows what these cells do by what happens without them.",
+    "options": [
+     "Right: one missing brake frees self-reactive cells against many tissues at once.",
+     "Its place does not explain the pattern, and it is on the X chromosome.",
+     "It is made in regulatory T cells throughout the body.",
+     "He has T cells. What he lacks is the regulatory kind."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does a regulatory T cell hold other cells back? Select all that apply.",
+   "options": [
+    "It removes MHC genes from the dendritic cell",
+    "It takes up IL-2 with its CD25",
+    "It releases IL-10 and TGF-β",
+    "It kills target cells with antibody",
+    "Its CTLA-4 strips CD80 and CD86 from dendritic cells"
+   ],
+   "correct": [
+    1,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Several routes at once, which is why blocking one lifts only part of the suppression.",
+    "options": [
+     "Genes are not removed in this way.",
+     "Responder cells are left short of a growth factor.",
+     "Both damp responses nearby.",
+     "T cells do not make antibody.",
+     "The dendritic cell can then give less costimulation."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A regulatory T cell that recognizes antigen X is switched on at a site where responses to X and to Y are starting. What happens to the response against Y?",
+   "options": [
+    "It is unaffected, since the specificity differs",
+    "It turns into a response against X",
+    "It is held back as well",
+    "It grows stronger to make up for X"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is bystander suppression. It explains how a small number of cells can cover a tissue, and also why it is hard to switch off a response against one antigen alone.",
+    "options": [
+     "Switching on is specific. The suppression that follows is not.",
+     "A T cell does not change what it recognizes.",
+     "Right: the suppression acts on cells nearby, whatever they recognize.",
+     "Nothing here would raise it."
+    ]
+   }
+  },
+  {
+   "id": "imm-regulatory-t-cells-18",
+   "unit": "immune-memory-tolerance",
+   "topic": "regulatory-t-cells",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about where regulatory T cells come from.",
+   "why": {
+    "correct": "Two routes, two main jobs: self antigens and the harmless foreign material of the gut."
+   },
+   "specific": {
+    "frame": "A thymic regulatory T cell took that path after binding a self peptide ___, while a peripheral one is made from a naive CD4 cell with ___.",
+    "slots": {
+     "a": {
+      "label": "In the thymus",
+      "options": [
+       "fairly strongly",
+       "not at all",
+       "as a foreign peptide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cell that binds nothing dies by neglect.",
+       "2": "The thymus shows self peptides."
+      }
+     },
+     "b": {
+      "label": "Outside",
+      "options": [
+       "TGF-β and a quiet setting",
+       "IL-12 and a strong danger signal",
+       "IL-4 alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That steers a cell toward Th1.",
+       "2": "That steers a cell toward Th2."
+      }
+     }
+    },
+    "model": "A thymic regulatory T cell took that path after binding a self peptide fairly strongly, while a peripheral one is made from a naive CD4 cell with TGF-β and a quiet setting."
+   }
+  }
+ ]
+}

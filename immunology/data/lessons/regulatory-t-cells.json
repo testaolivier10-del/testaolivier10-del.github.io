@@ -1,0 +1,72 @@
+{
+ "topic": "regulatory-t-cells",
+ "hook": "In 1995 Shimon Sakaguchi took CD4 T cells from a healthy mouse, removed the small part of them that carried CD25, and gave the rest to mice without lymphocytes. Those mice attacked their own stomach, thyroid and pancreas. The cells he had removed were doing nothing visible in the healthy donor. They were holding the line. The 2025 Nobel Prize in Physiology or Medicine went to this work and to the discovery of the gene behind it.",
+ "prereq": [
+  {
+   "q": "What does a self-reactive T cell need before it can do harm?",
+   "options": [
+    "Signal 1 and signal 2 together",
+    "Only a peptide on MHC",
+    "An antibody against the same tissue"
+   ],
+   "correct": 0,
+   "why": "Without costimulation it becomes anergic instead.",
+   "review": "peripheral-tolerance"
+  },
+  {
+   "q": "What is a master transcription factor?",
+   "options": [
+    "A protein that sets the program of a cell type",
+    "A cytokine that cells release",
+    "A receptor for a peptide"
+   ],
+   "correct": 0,
+   "why": "T-bet, GATA3 and RORγt do this for Th1, Th2 and Th17 cells.",
+   "review": "t-helper-differentiation"
+  }
+ ],
+ "figure": {
+  "figure": "regulatory-t-cells-four-ways",
+  "caption": "One cell type, several ways to hold a response back."
+ },
+ "chain": [
+  {
+   "cause": "A thymocyte binds a self peptide fairly strongly, or a naive cell meets TGF-β in a quiet tissue",
+   "effect": "FOXP3 switches on the regulatory program"
+  },
+  {
+   "cause": "The cell meets its antigen in a tissue or a lymph node",
+   "effect": "it is switched on and starts to suppress"
+  },
+  {
+   "cause": "It takes up IL-2, strips costimulation with CTLA-4 and releases IL-10 and TGF-β",
+   "effect": "responses nearby are held back, whatever they recognize"
+  },
+  {
+   "cause": "FOXP3 is damaged, or the cells are removed",
+   "effect": "self-reactive cells act, and several organs are attacked"
+  }
+ ],
+ "ideas": [
+  "Regulatory T cells are CD4 cells with CD25 and FOXP3, roughly 5 to 10% of CD4 cells in blood.",
+  "Two origins: the thymus, mostly against self, and tissues such as the gut, mostly against food and the microbiota.",
+  "They suppress by several routes at once, so blocking one lifts only part of it.",
+  "Their switching on is specific; the suppression that follows acts on neighbors as well.",
+  "Without FOXP3 the result is IPEX in boys, and a similar disease in mice."
+ ],
+ "misconception": {
+  "wrong": "Regulatory T cells kill self-reactive cells one by one.",
+  "right": "They mostly hold responses back: taking up IL-2, removing costimulation and releasing damping cytokines."
+ },
+ "check": [
+  "imm-regulatory-t-cells-1",
+  "imm-regulatory-t-cells-2",
+  "imm-regulatory-t-cells-5",
+  "imm-regulatory-t-cells-6",
+  "imm-regulatory-t-cells-9",
+  "imm-regulatory-t-cells-13",
+  "imm-regulatory-t-cells-14",
+  "imm-regulatory-t-cells-16"
+ ],
+ "summary": "Regulatory T cells are CD4 cells that hold other lymphocytes back. FOXP3 sets their program, and CD25 marks them on the surface. Some are made in the thymus after binding a self peptide fairly strongly, and others in tissues such as the gut, with TGF-β and no danger signal. They suppress by taking up IL-2, by stripping costimulation with CTLA-4 and by releasing IL-10 and TGF-β, and they act on neighbors whatever those recognize. Removing them, or damaging FOXP3, causes autoimmunity in several organs."
+}
