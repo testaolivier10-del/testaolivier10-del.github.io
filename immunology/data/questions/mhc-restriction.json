@@ -1,0 +1,755 @@
+{
+ "stimuli": {
+  "mhc-restriction-s1": {
+   "kind": "quantitative",
+   "title": "Whose cells get killed?",
+   "text": "Mice of two inbred strains are infected with the same virus, LCMV. One strain has the MHC haplotype H-2<sup>k</sup> and the other H-2<sup>d</sup>. A week later their cytotoxic T cells are mixed with target cells. The numbers are modeled on the kind of experiment that Zinkernagel and Doherty published in 1974.",
+   "invented": true,
+   "table": {
+    "caption": "Killing of target cells (invented data for practice)",
+    "cols": [
+     "Target cells",
+     "Killed by T cells from H-2<sup>k</sup> mice (%)",
+     "Killed by T cells from H-2<sup>d</sup> mice (%)"
+    ],
+    "rows": [
+     [
+      "H-2<sup>k</sup>, infected with LCMV",
+      "61",
+      "3"
+     ],
+     [
+      "H-2<sup>k</sup>, infected with another virus",
+      "2",
+      "3"
+     ],
+     [
+      "H-2<sup>k</sup>, not infected",
+      "1",
+      "2"
+     ],
+     [
+      "H-2<sup>d</sup>, infected with LCMV",
+      "4",
+      "57"
+     ]
+    ]
+   }
+  },
+  "mhc-restriction-s2": {
+   "kind": "quantitative",
+   "title": "Which gene is it?",
+   "text": "Cytotoxic T cells from an infected H-2<sup>b</sup> mouse are tested on infected targets from strains with recombined H-2 regions. The letters give the origin of each gene.",
+   "invented": true,
+   "table": {
+    "caption": "Targets with recombined H-2 regions (invented data for practice)",
+    "cols": [
+     "Target strain",
+     "H-2K",
+     "I-A (class II)",
+     "H-2D",
+     "Killed (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "b",
+      "b",
+      "b",
+      "56"
+     ],
+     [
+      "2",
+      "k",
+      "k",
+      "b",
+      "53"
+     ],
+     [
+      "3",
+      "b",
+      "b",
+      "k",
+      "3"
+     ],
+     [
+      "4",
+      "k",
+      "k",
+      "k",
+      "2"
+     ]
+    ]
+   }
+  },
+  "mhc-restriction-s3": {
+   "kind": "quantitative",
+   "title": "Three clones from one mouse",
+   "text": "CD4 T cell clones are grown from an F<sub>1</sub> mouse (H-2<sup>k</sup>/H-2<sup>d</sup>) that was given a foreign protein. Each clone is mixed with antigen-presenting cells of one type and the protein. The numbers are counts of labeled DNA building blocks taken up, a measure of division. Without protein each clone gave about 500.",
+   "invented": true,
+   "table": {
+    "caption": "Division of three clones (invented data for practice)",
+    "cols": [
+     "Clone",
+     "Presenting cells H-2<sup>k</sup>",
+     "Presenting cells H-2<sup>d</sup>",
+     "Presenting cells F<sub>1</sub>"
+    ],
+    "rows": [
+     [
+      "1",
+      "42,000",
+      "550",
+      "39,000"
+     ],
+     [
+      "2",
+      "480",
+      "36,000",
+      "37,500"
+     ],
+     [
+      "3",
+      "510",
+      "530",
+      "31,000"
+     ]
+    ]
+   }
+  },
+  "mhc-restriction-s4": {
+   "kind": "quantitative",
+   "title": "Swapping one region",
+   "text": "A lab wants mice that match strain B at all genes but carry the H-2 region of strain A. It crosses A with B and then crosses the offspring back to B, again and again, each time choosing pups that carry H-2 from A. The table gives the share of <i>unlinked</i> genes that still have one copy from A.",
+   "invented": true,
+   "table": {
+    "caption": "Expected share, for genes on other chromosomes (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Genes with one A copy (%)"
+    ],
+    "rows": [
+     [
+      "F<sub>1</sub>",
+      "100"
+     ],
+     [
+      "Backcross 1",
+      "50"
+     ],
+     [
+      "Backcross 2",
+      "25"
+     ],
+     [
+      "Backcross 3",
+      "12.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-mhc-restriction-1",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that a T cell is MHC-restricted?",
+   "options": [
+    "It is kept inside the organs where MHC is made",
+    "It has a small number of MHC molecules on its surface",
+    "It can bind an MHC molecule but not any peptide",
+    "It needs its peptide on one certain MHC molecule"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lock with two keys: the peptide and the MHC molecule.",
+    "options": [
+     "MHC class I is on nearly all cells with a nucleus. Restriction is not about place.",
+     "Restriction is about what the receptor recognizes, not about how much MHC the T cell carries.",
+     "It needs both parts.",
+     "Right: the receptor reads the peptide and the MHC molecule together."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-2",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What must a target cell have to be killed by the T cells from the H-2<sup>k</sup> mice?",
+   "stimulus": "mhc-restriction-s1",
+   "options": [
+    "An H-2<sup>k</sup> molecule and any virus",
+    "An H-2<sup>k</sup> molecule and no virus",
+    "LCMV and an H-2<sup>k</sup> MHC molecule",
+    "LCMV and an MHC molecule of any type"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the first row with each of the others. Each one changes a single thing.",
+    "options": [
+     "H-2<sup>k</sup> targets with another virus are killed at 2%.",
+     "Uninfected H-2<sup>k</sup> targets are killed at 1%.",
+     "Right: taking away either one drops the killing to a few percent.",
+     "H-2<sup>d</sup> targets with LCMV are killed at just 4%."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-3",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone suggests that H-2<sup>d</sup> cells are simply hard to kill, or that LCMV grows poorly in them. Which number answers this best?",
+   "stimulus": "mhc-restriction-s1",
+   "options": [
+    "The 61% in the first row",
+    "The 1% in the third row",
+    "The 4% in the last row",
+    "The 57% in the last row"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mirror image experiment is the control: same targets, other T cells.",
+    "options": [
+     "That is about H-2<sup>k</sup> targets.",
+     "That shows that uninfected H-2<sup>k</sup> cells are left alone.",
+     "That is the result to be explained.",
+     "Right: T cells from H-2<sup>d</sup> mice kill these same infected cells well."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-4",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one well, target cells were loaded with a radioactive label that dead cells release. T cells caused a release of 2,150 counts. Targets alone released 350, and targets broken open with detergent released 3,350. What percentage of the killing is due to the T cells?",
+   "stimulus": "mhc-restriction-s1",
+   "why": {
+    "correct": "Subtract the leak from both: $\\frac{2150 - 350}{3350 - 350} = \\frac{1800}{3000} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificLysis",
+     "args": [
+      2150,
+      350,
+      3350
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2150,
+        3350
+       ]
+      },
+      "why": "Labeled cells leak without T cells. Subtract 350 from the top and from the bottom."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1800,
+        3350
+       ]
+      },
+      "why": "Subtract the leak from the maximum as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-5",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two strains are crossed, and an F<sub>1</sub> mouse (H-2<sup>k</sup>/H-2<sup>d</sup>) is infected with LCMV. Which infected targets will its cytotoxic T cells kill?",
+   "stimulus": "mhc-restriction-s1",
+   "options": [
+    "H-2<sup>k</sup> targets and H-2<sup>d</sup> targets",
+    "Neither, since the F<sub>1</sub> cells differ from both",
+    "H-2<sup>k</sup> targets but not H-2<sup>d</sup> targets",
+    "Targets with both types together, and no others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mouse as a whole uses both. Each of its T cells uses one.",
+    "options": [
+     "Right: MHC genes are codominant, so some of its T cells learn to use each type.",
+     "The F<sub>1</sub> mouse carries the MHC molecules of both parents.",
+     "Neither haplotype is dominant over the other.",
+     "One T cell needs one MHC molecule. Targets from either parent have half of what F<sub>1</sub> cells have."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-6",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which gene must come from the <i>b</i> haplotype for the targets to be killed?",
+   "stimulus": "mhc-restriction-s2",
+   "options": [
+    "I-A",
+    "H-2D",
+    "H-2K and H-2D",
+    "H-2K"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the column that rises and falls with the result.",
+    "options": [
+     "It goes with H-2K here: strain 3 has it and is not killed.",
+     "Right: strains 1 and 2 have the <i>b</i> version and are killed. Strains 3 and 4 do not and are spared.",
+     "Strain 2 has just one of the two from <i>b</i>, and it is killed.",
+     "Strain 3 has the <i>b</i> version of H-2K and is not killed. Strain 2 lacks it and is killed."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-7",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fibroblasts of H-2<sup>k</sup> origin are given a gene for H-2D<sup>b</sup> and are then infected. What should these T cells do?",
+   "stimulus": "mhc-restriction-s2",
+   "options": [
+    "Kill them with or without the virus",
+    "Spare them, since most genes are still of <i>k</i> origin",
+    "Spare them, since fibroblasts are not immune cells",
+    "Kill them, since the needed MHC molecule is there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gene transfer is a direct test of what the strains suggest.",
+    "options": [
+     "The peptide is still needed.",
+     "The other genes do not matter. In strain 2, H-2D<sup>b</sup> alone was enough.",
+     "Nearly any cell with class I can be a target.",
+     "Right: one gene is enough if it codes for the right MHC molecule."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-8",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Even without strain 2, why was I-A an unlikely answer?",
+   "stimulus": "mhc-restriction-s2",
+   "options": [
+    "Cytotoxic T cells usually read class I, and I-A is class II",
+    "I-A lies on another chromosome than the H-2 region",
+    "I-A holds peptides that are too short to be read",
+    "I-A is found on human cells but not on mouse cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Use what you know about the two classes before you map.",
+    "options": [
+     "Right: CD8 goes with class I.",
+     "I-A lies between H-2K and H-2D.",
+     "Class II holds the longer peptides.",
+     "I-A is a mouse gene. The human relatives are HLA-DQ genes."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-9",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For clone 1, how many times higher is the count with H-2<sup>k</sup> cells than the count without protein?",
+   "stimulus": "mhc-restriction-s3",
+   "why": {
+    "correct": "$\\frac{42000}{500} = 84$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      42000,
+      500
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        42000,
+        550
+       ]
+      },
+      "why": "That compares with H-2<sup>d</sup> cells. The count without protein is given in the text, 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-10",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which MHC molecules does clone 2 use?",
+   "stimulus": "mhc-restriction-s3",
+   "options": [
+    "Class II molecules of the H-2<sup>d</sup> type",
+    "Class II molecules of the H-2<sup>k</sup> type",
+    "Class I molecules of the H-2<sup>d</sup> type",
+    "Class II molecules of both types"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The F<sub>1</sub> column alone cannot tell you. The parents can.",
+    "options": [
+     "Right: it responds with H-2<sup>d</sup> cells and with F<sub>1</sub> cells, which carry these too.",
+     "With H-2<sup>k</sup> cells it stays at the background of 480.",
+     "These are CD4 T cells, which read class II.",
+     "Then H-2<sup>k</sup> cells would work as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-11",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clone 3 responds to F<sub>1</sub> cells and to neither parent. What is the best explanation?",
+   "stimulus": "mhc-restriction-s3",
+   "options": [
+    "It needs two parent cells to touch it at the same moment",
+    "It uses a class II molecule with a chain from each parent",
+    "It uses a peptide that just F<sub>1</sub> mice can make from the protein",
+    "It responds to F<sub>1</sub> cells even when the protein is left out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met mixed pairs in HLA genes: two alpha and two beta chains can give four molecules.",
+    "options": [
+     "F<sub>1</sub> cells work one at a time. The point is what one cell can build.",
+     "Right: only F<sub>1</sub> cells make an alpha chain of one type and a beta chain of the other in one cell.",
+     "The protein is given to all the cells, and all have the same cutting enzymes.",
+     "Without protein each clone gave about 500."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-12",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage is expected after 7 backcrosses?",
+   "stimulus": "mhc-restriction-s4",
+   "why": {
+    "correct": "Each backcross halves it: $100 \\times (\\frac{1}{2})^7 = 0.78\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        7
+       ]
+      },
+      "why": "The share is halved each time. It is not divided by the number of generations."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "Count from the F<sub>1</sub>, which is 100%. Backcross 1 is already 50%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-13",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the smallest number of backcrosses that brings the expected share below 0.1%?",
+   "stimulus": "mhc-restriction-s4",
+   "why": {
+    "correct": "$2^9 = 512$ gives 0.195%, and $2^{10} = 1024$ gives 0.098%. So 10 backcrosses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.5,
+        {
+         "fn": "divisionsNeeded",
+         "args": [
+          0.1,
+          100
+         ]
+        }
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "After 9 the share is 0.195%, still above 0.1%."
+     },
+     {
+      "value": 1000,
+      "why": "Each step halves the share, so the number of steps grows slowly: find the power of 2 that exceeds 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-14",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why must the lab choose pups with H-2 from strain A in every generation?",
+   "stimulus": "mhc-restriction-s4",
+   "options": [
+    "Without choosing, H-2 from A would spread to each of the pups",
+    "Without choosing, H-2 from A would be lost like the rest",
+    "Choosing makes the other genes shuffle faster",
+    "Choosing raises the mutation rate in the H-2 region"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The result is a congenic strain. If it differs from B in a test, the cause lies in or near H-2.",
+    "options": [
+     "Each backcross to B gives it to about half of the pups.",
+     "Right: half of the pups lack it each time, and nothing else keeps it in the line.",
+     "The other genes are halved at the same pace in either case.",
+     "Choosing picks among pups. It does not change their DNA."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-15",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cancer drug approved in the USA in 2022, tebentafusp, uses part of a T cell receptor to grip tumor cells. It is meant for people who carry HLA-A*02:01. Why this limit?",
+   "options": [
+    "Its receptor part reads a peptide on that molecule",
+    "Tumors arise in people with HLA-A*02:01 and in few others",
+    "People with other HLA types have no T cells to help",
+    "Its receptor part is destroyed by other HLA molecules"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tests and treatments built on T cell receptors must be matched to HLA type.",
+    "options": [
+     "Right: MHC restriction holds for a receptor in a drug as well.",
+     "The tumor can arise in others. The drug would not find it.",
+     "They have T cells. The drug lacks its target on their tumor cells.",
+     "Other HLA molecules do not harm the drug. They are not recognized."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-16",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts help to explain MHC restriction? Select all that apply.",
+   "options": [
+    "Different MHC molecules hold different peptides",
+    "Each T cell carries receptors for several peptides on purpose",
+    "The receptor touches the MHC molecule as well as the peptide",
+    "T cells of one mouse carry MHC genes unlike those of its liver"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The peptide may fail to bind, or it may bind and look different. Either way the T cell stays silent.",
+    "options": [
+     "A peptide may not fit the groove of another allele at all.",
+     "A T cell carries one kind of receptor, or two when both alpha genes work.",
+     "A different MHC molecule changes the surface that is read.",
+     "All cells of a mouse carry the same MHC genes."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-17",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "No virus is used this time. Which target cells should be killed by LCMV-specific cytotoxic T cells from an H-2<sup>k</sup> mouse? Select all that apply.",
+   "options": [
+    "H-2<sup>k</sup> cells coated with the LCMV peptide that these T cells read",
+    "Red blood cells of an H-2<sup>k</sup> mouse mixed with free LCMV",
+    "H-2<sup>d</sup> cells coated with that same peptide",
+    "H-2<sup>k</sup> cells coated with a peptide of another virus"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A short peptide can stand in for a whole infection. This showed what T cells really see.",
+    "options": [
+     "The two parts are there, so the target looks infected.",
+     "A virus outside the cell is not a peptide on class I, and red blood cells have no nucleus and make no viral proteins.",
+     "The MHC molecule is the wrong one.",
+     "The peptide is the wrong one."
+    ]
+   }
+  },
+  {
+   "id": "imm-mhc-restriction-18",
+   "unit": "mhc-antigen-presentation",
+   "topic": "mhc-restriction",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the kinds of mice.",
+   "why": {
+    "correct": "Three tools that made the discovery possible."
+   },
+   "specific": {
+    "frame": "Mice that are alike at nearly every gene belong to one ___ strain. Mice that differ from it just at H-2 are a ___ strain. Offspring of two such strains are F1 mice, which show the MHC molecules of ___.",
+    "slots": {
+     "a": {
+      "label": "Alike",
+      "options": [
+       "inbred",
+       "wild"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Wild mice differ from one another at many genes."
+      }
+     },
+     "b": {
+      "label": "Differ at one region",
+      "options": [
+       "congenic",
+       "codominant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word describes how two alleles are used in a cell."
+      }
+     },
+     "c": {
+      "label": "F1",
+      "options": [
+       "both parents",
+       "the mother",
+       "neither parent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "MHC genes are codominant.",
+       "2": "F<sub>1</sub> cells make the molecules of both."
+      }
+     }
+    },
+    "model": "Alike at every gene: inbred. Different at H-2: congenic. F1 mice show the MHC molecules of both parents."
+   }
+  }
+ ]
+}

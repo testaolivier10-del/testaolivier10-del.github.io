@@ -1,0 +1,58 @@
+<p>In the early 1970s it was known that mice infected with the virus LCMV make killer T cells, and that those cells destroy infected cells in a dish. Rolf Zinkernagel and Peter Doherty tested T cells from mice of several strains. They noticed something odd. The T cells killed infected cells only if the cells shared MHC genes with the mouse that the T cells came from. Their 1974 papers led to the Nobel Prize of 1996.</p>
+
+<h2>The tool: mice with known MHC</h2>
+<p>The experiment needs animals whose MHC is known and uniform. An <b>inbred strain</b> is made by mating brothers with sisters for at least 20 generations. After that, all members carry the same alleles, and the two copies of each gene are the same.</p>
+<p>The MHC of the mouse is called <b>H-2</b>. An inbred strain has one H-2 haplotype, written as a small letter.</p>
+<table class="compare">
+<thead><tr><th>Strain</th><th>Haplotype</th><th>Its class I and class II molecules</th></tr></thead>
+<tbody>
+<tr><th>C57BL/6</th><td>H-2<sup>b</sup></td><td>K<sup>b</sup>, D<sup>b</sup>, and I-A<sup>b</sup></td></tr>
+<tr><th>BALB/c</th><td>H-2<sup>d</sup></td><td>K<sup>d</sup>, D<sup>d</sup>, L<sup>d</sup>, and I-A<sup>d</sup>, I-E<sup>d</sup></td></tr>
+<tr><th>CBA and C3H</th><td>H-2<sup>k</sup></td><td>K<sup>k</sup>, D<sup>k</sup>, and I-A<sup>k</sup>, I-E<sup>k</sup></td></tr>
+</tbody>
+</table>
+<p>So K, D and L are class I, like HLA-A, HLA-B and HLA-C. I-A and I-E are class II. Do not read the I in I-A as "class I".</p>
+
+<h2>The finding</h2>
+<p>Take cytotoxic T cells from an infected H-2<sup>k</sup> mouse. They kill H-2<sup>k</sup> cells infected with the same virus. They ignore uninfected H-2<sup>k</sup> cells, and H-2<sup>k</sup> cells with another virus. They also ignore H-2<sup>d</sup> cells with the right virus. T cells from an H-2<sup>d</sup> mouse show the mirror image.</p>
+<figure id="fig-keys" data-fig="mhc-restriction-two-keys"><figcaption>The receptor fits one surface, made of a peptide and an MHC molecule.</figcaption></figure>
+<p>This is <b>MHC restriction</b>. A T cell sees its peptide only on a certain MHC molecule. Two reasons are now clear from structures:</p>
+<ul>
+<li>The receptor touches the MHC molecule as well as the peptide.</li>
+<li>Another MHC molecule may not hold that peptide at all, because its pockets differ.</li>
+</ul>
+<p>At the time nobody knew that MHC molecules carry peptides. The result was the first strong hint of what they are for.</p>
+
+<h2>Mapping the molecule</h2>
+<p>H-2 holds several genes. Which one matters to a given T cell? Two kinds of mice help. A <b>congenic</b> strain matches an inbred strain except at one region. Recombinant strains have a crossover inside H-2, so that K comes from one haplotype and D from another.</p>
+<div class="worked">
+<p><b>Worked problem: read the pattern.</b> T cells from an infected H-2<sup>d</sup> mouse are tested on infected targets. Target P (K<sup>d</sup>, I-A<sup>d</sup>, D<sup>b</sup>) is killed. Target Q (K<sup>b</sup>, I-A<sup>d</sup>, D<sup>d</sup>) is not. Target R (K<sup>d</sup>, I-A<sup>b</sup>, D<sup>b</sup>) is killed.</p>
+<p><b>1. List what the killed targets share.</b> P and R share K<sup>d</sup> and D<sup>b</sup>. D<sup>b</sup> is not from the mouse of the T cells, so look at K<sup>d</sup>.</p>
+<p><b>2. Check the target that was spared.</b> Q lacks K<sup>d</sup>. It has I-A<sup>d</sup> and D<sup>d</sup>, and they were not enough.</p>
+<p><b>3. Answer.</b> The T cells are restricted by K<sup>d</sup>. That fits, since cytotoxic T cells usually read class I.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: correct for the leak.</b> Killing is often measured by loading targets with a label that dead cells release. Targets alone release 420 counts, targets with T cells 1,740, and targets broken open 3,720. What is the specific killing?</p>
+<p><b>1. Take off the leak at the top:</b> 1,740 − 420 = 1,320.</p>
+<p><b>2. Take it off at the bottom:</b> 3,720 − 420 = 3,300.</p>
+<p><b>3. Divide:</b> 1,320 / 3,300 = 40%.</p>
+</div>
+
+<h2>F<sub>1</sub> mice: both, but one at a time</h2>
+<p>Cross an H-2<sup>k</sup> mouse with an H-2<sup>d</sup> mouse. The pups show both sets of MHC molecules on each cell. After an infection the <i>mouse</i> can kill targets of both types. But a single <i>clone</i> from it uses one type. Restriction belongs to the T cell, not to the animal.</p>
+<p>Class II has a twist. An F<sub>1</sub> cell can pair the alpha chain of one parent with the beta chain of the other. A clone that uses such a mixed molecule responds to F<sub>1</sub> cells and to neither parent.</p>
+
+<h2>Why it matters for people</h2>
+<ul>
+<li>A peptide that wakes T cells in one person may do nothing in another with different HLA alleles.</li>
+<li>Treatments that use T cell receptors work only in people with the right HLA type.</li>
+<li>Where a T cell learns which MHC is its own is the subject of Chapter 8: it happens in the thymus.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Confusing restriction with specificity.</b> Specificity names the peptide. Restriction names the MHC molecule.</li>
+<li><b>Blaming the virus.</b> The spared cells were infected. T cells of their own strain prove it.</li>
+<li><b>Mixing up inbred and congenic.</b> Inbred mice are alike. Congenic strains differ from a partner strain at one region.</li>
+<li><b>Reading I-A as class I.</b> It is class II.</li>
+</ul>

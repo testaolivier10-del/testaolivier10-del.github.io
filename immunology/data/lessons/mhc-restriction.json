@@ -1,0 +1,72 @@
+{
+ "topic": "mhc-restriction",
+ "hook": "In 1974, in Canberra, Rolf Zinkernagel and Peter Doherty mixed killer T cells from infected mice with infected cells in a dish. The T cells did their job, but only when the infected cells came from the right kind of mouse. The virus was the same. What was missing?",
+ "prereq": [
+  {
+   "q": "A mouse has two different alleles of a class I gene. What do its cells show?",
+   "options": [
+    "Both products",
+    "The dominant product",
+    "One product in each cell"
+   ],
+   "correct": 0,
+   "why": "MHC genes are codominant.",
+   "review": "hla-genetics"
+  },
+  {
+   "q": "Which part of an MHC molecule differs most between alleles?",
+   "options": [
+    "The groove",
+    "The tail inside the cell",
+    "Beta-2 microglobulin"
+   ],
+   "correct": 0,
+   "why": "So different alleles hold different peptides.",
+   "review": "hla-genetics"
+  }
+ ],
+ "figure": {
+  "figure": "mhc-restriction-two-keys",
+  "caption": "The receptor must fit the peptide and the MHC molecule."
+ },
+ "chain": [
+  {
+   "cause": "Each inbred strain has its own MHC molecules",
+   "effect": "targets from two strains differ in a known way"
+  },
+  {
+   "cause": "T cells of an infected mouse learn to see viral peptides on that mouse's own MHC",
+   "effect": "they kill infected cells of the same MHC type"
+  },
+  {
+   "cause": "The same virus in cells of another MHC type gives another surface",
+   "effect": "the T cells pass by"
+  },
+  {
+   "cause": "F1 mice show the MHC of both parents",
+   "effect": "they have T cells for each type"
+  }
+ ],
+ "ideas": [
+  "One T cell reads one peptide on one MHC molecule. That is MHC restriction.",
+  "H-2 is the MHC of mice: K, D and L are class I, I-A and I-E are class II.",
+  "Inbred: alike everywhere. Congenic: alike except at one region.",
+  "To map the molecule, find the gene whose origin goes with the result.",
+  "CD8 T cells are restricted by class I, CD4 T cells by class II."
+ ],
+ "misconception": {
+  "wrong": "T cells ignore cells of another strain because the virus cannot infect them.",
+  "right": "The cells are infected, and T cells of their own strain kill them. The first T cells fail because the MHC molecule is different."
+ },
+ "check": [
+  "imm-mhc-restriction-1",
+  "imm-mhc-restriction-2",
+  "imm-mhc-restriction-3",
+  "imm-mhc-restriction-5",
+  "imm-mhc-restriction-6",
+  "imm-mhc-restriction-7",
+  "imm-mhc-restriction-10",
+  "imm-mhc-restriction-18"
+ ],
+ "summary": "A T cell recognizes a peptide together with one particular MHC molecule. Zinkernagel and Doherty found this by mixing T cells and infected targets from inbred mice with different H-2 haplotypes. Congenic and recombinant strains show which MHC gene matters. The rule explains why T cell tests and treatments must match a person's HLA type."
+}
