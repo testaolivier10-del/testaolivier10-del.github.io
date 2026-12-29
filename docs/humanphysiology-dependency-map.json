@@ -4719,6 +4719,110 @@
    ]
   },
   {
+   "id": "central-nervous-system",
+   "term": "central nervous system",
+   "aliases": [
+    "CNS",
+    "peripheral nervous system",
+    "gray matter",
+    "white matter"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "axon"
+   ]
+  },
+  {
+   "id": "cerebral-cortex",
+   "term": "cerebral cortex",
+   "aliases": [
+    "frontal lobe",
+    "parietal lobe",
+    "temporal lobe",
+    "occipital lobe",
+    "Broca area",
+    "Wernicke area"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "central-nervous-system"
+   ]
+  },
+  {
+   "id": "thalamus",
+   "term": "thalamus",
+   "aliases": [
+    "thalamic"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "cerebral-cortex"
+   ]
+  },
+  {
+   "id": "brainstem",
+   "term": "brainstem",
+   "aliases": [
+    "brain stem",
+    "medulla oblongata"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "central-nervous-system"
+   ]
+  },
+  {
+   "id": "cerebellum",
+   "term": "cerebellum",
+   "aliases": [
+    "cerebellar",
+    "basal ganglia"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "central-nervous-system"
+   ]
+  },
+  {
+   "id": "spinal-roots",
+   "term": "dorsal and ventral roots",
+   "aliases": [
+    "dorsal root",
+    "ventral root",
+    "dorsal root ganglion",
+    "dorsal horn",
+    "ventral horn"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "afferent-efferent"
+   ]
+  },
+  {
+   "id": "cerebrospinal-fluid",
+   "term": "cerebrospinal fluid",
+   "aliases": [
+    "CSF",
+    "choroid plexus"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "central-nervous-system"
+   ]
+  },
+  {
+   "id": "blood-brain-barrier",
+   "term": "blood-brain barrier",
+   "aliases": [
+    "BBB"
+   ],
+   "taughtIn": "brain-organization",
+   "dependsOn": [
+    "tight-junction",
+    "glial-cell"
+   ]
+  },
+  {
    "id": "sensory-transduction",
    "term": "sensory transduction",
    "aliases": [],
@@ -5056,6 +5160,74 @@
    "taughtIn": "hearing",
    "dependsOn": [
     "hair-cell"
+   ]
+  },
+  {
+   "id": "vestibular-system",
+   "term": "vestibular system",
+   "aliases": [
+    "vestibular",
+    "vestibular nerve"
+   ],
+   "taughtIn": "balance-vestibular",
+   "dependsOn": [
+    "hair-cell"
+   ]
+  },
+  {
+   "id": "semicircular-canal",
+   "term": "semicircular canal",
+   "aliases": [
+    "semicircular canals",
+    "cupula"
+   ],
+   "taughtIn": "balance-vestibular",
+   "dependsOn": [
+    "vestibular-system",
+    "endolymph"
+   ]
+  },
+  {
+   "id": "otolith-organ",
+   "term": "otolith organ",
+   "aliases": [
+    "otolith organs",
+    "otolith",
+    "utricle",
+    "saccule"
+   ],
+   "taughtIn": "balance-vestibular",
+   "dependsOn": [
+    "vestibular-system"
+   ]
+  },
+  {
+   "id": "vestibulo-ocular-reflex",
+   "term": "vestibulo-ocular reflex",
+   "aliases": [
+    "VOR"
+   ],
+   "taughtIn": "balance-vestibular",
+   "dependsOn": [
+    "semicircular-canal"
+   ]
+  },
+  {
+   "id": "nystagmus",
+   "term": "nystagmus",
+   "aliases": [],
+   "taughtIn": "balance-vestibular",
+   "dependsOn": [
+    "vestibulo-ocular-reflex"
+   ]
+  },
+  {
+   "id": "vertigo",
+   "term": "vertigo",
+   "aliases": [],
+   "taughtIn": "balance-vestibular",
+   "dependsOn": [
+    "vestibular-system"
    ]
   },
   {
@@ -5863,6 +6035,82 @@
    "taughtIn": "capillary-exchange-starling",
    "dependsOn": [
     "starling-forces"
+   ]
+  },
+  {
+   "id": "conducting-zone",
+   "term": "conducting zone",
+   "aliases": [],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": []
+  },
+  {
+   "id": "respiratory-zone",
+   "term": "respiratory zone",
+   "aliases": [],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": [
+    "conducting-zone",
+    "alveolus"
+   ]
+  },
+  {
+   "id": "alveolus",
+   "term": "alveolus",
+   "aliases": [
+    "alveoli"
+   ],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": []
+  },
+  {
+   "id": "boyles-law",
+   "term": "Boyle's law",
+   "aliases": [
+    "Boyle’s law"
+   ],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": []
+  },
+  {
+   "id": "alveolar-pressure",
+   "term": "alveolar pressure",
+   "aliases": [
+    "intrapulmonary pressure"
+   ],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": [
+    "alveolus",
+    "boyles-law"
+   ]
+  },
+  {
+   "id": "pleural-pressure",
+   "term": "pleural pressure",
+   "aliases": [
+    "intrapleural pressure"
+   ],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": []
+  },
+  {
+   "id": "transpulmonary-pressure",
+   "term": "transpulmonary pressure",
+   "aliases": [],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": [
+    "alveolar-pressure",
+    "pleural-pressure"
+   ]
+  },
+  {
+   "id": "pneumothorax",
+   "term": "pneumothorax",
+   "aliases": [],
+   "taughtIn": "ventilation-pressures",
+   "dependsOn": [
+    "pleural-pressure",
+    "transpulmonary-pressure"
    ]
   }
  ],

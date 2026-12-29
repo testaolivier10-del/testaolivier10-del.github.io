@@ -1,0 +1,754 @@
+{
+ "stimuli": {
+  "capillary-exchange-starling-s1": {
+   "kind": "quantitative",
+   "title": "The two ends of a capillary",
+   "text": "Pressures measured at the two ends of a capillary in resting muscle. The wall does not let proteins through (reflection coefficient 1).",
+   "invented": true,
+   "table": {
+    "caption": "Four pressures at two places (invented data for practice)",
+    "cols": [
+     "Pressure (mmHg)",
+     "Arterial end",
+     "Venous end"
+    ],
+    "rows": [
+     [
+      "Blood pressure in the capillary",
+      "33",
+      "15"
+     ],
+     [
+      "Pressure of the fluid outside",
+      "−2",
+      "−2"
+     ],
+     [
+      "Protein pull of plasma",
+      "26",
+      "26"
+     ],
+     [
+      "Protein pull of the fluid outside",
+      "4",
+      "4"
+     ]
+    ]
+   }
+  },
+  "capillary-exchange-starling-s2": {
+   "kind": "quantitative",
+   "title": "What changed in the leg?",
+   "text": "The usual values are averages over the whole capillary. Each invented person differs from them only where a number is given. Pressures are in mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "Average forces across the capillary wall (invented data for practice)",
+    "cols": [
+     "Person",
+     "Blood pressure in the capillary",
+     "Pressure outside",
+     "Protein pull, plasma",
+     "Protein pull, outside",
+     "Reflection coefficient"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "17",
+      "−2",
+      "26",
+      "8",
+      "1.0"
+     ],
+     [
+      "Few plasma proteins",
+      "17",
+      "−2",
+      "17",
+      "8",
+      "1.0"
+     ],
+     [
+      "Blood loss",
+      "11",
+      "−2",
+      "26",
+      "8",
+      "1.0"
+     ],
+     [
+      "Burned skin",
+      "17",
+      "−2",
+      "26",
+      "18",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "capillary-exchange-starling-s3": {
+   "kind": "quantitative",
+   "title": "Two ways for glucose to leave",
+   "text": "A calf muscle receives 0.25 L of plasma each minute. Arterial plasma holds 5.0 mmol of glucose per L and venous plasma 4.6. Net loss of fluid from its capillaries is 0.4 mL/min.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose and fluid in one muscle (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Plasma flow (L/min)",
+      "0.25"
+     ],
+     [
+      "Glucose, arterial (mmol/L)",
+      "5.0"
+     ],
+     [
+      "Glucose, venous (mmol/L)",
+      "4.6"
+     ],
+     [
+      "Net fluid leaving the capillaries (L/min)",
+      "0.0004"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-capillary-exchange-starling-1",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which force holds water inside a capillary?",
+   "options": [
+    "The osmotic pull of the plasma proteins",
+    "The osmotic pull of the dissolved sodium",
+    "The blood pressure within the capillary",
+    "The proteins in the fluid outside of it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Only solutes that stay on one side can hold water there. In most capillaries those are the proteins.",
+    "options": [
+     "Right: they stay in the blood, and water follows them.",
+     "Sodium passes the wall of most capillaries easily, so it pulls equally on both sides.",
+     "Blood pressure pushes water out.",
+     "They pull water out of the capillary."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-2",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net filtration pressure at the arterial end, in mmHg?",
+   "stimulus": "capillary-exchange-starling-s1",
+   "why": {
+    "correct": "(33 − (−2)) − (26 − 4) = 35 − 22 = +13 mmHg. Positive means out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "starling",
+     "args": [
+      1,
+      33,
+      -2,
+      1,
+      26,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The pressure outside is negative. Subtracting −2 adds 2."
+     },
+     {
+      "value": 5,
+      "why": "The proteins outside pull water out, so their 4 mmHg is subtracted from the pull of plasma."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-3",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net filtration pressure at the venous end, in mmHg? Give the sign.",
+   "stimulus": "capillary-exchange-starling-s1",
+   "why": {
+    "correct": "(15 + 2) − (26 − 4) = 17 − 22 = −5 mmHg. Negative means that fluid is drawn in."
+   },
+   "numeric": {
+    "from": {
+     "fn": "starling",
+     "args": [
+      1,
+      15,
+      -2,
+      1,
+      26,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "The size is right. The sign tells the direction: pull is larger than push here."
+     },
+     {
+      "value": -9,
+      "why": "The pressure outside is −2, so 15 − (−2) = 17."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-4",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The arterioles in front of this capillary open up. How do the forces change?",
+   "stimulus": "capillary-exchange-starling-s1",
+   "options": [
+    "The blood pressure in it falls, so less fluid leaves",
+    "The protein pull of plasma falls, so more fluid leaves",
+    "The blood pressure in it rises, so more fluid leaves",
+    "The protein pull outside rises, so less fluid leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Arterioles are the tap in front of the capillary. Open the tap and the pressure behind it goes up.",
+    "options": [
+     "Less pressure is lost in wide arterioles, so more of it arrives.",
+     "Wider arterioles do not dilute the plasma.",
+     "Right: this is why a working muscle swells a little.",
+     "A higher pull outside would draw more fluid out."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-5",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The blood pressure at the arterial end rises by 10 mmHg in one case. In another, the pressure in the vein just after the capillary rises by 10 mmHg. Which raises the average capillary pressure more, if the arterioles do not respond?",
+   "stimulus": "capillary-exchange-starling-s1",
+   "options": [
+    "The rise at the arterial end of the body, in the large arteries",
+    "The rise in the vein, as little resistance lies between",
+    "Neither, as the capillary sets its own pressure by its width",
+    "Both raise it equally, as ten is ten on either side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Capillaries sit just next to the veins and are shielded from the arteries. High venous pressure is the more common cause of swelling.",
+    "options": [
+     "Most of a rise there is lost in the arterioles.",
+     "Right: a venous pressure is passed back almost in full.",
+     "A capillary has no muscle of its own.",
+     "The resistance before the capillary is several times the one after it."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-6",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net filtration pressure in the person with few plasma proteins, in mmHg?",
+   "stimulus": "capillary-exchange-starling-s2",
+   "why": {
+    "correct": "(17 + 2) − (17 − 8) = 19 − 9 = 10 mmHg. The usual value here is 19 − 18 = 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "starling",
+     "args": [
+      1,
+      17,
+      -2,
+      1,
+      17,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the usual value. Use 17 for the protein pull of plasma."
+     },
+     {
+      "value": 6,
+      "why": "The pressure outside is −2, and subtracting it adds 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-7",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the net filtration pressure in the burned skin. Then give the number, in mmHg.",
+   "stimulus": "capillary-exchange-starling-s2",
+   "why": {
+    "correct": "The reflection coefficient of 0.5 halves the effect of the protein difference, because proteins leak: 19 − 0.5 × 8 = 15 mmHg."
+   },
+   "setup": {
+    "answer": "(17 - (-2)) - 0.5*(26 - 18)",
+    "mistakes": [
+     {
+      "expr": "(17 - (-2)) - (26 - 18)",
+      "why": "Multiply the protein difference by the reflection coefficient, 0.5."
+     },
+     {
+      "expr": "0.5*((17 - (-2)) - (26 - 18))",
+      "why": "The coefficient goes with the protein part alone. The push of blood pressure is not reduced."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "starling",
+      "args": [
+       1,
+       17,
+       -2,
+       0.5,
+       26,
+       18
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 0.3
+    },
+    "units": [
+     "mmHg"
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-8",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the person who lost blood the arterioles have narrowed. What follows from the numbers?",
+   "stimulus": "capillary-exchange-starling-s2",
+   "options": [
+    "The net pressure is higher, so the tissue swells",
+    "The net pressure is unchanged, so nothing moves",
+    "The net pressure is lower, but fluid still goes out",
+    "The net pressure is negative, so fluid enters the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After a bleed the body borrows fluid from the tissues. It works within minutes. It does not last: the proteins in plasma are diluted and the balance shifts back.",
+    "options": [
+     "It is 13 − 18 = −5, which is lower than usual.",
+     "The capillary pressure fell by 6 mmHg, and nothing made up for it.",
+     "A negative value means that the direction has turned.",
+     "Right: −5 mmHg draws tissue fluid in and refills part of the plasma."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-9",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the whole body of the person who lost blood, take a filtration coefficient of 6 mL/min per mmHg. At a steady −5 mmHg, how much fluid enters the blood in 20 minutes, in mL?",
+   "stimulus": "capillary-exchange-starling-s2",
+   "why": {
+    "correct": "6 × 5 = 30 mL/min, and 30 × 20 = 600 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        5
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the amount for one minute."
+     },
+     {
+      "value": 120,
+      "why": "Multiply by the pressure as well: 6 × 5 × 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-10",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much glucose does the muscle take up, in mmol/min?",
+   "stimulus": "capillary-exchange-starling-s3",
+   "why": {
+    "correct": "Mass balance: 0.25 × (5.0 − 4.6) = 0.10 mmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        4.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/min",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "That is all the glucose that arrives. Subtract what leaves again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-11",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of this uptake could be carried by the fluid that leaves the capillaries?",
+   "stimulus": "capillary-exchange-starling-s3",
+   "why": {
+    "correct": "The fluid carries 0.0004 × 5.0 = 0.002 mmol/min. That is 0.002/0.10 = 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.0004,
+        5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.0004,
+        0.25
+       ]
+      },
+      "why": "That compares fluid with plasma flow. Compare glucose with glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-12",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this say about how capillaries feed tissue?",
+   "stimulus": "capillary-exchange-starling-s3",
+   "options": [
+    "Fluid leaving the capillary carries most of the nutrients along",
+    "Diffusion moves the nutrients, and fluid flow sets the volumes",
+    "Active pumps in the capillary wall move most of the glucose",
+    "Nutrients leave at the arterial end and come back at the venous end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two different jobs share one wall. Do not use Starling forces to explain how oxygen or glucose reach a cell.",
+    "options": [
+     "It carries about 2% here.",
+     "Right: solutes cross down their gradients, while bulk flow shifts water between plasma and tissue.",
+     "Glucose slips through the gaps between the cells of most capillaries, without a pump.",
+     "Glucose is used up by the muscle, so its net movement is outward."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-13",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of tissue and capillary fit together? Select all that apply.",
+   "options": [
+    "Brain: wide gaps that let proteins through",
+    "Liver: large gaps that let proteins through",
+    "Lining of the small intestine: windows for water and small solutes",
+    "Skeletal muscle: large gaps that let blood cells through"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The wall fits the job: tight where the tissue needs protection, open where much has to cross.",
+    "options": [
+     "Not right: brain capillaries are the tightest of all.",
+     "Right: the liver makes most plasma proteins and has to release them into the blood.",
+     "Right: absorbed material has to enter the blood quickly.",
+     "Not right: muscle has continuous capillaries with narrow gaps."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-14",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do oxygen and sodium ions cross the wall of a muscle capillary?",
+   "options": [
+    "Oxygen through the cells, sodium through the gaps between them",
+    "Oxygen through the gaps between the cells, sodium through the cells",
+    "Both through the gaps alone, as membranes hold them back",
+    "Both inside small vesicles that move across the cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From \"Diffusion\": small substances that dissolve in lipid use the whole surface. Those that do not are limited to the gaps, less than 1% of the area.",
+    "options": [
+     "Right: oxygen dissolves in membranes, and ions need a path of water.",
+     "An ion does not pass a membrane without a channel or a carrier.",
+     "Oxygen passes membranes easily, so the whole wall is open to it.",
+     "Vesicles carry some large molecules. They are far too slow for oxygen."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-15",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change on its own would make more fluid leave the capillaries? Select all that apply.",
+   "options": [
+    "A higher protein level in plasma",
+    "A higher pressure of the fluid outside",
+    "A lower pressure in the veins",
+    "A higher filtration coefficient during inflammation"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Fluid flow = coefficient × net pressure. Check both factors.",
+    "options": [
+     "Not right: it holds more water in the blood.",
+     "Not right: it pushes back against the wall.",
+     "Not right: capillary pressure falls with it.",
+     "Right: a leakier wall lets more through at the same net pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-16",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Plasma runs through a tissue at 700 mL/min. Along the capillaries 0.4% of it is lost to the tissue, net. How much is that in a day, in liters?",
+   "why": {
+    "correct": "700 × 0.004 = 2.8 mL/min. In 1440 minutes this makes 4032 mL, about 4.0 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          700,
+          0.004
+         ]
+        },
+        1440
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            700,
+            0.04
+           ]
+          },
+          1440
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "0.4% is 0.004, not 0.04."
+     },
+     {
+      "value": 2.8,
+      "why": "That is mL in one minute. Multiply by 1440 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-capillary-exchange-starling-17",
+   "unit": "blood-vessels",
+   "topic": "capillary-exchange-starling",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path along one capillary in the classic picture.",
+   "why": {
+    "correct": "The push shrinks and the pull does not, so the net force is largest at the start."
+   },
+   "specific": {
+    "frame": "Along the capillary, blood pressure ___ while the protein pull ___. So fluid tends to leave near the ___ end.",
+    "slots": {
+     "a": {
+      "label": "Blood pressure",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pressure is used up as blood flows along the vessel."
+      }
+     },
+     "b": {
+      "label": "Protein pull",
+      "options": [
+       "stays about the same",
+       "falls to zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The proteins stay in the blood, so the pull stays."
+      }
+     },
+     "c": {
+      "label": "End",
+      "options": [
+       "arterial",
+       "venous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The push is weakest there."
+      }
+     }
+    },
+    "model": "Along the capillary, blood pressure falls while the protein pull stays about the same. So fluid tends to leave near the arterial end."
+   }
+  }
+ ]
+}
