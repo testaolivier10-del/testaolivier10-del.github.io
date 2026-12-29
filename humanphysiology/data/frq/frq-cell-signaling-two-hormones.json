@@ -2,7 +2,7 @@
  "id": "frq-cell-signaling-two-hormones",
  "type": "problem",
  "points": 9,
- "title": "Two hormones, one liver cell",
+ "title": "Two hormones, one sheet of kidney cells",
  "units": [
   "cell-signaling"
  ],
@@ -18,31 +18,34 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Glucose release from liver cells",
+  "title": "Sodium transport by kidney cells",
   "invented": true,
-  "text": "Liver cells in a dish release glucose when they are given either of two invented hormones, Ulvin or Varone. Release is compared with untreated cells, which are set at 1.0. The test is repeated with Dactil, a drug that stops the making of RNA. Cyclic AMP is measured at 5 minutes.",
+  "text": "A sheet of kidney cells moves Na<sup>+</sup> from one side to the other. Two invented hormones, Ulvin and Varone, raise this transport. The test is repeated with Dactil, a drug that stops the making of RNA. The number of sodium-potassium pumps in each cell is counted at 6 hours. All values are relative to untreated cells, which are set at 1.0.",
   "table": {
-   "caption": "Glucose release and cAMP, relative to untreated cells (invented data for practice)",
+   "caption": "Transport, cAMP and pumps, relative to untreated cells (invented data for practice)",
    "cols": [
     "Hormone",
     "cAMP at 5 min",
-    "Release at 5 min",
-    "Release at 6 h",
-    "Release at 6 h with Dactil"
+    "Transport at 5 min",
+    "Transport at 6 h",
+    "Pumps per cell at 6 h",
+    "Transport at 6 h with Dactil"
    ],
    "rows": [
     [
      "Ulvin",
-     "18",
-     "4.0",
-     "4.2",
-     "4.1"
+     "12",
+     "2.6",
+     "2.7",
+     "1.0",
+     "2.6"
     ],
     [
      "Varone",
      "1.0",
      "1.0",
-     "3.1",
+     "2.2",
+     "2.3",
      "1.0"
     ]
    ]
@@ -61,18 +64,18 @@
      ]
     },
     {
-     "point": "cAMP rises 18-fold within 5 minutes, which is what G<sub>s</sub> does by turning on adenylyl cyclase.",
+     "point": "cAMP rises 12-fold within 5 minutes, which is what G<sub>s</sub> does by turning on adenylyl cyclase.",
      "accept": [
       "fast rise in cAMP"
      ]
     }
    ],
-   "sample": "Ulvin acts through G<sub>s</sub>. It raises cAMP 18-fold within 5 minutes, and G<sub>s</sub> raises cAMP by turning on adenylyl cyclase."
+   "sample": "Ulvin acts through G<sub>s</sub>. It raises cAMP 12-fold within 5 minutes, and G<sub>s</sub> raises cAMP by turning on adenylyl cyclase."
   },
   {
    "label": "b",
    "points": 3,
-   "prompt": "Trace the steps from the binding of Ulvin to the release of glucose.",
+   "prompt": "Trace the steps from the binding of Ulvin to the faster transport of Na<sup>+</sup>.",
    "rubric": [
     {
      "point": "The receptor makes G<sub>s</sub> swap GDP for GTP, and G<sub>s</sub> turns on adenylyl cyclase.",
@@ -87,13 +90,13 @@
      ]
     },
     {
-     "point": "Protein kinase A adds phosphate to enzymes that are already in the cell, and these raise glucose release.",
+     "point": "Protein kinase A adds phosphate to transport proteins that are already in the cell, such as Na<sup>+</sup> channels, and more Na<sup>+</sup> crosses.",
      "accept": [
-      "phosphorylation of existing enzymes"
+      "phosphorylation of existing proteins"
      ]
     }
    ],
-   "sample": "Ulvin binds its receptor, which makes G<sub>s</sub> swap GDP for GTP. G<sub>s</sub> turns on adenylyl cyclase, which makes cAMP from ATP. cAMP turns on protein kinase A. The kinase adds phosphate to enzymes that are already in the cell, and they release glucose from stores."
+   "sample": "Ulvin binds its receptor, which makes G<sub>s</sub> swap GDP for GTP. G<sub>s</sub> turns on adenylyl cyclase, which makes cAMP from ATP. cAMP turns on protein kinase A. The kinase adds phosphate to proteins that are already in the cell, such as Na<sup>+</sup> channels, and more Na<sup>+</sup> crosses. The number of pumps does not change."
   },
   {
    "label": "c",
@@ -107,18 +110,18 @@
      ]
     },
     {
-     "point": "There is no effect at 5 minutes but one at 6 hours, and stopping RNA synthesis removes it.",
+     "point": "There is no effect at 5 minutes but one at 6 hours, and stopping RNA synthesis removes it. (The larger number of pumps also counts as evidence.)",
      "accept": [
       "slow, and needs new RNA"
      ]
     }
    ],
-   "sample": "Varone most likely binds a receptor inside the cell that acts on genes. Its effect is absent at 5 minutes and present at 6 hours, and it is gone when RNA synthesis is stopped, so it depends on newly read genes. cAMP does not change either."
+   "sample": "Varone most likely binds a receptor inside the cell that acts on genes. Its effect is absent at 5 minutes and present at 6 hours, and it is gone when RNA synthesis is stopped, so it depends on newly read genes. The cells have made more than twice as many pumps. cAMP does not change."
   },
   {
    "label": "d",
    "points": 2,
-   "prompt": "A drug that blocks phosphodiesterase is added together with a low dose of each hormone. For which hormone does it raise glucose release at 5 minutes? Explain.",
+   "prompt": "A drug that blocks phosphodiesterase is added together with a low dose of each hormone. For which hormone does it raise Na<sup>+</sup> transport at 5 minutes? Explain.",
    "rubric": [
     {
      "point": "For Ulvin.",

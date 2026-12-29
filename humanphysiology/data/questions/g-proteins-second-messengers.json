@@ -6,7 +6,7 @@
    "text": "A strip of airway muscle is given an invented inhaler drug, Salvane, the neurotransmitter acetylcholine, or an invented drug, Theolin, that blocks phosphodiesterase. Two messengers and the tension are measured.",
    "invented": true,
    "table": {
-    "caption": "Messengers and tension, in percent of each scale (invented data for practice)",
+    "caption": "Messengers in units, tension in percent of the most that the strip can make (invented data for practice)",
     "cols": [
      "Added",
      "cAMP",
@@ -86,7 +86,7 @@
   "g-proteins-second-messengers-s3": {
    "kind": "quantitative",
    "title": "Calcium in numbers",
-   "text": "In a gland cell the free Ca<sup>2+</sup> in the cytosol is 100 nM at rest. A signal through G<sub>q</sub> raises it to 1000 nM. The fluid outside has 1.2 mM of free Ca<sup>2+</sup>. Proteins in the cytosol bind most Ca<sup>2+</sup> that enters: for each ion that stays free, 99 are bound.",
+   "text": "In a gland cell the free Ca<sup>2+</sup> in the cytosol is 100 nM at rest. A signal through G<sub>q</sub> raises it to 1000 nM. The fluid outside has 1.2 mM of free Ca<sup>2+</sup>. Proteins in the cytosol bind most Ca<sup>2+</sup> that enters: for each ion that stays free, 49 are bound.",
    "invented": true,
    "table": {
     "caption": "Calcium in numbers (invented data for practice)",
@@ -398,7 +398,7 @@
    "q": "How much Ca<sup>2+</sup> has to enter the cytosol in all to raise the free level from 100 to 1000 nM? Answer in μM.",
    "stimulus": "g-proteins-second-messengers-s3",
    "why": {
-    "correct": "Free Ca<sup>2+</sup> rises by 900 nM. Only 1 in 100 stays free, so 900 × 100 = 90,000 nM = 90 μM must enter."
+    "correct": "Free Ca<sup>2+</sup> rises by 900 nM. Only 1 in 50 stays free, so 900 × 50 = 45,000 nM = 45 μM must enter."
    },
    "numeric": {
     "from": {
@@ -414,7 +414,7 @@
           100
          ]
         },
-        100
+        50
        ]
       },
       1000
@@ -423,14 +423,14 @@
     "prob": false,
     "unit": "μM",
     "askUnit": false,
-    "tol": 1,
+    "tol": 0.5,
     "mistakes": [
      {
       "value": 0.9,
-      "why": "That is the free part. For each free ion, 99 more are bound."
+      "why": "That is the free part. For each free ion, 49 more are bound."
      },
      {
-      "value": 100,
+      "value": 50,
       "why": "Count only the rise, from 100 to 1000 nM."
      }
     ]
@@ -530,16 +530,16 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "One active receptor turns on 12 G proteins, and each keeps one adenylyl cyclase on. Each enzyme makes 500 cAMP. Four cAMP set free 2 active kinase units, and each unit adds phosphate to 40 proteins. How many proteins are changed for one bound hormone?",
+   "q": "One active receptor turns on 12 G proteins, and each keeps one adenylyl cyclase on. Each enzyme makes 250 cAMP. Four cAMP set free 2 active kinase units, and each unit adds phosphate to 40 proteins. How many proteins are changed for one bound hormone?",
    "why": {
-    "correct": "12 × 500 = 6000 cAMP. 6000 × 2/4 = 3000 kinase units. 3000 × 40 = 120,000 proteins."
+    "correct": "12 × 250 = 3000 cAMP. 3000 × 2/4 = 1500 kinase units. 1500 × 40 = 60,000 proteins."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       12,
-      500,
+      250,
       "2/4",
       40
      ]
@@ -547,14 +547,14 @@
     "prob": false,
     "unit": "proteins",
     "askUnit": false,
-    "tol": 1000,
+    "tol": 500,
     "mistakes": [
      {
-      "value": 240000,
+      "value": 120000,
       "why": "Four cAMP free two units, so there are half as many units as cAMP."
      },
      {
-      "value": 60000,
+      "value": 30000,
       "why": "Four cAMP free two units, not one."
      }
     ]
