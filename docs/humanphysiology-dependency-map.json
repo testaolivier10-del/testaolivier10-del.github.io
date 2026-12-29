@@ -2649,11 +2649,11 @@
    ]
   },
   {
-   "id": "indicator-dilution",
-   "term": "indicator dilution",
+   "id": "marker-dilution",
+   "term": "dilution method",
    "aliases": [
-    "dilution method",
-    "dilution principle"
+    "dilution principle",
+    "marker dilution"
    ],
    "taughtIn": "body-fluid-compartments",
    "dependsOn": [
@@ -2668,7 +2668,7 @@
    ],
    "taughtIn": "body-fluid-compartments",
    "dependsOn": [
-    "indicator-dilution"
+    "marker-dilution"
    ]
   },
   {
@@ -3495,6 +3495,47 @@
    "taughtIn": "cardiac-output",
    "dependsOn": [
     "cardiac-output"
+   ]
+  },
+  {
+   "id": "preload",
+   "term": "preload",
+   "aliases": [],
+   "taughtIn": "frank-starling",
+   "dependsOn": [
+    "end-diastolic-volume"
+   ]
+  },
+  {
+   "id": "length-dependent-activation",
+   "term": "length-dependent activation",
+   "aliases": [],
+   "taughtIn": "frank-starling",
+   "dependsOn": []
+  },
+  {
+   "id": "frank-starling-relationship",
+   "term": "Frank-Starling relationship",
+   "aliases": [
+    "Frank-Starling law",
+    "Frank-Starling mechanism",
+    "Starling's law of the heart"
+   ],
+   "taughtIn": "frank-starling",
+   "dependsOn": [
+    "preload",
+    "stroke-volume"
+   ]
+  },
+  {
+   "id": "ventricular-function-curve",
+   "term": "ventricular function curve",
+   "aliases": [
+    "cardiac function curve (ventricle)"
+   ],
+   "taughtIn": "frank-starling",
+   "dependsOn": [
+    "frank-starling-relationship"
    ]
   }
  ],
