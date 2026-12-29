@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "reproductive-strategies-s1": {
+   "kind": "quantitative",
+   "title": "Anemones on two shores",
+   "text": "A sea anemone can split in two, and it can also release eggs and sperm. Researchers take 50 anemones from each of two shores and read their DNA. Animals with the same DNA type belong to one clone.",
+   "invented": true,
+   "table": {
+    "caption": "DNA types (invented data for practice)",
+    "cols": [
+     "Shore",
+     "Anemones tested",
+     "DNA types found",
+     "Largest clone"
+    ],
+    "rows": [
+     [
+      "Calm harbor",
+      "50",
+      "4",
+      "31"
+     ],
+     [
+      "Rocky point",
+      "50",
+      "47",
+      "2"
+     ]
+    ]
+   }
+  },
+  "reproductive-strategies-s2": {
+   "kind": "quantitative",
+   "title": "A race between two lines of snail",
+   "text": "In a pond snail some females reproduce without males and have daughters like themselves. Other females mate and have half daughters and half sons. In this model each female of either kind leaves 4 young that survive.",
+   "invented": true,
+   "table": {
+    "caption": "A model (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Asexual females",
+     "Sexual females",
+     "Sexual males"
+    ],
+    "rows": [
+     [
+      "0",
+      "50",
+      "50",
+      "50"
+     ],
+     [
+      "1",
+      "200",
+      "100",
+      "100"
+     ],
+     [
+      "2",
+      "800",
+      "200",
+      "200"
+     ],
+     [
+      "3",
+      "?",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "reproductive-strategies-s3": {
+   "kind": "quantitative",
+   "title": "Two million eggs or ten",
+   "text": "Two animals reach the same result in different ways. The table shows a female’s eggs in one season.",
+   "invented": true,
+   "table": {
+    "caption": "From egg to adult (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Eggs",
+     "Fertilized (%)",
+     "Fertilized eggs that reach adult age"
+    ],
+    "rows": [
+     [
+      "Reef fish, spawns in open water",
+      "1,500,000",
+      "60",
+      "1 in 300,000"
+     ],
+     [
+      "Skink, mates and guards its eggs",
+      "10",
+      "90",
+      "1 in 3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-reproductive-strategies-1",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the harbor anemones belong to the largest clone?",
+   "stimulus": "reproductive-strategies-s1",
+   "why": {
+    "correct": "$\\frac{31}{50} = 0.62$, or 62%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      31,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is 4 of 50, the number of types. Use the size of the largest clone, 31."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-2",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the harbor population suggest?",
+   "stimulus": "reproductive-strategies-s1",
+   "options": [
+    "Most of them arose by splitting",
+    "Most of them came from eggs and sperm",
+    "They have stopped growing in size",
+    "They belong to a species of their own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same DNA in many bodies is the mark of asexual reproduction.",
+    "options": [
+     "Right: 50 animals share 4 DNA types.",
+     "Then nearly each animal would have its own type, as at the rocky point.",
+     "Size was not measured.",
+     "The text speaks of one species."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-3",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new virus kills anemones that lack a certain receptor type. Which population is at greater risk of losing nearly all its members, and why?",
+   "stimulus": "reproductive-strategies-s1",
+   "options": [
+    "The rocky point, because it has more types",
+    "The rocky point, because the clones are small",
+    "Neither, since viruses spread in water",
+    "The harbor, because most are one clone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Little variety is fine while nothing changes. A new disease is a change.",
+    "options": [
+     "Many types make it likely that some survive.",
+     "Small clones mean that one loss costs little.",
+     "Both live in water. What differs is the variety.",
+     "Right: if the largest clone is sensitive, 62% go at once."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-4",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Larvae from the rocky point drift to a new shore of bare rock, and one of them settles. How can a population arise from this single animal?",
+   "stimulus": "reproductive-strategies-s1",
+   "options": [
+    "It can evolve into two species",
+    "It can catch sperm from the harbor",
+    "It can split, and its copies split again",
+    "It can turn into a larva and swim on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Asexual reproduction needs no partner. That helps animals that cannot walk to one.",
+    "options": [
+     "Evolution takes many generations of a population that has to exist first.",
+     "Sperm of the sea live for hours, and the harbor may be far.",
+     "Right: one animal without a mate is enough.",
+     "That does not make a second animal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-5",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many asexual females are there in generation 3?",
+   "stimulus": "reproductive-strategies-s2",
+   "why": {
+    "correct": "Each of the 800 leaves 4 daughters: $800 \\times 4 = 3{,}200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      800,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1600,
+      "why": "The number grows by 4 times in each generation, not by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-6",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as many asexual females as sexual females are there in generation 3?",
+   "stimulus": "reproductive-strategies-s2",
+   "why": {
+    "correct": "Sexual females: $200 \\times 4 = 800$ young, half of them daughters, so 400. $\\frac{3200}{400} = 8$, which is $2^3$: a doubling in each generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3200,
+      400
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the ratio in generation 2."
+     },
+     {
+      "value": 2,
+      "why": "That is the gain in one generation. It builds up over three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-7",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the sexual line fall behind in this model?",
+   "stimulus": "reproductive-strategies-s2",
+   "options": [
+    "Its females have fewer young",
+    "Half of its young are males",
+    "Its young are weaker",
+    "Its females have to stop feeding to mate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cost is in the sons, not in the number of offspring.",
+    "options": [
+     "Each female of both kinds leaves 4.",
+     "Right: sons bear no young. This is the twofold cost of sex.",
+     "In the model all survive equally well.",
+     "The model has no such rule."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-8",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In real lakes, sexual snails of this kind are most common where parasites are most common. Which idea does this support?",
+   "stimulus": "reproductive-strategies-s2",
+   "options": [
+    "Parasites change asexual snails into sexual ones",
+    "Males are better at killing parasites",
+    "Varied young are harder targets for parasites",
+    "Asexual snails lack a defense against parasites"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sex costs a lot, so it has to bring a gain. One gain is variety in a world of changing enemies.",
+    "options": [
+     "Nothing suggests a change within one animal.",
+     "The pattern is about the way of reproducing.",
+     "Right: parasites adapt to the common types, and sex makes rare new ones.",
+     "They have the same kinds of defense, but they are all alike."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-9",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many adults come from the eggs of one reef fish?",
+   "stimulus": "reproductive-strategies-s3",
+   "why": {
+    "correct": "Fertilized: $1{,}500{,}000 \\times 0.60 = 900{,}000$. Adults: $\\frac{900{,}000}{300{,}000} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1500000.0,
+        0.6
+       ]
+      },
+      300000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You left out that just 60% are fertilized."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-10",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows show together?",
+   "stimulus": "reproductive-strategies-s3",
+   "options": [
+    "External fertilization is better than internal",
+    "The skink needs more eggs to keep up with the fish",
+    "Reef fish take care of their young for longer",
+    "Many cheap eggs or few guarded ones work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is a trade-off between the number of young and the care for each.",
+    "options": [
+     "Both end with 3 adults.",
+     "Its 10 eggs give as many adults: 10 × 0.9 / 3 = 3.",
+     "Losses of 299,999 in 300,000 speak against care.",
+     "Right: what counts is how many young reach adult age."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-11",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the night of spawning, all reef fish of this species release eggs and sperm within the same hour. What does this help with?",
+   "stimulus": "reproductive-strategies-s3",
+   "options": [
+    "Eggs and sperm meet before they thin out",
+    "The eggs can develop without sperm",
+    "Each egg gets several sperm, which it needs",
+    "The fish avoid mixing their genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Moonlight, tides and water temperature often set the time.",
+    "options": [
+     "Right: gametes in open water are soon spread too far apart.",
+     "Fertilization still takes place here.",
+     "An egg needs one sperm. More than one is harmful.",
+     "Sex mixes genes at any hour."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-12",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is parthenogenesis?",
+   "options": [
+    "A body breaks into pieces that regrow",
+    "An egg develops without being fertilized",
+    "One animal makes both eggs and sperm",
+    "A new animal grows out of its parent’s side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word is Greek for “virgin birth”.",
+    "options": [
+     "That is fragmentation.",
+     "Right: it happens in some insects, lizards, sharks and birds, among others.",
+     "That is a hermaphrodite.",
+     "That is budding."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-13",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the young develop, and what feeds them?",
+   "why": {
+    "correct": "Ovi- is egg, vivi- is alive."
+   },
+   "specific": {
+    "frame": "A robin lays eggs. It is ___. A deer feeds its fetus through a placenta. It is ___. Some sharks keep their eggs inside until they hatch, and the young live on yolk. They are ___.",
+    "slots": {
+     "a": {
+      "label": "Robin",
+      "options": [
+       "oviparous",
+       "viviparous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That means live birth of young fed by the mother."
+      }
+     },
+     "b": {
+      "label": "Deer",
+      "options": [
+       "viviparous",
+       "oviparous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That means laying eggs."
+      }
+     },
+     "c": {
+      "label": "These sharks",
+      "options": [
+       "ovoviviparous",
+       "hermaphroditic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about making both kinds of gamete."
+      }
+     }
+    },
+    "model": "A robin is oviparous, a deer is viviparous, and these sharks are ovoviviparous."
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-14",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In honeybees males grow from eggs that were not fertilized. A queen has 32 chromosomes in her body cells. How many does a male have?",
+   "why": {
+    "correct": "The egg is haploid: $\\frac{32}{2} = 16$. No sperm adds a second set."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      32,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That needs a fertilized egg. The eggs that become males get no sperm."
+     },
+     {
+      "value": 64,
+      "why": "Nothing doubles the chromosomes here. The egg has half of the queen’s number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-15",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A female Komodo dragon has the sex chromosomes ZW, and males are ZZ. In a zoo a female without a mate laid eggs that hatched. In such eggs the haploid set is doubled, and embryos with WW do not develop. What sex are the young?",
+   "options": [
+    "Half are female and half are male",
+    "They are female, just like the mother",
+    "They are male",
+    "They lack sex chromosomes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sons are not copies of the mother: meiosis has mixed and halved her genes first.",
+    "options": [
+     "A female needs both Z and W. Doubling one set gives ZZ or WW.",
+     "The mother is ZW. A doubled set cannot hold both.",
+     "Right: a doubled Z gives ZZ, and doubled W does not survive.",
+     "Each egg holds a Z or a W."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-16",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two earthworms, each a hermaphrodite, mate. Which statements are right? Select all that apply.",
+   "options": [
+    "One acts as the male and the other as the female",
+    "Both can lay fertilized eggs afterward",
+    "Their young are clones of one parent",
+    "Any adult they meet is a possible mate"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Making both gametes is not the same as fertilizing yourself.",
+    "options": [
+     "Not right: each gives and each receives sperm.",
+     "Right: both received sperm.",
+     "Not right: each egg is fertilized by the partner’s sperm.",
+     "Right: that helps slow animals that seldom meet."
+    ]
+   }
+  },
+  {
+   "id": "gbi-reproductive-strategies-17",
+   "unit": "reproduction-development",
+   "topic": "reproductive-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A frog species spawns in ponds. Its eggs have a jelly coat but no shell. Which change would help most if its descendants were to breed far from water?",
+   "options": [
+    "Internal fertilization and an egg that holds water",
+    "Larger numbers of the same eggs in the same jelly coat",
+    "Sperm that swim twice as fast as before",
+    "A change from two sexes to hermaphrodites with both gonads"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reptiles, birds and mammals descend from animals that made both changes.",
+    "options": [
+     "Right: sperm need fluid to swim in, and the embryo must not dry out.",
+     "In dry air each of them would dry out.",
+     "They still need water between male and female.",
+     "Two hermaphrodites on dry ground face the same problem."
+    ]
+   }
+  }
+ ]
+}

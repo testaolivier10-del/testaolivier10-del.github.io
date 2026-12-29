@@ -13709,10 +13709,8 @@
   },
   {
    "id": "platelet",
-   "term": "platelet",
-   "aliases": [
-    "platelets"
-   ],
+   "term": "platelet (in blood)",
+   "aliases": [],
    "taughtIn": "blood-clotting",
    "dependsOn": [
     "blood-plasma"
@@ -13907,8 +13905,7 @@
    "id": "oxygen-dissociation-curve",
    "term": "oxygen dissociation curve",
    "aliases": [
-    "cooperative binding",
-    "cooperativity"
+    "oxyhemoglobin curve"
    ],
    "taughtIn": "breathing-hemoglobin",
    "dependsOn": [
@@ -15956,6 +15953,84 @@
    ],
    "taughtIn": "ocean-freshwater-biomes",
    "dependsOn": []
+  },
+  {
+   "id": "population-density",
+   "term": "population density",
+   "aliases": [],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "dispersion-pattern",
+   "term": "dispersion (of a population)",
+   "aliases": [
+    "clumped dispersion",
+    "uniform dispersion",
+    "random dispersion"
+   ],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": [
+    "population-density"
+   ]
+  },
+  {
+   "id": "mark-recapture",
+   "term": "mark-recapture",
+   "aliases": [
+    "mark and recapture",
+    "capture-recapture"
+   ],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": [
+    "population-density"
+   ]
+  },
+  {
+   "id": "cohort-ecology",
+   "term": "cohort",
+   "aliases": [
+    "cohorts"
+   ],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": []
+  },
+  {
+   "id": "life-table",
+   "term": "life table",
+   "aliases": [
+    "life tables"
+   ],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": [
+    "cohort-ecology"
+   ]
+  },
+  {
+   "id": "survivorship-curve",
+   "term": "survivorship curve",
+   "aliases": [
+    "survivorship curves",
+    "survivorship",
+    "Type I survivorship",
+    "Type II survivorship",
+    "Type III survivorship"
+   ],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": [
+    "life-table"
+   ]
+  },
+  {
+   "id": "age-structure",
+   "term": "age structure",
+   "aliases": [],
+   "taughtIn": "population-density-survivorship",
+   "dependsOn": [
+    "population"
+   ]
   },
   {
    "id": "interspecific-competition",
