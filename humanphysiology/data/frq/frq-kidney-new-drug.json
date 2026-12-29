@@ -1,0 +1,160 @@
+{
+ "id": "frq-kidney-new-drug",
+ "type": "problem",
+ "points": 10,
+ "title": "A new drug and a busy carrier",
+ "units": [
+  "kidney-physiology"
+ ],
+ "topics": [
+  "renal-clearance",
+  "measuring-gfr-rpf",
+  "nephron-processes"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Torvan at three plasma levels",
+  "invented": true,
+  "text": "Torvan is an invented antibiotic that does not bind to plasma proteins and is freely filtered. It is dripped into a volunteer at three rates, and each time the plasma level is steady before urine is collected. Inulin clearance is 125 mL/min throughout, and renal plasma flow is 620 mL/min. In a last run a second drug, Blocker C, is given with the lowest rate.",
+  "table": {
+   "caption": "Plasma level and excretion of Torvan (invented data for practice)",
+   "cols": [
+    "Run",
+    "Plasma Torvan (mg/L)",
+    "Torvan in the urine (mg/min)"
+   ],
+   "rows": [
+    [
+     "1",
+     "2.0",
+     "1.0"
+    ],
+    [
+     "2",
+     "20",
+     "8.5"
+    ],
+    [
+     "3",
+     "100",
+     "22.5"
+    ],
+    [
+     "4, with Blocker C",
+     "2.0",
+     "0.25"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Calculate the clearance of Torvan in run 1. What does it show about the way the kidneys handle Torvan?",
+   "rubric": [
+    {
+     "point": "Clearance = 1.0 mg/min ÷ 2.0 mg/L = 0.50 L/min = 500 mL/min.",
+     "accept": [
+      "500 mL/min",
+      "0.50 L/min"
+     ]
+    },
+    {
+     "point": "This is above the GFR of 125 mL/min.",
+     "accept": [
+      "compares with the inulin clearance"
+     ]
+    },
+    {
+     "point": "So there is net secretion by the tubules.",
+     "accept": [
+      "Torvan is secreted"
+     ]
+    }
+   ],
+   "sample": "The clearance is 1.0 mg/min divided by 2.0 mg/L, which is 0.50 L/min or 500 mL/min. Filtration alone could clear 125 mL/min at most, the clearance of inulin. So the tubules must secrete Torvan."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How much Torvan do the tubules secrete each minute in run 2 and in run 3? Assume that none is reabsorbed.",
+   "rubric": [
+    {
+     "point": "Run 2: filtered 0.125 L/min × 20 mg/L = 2.5 mg/min, so secreted 8.5 − 2.5 = 6.0 mg/min.",
+     "accept": [
+      "6.0 mg/min"
+     ]
+    },
+    {
+     "point": "Run 3: filtered 0.125 × 100 = 12.5 mg/min, so secreted 22.5 − 12.5 = 10.0 mg/min.",
+     "accept": [
+      "10 mg/min"
+     ]
+    }
+   ],
+   "sample": "In run 2, 0.125 L/min × 20 mg/L = 2.5 mg/min are filtered, so 8.5 − 2.5 = 6.0 mg/min are secreted. In run 3, 12.5 mg/min are filtered, and 22.5 − 12.5 = 10.0 mg/min are secreted."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The clearance falls from 500 to 425 to 225 mL/min as the plasma level rises. Explain why, and say what value it approaches at very high levels.",
+   "rubric": [
+    {
+     "point": "The carriers that secrete Torvan become saturated, so secretion stops keeping up with the plasma level (5 times the level gives less than twice the secretion).",
+     "accept": [
+      "carriers are full",
+      "secretion reaches a maximum"
+     ]
+    },
+    {
+     "point": "The clearance approaches the GFR, 125 mL/min, because filtration keeps rising in step with the plasma level.",
+     "accept": [
+      "approaches the inulin clearance"
+     ]
+    }
+   ],
+   "sample": "Secretion uses carriers, and there is a limited number of them. From run 2 to run 3 the plasma level rises 5 times but secretion only from 6 to 10 mg/min, so the carriers are nearly full. Filtration keeps rising in step with the level. At very high levels the secreted part hardly counts, and the clearance comes close to the GFR of 125 mL/min."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What does Blocker C do? Use a number to support your answer, and suggest how it works.",
+   "rubric": [
+    {
+     "point": "Clearance in run 4 is 0.25/2.0 = 0.125 L/min = 125 mL/min, equal to the GFR, so secretion is gone.",
+     "accept": [
+      "125 mL/min, no secretion left"
+     ]
+    },
+    {
+     "point": "Blocker C most likely competes with Torvan for the carrier on the blood side of proximal tubule cells.",
+     "accept": [
+      "competition for an organic anion or cation transporter",
+      "blocks the transporter"
+     ]
+    }
+   ],
+   "sample": "In run 4 the clearance is 0.25 mg/min ÷ 2.0 mg/L = 125 mL/min, the same as the GFR. All that is left is filtration, so Blocker C has stopped secretion. It most likely competes for the same carrier in the proximal tubule cells."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A person takes a single dose of Torvan, once alone and once with Blocker C. In which case does the plasma level fall more slowly? Explain in one sentence.",
+   "rubric": [
+    {
+     "point": "With Blocker C, because a lower clearance removes less drug from the blood each minute.",
+     "accept": [
+      "lower clearance, slower fall"
+     ]
+    }
+   ],
+   "sample": "It falls more slowly with Blocker C, because the clearance is four times lower and less Torvan leaves the blood each minute."
+  }
+ ]
+}
