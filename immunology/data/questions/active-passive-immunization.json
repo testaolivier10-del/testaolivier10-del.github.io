@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "active-passive-immunization-s1": {
+   "kind": "quantitative",
+   "title": "Four people after the same bite",
+   "text": "Invented data. Four people are bitten by the same animal, which may carry a virus. Each gets a different treatment on day 0. Antibody against the virus is measured in units/mL.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody after the bite (invented data for practice)",
+    "cols": [
+     "Person and treatment",
+     "Day 0",
+     "Day 7",
+     "Day 30",
+     "Day 180"
+    ],
+    "rows": [
+     [
+      "W: antibody only",
+      "0 then 12",
+      "7",
+      "1",
+      "0"
+     ],
+     [
+      "X: vaccine only",
+      "0",
+      "2",
+      "90",
+      "60"
+     ],
+     [
+      "Y: antibody and vaccine",
+      "0 then 12",
+      "9",
+      "85",
+      "58"
+     ],
+     [
+      "Z: nothing",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "active-passive-immunization-s2": {
+   "kind": "quantitative",
+   "title": "Protecting babies before a winter",
+   "text": "Invented data in the style of trials against a winter lung virus. Babies are given one of three treatments before the season, and illness needing hospital care is counted over five months.",
+   "invented": true,
+   "table": {
+    "caption": "Admissions over one season (invented data for practice)",
+    "cols": [
+     "Group",
+     "Babies",
+     "Hospital admissions for the virus"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "3,000",
+      "120"
+     ],
+     [
+      "a monoclonal antibody against the virus",
+      "3,000",
+      "30"
+     ],
+     [
+      "the mother vaccinated in pregnancy",
+      "3,000",
+      "42"
+     ]
+    ]
+   }
+  },
+  "active-passive-immunization-s3": {
+   "kind": "quantitative",
+   "title": "Which treatment fits?",
+   "text": "Four invented cases. For each, consider whether protection is needed at once, later, or both.",
+   "invented": true,
+   "table": {
+    "caption": "Four cases (invented data for practice)",
+    "cols": [
+     "Case",
+     "Details"
+    ],
+    "rows": [
+     [
+      "1",
+      "A traveler leaves in 6 weeks for a country where hepatitis A is common, and has never been vaccinated"
+     ],
+     [
+      "2",
+      "A nurse is stuck by a needle from a patient with hepatitis B; the nurse was never vaccinated"
+     ],
+     [
+      "3",
+      "A child with a severe snake bite, two hours ago"
+     ],
+     [
+      "4",
+      "A person who had a vaccine against tetanus 4 years ago, with a clean small cut"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-active-passive-immunization-1",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which person is protected on day 1?",
+   "stimulus": "active-passive-immunization-s1",
+   "options": [
+    "W and Y",
+    "X alone",
+    "W, X and Y",
+    "Y alone, since Y had both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Borrowed antibody buys the week that a response needs.",
+    "options": [
+     "Right: both were given ready-made antibody, which works at once.",
+     "A vaccine takes a week or more to raise antibody.",
+     "X has nothing measurable until day 7.",
+     "W also received antibody, which is what protects on day 1."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-2",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the values of person W, what is the half-life of the given antibody, in days?",
+   "stimulus": "active-passive-immunization-s1",
+   "why": {
+    "correct": "It falls from 12 to 7 in 7 days, a factor of 1.71, which is $2^{0.78}$. $\\frac{7}{0.78} = 9$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7,
+      {
+       "fn": "divisionsNeeded",
+       "args": [
+        7,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the time between the measurements, not the half-life."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-3",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of X and Y show?",
+   "stimulus": "active-passive-immunization-s1",
+   "options": [
+    "The two treatments rule each other out",
+    "The vaccine blocked the given antibody",
+    "The given antibody damped the response a little",
+    "The given antibody blocked the vaccine completely"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For rabies this combination is standard. For some other vaccines, given antibody damps the response much more.",
+    "options": [
+     "They are given together in practice, at different sites.",
+     "Day 7 shows more antibody in Y, not less.",
+     "Right: 85 against 90 at day 30, so the effect is small here.",
+     "Y reaches 85 units, close to X."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-4",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person W is bitten again two years later. What will the body do?",
+   "stimulus": "active-passive-immunization-s1",
+   "options": [
+    "Respond faster but not higher",
+    "Start from nothing, as if never exposed",
+    "Give a fast secondary response",
+    "Have antibody left from the first treatment"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is the price of passive protection, and why the vaccine is given alongside it.",
+    "options": [
+     "Nothing from the first treatment is left.",
+     "Right: borrowed antibody leaves no memory cells behind.",
+     "There was no antigen, so no memory was made.",
+     "The level reached zero by day 180."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-5",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the admission rate per 1,000 babies in the untreated group?",
+   "stimulus": "active-passive-immunization-s2",
+   "why": {
+    "correct": "$\\frac{120}{3{,}000} \\times 1{,}000 = 40$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      120,
+      3000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "/1000",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the number of admissions, not a rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-6",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percentage does the monoclonal antibody lower the risk of admission?",
+   "stimulus": "active-passive-immunization-s2",
+   "why": {
+    "correct": "$\\frac{120 - 30}{120} \\times 100 = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          120,
+          30
+         ]
+        },
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the share of the risk that remains."
+     },
+     {
+      "value": 90,
+      "why": "That is the difference in the number of admissions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-7",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both working treatments give the baby antibody it did not make. Where does each one come from?",
+   "stimulus": "active-passive-immunization-s2",
+   "options": [
+    "One is a vaccine given to the baby",
+    "Both come from the mother",
+    "Both are made in the laboratory",
+    "One from a laboratory, one from the mother"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both are passive for the baby. The mother’s own protection, in contrast, is active.",
+    "options": [
+     "Neither treatment vaccinates the baby.",
+     "A monoclonal antibody is not made by a person.",
+     "The vaccinated mother makes her own antibody.",
+     "Right: a monoclonal antibody is manufactured, and the mother’s IgG crosses the placenta."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-8",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which difference between the two treatments matters most for a baby born in the week the season starts?",
+   "stimulus": "active-passive-immunization-s2",
+   "options": [
+    "The vaccine protects the baby directly",
+    "The mother’s antibody needs weeks to cross before birth",
+    "A monoclonal antibody leaves memory",
+    "A monoclonal antibody waits for an illness to start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Timing is the practical difference. The antibody can be given to the baby itself on any day.",
+    "options": [
+     "It protects the mother, and the baby through her antibody.",
+     "Right: a vaccine given days before birth leaves little time for the transfer.",
+     "It leaves no memory, like any passive protection.",
+     "It is given before the season, to prevent illness."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-9",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which case calls for passive protection alone, with no vaccine?",
+   "stimulus": "active-passive-immunization-s3",
+   "options": [
+    "Case 2",
+    "Case 3",
+    "Case 1",
+    "Case 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions: is there time, and is there a reason to protect against the next time?",
+    "options": [
+     "Here both are given: antibody now and a vaccine for later.",
+     "Right: antivenom neutralizes the venom now, and there is nothing to build memory against for next time.",
+     "Six weeks is enough time for a vaccine to work.",
+     "Protection from an earlier vaccine is still expected, and no antibody is needed."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-10",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which case calls for active protection alone?",
+   "stimulus": "active-passive-immunization-s3",
+   "options": [
+    "Case 3",
+    "Case 1",
+    "Case 2",
+    "Case 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Time before the exposure is what makes a vaccine alone enough.",
+    "options": [
+     "The venom is acting now.",
+     "Right: there are six weeks, and the vaccine gives lasting protection.",
+     "The exposure has already happened, so waiting a week is a risk.",
+     "Nothing new is needed here."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-11",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Case 2 gets antibody and a vaccine at the same visit. Why both?",
+   "stimulus": "active-passive-immunization-s3",
+   "options": [
+    "The vaccine neutralizes the virus already present",
+    "The antibody makes the vaccine work better",
+    "Two treatments beat one in every case",
+    "Antibody for now, vaccine for later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same approach is used after a bite that may carry rabies.",
+    "options": [
+     "A vaccine brings antigen, not antibody.",
+     "Given antibody can damp a vaccine response rather than help it.",
+     "Each is given for a reason, and both carry their own small risks.",
+     "Right: this is post-exposure prophylaxis."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-12",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these gives active immunity?",
+   "options": [
+    "Recovering from chickenpox",
+    "IgG that crossed the placenta",
+    "Immune globulin before a trip",
+    "Antivenom after a snake bite"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask one question: who made the antibody? If the body did, it is active.",
+    "options": [
+     "Right: your own lymphocytes respond and leave memory.",
+     "That is passive and leaves no memory.",
+     "A preparation of donor antibody, so passive.",
+     "Ready-made antibody, so passive."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-13",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about passive immunity are right? Select all that apply.",
+   "options": [
+    "It works within hours",
+    "It can be stored by memory cells for later",
+    "It leaves no memory cells",
+    "It raises the number of memory B cells",
+    "It protects an adult and a newborn for the same length of time",
+    "It fades over weeks to months"
+   ],
+   "correct": [
+    0,
+    2,
+    5
+   ],
+   "why": {
+    "correct": "Fast, short and silent: the opposite profile to a vaccine.",
+    "options": [
+     "The antibody is already there.",
+     "Nothing is stored. The antibody is used and broken down.",
+     "No antigen is given, so no clone is selected.",
+     "No antigen is given, so no B cell is selected.",
+     "The half-life of IgG differs with age, and the starting dose differs too.",
+     "IgG is broken down, with a half-life of about three weeks."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-14",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A traveler is given 1,200 units of antibody and needs at least 150 units for the whole trip. The half-life is 21 days. How many days of cover does this give?",
+   "why": {
+    "correct": "$\\frac{1{,}200}{150} = 8 = 2^3$, so 3 half-lives: $3 \\times 21 = 63$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "timeToLevel",
+     "args": [
+      1200,
+      150,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is one half-life. The level can fall three times before it reaches 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-15",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient is given a large dose of antibody raised in horses. Ten days later comes fever, a rash and sore joints. What happened?",
+   "options": [
+    "Immune complexes with the horse protein",
+    "A new infection picked up at the clinic",
+    "An allergy to the horse protein within minutes",
+    "The horse antibody attacked the patient’s joints"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Animal antibody is foreign protein. Modern preparations use human antibody or antibody fragments, which lowers the risk.",
+    "options": [
+     "Right: the patient has made antibody against it, and the timing fits a first response.",
+     "The pattern and the timing are typical of this reaction.",
+     "The reaction came after ten days, not minutes.",
+     "It was raised against the toxin, not against the patient."
+    ]
+   }
+  },
+  {
+   "id": "imm-active-passive-immunization-16",
+   "unit": "vaccination",
+   "topic": "active-passive-immunization",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "The trade is speed against memory, which is why the two are sometimes given together."
+   },
+   "specific": {
+    "frame": "Protection that starts within hours and fades in weeks is ___, while protection that takes a week or more and can last for years is ___.",
+    "slots": {
+     "a": {
+      "label": "Fast and short",
+      "options": [
+       "passive",
+       "active"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Active protection has to be built, which takes time."
+      }
+     },
+     "b": {
+      "label": "Slow and long",
+      "options": [
+       "active",
+       "passive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Passive protection leaves no memory, so it cannot last for years."
+      }
+     }
+    },
+    "model": "Protection that starts within hours and fades in weeks is passive, while protection that takes a week or more and can last for years is active."
+   }
+  }
+ ]
+}
