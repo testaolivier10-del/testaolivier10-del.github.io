@@ -1,0 +1,206 @@
+{
+ "id": "frq-curved-relationships-roots-in-soil",
+ "type": "problem",
+ "points": 9,
+ "title": "How deep do the roots go?",
+ "units": [
+  "linear-regression"
+ ],
+ "topics": [
+  "residuals-r-squared",
+  "curved-relationships",
+  "least-squares-line"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Roots under a meadow",
+  "invented": true,
+  "text": "Ecologists dig one pit in each of five meadows of the same kind and weigh the roots from one depth in each pit. Fit 1: root mass = 50.2 − 5.72 × depth, with <i>R</i>² = 0.89. Fit 2: ln(root mass) = 4.24 − 0.302 × depth, with <i>R</i>² = 0.9998.",
+  "table": {
+   "caption": "Root mass at five depths (invented data for practice)",
+   "cols": [
+    "Depth (dm)",
+    "1",
+    "3",
+    "5",
+    "7",
+    "9"
+   ],
+   "rows": [
+    [
+     "Root mass (g)",
+     "52",
+     "28",
+     "15",
+     "8.5",
+     "4.6"
+    ],
+    [
+     "Residual from fit 1",
+     "7.5",
+     "?",
+     "−6.6",
+     "−1.7",
+     "5.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the missing residual of fit 1. Then describe the pattern of the five residuals and what it means.",
+   "rubric": [
+    {
+     "point": "The residual at 3 dm is about −5.0 g.",
+     "accept": [
+      "−4.9 to −5.1"
+     ]
+    },
+    {
+     "point": "The residuals are positive, then negative, then positive.",
+     "accept": [
+      "a U shape",
+      "a bend"
+     ]
+    },
+    {
+     "point": "A straight line is the wrong form for these data.",
+     "accept": [
+      "the linear condition fails"
+     ]
+    }
+   ],
+   "sample": "At 3 dm the line predicts $50.2 - 5.72 \\times 3 = 33.0$ g. The residual is $28 - 33.0 = -5.0$ g. The residuals go from positive to negative and back to positive. This U shape shows a bend that the line misses, so a line is the wrong form.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       28,
+       {
+        "fn": "sub",
+        "args": [
+         50.2,
+         {
+          "fn": "mul",
+          "args": [
+           5.72,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.12,
+     "mistakes": [
+      {
+       "value": 5.04,
+       "why": "Take observed minus predicted. The point lies below the line."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Use fit 2 to predict the root mass at 4 dm. By what percent does the root mass fall with each decimeter?",
+   "rubric": [
+    {
+     "point": "ln(root mass) = 4.24 − 0.302 × 4 = 3.03.",
+     "accept": [
+      "3.028"
+     ]
+    },
+    {
+     "point": "The predicted mass is about 21 g.",
+     "accept": [
+      "20 to 21.5"
+     ]
+    },
+    {
+     "point": "It falls by about 26% for each decimeter.",
+     "accept": [
+      "a factor of 0.74 for each decimeter"
+     ]
+    }
+   ],
+   "sample": "$4.24 - 0.302 \\times 4 = 3.03$, and $e^{3.03} = 20.7$ g. Each decimeter multiplies the mass by $e^{-0.302} = 0.74$, so it falls by 26%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "exp",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         4.24,
+         {
+          "fn": "mul",
+          "args": [
+           0.302,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 3.03,
+       "why": "That is the logarithm. Raise <i>e</i> to this power."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "A teammate says: “Choose fit 2, because its <i>R</i>² is higher.” What is wrong with this reason?",
+   "rubric": [
+    {
+     "point": "The two values of <i>R</i>² are about different variables, <i>y</i> and ln(<i>y</i>), so they cannot be compared directly. The residual pattern is the better reason.",
+     "accept": [
+      "a high <i>R</i>² does not prove the form"
+     ]
+    }
+   ],
+   "sample": "One <i>R</i>² is about the variation of root mass, the other about the variation of its logarithm. They are not on the same scale. The good reason is that fit 1 leaves a U in its residuals, and that a line would predict a negative mass at 9 dm."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The ecologists used a new meadow for each depth. Suppose they had weighed all five depths in a single pit. Which condition would be in doubt, and what could they then say about meadows of this kind?",
+   "rubric": [
+    {
+     "point": "Independence: layers of one pit are alike.",
+     "accept": [
+      "the five values belong to one unit"
+     ]
+    },
+    {
+     "point": "The result would describe that one pit, not meadows in general.",
+     "accept": [
+      "more pits or meadows are needed"
+     ]
+    }
+   ],
+   "sample": "Five layers from one pit are not independent: a meadow with many roots has many at every depth. The curve would describe that one pit. To speak about meadows of this kind, they need pits in several meadows, as in the real study."
+  }
+ ]
+}
