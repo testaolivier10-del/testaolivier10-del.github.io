@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "gut-motility-s1": {
+   "kind": "quantitative",
+   "title": "Pressures in the esophagus",
+   "text": "A thin tube with three sensors is swallowed. The volunteer takes one sip of water at time 0. Pressures are in mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "One swallow (invented data for practice)",
+    "cols": [
+     "Seconds",
+     "Upper esophagus",
+     "Lower esophagus",
+     "Lower esophageal sphincter"
+    ],
+    "rows": [
+     [
+      "−2",
+      "5",
+      "4",
+      "26"
+     ],
+     [
+      "1",
+      "95",
+      "6",
+      "7"
+     ],
+     [
+      "4",
+      "8",
+      "88",
+      "6"
+     ],
+     [
+      "8",
+      "6",
+      "5",
+      "25"
+     ]
+    ]
+   }
+  },
+  "gut-motility-s2": {
+   "kind": "quantitative",
+   "title": "Slow waves along the gut",
+   "text": "Electrodes were placed on the outside of the gut of an invented adult during an operation. The slow wave frequency was recorded at four places.",
+   "invented": true,
+   "table": {
+    "caption": "Slow waves and contractions (invented data for practice)",
+    "cols": [
+     "Place",
+     "Slow waves per minute",
+     "Contractions per minute while a meal is digested"
+    ],
+    "rows": [
+     [
+      "Stomach body",
+      "3",
+      "3"
+     ],
+     [
+      "Duodenum",
+      "12",
+      "9"
+     ],
+     [
+      "Jejunum",
+      "11",
+      "6"
+     ],
+     [
+      "Terminal ileum",
+      "9",
+      "3"
+     ]
+    ]
+   }
+  },
+  "gut-motility-s3": {
+   "kind": "quantitative",
+   "title": "Emptying a meal",
+   "text": "Three meals of 500 mL each were given to an invented volunteer, and the volume left in the stomach was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Volume left in the stomach (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Water (mL)",
+     "Glucose solution (mL)",
+     "Fatty soup (mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "500",
+      "500",
+      "500"
+     ],
+     [
+      "30",
+      "90",
+      "290",
+      "400"
+     ],
+     [
+      "60",
+      "15",
+      "150",
+      "320"
+     ],
+     [
+      "120",
+      "0",
+      "20",
+      "170"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-gut-motility-1",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a wave of peristalsis move the content forward and not backward?",
+   "options": [
+    "The muscle squeezes above and relaxes below",
+    "The slow waves run faster in the stomach than in the ileum",
+    "Gravity carries the content down the tube",
+    "The content is pulled by the muscle of the far end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Squeeze behind, open ahead.",
+    "options": [
+     "Right: that makes a pressure gradient pointing forward.",
+     "That is true, but it is not what gives a single wave its direction.",
+     "You can swallow upside down.",
+     "Smooth muscle pulls on nothing. It can only tighten around the tube."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-2",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the wave travel if the two esophageal sensors are 12 cm apart? Give cm/s.",
+   "stimulus": "gut-motility-s1",
+   "why": {
+    "correct": "The peak is at 1 s above and at 4 s below, so 12 cm in 3 s, which is 4 cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        4
+       ]
+      },
+      "why": "The difference in time is 3 s, not 4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        12
+       ]
+      },
+      "why": "Speed is distance over time, so 12 goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-3",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "gut-motility-s1",
+   "options": [
+    "The sphincter squeezes the water into the stomach",
+    "The sphincter is open at rest and shuts for the swallow",
+    "The sphincter opens once the wave has passed it",
+    "It is shut, opens early, then shuts again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It opens as soon as the swallow starts, so that the water is not stopped at the end.",
+    "options": [
+     "Its pressure falls to 7, which means that it opens.",
+     "At −2 s the pressure is 26 mmHg, which is a closed ring.",
+     "It is already open at 1 s, before the wave arrives.",
+     "Right: 26 mmHg, then 7 while the wave is on its way, then 25."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-4",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person feels burning behind the breastbone after large meals. The resting sphincter pressure is 6 mmHg. Explain the link.",
+   "stimulus": "gut-motility-s1",
+   "options": [
+    "The low pressure makes the esophagus push too weakly",
+    "A weak ring lets acid wash back up",
+    "A low pressure means that the stomach makes more acid",
+    "Food is held in the esophagus and ferments there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A full stomach and lying down both make it easier for stomach content to go the wrong way.",
+    "options": [
+     "The esophagus and the sphincter are different muscles.",
+     "Right: the lining of the esophagus has no protection against acid.",
+     "The sphincter says nothing about how much acid is made.",
+     "With a low pressure the ring is easier to pass, not harder."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-5",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the number of contractions never larger than the number of slow waves?",
+   "stimulus": "gut-motility-s2",
+   "options": [
+    "Because each contraction uses up one slow wave",
+    "Because the muscle needs two slow waves to contract once",
+    "The muscle contracts only at the top of a wave",
+    "Because hormones let just a few waves through"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Slow waves set the rhythm. Nerves and hormones decide which of them count.",
+    "options": [
+     "Slow waves go on whether the muscle contracts or not.",
+     "In the stomach the two numbers are the same.",
+     "Right: a wave that reaches threshold gives a contraction, so waves set the ceiling.",
+     "Hormones and nerves do change how many reach threshold, but the ceiling is the wave rate."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-6",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many contractions can the duodenum make in 5 minutes at most?",
+   "stimulus": "gut-motility-s2",
+   "why": {
+    "correct": "12 per minute × 5 = 60."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "contractions",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        5
+       ]
+      },
+      "why": "That is the number actually counted. The question asks for the ceiling, which is the wave rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-7",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it help that the frequency falls from the duodenum to the ileum?",
+   "stimulus": "gut-motility-s2",
+   "options": [
+    "It makes a gradient that moves content toward the end",
+    "It saves energy in the parts that absorb the most",
+    "It keeps the ileum from being stretched",
+    "It matches the thinner wall of the ileum"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same idea as in the heart: the fastest pacemaker leads.",
+    "options": [
+     "Right: faster above and slower below pushes the content down the tube.",
+     "The duodenum, with the fastest rhythm, absorbs a great deal.",
+     "Stretch is handled by reflexes, not by the pacemaker rate.",
+     "The wall gets thinner, but that is not what the rhythm is for."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-8",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average rate of emptying for the fatty soup in the first hour? Give mL/min.",
+   "stimulus": "gut-motility-s3",
+   "why": {
+    "correct": "(500 − 320)/60 = 3.0 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        500,
+        320
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        320,
+        60
+       ]
+      },
+      "why": "Use the volume that has left, which is 500 − 320."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          500,
+          170
+         ]
+        },
+        60
+       ]
+      },
+      "why": "120 minutes passed by that row. The question asks about the first hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-9",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the fatty soup stay the longest?",
+   "stimulus": "gut-motility-s3",
+   "options": [
+    "Fat makes the stomach muscle weaker for hours",
+    "Fat in the duodenum puts on the brakes",
+    "Fat has trouble passing into the duodenum",
+    "Fat is digested in the stomach first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Energy density is what the gut seems to measure. Meals of the same energy empty at about the same rate.",
+    "options": [
+     "Fat acts through signals from the intestine, not on the muscle itself.",
+     "Right: CCK and other signals slow the stomach, since digesting fat takes time.",
+     "It passes well as small droplets in chyme.",
+     "Little fat is digested there."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-10",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug cuts the vagus nerve signals to the stomach. Which part of emptying suffers the most?",
+   "stimulus": "gut-motility-s3",
+   "options": [
+    "The emptying of the fatty soup",
+    "The grinding of solid pieces by the lower stomach",
+    "The relaxation of the upper stomach when the meal arrives",
+    "The closing of the lower esophageal sphincter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The upper stomach stores, the lower stomach grinds, and the duodenum decides the pace.",
+    "options": [
+     "Its rate is set mainly by the brake from the intestine, which is still there.",
+     "This is weakened, but the question asks which suffers most.",
+     "Right: the vagus holds the upper stomach loose. Without it, pressure rises and liquids are pushed out early.",
+     "That ring does not need the vagus to stay shut."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-11",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the swallowing reflex run to the end once it has started?",
+   "stimulus": "gut-motility-s3",
+   "options": [
+    "The whole sequence is programmed in the medulla",
+    "The esophagus has no sensors of its own",
+    "Peristalsis in the esophagus has no nerve control",
+    "The lower sphincter pulls the mouthful down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Protecting the airway is worth a program that cannot be stopped halfway.",
+    "options": [
+     "Right: the center fires its pattern of outputs in a fixed order.",
+     "It has sensors, and a mouthful that sticks starts a second wave.",
+     "Its wave is driven by the medulla through the vagus nerve.",
+     "A ring of muscle cannot pull anything."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-12",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The duodenum is given a salty solution that is far more concentrated than plasma. What happens to gastric emptying?",
+   "stimulus": "gut-motility-s3",
+   "options": [
+    "It speeds up, since the stomach must dilute the solution",
+    "It slows down, since a high osmolarity is one of the brakes",
+    "It does not change, since only energy counts",
+    "It stops completely until the solution has gone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The duodenum protects itself from a load it cannot handle.",
+    "options": [
+     "Water for diluting comes from the blood, not from the stomach.",
+     "Right: acid, fat, protein fragments and a high osmolarity all hold the stomach back.",
+     "Osmolarity is one of the signals the duodenum uses.",
+     "It is slowed, not stopped."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-13",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A migrating motor complex starts every 100 minutes and takes 90 minutes to travel 450 cm of small intestine. How far along is it 30 minutes after it started, in cm?",
+   "why": {
+    "correct": "450 × 30/90 = 150 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      450,
+      {
+       "fn": "div",
+       "args": [
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        450,
+        90
+       ]
+      },
+      "why": "That is the speed in cm/min. Multiply by the 30 minutes."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        450,
+        {
+         "fn": "div",
+         "args": [
+          30,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "The wave takes 90 minutes to travel. The 100 minutes is the gap between two waves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-14",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about segmentation are right? Select all that apply.",
+   "options": [
+    "It mixes the content with the juices",
+    "It is the main way the gut moves content toward the colon",
+    "It is more common than peristalsis while a meal is digested",
+    "It needs a wave that travels along the gut"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A meal takes about 3 to 5 hours to pass the small intestine.",
+    "options": [
+     "Right: content is pushed back and forth over the lining.",
+     "Not right: it moves it little. The gradient of slow waves and peristalsis do that.",
+     "Right: mixing and absorbing come first, and the content moves on slowly.",
+     "Not right: many places contract at once, each on its own."
+    ]
+   }
+  },
+  {
+   "id": "hph-gut-motility-15",
+   "unit": "digestive-physiology",
+   "topic": "gut-motility",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the gut between meals, after about 4 hours without food? Select all that apply.",
+   "options": [
+    "Segmentation gets stronger and mixes the leftovers",
+    "Strong waves sweep from the stomach to the end of the ileum",
+    "The waves clear leftovers and bacteria toward the colon",
+    "The stomach stops making any acid or juice"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Eating ends it at once, and the mixing pattern returns.",
+    "options": [
+     "Not right: segmentation nearly stops in the empty gut.",
+     "Right: this is the migrating motor complex.",
+     "Right: that is why it is called the housekeeper.",
+     "Not right: a small secretion goes on."
+    ]
+   }
+  }
+ ]
+}
