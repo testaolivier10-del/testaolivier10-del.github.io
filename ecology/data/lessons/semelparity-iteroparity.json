@@ -1,0 +1,71 @@
+{
+ "topic": "semelparity-iteroparity",
+ "hook": "In the forests of eastern Australia lives a small mouse-like marsupial, the antechinus. Each winter all males mate for two or three weeks. Then their immune systems fail, and within days there is not a single adult male left alive. The females live on to raise the young. Why would dying be the winning move?",
+ "prereq": [
+  {
+   "q": "What is the cost of reproduction?",
+   "options": [
+    "Lower later survival or breeding, paid for breeding now",
+    "The energy in one egg",
+    "The number of young that die"
+   ],
+   "correct": 0,
+   "why": "It is one of the main life history trade-offs.",
+   "review": "life-history-trade-offs"
+  },
+  {
+   "q": "λ is 1.5 one year and 0.5 the next. What happens over the two years?",
+   "options": [
+    "The population shrinks to 75%",
+    "It returns to the same size",
+    "It grows by 100%"
+   ],
+   "correct": 0,
+   "why": "1.5 × 0.5 = 0.75.",
+   "review": "geometric-growth"
+  }
+ ],
+ "figure": {
+  "figure": "semelparity-iteroparity-two-lives",
+  "caption": "A rosette plant that flowers once and one that flowers again and again."
+ },
+ "chain": [
+  {
+   "cause": "Adults have little chance of a second season",
+   "effect": "saving strength for it is worth little"
+  },
+  {
+   "cause": "A huge effort brings in far more than a modest one",
+   "effect": "one great bout beats several small ones"
+  },
+  {
+   "cause": "Adults live long and the young often fail",
+   "effect": "living to try again is worth more"
+  },
+  {
+   "cause": "Good and bad years cannot be told in advance",
+   "effect": "spreading births over years avoids ruin"
+  }
+ ],
+ "ideas": [
+  "Semelparous: breeds once. Iteroparous: breeds repeatedly. Length of life does not decide it.",
+  "Once: λ = <i>s</i><sub>0</sub><i>B</i>. Many times: λ = <i>s</i><sub>0</sub><i>B</i> + <i>s</i><sub>A</sub>, where <i>s</i><sub>0</sub> is survival of the young and <i>s</i><sub>A</sub> of adults.",
+  "An adult that lives is worth <i>s</i><sub>A</sub>/<i>s</i><sub>0</sub> newborns.",
+  "Bet hedging gives up some gains in good years to avoid a zero in bad ones."
+ ],
+ "misconception": {
+  "wrong": "A species that dies after breeding once has made an evolutionary mistake.",
+  "right": "Where a second chance is unlikely, or where one great effort pays best, it leaves more descendants."
+ },
+ "check": [
+  "eco-semelparity-iteroparity-2",
+  "eco-semelparity-iteroparity-3",
+  "eco-semelparity-iteroparity-4",
+  "eco-semelparity-iteroparity-5",
+  "eco-semelparity-iteroparity-9",
+  "eco-semelparity-iteroparity-10",
+  "eco-semelparity-iteroparity-11",
+  "eco-semelparity-iteroparity-12"
+ ],
+ "summary": "Some species breed once and die, and others breed many times. Compare them with λ: young that live, plus adults that live on. If adults rarely reach a second season, or if big efforts pay out of proportion, breeding once wins. If adults live long and the young often fail, repeated breeding wins. Where years vary, spreading the risk, or bet hedging, keeps the long run growth above zero."
+}

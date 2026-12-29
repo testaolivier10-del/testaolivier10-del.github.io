@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "semelparity-iteroparity-s1": {
+   "kind": "quantitative",
+   "title": "Two kinds of thistle",
+   "text": "In a large dry field, thistle type A flowers once at age 1 and dies. Type P flowers each year from age 1 on. A year's seedlings are counted just before flowering.",
+   "invented": true,
+   "table": {
+    "caption": "Two thistles (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Type A",
+     "Type P"
+    ],
+    "rows": [
+     [
+      "Seeds per flowering plant",
+      "120",
+      "50"
+     ],
+     [
+      "Chance that a seed is a flowering plant a year later",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Chance that a flowering plant lives to flower again",
+      "0",
+      "0.6"
+     ]
+    ]
+   }
+  },
+  "semelparity-iteroparity-s2": {
+   "kind": "quantitative",
+   "title": "Giant lobelias on Mount Kenya",
+   "text": "Truman Young (1990) compared two lobelias on the mountain. <i>Lobelia telekii</i> grows on dry rocky slopes, flowers once and dies. <i>Lobelia keniensis</i> lives mainly in moist valleys and flowers repeatedly. The table shows how long a <i>L. keniensis</i> rosette waits between flowerings.",
+   "source": "Young 1990, Evolutionary Ecology 4: 157 to 171 (rounded)",
+   "table": {
+    "caption": "Waiting times",
+    "cols": [
+     "Site of <i>L. keniensis</i>",
+     "Years between flowerings"
+    ],
+    "rows": [
+     [
+      "Wetter site",
+      "about 7 to 8"
+     ],
+     [
+      "Drier site",
+      "about 14"
+     ],
+     [
+      "Very dry site",
+      "about 16"
+     ]
+    ]
+   }
+  },
+  "semelparity-iteroparity-s3": {
+   "kind": "quantitative",
+   "title": "Seeds that wait",
+   "text": "A desert annual lives through good and bad years, which are equally common. In a good year, each seed that sprouts leaves 5 seeds. In a bad year it leaves none. A seed that stays asleep in the soil lives to the next year with a chance of 0.9.",
+   "invented": true,
+   "table": {
+    "caption": "Sprouting and growth (invented data for practice)",
+    "cols": [
+     "Share of seeds that sprout",
+     "λ in a good year",
+     "λ in a bad year"
+    ],
+    "rows": [
+     [
+      "100%",
+      "5.0",
+      "0"
+     ],
+     [
+      "50%",
+      "2.95",
+      "0.45"
+     ],
+     [
+      "10%",
+      "1.31",
+      "0.81"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-semelparity-iteroparity-1",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which species is semelparous?",
+   "options": [
+    "An agave that grows for 25 years, flowers once and dies",
+    "An oak that makes acorns each autumn for 200 years",
+    "A mouse that has six litters in its single year of life",
+    "A gull that lays three eggs each spring"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Semelparity is about the number of breeding bouts, not the length of life.",
+    "options": [
+     "Right: one great effort, then death. The number of years before it does not matter.",
+     "It breeds many times.",
+     "Its life is short, but it breeds more than once.",
+     "It breeds again and again."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-2",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is λ for type A?",
+   "stimulus": "semelparity-iteroparity-s1",
+   "why": {
+    "correct": "$\\lambda = 120 \\times 0.01 = 1.2$. No adult lives on, so the seeds are all that counts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "Only 1 seed in 100 becomes a flowering plant. Multiply by 0.01."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-3",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for λ of type P. Then give the number.",
+   "stimulus": "semelparity-iteroparity-s1",
+   "why": {
+    "correct": "New plants plus old plants: $50 \\times 0.01 + 0.6 = 0.5 + 0.6 = 1.1$."
+   },
+   "setup": {
+    "answer": "50*0.01+0.6",
+    "mistakes": [
+     {
+      "expr": "50*0.01",
+      "why": "The parents that live are part of next year's count. Add 0.6."
+     },
+     {
+      "expr": "50*0.01*0.6",
+      "why": "Survival of the parent does not act on its seeds. Add the two parts."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         50,
+         0.01
+        ]
+       },
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-4",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What adult survival would type P need to grow exactly as fast as type A? Give a decimal.",
+   "stimulus": "semelparity-iteroparity-s1",
+   "why": {
+    "correct": "$0.5 + s = 1.2$, so $s = 0.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.2,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "The new plants already give 0.5. The adults need to supply the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-5",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Weeding stops, and grass now shades out seedlings: the chance per seed falls to 0.005 for both types. Adults are not affected. Which type grows faster now?",
+   "stimulus": "semelparity-iteroparity-s1",
+   "options": [
+    "A, with 0.6 against 0.55",
+    "A, since it still makes the most seeds",
+    "P, with 0.85 against 0.6",
+    "Neither, since both lost half of their seedlings"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Poor survival of the young favors repeated breeding. Poor survival of adults favors one large effort.",
+    "options": [
+     "You left out one part of P. Its adults add 0.6.",
+     "$120 \\times 0.005 = 0.6$, and P reaches 0.85.",
+     "Right: $50 \\times 0.005 + 0.6 = 0.85$. When seedlings do badly, living on is worth more.",
+     "Both lost half, but P does not live by seedlings alone."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-6",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A rosette on a dry site has a lower chance to live to its next flowering than one on a wet site. What is one reason that the table shows?",
+   "stimulus": "semelparity-iteroparity-s2",
+   "options": [
+    "It has more seeds to make each time",
+    "It must live through about twice as many years first",
+    "It flowers more often, which wears it out",
+    "It grows at a lower and warmer place"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Even a small yearly risk adds up over a long wait.",
+    "options": [
+     "The table gives no seed numbers.",
+     "Right: 14 or 16 years against 7 or 8.",
+     "It flowers less often on dry sites.",
+     "The table does not say so, and height is not the point."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-7",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that a rosette lives through each year with a chance of 0.97. What is its chance to live through a wait of 14 years? Give a decimal.",
+   "stimulus": "semelparity-iteroparity-s2",
+   "why": {
+    "correct": "$0.97^{14} = 0.65$. Over 7 years it would be 0.81."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.97,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.58,
+      "why": "You took away 0.03 fourteen times. Multiply the yearly chances."
+     },
+     {
+      "value": 0.97,
+      "why": "That is for one year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-8",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "<i>L. telekii</i> makes about three to four times as many seeds in its single flowering as <i>L. keniensis</i> does in one flowering. In which place should flowering once pay best?",
+   "stimulus": "semelparity-iteroparity-s2",
+   "options": [
+    "In wet valleys, since plants there grow fast and flower often",
+    "In both alike, since its seed number is higher in both",
+    "In neither, since a plant that dies leaves no more seeds",
+    "On dry slopes, since a second flowering is unlikely there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This matches where the two species grow.",
+    "options": [
+     "Many later flowerings are what makes repeated breeding pay.",
+     "A repeated breeder may flower several more times on wet sites.",
+     "It has already left three to four times as many.",
+     "Right: with a poor chance of a next time, put it all into this time."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-9",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Check the table: what is λ in a good year if 50% sprout?",
+   "stimulus": "semelparity-iteroparity-s3",
+   "why": {
+    "correct": "Sprouted: $0.5 \\times 5 = 2.5$. Asleep: $0.5 \\times 0.9 = 0.45$. Together 2.95."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "The seeds that stay asleep are part of next year's seeds. Add 0.45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-10",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With 50% sprouting, what is the geometric mean of λ over one good and one bad year?",
+   "stimulus": "semelparity-iteroparity-s3",
+   "why": {
+    "correct": "$\\sqrt{2.95 \\times 0.45} = \\sqrt{1.33} = 1.15$ per year. The plant grows in the long run."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.95,
+        0.45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.7,
+      "why": "That is the ordinary mean. Growth multiplies, so take the root of the product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-11",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to a type whose seeds all sprout at once?",
+   "stimulus": "semelparity-iteroparity-s3",
+   "options": [
+    "It is wiped out in the first bad year",
+    "It wins, since its mean λ of 2.5 is the highest",
+    "It grows as fast as the others in the long run",
+    "It turns into the type with 50% sprouting"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leaving seeds asleep is bet hedging: lower gains in good years, but no ruin in bad ones.",
+    "options": [
+     "Right: λ = 0 in that year, and nothing is left to grow from.",
+     "A mean does not help once the number is 0.",
+     "Its geometric mean is 0.",
+     "Individuals do not switch in this example."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-12",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about breeding once or many times.",
+   "why": {
+    "correct": "Two questions: is there a next time, and is it risky to put all eggs into one basket?"
+   },
+   "specific": {
+    "frame": "Breeding once is favored when adults have a ___ chance to live to the next season and when a large effort pays ___ in proportion than a small one. Breeding many times is favored when the survival of the young is ___ from year to year.",
+    "slots": {
+     "a": {
+      "label": "Adult survival",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then there is much to gain from living on."
+      }
+     },
+     "b": {
+      "label": "Large effort pays",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then it is better to split the effort into several bouts."
+      }
+     },
+     "c": {
+      "label": "Survival of the young",
+      "options": [
+       "unpredictable",
+       "steady and high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then one great effort carries little risk."
+      }
+     }
+    },
+    "model": "Breeding once is favored when adults have a low chance to live to the next season and when a large effort pays more in proportion than a small one. Breeding many times is favored when the survival of the young is unpredictable from year to year."
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-13",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts fit the idea that large efforts pay out of proportion? Select all that apply.",
+   "options": [
+    "A bird with 6 eggs raises no more chicks than one with 4",
+    "Yucca-like plants with taller flower stalks get far more visits per flower",
+    "A tree makes seeds in the same amount each year",
+    "A lizard lays small clutches three times a summer"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "If the last unit of effort brings in more than the first, it is best to go all the way.",
+    "options": [
+     "No: here a larger effort pays less in proportion.",
+     "Right: one giant stalk gives more than several small ones with the same total.",
+     "No: nothing here compares large with small efforts.",
+     "No: this is repeated breeding with small efforts."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-14",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cole showed that, with perfect survival, breeding once with <i>B</i> + 1 young matches breeding each year for good with <i>B</i> young. Why do so many species still breed repeatedly?",
+   "options": [
+    "Because most animals are unable to make one more young",
+    "Because young survive much worse than adults",
+    "Because species that breed once are less advanced",
+    "Because his math was wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If only 1 newborn in 50 grows up, an adult that lives is worth 50 newborns.",
+    "options": [
+     "Many could make more than one extra.",
+     "Right: then one living adult is worth far more than one extra newborn.",
+     "Neither way is more advanced. Each fits certain conditions.",
+     "The math is right. The assumption of equal, perfect survival is what fails."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-15",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A perennial has 20 seedlings a year and its adults live with a chance of 0.8 a year. A seedling lives to flower with a chance of 0.05. How many seedlings would a type that breeds once need to match it?",
+   "why": {
+    "correct": "Set $0.05B = 0.05 \\times 20 + 0.8 = 1.8$. So $B = \\frac{1.8}{0.05} = 36$: the 20 it had, plus 16 to make up for the lost adult."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      20,
+      {
+       "fn": "div",
+       "args": [
+        0.8,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "seedlings",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "One extra is enough only if seedlings live as well as adults do."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        0.8
+       ]
+      },
+      "why": "The adult must be replaced by seedlings. It is worth 0.8/0.05 = 16 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-16",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want to test whether flowering costs a perennial its later survival. Which plan is best?",
+   "options": [
+    "Compare survival of plants that flowered with plants that did not",
+    "Compare survival of a species that flowers once with one that flowers often",
+    "Count the flowers on dead plants and on living ones",
+    "Remove flower buds from plants picked by lot, and follow both groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To find a cost, change the effort yourself and let chance pick the plants.",
+    "options": [
+     "Weak plants may skip flowering and also die more often. That hides the cost.",
+     "The two species differ in many ways.",
+     "The cause could run either way, and size would matter too.",
+     "Right: the groups then differ in flowering and in little else."
+    ]
+   }
+  },
+  {
+   "id": "eco-semelparity-iteroparity-17",
+   "unit": "life-tables-histories",
+   "topic": "semelparity-iteroparity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A squid breeds once and lays 5,000 eggs, half of them female. The population is steady. What share of female eggs must live to breed? Give a decimal.",
+   "why": {
+    "correct": "One daughter must replace her: $\\frac{1}{2500} = 0.0004$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2500
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        5000
+       ]
+      },
+      "why": "Count the female eggs only, 2,500."
+     }
+    ]
+   }
+  }
+ ]
+}
