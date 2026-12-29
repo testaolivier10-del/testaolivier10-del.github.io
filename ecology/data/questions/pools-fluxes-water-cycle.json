@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "pools-fluxes-water-cycle-s1": {
+   "kind": "quantitative",
+   "title": "Two lakes in one valley",
+   "text": "Both lakes keep the same level from year to year. In both, water mixes well.",
+   "invented": true,
+   "table": {
+    "caption": "Water in two lakes (invented data for practice)",
+    "cols": [
+     "Lake",
+     "Volume (million m³)",
+     "Outflow (million m³ per year)"
+    ],
+    "rows": [
+     [
+      "Upper lake",
+      "36",
+      "4.5"
+     ],
+     [
+      "Lower lake",
+      "18",
+      "12"
+     ]
+    ]
+   }
+  },
+  "pools-fluxes-water-cycle-s2": {
+   "kind": "quantitative",
+   "title": "A year in a hill basin",
+   "text": "Rain that falls on a small basin leaves by the one stream or goes back to the air. The rock below lets no water through. Each amount is given as a depth of water over the whole basin.",
+   "invented": true,
+   "table": {
+    "caption": "Water budget of a basin (invented data for practice)",
+    "cols": [
+     "Term",
+     "mm per year"
+    ],
+    "rows": [
+     [
+      "Rain and snow",
+      "980"
+     ],
+     [
+      "Stream flow",
+      "410"
+     ],
+     [
+      "Gain in soil water",
+      "20"
+     ]
+    ]
+   }
+  },
+  "pools-fluxes-water-cycle-s3": {
+   "kind": "quantitative",
+   "title": "The water of the world",
+   "text": "Volumes are from Shiklomanov (1993), as listed by the US Geological Survey. Fluxes are from Trenberth and colleagues (2007). All are rounded.",
+   "source": "Shiklomanov 1993 (US Geological Survey); Trenberth and colleagues 2007",
+   "table": {
+    "caption": "Global pools and fluxes of water",
+    "cols": [
+     "Pool or flux",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Ocean",
+      "1,338,000 thousand km³"
+     ],
+     [
+      "Water in the air",
+      "12.9 thousand km³"
+     ],
+     [
+      "Evaporation from the ocean",
+      "413 thousand km³ per year"
+     ],
+     [
+      "Rain and snow on the ocean",
+      "373 thousand km³ per year"
+     ],
+     [
+      "Rain and snow on land",
+      "113 thousand km³ per year"
+     ],
+     [
+      "Evaporation and transpiration on land",
+      "73 thousand km³ per year"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-pools-fluxes-water-cycle-1",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a flux?",
+   "options": [
+    "The 5 million m³ of water that a reservoir holds in May",
+    "The 300 mm of water that a crop transpires per year",
+    "The carbon held in the wood of a tree",
+    "The share of salt in sea water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the time in the unit. A flux always has one.",
+    "options": [
+     "An amount at one moment is a pool.",
+     "Right: it is an amount that moves in a given time.",
+     "That is held in one place, so it is a pool.",
+     "A share is neither an amount nor a movement."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-2",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the residence time of water in the upper lake, in years?",
+   "stimulus": "pools-fluxes-water-cycle-s1",
+   "why": {
+    "correct": "$\\frac{36}{4.5} = 8$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "residence",
+     "args": [
+      36,
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.5,
+        36
+       ]
+      },
+      "why": "You divided the flux by the pool. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-3",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is it in the lower lake, in years?",
+   "stimulus": "pools-fluxes-water-cycle-s1",
+   "why": {
+    "correct": "$\\frac{18}{12} = 1.5$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "residence",
+     "args": [
+      18,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference. Divide the volume by the outflow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-4",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A single spill puts 200 kg of a dye into the upper lake. The dye does not break down and leaves with the outflow. In a mixed lake the amount falls as $e^{-t/T}$, with <i>T</i> the residence time. Write the setup for the kg left after 12 years. Then give the number.",
+   "stimulus": "pools-fluxes-water-cycle-s1",
+   "why": {
+    "correct": "$200 \\times e^{-12/8} = 200 \\times 0.223 = 44.6$ kg."
+   },
+   "setup": {
+    "answer": "200 * e^(-12/8)",
+    "mistakes": [
+     {
+      "expr": "200 - 200*12/8",
+      "why": "That gives a negative amount. Each year takes a share of what is left, not a fixed amount."
+     },
+     {
+      "expr": "200 * e^(-12*8)",
+      "why": "Divide the time by the residence time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       200,
+       {
+        "fn": "exp",
+        "args": [
+         -1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-5",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Farms start to take 2 million m³ a year from the stream that feeds the lower lake. The lake keeps its volume. What happens to the residence time?",
+   "stimulus": "pools-fluxes-water-cycle-s1",
+   "options": [
+    "It gets shorter, since less water passes through the lake",
+    "It stays the same, since the volume has not changed",
+    "It depends on the depth, which is not given",
+    "It gets longer: 1.8 years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same pool, smaller flux: longer residence time.",
+    "options": [
+     "Less flow means that each drop stays longer.",
+     "The flux counts too, and it falls to 10.",
+     "Volume and flow are enough.",
+     "Right: 18/10 = 1.8. Any pollutant would also take longer to wash out."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-6",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much water went back to the air by evaporation and transpiration, in mm?",
+   "stimulus": "pools-fluxes-water-cycle-s2",
+   "why": {
+    "correct": "In minus out equals the change: $980 - 410 - E = 20$, so $E = 550$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      980,
+      430
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 570,
+      "why": "You left out the 20 mm that stayed in the soil."
+     },
+     {
+      "value": 590,
+      "why": "The gain in soil water was not lost to the air. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-7",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the rain and snow left by the stream?",
+   "stimulus": "pools-fluxes-water-cycle-s2",
+   "why": {
+    "correct": "$\\frac{410}{980} = 42\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      410,
+      980
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        410,
+        550
+       ]
+      },
+      "why": "Divide by the rain and snow, 980 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-8",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pines are planted on the old pasture of the basin. Twenty years later stream flow is lower, though rain is the same. What is the best explanation?",
+   "stimulus": "pools-fluxes-water-cycle-s2",
+   "options": [
+    "Trees send more water back to the air",
+    "Trees turn most of the water into wood",
+    "Trees make the rain run off faster",
+    "Trees push water down into the solid rock"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With the same rain, more to the air means less for the stream.",
+    "options": [
+     "Right: deep roots and a tall wet canopy raise transpiration and evaporation.",
+     "Wood takes up a tiny share of the water that a tree uses.",
+     "That would raise stream flow, not lower it.",
+     "The text says that the rock lets no water through."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-9",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could you test the effect of the pines on stream flow best?",
+   "stimulus": "pools-fluxes-water-cycle-s2",
+   "options": [
+    "Measure the stream in the pine basin for one more year",
+    "Ask people who have lived in the valley for long how the stream used to be",
+    "Compare planted and pasture basins, before and after planting",
+    "Compare the stream with a river in another country"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the before-after-control-impact design from the topic on experiments.",
+    "options": [
+     "One basin and one year cannot separate trees from weather.",
+     "Memory gives no measured flow.",
+     "Right: the pasture basins show what weather alone does.",
+     "Too much else differs."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-10",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does water stay in the air on average, in days? (1 year = 365 days)",
+   "stimulus": "pools-fluxes-water-cycle-s3",
+   "why": {
+    "correct": "All that falls: $373 + 113 = 486$ thousand km³ per year. $\\frac{12.9}{486} \\times 365 = 9.7$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      365,
+      {
+       "fn": "residence",
+       "args": [
+        12.9,
+        486
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        365,
+        {
+         "fn": "div",
+         "args": [
+          12.9,
+          113
+         ]
+        }
+       ]
+      },
+      "why": "You used the rain on land alone. Water leaves the air over the ocean too."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        365,
+        {
+         "fn": "div",
+         "args": [
+          12.9,
+          373
+         ]
+        }
+       ]
+      },
+      "why": "You used the rain on the ocean alone. Add the rain on land."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-11",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much water must flow from land to the ocean each year, in thousand km³, to keep both in balance?",
+   "stimulus": "pools-fluxes-water-cycle-s3",
+   "why": {
+    "correct": "Land gains $113 - 73 = 40$. The ocean loses $413 - 373 = 40$. The two agree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      113,
+      73
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 186,
+      "why": "You added. Take what goes back to the air away from what falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-12",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A share of the rain on land began as water that evaporated from land. What do the numbers say about cutting down a large forest?",
+   "stimulus": "pools-fluxes-water-cycle-s3",
+   "options": [
+    "It would leave rain as it is, since the ocean supplies it",
+    "It could lower rain downwind, as less water rises",
+    "It would raise rain, since bare soil dries slower",
+    "It would raise the amount of water in the ocean by half"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$\\frac{73}{113} = 65\\%$ of the rain on land goes back to the air there.",
+    "options": [
+     "Land sends 73 thousand km³ to the air each year.",
+     "Right: evaporation and transpiration on land equal about two thirds of the rain on land.",
+     "Bare soil returns less water over a year than a forest with deep roots.",
+     "The fluxes on land are tiny next to the ocean pool."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-13",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pond has a steady level. Which changes would shorten the residence time of its water? Select all that apply.",
+   "options": [
+    "Mud fills half of the pond, and the flow stays the same",
+    "A drier climate cuts inflow and outflow by half",
+    "A new ditch doubles inflow and outflow",
+    "The pond is dug out to twice its volume"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Residence time is pool divided by flux.",
+    "options": [
+     "Right: a smaller pool with the same flux.",
+     "Not right: a smaller flux makes it longer.",
+     "Right: the same pool with twice the flux.",
+     "Not right: a larger pool makes it longer."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-14",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An aquifer below farmland holds 90 km³ of water. Rain adds 0.6 km³ a year, and wells take 1.8 km³ a year. No other flow matters. After how many years is it empty at this rate?",
+   "why": {
+    "correct": "The net loss is $1.8 - 0.6 = 1.2$ km³ a year. $\\frac{90}{1.2} = 75$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That leaves out the recharge from rain."
+     },
+     {
+      "value": 150,
+      "why": "You divided by the recharge. Use the net loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-15",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about paving a field for a parking lot.",
+   "why": {
+    "correct": "The same rain takes another path. Less of it recharges groundwater, so the stream is often lower in dry weeks."
+   },
+   "specific": {
+    "frame": "Before paving, much of the rain soaks into the ground. After paving, infiltration ___, surface runoff ___, and the stream nearby rises ___ after a storm.",
+    "slots": {
+     "a": {
+      "label": "Infiltration",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Asphalt lets little water through."
+      }
+     },
+     "b": {
+      "label": "Surface runoff",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water that cannot soak in flows over the ground."
+      }
+     },
+     "c": {
+      "label": "The stream",
+      "options": [
+       "faster and higher",
+       "more slowly and less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water that runs over a hard surface arrives soon and all at once."
+      }
+     }
+    },
+    "model": "Infiltration falls, surface runoff rises, and the stream rises faster and higher after a storm."
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-16",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Why does phosphorus have no large pool in the air, while nitrogen does?",
+   "options": [
+    "Phosphorus atoms are too heavy to be moved by wind",
+    "Plants take phosphorus out of the air faster than rock can supply it",
+    "Phosphorus forms no common gas on Earth",
+    "Phosphorus occurs in living things alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Elements with a gas can spread around the globe in weeks or months. The others move with water and dust.",
+    "options": [
+     "Dust carries phosphorus across oceans.",
+     "There was hardly any gas for them to take.",
+     "Right: it moves with water, dust and living things. Nitrogen gas makes up most of the air.",
+     "Most of it is in rock and sediment."
+    ]
+   }
+  },
+  {
+   "id": "eco-pools-fluxes-water-cycle-17",
+   "unit": "nutrient-cycles",
+   "topic": "pools-fluxes-water-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two wells were polluted with nitrate. Well 1 taps water that fell as rain about 3 years ago, well 2 water that is about 60 years old. Farmers stop using fertilizer. What should the owners expect?",
+   "options": [
+    "Well 1 improves first, well 2 may take decades",
+    "Both improve in the next rainy season",
+    "Well 2 improves first, since old water is cleaner",
+    "Neither improves, since groundwater does not move"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A long residence time means a long delay between a change in the source and a change in the pool.",
+    "options": [
+     "Right: old water is still on its way, and it carries the nitrate of its time.",
+     "Rain has to travel through the ground to reach a well.",
+     "Its water may even get worse for a time, as polluted water from later years arrives.",
+     "Groundwater moves, but slowly."
+    ]
+   }
+  }
+ ]
+}
