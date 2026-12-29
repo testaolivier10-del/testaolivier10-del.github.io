@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "sex-linked-traits-s1": {
+   "kind": "quantitative",
+   "title": "Small wings, crossed both ways",
+   "text": "In fruit flies females are XX and males are XY. A lab has a line with tiny wings that breeds true. The usual, long wings are the wild type. The lab made the cross in both directions.",
+   "invented": true,
+   "table": {
+    "caption": "First generation of two crosses (invented data for practice)",
+    "cols": [
+     "Cross",
+     "Mother",
+     "Father",
+     "Daughters",
+     "Sons"
+    ],
+    "rows": [
+     [
+      "1",
+      "long wings",
+      "tiny wings",
+      "all long",
+      "all long"
+     ],
+     [
+      "2",
+      "tiny wings",
+      "long wings",
+      "all long",
+      "all tiny"
+     ]
+    ]
+   }
+  },
+  "sex-linked-traits-s2": {
+   "kind": "pedigree",
+   "title": "A skin condition in one family",
+   "text": "In X-linked ichthyosis the skin is dry and scaly. The allele is recessive and rare. Assume that no one who married into the family carries it and that no new changes occurred.",
+   "invented": true,
+   "pedigree": {
+    "trait": "X-linked ichthyosis",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f"
+     },
+     {
+      "id": "II-5",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-6",
+      "sex": "m"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "parents": [
+       "II-6",
+       "II-5"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-6",
+       "II-5"
+      ]
+     }
+    ],
+    "mode": "XR"
+   }
+  },
+  "sex-linked-traits-s3": {
+   "kind": "quantitative",
+   "title": "One allele, two very different numbers",
+   "text": "A recessive allele sits on 5% of the X chromosomes in a population. A study looks at 2,000 men and 2,000 women chosen at random. Assume that a woman’s two X chromosomes are independent draws.",
+   "invented": true,
+   "table": {
+    "caption": "The study (invented data for practice)",
+    "cols": [
+     "Group",
+     "X chromosomes per person",
+     "Needed for the trait"
+    ],
+    "rows": [
+     [
+      "Men",
+      "1",
+      "1 copy"
+     ],
+     [
+      "Women",
+      "2",
+      "2 copies"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-sex-linked-traits-1",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are males more often affected by X-linked recessive conditions?",
+   "options": [
+    "Their X chromosome changes more often than that of females",
+    "They have one X, so one copy of the allele is enough",
+    "Their Y carries a second copy of the harmful allele",
+    "Recessive alleles become dominant in males"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A male has one X, from his mother, and what it carries shows.",
+    "options": [
+     "The number of copies matters here, not how often they change.",
+     "Right: there is no second X that could carry a working allele.",
+     "The Y lacks most of the genes found on the X.",
+     "The allele is the same. There is just no other allele to hide it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-2",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result shows that the gene is on the X chromosome?",
+   "stimulus": "sex-linked-traits-s1",
+   "options": [
+    "The offspring of cross 1 have long wings",
+    "Tiny wings are rarer than long wings in the offspring",
+    "The daughters of both crosses have long wings",
+    "The two crosses give different results for sons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a gene on an autosome, swapping the parents changes nothing.",
+    "options": [
+     "That fits a recessive allele on any chromosome.",
+     "Counts like this can come from an autosome as well.",
+     "That shows that long is dominant, not where the gene is.",
+     "Right: a son gets his X from his mother, so it matters which parent has tiny wings."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-3",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the genotype of the daughters of cross 2? Use <i>m</i> for the tiny-wing allele and + for the wild type.",
+   "stimulus": "sex-linked-traits-s1",
+   "options": [
+    "X<sup>+</sup>X<sup><i>m</i></sup>",
+    "X<sup><i>m</i></sup>X<sup><i>m</i></sup>",
+    "X<sup>+</sup>X<sup>+</sup>",
+    "X<sup><i>m</i></sup>Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A daughter gets one X from each parent.",
+    "options": [
+     "Right: X<sup>+</sup> from the father and X<sup><i>m</i></sup> from the mother.",
+     "They would have tiny wings.",
+     "Their mother has no X<sup>+</sup> to give.",
+     "That is the genotype of the sons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-4",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sons and daughters of cross 2 are mated with each other. What fraction of <i>all</i> offspring do you expect to have tiny wings?",
+   "stimulus": "sex-linked-traits-s1",
+   "why": {
+    "correct": "X<sup>+</sup>X<sup><i>m</i></sup> × X<sup><i>m</i></sup>Y gives four equal classes: X<sup>+</sup>X<sup><i>m</i></sup> (long), X<sup><i>m</i></sup>X<sup><i>m</i></sup> (tiny), X<sup>+</sup>Y (long) and X<sup><i>m</i></sup>Y (tiny). Half are tiny."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That fits cross 1, where the father of the next generation has long wings. Here he has tiny wings."
+     },
+     {
+      "value": 0.75,
+      "why": "No parent here gives a 3:1 ratio. Write the four classes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-5",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The offspring of cross 1 are mated with each other. What fraction of the <i>sons</i> do you expect to have tiny wings?",
+   "stimulus": "sex-linked-traits-s1",
+   "why": {
+    "correct": "The mother is X<sup>+</sup>X<sup><i>m</i></sup> and gives each X to half of her sons. So half of the sons have tiny wings, and no daughters do."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the share among all offspring. The question asks about sons."
+     },
+     {
+      "value": 1,
+      "why": "The mother has one X with the wild type allele, and half of the sons get it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-6",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "I-1 has the condition, and his son II-3 does not. Why?",
+   "stimulus": "sex-linked-traits-s2",
+   "options": [
+    "II-3 was lucky, since each son had a chance of 1/2",
+    "II-3 has the allele, but it does not show in him",
+    "II-3 got a Y from his father, not his X",
+    "II-3 got an X without the allele from his father"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A son never gets an X-linked allele from his father.",
+    "options": [
+     "I-1 could not pass his X to any son, so there was no risk from him.",
+     "A male with the allele has no second X to hide it.",
+     "Right: a father gives his X to daughters and his Y to sons.",
+     "He got his X from his mother."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-7",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What can you say about II-2 and II-5?",
+   "stimulus": "sex-linked-traits-s2",
+   "options": [
+    "One of them is a carrier, and the other may not be",
+    "Both are certain to be carriers",
+    "Neither is a carrier, since both are unaffected",
+    "Each has a chance of 2/3 of being a carrier"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All daughters of an affected man carry the allele.",
+    "options": [
+     "Each of them got the one X that their father has.",
+     "Right: their father gave each of them his only X, and both have an affected son.",
+     "A female with one copy is usually unaffected.",
+     "That number is for a recessive allele on an autosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-8",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "II-2 is expecting another child. What is the chance that it will be an affected son?",
+   "stimulus": "sex-linked-traits-s2",
+   "why": {
+    "correct": "A son has a chance of 1/2, and he gets the X with the allele half the time: 1/4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.5,
+      0.5
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance for a child who is known to be a son."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "II-2 is certain to be a carrier, so there is no third 1/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-9",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the chance that III-2 will have an affected son as her first child?",
+   "stimulus": "sex-linked-traits-s2",
+   "why": {
+    "correct": "III-2 got the allele from her carrier mother with a chance of 1/2. Then son 1/2, and the X with the allele 1/2: $\\frac{1}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That would be right if she were known to be a carrier. She has a chance of 1/2."
+     },
+     {
+      "value": 0.5,
+      "why": "That is her chance of being a carrier. Go on to the child."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-10",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 2,000 men do you expect to show the trait?",
+   "stimulus": "sex-linked-traits-s3",
+   "why": {
+    "correct": "A man has one X, so 5% show it: $2000 \\times 0.05 = 100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the percent, or the number of women. Take 5% of 2,000."
+     },
+     {
+      "value": 50,
+      "why": "You halved the number. A man has one X, and it either carries the allele or not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-11",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of the 2,000 women do you expect to show it?",
+   "stimulus": "sex-linked-traits-s3",
+   "why": {
+    "correct": "Both X chromosomes must carry it: $0.05 \\times 0.05 = 0.0025$, and $2000 \\times 0.0025 = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      {
+       "fn": "pow",
+       "args": [
+        0.05,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is for one X. A woman needs the allele on both."
+     },
+     {
+      "value": 200,
+      "why": "You added the two chances. Both are needed, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-12",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The allele becomes rarer, on 1% of X chromosomes. What happens to the ratio of affected men to affected women?",
+   "stimulus": "sex-linked-traits-s3",
+   "options": [
+    "It rises from 20:1 to 100:1",
+    "It stays at 20:1",
+    "It falls from 20:1 to 4:1",
+    "It becomes 1:1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why the rarest X-linked recessive conditions are seen almost only in males.",
+    "options": [
+     "Right: 1% of men against 0.01% of women. The rarer the allele, the fewer women have two copies.",
+     "The share of men falls in step with the allele, but the share of women falls with its square.",
+     "Women become rarer among the affected, not more common.",
+     "That is the pattern for a gene on an autosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-13",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cat with patches of orange and black fur is nearly always female. The gene for orange is on the X. What makes the patches?",
+   "options": [
+    "Orange and black alleles blend in some cells but not in others",
+    "Each skin cell loses one of its two X chromosomes",
+    "In each cell one X is switched off, and which one varies",
+    "A second gene on the Y chromosome turns black fur orange"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The choice is made early in the embryo, at random, and passed on in mitosis.",
+    "options": [
+     "Alleles do not blend. Each patch has one full color.",
+     "Both X chromosomes are still there. One is packed away.",
+     "Right: descendants of a cell keep its choice, so whole patches have one color.",
+     "A usual female cat has no Y."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-14",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "In birds the sexes are the other way round: males are ZZ and females are ZW. In a line of ducks a recessive allele on the Z gives pale feathers. A pale male is mated with a dark female. What do the ducklings look like?",
+   "options": [
+    "Both sons and daughters are dark",
+    "The sons are pale, and the daughters are dark",
+    "Half of each sex are pale",
+    "The daughters are pale, and the sons are dark"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find the sex with one copy. In birds it is the female.",
+    "options": [
+     "A daughter gets her one Z from her pale father.",
+     "That is the pattern you would expect with XX and XY. Work it out with ZW.",
+     "That would need a father with two different alleles.",
+     "Right: daughters get Z from the father alone. Sons also get a dominant allele from the mother."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-15",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A woman carries one copy of an X-linked recessive allele, and her partner does not have it. Write the setup for the chance that both of their first two children are unaffected. Then give the number.",
+   "why": {
+    "correct": "Among the four equal classes of children, affected sons are one: 1/4. A child is unaffected with a chance of 3/4, so two in a row have $\\frac{9}{16}$."
+   },
+   "setup": {
+    "answer": "(3/4) * (3/4)",
+    "mistakes": [
+     {
+      "expr": "(1/2) * (1/2)",
+      "why": "Half of the <i>sons</i> are affected. Among all children it is 1/4."
+     },
+     {
+      "expr": "(3/4) + (3/4)",
+      "why": "Both children must be unaffected, so multiply. The sum is above 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.75,
+       2
+      ]
+     },
+     "prob": true,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-16",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trait is rare. Which observations would rule out X-linked recessive inheritance? Assume no new changes. Select all that apply.",
+   "options": [
+    "An unaffected mother has an affected son",
+    "An affected mother has an unaffected son",
+    "An affected man has unaffected daughters",
+    "An affected daughter has an unaffected father"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Test the claim by asking which X each person got.",
+    "options": [
+     "Not ruled out: she can be a carrier.",
+     "Ruled out: both of her X chromosomes carry the allele, and her son has one of them.",
+     "Not ruled out: they are carriers.",
+     "Ruled out: she needs a copy from him, and it would show in him."
+    ]
+   }
+  },
+  {
+   "id": "gbi-sex-linked-traits-17",
+   "unit": "chromosome-inheritance",
+   "topic": "sex-linked-traits",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is true of the human Y chromosome? Select all that apply.",
+   "options": [
+    "It carries as many genes as the X",
+    "A father passes it to half of his sons",
+    "It carries a gene that starts the development of testes",
+    "It pairs with an autosome in meiosis"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Y-linked traits pass from father to every son. There are few of them.",
+    "options": [
+     "Not right: it has far fewer.",
+     "Not right: every son gets it.",
+     "Right: the gene is called <i>SRY</i>.",
+     "Not right: it pairs with the X at small matching regions near its ends."
+    ]
+   }
+  }
+ ]
+}
