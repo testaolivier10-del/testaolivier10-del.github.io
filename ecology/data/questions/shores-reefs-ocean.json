@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "shores-reefs-ocean-s1": {
+   "kind": "quantitative",
+   "title": "Three heights on a rocky shore",
+   "text": "Loggers on a rocky shore record how long three spots are out of the water, how hot the rock gets, and which animal covers most of it.",
+   "invented": true,
+   "table": {
+    "caption": "Conditions on a shore in July (invented data for practice)",
+    "cols": [
+     "Height above low tide (m)",
+     "Time in air (% of the day)",
+     "Highest rock temperature (°C)",
+     "Main animal"
+    ],
+    "rows": [
+     [
+      "3.5",
+      "85",
+      "41",
+      "small barnacle"
+     ],
+     [
+      "2.0",
+      "50",
+      "33",
+      "mussel"
+     ],
+     [
+      "0.5",
+      "8",
+      "21",
+      "sea star, anemone"
+     ]
+    ]
+   }
+  },
+  "shores-reefs-ocean-s2": {
+   "kind": "visual",
+   "title": "Snow in the sea",
+   "text": "Dead cells and droppings sink from the lighted layer. Bacteria eat most of them on the way. Measurements in the Pacific fit $F = F_{100} (z/100)^{-0.86}$, where $z$ is the depth in m (100 or more) and $F_{100}$ is the carbon that sinks past 100 m. Take $F_{100} = 50$ mg of carbon per m² a day.",
+   "source": "Equation from Martin and others, Deep-Sea Research 34 (1987), exponent rounded; the value of 50 is invented",
+   "figure": "ocean-zones-snow"
+  },
+  "shores-reefs-ocean-s3": {
+   "kind": "quantitative",
+   "title": "Where the sea is green",
+   "text": "An early estimate split the sea into three parts by how much carbon algae take up.",
+   "source": "Rounded values from Ryther, Science 166 (1969). Later satellite estimates are higher in total, with a similar pattern",
+   "table": {
+    "caption": "Carbon taken up by algae in the sea",
+    "cols": [
+     "Part of the sea",
+     "Area (million km²)",
+     "Carbon taken up (g per m² a year)"
+    ],
+    "rows": [
+     [
+      "Open ocean",
+      "326",
+      "50"
+     ],
+     [
+      "Coastal waters",
+      "36",
+      "100"
+     ],
+     [
+      "Upwelling areas",
+      "0.36",
+      "300"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-shores-reefs-ocean-1",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do zooxanthellae do for a reef-building coral?",
+   "options": [
+    "They build the limestone skeleton that forms the reef",
+    "They make sugar in the light and pass much of it on",
+    "They catch small animals with their stinging tentacles",
+    "They clean the coral of mud that settles on it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why reef-building corals need clear, shallow water: their partners need light.",
+    "options": [
+     "The coral animal lays down the skeleton.",
+     "Right: they live inside the coral and can supply most of its energy.",
+     "Tentacles belong to the coral animal. It does catch some food that way.",
+     "Corals shed mud with slime."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-2",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours a day is the mussel zone under water?",
+   "stimulus": "shores-reefs-ocean-s1",
+   "why": {
+    "correct": "It is in air for 50% of the day, so it is under water for the other 50%: $24 \\times 0.50 = 12$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the percent. Turn it into hours of a 24 hour day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-3",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What most likely sets the upper limit of the anemones?",
+   "stimulus": "shores-reefs-ocean-s1",
+   "options": [
+    "Heat and drying at low tide",
+    "A lack of oxygen in the air at low tide",
+    "A lack of light near the top of the shore",
+    "The weight of the water at high tide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Physical stress often sets the upper limit on a shore. Living neighbors often set the lower one.",
+    "options": [
+     "Right: higher up they would sit in the air for hours on hot rock.",
+     "Air has far more oxygen than water.",
+     "The top of the shore is the brightest part.",
+     "The water is shallowest at the top."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-4",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A heat wave hits when the lowest tides of the month fall at noon. Which animals are most at risk?",
+   "stimulus": "shores-reefs-ocean-s1",
+   "options": [
+    "Those at 0.5 m, because they are under water longest",
+    "Fish that swim off the shore at high tide",
+    "Those at 3.5 m, already close to their limit",
+    "Each of the three to the same extent, since the heat is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When low tide comes at night, the same heat wave does far less harm. Timing matters as much as temperature.",
+    "options": [
+     "Water shields them for most of the day.",
+     "They leave with the water.",
+     "Right: they sit in air the longest, and rock there reaches 41 °C on an ordinary hot day.",
+     "Time in air differs by a factor of ten."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-5",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much carbon sinks past 1,000 m, in mg a day under each square meter?",
+   "stimulus": "shores-reefs-ocean-s2",
+   "why": {
+    "correct": "$\\frac{1000}{100} = 10$ and $10^{-0.86} = 0.138$. So $50 \\times 0.138 = 6.9$ mg per m² a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "allometry",
+     "args": [
+      50,
+      10,
+      -0.86
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "A power of −1 would give one tenth. Here the power is −0.86."
+     },
+     {
+      "from": {
+       "fn": "allometry",
+       "args": [
+        50,
+        10,
+        0.86
+       ]
+      },
+      "why": "The minus sign is missing. Less must arrive in the deep, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-6",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the carbon that passes 100 m gets as far as 4,000 m?",
+   "stimulus": "shores-reefs-ocean-s2",
+   "why": {
+    "correct": "$\\frac{4000}{100} = 40$ and $40^{-0.86} = 0.042$, so about 4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        40,
+        -0.86
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is $1/40$. The power is −0.86, not −1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-7",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the equation mean for animals on the deep sea floor?",
+   "stimulus": "shores-reefs-ocean-s2",
+   "options": [
+    "They get more food the deeper they live",
+    "They depend on food made by plants on the spot",
+    "They get their food within hours after it is made",
+    "They live on a small part of what sinks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A dead whale is a feast for this reason: it brings years' worth of food to one spot.",
+    "options": [
+     "The amount falls with depth.",
+     "There is no light for plants at that depth.",
+     "Small bits take days to weeks to sink that far.",
+     "Right: most has been eaten on the way."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-8",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many billion metric tons of carbon do algae of the open ocean take up in a year? (1 million km² is 10<sup>12</sup> m², and 1 billion tons is 10<sup>15</sup> g.)",
+   "stimulus": "shores-reefs-ocean-s3",
+   "why": {
+    "correct": "$326 \\times 10^{12} \\times 50 = 1.63 \\times 10^{16}$ g, which is 16.3 billion tons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        326,
+        50
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          36,
+          100
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is for coastal waters."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        326,
+        50
+       ]
+      },
+      "why": "The number is right, but the unit is off by a thousand. Divide $1.63 \\times 10^{16}$ g by $10^{15}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-9",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the numbers say about the open ocean?",
+   "stimulus": "shores-reefs-ocean-s3",
+   "options": [
+    "It is rich per square meter and small in area",
+    "It is poor per square meter, large in total",
+    "It is poor per square meter and small in total",
+    "It takes up no carbon away from the coast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always ask whether a number is per area or in total.",
+    "options": [
+     "It has the lowest value per square meter and the largest area.",
+     "Right: 16.3 billion tons, against 3.6 for coastal waters and 0.1 for upwelling areas.",
+     "Its huge area makes it the largest of the three.",
+     "It takes up 50 g per m² each year."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-10",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the open ocean so poor per square meter, although its surface is sunny?",
+   "stimulus": "shores-reefs-ocean-s3",
+   "options": [
+    "Its water is too deep for algae to float in",
+    "Its surface is too salty for most kinds of algae",
+    "Its nutrients sink and are slow to return",
+    "Its waves break up the algae before they divide"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where winds bring deep water up, or rivers bring nutrients in, the sea is green.",
+    "options": [
+     "Algae live near the surface, whatever the depth below.",
+     "Many algae are at home at 35 g/kg.",
+     "Right: warm surface water floats on cold water, much like a lake in summer.",
+     "Algae are far too small for waves to harm them."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-11",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An old volcano sinks 0.030 mm a year while coral grows on top and keeps up with it. Write the setup for the thickness of the reef in meters after 40 million years. Then give the number.",
+   "why": {
+    "correct": "$0.030 \\times 40{,}000{,}000 = 1{,}200{,}000$ mm, which is 1,200 m."
+   },
+   "setup": {
+    "answer": "0.030 * 40000000 / 1000",
+    "mistakes": [
+     {
+      "expr": "0.030 * 40000000",
+      "why": "That is in millimeters. Divide by 1,000 to get meters."
+     },
+     {
+      "expr": "0.030 / 40000000 / 1000",
+      "why": "Multiply the yearly amount by the number of years."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.03,
+         40000000.0
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "askUnit": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-12",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mud from a new building site washes over a coral reef for months. Which effects do you expect? Select all that apply.",
+   "options": [
+    "Less light reaches the algae inside the corals",
+    "The water turns to fresh water over the reef",
+    "The corals move to deeper, clearer water",
+    "Corals use energy to shed mud and grow more slowly"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Reefs do best where the water is clear and poor in nutrients.",
+    "options": [
+     "Right: cloudy water dims the light, and the corals lose food.",
+     "Mud does not remove salt.",
+     "Adult corals are fixed in place.",
+     "Right: they make slime to carry it off, and thick mud can smother them."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-13",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "At hot springs on the sea floor, 2,500 m down, giant worms and clams live in crowds. What is the base of their food supply? Select all that apply.",
+   "options": [
+    "Algae that use the glow of the hot water",
+    "Marine snow that falls thicker at the springs",
+    "Bacteria that get energy from hydrogen sulfide",
+    "Heat that the worms turn straight into sugar"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "This is chemosynthesis. The bacteria still use oxygen, which was made by algae and plants in the light.",
+    "options": [
+     "A faint glow exists, but it is far too weak to support this life.",
+     "Snow falls there as elsewhere. It could not feed such crowds.",
+     "Right: they make sugar from it. Some live inside the worms.",
+     "No animal can make sugar from heat."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-14",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the part of the sea.",
+   "why": {
+    "correct": "Pelagic is in the water, benthic is on the bottom. Both words work at any depth."
+   },
+   "specific": {
+    "frame": "A tuna 100 m down in the open sea is ___. A sea cucumber on the floor 3,000 m down is ___. A barnacle on a rock between high and low tide lives in the ___.",
+    "slots": {
+     "a": {
+      "label": "Tuna",
+      "options": [
+       "pelagic",
+       "benthic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Benthic life is on or in the bottom."
+      }
+     },
+     "b": {
+      "label": "Sea cucumber",
+      "options": [
+       "benthic",
+       "pelagic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pelagic life swims or drifts in open water."
+      }
+     },
+     "c": {
+      "label": "Barnacle",
+      "options": [
+       "intertidal zone",
+       "aphotic zone",
+       "open ocean"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the dark deep. The shore is in full light.",
+       "2": "A rock on the shore is not open ocean."
+      }
+     }
+    },
+    "model": "A tuna 100 m down in the open sea is pelagic. A sea cucumber on the floor 3,000 m down is benthic. A barnacle on a rock between high and low tide lives in the intertidal zone."
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-15",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Reef-building corals are rare below about 50 m, even in warm, clear water. Which measurement would best explain this?",
+   "options": [
+    "Light at each depth",
+    "Salt at each depth",
+    "Oxygen at each depth",
+    "Tides at each depth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some corals without such algae live in cold, dark water a kilometer down. They catch all their food.",
+    "options": [
+     "Right: the algae inside the corals need it, and at 50 m little is left in most waters.",
+     "Salinity hardly changes over 50 m of open sea.",
+     "Moving sea water over a reef has enough of it.",
+     "Below the tide marks the coral is under water all the time."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-16",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 2024 map found 348,000 km² of shallow coral reef. The sea covers about 361 million km². What percent of the sea is that?",
+   "why": {
+    "correct": "$\\frac{348000}{361000000} \\times 100 = 0.096$%, about one part in a thousand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      348000,
+      361000000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        348000,
+        361000000
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-17",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "You think that heat, not a lack of food, keeps a snail from living high on the shore. Which test fits best?",
+   "options": [
+    "Count the snails at each height on five shores",
+    "Feed the snails that live low on the shore for a month",
+    "Move snails up the shore and see whether they die",
+    "Move snails up to plots with and without shade"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two groups differ in one thing. Several plots of each kind would show how much is chance.",
+    "options": [
+     "That shows the pattern again, not its cause.",
+     "They are not at the place in question.",
+     "They could die of heat, drying or hunger. One group is not enough.",
+     "Right: both groups have the same food there. Better survival in the shade points to heat and drying."
+    ]
+   }
+  },
+  {
+   "id": "eco-shores-reefs-ocean-18",
+   "unit": "biomes-waters",
+   "topic": "shores-reefs-ocean",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do sea stars and anemones live lower on the shore than barnacles?",
+   "options": [
+    "They are too heavy to climb the rock",
+    "They dry out faster when the tide is out",
+    "They need fresh water from the ground",
+    "They make sugar and need less sunlight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A barnacle shuts its plates and keeps a little sea water inside.",
+    "options": [
+     "Sea stars climb well.",
+     "Right: they have no shell to close, so long hours in air are deadly.",
+     "They are sea animals, and fresh water harms them.",
+     "Sea stars are animals and eat other animals."
+    ]
+   }
+  }
+ ]
+}
