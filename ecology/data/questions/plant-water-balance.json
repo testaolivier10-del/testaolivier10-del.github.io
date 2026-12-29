@@ -410,40 +410,40 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Holding up a column of water takes 0.010 MPa per meter of height, and friction in the wood takes another 0.015 MPa per meter. Write the setup for the drop needed to bring water to a leaf 80 m up. Then give it in MPa.",
+   "q": "The leaves of a tall gum tree can go no lower than −1.9 MPa. The soil is at −0.3 MPa. Gravity and friction together use up 0.025 MPa for each meter of height. Write the setup for the greatest height to which water can be pulled. Then give it in meters.",
    "why": {
-    "correct": "$(0.010 + 0.015) \\times 80 = 2.0$ MPa. With soil at −0.2 MPa the top leaves must be at −2.2 MPa or below."
+    "correct": "The usable drop is $1.9 - 0.3 = 1.6$ MPa. $\\frac{1.6}{0.025} = 64$ m. In drier soil the limit would be lower still."
    },
    "setup": {
-    "answer": "(0.010 + 0.015) * 80",
+    "answer": "(1.9 - 0.3) / 0.025",
     "mistakes": [
      {
-      "expr": "0.010 * 80",
-      "why": "You left out friction."
+      "expr": "(1.9 + 0.3) / 0.025",
+      "why": "The soil is at −0.3 MPa, so the drop from soil to leaf is the difference, 1.6 MPa."
      },
      {
-      "expr": "(0.010 + 0.015) / 80",
-      "why": "More height takes more pull, so multiply."
+      "expr": "(1.9 - 0.3) * 0.025",
+      "why": "Each meter uses up 0.025 MPa, so divide the drop by it."
      }
     ],
     "then": {
      "from": {
-      "fn": "mul",
+      "fn": "div",
       "args": [
        {
-        "fn": "add",
+        "fn": "sub",
         "args": [
-         0.01,
-         0.015
+         1.9,
+         0.3
         ]
        },
-       80
+       0.025
       ]
      },
      "prob": false,
-     "unit": "MPa",
+     "unit": "m",
      "askUnit": false,
-     "tol": 0.02
+     "tol": 0.5
     }
    }
   },
@@ -512,50 +512,50 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "A limp cell with a solute potential of −0.9 MPa and no pressure is put into pure water. Complete the description.",
+   "q": "A firm cell has a solute potential of −1.2 MPa and a pressure of +0.7 MPa. It is put into a sugar solution of −0.9 MPa. Complete the description. Take the solute potential of the cell as fixed.",
    "why": {
-    "correct": "At the end inside and outside are both 0: $-0.9 + 0.9 = 0$. We ignore that the solutes are thinned a little."
+    "correct": "Water leaves until the inside is at −0.9 MPa as well: $-1.2 + 0.3 = -0.9$. In a real cell the solutes also get a little stronger as water leaves."
    },
    "specific": {
-    "frame": "At first the water potential of the cell is ___. Water moves ___. It stops when the pressure in the cell reaches about ___.",
+    "frame": "At first the water potential of the cell is ___. Water moves ___. The flow stops when the pressure in the cell is about ___.",
     "slots": {
      "a": {
       "label": "At the start",
       "options": [
-       "−0.9 MPa",
-       "0 MPa"
+       "−0.5 MPa",
+       "−1.9 MPa"
       ],
       "correct": 0,
       "why": {
-       "1": "That is the value of pure water. The cell has solutes."
+       "1": "The pressure is positive. Add it, do not subtract it."
       }
      },
      "b": {
       "label": "Direction",
       "options": [
-       "into the cell",
-       "out of the cell"
+       "out of the cell",
+       "into the cell"
       ],
       "correct": 0,
       "why": {
-       "1": "Water moves toward the lower value, and that is inside."
+       "1": "Compare totals: −0.9 outside is lower than −0.5 inside."
       }
      },
      "c": {
       "label": "Pressure at the end",
       "options": [
-       "+0.9 MPa",
-       "−0.9 MPa",
+       "+0.3 MPa",
+       "+0.7 MPa",
        "0 MPa"
       ],
       "correct": 0,
       "why": {
-       "1": "The wall pushes back, so the pressure is positive.",
-       "2": "Then the cell would still be at −0.9 MPa and would go on taking up water."
+       "1": "That is the pressure at the start. It falls as water leaves.",
+       "2": "Then the cell would be at −1.2 MPa, lower than the solution."
       }
      }
     },
-    "model": "At first the water potential of the cell is −0.9 MPa. Water moves into the cell. It stops when the pressure in the cell reaches about +0.9 MPa."
+    "model": "At first the water potential of the cell is −0.5 MPa. Water moves out of the cell. The flow stops when the pressure in the cell is about +0.3 MPa."
    }
   },
   {
