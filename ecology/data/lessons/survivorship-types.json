@@ -1,0 +1,71 @@
+{
+ "topic": "survivorship-types",
+ "hook": "In 1921 a biologist estimated that one large female ocean sunfish held 300 million eggs. The sea is not full of sunfish, so nearly all of those young must die. An elephant has one calf every few years, and most calves of a well protected herd grow up. A single kind of graph shows the difference at a glance.",
+ "prereq": [
+  {
+   "q": "Of 500 seedlings, 100 are alive after a year. What is <i>l</i><sub>1</sub>?",
+   "options": [
+    "0.20",
+    "0.80",
+    "400"
+   ],
+   "correct": 0,
+   "why": "100/500 = 0.20 of the seedlings are left.",
+   "review": "life-table-basics"
+  },
+  {
+   "q": "What does a high <i>q</i> at age 0 mean?",
+   "options": [
+    "Newborns run a high risk of dying",
+    "Newborns are numerous",
+    "Newborns grow fast"
+   ],
+   "correct": 0,
+   "why": "<i>q</i> is the chance of dying within that age class.",
+   "review": "life-table-basics"
+  }
+ ],
+ "figure": {
+  "figure": "survivorship-types-three-curves",
+  "caption": "Three patterns of survival. The upright axis is a log scale, so equal steps are equal shares."
+ },
+ "chain": [
+  {
+   "cause": "Count the living at each age and plot them on a log scale",
+   "effect": "the slope shows the risk of dying at that age"
+  },
+  {
+   "cause": "Risk is low until old age",
+   "effect": "the curve stays high and then drops: Type I"
+  },
+  {
+   "cause": "Risk is the same at all ages",
+   "effect": "the curve is a straight line: Type II"
+  },
+  {
+   "cause": "Risk is huge at the start",
+   "effect": "the curve drops at once and then flattens: Type III"
+  }
+ ],
+ "ideas": [
+  "A survivorship curve plots <i>n<sub>x</sub></i> or <i>l<sub>x</sub></i> against age, usually on a log scale.",
+  "The steeper the curve, the higher the risk at that age.",
+  "Type I: elephants, people in wealthy countries. Type II: many adult songbirds. Type III: oysters, many fishes, insects and trees.",
+  "The types are ideals. Real species often mix them, and a change of place can change the shape."
+ ],
+ "misconception": {
+  "wrong": "A straight line on a log scale means that the same number of animals dies each year.",
+  "right": "It means that the same share dies. The number of deaths falls as fewer are left."
+ },
+ "check": [
+  "eco-survivorship-types-2",
+  "eco-survivorship-types-3",
+  "eco-survivorship-types-4",
+  "eco-survivorship-types-5",
+  "eco-survivorship-types-10",
+  "eco-survivorship-types-11",
+  "eco-survivorship-types-12",
+  "eco-survivorship-types-13"
+ ],
+ "summary": "A survivorship curve shows when in life the losses come. On a log scale its slope is the risk of death. Type I species lose few until old age, Type II species run a steady risk, and Type III species lose nearly all their young. The three are ideals: many real curves drop early and then run straight. The curve alone does not tell you whether a population grows."
+}

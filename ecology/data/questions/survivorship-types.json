@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "survivorship-types-s1": {
+   "kind": "quantitative",
+   "title": "Three animals, one table",
+   "text": "Researchers followed 1,000 newborns of each of three species. The ages are given as a percent of the longest life seen in that species.",
+   "invented": true,
+   "table": {
+    "caption": "Number alive out of 1,000 (invented data for practice)",
+    "cols": [
+     "Age (% of longest life)",
+     "Species F",
+     "Species G",
+     "Species H"
+    ],
+    "rows": [
+     [
+      "0",
+      "1,000",
+      "1,000",
+      "1,000"
+     ],
+     [
+      "20",
+      "950",
+      "316",
+      "20"
+     ],
+     [
+      "40",
+      "900",
+      "100",
+      "12"
+     ],
+     [
+      "60",
+      "800",
+      "32",
+      "8"
+     ],
+     [
+      "80",
+      "400",
+      "10",
+      "5"
+     ]
+    ]
+   }
+  },
+  "survivorship-types-s2": {
+   "kind": "quantitative",
+   "title": "Songbirds on a log scale",
+   "text": "Ringed adult birds of one species are followed after their first autumn. The table gives the number alive and its log (base 10).",
+   "invented": true,
+   "table": {
+    "caption": "Ringed songbirds (invented data for practice)",
+    "cols": [
+     "Years after ringing",
+     "Alive",
+     "log<sub>10</sub>(alive)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1,000",
+      "3.00"
+     ],
+     [
+      "1",
+      "500",
+      "2.70"
+     ],
+     [
+      "2",
+      "251",
+      "2.40"
+     ],
+     [
+      "3",
+      "126",
+      "2.10"
+     ],
+     [
+      "4",
+      "63",
+      "1.80"
+     ]
+    ]
+   }
+  },
+  "survivorship-types-s3": {
+   "kind": "quantitative",
+   "title": "Mangroves and a storm",
+   "text": "Botanists follow 2,000 mangrove seedlings on a mudflat. Then they do the same on a flat where crabs, which eat seedlings, are kept out.",
+   "invented": true,
+   "table": {
+    "caption": "Mangrove seedlings (invented data for practice)",
+    "cols": [
+     "Age (years)",
+     "Alive, with crabs",
+     "Alive, without crabs"
+    ],
+    "rows": [
+     [
+      "0",
+      "2,000",
+      "2,000"
+     ],
+     [
+      "1",
+      "100",
+      "900"
+     ],
+     [
+      "2",
+      "60",
+      "540"
+     ],
+     [
+      "3",
+      "45",
+      "400"
+     ],
+     [
+      "4",
+      "38",
+      "340"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-survivorship-types-1",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a Type II survivorship curve tell you about the risk of dying?",
+   "options": [
+    "It is low until old age and then rises",
+    "It is about the same at every age",
+    "It is highest just after birth and then falls",
+    "It leads to equal numbers of deaths at each age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Type II is a steady risk, not a steady number of deaths.",
+    "options": [
+     "That is Type I.",
+     "Right: an equal share dies in each age class.",
+     "That is Type III.",
+     "A steady <i>share</i> of a shrinking group gives fewer and fewer deaths."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-2",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the species G animals alive at 20% of the longest life are still alive at 40%? Give a decimal.",
+   "stimulus": "survivorship-types-s1",
+   "why": {
+    "correct": "$100/316 = 0.316$. The same share lives through each of the other steps."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      316
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is survival from birth to 40%. The question starts at 20%."
+     },
+     {
+      "value": 216,
+      "why": "That is the number that died. Divide the number alive later by the number alive earlier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-3",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which species has a Type III curve, and what is the evidence?",
+   "stimulus": "survivorship-types-s1",
+   "options": [
+    "F, because 95% of its newborns reach the first age listed",
+    "G, because its number falls by about the same share in each step",
+    "H, because 98% are gone at 20% and few of the rest die soon",
+    "H, because it has the fewest animals left at 80%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask when the deaths happen, not how many are left at the end.",
+    "options": [
+     "Few early deaths are the mark of Type I.",
+     "A steady share is Type II.",
+     "Right: huge early losses, then far better odds.",
+     "The end point does not decide the type. The shape does."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-4",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For species H, what share of those alive at 20% die before 40%? Give a decimal.",
+   "stimulus": "survivorship-types-s1",
+   "why": {
+    "correct": "$\\frac{20 - 12}{20} = 0.40$. Compare that with 0.98 for the first step."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the share that lives through the step."
+     },
+     {
+      "value": 0.008,
+      "why": "You divided by the 1,000 newborns. Only 20 were left to run this risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-5",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A wildlife fund can protect one age group of species H and can halve its deaths. Which gives the most animals at 40%?",
+   "stimulus": "survivorship-types-s1",
+   "options": [
+    "The newborns, whose survival to 20% could go from 2% to 51%",
+    "Those from 20% to 40%, since they have shown that they can live",
+    "The oldest, since there are so few of them",
+    "Any group, since each death counts the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This looks at numbers reaching one age. Whether it also raises population growth depends on births, which come in the next topic.",
+    "options": [
+     "Right: halving a loss of 98% leaves 51%, more than 25 times as many.",
+     "Halving their risk from 0.40 to 0.20 raises the number from 12 to 16.",
+     "They are past 40% already.",
+     "Early losses are far larger here."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-6",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many birds die in the first year, and how many in the fourth? Give the number for the fourth year.",
+   "stimulus": "survivorship-types-s2",
+   "why": {
+    "correct": "500 die in the first year. In the fourth year $126 - 63 = 63$ die. The risk is one half both times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      126,
+      63
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "That is the first year. The fourth year runs from year 3 to year 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-7",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a graph with an ordinary scale, how would this curve look, and on a log scale?",
+   "stimulus": "survivorship-types-s2",
+   "options": [
+    "Straight on both scales",
+    "Straight on the ordinary scale, bent on the log scale",
+    "S-shaped on the ordinary scale, straight on the log scale",
+    "Bent on the ordinary scale, straight on the log scale"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The log scale turns a steady share into a steady step. That is why these curves use it.",
+    "options": [
+     "On an ordinary scale the losses go 500, 249, 125, 63.",
+     "A straight line there would need equal numbers of deaths.",
+     "The drop is steepest at the start. There is no S.",
+     "Right: the log falls by 0.30 each year."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-8",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pattern goes on, about how many birds will be alive 7 years after ringing?",
+   "stimulus": "survivorship-types-s2",
+   "why": {
+    "correct": "$1000 \\times 0.5^7 = 1000/128 = 7.8$, so about 8 birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The number halves each year. It gets small, but a share of the birds is still left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        7
+       ]
+      },
+      "why": "Divide by 2 seven times, not by 7 once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-9",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Eggs, nestlings and birds in their first autumn were left out. What does this mean for the claim \"songbirds have a Type II curve\"?",
+   "stimulus": "survivorship-types-s2",
+   "options": [
+    "Nothing, since adults make up most of the population",
+    "It holds for adults, but eggs and young run higher risks",
+    "It is false, since adult birds die more and more often with age",
+    "It holds for eggs and nestlings as well, since they are the same species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always check at which age a curve starts. Many species mix two types.",
+    "options": [
+     "The curve of a species starts at birth, or at the egg.",
+     "Right: many eggs and young birds die, so the full curve drops fast before it straightens.",
+     "In these data the risk is steady at one half.",
+     "The risk for eggs and nestlings was not measured here."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-10",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk of dying in the first year with crabs? Give a decimal.",
+   "stimulus": "survivorship-types-s3",
+   "why": {
+    "correct": "$q_0 = \\frac{2000 - 100}{2000} = 0.95$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1900,
+      2000
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is the share that lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-11",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the risk of dying from year 1 to year 2 without crabs? Give a decimal.",
+   "stimulus": "survivorship-types-s3",
+   "why": {
+    "correct": "$\\frac{900 - 540}{900} = 0.40$. With crabs it is $\\frac{100 - 60}{100} = 0.40$ as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      360,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        360,
+        2000
+       ]
+      },
+      "why": "Divide by those alive at year 1, 900."
+     },
+     {
+      "value": 0.6,
+      "why": "That is the share that lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-12",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the crabs change?",
+   "stimulus": "survivorship-types-s3",
+   "options": [
+    "The risk in the first year, but hardly later",
+    "The risk in each of the four years by the same amount",
+    "The risk of older seedlings, which crabs like best",
+    "The type of the curve, from III to I"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare risks step by step. The gap between the two curves is made at the start.",
+    "options": [
+     "Right: 0.95 against 0.55 in the first year, and 0.40 for both in the second.",
+     "After year 1 the risks are nearly equal on both flats.",
+     "From year 1 on, both flats lose about the same shares.",
+     "Without crabs more than half still die in the first year. That is not Type I."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-13",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two animals.",
+   "why": {
+    "correct": "Match the type to the age at which most deaths happen."
+   },
+   "specific": {
+    "frame": "An oyster releases millions of eggs, and nearly all die as larvae. Its curve is ___. An elephant calf is guarded for years, and most adults die old. Its curve is ___. On a log scale, only a ___ curve is a straight line.",
+    "slots": {
+     "a": {
+      "label": "Oyster",
+      "options": [
+       "Type III",
+       "Type I",
+       "Type II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type I has few early deaths.",
+       "2": "A steady risk would not remove nearly all larvae at once."
+      }
+     },
+     "b": {
+      "label": "Elephant",
+      "options": [
+       "Type I",
+       "Type III",
+       "Type II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs huge early losses.",
+       "2": "The risk rises in old age, so it is not steady."
+      }
+     },
+     "c": {
+      "label": "Straight line",
+      "options": [
+       "Type II",
+       "Type I",
+       "Type III"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is flat at first and then drops.",
+       "2": "It drops at first and then flattens."
+      }
+     }
+    },
+    "model": "An oyster has a Type III curve. An elephant has a Type I curve. On a log scale, only a Type II curve is a straight line."
+   }
+  },
+  {
+   "id": "eco-survivorship-types-14",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A species has a Type III curve. What follows? Select all that apply.",
+   "options": [
+    "Its members have short lives, whatever their age",
+    "The mean length of life is far below the longest life",
+    "Its numbers are going down",
+    "Its adults run a higher risk than its young"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A survivorship curve says nothing about births. Do not read growth or decline from it.",
+    "options": [
+     "Not so: the few that get through the early stage may live for centuries, as oaks do.",
+     "Right: most die very young, and that pulls the mean down.",
+     "Not so: with enough young per parent, numbers can be steady or grow.",
+     "It is the other way round."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-15",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cod-like fish lays 2 million eggs in her life, half of them female. If the population is steady, what share of female eggs must live to replace her? Type it as a decimal or like 1e-6.",
+   "why": {
+    "correct": "She needs one surviving daughter from 1 million female eggs: $\\frac{1}{1{,}000{,}000} = 10^{-6}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      1000000
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2000000
+       ]
+      },
+      "why": "Half of the eggs are male. Use the 1 million female eggs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-16",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1850 many people in one city died as infants. In 2000 few did, and most died after 70. How did the curve change?",
+   "options": [
+    "From Type I toward Type III",
+    "From Type II toward Type III",
+    "Toward a clearer Type I",
+    "It kept its shape, since people are one species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The type is a pattern of a population in a time and place, not a fixed label for a species.",
+    "options": [
+     "Type III has the heavy early losses. The city moved away from them.",
+     "Early deaths went down, not up.",
+     "Right: early deaths became rare, and most deaths moved to old age.",
+     "The curve depends on conditions as well as on the species."
+    ]
+   }
+  },
+  {
+   "id": "eco-survivorship-types-17",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 4,000 marked mayfly eggs, 800 hatch and are alive after a week, and 760 are alive a week later. Write the setup for the risk of dying in the <i>second</i> week. Then give the number.",
+   "why": {
+    "correct": "$\\frac{800 - 760}{800} = 0.05$. In the first week the risk was $\\frac{3200}{4000} = 0.80$. A steep start and a flat stretch look like Type III."
+   },
+   "setup": {
+    "answer": "(800-760)/800",
+    "mistakes": [
+     {
+      "expr": "(800-760)/4000",
+      "why": "Divide by those alive when the week began, 800."
+     },
+     {
+      "expr": "(4000-800)/4000",
+      "why": "That is the risk in the first week."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       40,
+       800
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "eco-survivorship-types-18",
+   "unit": "life-tables-histories",
+   "topic": "survivorship-types",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want to compare the shapes of the curves of a fly that lives 30 days and a tortoise that lives 100 years. What should go on the age axis?",
+   "options": [
+    "Age in days for both, starting at birth",
+    "The calendar year in which each animal died",
+    "The number of animals alive at each age",
+    "Age as a percent of the longest life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Scaling the age lets you compare shapes. The real length of life is lost, so state it as well.",
+    "options": [
+     "The whole life of the fly would be a thin line at the edge.",
+     "That is a date, not an age.",
+     "That belongs on the upright axis.",
+     "Right: both curves then run from 0 to 100, and the shapes can be laid over each other."
+    ]
+   }
+  }
+ ]
+}
