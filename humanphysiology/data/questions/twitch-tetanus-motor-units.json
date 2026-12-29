@@ -477,26 +477,26 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A twitch of one fiber lasts 80 ms from the first force to the last. Above which rate, in stimuli per second, does each new twitch start before the last one has ended?",
+   "q": "A twitch of one fiber lasts 125 ms from the first force to the last. Above which rate, in stimuli per second, does each new twitch start before the last one has ended?",
    "why": {
-    "correct": "One stimulus each 80 ms is 1000/80 = 12.5 per second. Above that, twitches add up."
+    "correct": "One stimulus each 125 ms is 1000/125 = 8.0 per second. Above that, twitches add up."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       1000,
-      80
+      125
      ]
     },
     "prob": false,
     "unit": "/s",
     "askUnit": false,
-    "tol": 0.3,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 80,
-      "why": "That is the time in ms. Turn it into a rate: how many times 80 ms fit into 1000 ms."
+      "value": 125,
+      "why": "That is the time in ms. Turn it into a rate: how many times 125 ms fit into 1000 ms."
      }
     ]
    }

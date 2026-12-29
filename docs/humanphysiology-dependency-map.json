@@ -8154,6 +8154,96 @@
     "glomerular-filtration-rate",
     "isosmotic-reabsorption"
    ]
+  },
+  {
+   "id": "thick-ascending-limb",
+   "term": "thick ascending limb",
+   "aliases": [],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "tubule-segments"
+   ]
+  },
+  {
+   "id": "nkcc2",
+   "term": "NKCC2",
+   "aliases": [
+    "Na-K-2Cl cotransporter"
+   ],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "thick-ascending-limb",
+    "symporter"
+   ]
+  },
+  {
+   "id": "medullary-gradient",
+   "term": "medullary osmotic gradient",
+   "aliases": [
+    "corticomedullary gradient",
+    "medullary gradient"
+   ],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "osmolarity",
+    "tubule-segments"
+   ]
+  },
+  {
+   "id": "countercurrent-multiplication",
+   "term": "countercurrent multiplication",
+   "aliases": [
+    "countercurrent multiplier",
+    "single effect"
+   ],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "medullary-gradient",
+    "nkcc2"
+   ]
+  },
+  {
+   "id": "vasa-recta",
+   "term": "vasa recta",
+   "aliases": [],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "peritubular-capillaries"
+   ]
+  },
+  {
+   "id": "countercurrent-exchange",
+   "term": "countercurrent exchange",
+   "aliases": [
+    "countercurrent exchanger"
+   ],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "vasa-recta",
+    "medullary-gradient"
+   ]
+  },
+  {
+   "id": "urea-recycling",
+   "term": "urea recycling",
+   "aliases": [],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "medullary-gradient"
+   ]
+  },
+  {
+   "id": "juxtamedullary-nephron",
+   "term": "juxtamedullary nephron",
+   "aliases": [
+    "juxtamedullary nephrons",
+    "cortical nephron",
+    "cortical nephrons"
+   ],
+   "taughtIn": "loop-of-henle-countercurrent",
+   "dependsOn": [
+    "nephron"
+   ]
   }
  ],
  "circularDependencies": []
