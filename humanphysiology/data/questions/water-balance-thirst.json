@@ -673,9 +673,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A runner has 40.0 L of body water and a plasma osmolality of 285 mOsm/kg. The runner drinks and keeps 2.5 L of water more than was lost. What is the new osmolality, in mOsm/kg?",
+   "q": "A sailor without fresh water has 40.0 L of body water and a plasma osmolality of 285 mOsm/kg. In a day at sea the sailor loses 2.5 L of nearly pure water and drinks nothing. What is the new osmolality, in mOsm/kg?",
    "why": {
-    "correct": "The solute stays the same: 285 × 40.0 = 11,400 mOsm. Spread over 42.5 L it gives 268 mOsm/kg."
+    "correct": "The solute stays the same: 285 × 40.0 = 11,400 mOsm. In the 37.5 L that are left it gives 304 mOsm/kg."
    },
    "numeric": {
     "from": {
@@ -688,7 +688,7 @@
         40
        ]
       },
-      42.5
+      37.5
      ]
     },
     "prob": false,
@@ -698,7 +698,7 @@
     "mistakes": [
      {
       "from": {
-       "fn": "sub",
+       "fn": "add",
        "args": [
         285,
         2.5
@@ -717,10 +717,10 @@
           14
          ]
         },
-        16.5
+        11.5
        ]
       },
-      "why": "Water spreads over cells and extracellular fluid alike. Use all of the body water."
+      "why": "The loss is shared by cells and extracellular fluid. Use all of the body water."
      }
     ]
    }
@@ -792,7 +792,7 @@
    "options": [
     "The person has too little sodium in the body",
     "The person has a small blood volume",
-    "There is too much water for the amount of solute",
+    "There is too much water for the amount of sodium in the plasma",
     "The person has eaten too little salt"
    ],
    "correct": [
@@ -803,7 +803,7 @@
     "options": [
      "Not right: the amount can be low, normal or high. In heart failure it is often high.",
      "Not right: a concentration says nothing about the volume.",
-     "Right: that is what a low concentration means.",
+     "Right: that is what a low concentration means. Very high blood sugar can cause it too, by pulling water out of cells.",
      "Not right: extra water is a far more common reason."
     ]
    }

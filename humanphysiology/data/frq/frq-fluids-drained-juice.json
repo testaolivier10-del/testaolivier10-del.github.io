@@ -1,8 +1,8 @@
 {
- "id": "frq-fluids-travel-diarrhea",
+ "id": "frq-fluids-drained-juice",
  "type": "problem",
  "points": 9,
- "title": "Four days of diarrhea on a trip",
+ "title": "A drain that takes out more than fluid",
  "units": [
   "fluid-acid-base"
  ],
@@ -19,9 +19,9 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Blood and urine after four days",
+  "title": "Blood and urine on day 6",
   "invented": true,
-  "text": "An invented traveler has had watery diarrhea for four days. The fluid lost is rich in bicarbonate and potassium. The breathing is deep and fast. The kidneys are healthy.",
+  "text": "After an operation, a drain carries juice from the small intestine of an invented patient out of the body for six days. The juice is rich in bicarbonate and holds some potassium. Too little fluid is given back. The breathing is deep and fast. The kidneys are healthy.",
   "table": {
    "caption": "Blood and urine (invented data for practice)",
    "cols": [
@@ -32,37 +32,37 @@
    "rows": [
     [
      "Arterial P<sub>CO2</sub> (mmHg)",
-     "28",
+     "31",
      "40"
     ],
     [
      "HCO<sub>3</sub><sup>−</sup> (mmol/L)",
-     "12",
+     "15",
      "24"
     ],
     [
      "Na<sup>+</sup> (mmol/L)",
-     "137",
+     "138",
      "140"
     ],
     [
      "Cl<sup>−</sup> (mmol/L)",
-     "115",
+     "113",
      "104"
     ],
     [
      "K<sup>+</sup> (mmol/L)",
-     "2.9",
+     "3.1",
      "4.2"
     ],
     [
      "Urine Na<sup>+</sup> (mmol/L)",
-     "7",
+     "8",
      "20 to 200"
     ],
     [
      "Urine ammonium (mmol/day)",
-     "150",
+     "130",
      "40"
     ]
    ]
@@ -75,9 +75,9 @@
    "prompt": "Calculate the arterial pH. Name the primary disorder and say which value shows it.",
    "rubric": [
     {
-     "point": "pH = 6.1 + log(12/(0.03 × 28)) = 7.26.",
+     "point": "pH = 6.1 + log(15/(0.03 × 31)) = 7.31.",
      "accept": [
-      "7.25 to 7.26"
+      "7.30 to 7.31"
      ]
     },
     {
@@ -87,15 +87,15 @@
      ]
     }
    ],
-   "sample": "Dissolved CO<sub>2</sub> is 0.03 × 28 = 0.84 mmol/L. 12/0.84 = 14.3 and log 14.3 = 1.155, so pH = 7.26. It is a metabolic acidosis. The low bicarbonate lowers the pH. The low P<sub>CO2</sub> alone would raise it.",
+   "sample": "Dissolved CO<sub>2</sub> is 0.03 × 31 = 0.93 mmol/L. 15/0.93 = 16.1 and log 16.1 = 1.208, so pH = 7.31. It is a metabolic acidosis. The low bicarbonate lowers the pH. The low P<sub>CO2</sub> alone would raise it.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "bicarbonatePh",
       "args": [
-       12,
-       28
+       15,
+       31
       ]
      },
      "prob": false,
@@ -106,8 +106,8 @@
         "fn": "hh",
         "args": [
          6.1,
-         12,
-         28
+         15,
+         31
         ]
        },
        "why": "Multiply the pressure by 0.03 first."
@@ -122,26 +122,26 @@
    "prompt": "Is the breathing an answer to the acid, or a second problem? Show a calculation.",
    "rubric": [
     {
-     "point": "Expected P<sub>CO2</sub> is 1.5 × 12 + 8 = 26, give or take 2.",
+     "point": "Expected P<sub>CO2</sub> is 1.5 × 15 + 8 = 30.5, give or take 2.",
      "accept": [
-      "24 to 28 mmHg"
+      "28.5 to 32.5 mmHg"
      ]
     },
     {
-     "point": "28 mmHg fits, so the fast breathing is the expected compensation.",
+     "point": "31 mmHg fits, so the fast breathing is the expected compensation.",
      "accept": [
       "no second disorder"
      ]
     }
    ],
-   "sample": "The Winters formula predicts 1.5 × 12 + 8 = 26 mmHg, give or take 2. The measured 28 is inside this range. The deep, fast breathing is the answer of the lungs and not a second disorder.",
+   "sample": "The Winters formula predicts 1.5 × 15 + 8 = 30.5 mmHg, give or take 2. The measured 31 is inside this range. The deep, fast breathing is the answer of the lungs and not a second disorder.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "winters",
       "args": [
-       12
+       15
       ]
      },
      "prob": false,
@@ -149,8 +149,8 @@
      "tol": 0.5,
      "mistakes": [
       {
-       "value": 18,
-       "why": "That is 1.5 × 12. The formula also adds 8."
+       "value": 22.5,
+       "why": "That is 1.5 × 15. The formula also adds 8."
       }
      ]
     }
@@ -162,7 +162,7 @@
    "prompt": "Calculate the anion gap. What does it say about how the disorder came about?",
    "rubric": [
     {
-     "point": "137 − 115 − 12 = 10 mmol/L, which is normal.",
+     "point": "138 − 113 − 15 = 10 mmol/L, which is normal.",
      "accept": [
       "10"
      ]
@@ -170,20 +170,20 @@
     {
      "point": "Bicarbonate was lost and chloride took its place. No new acid with its own anion was added.",
      "accept": [
-      "loss of base in the gut"
+      "loss of base from the gut"
      ]
     }
    ],
-   "sample": "The gap is 137 − 115 − 12 = 10 mmol/L, a usual value. So no new acid has piled up. Bicarbonate was lost with the diarrhea, and chloride has risen to fill the space.",
+   "sample": "The gap is 138 − 113 − 15 = 10 mmol/L, a usual value. So no new acid has piled up. Bicarbonate left the body through the drain, and chloride has risen to fill the space.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "anionGap",
       "args": [
-       137,
-       115,
-       12
+       138,
+       113,
+       15
       ]
      },
      "prob": false,
@@ -194,8 +194,8 @@
        "from": {
         "fn": "sub",
         "args": [
-         137,
-         115
+         138,
+         113
         ]
        },
        "why": "Subtract the bicarbonate as well."
@@ -216,9 +216,9 @@
      ]
     },
     {
-     "point": "Potassium was lost with the diarrhea, and high aldosterone adds some loss in the urine.",
+     "point": "Potassium left with the juice, and high aldosterone adds some loss in the urine.",
      "accept": [
-      "potassium lost in stool",
+      "potassium lost through the drain",
       "aldosterone raises potassium secretion"
      ]
     },
@@ -230,7 +230,7 @@
      ]
     }
    ],
-   "sample": "Losing fluid has lowered the extracellular volume. Renin, angiotensin II and aldosterone are high, so nearly all sodium is taken back. Potassium was lost with the diarrhea, and aldosterone makes principal cells secrete more of it. The kidneys excrete acid as ammonium, almost four times the usual amount. For each ammonium ion one new bicarbonate ion goes to the blood, and that slowly refills the store."
+   "sample": "Losing fluid has lowered the extracellular volume. Renin, angiotensin II and aldosterone are high, so nearly all sodium is taken back. Some potassium left with the juice, and aldosterone makes principal cells secrete more of it. The kidneys excrete acid as ammonium, about three times the usual amount. For each ammonium ion one new bicarbonate ion goes to the blood, and that slowly refills the store."
   }
  ]
 }
