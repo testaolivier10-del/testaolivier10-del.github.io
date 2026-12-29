@@ -1,0 +1,71 @@
+{
+ "topic": "significance-critical-values",
+ "hook": "A blood analyzer is checked with a control sample whose potassium level is known. Today the readings come out a little high. Do you stop the machine or carry on? Sooner or later, evidence has to become a decision.",
+ "prereq": [
+  {
+   "q": "A two-sided test gives p = 0.40. How unusual are the data if the null hypothesis is true?",
+   "options": [
+    "Not unusual at all",
+    "Very unusual",
+    "Impossible"
+   ],
+   "correct": 0,
+   "why": "Results this extreme would appear 40% of the time.",
+   "review": "p-value-meaning"
+  },
+  {
+   "q": "What is the standard error of the mean of 25 readings when σ = 10?",
+   "options": [
+    "2",
+    "10",
+    "0.4"
+   ],
+   "correct": 0,
+   "why": "$\\frac{10}{\\sqrt{25}} = 2$.",
+   "review": "standard-error-bars"
+  }
+ ],
+ "figure": {
+  "figure": "critical-values-rejection-region",
+  "caption": "The two red tails hold 5% between them. A test statistic out there leads you to reject."
+ },
+ "chain": [
+  {
+   "cause": "You choose α before the data",
+   "effect": "it is clear in advance what counts as unusual enough"
+  },
+  {
+   "cause": "You turn the data into a test statistic",
+   "effect": "you know how many standard errors they lie from the null value"
+  },
+  {
+   "cause": "The test statistic lands beyond the critical value",
+   "effect": "the p-value is below α"
+  },
+  {
+   "cause": "The p-value is at or below α",
+   "effect": "you reject the null hypothesis"
+  }
+ ],
+ "ideas": [
+  "Test statistic for a mean with known σ: $z = \\frac{\\bar{x} - \\mu_0}{\\sigma/\\sqrt{n}}$.",
+  "Critical values of <i>z</i> at the 0.05 level: 1.96 for two sides, 1.645 for one.",
+  "The two routes agree: p-value against α, or test statistic against critical value.",
+  "Say \"fail to reject\", not \"accept\". Report the exact p-value."
+ ],
+ "misconception": {
+  "wrong": "p = 0.21 is above 0.05, so we accept the null hypothesis.",
+  "right": "p = 0.21 is above 0.05, so we fail to reject it. The data fit it, and they fit other values too."
+ },
+ "check": [
+  "bst-significance-critical-values-1",
+  "bst-significance-critical-values-2",
+  "bst-significance-critical-values-3",
+  "bst-significance-critical-values-4",
+  "bst-significance-critical-values-6",
+  "bst-significance-critical-values-7",
+  "bst-significance-critical-values-14",
+  "bst-significance-critical-values-15"
+ ],
+ "summary": "A significance level is a cutoff for the p-value, chosen before the data. At or below it, you reject the null hypothesis and call the result statistically significant. Above it, you fail to reject. Comparing the test statistic with a critical value gives the same decision."
+}

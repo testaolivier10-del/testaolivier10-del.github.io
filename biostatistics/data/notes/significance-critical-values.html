@@ -1,0 +1,61 @@
+<p>A hospital lab checks its blood analyzer every morning with a control sample. The potassium in it is known to be 4.00 mmol/L. Today the mean of 9 readings is 4.09 mmol/L (invented data). Is the machine drifting, or is this ordinary scatter? Someone has to decide whether to use it.</p>
+<p>From the last topic you can find a p-value. This topic turns it into a decision.</p>
+
+<h2>Choose the cutoff first</h2>
+<p>The <b>significance level</b>, written α (the Greek letter alpha), is a cutoff for the p-value.</p>
+<ul>
+<li>If the p-value is at or below α, you <b>reject the null hypothesis</b>. The result is called <b>statistically significant</b>.</li>
+<li>If the p-value is above α, you <b>fail to reject</b> it.</li>
+</ul>
+<p>Most of biology and medicine uses α = 0.05. That is a custom, not a law of nature. Fields where a false claim is costly use 0.01 or much less. Whatever you pick, pick it before you see the data. (Some books write "below α" instead of "at or below". The two hardly ever differ.)</p>
+
+<h2>The test statistic: how many standard errors away?</h2>
+<p>A <b>test statistic</b> packs the evidence into one number. When σ, the population standard deviation, is known, a mean can be tested with a <b>z-test for a mean</b>:</p>
+<p>$$z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$$</p>
+<p>Here $\mu_0$ is the null value. The top is the distance between the data and the null hypothesis. The bottom is the standard error. So <i>z</i> says how many standard errors the sample mean lies from the null value.</p>
+<p>The test needs a random sample or independent readings, and a sample mean that is close to normal. That holds if single values are normal or, by the central limit theorem, if <i>n</i> is large.</p>
+<div class="worked">
+<p><b>Worked problem: the analyzer.</b> Long experience gives σ = 0.12 mmol/L for one reading, and readings are close to normal. Test at α = 0.05 whether the true mean differs from 4.00.</p>
+<p><b>1. Hypotheses.</b> $H_0: \mu = 4.00$ and $H_A: \mu \ne 4.00$. A machine can drift either way, so use two sides.</p>
+<p><b>2. Standard error.</b> $\frac{0.12}{\sqrt{9}} = 0.04$.</p>
+<p><b>3. Test statistic.</b> $z = \frac{4.09 - 4.00}{0.04} = 2.25$.</p>
+<p><b>4. p-value.</b> The area above 2.25 is 0.0122. Two tails: 0.024.</p>
+<p><b>5. Decide.</b> 0.024 is below 0.05, so reject the null hypothesis.</p>
+<p><b>6. Conclude in context.</b> There is evidence that the analyzer's true mean reading is not 4.00 mmol/L. It seems to read high (z = 2.25, p = 0.024). The test does not say why, or whether 0.09 mmol/L matters for patients.</p>
+</div>
+<p>In real studies σ is rarely known. Then you estimate it from the sample and use the <i>t</i> distribution, which is where the next chapter starts. The logic stays the same.</p>
+
+<h2>The same decision with critical values</h2>
+<p>You can also ask: how large must <i>z</i> be to reach the cutoff? That number is the <b>critical value</b>. For a two-sided test at the 0.05 level, each tail holds 2.5%, and the critical values are −1.96 and 1.96.</p>
+<figure id="fig-crit" data-fig="critical-values-rejection-region"><figcaption>If the null hypothesis is true, <i>z</i> lands in the red tails 5% of the time. Those tails are the rejection region.</figcaption></figure>
+<p>All values beyond the critical value form the <b>rejection region</b>, also called the critical region.</p>
+<table class="compare">
+<thead><tr><th>α</th><th>Two-sided: reject if <i>z</i> is beyond</th><th>One-sided: reject if <i>z</i> is beyond</th></tr></thead>
+<tbody>
+<tr><th>0.10</th><td>±1.645</td><td>1.282</td></tr>
+<tr><th>0.05</th><td>±1.960</td><td>1.645</td></tr>
+<tr><th>0.01</th><td>±2.576</td><td>2.326</td></tr>
+</tbody>
+</table>
+<p>For a one-sided test with "less than", put a minus sign in front and look at the lower tail. The two routes always agree: <i>z</i> reaches the critical value exactly when the p-value reaches α.</p>
+<div class="worked">
+<p><b>Worked problem: the rejection region in real units.</b> The lab wants a rule in mmol/L that anyone can use. For means of 9 readings and α = 0.05, when should the machine be stopped?</p>
+<p><b>1. Critical values:</b> ±1.96 standard errors.</p>
+<p><b>2. In mmol/L:</b> $1.96 \times 0.04 = 0.078$.</p>
+<p><b>3. Limits:</b> $4.00 - 0.078 = 3.92$ and $4.00 + 0.078 = 4.08$.</p>
+<p><b>4. Rule:</b> stop the machine if the mean is below 3.92 or above 4.08. Today's 4.09 is outside, which agrees with the p-value.</p>
+</div>
+
+<h2>What the words do and do not mean</h2>
+<p><b>"Fail to reject" is not "accept".</b> If the mean had been 4.03, the test would not reject 4.00. It would not reject 4.01 or 4.02 either. The data cannot all at once show that each of these is the true mean.</p>
+<p><b>"Significant" is not "important".</b> In everyday speech the words are close. In statistics, significant means only that the p-value is at or below α.</p>
+<p><b>The cutoff is not a cliff.</b> p = 0.049 and p = 0.051 are nearly the same evidence. So report the exact p-value, not just which side of the line it fell on.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by σ</b> instead of $\sigma/\sqrt{n}$.</li>
+<li><b>Using 1.96 for a one-sided test.</b> At the 0.05 level it is 1.645.</li>
+<li><b>Ignoring the sign in a one-sided test.</b> A large result on the wrong side is no evidence for the alternative.</li>
+<li><b>Moving α after seeing the p-value.</b></li>
+<li><b>Ending with "reject".</b> Finish with a sentence about the study: which mean, in which direction, with which units.</li>
+</ul>
