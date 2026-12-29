@@ -1,0 +1,736 @@
+{
+ "stimuli": {
+  "roundworms-arthropods-s1": {
+   "kind": "quantitative",
+   "title": "Every skin is a size larger",
+   "text": "A caterpillar sheds its skin several times. The hard head capsule stays the same between two molts. The width of the capsule is measured at each stage.",
+   "invented": true,
+   "table": {
+    "caption": "Head capsules of a caterpillar (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Width of the head capsule (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.50"
+     ],
+     [
+      "2",
+      "0.70"
+     ],
+     [
+      "3",
+      "0.98"
+     ],
+     [
+      "4",
+      "1.37"
+     ],
+     [
+      "5",
+      "?"
+     ]
+    ]
+   }
+  },
+  "roundworms-arthropods-s2": {
+   "kind": "quantitative",
+   "title": "Under a lamp at night",
+   "text": "A student sorts the arthropods that come to a lamp and to a damp log.",
+   "invented": true,
+   "table": {
+    "caption": "Notes on four animals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Pairs of legs",
+     "Pairs of antennae",
+     "Main body parts",
+     "Wings"
+    ],
+    "rows": [
+     [
+      "P",
+      "3",
+      "1",
+      "3",
+      "2 pairs"
+     ],
+     [
+      "Q",
+      "4",
+      "0",
+      "2",
+      "none"
+     ],
+     [
+      "R",
+      "7",
+      "2 (one very small)",
+      "many plates",
+      "none"
+     ],
+     [
+      "S",
+      "about 50",
+      "1",
+      "head and long trunk",
+      "none"
+     ]
+    ]
+   }
+  },
+  "roundworms-arthropods-s3": {
+   "kind": "quantitative",
+   "title": "Worms with a weak skin",
+   "text": "Researchers grow three lines of a small roundworm. They count molts, measure the length after three days and put some worms into pure water for an hour.",
+   "invented": true,
+   "table": {
+    "caption": "Three lines of a roundworm (invented data for practice)",
+    "cols": [
+     "Line",
+     "Molts",
+     "Length after 3 days (mm)",
+     "Alive after an hour in pure water (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "4",
+      "1.1",
+      "96"
+     ],
+     [
+      "Line 1: makes no signal for molting",
+      "0",
+      "0.3",
+      "95"
+     ],
+     [
+      "Line 2: thin cuticle",
+      "4",
+      "1.1",
+      "12"
+     ]
+    ]
+   }
+  },
+  "roundworms-arthropods-s4": {
+   "kind": "quantitative",
+   "title": "Two calendars",
+   "text": "The table gives the days that two insects spend in each stage.",
+   "invented": true,
+   "table": {
+    "caption": "Length of the stages (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Moth (days)",
+     "Cricket (days)"
+    ],
+    "rows": [
+     [
+      "Egg",
+      "6",
+      "14"
+     ],
+     [
+      "Larva or nymph",
+      "30",
+      "60"
+     ],
+     [
+      "Pupa",
+      "14",
+      "none"
+     ],
+     [
+      "Adult",
+      "10",
+      "46"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-roundworms-arthropods-1",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the width grow from one stage to the next?",
+   "stimulus": "roundworms-arthropods-s1",
+   "why": {
+    "correct": "$\\frac{0.70}{0.50} = 1.4$, and $\\frac{0.98}{0.70} = 1.4$ as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.7,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the difference in mm. Ask how many times wider."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.5,
+        0.7
+       ]
+      },
+      "why": "That is upside down. Later divided by earlier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-2",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What width do you predict for stage 5, in mm?",
+   "stimulus": "roundworms-arthropods-s1",
+   "why": {
+    "correct": "$1.37 \\times 1.4 = 1.92$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.37,
+      1.4
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1.37,
+        {
+         "fn": "sub",
+         "args": [
+          1.37,
+          0.98
+         ]
+        }
+       ]
+      },
+      "why": "You added the last difference. The width is multiplied by the same factor each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-3",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the head grow in steps and not smoothly?",
+   "stimulus": "roundworms-arthropods-s1",
+   "options": [
+    "The caterpillar eats on some days and rests on others",
+    "The cells of the head divide just once in each stage",
+    "The head shrinks before each molt",
+    "The hard capsule does not stretch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The soft body between the plates swells from day to day. The hard parts wait for the molt.",
+    "options": [
+     "Even a caterpillar that eats all the time shows steps.",
+     "The number of divisions is not the limit.",
+     "The capsule keeps its width.",
+     "Right: size changes in the short time when the new capsule is still soft."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-4",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You find a shed capsule of this species that is 1.0 mm wide. What can you tell?",
+   "stimulus": "roundworms-arthropods-s1",
+   "options": [
+    "A caterpillar died at stage 4",
+    "A caterpillar passed into stage 4",
+    "A caterpillar turned into a resting pupa",
+    "Two caterpillars fought"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Biologists use such capsules to tell how old the caterpillars in a wood are.",
+    "options": [
+     "Capsules are shed by living animals, and 1.0 mm is not stage 4.",
+     "Right: 0.98 mm is the capsule of stage 3, and it is dropped at the molt.",
+     "That comes after the last larval stage, not after the third.",
+     "A shed capsule is part of normal growth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-5",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which animal is a relative of spiders?",
+   "stimulus": "roundworms-arthropods-s2",
+   "options": [
+    "P",
+    "R",
+    "Q",
+    "S"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count legs and antennae first.",
+    "options": [
+     "Six legs and wings make it an insect.",
+     "Two pairs of antennae point to a crustacean.",
+     "Right: eight legs and no antennae fit a chelicerate.",
+     "A long trunk with many legs fits a myriapod."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-6",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "R was found under the damp log. What is it?",
+   "stimulus": "roundworms-arthropods-s2",
+   "options": [
+    "A pill bug, a crustacean",
+    "A beetle without wings",
+    "A millipede that lost most of its legs",
+    "A tick"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pill bugs are among the few crustaceans that live on land. They still need damp places.",
+    "options": [
+     "Right: two pairs of antennae and seven pairs of legs.",
+     "A beetle has three pairs of legs.",
+     "A millipede has one pair of antennae and far more legs.",
+     "Ticks have no antennae, and adults have four pairs of legs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-7",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "DNA places insects within one of the other groups. Which animal in the table is P most closely related to?",
+   "stimulus": "roundworms-arthropods-s2",
+   "options": [
+    "Q, since both live on land",
+    "S, since both have one pair of antennae",
+    "To Q, R and S to the same degree",
+    "R, since insects evolved among crustaceans"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a fly is closer to a shrimp than to a centipede.",
+    "options": [
+     "Life on land arose several times among arthropods.",
+     "Older books said so. DNA from many genes says otherwise.",
+     "The tree has a branching order, so they are not equally close.",
+     "Right: insects are a branch within the crustaceans, together called Pancrustacea."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-8",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does line 1 stay small?",
+   "stimulus": "roundworms-arthropods-s3",
+   "options": [
+    "Its worms do not eat",
+    "Its worms stay in their first cuticle",
+    "Its worms lose water day and night",
+    "Its worms grow old too fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To grow, animals of the Ecdysozoa have to get out of their old covering.",
+    "options": [
+     "The table does not say so, and small size has a simpler reason here.",
+     "Right: without molting, a tough cuticle limits the size.",
+     "They survive in water as well as normal ones.",
+     "Nothing in the data speaks for this."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-9",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What most likely kills the worms of line 2 in pure water?",
+   "stimulus": "roundworms-arthropods-s3",
+   "options": [
+    "They have no oxygen in water",
+    "They molt at the wrong time of the day",
+    "Water flows in and bursts the cuticle",
+    "Salt from the water poisons them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is osmosis with a weak wall. The thick cuticle holds the pressure that keeps the worm stiff.",
+    "options": [
+     "Normal worms were in the same water and lived.",
+     "They made the normal four molts.",
+     "Right: pure water is hypotonic, and the pressure inside is already high.",
+     "Pure water has no salt."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-10",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long are normal worms as worms of line 1 after three days?",
+   "stimulus": "roundworms-arthropods-s3",
+   "why": {
+    "correct": "$\\frac{1.1}{0.3} = 3.7$ times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.1,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the difference in mm. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-11",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its whole life, from egg to death, does the moth spend as an adult?",
+   "stimulus": "roundworms-arthropods-s4",
+   "why": {
+    "correct": "The whole life takes $6 + 30 + 14 + 10 = 60$ days: $\\frac{10}{60} = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          6,
+          30
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          14,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the number of days. Divide by the 60 days of its life."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        50
+       ]
+      },
+      "why": "You left out the 10 adult days when you added up. The whole life is 60 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-12",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The caterpillars of the moth eat oak leaves, and the adults drink nectar. What does this do for the moth?",
+   "stimulus": "roundworms-arthropods-s4",
+   "options": [
+    "Young and adults do not compete for food",
+    "Adults can feed their young with nectar",
+    "Caterpillars grow wings sooner",
+    "Adults live longer than the caterpillars"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More than 80% of insect species have a pupa. The split between two ways of life is one likely reason for this success.",
+    "options": [
+     "Right: each stage can be built for one job, feeding or breeding.",
+     "Moths do not feed their young.",
+     "Wings form in the pupa.",
+     "They live 10 days here, and caterpillars 30."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-13",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens inside the pupa?",
+   "stimulus": "roundworms-arthropods-s4",
+   "options": [
+    "The larva sleeps through the winter without changing",
+    "A new animal hatches from a second egg",
+    "The larva grows larger by eating",
+    "Larval tissue breaks down, and adult parts grow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The genome is the same in caterpillar and moth. Different genes are active.",
+    "options": [
+     "Some pupae do last through winter, but the body is rebuilt.",
+     "There is one animal all along.",
+     "A pupa does not eat.",
+     "Right: small groups of cells set aside in the larva build wings, legs and eyes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-14",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A model of a beetle is 20 times as long, wide and high as the real animal and made of the same stuff. How many times as much load rests on each mm² of its legs?",
+   "why": {
+    "correct": "Weight grows with volume, $20^3 = 8{,}000$ times. The cross section of the legs grows $20^2 = 400$ times. The load on each mm² grows $\\frac{8000}{400} = 20$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        20,
+        3
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        20,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 8000,
+      "why": "That is the weight. The legs are thicker too, so divide by the growth of their cross section."
+     },
+     {
+      "value": 400,
+      "why": "That is the growth of the cross section of the legs. Divide the weight by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-15",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a village, children catch hookworm. Which step protects a child most directly from the larvae?",
+   "options": [
+    "Boiling the drinking water",
+    "Wearing shoes",
+    "Cooking meat well",
+    "Sleeping under a net"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Toilets protect the whole village, since they keep the eggs out of the soil.",
+    "options": [
+     "Hookworm larvae get in mostly through the skin.",
+     "Right: the larvae in the soil get in through bare feet.",
+     "That protects from other worms, such as <i>Trichinella</i>.",
+     "Nets keep out mosquitoes, not worms in the soil."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-16",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are likely reasons why arthropods have so many species? Select all that apply.",
+   "options": [
+    "Legs and mouthparts could change shape for many jobs",
+    "The outer skeleton slows the loss of water on land",
+    "They can grow without limit",
+    "They have a backbone that carries weight"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Small size, wings and fast breeding helped the insects as well.",
+    "options": [
+     "Right: walking, swimming, biting, sucking, sensing.",
+     "Right: with a layer of wax it opened dry land to them.",
+     "Not right: they have to molt, and a heavy outer skeleton limits size on land.",
+     "Not right: they have no bones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-roundworms-arthropods-17",
+   "unit": "invertebrates",
+   "topic": "roundworms-arthropods",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare a roundworm with an earthworm.",
+   "why": {
+    "correct": "Both are long and thin, yet they belong to different branches of the protostomes."
+   },
+   "specific": {
+    "frame": "The roundworm has ___ segments. Its cavity is a ___. To grow, it has to ___.",
+    "slots": {
+     "a": {
+      "label": "Segments",
+      "options": [
+       "no",
+       "about 100"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits an earthworm."
+      }
+     },
+     "b": {
+      "label": "Cavity",
+      "options": [
+       "pseudocoelom",
+       "coelom",
+       "gut with one opening"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the cavity of an earthworm, lined on all sides.",
+       "2": "Roundworms have a mouth and an anus."
+      }
+     },
+     "c": {
+      "label": "Growth",
+      "options": [
+       "shed its cuticle",
+       "add rings",
+       "find a new shell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Earthworms do that.",
+       "2": "It has no shell."
+      }
+     }
+    },
+    "model": "The roundworm has no segments. Its cavity is a pseudocoelom. To grow, it has to shed its cuticle."
+   }
+  }
+ ]
+}
