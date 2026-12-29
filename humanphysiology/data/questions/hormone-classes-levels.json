@@ -548,9 +548,9 @@
    "practice": "3",
    "level": "apply",
    "diff": 3,
-   "q": "The body clears 240 L of plasma of cortisol per day, and the average level over the day is 180 nM. At steady state, production equals removal. How much cortisol is made in a day, in mg? (1 mol = 362 g)",
+   "q": "The body clears 240 L of plasma of cortisol per day, and the average level over the day is 120 nM. At steady state, production equals removal. How much cortisol is made in a day, in mg? (1 mol = 362 g)",
    "why": {
-    "correct": "240 L × 180 nmol/L = 43,200 nmol = 4.32 × 10<sup>−5</sup> mol. Times 362 g/mol = 0.0156 g, or 15.6 mg."
+    "correct": "240 L × 120 nmol/L = 28,800 nmol = 2.88 × 10<sup>−5</sup> mol. Times 362 g/mol = 0.0104 g, or 10.4 mg."
    },
    "numeric": {
     "from": {
@@ -560,7 +560,7 @@
        "fn": "mul",
        "args": [
         240,
-        1.8e-07
+        1.2e-07
        ]
       },
       {
@@ -575,14 +575,14 @@
     "prob": false,
     "unit": "mg",
     "askUnit": false,
-    "tol": 0.3,
+    "tol": 0.2,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
         240,
-        0.18
+        0.12
        ]
       },
       "why": "That is the amount in micromoles. Multiply by 362 g/mol and change to mg."
