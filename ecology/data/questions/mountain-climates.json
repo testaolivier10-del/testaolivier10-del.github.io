@@ -1,0 +1,843 @@
+{
+ "stimuli": {
+  "mountain-climates-s1": {
+   "kind": "quantitative",
+   "title": "Around the Olympic Mountains",
+   "text": "Moist wind from the Pacific reaches the Olympic Peninsula in Washington from the southwest. The table gives rain at four places. One inch is 25.4 mm.",
+   "source": "Olympic National Park weather brochure, National Park Service; Port Angeles and Sequim rounded",
+   "table": {
+    "caption": "Rain around the mountains",
+    "cols": [
+     "Place",
+     "Where it lies",
+     "Rain in a year (inches)"
+    ],
+    "rows": [
+     [
+      "Kalaloch",
+      "Pacific coast",
+      "103"
+     ],
+     [
+      "Hoh Rain Forest",
+      "Valley on the west side",
+      "135"
+     ],
+     [
+      "Port Angeles",
+      "North shore, past the main peaks",
+      "26"
+     ],
+     [
+      "Sequim",
+      "Northeast of the mountains",
+      "16"
+     ]
+    ]
+   }
+  },
+  "mountain-climates-s2": {
+   "kind": "quantitative",
+   "title": "One parcel of air crosses a range",
+   "text": "Air at sea level is at 22 °C. It climbs a range that is 2.5 km high. It cools by 10 °C per km until cloud forms at 1.0 km, and by 6 °C per km above that. On the far side the cloud is gone, and the air warms by 10 °C per km as it sinks into a valley at 0.5 km.",
+   "invented": true,
+   "table": {
+    "caption": "The trip of the air (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Height (km)",
+     "Change per km"
+    ],
+    "rows": [
+     [
+      "Sea level to cloud base",
+      "0 to 1.0",
+      "−10 °C"
+     ],
+     [
+      "Cloud base to top",
+      "1.0 to 2.5",
+      "−6 °C"
+     ],
+     [
+      "Top down to the valley",
+      "2.5 to 0.5",
+      "+10 °C"
+     ]
+    ]
+   }
+  },
+  "mountain-climates-s3": {
+   "kind": "quantitative",
+   "title": "Two cities near 38° N",
+   "text": "San Francisco lies on the Pacific coast. St. Louis lies in the middle of North America. Both get winds mostly from the west.",
+   "source": "Monthly normals, Japan Meteorological Agency (ClimatView), read December 2026",
+   "table": {
+    "caption": "Average temperatures",
+    "cols": [
+     "City",
+     "Latitude",
+     "January (°C)",
+     "July (°C)",
+     "Warmest month (°C)"
+    ],
+    "rows": [
+     [
+      "San Francisco (airport)",
+      "37.6° N",
+      "10.7",
+      "17.7",
+      "18.2, August and September"
+     ],
+     [
+      "St. Louis (airport)",
+      "38.8° N",
+      "0.2",
+      "27.0",
+      "27.0, July"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-mountain-climates-1",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a rain shadow?",
+   "options": [
+    "The dark cloud that hangs over a mountain",
+    "The wet side of a mountain that faces the wind",
+    "The shaded north side of a mountain in the north",
+    "The dry side of a mountain, away from the wind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is set by the direction of the wind, not of the sun.",
+    "options": [
+     "The word \"shadow\" is a figure of speech here. It is about missing rain.",
+     "That side gets the rain.",
+     "That side lacks sun. A rain shadow lacks rain.",
+     "Right: the air has lost its rain on the other side and is warming as it sinks."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-2",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much rain falls at the Hoh as at Sequim?",
+   "stimulus": "mountain-climates-s1",
+   "why": {
+    "correct": "$\\frac{135}{16} = 8.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      135,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        135,
+        16
+       ]
+      },
+      "why": "That is the difference in inches. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-3",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the yearly rain at Sequim in millimeters?",
+   "stimulus": "mountain-climates-s1",
+   "why": {
+    "correct": "$16 \\times 25.4 = 406$ mm. It is less than a third of what Cotonou gets."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      16,
+      25.4
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        25.4
+       ]
+      },
+      "why": "A millimeter is smaller than an inch, so the number must become larger. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-4",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Hoh gets more rain than the open coast at Kalaloch. Why?",
+   "stimulus": "mountain-climates-s1",
+   "options": [
+    "The air is forced up at the mountains",
+    "The Hoh is closer to the ocean than Kalaloch",
+    "The Hoh lies in the rain shadow of the coast",
+    "The trees of the Hoh make their own rain clouds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Coast, foot of the mountains, high slopes: rain usually grows with the lift.",
+    "options": [
+     "Right: it cools further on the slopes, so more water condenses there than over the flat coast.",
+     "Kalaloch lies on the coast itself.",
+     "A flat coast casts no rain shadow, and the Hoh is the wet side.",
+     "Forests return water to the air, but the main cause is the lift by the mountains."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-5",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the temperature of the air at the top, in °C?",
+   "stimulus": "mountain-climates-s2",
+   "why": {
+    "correct": "First km: $22 - 10 = 12$ °C. Then 1.5 km at 6 °C each: $12 - 9 = 3$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      22,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          1.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22,
+        25
+       ]
+      },
+      "why": "You used 10 °C per km all the way. Above 1.0 km, cloud forms and the air cools more slowly."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22,
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          2.5
+         ]
+        }
+       ]
+      },
+      "why": "You used 6 °C per km all the way. The first kilometer is without cloud."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-6",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the temperature of the air when it reaches the valley. Then give it in °C.",
+   "stimulus": "mountain-climates-s2",
+   "why": {
+    "correct": "It sinks $2.5 - 0.5 = 2.0$ km and warms by 20 °C: $3 + 20 = 23$ °C."
+   },
+   "setup": {
+    "answer": "3 + 10 * (2.5 - 0.5)",
+    "mistakes": [
+     {
+      "expr": "3 + 6 * (2.5 - 0.5)",
+      "why": "The cloud is gone, so the sinking air warms at the dry rate, 10 °C per km."
+     },
+     {
+      "expr": "3 + 10 * 2.5",
+      "why": "The valley lies at 0.5 km, so the air sinks 2.0 km."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         22,
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             10,
+             1
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             6,
+             1.5
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "eco-mountain-climates-7",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 0.5 km on the windward side the air was at 17 °C. How many °C warmer is it at the same height on the far side?",
+   "stimulus": "mountain-climates-s2",
+   "why": {
+    "correct": "$23 - 17 = 6$ °C. The heat came from the water vapor that condensed on the way up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          22,
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              10,
+              1
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              6,
+              1.5
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          2
+         ]
+        }
+       ]
+      },
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "You compared with the 22 °C at sea level. Compare places at the same height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-8",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does air cool more slowly once cloud has formed?",
+   "stimulus": "mountain-climates-s2",
+   "options": [
+    "Cloud drops block the cold air above",
+    "Condensing vapor gives off heat",
+    "Clouds are closer to the sun",
+    "Rising air stops expanding in a cloud"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water takes up heat when it evaporates and gives it back when it condenses.",
+    "options": [
+     "Drops do not act as a lid. The effect comes from inside the parcel.",
+     "Right: that heat makes up for part of the cooling by expansion.",
+     "Height above the ground makes no difference to the distance from the sun.",
+     "It keeps expanding as pressure falls."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-9",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the difference between July and January in St. Louis, in °C?",
+   "stimulus": "mountain-climates-s3",
+   "why": {
+    "correct": "$27.0 - 0.2 = 26.8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      27,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17.7,
+        10.7
+       ]
+      },
+      "why": "That is San Francisco."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-10",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the small change of temperature over the year in San Francisco?",
+   "stimulus": "mountain-climates-s3",
+   "options": [
+    "It gets a good deal more sun in January than St. Louis does",
+    "It lies much higher above the sea than St. Louis",
+    "Its wind comes off water, which changes temperature slowly",
+    "Its hills keep out the cold air of the north"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a maritime climate. St. Louis has a continental one.",
+    "options": [
+     "The two cities lie at nearly the same latitude, so the sun angles match.",
+     "Its station is 6 m above the sea.",
+     "Right: water stores much heat and mixes it to depth, so it warms and cools little.",
+     "Hills matter locally. They would not cool the summers."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-11",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "New York lies on the Atlantic coast at 41° N, with winds mostly from the west. What would you predict for its yearly change of temperature?",
+   "stimulus": "mountain-climates-s3",
+   "options": [
+    "About as small as in San Francisco, since both are on a coast",
+    "Closer to St. Louis, since its wind comes off the land",
+    "Larger than anywhere else in North America",
+    "Almost none, since the ocean holds its temperature steady"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "New York does have cold winters and hot summers. The coast softens them a little.",
+    "options": [
+     "Look at where the wind has been before it arrives.",
+     "Right: being near water matters most where the wind blows from the water.",
+     "Places far inland and farther north have larger swings.",
+     "The ocean dampens the seasons. It does not remove them."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-12",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lake shore at 400 m has a July average of 21 °C. A pass lies at 2,400 m. With a lapse rate of 6.5 °C per km, what July average do you expect at the pass, in °C?",
+   "why": {
+    "correct": "The pass is 2.0 km higher: $21 - 6.5 \\times 2.0 = 8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21,
+      {
+       "fn": "mul",
+       "args": [
+        6.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        21,
+        {
+         "fn": "mul",
+         "args": [
+          6.5,
+          2.4
+         ]
+        }
+       ]
+      },
+      "why": "Use the difference in height, 2.0 km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-13",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "An alpine flower grows only where the July average is 10 °C or lower. A town at 300 m has a July average of 20 °C. With a lapse rate of 6.5 °C per km, how high above sea level does the flower's range begin, in meters?",
+   "why": {
+    "correct": "It must be 10 °C cooler than the town: $\\frac{10}{6.5} = 1.54$ km higher. $300 + 1{,}540 = 1{,}840$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      300,
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          6.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          6.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the height above the town. Add the 300 m of the town."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        300,
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          {
+           "fn": "div",
+           "args": [
+            20,
+            6.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You climbed to 0 °C. The flower needs a drop of 10 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-14",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a clear, still spring night the bottom of a valley is at −4 °C, the slope 100 m higher at 2 °C, and the ridge at −1 °C. Where should an apple grower plant?",
+   "options": [
+    "On the slope, above the pool of cold air",
+    "At the bottom, where it is sheltered from wind",
+    "On the ridge, since warm air rises to the top",
+    "Anywhere, since the valley has one climate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The warm layer above cold valley air is a temperature inversion.",
+    "options": [
+     "Right: cold, heavy air drains to the bottom, and the slope stays mildest.",
+     "Shelter lets the cold air collect there. It is the coldest spot.",
+     "At −1 °C the ridge is colder than the slope.",
+     "The three spots differ by 6 °C on this night."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-15",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You stand in a valley at 45° N that runs from east to west. What do you expect on the slope that faces south, compared with the one that faces north? Select all that apply.",
+   "options": [
+    "Snow that lies longer in spring",
+    "Drier soil in summer",
+    "Plants typical of warmer, drier places",
+    "A lower sun angle at the soil surface"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "In the Southern Hemisphere it is the north-facing slope that is warm and dry.",
+    "options": [
+     "Not right: more sun melts it sooner.",
+     "Right: more sun means more evaporation.",
+     "Right: a south-facing slope has the climate of a place farther south.",
+     "Not right: the slope tilts toward the sun, so the light strikes it more directly."
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-16",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a hot day the air in a clearing reaches 34.0 °C. Under the trees next to it the highest temperature is 4.1 °C lower. A salamander avoids places above 30 °C. How many °C below that limit is the forest floor?",
+   "why": {
+    "correct": "In the forest: $34.0 - 4.1 = 29.9$ °C, just 0.1 °C below the limit. The clearing is 4 °C above it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      {
+       "fn": "sub",
+       "args": [
+        34,
+        4.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34,
+        30
+       ]
+      },
+      "why": "That compares the clearing with the limit. First find the temperature under the trees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mountain-climates-17",
+   "unit": "climate-soils",
+   "topic": "mountain-climates",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a range in the trade wind belt of the Northern Hemisphere. The range runs from north to south.",
+   "why": {
+    "correct": "Find the wind first. The rest follows."
+   },
+   "specific": {
+    "frame": "The wind comes from the ___. The wet side of the range faces ___, and the rain shadow lies to the ___.",
+    "slots": {
+     "a": {
+      "label": "Wind from the",
+      "options": [
+       "northeast",
+       "southwest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Trades blow toward the equator and toward the west, so they come from the northeast."
+      }
+     },
+     "b": {
+      "label": "Wet side faces",
+      "options": [
+       "east",
+       "west"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The wet side faces the wind."
+      }
+     },
+     "c": {
+      "label": "Rain shadow to the",
+      "options": [
+       "west",
+       "east"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The shadow lies on the far side from the wind."
+      }
+     }
+    },
+    "model": "The wind comes from the northeast. The wet side faces east, and the rain shadow lies to the west."
+   }
+  }
+ ]
+}
