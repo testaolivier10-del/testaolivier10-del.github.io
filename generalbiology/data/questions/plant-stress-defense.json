@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "plant-stress-defense-s1": {
+   "kind": "quantitative",
+   "title": "A dry week for two tomatoes",
+   "text": "Normal tomato plants and a mutant that wilts easily grow in pots. Water loss from the leaves is measured three times.",
+   "invented": true,
+   "table": {
+    "caption": "Water loss from the leaves (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Normal (mg per cm² per hour)",
+     "Mutant (mg per cm² per hour)"
+    ],
+    "rows": [
+     [
+      "Watered daily",
+      "12.0",
+      "12.6"
+     ],
+     [
+      "Three days without water",
+      "3.0",
+      "12.0"
+     ],
+     [
+      "Three days without water, sprayed with abscisic acid",
+      "2.4",
+      "3.2"
+     ]
+    ]
+   }
+  },
+  "plant-stress-defense-s2": {
+   "kind": "quantitative",
+   "title": "Who calls the wasps?",
+   "text": "Small wasps lay their eggs in caterpillars. Potted kale plants stand in a field, 30 in each group. Observers count the wasps that land in one hour.",
+   "invented": true,
+   "table": {
+    "caption": "Wasps that landed in an hour (invented data for practice)",
+    "cols": [
+     "Treatment of the plants",
+     "Wasps"
+    ],
+    "rows": [
+     [
+      "Left alone",
+      "3"
+     ],
+     [
+      "Pricked with a pin",
+      "5"
+     ],
+     [
+      "Pricked, and caterpillar spit put on the holes",
+      "26"
+     ],
+     [
+      "Chewed by caterpillars, which were then taken off",
+      "29"
+     ]
+    ]
+   }
+  },
+  "plant-stress-defense-s3": {
+   "kind": "quantitative",
+   "title": "A first infection",
+   "text": "Cucumber plants get a fungus, or just water, on their lowest leaf. A week later the upper leaves of all plants are infected with a different fungus, and the spots are counted. Line N carries an enzyme that destroys salicylic acid.",
+   "invented": true,
+   "table": {
+    "caption": "Spots after the second infection (invented data for practice)",
+    "cols": [
+     "Line",
+     "First treatment of the lowest leaf",
+     "Spots per upper leaf"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "water",
+      "40"
+     ],
+     [
+      "Normal",
+      "fungus",
+      "8"
+     ],
+     [
+      "Line N",
+      "water",
+      "42"
+     ],
+     [
+      "Line N",
+      "fungus",
+      "39"
+     ]
+    ]
+   }
+  },
+  "plant-stress-defense-s4": {
+   "kind": "quantitative",
+   "title": "Lettuce against mildew",
+   "text": "Some lettuce varieties carry R genes. A mildew strain makes certain attack molecules. A plant resists if one of its R proteins detects one of the molecules of the strain.",
+   "invented": true,
+   "table": {
+    "caption": "Result of infection (invented data for practice)",
+    "cols": [
+     "Lettuce",
+     "R genes",
+     "Strain 1 (makes molecule a)",
+     "Strain 2 (makes molecule b)"
+    ],
+    "rows": [
+     [
+      "Variety P",
+      "R-a",
+      "healthy",
+      "sick"
+     ],
+     [
+      "Variety Q",
+      "R-b",
+      "sick",
+      "healthy"
+     ],
+     [
+      "Variety S",
+      "none",
+      "sick",
+      "sick"
+     ],
+     [
+      "Variety T",
+      "R-a and R-b",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-plant-stress-defense-1",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the normal plants cut their water loss after three dry days?",
+   "stimulus": "plant-stress-defense-s1",
+   "why": {
+    "correct": "$\\frac{12.0 - 3.0}{12.0} = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        3
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is what is left. The cut is the rest."
+     },
+     {
+      "value": 9,
+      "why": "That is the drop in mg. Divide it by the start value, 12.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-2",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A normal plant has 500 cm² of leaves. How many grams of water does it save in 10 hours by closing its stomata on the third dry day?",
+   "stimulus": "plant-stress-defense-s1",
+   "why": {
+    "correct": "Each cm² saves $12.0 - 3.0 = 9.0$ mg per hour: $9.0 \\times 500 \\times 10 = 45{,}000$ mg, or 45 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          12,
+          3
+         ]
+        },
+        500,
+        10
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45000,
+      "why": "That is in milligrams. Divide by 1,000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          500,
+          10
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the loss with open stomata. The saving is the difference, 9.0 mg per cm² per hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-3",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is most likely wrong with the mutant?",
+   "stimulus": "plant-stress-defense-s1",
+   "options": [
+    "Its guard cells do not react to abscisic acid",
+    "It makes too little abscisic acid in a drought",
+    "Its leaves have no stomata",
+    "Its roots take up too much water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If adding the signal repairs the response, the signal was missing.",
+    "options": [
+     "After the spray it lost 3.2 instead of 12.0, so they do react.",
+     "Right: with the hormone supplied, its stomata close.",
+     "Then it would lose little water from the start.",
+     "The pots were dry. The difference lies in the loss from the leaves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-4",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What price do the normal plants pay for saving water?",
+   "stimulus": "plant-stress-defense-s1",
+   "options": [
+    "Their leaves get cooler than those of the mutant",
+    "They lose more minerals from the soil",
+    "Their roots stop breathing",
+    "Less carbon dioxide gets into the leaf"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A plant can save water or feed. Stomata are where it decides.",
+    "options": [
+     "Less evaporation makes them warmer.",
+     "Closed stomata do not wash minerals out.",
+     "Roots get oxygen from the soil air.",
+     "Right: the same pores let water out and carbon dioxide in, so photosynthesis slows."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-5",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many wasps came to holes with caterpillar spit as to plain pin holes?",
+   "stimulus": "plant-stress-defense-s2",
+   "why": {
+    "correct": "$\\frac{26}{5} = 5.2$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the difference. Divide instead."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26,
+        3
+       ]
+      },
+      "why": "You compared with the plants that were left alone. Use the pin holes, 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-6",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What sets off the call for wasps?",
+   "stimulus": "plant-stress-defense-s2",
+   "options": [
+    "Any hole in a leaf",
+    "The sight of caterpillars on the plant",
+    "Something in caterpillar spit",
+    "A lack of water in the damaged leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plant can tell a caterpillar from a thorn or a hailstone.",
+    "options": [
+     "Pin holes alone brought hardly more wasps than an intact plant.",
+     "They had been taken off, and the wasps still came.",
+     "Right: the same holes with spit brought 26 wasps instead of 5.",
+     "Pricked leaves lose water too, with or without spit."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-7",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why were the caterpillars taken off in the last group?",
+   "stimulus": "plant-stress-defense-s2",
+   "options": [
+    "So that they could not attract the wasps themselves",
+    "So that the plants could grow new leaves",
+    "So that the four groups had the same number of holes",
+    "So that the wasps had no place to lay eggs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Remove the other possible source, and the plant is left as the caller.",
+    "options": [
+     "Right: now the signal has to come from the plant.",
+     "One hour is too short for that.",
+     "Taking them off does not change the holes.",
+     "That may follow, but it is not the reason for the design."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-8",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the plant gain from the wasps?",
+   "stimulus": "plant-stress-defense-s2",
+   "options": [
+    "They carry its pollen",
+    "Their young eat the caterpillars",
+    "They scare other plants away",
+    "They bring nitrogen to the leaves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The enemy of my enemy helps me. Such scents are also tested for pest control in fields.",
+    "options": [
+     "These wasps come for caterpillars, not for flowers.",
+     "Right: they grow inside them. Fewer caterpillars live on to feed and breed.",
+     "Plants do not flee, and competition is not the matter here.",
+     "Their number is far too small to matter as fertilizer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-9",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the first infection lower the number of spots in normal plants?",
+   "stimulus": "plant-stress-defense-s3",
+   "why": {
+    "correct": "$\\frac{40 - 8}{40} = 0.80$, or 80% fewer spots."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        8
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share of spots that is left: 8 of 40."
+     },
+     {
+      "value": 32,
+      "why": "That is the number of spots fewer. Divide by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-10",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does line N tell you?",
+   "stimulus": "plant-stress-defense-s3",
+   "options": [
+    "Salicylic acid kills the fungus on the lowest leaf",
+    "Line N gets sick more easily at the first contact",
+    "The second fungus uses salicylic acid as its food source",
+    "The protection in upper leaves depends on salicylic acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signal and the response need salicylic acid somewhere on the way.",
+    "options": [
+     "The counts come from the upper leaves. They do not show what happens on the lowest.",
+     "With water first it had 42 spots, about like the normal plants.",
+     "Then plants without it should have fewer spots.",
+     "Right: without it, the first infection gave no protection."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-11",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The second fungus was a different species from the first. What follows from the result in normal plants? Select all that apply.",
+   "stimulus": "plant-stress-defense-s3",
+   "options": [
+    "The plant remembers the first fungus and attacks that one alone",
+    "The raised defense works against more than one kind of microbe",
+    "The two fungi destroy each other on the leaf",
+    "The plant is now protected for the rest of its life"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "It is a general state of alert, not a memory of one enemy.",
+    "options": [
+     "Not right: then the second species would have made as many spots as before.",
+     "Right: this is typical of systemic acquired resistance.",
+     "Not right: they were put on different leaves.",
+     "Not right: the test was done after one week and says nothing about later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-12",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do you expect for variety T?",
+   "stimulus": "plant-stress-defense-s4",
+   "options": [
+    "Healthy with both strains",
+    "Sick with both strains",
+    "Healthy with strain 1, sick with strain 2",
+    "Sick with strain 1, healthy with strain 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Breeders stack R genes for this reason.",
+    "options": [
+     "Right: it has an R protein for a and one for b.",
+     "It has more R genes than P or Q, and each of them works alone.",
+     "That is variety P. T has R-b as well.",
+     "That is variety Q. T has R-a as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-13",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After some years strain 1 makes variety P sick. Which change in the mildew explains this best?",
+   "stimulus": "plant-stress-defense-s4",
+   "options": [
+    "It has started to make molecule b in addition",
+    "It has learned to live without lettuce",
+    "It has lost or changed molecule a",
+    "It has taken up the gene R-a from the plant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A field full of one R gene gives an advantage to any strain that goes unseen.",
+    "options": [
+     "P would still detect molecule a.",
+     "Then it would not make lettuce sick.",
+     "Right: the R protein no longer finds anything that fits.",
+     "A detector would not hide the mildew."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-14",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field holds equal numbers of P, Q, S and T. A spore of strain 1 lands on a plant at random. What is the chance that the plant gets sick?",
+   "stimulus": "plant-stress-defense-s4",
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mixed field slows the spread, since every second landing fails.",
+    "options": [
+     "Two varieties get sick with strain 1, Q and S.",
+     "Right: Q and S get sick, 2 of 4.",
+     "T is protected, since it has R-a.",
+     "P and T resist this strain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-15",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Corn roots in flooded soil lose some cells in a planned way. Large air channels form. What is the use?",
+   "options": [
+    "The dead cells feed the root",
+    "Water can drain out of the root faster",
+    "Oxygen can reach the root tips",
+    "The root gets lighter and floats up to the surface"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This tissue is aerenchyma. Rice has it all the time, and corn makes it when needed.",
+    "options": [
+     "The gain in sugar would be small and short.",
+     "The problem in flooded soil is not a lack of drains in the root.",
+     "Right: water in the soil shuts out air, and the channels act as snorkels.",
+     "Roots stay anchored in the soil."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-16",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each stress with the answer of the plant.",
+   "why": {
+    "correct": "Each answer repairs the weak point of that stress."
+   },
+   "specific": {
+    "frame": "In great heat, cells make ___. In the cold, membranes get more ___. In dry soil, roots send ___ to the leaves.",
+    "slots": {
+     "a": {
+      "label": "Heat",
+      "options": [
+       "heat-shock proteins",
+       "more ethylene",
+       "thicker cuticles within minutes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ethylene is typical of flooding and ripening.",
+       "2": "A cuticle takes days to build."
+      }
+     },
+     "b": {
+      "label": "Cold",
+      "options": [
+       "unsaturated fatty acids",
+       "saturated fatty acids",
+       "starch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Straight tails pack tightly, and the membrane would get stiff.",
+       "2": "Starch is not a part of membranes."
+      }
+     },
+     "c": {
+      "label": "Drought",
+      "options": [
+       "abscisic acid and other signals",
+       "gibberellin",
+       "chlorophyll"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gibberellin promotes growth, which a dry plant holds back.",
+       "2": "Chlorophyll stays in the chloroplasts."
+      }
+     }
+    },
+    "model": "Heat brings heat-shock proteins, cold brings unsaturated fatty acids, and drought brings abscisic acid and other signals."
+   }
+  },
+  {
+   "id": "gbi-plant-stress-defense-17",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-stress-defense",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in the hypersensitive response?",
+   "options": [
+    "The plant sheds its infected leaves",
+    "The plant bends away from the microbe",
+    "White blood cells move to the infected spot",
+    "Cells around the infection die off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A small brown spot can be a sign of a successful defense.",
+    "options": [
+     "It gives up a few cells, not whole leaves.",
+     "Plants bend toward light or away from gravity. They do not dodge microbes.",
+     "Plants have no cells that travel to an infection.",
+     "Right: the microbe is left without living cells to feed on."
+    ]
+   }
+  }
+ ]
+}
