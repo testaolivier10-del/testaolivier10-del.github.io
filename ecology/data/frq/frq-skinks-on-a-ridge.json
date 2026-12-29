@@ -1,0 +1,241 @@
+{
+ "id": "frq-skinks-on-a-ridge",
+ "type": "problem",
+ "points": 9,
+ "title": "Counting skinks on a ridge",
+ "units": [
+  "distribution-abundance"
+ ],
+ "topics": [
+  "mark-recapture",
+  "density-dispersion",
+  "niches-ranges"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "A skink on one ridge",
+  "text": "A skink is known from a single ridge of 12 km². It lives under flat stones, which cover 1.5 km² of the ridge. In a study area of 0.20 km² of stony ground, 84 skinks are marked. Two weeks later 90 are caught in the same area, and 28 of them are marked. Skinks are also counted in ten quadrats of 100 m² on the stony ground.",
+  "table": {
+   "caption": "Skinks in ten quadrats (invented data for practice)",
+   "cols": [
+    "Quadrat",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "rows": [
+    [
+     "Skinks",
+     "0",
+     "5",
+     "0",
+     "0",
+     "1",
+     "6",
+     "0",
+     "0",
+     "0",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Estimate the number of skinks in the study area with the Lincoln-Petersen formula, and give the density per km² of stony ground.",
+   "rubric": [
+    {
+     "point": "N = 84 × 90/28 = 270.",
+     "accept": [
+      "Chapman: 266"
+     ]
+    },
+    {
+     "point": "270/0.20 = 1,350 per km².",
+     "accept": [
+      "1,330 per km² with the Chapman estimate"
+     ]
+    }
+   ],
+   "sample": "$N = \\frac{84 \\times 90}{28} = 270$ skinks. The density is $\\frac{270}{0.20} = 1{,}350$ per km² of stony ground. (Chapman gives 266 and 1,330.)",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "markRecapture",
+      "args": [
+       84,
+       90,
+       28
+      ]
+     },
+     "prob": false,
+     "tol": 5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           84,
+           28
+          ]
+         },
+         90
+        ]
+       },
+       "why": "The recaptures go below the line."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Estimate how many skinks live on the whole ridge. Say why you use 1.5 km² and not 12 km², and name the assumption you make.",
+   "rubric": [
+    {
+     "point": "1,350 × 1.5 = about 2,000 skinks.",
+     "accept": [
+      "2,025",
+      "1,995"
+     ]
+    },
+    {
+     "point": "Skinks live under stones, so the stony ground is the usable area.",
+     "accept": [
+      "ecological density goes with the habitat area"
+     ]
+    },
+    {
+     "point": "Assumes that the study area is typical of all the stony ground.",
+     "accept": [
+      "same density elsewhere"
+     ]
+    }
+   ],
+   "sample": "$1{,}350 \\times 1.5 = 2{,}025$, so about 2,000. The density was measured on stony ground, and the rest of the ridge is not used. This assumes that the study area is typical of the other stony ground.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1350,
+       1.5
+      ]
+     },
+     "prob": false,
+     "tol": 45,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1350,
+         12
+        ]
+       },
+       "why": "The density holds for stony ground, which covers 1.5 km²."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The mean of the quadrat counts is 1.5 and the variance is 5.4. What is the dispersion pattern, and what could cause it?",
+   "rubric": [
+    {
+     "point": "5.4/1.5 = 3.6, well above 1: clumped.",
+     "accept": [
+      "ratio of 3.6, clumped"
+     ]
+    },
+    {
+     "point": "A cause that fits: good stones or food come in patches, or young stay near the nest.",
+     "accept": [
+      "patchy habitat",
+      "living in groups"
+     ]
+    }
+   ],
+   "sample": "The variance-to-mean ratio is $\\frac{5.4}{1.5} = 3.6$. That is well above 1, so the skinks are clumped. Flat stones of the right size may lie in patches.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "varianceMean",
+      "args": [
+       [
+        0,
+        5,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        3
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.08,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1.5,
+         5.4
+        ]
+       },
+       "why": "Divide the variance by the mean, not the mean by the variance."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Skinks that have been handled hide more deeply afterward. In which direction is the estimate in part a wrong, and why?",
+   "rubric": [
+    {
+     "point": "Too high.",
+     "accept": [
+      "overestimate"
+     ]
+    },
+    {
+     "point": "Marked skinks are caught less often, so R is too small, and R stands below the line.",
+     "accept": [
+      "too few recaptures"
+     ]
+    }
+   ],
+   "sample": "The estimate is too high. Marked skinks are missing from the second catch, so <i>R</i> is too small. Dividing by a smaller number gives a larger <i>N</i>."
+  }
+ ]
+}

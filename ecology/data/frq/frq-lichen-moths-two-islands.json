@@ -1,0 +1,191 @@
+{
+ "id": "frq-lichen-moths-two-islands",
+ "type": "problem",
+ "points": 8,
+ "title": "Moths on a pale and a dark island",
+ "units": [
+  "evolution-behavior"
+ ],
+ "topics": [
+  "natural-selection-ecology",
+  "drift-gene-flow-speciation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "A swap between two islands",
+  "text": "A moth rests by day on rocks. North Island has pale limestone and South Island has dark lava. Researchers rear moths from both islands on the same food in one room. The North moths stay pale and the South moths stay dark. Then 400 reared moths of each kind are marked and released on each island. After one week the survivors are counted.",
+  "table": {
+   "caption": "Moths alive after one week, out of 400 released (invented data for practice)",
+   "cols": [
+    "Released on",
+    "Moths from North (pale)",
+    "Moths from South (dark)"
+   ],
+   "rows": [
+    [
+     "North Island",
+     "168",
+     "84"
+    ],
+    [
+     "South Island",
+     "60",
+     "150"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does the rearing in one room show, and why was it needed?",
+   "rubric": [
+    {
+     "point": "The color difference is inherited: it stays under equal conditions.",
+     "accept": [
+      "the difference is genetic"
+     ]
+    },
+    {
+     "point": "Without it, the color could have been a direct effect of food or surroundings on each island.",
+     "accept": [
+      "it rules out phenotypic plasticity"
+     ]
+    }
+   ],
+   "sample": "The moths grew up under the same conditions and still differed, so the difference in color is inherited. In the wild the two kinds might have differed because their food or surroundings differ."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "For each island, calculate the survival of the incoming moths relative to the local moths.",
+   "rubric": [
+    {
+     "point": "North: 84/168 = 0.50.",
+     "accept": [
+      "50%"
+     ]
+    },
+    {
+     "point": "South: 60/150 = 0.40.",
+     "accept": [
+      "40%"
+     ]
+    }
+   ],
+   "sample": "On North Island the incoming dark moths survive half as well as the local ones: $\\frac{84}{168} = 0.50$. On South Island the incoming pale moths have $\\frac{60}{150} = 0.40$ of the local survival.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       84,
+       168
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         168,
+         84
+        ]
+       },
+       "why": "That is local relative to incoming. Put the incoming moths on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Do the data support local adaptation? Refer to the right comparison. Then name one part of fitness that the study did not measure.",
+   "rubric": [
+    {
+     "point": "Yes: on each island the local moths survive better than the incoming ones.",
+     "accept": [
+      "local beats incoming at both sites"
+     ]
+    },
+    {
+     "point": "Reproduction was not measured, for example eggs laid or mates found.",
+     "accept": [
+      "survival after the first week",
+      "number of offspring"
+     ]
+    }
+   ],
+   "sample": "Yes. On both islands the local kind does better than the incoming kind, which is the test for local adaptation. The study covers one week of survival. It says nothing about the number of eggs or the success in finding mates."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A bridge is built, and moths begin to fly between the islands. In each generation, 10% of the gene copies in the young of North Island now come from South Island. The dark allele has a frequency of 0.05 on North and 0.95 on South. Calculate its frequency among the young on North, before any selection. Then say what keeps the island from turning dark.",
+   "rubric": [
+    {
+     "point": "0.90 × 0.05 + 0.10 × 0.95 = 0.14.",
+     "accept": [
+      "0.14"
+     ]
+    },
+    {
+     "point": "Birds or other hunters remove dark moths on pale rock, so selection acts against the arriving allele in each generation.",
+     "accept": [
+      "selection against dark moths balances gene flow"
+     ]
+    }
+   ],
+   "sample": "The new frequency is $0.90 \\times 0.05 + 0.10 \\times 0.95 = 0.045 + 0.095 = 0.14$. Dark moths survive poorly on pale rock. So selection takes out in each generation much of what gene flow brings in.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.9,
+         0.05
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.1,
+         0.95
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.1,
+         0.95
+        ]
+       },
+       "why": "Add the copies that come from North itself: 0.90 × 0.05."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
