@@ -1,0 +1,808 @@
+{
+ "stimuli": {
+  "z-scores-normal-areas-s1": {
+   "kind": "quantitative",
+   "title": "Widths of gull eggs",
+   "text": "The width of a gull's eggs is close to a normal distribution with a mean of 48.0 mm and a standard deviation of 1.6 mm.",
+   "invented": true,
+   "table": {
+    "caption": "Egg width (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value (mm)"
+    ],
+    "rows": [
+     [
+      "Mean",
+      "48.0"
+     ],
+     [
+      "Standard deviation",
+      "1.6"
+     ]
+    ]
+   }
+  },
+  "z-scores-normal-areas-s2": {
+   "kind": "quantitative",
+   "title": "Checkup of a newborn foal",
+   "text": "A vet compares a foal with healthy foals of the same age and breed. Each measurement is close to normal in healthy foals.",
+   "invented": true,
+   "table": {
+    "caption": "One foal and the reference values (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "This foal",
+     "Mean",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Weight",
+      "58 kg",
+      "50 kg",
+      "5 kg"
+     ],
+     [
+      "Shoulder height",
+      "104 cm",
+      "100 cm",
+      "2.5 cm"
+     ],
+     [
+      "Body temperature",
+      "37.7 °C",
+      "38.3 °C",
+      "0.25 °C"
+     ]
+    ]
+   }
+  },
+  "z-scores-normal-areas-s3": {
+   "kind": "quantitative",
+   "title": "Filling vaccine vials",
+   "text": "A machine fills vials. The volume is normal with a mean of 5.10 mL and a standard deviation of 0.04 mL. A vial with less than 5.00 mL has to be thrown away.",
+   "invented": true,
+   "table": {
+    "caption": "Filling volume (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value (mL)"
+    ],
+    "rows": [
+     [
+      "Mean",
+      "5.10"
+     ],
+     [
+      "Standard deviation",
+      "0.04"
+     ],
+     [
+      "Lowest volume allowed",
+      "5.00"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-z-scores-normal-areas-1",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a z-score of −1.5 tell you?",
+   "options": [
+    "The value is 1.5 units below the mean",
+    "The value is below zero",
+    "The value is 1.5 standard deviations below the mean",
+    "The value is at the lowest 1.5% of the distribution"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A z-score has no unit. That makes it handy for comparing different kinds of values.",
+    "options": [
+     "The unit of a z-score is one standard deviation, not one gram or one meter.",
+     "The minus sign means below the mean. The value itself may be positive.",
+     "Right: the sign gives the side, and the size gives the distance.",
+     "For a normal distribution it is at about the lowest 6.7%."
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-2",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the z-score of an egg that is 50.4 mm wide?",
+   "stimulus": "z-scores-normal-areas-s1",
+   "why": {
+    "correct": "$z = \\frac{50.4 - 48.0}{1.6} = \\frac{2.4}{1.6} = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zscore",
+     "args": [
+      50.4,
+      48,
+      1.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is the distance in mm. Divide it by the standard deviation."
+     },
+     {
+      "value": -1.5,
+      "why": "Take the value minus the mean. This egg is wider than the mean, so the sign is plus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-3",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of eggs is wider than 50.4 mm?",
+   "stimulus": "z-scores-normal-areas-s1",
+   "why": {
+    "correct": "The area to the left of $z = 1.5$ is 0.9332. The area to the right is $1 - 0.9332 = 0.0668$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "normCdf",
+       "args": [
+        50.4,
+        48,
+        1.6
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        50.4,
+        48,
+        1.6
+       ]
+      },
+      "why": "That is the proportion of <i>narrower</i> eggs. Most tables give the area to the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-4",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of eggs is between 46.4 and 50.4 mm wide?",
+   "stimulus": "z-scores-normal-areas-s1",
+   "why": {
+    "correct": "The z-scores are −1 and 1.5. The areas to their left are 0.1587 and 0.9332, and $0.9332 - 0.1587 = 0.7745$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "normCdf",
+       "args": [
+        50.4,
+        48,
+        1.6
+       ]
+      },
+      {
+       "fn": "normCdf",
+       "args": [
+        46.4,
+        48,
+        1.6
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        50.4,
+        48,
+        1.6
+       ]
+      },
+      "why": "That also counts the eggs below 46.4 mm. Subtract them."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "normCdf",
+         "args": [
+          50.4,
+          48,
+          1.6
+         ]
+        },
+        {
+         "fn": "normCdf",
+         "args": [
+          46.4,
+          48,
+          1.6
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the two left areas. A proportion cannot be above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-5",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which width is exceeded by just 10% of the eggs, in mm?",
+   "stimulus": "z-scores-normal-areas-s1",
+   "why": {
+    "correct": "If 10% lie above, 90% lie below, and that belongs to $z = 1.28$. So $48.0 + 1.28 \\times 1.6 = 50.05$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "invNorm",
+     "args": [
+      0.9,
+      48,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "invNorm",
+       "args": [
+        0.1,
+        48,
+        1.6
+       ]
+      },
+      "why": "That is the width with 10% <i>below</i> it."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        48,
+        {
+         "fn": "mul",
+         "args": [
+          0.9,
+          1.6
+         ]
+        }
+       ]
+      },
+      "why": "0.90 is an area. Turn it into a z-score, 1.28, first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-6",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which measurement is the most unusual for a healthy foal?",
+   "stimulus": "z-scores-normal-areas-s2",
+   "options": [
+    "Body temperature",
+    "Weight",
+    "Shoulder height",
+    "Weight and height together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kilograms, centimeters and degrees cannot be compared. Z-scores can.",
+    "options": [
+     "Right: its z-score is −2.4, the furthest from 0.",
+     "8 kg sounds like a lot, but it is a z-score of 1.6.",
+     "4 cm above the mean is also a z-score of 1.6.",
+     "Both have a z-score of 1.6, less extreme than −2.4."
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-7",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of healthy foals weigh less than this foal?",
+   "stimulus": "z-scores-normal-areas-s2",
+   "why": {
+    "correct": "$z = \\frac{58 - 50}{5} = 1.6$, and the area to the left is 0.945. The foal is at about the 95th percentile."
+   },
+   "numeric": {
+    "from": {
+     "fn": "normCdf",
+     "args": [
+      58,
+      50,
+      5
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "normCdf",
+         "args": [
+          58,
+          50,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That is the proportion that weigh more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-8",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another foal has a weight z-score of −0.8. What is its weight, in kg?",
+   "stimulus": "z-scores-normal-areas-s2",
+   "why": {
+    "correct": "$x = \\mu + z\\sigma = 50 + (-0.8)(5) = 46$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "The z-score is negative, so the weight is below the mean."
+     },
+     {
+      "value": 49.2,
+      "why": "Multiply the z-score by the standard deviation, 5 kg, before you add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-9",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of vials has to be thrown away? Give at least four decimal places.",
+   "stimulus": "z-scores-normal-areas-s3",
+   "why": {
+    "correct": "$z = \\frac{5.00 - 5.10}{0.04} = -2.5$, and the area to the left is 0.0062."
+   },
+   "numeric": {
+    "from": {
+     "fn": "normCdf",
+     "args": [
+      5,
+      5.1,
+      0.04
+     ]
+    },
+    "prob": true,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "normCdf",
+         "args": [
+          5,
+          5.1,
+          0.04
+         ]
+        }
+       ]
+      },
+      "why": "That is the proportion of good vials."
+     },
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        -0.1
+       ]
+      },
+      "why": "Divide the distance, −0.10 mL, by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-10",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "setup",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The machine can be set to another mean. The standard deviation stays 0.04 mL. Write the setup for the mean at which 1% of vials fall below 5.00 mL (the z-score is −2.326). Then give its value in mL.",
+   "stimulus": "z-scores-normal-areas-s3",
+   "why": {
+    "correct": "Set $-2.326 = \\frac{5.00 - \\mu}{0.04}$. Then $\\mu = 5.00 + 2.326 \\times 0.04 = 5.093$ mL."
+   },
+   "setup": {
+    "answer": "5.00 + 2.326 * 0.04",
+    "mistakes": [
+     {
+      "expr": "5.00 - 2.326 * 0.04",
+      "why": "That puts the mean below 5.00 mL, so more than half of the vials would be too low."
+     },
+     {
+      "expr": "5.10 - 2.326 * 0.04",
+      "why": "That is the volume with 1% of vials below it today. The question fixes 5.00 mL and looks for the mean."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       5,
+       {
+        "fn": "mul",
+        "args": [
+         2.326,
+         0.04
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-11",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A better machine has the same mean, 5.10 mL, and half the standard deviation. What happens to the share of vials below 5.00 mL?",
+   "stimulus": "z-scores-normal-areas-s3",
+   "options": [
+    "It is cut in half",
+    "It stays the same, since the mean has not moved",
+    "It doubles, since the curve is taller",
+    "It falls to almost nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the tails, a small change in z makes a large change in area.",
+    "options": [
+     "Areas in the tail do not shrink in proportion.",
+     "The limit is now 5 standard deviations away in place of 2.5.",
+     "The curve is taller in the middle and much lower in the tail.",
+     "Right: z goes from −2.5 to −5, and the area there is less than 1 in a million."
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-12",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of a normal distribution lies between $z = -1.96$ and $z = 1.96$? Give three decimal places.",
+   "why": {
+    "correct": "The left areas are 0.975 and 0.025, so 0.950 lies between. The \"2\" of the 68-95-99.7 rule is 1.96 rounded."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "normCdf",
+       "args": [
+        1.96
+       ]
+      },
+      {
+       "fn": "normCdf",
+       "args": [
+        -1.96
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.975,
+      "why": "That is the whole area to the left of 1.96. Take away the lower tail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-13",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hospital stays have a long tail to the right. A student turns each stay into a z-score. What shape do the z-scores have?",
+   "options": [
+    "Normal, because z-scores follow the normal curve",
+    "The same long tail to the right",
+    "A long tail to the left",
+    "Flat, because each value counts once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You may work out a z-score for any variable. You may use normal areas just for a variable that is close to normal.",
+    "options": [
+     "That is true just when the original values are normal.",
+     "Right: subtracting and dividing moves and rescales the values. The shape stays.",
+     "Dividing by a positive number does not flip the shape.",
+     "The crowding of the values stays as it was."
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-14",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A normal table gives the area to the left of <i>z</i>. It says 0.8413 for <i>z</i> = 1.00. Which statements follow? Select all that apply.",
+   "options": [
+    "About 15.9% of the area lies above z = 1.00",
+    "About 84.1% of the area lies below z = −1.00",
+    "About 34.1% of the area lies between z = 0 and z = 1.00",
+    "About 84.1% of the area lies between z = −1.00 and z = 1.00"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The curve is symmetric and its left half is 0.5. One table entry gives you many areas.",
+    "options": [
+     "Right: 1 − 0.8413.",
+     "By symmetry, 84.1% lies <i>above</i> −1.00, and 15.9% below it.",
+     "Right: 0.8413 − 0.5.",
+     "That is 0.8413 − 0.1587 = 0.683."
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-15",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The middle 80% of a normal distribution lies between −<i>z</i> and <i>z</i>. What is <i>z</i>?",
+   "why": {
+    "correct": "If 80% lie in the middle, 10% lie in each tail. So 90% lie to the left of <i>z</i>, and $z = 1.28$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "invNorm",
+     "args": [
+      0.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "invNorm",
+       "args": [
+        0.8
+       ]
+      },
+      "why": "That z-score has 80% to its left. The middle 80% leaves just 10% above it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-16",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The length of adult pike in a lake is normal with a mean of 60 cm. Ten percent of them are longer than 78 cm. What is the standard deviation, in cm?",
+   "why": {
+    "correct": "90% lie below 78 cm, so its z-score is 1.28. Then $1.28 = \\frac{78 - 60}{\\sigma}$ and $\\sigma = \\frac{18}{1.28} = 14.0$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      {
+       "fn": "invNorm",
+       "args": [
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the distance from the mean. Divide it by the z-score."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        18,
+        {
+         "fn": "invNorm",
+         "args": [
+          0.9
+         ]
+        }
+       ]
+      },
+      "why": "Solve for the standard deviation: divide by 1.28, do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-z-scores-normal-areas-17",
+   "unit": "distributions",
+   "topic": "z-scores-normal-areas",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Scores on a memory test are normal with a mean of 100 and a standard deviation of 15. Complete the statement about a score of 85.",
+   "why": {
+    "correct": "The two percentages add up to 100%."
+   },
+   "specific": {
+    "frame": "The z-score is ___. About ___ of people score lower, and about ___ score higher.",
+    "slots": {
+     "a": {
+      "label": "z-score",
+      "options": [
+       "−1",
+       "1",
+       "−15"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "85 is below the mean, so the sign is minus.",
+       "2": "That is the distance in points. Divide by 15."
+      }
+     },
+     "b": {
+      "label": "Lower",
+      "options": [
+       "16%",
+       "34%",
+       "32%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the part between 85 and 100.",
+       "2": "That is both tails together."
+      }
+     },
+     "c": {
+      "label": "Higher",
+      "options": [
+       "84%",
+       "50%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Half score above 100. Those between 85 and 100 also count."
+      }
+     }
+    },
+    "model": "The z-score is −1. About 16% of people score lower, and about 84% score higher."
+   }
+  }
+ ]
+}

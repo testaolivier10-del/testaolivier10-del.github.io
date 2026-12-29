@@ -1,0 +1,71 @@
+{
+ "topic": "z-scores-normal-areas",
+ "hook": "A fox weighs 7.5 kg, and a mouse weighs 27 g. Which one is unusually heavy for its kind? Kilograms and grams cannot tell you. The number of standard deviations can.",
+ "prereq": [
+  {
+   "q": "For a normal distribution, how much of the area lies above the mean?",
+   "options": [
+    "50%",
+    "68%",
+    "It depends on the standard deviation"
+   ],
+   "correct": 0,
+   "why": "The curve is symmetric, so half lies on each side.",
+   "review": "normal-curve"
+  },
+  {
+   "q": "Ninety percent of a group lie below a value. Which percentile is it?",
+   "options": [
+    "The 90th",
+    "The 10th",
+    "The 45th"
+   ],
+   "correct": 0,
+   "why": "A percentile is named after the part below it.",
+   "review": "quartiles-box-plots"
+  }
+ ],
+ "figure": {
+  "figure": "z-score-two-scales",
+  "caption": "Read the same point on two scales: in kilograms, and in standard deviations from the mean."
+ },
+ "chain": [
+  {
+   "cause": "You subtract the mean",
+   "effect": "you know how far a value is from the center"
+  },
+  {
+   "cause": "You divide by the standard deviation",
+   "effect": "the distance has no unit, and values of any kind can be compared"
+  },
+  {
+   "cause": "The variable is normal",
+   "effect": "its z-scores follow the standard normal curve, and one table gives each area"
+  },
+  {
+   "cause": "You start from an area and read the table backward",
+   "effect": "you find the z-score, and from it the value"
+  }
+ ],
+ "ideas": [
+  "$z = \\frac{x - \\mu}{\\sigma}$ and back again $x = \\mu + z\\sigma$.",
+  "Below: the table value. Above: 1 − table value. Between: the larger minus the smaller.",
+  "Worth knowing: 1.28 (90% below), 1.645 (95% below), 1.96 (97.5% below).",
+  "Sketch the curve and shade before you calculate."
+ ],
+ "misconception": {
+  "wrong": "Turning values into z-scores makes them normally distributed.",
+  "right": "A z-score changes the scale, not the shape. Normal areas work only if the variable was close to normal to begin with."
+ },
+ "check": [
+  "bst-z-scores-normal-areas-1",
+  "bst-z-scores-normal-areas-2",
+  "bst-z-scores-normal-areas-3",
+  "bst-z-scores-normal-areas-4",
+  "bst-z-scores-normal-areas-6",
+  "bst-z-scores-normal-areas-7",
+  "bst-z-scores-normal-areas-14",
+  "bst-z-scores-normal-areas-15"
+ ],
+ "summary": "A z-score tells how many standard deviations a value lies from the mean, so it can compare values with different units. For a normal variable, z-scores follow the standard normal curve, and a table or a program turns them into areas. Going backward, an area gives a z-score, and the value is the mean plus z standard deviations."
+}
