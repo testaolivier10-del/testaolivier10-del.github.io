@@ -381,10 +381,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the efficacy of the vaccine against any infection, as a percentage?",
+   "q": "By what percentage does the vaccine lower the rate of any infection? Work out $\\left(1 - \\frac{\\text{rate with vaccine}}{\\text{rate with placebo}}\\right) \\times 100$.",
    "stimulus": "antiviral-immunity-s3",
    "why": {
-    "correct": "Efficacy $= 1 - \\frac{1100/10{,}000}{1800/10{,}000} = 1 - 0.611 = 0.389$, so about 39%."
+    "correct": "$1 - \\frac{1100/10{,}000}{1800/10{,}000} = 1 - 0.611 = 0.389$, so about 39%."
    },
    "numeric": {
     "from": {
@@ -408,7 +408,7 @@
     "mistakes": [
      {
       "value": 700,
-      "why": "That is the difference in the number of cases, not an efficacy."
+      "why": "That is the difference in the number of cases, not a percentage."
      }
     ]
    }
@@ -421,7 +421,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the efficacy against illness needing hospital care?",
+   "q": "By what percentage does the vaccine lower the rate of illness needing hospital care?",
    "stimulus": "antiviral-immunity-s3",
    "why": {
     "correct": "$1 - \\frac{9}{120} = 0.925$, so about 93%."
@@ -448,7 +448,7 @@
     "mistakes": [
      {
       "value": 111,
-      "why": "That is the difference in cases. Efficacy compares the two rates."
+      "why": "That is the difference in cases. The percentage compares the two rates."
      }
     ]
    }
@@ -461,22 +461,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Why are the two efficacy values so far apart?",
+   "q": "Why are the two percentages so far apart?",
    "stimulus": "antiviral-immunity-s3",
    "options": [
-    "Severe illness was counted differently in the two groups",
     "The vaccine causes mild infections in the vaccinated group",
+    "The weekly swabs missed most infections in the placebo group",
     "Antibody at the lining is patchy; T cells limit spread",
-    "The weekly swabs missed most infections in the placebo group"
+    "Severe illness was counted differently in the two groups"
    ],
    "correct": 2,
    "why": {
     "correct": "Stopping infection outright needs neutralizing antibody waiting at the surface, in enough amount, on the day the virus arrives.",
     "options": [
-     "The same rule was used in both groups, which is what a trial fixes.",
      "Nothing here points to that, and hospital care is 13 times rarer with it.",
+     "That would raise the measured protection against infection rather than lower it.",
      "Right: infection is often not prevented, and severe disease still is.",
-     "That would raise the measured efficacy against infection rather than lower it."
+     "The same rule was used in both groups, which is what a trial fixes."
     ]
    }
   },
