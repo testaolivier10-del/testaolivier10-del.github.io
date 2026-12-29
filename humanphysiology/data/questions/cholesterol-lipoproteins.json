@@ -1,0 +1,703 @@
+{
+ "stimuli": {
+  "cholesterol-lipoproteins-s1": {
+   "kind": "quantitative",
+   "title": "Three tubes from one plasma sample",
+   "text": "The particles of a healthy invented volunteer were separated by density. The table gives the makeup of each fraction by mass.",
+   "invented": true,
+   "table": {
+    "caption": "Three kinds of particle (invented data for practice)",
+    "cols": [
+     "Fraction",
+     "Triglyceride (%)",
+     "Cholesterol, all forms (%)",
+     "Phospholipid (%)",
+     "Protein (%)",
+     "Particle width (nm)"
+    ],
+    "rows": [
+     [
+      "P",
+      "54",
+      "20",
+      "17",
+      "9",
+      "50"
+     ],
+     [
+      "Q",
+      "8",
+      "46",
+      "24",
+      "22",
+      "22"
+     ],
+     [
+      "R",
+      "5",
+      "20",
+      "28",
+      "47",
+      "9"
+     ]
+    ]
+   }
+  },
+  "cholesterol-lipoproteins-s2": {
+   "kind": "quantitative",
+   "title": "Four plates of cells",
+   "text": "Skin cells from a healthy person and from a person with familial hypercholesterolemia (FH) were grown with or without LDL in the fluid. The numbers are invented and follow classic experiments of the 1970s.",
+   "invented": true,
+   "table": {
+    "caption": "LDL uptake and cholesterol synthesis (invented data for practice)",
+    "cols": [
+     "Cells",
+     "LDL in the fluid",
+     "LDL taken up (units)",
+     "Activity of HMG-CoA reductase (units)"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "no",
+      "0",
+      "100"
+     ],
+     [
+      "Healthy",
+      "yes",
+      "60",
+      "4"
+     ],
+     [
+      "FH, both copies changed",
+      "no",
+      "0",
+      "98"
+     ],
+     [
+      "FH, both copies changed",
+      "yes",
+      "2",
+      "97"
+     ]
+    ]
+   }
+  },
+  "cholesterol-lipoproteins-s3": {
+   "kind": "quantitative",
+   "title": "The usual lab report",
+   "text": "A lab measured total cholesterol, HDL cholesterol and triglyceride after a night without food. LDL was estimated with the Friedewald equation: LDL = total − HDL − triglyceride/5, all in mg/dL. The people are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Three lipid reports (mg/dL) (invented data for practice)",
+    "cols": [
+     "Person",
+     "Total cholesterol",
+     "HDL cholesterol",
+     "Triglyceride"
+    ],
+    "rows": [
+     [
+      "Uma",
+      "212",
+      "62",
+      "90"
+     ],
+     [
+      "Vic",
+      "212",
+      "34",
+      "240"
+     ],
+     [
+      "Wes",
+      "298",
+      "48",
+      "110"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cholesterol-lipoproteins-1",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does cholesterol travel in particles with a shell of phospholipid and protein?",
+   "options": [
+    "It is too small to stay in the blood by itself",
+    "It would be broken down by the enzymes in plasma",
+    "It does not dissolve in water, so it needs a carrier",
+    "It carries a charge and would stick to red blood cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fatty substances and water do not mix. The particle works like a tiny droplet with a water-friendly coat.",
+    "options": [
+     "It is a small molecule, but size is not the problem.",
+     "No enzyme in plasma breaks down its ring structure.",
+     "Right: the shell faces the water, and the lipids sit inside.",
+     "Cholesterol has no charge."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-2",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fractions are they?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "options": [
+    "P is VLDL, Q is LDL and R is HDL",
+    "P is LDL, Q is HDL, and R is the VLDL",
+    "P is HDL, Q is VLDL and R is LDL",
+    "P is VLDL, Q is HDL and R is LDL"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the main cargo. More protein and less lipid also make a particle denser.",
+    "options": [
+     "Right: P is rich in triglyceride, Q in cholesterol and R in protein.",
+     "LDL is the richest in cholesterol. That is Q.",
+     "HDL is the smallest and the richest in protein. That is R.",
+     "Compare the width: LDL is larger than HDL."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-3",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is fraction R the densest?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "options": [
+    "It is the largest particle and so has the greatest weight",
+    "It holds the most cholesterol of the three",
+    "It has given up its shell and is pure lipid",
+    "It has the most protein, which is denser than lipid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The names low, very low and high density come from this test in a centrifuge.",
+    "options": [
+     "It is the smallest. Density is mass per volume, not size.",
+     "Q does. Cholesterol is also lighter than protein.",
+     "It has the largest share of shell.",
+     "Right: lipid floats and protein sinks, so the mix decides."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-4",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liter of plasma holds 1.9 g of fraction Q. How much cholesterol is that, in mg per dL of plasma?",
+   "stimulus": "cholesterol-lipoproteins-s1",
+   "why": {
+    "correct": "46% of 1900 mg = 874 mg per liter. One liter is 10 dL, so 87 mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1900,
+        0.46
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 874,
+      "why": "That is per liter. Divide by 10 for one deciliter."
+     },
+     {
+      "value": 190,
+      "why": "That is the whole particle. Only 46% of it is cholesterol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-5",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does LDL do in the healthy cells?",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "options": [
+    "It blocks its own receptor, so that uptake stops",
+    "It brings in cholesterol, and synthesis is turned down",
+    "It carries the enzyme into the cell and raises its activity",
+    "It has no effect, as all cells make their own cholesterol"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is negative feedback on the amount of cholesterol in the cell.",
+    "options": [
+     "They took up 60 units.",
+     "Right: a cell that is supplied from outside stops making its own.",
+     "The activity fell from 100 to 4.",
+     "They can make it, but they slow down when LDL arrives."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-6",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does LDL fail to slow synthesis in the FH cells?",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "options": [
+    "Their HMG-CoA reductase is changed and cannot be blocked",
+    "Their LDL particles are changed and carry no cholesterol",
+    "The LDL stays outside, so the cell senses no cholesterol",
+    "They use up the cholesterol faster than new LDL can bring it in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One broken part, the receptor, has two effects: LDL stays in plasma, and synthesis does not slow.",
+    "options": [
+     "The activity without LDL is normal. A test with cholesterol given in another way would settle it.",
+     "The same LDL was added to both kinds of cell.",
+     "Right: uptake is 2 and not 60. The sensor inside never gets the message.",
+     "Hardly any arrives."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-7",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks PCSK9. What would it do in a person with working LDL receptors?",
+   "stimulus": "cholesterol-lipoproteins-s2",
+   "options": [
+    "More receptors return to the surface, and plasma LDL falls",
+    "Fewer receptors are made by the liver, and plasma LDL rises",
+    "The liver makes more VLDL, and plasma LDL rises",
+    "The enzyme for cholesterol is blocked, and LDL falls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A receptor can be used more than a hundred times, if it is let go again.",
+    "options": [
+     "Right: PCSK9 marks receptors to be broken down, so blocking it spares them.",
+     "The drug does not act on the making of receptors.",
+     "PCSK9 has no main role in sending out VLDL.",
+     "That is what a statin does."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-8",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Uma's LDL cholesterol, in mg/dL?",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "why": {
+    "correct": "212 − 62 − 90/5 = 212 − 62 − 18 = 132 mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        212,
+        62
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        90,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Take away the part in VLDL too, 90/5 = 18."
+     },
+     {
+      "value": 60,
+      "why": "Divide the triglyceride by 5 before you subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-9",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for Vic's LDL cholesterol. Then give the number, in mg/dL.",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "why": {
+    "correct": "212 − 34 − 48 = 130 mg/dL. It is almost the same as Uma's, although the rest of the report differs a lot."
+   },
+   "setup": {
+    "answer": "212 - 34 - 240/5",
+    "mistakes": [
+     {
+      "expr": "212 - 34 - 240",
+      "why": "Triglyceride/5 estimates the cholesterol in VLDL. Divide first."
+     },
+     {
+      "expr": "212 + 34 - 240/5",
+      "why": "HDL is part of the total, so it is subtracted."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         212,
+         34
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         240,
+         5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg/dL",
+     "tol": 0.6
+    },
+    "units": [
+     "mg",
+     "dL"
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-10",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cholesterol in every particle except HDL is called non-HDL cholesterol. How much higher is it in Vic than in Uma, in mg/dL?",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "why": {
+    "correct": "Vic: 212 − 34 = 178. Uma: 212 − 62 = 150. The difference is 28 mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        212,
+        34
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        212,
+        62
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That compares LDL alone. Non-HDL is everything in the total except HDL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-11",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab warns that the equation fails after a rich meal. Why?",
+   "stimulus": "cholesterol-lipoproteins-s3",
+   "options": [
+    "LDL turns back into VLDL while the meal is absorbed",
+    "HDL is used up when it carries the fat of the meal",
+    "Cholesterol in the meal doubles the total in an hour",
+    "Particles from the gut add triglyceride but little cholesterol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The 5 is a typical ratio, not a law. The equation is also poor when triglyceride is above 400.",
+    "options": [
+     "The path runs one way, from VLDL to LDL.",
+     "HDL is not the carrier of fat from the gut.",
+     "The total changes little after one meal.",
+     "Right: dividing by 5 fits VLDL. Chylomicrons hold far more triglyceride for each cholesterol."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-12",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The liver of an invented person clears 70% of the LDL that leaves plasma. In all, 1500 mg of LDL cholesterol leaves each day. How much goes to other tissues, in mg per day?",
+   "why": {
+    "correct": "The liver takes 70%, so 30% is left: 0.30 × 1500 = 450 mg/day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "mg/day",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1050,
+      "why": "That is the part that goes to the liver."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-13",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people have the same LDL cholesterol. In the second, each LDL particle holds 20% less cholesterol. How many times as many LDL particles does the second person have?",
+   "why": {
+    "correct": "Total = particles × cholesterol in each. With 0.8 as much in each, 1/0.8 = 1.25 times as many are needed. A test of apolipoprotein B would show this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.8
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "Smaller loads need more particles for the same total, not fewer."
+     },
+     {
+      "value": 1.2,
+      "why": "Dividing by 0.8 is not the same as adding 20%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-14",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps belong to the growth of a plaque? Select all that apply.",
+   "options": [
+    "LDL gets stuck in the inner wall and is chemically changed",
+    "Red blood cells enter the wall and deliver oxygen to it",
+    "Macrophages eat the changed LDL and fill up with lipid",
+    "Beta cells send enzymes that dissolve the inner wall"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "LDL in, macrophages in, smooth muscle and scar on top.",
+    "options": [
+     "Right: this is where it starts.",
+     "Not right: they stay in the blood unless the plaque bleeds.",
+     "Right: they become foam cells.",
+     "Not right: beta cells are in the pancreas and make insulin."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-15",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plaque that narrows an artery by a third suddenly causes a heart attack. What most likely happened?",
+   "options": [
+    "It grew within minutes until it filled the artery",
+    "Its cap tore, and a clot formed on the exposed core",
+    "Its lipid dissolved in the blood and thickened it",
+    "It gave off so much LDL that the heart was poisoned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How likely a plaque is to tear can matter more than how narrow the artery is.",
+    "options": [
+     "Plaques grow over years.",
+     "Right: tissue factor and collagen meet the blood, and clotting starts.",
+     "The lipid that leaks out starts a clot. It does not thicken all of the blood.",
+     "The heart muscle dies from lack of flow, not from LDL."
+    ]
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-16",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person takes a statin. Complete the chain in a liver cell.",
+   "why": {
+    "correct": "Most of the effect comes from the extra receptors, not from the missing synthesis."
+   },
+   "specific": {
+    "frame": "The cell makes ___ cholesterol. It answers by making ___ LDL receptors, so plasma LDL goes ___.",
+    "slots": {
+     "a": {
+      "label": "Synthesis",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A statin blocks the enzyme that sets the pace."
+      }
+     },
+     "b": {
+      "label": "Receptors",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cell that is short of cholesterol tries to get more from outside."
+      }
+     },
+     "c": {
+      "label": "Plasma LDL",
+      "options": [
+       "down",
+       "up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More receptors take more LDL out of the blood."
+      }
+     }
+    },
+    "model": "The cell makes less cholesterol. It answers by making more LDL receptors, so plasma LDL goes down."
+   }
+  },
+  {
+   "id": "hph-cholesterol-lipoproteins-17",
+   "unit": "metabolism-temperature",
+   "topic": "cholesterol-lipoproteins",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which particle carries fat that has just been absorbed from a meal? Select all that apply.",
+   "options": [
+    "LDL",
+    "VLDL",
+    "HDL",
+    "Chylomicrons"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask who made the particle: the gut, the liver, or neither.",
+    "options": [
+     "Not right: it is what is left of VLDL.",
+     "Not right: it carries fat that the liver sends out.",
+     "Not right: it collects cholesterol from cells.",
+     "Right: the gut makes them, and they enter the blood by way of the lymph."
+    ]
+   }
+  }
+ ]
+}
