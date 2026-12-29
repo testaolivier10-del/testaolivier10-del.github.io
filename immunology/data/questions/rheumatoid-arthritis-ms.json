@@ -3,7 +3,7 @@
   "rheumatoid-arthritis-ms-s1": {
    "kind": "quantitative",
    "title": "Four people with sore joints",
-   "text": "Four people come to a clinic with painful joints. Two blood tests are done: rheumatoid factor and the antibody against citrullinated proteins. In this clinic the second test is positive in 68 of 100 patients with the joint disease and in 2 of 100 people without it.",
+   "text": "Four people come to a clinic with painful joints. Two blood tests are done: rheumatoid factor and the antibody against citrullinated proteins. In this clinic the second test is positive in 68 of 100 patients with rheumatoid arthritis and in 2 of 100 people without it.",
    "invented": true,
    "table": {
     "caption": "Four patients, two tests (invented data for practice)",
@@ -50,9 +50,9 @@
     "caption": "Three drugs, three diseases (invented data for practice)",
     "cols": [
      "Drug blocks",
-     "Joint disease with pannus",
-     "Scaly skin plaques",
-     "Nerve sheath disease"
+     "Rheumatoid arthritis",
+     "Psoriasis",
+     "Multiple sclerosis"
     ],
     "rows": [
      [
@@ -78,8 +78,8 @@
   },
   "rheumatoid-arthritis-ms-s3": {
    "kind": "quantitative",
-   "title": "Twelve years with a nerve sheath disease",
-   "text": "A patient has attacks in which vision or walking is affected for weeks and then improves. The table follows her attacks and her lasting difficulty, scored from 0 to 10.",
+   "title": "Twelve years with multiple sclerosis",
+   "text": "A patient has attacks in which vision or walking is affected for weeks and then improves. The table follows her attacks and her lasting difficulty, scored from 0 to 10. She started treatment at the end of year 3.",
    "invented": true,
    "table": {
     "caption": "Attacks fall, difficulty rises (invented data for practice)",
@@ -108,11 +108,6 @@
       "9 to 12",
       "1",
       "5.5"
-     ],
-     [
-      "on starting treatment at year 3",
-      "-",
-      "-"
      ]
     ]
    }
@@ -141,7 +136,7 @@
     "options": [
      "Binding the Fc region is what rheumatoid factor does.",
      "Right: long infections, other autoimmune diseases and age all raise it.",
-     "It may well be, and the question is what caused it there.",
+     "Even if that is so, the question is what the blood test means.",
      "No titer is given, and the problem is what the test means."
     ]
    }
@@ -259,11 +254,11 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "The skin disease answers IL-17 strongly, the joint disease answers TNF and IL-6, and the nerve disease answers neither.",
+    "correct": "Psoriasis answers IL-17 strongly, rheumatoid arthritis answers TNF and IL-6, and multiple sclerosis gets worse when TNF is blocked.",
     "options": [
      "Right: the same word, autoimmune, covers quite different machinery.",
      "A placebo response of this size is usual in these diseases.",
-     "IL-17 blockade does little in the joint disease and much in the skin.",
+     "IL-17 blockade does little in rheumatoid arthritis and much in the skin.",
      "Then each would help in all three, which is not what the table shows."
     ]
    }
@@ -276,7 +271,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "For the skin disease, how many percentage points better than placebo is the drug blocking IL-17?",
+   "q": "For psoriasis, how many percentage points better than placebo is the drug blocking IL-17?",
    "stimulus": "rheumatoid-arthritis-ms-s2",
    "why": {
     "correct": "$84 - 8 = 76$ percentage points."
@@ -319,7 +314,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Blocking TNF made the nerve sheath disease worse in trials. What does that teach?",
+   "q": "Blocking TNF made multiple sclerosis worse in trials. What does that teach?",
    "stimulus": "rheumatoid-arthritis-ms-s2",
    "options": [
     "The dose used in the trial was probably too low",
@@ -496,13 +491,13 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Smoking raises the risk of the joint disease in people carrying certain HLA alleles. Which steps make sense of that? Select all that apply.",
+   "q": "Smoking raises the risk of rheumatoid arthritis in people carrying certain HLA alleles. Which steps make sense of that? Select all that apply.",
    "options": [
     "T cells that recognize those peptides help B cells make antibody against them",
     "Smoke carries bacteria into the joints",
     "Certain HLA molecules hold citrullinated peptides well",
     "Smoke changes proteins in the lung by turning arginine into citrulline",
-    "The changed proteins travel from the lung to the joints as complexes"
+    "Smoke changes the HLA alleles that a person carries"
    ],
    "correct": [
     0,
@@ -516,7 +511,7 @@
      "The joints are not infected in this disease.",
      "What can be presented decides what can be responded to.",
      "This change creates new shapes that the system has never been taught to ignore.",
-     "The link runs through the response, and complexes of this kind are not what is found."
+     "HLA alleles are inherited and stay the same. Smoke changes the peptides they are offered."
     ]
    }
   },
@@ -528,7 +523,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Which statements about the two antibody tests in the joint disease are right? Select all that apply.",
+   "q": "Which statements about the two antibody tests in rheumatoid arthritis are right? Select all that apply.",
    "options": [
     "Rheumatoid factor is an antibody against the Fc region of IgG",
     "The antibody against citrullinated proteins is the more specific of the two",
@@ -557,7 +552,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Scaly skin plaques in this topic are driven mostly by one pair of cytokines. Which?",
+   "q": "Which pair of cytokines drives most of psoriasis?",
    "options": [
     "IL-10 and TGF-beta",
     "IL-4 and IL-5",
@@ -566,7 +561,7 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "The skin disease is the clearest clinical demonstration of the type 17 arm.",
+    "correct": "Psoriasis is the clearest clinical demonstration of the type 17 arm.",
     "options": [
      "Those two damp responses rather than driving them.",
      "Those drive type 2 responses, which show as allergy and worm defense.",
@@ -583,7 +578,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which single observation best shows that B cells matter in the nerve sheath disease, which was long thought to be driven by T cells alone? Select all that apply.",
+   "q": "Which single observation best shows that B cells matter in multiple sclerosis, which was long thought to be driven by T cells alone? Select all that apply.",
    "options": [
     "The disease is more common in women",
     "A drug that removes B cells lowers the attack rate",
@@ -613,7 +608,7 @@
    "diff": 2,
    "q": "A patient on a drug that blocks IL-17 develops repeated mild yeast infections of the mouth. How should this be read?",
    "options": [
-    "Evidence that the yeast caused the skin disease",
+    "Evidence that the yeast caused psoriasis",
     "An expected cost of removing that cytokine",
     "A sign that the drug has stopped working",
     "A reason to double the dose"
@@ -642,7 +637,7 @@
     "correct": "Name the tissue, the damage, and the test that shows it."
    },
    "specific": {
-    "frame": "In the joint disease, the inflamed lining grows into a ___ that erodes cartilage and bone. In the nerve sheath disease, the attack causes ___, so signals are slowed or blocked, and fluid from around the spinal cord shows ___.",
+    "frame": "In rheumatoid arthritis, the inflamed lining grows into a ___ that erodes cartilage and bone. In multiple sclerosis, the attack causes ___, so signals are slowed or blocked, and fluid from around the spinal cord shows ___.",
     "slots": {
      "a": {
       "label": "Joint",

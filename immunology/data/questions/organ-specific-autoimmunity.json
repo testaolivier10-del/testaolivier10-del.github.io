@@ -3,10 +3,10 @@
   "organ-specific-autoimmunity-s1": {
    "kind": "quantitative",
    "title": "Antibodies years before anything else",
-   "text": "A study follows children who have a close relative with the insulin-dependent form of diabetes. Their blood is tested each year for autoantibodies against molecules of the insulin-making cells. The table gives how many of them had developed the disease ten years later.",
+   "text": "A study follows children who have a close relative with type 1 diabetes. Their blood is tested each year for autoantibodies against molecules of the insulin-making cells. The table gives how many of them had developed the disease ten years later.",
    "invented": true,
    "table": {
-    "caption": "Children followed for ten years (invented data for practice) (invented data for practice)",
+    "caption": "Children followed for ten years (invented data for practice)",
     "cols": [
      "Autoantibodies found at age 3",
      "Children",
@@ -77,36 +77,41 @@
   },
   "organ-specific-autoimmunity-s3": {
    "kind": "quantitative",
-   "title": "A day in a weak muscle",
-   "text": "A patient’s eyelid droops in the evening but not in the morning. A nerve is stimulated ten times in a row and the muscle response is recorded. A drug that slows the breakdown of acetylcholine is then given and the test is repeated.",
+   "title": "Which part of the serum does the harm?",
+   "text": "A patient’s eyelid droops in the evening but not in the morning, and the blood holds antibodies against the acetylcholine receptor of muscle. Groups of mice get daily injections for a week. Then the receptors in a leg muscle are counted, and each mouse is timed while it hangs from a wire.",
    "invented": true,
    "table": {
-    "caption": "Muscle responses to repeated stimulation (invented data for practice)",
+    "caption": "A week of injections (invented data for practice)",
     "cols": [
-     "Condition",
-     "First response (mV)",
-     "Tenth response (mV)"
+     "Mice",
+     "Injected",
+     "Receptors (% of untreated mice)",
+     "Time on the wire (s)"
     ],
     "rows": [
      [
-      "patient, morning",
-      "7.6",
-      "5.3"
+      "normal",
+      "IgG from a healthy person",
+      "97",
+      "58"
      ],
      [
-      "patient, evening",
-      "5.1",
-      "2.6"
+      "normal",
+      "IgG from the patient",
+      "36",
+      "14"
      ],
      [
-      "patient after the drug",
-      "7.4",
-      "6.9"
+      "normal",
+      "the patient’s serum with IgG removed",
+      "96",
+      "56"
      ],
      [
-      "healthy volunteer",
-      "9.8",
-      "9.6"
+      "unable to make C3",
+      "IgG from the patient",
+      "61",
+      "35"
      ]
     ]
    }
@@ -286,7 +291,7 @@
     "options": [
      "A failed pituitary would give a low TSH, not a high one.",
      "An antibody was found in each.",
-     "Right: destruction leaves a shrinking, firm gland, and blockade leaves a normal one.",
+     "Right: destruction leaves a shrinking, firm gland, and blockade leaves the tissue intact.",
      "L’s antibody binds an enzyme inside the gland, and M’s blocks the receptor."
     ]
    }
@@ -370,22 +375,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the fall from the first to the tenth response in the patient show?",
+   "q": "What do the second and third rows show together?",
    "stimulus": "organ-specific-autoimmunity-s3",
    "options": [
-    "The muscle fibers are being destroyed during the test",
-    "Too few receptors are left to cover the usual drop",
-    "The nerve runs out of electrical signals",
-    "The recording electrode slips during the ten stimuli"
+    "Several molecules in the serum have to act together",
+    "IgG is enough to cause the weakness, and nothing else in the serum does",
+    "Any human protein makes a mouse weak",
+    "Serum is too dilute to be tested in a mouse"
    ],
    "correct": 1,
    "why": {
-    "correct": "This is why the complaint is weakness that gets worse with use.",
+    "correct": "Take one part out and test both halves. The activity is in the half that holds the IgG.",
     "options": [
-     "The patient recovers with rest, and the muscle is intact.",
-     "Right: the transmitter released falls a little with each signal, which a healthy junction can afford and this one cannot.",
-     "The nerve fires the same number of times in the healthy volunteer.",
-     "The healthy volunteer is recorded in the same way with no fall."
+     "IgG alone gives the full effect.",
+     "Right: receptors fall to 36% with IgG alone, and stay at 96% when IgG is taken out.",
+     "Human IgG from a healthy person leaves the mice strong.",
+     "The IgG came from that same serum, and it acts strongly."
     ]
    }
   },
@@ -397,17 +402,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By what percentage does the response fall from the first to the tenth stimulus in the evening?",
+   "q": "Compared with IgG from a healthy person, by what percentage does the patient’s IgG lower the number of receptors in normal mice?",
    "stimulus": "organ-specific-autoimmunity-s3",
    "why": {
-    "correct": "$5.1 - 2.6 = 2.5$ mV, and $\\frac{2.5}{5.1} = 49\\%$."
+    "correct": "$97 - 36 = 61$, and $\\frac{61}{97} = 63\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      2.5,
-      5.1
+      61,
+      97
      ]
     },
     "prob": false,
@@ -416,18 +421,18 @@
     "tol": 0.6,
     "mistakes": [
      {
-      "value": 2.5,
-      "why": "That is the fall in millivolts, not a percentage."
+      "value": 36,
+      "why": "That is what is left, compared with untreated mice."
      },
      {
       "from": {
        "fn": "pct",
        "args": [
-        2.6,
-        5.1
+        36,
+        97
        ]
       },
-      "why": "That is the share remaining."
+      "why": "That is the share remaining, not the fall."
      }
     ]
    }
@@ -440,7 +445,7 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the drug that slows the breakdown of acetylcholine help?",
+   "q": "Mice weakened by the patient’s IgG get a drug that slows the breakdown of acetylcholine. Within the hour they hang on for longer. Why?",
    "stimulus": "organ-specific-autoimmunity-s3",
    "options": [
     "It removes the antibody from the receptors",
@@ -454,8 +459,8 @@
     "options": [
      "A drug that slows an enzyme does not strip antibody off.",
      "Right: it restores no receptors, and it makes the most of those that are left.",
-     "New receptors take far longer than the few minutes of this test.",
-     "Antibody production is unchanged during the test."
+     "New receptors take days, far longer than an hour.",
+     "The antibody was injected, and the drug does not touch it."
     ]
    }
   },
@@ -467,22 +472,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Antibodies from this patient are injected into mice for several days. The mice become weak and their muscle receptor numbers fall. What does this show?",
+   "q": "In mice that cannot make C3, the same IgG lowers the receptors only to 61%. What does this show?",
    "stimulus": "organ-specific-autoimmunity-s3",
    "options": [
-    "The antibody itself causes the weakness",
-    "The mice were sensitized to the human antibody",
-    "Mice naturally lose muscle receptors with handling",
-    "The patient also has a muscle disease of another kind"
+    "Complement does part of the damage, and not all of it",
+    "Complement protects the receptors from antibody",
+    "IgG cannot bind the receptor without C3",
+    "Mice without C3 have twice as many receptors to begin with"
    ],
    "correct": 0,
    "why": {
-    "correct": "Compare with the last chapter: serum transfers an antibody disease, and only cells transfer a T cell one.",
+    "correct": "What is left without complement is the work of blocking, and of receptors tied together and pulled inside.",
     "options": [
-     "Right: transferring antibody transfers the disease, which is the test that settles it.",
-     "The weakness follows the antibody and matches the human disease.",
-     "The control mice given other antibody stay strong.",
-     "The transfer experiment points at the antibody, not at the muscle."
+     "Right: without C3 the loss shrinks from 64% to 39%, but it does not disappear.",
+     "Then losing C3 would make the damage worse.",
+     "Receptors still fall by 39%, so the antibody binds.",
+     "The counts are given as a share of untreated mice, and nothing suggests a higher start."
     ]
    }
   },
@@ -530,7 +535,7 @@
    "options": [
     "Lymphocytes stay inside the organ they are born in",
     "Each organ has its own kind of antibody",
-    "The target molecule is made there alone",
+    "The target molecule is made mostly there",
     "Antibody is made inside the organ it attacks"
    ],
    "correct": 2,
@@ -539,7 +544,7 @@
     "options": [
      "Lymphocytes recirculate through the whole body.",
      "All of them use the same antibody classes.",
-     "Right: the thyroid receptor, the islet proteins and the muscle receptor each sit in one place.",
+     "Right: the TSH receptor, the islet proteins and the muscle receptor each sit mainly in one place.",
      "Plasma cells sit mostly in marrow and lymphoid tissue."
     ]
    }

@@ -25,10 +25,10 @@
    "caption": "Trial results (invented data for practice)",
    "cols": [
     "Blockade",
-    "Joint disease with pannus",
-    "Scaly skin plaques",
+    "Rheumatoid arthritis",
+    "Psoriasis",
     "Inherited periodic fever",
-    "Nerve sheath disease",
+    "Multiple sclerosis",
     "Serious infections per 100 treated per year"
    ],
    "rows": [
@@ -58,7 +58,7 @@
     ],
     [
      "IL-1",
-     "20% (22%)",
+     "33% (24%)",
      "14% (10%)",
      "91% (8%)",
      "not tested",
@@ -71,27 +71,27 @@
   {
    "label": "a",
    "points": 2,
-   "prompt": "Name the leading cytokine for the skin plaques and for the inherited periodic fever, and say what the table shows about the joint disease.",
+   "prompt": "Name the leading cytokine for psoriasis and for the inherited periodic fever, and say what the table shows about rheumatoid arthritis.",
    "rubric": [
     {
-     "point": "Skin plaques: IL-17 (with IL-23 above it); periodic fever: IL-1 from the inflammasome.",
+     "point": "Psoriasis: IL-17 (with IL-23 above it); periodic fever: IL-1 from the inflammasome.",
      "accept": [
       "IL-17 for skin, IL-1 for the fever"
      ]
     },
     {
-     "point": "The joint disease answers TNF and IL-6 blockade but not IL-17 or IL-1 blockade, so more than one cytokine drives it and it is a different mechanism.",
+     "point": "Rheumatoid arthritis answers TNF and IL-6 blockade well, IL-1 blockade a little and IL-17 blockade not at all, so more than one cytokine drives it and its mechanism differs from the other two.",
      "accept": [
-      "TNF and IL-6, not IL-17 or IL-1"
+      "TNF and IL-6 most, IL-1 little, IL-17 not"
      ]
     }
    ],
-   "sample": "The skin plaques answer IL-17 blockade almost completely, so IL-17, driven by IL-23, leads there. The periodic fever answers IL-1 blockade, which fits an inflammasome releasing IL-1β too readily. The joint disease answers TNF and IL-6 receptor blockade and not IL-17 or IL-1, so its machinery differs from both."
+   "sample": "Psoriasis answers IL-17 blockade almost completely, so IL-17, driven by IL-23, leads there. The periodic fever answers IL-1 blockade, which fits an inflammasome releasing IL-1β too readily. Rheumatoid arthritis answers TNF and IL-6 receptor blockade well, IL-1 blockade only a little and IL-17 blockade not at all, so its machinery differs from both."
   },
   {
    "label": "b",
    "points": 2,
-   "prompt": "Work out how many extra patients improve for each extra serious infection if 1,000 patients with the skin plaques are treated with the IL-17A blocker for a year, taking the placebo infection rate as 0.4 per 100 per year. Show both steps.",
+   "prompt": "Work out how many extra patients improve for each extra serious infection if 1,000 patients with psoriasis are treated with the IL-17A blocker for a year, taking the placebo infection rate as 0.4 per 100 per year. Show both steps.",
    "rubric": [
     {
      "point": "Extra improvement: (0.86 − 0.09) × 1,000 = 770 patients.",
@@ -141,7 +141,7 @@
   {
    "label": "c",
    "points": 2,
-   "prompt": "Blocking TNF made the nerve sheath disease worse. Say what that result shows about cytokines in general, and name one test that must be done before a TNF blocker is started, with the reason.",
+   "prompt": "Blocking TNF made multiple sclerosis worse. Say what that result shows about cytokines in general, and name one test that must be done before a TNF blocker is started, with the reason.",
    "rubric": [
     {
      "point": "A cytokine can do different things in different tissues, so a blockade helpful in one disease can be harmful in another.",
