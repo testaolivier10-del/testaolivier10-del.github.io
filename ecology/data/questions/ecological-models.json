@@ -1,0 +1,718 @@
+{
+ "stimuli": {
+  "ecological-models-s1": {
+   "kind": "quantitative",
+   "title": "Frogs at a new pond",
+   "text": "A pond is dug in a reserve. Each year 60 frogs move in from nearby ponds. Each year 20% of the frogs present at the start of the year die or leave. The pond starts with 100 frogs. The model is: frogs next year = frogs now − 0.20 × frogs now + 60.",
+   "invented": true,
+   "table": {
+    "caption": "A model of a frog pond (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Frogs at the start",
+      "100"
+     ],
+     [
+      "Frogs arriving each year",
+      "60"
+     ],
+     [
+      "Share lost each year",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "ecological-models-s2": {
+   "kind": "quantitative",
+   "title": "Two models meet new data",
+   "text": "Two models of deer numbers were fitted to the years 2010 to 2019. The simple model has 2 parameters and the detailed one has 11. In the years used for fitting, the detailed model came closer. Then both predicted three new years.",
+   "invented": true,
+   "table": {
+    "caption": "Predicted and counted deer (invented data for practice)",
+    "cols": [
+     "Year",
+     "Deer counted",
+     "Simple model",
+     "Detailed model"
+    ],
+    "rows": [
+     [
+      "2020",
+      "120",
+      "110",
+      "118"
+     ],
+     [
+      "2021",
+      "95",
+      "100",
+      "60"
+     ],
+     [
+      "2022",
+      "140",
+      "130",
+      "190"
+     ]
+    ]
+   }
+  },
+  "ecological-models-s3": {
+   "kind": "visual",
+   "title": "Two loops",
+   "text": "The picture shows two loops. The left one was proposed for the Arctic of Alaska, where deep snow keeps the ground from freezing as hard in winter (Sturm and others, 2005). The right one is a general case.",
+   "invented": true,
+   "figure": "feedback-loops"
+  }
+ },
+ "items": [
+  {
+   "id": "eco-ecological-models-1",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do ecologists leave things out of a model on purpose?",
+   "options": [
+    "Because leaving things out makes the results more realistic",
+    "Because a model with many parts is impossible to write down",
+    "Because the parts that are left out have no effect in nature",
+    "Because a simple model shows clearly what drives the result"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A map that showed every stone would be as large as the land. It would not help you find the way.",
+    "options": [
+     "Simplifying usually costs realism. It buys something else.",
+     "Very detailed models exist. They are just hard to understand and to test.",
+     "They may have an effect. The modeler judges it small for this question.",
+     "Right: with few parts you can trace each cause."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-2",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many frogs does the model predict after 1 year?",
+   "stimulus": "ecological-models-s1",
+   "why": {
+    "correct": "20 frogs are lost and 60 arrive: $100 - 20 + 60 = 140$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        100
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "You added the arrivals and forgot the losses."
+     },
+     {
+      "value": 128,
+      "why": "You added 60 first and then took 20% off. The rule takes the loss from the frogs present at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-3",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many frogs does it predict after 3 years? Round to a whole number.",
+   "stimulus": "ecological-models-s1",
+   "why": {
+    "correct": "Year 1: 140. Year 2: $140 - 28 + 60 = 172$. Year 3: $172 - 34.4 + 60 = 197.6$, about 198."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.8,
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                0.8,
+                100
+               ]
+              },
+              60
+             ]
+            }
+           ]
+          },
+          60
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 220,
+      "why": "You added 40 each year. The loss grows as the number of frogs grows, so the yearly gain shrinks."
+     },
+     {
+      "value": 172,
+      "why": "That is year 2. Apply the rule once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-4",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what number of frogs do gains and losses balance? Write the setup, then give the number.",
+   "stimulus": "ecological-models-s1",
+   "why": {
+    "correct": "At balance the losses equal the arrivals: $0.20 \\times N = 60$, so $N = \\frac{60}{0.20} = 300$."
+   },
+   "setup": {
+    "answer": "60 / 0.20",
+    "mistakes": [
+     {
+      "expr": "60 * 0.20 + 100",
+      "why": "At balance the starting number drops out. Set 0.20 × N equal to 60 and solve for N."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       60,
+       0.2
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "eco-ecological-models-5",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second pond has the same rates but starts with 500 frogs. What does the model predict?",
+   "stimulus": "ecological-models-s1",
+   "options": [
+    "It keeps growing, because 60 frogs arrive each year",
+    "It falls toward 300 frogs and settles there",
+    "It falls to 0, because more are lost than arrive",
+    "It stays at 500 frogs, because the rates are the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The balance point depends on the rates. It does not depend on the start.",
+    "options": [
+     "At 500 frogs, 100 are lost each year. That is more than 60.",
+     "Right: above 300 the losses are larger than the arrivals, and below 300 they are smaller.",
+     "The losses shrink as the number falls. At 300 they equal the arrivals.",
+     "The rates are the same, and 20% of 500 is 100, not 60."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-6",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A road is built, and the share lost each year rises from 0.20 to 0.25. What is the new balance point?",
+   "stimulus": "ecological-models-s1",
+   "why": {
+    "correct": "$\\frac{60}{0.25} = 240$ frogs, 60 fewer than before."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        0.95
+       ]
+      },
+      "why": "You took 5% off 300. Solve the balance again with the new rate: 60 / 0.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-7",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average size of the error of the simple model over the three new years, in deer?",
+   "stimulus": "ecological-models-s2",
+   "why": {
+    "correct": "The errors are 10, 5 and 10 deer. $\\frac{25}{3} = 8.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        10,
+        5,
+        10
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You let the signs cancel: −10, +5 and −10. Use the size of each error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-8",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average size of the error of the detailed model, in deer?",
+   "stimulus": "ecological-models-s2",
+   "why": {
+    "correct": "The errors are 2, 35 and 50 deer. $\\frac{87}{3} = 29$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2,
+        35,
+        50
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          50,
+          33
+         ]
+        },
+        3
+       ]
+      },
+      "why": "Do not let errors cancel. Add their sizes: 2, 35 and 50."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2,
+          35,
+          50
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You divided by 2. There are three new years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-9",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The detailed model fitted the old years better and predicted the new years worse. What is the most likely reason?",
+   "stimulus": "ecological-models-s2",
+   "options": [
+    "It had bent itself to the luck of the old years",
+    "It left out too many of the causes that matter",
+    "It was tested on too many new years to do well",
+    "It can be used for the past and has no bearing on the future"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is called overfitting. Test a model on data that were not used to build it.",
+    "options": [
+     "Right: with 11 parameters it can follow every bump in the data, and bumps due to chance do not repeat.",
+     "It has more parts than the simple model.",
+     "Both models faced the same three years.",
+     "A detailed model can predict well when its parts are known from other evidence."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-10",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is the left loop a positive feedback?",
+   "stimulus": "ecological-models-s3",
+   "options": [
+    "More shrubs are good for the animals of the region",
+    "Snow and shrubs are both counted in positive numbers",
+    "An increase in shrubs leads to a further increase",
+    "The loop keeps shrubs near the same number"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Follow the loop once around. If you return with more of the same change, it is positive.",
+    "options": [
+     "\"Positive\" is not praise. It says how the loop acts on a change.",
+     "The sign of a loop is about direction of effect, not about numbers above zero.",
+     "Right: the change comes back around the loop and adds to itself.",
+     "That would be a negative feedback."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-11",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hard winter kills a third of the deer in the right loop. What does the loop do next?",
+   "stimulus": "ecological-models-s3",
+   "options": [
+    "It lowers the number further, since a loss leads to more loss",
+    "It brings the number back up, since each deer has more food",
+    "It holds the number at the new low level",
+    "It has no effect, since weather is outside the loop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Negative feedback pushes back in both directions.",
+    "options": [
+     "That is what a positive feedback would do.",
+     "Right: more food for each deer lets more fawns survive.",
+     "The loop acts as long as food per deer has changed.",
+     "Weather made the change. The loop then responds to it."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-12",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nothing in nature grows forever. What does that tell you about the left loop?",
+   "stimulus": "ecological-models-s3",
+   "options": [
+    "The loop is wrong, because shrubs would cover the Earth",
+    "The loop turns into a negative one each summer",
+    "Snow has no real effect on the soil under shrubs",
+    "Other loops, such as crowding, take over at some point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real systems hold both kinds of loop. Which one is stronger can change as the system changes.",
+    "options": [
+     "A loop can be real over some range and stop beyond it.",
+     "Nothing in the picture says so.",
+     "A limit to growth does not cancel the effect of snow.",
+     "Right: shrubs run out of room, light or nutrients, and those limits push back."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-13",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A model follows the mass of seagrass in a bay. Which of these are parameters of the model, and not the state variable? Select all that apply.",
+   "options": [
+    "The mass of seagrass on day 40",
+    "The share of the seagrass eaten by urchins each day",
+    "The growth rate at 20 °C",
+    "The mass of seagrass at the end of the run"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Parameters go in and stay fixed. The state variable changes as the model runs.",
+    "options": [
+     "Not a parameter: it is the quantity the model follows.",
+     "Right: a fixed number that the model uses.",
+     "Right: a fixed number that is put in.",
+     "Not a parameter: it is a result."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-14",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A model gives a balance of 400 hares. If the birth parameter is raised by 10%, the balance becomes 480. If the food parameter is raised by 10%, it becomes 412. By what percent does the balance change in the more sensitive case?",
+   "why": {
+    "correct": "Births: $\\frac{480 - 400}{400} = 20\\%$. Food: $\\frac{12}{400} = 3\\%$. The model is far more sensitive to births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      80,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        400
+       ]
+      },
+      "why": "That is the food parameter, the less sensitive one."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        80,
+        480
+       ]
+      },
+      "why": "Divide by the starting balance, 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-15",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The leaf litter on a forest floor stays steady at 900 g per square meter. Each year 30% of it rots away. How many grams per square meter fall from the trees each year?",
+   "why": {
+    "correct": "A steady layer means that gains equal losses. The loss is $0.30 \\times 900 = 270$ g, so 270 g must fall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900,
+        0.3
+       ]
+      },
+      "why": "You divided. Here the balance is known and the gain is asked: 0.30 × 900."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.7,
+        900
+       ]
+      },
+      "why": "That is the litter that is left after the loss. The gain has to replace what rotted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-16",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A model with chance built in is run 1,000 times for a small group of 15 cranes. In 230 runs the group dies out within 50 years. What may a manager say?",
+   "options": [
+    "Under these assumptions the risk is about 23%",
+    "The group will die out in 23% of the next 50 years",
+    "The group will survive, because most runs ended well",
+    "The model is wrong, because its runs do not agree"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A stochastic model gives a range of futures and how often each one comes up.",
+    "options": [
+     "Right: the share of runs is the estimated risk, if the assumptions hold.",
+     "The share is of runs. It is not a share of years.",
+     "About one run in four did not. That is a serious risk.",
+     "Runs differ because chance is part of the model."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecological-models-17",
+   "unit": "ecology-science",
+   "topic": "ecological-models",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about how models are used.",
+   "why": {
+    "correct": "Parts and links first, equations next, a test on new data last."
+   },
+   "specific": {
+    "frame": "A map with arrows between sun, grass and geese is ___ model. A model that gives the same result on each run is ___. The best check of a model is to compare it with ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of model",
+      "options": [
+       "a conceptual",
+       "a mathematical"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are no equations in it. It shows parts and links."
+      }
+     },
+     "b": {
+      "label": "Same result on each run",
+      "options": [
+       "deterministic",
+       "stochastic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Stochastic means that chance is included, so runs differ."
+      }
+     },
+     "c": {
+      "label": "Best check",
+      "options": [
+       "data that were not used to build it",
+       "the data it was built from"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A model can fit those by design."
+      }
+     }
+    },
+    "model": "A map with arrows is a conceptual model. A model that gives the same result on each run is deterministic. The best check is to compare it with data that were not used to build it."
+   }
+  }
+ ]
+}

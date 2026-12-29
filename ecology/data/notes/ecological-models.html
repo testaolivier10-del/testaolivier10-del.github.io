@@ -1,0 +1,56 @@
+<p>A shallow pool forms in a wood each spring. A stream brings in 12 m³ of water a day. Water seeps away through the bottom, about 5% of what is there each day. How full will the pool get? You can answer that with one line of arithmetic, repeated. That line is an <b>ecological model</b>.</p>
+
+<h2>What a model is</h2>
+<p>A model is a simplified description of a system, built to answer a question. It can be words, a drawing with arrows (a conceptual model), equations (a mathematical model) or a computer program (a simulation). A tank with fish and algae can be a physical model of a lake.</p>
+<p>Two kinds of quantity appear in nearly every model:</p>
+<ul>
+<li>A <b>state variable</b> is what you follow as it changes: water in the pool, frogs in a pond, carbon in a forest.</li>
+<li>A <b>parameter</b> is a number that stays fixed while the model runs: 12 m³ a day, 5% a day.</li>
+</ul>
+<p>The basic rule is a budget: <b>next value = value now + gains − losses</b>.</p>
+<div class="worked">
+<p><b>Worked problem: run the pool.</b> The pool holds 100 m³ today. How much will it hold tomorrow, and the day after?</p>
+<p><b>1. Tomorrow:</b> gain 12, lose $0.05 \times 100 = 5$. So $100 + 12 - 5 = 107$ m³.</p>
+<p><b>2. The day after:</b> gain 12, lose $0.05 \times 107 = 5.35$. So $107 + 12 - 5.35 = 113.65$ m³.</p>
+<p><b>3. Notice:</b> the first day added 7, the second 6.65. The fuller the pool, the more it leaks, and the slower it rises.</p>
+</div>
+
+<h2>Where it settles</h2>
+<p>The level stops changing when gains equal losses. This is the <b>equilibrium</b>, also called a steady state. You do not have to run the model for months to find it. Set gains equal to losses and solve: $12 = 0.05 \times W$, so $W = \frac{12}{0.05} = 240$ m³.</p>
+<figure id="fig-pool" data-fig="pool-model"><figcaption>The start decides how long it takes. The rates decide where it ends.</figcaption></figure>
+<p>Water still flows at equilibrium: 12 m³ in, 12 m³ out, each day. A steady level does not mean that nothing happens.</p>
+
+<h2>Feedback</h2>
+<p>In the pool, more water means more leaking, which works against the rise. A loop in which a change sets off effects against itself is a <b>negative feedback</b>. It tends to steady a system.</p>
+<p>A loop can also feed itself. In parts of Arctic Alaska, shrubs catch blowing snow. The snow blankets the ground, the soil stays warmer in winter, and its microbes release more nutrients. The shrubs grow better and catch more snow. That is a <b>positive feedback</b>, proposed by Matthew Sturm and coworkers (2005). It moves a system away from where it was.</p>
+<figure id="fig-loops" data-fig="feedback-loops"><figcaption>Follow each loop once around. Do you come back with more of the change, or less?</figcaption></figure>
+<p>"Positive" and "negative" say nothing about good and bad. A positive feedback can wreck a system, and a negative one can keep it healthy. Most systems contain both. Thinking in stocks, flows and loops is often called systems thinking.</p>
+
+<h2>Which parameter matters most?</h2>
+<p>You never know parameters exactly. A <b>sensitivity analysis</b> changes one at a time by a small amount and watches the result. It tells you where better data, or better management, would pay off.</p>
+<div class="worked">
+<p><b>Worked problem: test the pool.</b> Raise each parameter by 10% and compare the equilibrium with 240 m³.</p>
+<p><b>1. Inflow up 10%:</b> $\frac{13.2}{0.05} = 264$ m³. That is 10% more.</p>
+<p><b>2. Leak up 10%:</b> $\frac{12}{0.055} = 218$ m³. That is 9% less.</p>
+<p><b>3. Read it:</b> the pool responds about equally to both, in opposite directions. In many models one parameter matters far more than the rest.</p>
+</div>
+
+<h2>Chance in models</h2>
+<p>The pool model gives the same answer each time. It is <b>deterministic</b>. Real frogs may have a lucky year or a bad one. A <b>stochastic model</b> puts chance in, for example by drawing the weather of each year at random. You run it many times and report how often each outcome comes up. Weather forecasts and extinction risks are given this way.</p>
+
+<h2>How good is it?</h2>
+<p>The statistician George Box put it in a line that ecologists like to repeat: "All models are wrong, but some are useful." Ask three questions.</p>
+<ol>
+<li><b>What does it assume?</b> The pool model assumes no rain, no sunshine drying the surface and no change in the stream.</li>
+<li><b>Does it predict new data?</b> A model with many parameters can be bent to fit old data, lucky bumps included. This is overfitting. Compare the model with data it has not seen.</li>
+<li><b>Is it the right kind for the question?</b> A general model, a precise one and a realistic one are different tools. It is hard to get all three at once.</li>
+</ol>
+<p>When a model fails, you learn something: one of the "ifs" does not hold. Finding out which one is often the discovery.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding the same gain each step.</b> If losses are a share of the stock, recompute them each time.</li>
+<li><b>Thinking that equilibrium means no flow.</b> It means equal flows.</li>
+<li><b>Reading "positive" as "good".</b> It means that the change is reinforced.</li>
+<li><b>Trusting a result beyond its assumptions.</b> Write them down first.</li>
+</ul>
