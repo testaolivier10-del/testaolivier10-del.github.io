@@ -9381,6 +9381,100 @@
    ]
   },
   {
+   "id": "peptidoglycan",
+   "term": "peptidoglycan",
+   "aliases": [],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "cell-wall"
+   ]
+  },
+  {
+   "id": "gram-positive",
+   "term": "Gram-positive",
+   "aliases": [],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "gram-negative",
+   "term": "Gram-negative",
+   "aliases": [
+    "Gram stain"
+   ],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "lipopolysaccharide",
+   "term": "lipopolysaccharide",
+   "aliases": [],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "gram-negative"
+   ]
+  },
+  {
+   "id": "bacterial-capsule",
+   "term": "capsule (bacterial)",
+   "aliases": [
+    "bacterial capsule"
+   ],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "cell-wall"
+   ]
+  },
+  {
+   "id": "pilus",
+   "term": "pilus",
+   "aliases": [
+    "pili",
+    "fimbriae"
+   ],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": []
+  },
+  {
+   "id": "chemotaxis",
+   "term": "chemotaxis",
+   "aliases": [],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "flagellum"
+   ]
+  },
+  {
+   "id": "endospore",
+   "term": "endospore",
+   "aliases": [],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": [
+    "peptidoglycan"
+   ]
+  },
+  {
+   "id": "biofilm",
+   "term": "biofilm",
+   "aliases": [],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": []
+  },
+  {
+   "id": "bacterial-shapes",
+   "term": "coccus",
+   "aliases": [
+    "cocci",
+    "bacillus (shape)"
+   ],
+   "taughtIn": "bacterial-cells",
+   "dependsOn": []
+  },
+  {
    "id": "land-plant",
    "term": "land plant",
    "aliases": [
@@ -10490,6 +10584,96 @@
    "dependsOn": [
     "plant-hormone"
    ]
+  },
+  {
+   "id": "phytochrome",
+   "term": "phytochrome",
+   "aliases": [
+    "phytochromes"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": [
+    "pigment"
+   ]
+  },
+  {
+   "id": "blue-light-receptor",
+   "term": "blue-light receptor",
+   "aliases": [
+    "cryptochrome",
+    "phototropin",
+    "cryptochromes",
+    "phototropins"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": []
+  },
+  {
+   "id": "etiolation",
+   "term": "etiolation",
+   "aliases": [
+    "etiolated"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": [
+    "phytochrome"
+   ]
+  },
+  {
+   "id": "circadian-rhythm",
+   "term": "circadian rhythm",
+   "aliases": [
+    "circadian rhythms",
+    "circadian clock"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": []
+  },
+  {
+   "id": "photoperiodism",
+   "term": "photoperiodism",
+   "aliases": [
+    "photoperiod",
+    "short-day plant",
+    "long-day plant",
+    "day-neutral plant",
+    "short-day plants",
+    "long-day plants",
+    "day-neutral plants"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": [
+    "phytochrome"
+   ]
+  },
+  {
+   "id": "critical-night-length",
+   "term": "critical night length",
+   "aliases": [
+    "critical day length"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": [
+    "photoperiodism"
+   ]
+  },
+  {
+   "id": "florigen",
+   "term": "florigen",
+   "aliases": [
+    "FT protein"
+   ],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": [
+    "photoperiodism"
+   ]
+  },
+  {
+   "id": "vernalization",
+   "term": "vernalization",
+   "aliases": [],
+   "taughtIn": "plants-light-seasons",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

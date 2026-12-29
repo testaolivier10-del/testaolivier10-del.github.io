@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "plants-light-seasons-s1": {
+   "kind": "quantitative",
+   "title": "The last flash counts",
+   "text": "Tiny seeds of a weed are soaked in the dark. They get flashes of red light (R) or far-red light (FR), then stay in the dark for a week. Each group has 100 seeds.",
+   "invented": true,
+   "table": {
+    "caption": "Seeds after a week (invented data for practice)",
+    "cols": [
+     "Flashes, in order",
+     "Seeds that sprouted"
+    ],
+    "rows": [
+     [
+      "none",
+      "6"
+     ],
+     [
+      "R",
+      "88"
+     ],
+     [
+      "R, FR",
+      "9"
+     ],
+     [
+      "R, FR, R",
+      "86"
+     ],
+     [
+      "R, FR, R, FR",
+      "?"
+     ]
+    ]
+   }
+  },
+  "plants-light-seasons-s2": {
+   "kind": "visual",
+   "title": "A leaf that keeps time",
+   "text": "Bean leaves stand out flat by day and fold down at night. One plant is moved into steady dim light at a constant temperature. The curve shows the position of a leaf.",
+   "invented": true,
+   "figure": "plants-light-seasons-leaf"
+  },
+  "plants-light-seasons-s3": {
+   "kind": "quantitative",
+   "title": "Chrysanthemums beside a street lamp",
+   "text": "Garden chrysanthemums normally bloom in October. A city puts a row of them in one bed. A lamp stands at one end and shines all night. Some plants are covered with a light-proof box from dusk to dawn.",
+   "invented": true,
+   "table": {
+    "caption": "Blooming in the bed (invented data for practice)",
+    "cols": [
+     "Plants",
+     "In bloom by November 1 (%)"
+    ],
+    "rows": [
+     [
+      "2 m from the lamp",
+      "0"
+     ],
+     [
+      "8 m from the lamp",
+      "20"
+     ],
+     [
+      "25 m from the lamp",
+      "95"
+     ],
+     [
+      "2 m from the lamp, under a box each night",
+      "95"
+     ]
+    ]
+   }
+  },
+  "plants-light-seasons-s4": {
+   "kind": "quantitative",
+   "title": "Days that are not 24 hours long",
+   "text": "In growth rooms, a day can have any length. Plants V and W are kept on four schedules for some weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Flowering in the growth room (invented data for practice)",
+    "cols": [
+     "Schedule",
+     "V flowers",
+     "W flowers"
+    ],
+    "rows": [
+     [
+      "8 h light, 16 h dark",
+      "yes",
+      "no"
+     ],
+     [
+      "16 h light, 8 h dark",
+      "no",
+      "yes"
+     ],
+     [
+      "8 h light, 8 h dark",
+      "no",
+      "yes"
+     ],
+     [
+      "16 h light, 16 h dark",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-plants-light-seasons-1",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What number do you expect in the last row?",
+   "stimulus": "plants-light-seasons-s1",
+   "options": [
+    "About 88",
+    "About 8",
+    "About 45, halfway between",
+    "About 170, for two flashes of red"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the last flash of each row. It decides.",
+    "options": [
+     "That would fit a series that ends in red light.",
+     "Right: the last flash was far-red, and it turned the receptor back to Pr.",
+     "The results are near one of two values each time, as with a switch.",
+     "There are 100 seeds, and red flashes do not add up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-2",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which form is most of the phytochrome after the treatment R, FR, R?",
+   "stimulus": "plants-light-seasons-s1",
+   "options": [
+    "Pr, because far-red light was used",
+    "Half Pr and half Pfr, after three flashes",
+    "Neither, since each flash destroys some",
+    "Pfr, because the last flash was red"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Red light makes Pfr. Far-red light makes Pr.",
+    "options": [
+     "Far-red made Pr, and then the last red flash turned it again.",
+     "The last flash sets the state.",
+     "The two forms turn into each other. They are not used up.",
+     "Right: Pfr is the active form, and 86 seeds sprouted."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-3",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Such seeds often lie in the soil below a thick canopy and sprout when a tree falls. Why?",
+   "stimulus": "plants-light-seasons-s1",
+   "options": [
+    "Leaves absorb red light and let far-red pass",
+    "Leaves absorb far-red light and let red light pass",
+    "The falling tree warms the soil",
+    "The seeds need strong light for photosynthesis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A tiny seed has little food. It pays to wait for a gap.",
+    "options": [
+     "Right: under leaves the receptor stays in the Pr form. A gap brings red light, and Pfr forms.",
+     "Then the seeds would sprout in the shade.",
+     "Warmth was the same for all groups here. The color of light made the difference.",
+     "Seeds live on stored food. A short flash was enough."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-4",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusions do these data support? Select all that apply.",
+   "stimulus": "plants-light-seasons-s1",
+   "options": [
+    "Seeds need a week of light to sprout",
+    "Far-red light kills the seeds",
+    "The effect of red light can be undone by far-red light",
+    "Blue light has no effect on these seeds"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A signal that can be switched on and off again points to phytochrome.",
+    "options": [
+     "Not right: one flash was enough.",
+     "Not right: after another red flash 86 of 100 sprouted.",
+     "Right: compare R with R, FR.",
+     "Not right: blue light was not tested."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-5",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the period of this rhythm, in hours?",
+   "stimulus": "plants-light-seasons-s2",
+   "why": {
+    "correct": "From the first peak to the fourth there are 3 full cycles: $\\frac{84 - 6}{3} = 26$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        84,
+        6
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          84,
+          6
+         ]
+        },
+        4
+       ]
+      },
+      "why": "There are 4 peaks but 3 cycles between them."
+     },
+     {
+      "value": 24,
+      "why": "That is the length of a day outside. Read the peaks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-6",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The light stays on. At what hour do you expect the sixth peak?",
+   "stimulus": "plants-light-seasons-s2",
+   "why": {
+    "correct": "The first peak is at 6 hours, and five more cycles follow: $6 + 5 \\times 26 = 136$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        26
+       ]
+      },
+      "why": "That is six full cycles from zero. The first peak came at 6 hours, so add five cycles to it."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6,
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          26
+         ]
+        }
+       ]
+      },
+      "why": "That is the seventh peak. The sixth comes five cycles after the first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-7",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The leaf keeps moving although light and temperature are steady. What does that show?",
+   "stimulus": "plants-light-seasons-s2",
+   "options": [
+    "The plant remembers the last sunset it saw",
+    "The leaf reacts to tiny changes of light in the room",
+    "A clock inside the plant drives the movement",
+    "Dim light tires the leaf, so that it rests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rhythm that goes on without signals from outside must come from within.",
+    "options": [
+     "A memory of one event would fade. This goes on for days with a steady period.",
+     "The light was steady, and the period is not 24 hours, as it would be with a signal from outside.",
+     "Right: this is a circadian rhythm.",
+     "Rest would not come every 26 hours."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-8",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plant is moved back to a window. After a few days its leaves rise every 24 hours again. What happened?",
+   "stimulus": "plants-light-seasons-s2",
+   "options": [
+    "The clock was replaced by a reaction to light",
+    "Dawn and dusk set the clock each day",
+    "The plant grew a new leaf without a clock",
+    "The dim light had made the clock stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the same with jet lag: the clock is inside, and light sets it.",
+    "options": [
+     "The clock still runs. Leaves begin to rise before dawn.",
+     "Right: light corrects a clock that runs a little slow or fast.",
+     "The old leaves changed their timing too.",
+     "In dim light it ran for more than three cycles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-9",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of plant is this chrysanthemum?",
+   "stimulus": "plants-light-seasons-s3",
+   "options": [
+    "Day-neutral, because it blooms in some places",
+    "A long-day plant, because the days were long",
+    "A short-day plant: it needs long dark nights",
+    "A plant that blooms when it is cold"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Autumn bloomers are mostly short-day plants.",
+    "options": [
+     "A day-neutral plant would bloom beside the lamp as well.",
+     "In October days are short. Plants with dark nights bloomed.",
+     "Right: when the night is lit, it does not bloom.",
+     "The plants 2 m from the lamp had the same weather."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-10",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were some plants near the lamp covered with a box?",
+   "stimulus": "plants-light-seasons-s3",
+   "options": [
+    "To test whether light, not the place, stops the bloom",
+    "To keep the plants warm at night, so that they bloom earlier",
+    "To give the plants a longer day than the others had",
+    "To see how far the light of the lamp can reach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The box separates two things that otherwise go together: being near the lamp and being lit.",
+    "options": [
+     "Right: same spot, same soil, but dark nights. They bloomed.",
+     "The box could also warm them a little, but it was used to shut out light.",
+     "A box at night does not lengthen the day.",
+     "The other rows, at three distances, show that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-11",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The city cannot switch the lamp off. Which change would most likely let the plants near it bloom?",
+   "stimulus": "plants-light-seasons-s3",
+   "options": [
+    "Brighter light during the day",
+    "A red lamp in place of the white one",
+    "More fertilizer in September",
+    "A shade on the lamp toward the bed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a short-day plant, darkness is the signal, so protect the darkness.",
+    "options": [
+     "Day length and brightness are not the problem. The night is.",
+     "Red light is the color that breaks a night best.",
+     "It feeds growth, but the signal for flowers would still be missing.",
+     "Right: it gives the plants their dark night back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-12",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which pair of schedules shows best that V does not measure the length of the light period?",
+   "stimulus": "plants-light-seasons-s4",
+   "options": [
+    "8 h light with 16 h dark, and 16 h light with 8 h dark",
+    "8 h light with 16 h dark, and 16 h light with 16 h dark",
+    "8 h light with 8 h dark, and 16 h light with 16 h dark",
+    "16 h light with 8 h dark, and 8 h light with 8 h dark"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hold the night constant and change the day. Nothing changes, so the day is not the signal.",
+    "options": [
+     "Both light and dark differ here, so you cannot tell which one counts.",
+     "Right: the light differs, the dark is equal, and V flowers in both.",
+     "Both periods differ.",
+     "Here V flowers in neither, so there is less to learn about what makes it flower."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-13",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "W is a long-day plant with a critical night length between 8 and 16 hours. What would a better name for it be?",
+   "stimulus": "plants-light-seasons-s4",
+   "options": [
+    "A short-night plant",
+    "A long-night plant",
+    "A plant for equal days and nights",
+    "A plant that measures the sum of light and dark"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The old names were given before anyone knew that plants measure the night.",
+    "options": [
+     "Right: it flowers whenever the night is short, whatever the day.",
+     "That would fit V.",
+     "It flowers with 16 h light and 8 h dark, which are not equal.",
+     "The sums 24 and 16 both worked, and so did not decide."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-14",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cycle has 8 h of light and 8 h of dark. How many such cycles fit into 6 ordinary days?",
+   "stimulus": "plants-light-seasons-s4",
+   "why": {
+    "correct": "6 days are $6 \\times 24 = 144$ hours. One cycle takes 16 hours: $\\frac{144}{16} = 9$ cycles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        24
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        8,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          24
+         ]
+        },
+        8
+       ]
+      },
+      "why": "You counted the light alone. A cycle has 8 + 8 = 16 hours."
+     },
+     {
+      "value": 6,
+      "why": "That would be true for cycles of 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-15",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "A potato sprouts in a dark cellar. The shoots are long, thin and white, with tiny leaves. How does this help the plant?",
+   "options": [
+    "White shoots take up more light than green ones",
+    "Thin shoots need no water",
+    "Its stored food goes into length, to reach the light",
+    "Small leaves protect it from the cold"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is etiolation. When light comes, the shoot stops racing and turns green.",
+    "options": [
+     "There is no light, and white tissue would take up less.",
+     "All living tissue needs water.",
+     "Right: leaves and chlorophyll would be useless in the dark.",
+     "The shoots look the same in a warm cellar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-16",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does a plant sense the length of the night, and where do the flowers form?",
+   "options": [
+    "Sensed in the roots, flowers form in the leaves",
+    "Sensed in the shoot tip, flowers form there as well",
+    "Sensed in the flowers, which then signal the leaves",
+    "Sensed in the leaves, flowers form at the shoot tip"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One leaf in the right light can be enough to make a whole plant bloom.",
+    "options": [
+     "Roots are in the dark all the time.",
+     "The tip makes flowers, but it is told to do so.",
+     "The flowers do not exist yet.",
+     "Right: the signal travels between them in the phloem."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plants-light-seasons-17",
+   "unit": "plant-reproduction-responses",
+   "topic": "plants-light-seasons",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Winter wheat is sown in autumn. A farmer sows it in April by mistake.",
+   "why": {
+    "correct": "Cold first, then long days: two signals keep the wheat from flowering in autumn."
+   },
+   "specific": {
+    "frame": "The plants grow leaves but make no ___, because they missed the ___. This need for cold is called ___.",
+    "slots": {
+     "a": {
+      "label": "Missing",
+      "options": [
+       "ears of grain",
+       "roots",
+       "chlorophyll"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Roots grow without a cold period.",
+       "2": "The leaves are green."
+      }
+     },
+     "b": {
+      "label": "What they missed",
+      "options": [
+       "winter",
+       "summer",
+       "long days"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Summer is still to come.",
+       "2": "April and May have long days."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "vernalization",
+       "etiolation",
+       "photoperiodism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is growth in the dark.",
+       "2": "That is a response to the length of the night."
+      }
+     }
+    },
+    "model": "The plants make no ears of grain because they missed the winter. The need for cold is called vernalization."
+   }
+  }
+ ]
+}
