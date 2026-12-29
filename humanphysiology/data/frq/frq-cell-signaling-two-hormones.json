@@ -1,0 +1,139 @@
+{
+ "id": "frq-cell-signaling-two-hormones",
+ "type": "problem",
+ "points": 9,
+ "title": "Two hormones, one liver cell",
+ "units": [
+  "cell-signaling"
+ ],
+ "topics": [
+  "g-proteins-second-messengers",
+  "kinase-nuclear-receptors",
+  "types-of-signals"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Glucose release from liver cells",
+  "invented": true,
+  "text": "Liver cells in a dish release glucose when they are given either of two invented hormones, Ulvin or Varone. Release is compared with untreated cells, which are set at 1.0. The test is repeated with Dactil, a drug that stops the making of RNA. Cyclic AMP is measured at 5 minutes.",
+  "table": {
+   "caption": "Glucose release and cAMP, relative to untreated cells (invented data for practice)",
+   "cols": [
+    "Hormone",
+    "cAMP at 5 min",
+    "Release at 5 min",
+    "Release at 6 h",
+    "Release at 6 h with Dactil"
+   ],
+   "rows": [
+    [
+     "Ulvin",
+     "18",
+     "4.0",
+     "4.2",
+     "4.1"
+    ],
+    [
+     "Varone",
+     "1.0",
+     "1.0",
+     "3.1",
+     "1.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which hormone acts through a G protein? Name the G protein and give the evidence.",
+   "rubric": [
+    {
+     "point": "Ulvin, through G<sub>s</sub>.",
+     "accept": [
+      "Ulvin and Gs"
+     ]
+    },
+    {
+     "point": "cAMP rises 18-fold within 5 minutes, which is what G<sub>s</sub> does by turning on adenylyl cyclase.",
+     "accept": [
+      "fast rise in cAMP"
+     ]
+    }
+   ],
+   "sample": "Ulvin acts through G<sub>s</sub>. It raises cAMP 18-fold within 5 minutes, and G<sub>s</sub> raises cAMP by turning on adenylyl cyclase."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Trace the steps from the binding of Ulvin to the release of glucose.",
+   "rubric": [
+    {
+     "point": "The receptor makes G<sub>s</sub> swap GDP for GTP, and G<sub>s</sub> turns on adenylyl cyclase.",
+     "accept": [
+      "receptor, then Gs, then the enzyme"
+     ]
+    },
+    {
+     "point": "cAMP rises and turns on protein kinase A.",
+     "accept": [
+      "cAMP then PKA"
+     ]
+    },
+    {
+     "point": "Protein kinase A adds phosphate to enzymes that are already in the cell, and these raise glucose release.",
+     "accept": [
+      "phosphorylation of existing enzymes"
+     ]
+    }
+   ],
+   "sample": "Ulvin binds its receptor, which makes G<sub>s</sub> swap GDP for GTP. G<sub>s</sub> turns on adenylyl cyclase, which makes cAMP from ATP. cAMP turns on protein kinase A. The kinase adds phosphate to enzymes that are already in the cell, and they release glucose from stores."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What kind of receptor does Varone most likely use? Give two pieces of evidence.",
+   "rubric": [
+    {
+     "point": "A receptor inside the cell that changes gene activity.",
+     "accept": [
+      "nuclear receptor, steroid receptor"
+     ]
+    },
+    {
+     "point": "There is no effect at 5 minutes but one at 6 hours, and stopping RNA synthesis removes it.",
+     "accept": [
+      "slow, and needs new RNA"
+     ]
+    }
+   ],
+   "sample": "Varone most likely binds a receptor inside the cell that acts on genes. Its effect is absent at 5 minutes and present at 6 hours, and it is gone when RNA synthesis is stopped, so it depends on newly read genes. cAMP does not change either."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A drug that blocks phosphodiesterase is added together with a low dose of each hormone. For which hormone does it raise glucose release at 5 minutes? Explain.",
+   "rubric": [
+    {
+     "point": "For Ulvin.",
+     "accept": [
+      "Ulvin only"
+     ]
+    },
+    {
+     "point": "The drug slows the breakdown of cAMP, so the cAMP that Ulvin causes to be made builds up higher. Varone does not use cAMP, and its effect has not begun at 5 minutes.",
+     "accept": [
+      "cAMP lasts longer"
+     ]
+    }
+   ],
+   "sample": "For Ulvin. Phosphodiesterase breaks cAMP down, so blocking it lets the cAMP made in response to Ulvin rise higher and last longer. Varone does not raise cAMP, and at 5 minutes its effect through genes has not started."
+  }
+ ]
+}

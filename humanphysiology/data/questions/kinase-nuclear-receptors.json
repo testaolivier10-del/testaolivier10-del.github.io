@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "kinase-nuclear-receptors-s1": {
+   "kind": "quantitative",
+   "title": "Three signals and the clock",
+   "text": "Muscle cells get one of three invented signals. The time to the first clear effect is measured. The test is repeated with a drug that stops the making of new RNA, and with the signal fixed to large beads that cannot enter cells.",
+   "invented": true,
+   "table": {
+    "caption": "Three signals and the clock (invented data for practice)",
+    "cols": [
+     "Signal",
+     "First effect",
+     "With RNA synthesis stopped",
+     "Fixed to beads"
+    ],
+    "rows": [
+     [
+      "Morvin",
+      "2 minutes",
+      "No change",
+      "Still works"
+     ],
+     [
+      "Selvone",
+      "70 minutes",
+      "No effect",
+      "No effect"
+     ],
+     [
+      "Tarnol",
+      "4 minutes, and a second effect at 5 hours",
+      "The early effect stays, the late one is gone",
+      "Both effects still occur"
+     ]
+    ]
+   }
+  },
+  "kinase-nuclear-receptors-s2": {
+   "kind": "quantitative",
+   "title": "A steroid in the blood",
+   "text": "A steroid hormone is at 150 nM in plasma. Carrier proteins in the blood hold 98% of it. Only the free part can enter cells. Its receptor inside the cells has a K<sub>d</sub> of 3.0 nM.",
+   "invented": true,
+   "table": {
+    "caption": "A steroid in the blood (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Total hormone in plasma",
+      "150 nM"
+     ],
+     [
+      "Share held by carrier proteins",
+      "98%"
+     ],
+     [
+      "K<sub>d</sub> of the receptor",
+      "3.0 nM"
+     ]
+    ]
+   }
+  },
+  "kinase-nuclear-receptors-s3": {
+   "kind": "quantitative",
+   "title": "Taking a receptor apart",
+   "text": "Cells that lack a certain steroid receptor are given one of four forms of it. They also get a test gene, which makes a colored protein. The test gene carries the DNA sequence that this receptor binds, except in the last row. Color is measured after a day.",
+   "invented": true,
+   "table": {
+    "caption": "Taking a receptor apart (invented data for practice)",
+    "cols": [
+     "Receptor form",
+     "Test gene",
+     "Color without hormone",
+     "Color with hormone"
+    ],
+    "rows": [
+     [
+      "Whole receptor",
+      "with the sequence",
+      "3",
+      "100"
+     ],
+     [
+      "Part that binds hormone removed",
+      "with the sequence",
+      "55",
+      "55"
+     ],
+     [
+      "Part that binds DNA removed",
+      "with the sequence",
+      "2",
+      "2"
+     ],
+     [
+      "No receptor",
+      "with the sequence",
+      "2",
+      "2"
+     ],
+     [
+      "Whole receptor",
+      "without the sequence",
+      "2",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-kinase-nuclear-receptors-1",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which signal most likely acts through a receptor inside the cell?",
+   "stimulus": "kinase-nuclear-receptors-s1",
+   "options": [
+    "Morvin",
+    "Selvone",
+    "Tarnol",
+    "Both Morvin and Tarnol"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three clues agree: slow, needs RNA and must enter.",
+    "options": [
+     "It works in minutes, from the outside and without new RNA.",
+     "Right: it has to enter the cell, it is slow and it needs new RNA.",
+     "It works even when it cannot enter the cell.",
+     "Each of these acts from the outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-2",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the results with Tarnol show?",
+   "stimulus": "kinase-nuclear-receptors-s1",
+   "options": [
+    "It enters the cell slowly, and that takes 5 hours",
+    "It has one receptor in the membrane and another in the nucleus",
+    "It is broken down into a second signal after a few hours",
+    "One membrane receptor can change proteins at once and genes later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Receptor kinases often do both. Insulin is an example.",
+    "options": [
+     "On beads it cannot enter at all, and both effects still occur.",
+     "A signal on beads cannot reach the nucleus.",
+     "That could happen, but the need for new RNA points to genes.",
+     "Right: the early effect uses proteins that are already there, and the late one needs new RNA."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-3",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Selvone turns on a gene that is 27,000 bases long. RNA is made at about 30 bases per second. How many minutes does one copy take?",
+   "stimulus": "kinase-nuclear-receptors-s1",
+   "why": {
+    "correct": "27,000 ÷ 30 = 900 s, which is 15 minutes. Processing the RNA, making protein and building up enough of it add more time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        27000,
+        30
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 900,
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-4",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the concentration of free hormone, in nM?",
+   "stimulus": "kinase-nuclear-receptors-s2",
+   "why": {
+    "correct": "2% is free: 150 × 0.02 = 3.0 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.98
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 147,
+      "why": "That is the part that is held by proteins."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-5",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The free level inside the cells settles at the same value as outside. What percent of the receptors is filled?",
+   "stimulus": "kinase-nuclear-receptors-s2",
+   "why": {
+    "correct": "3.0 ÷ (3.0 + 3.0) = 50%. The free level equals the K<sub>d</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          150,
+          0.02
+         ]
+        },
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          150,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That uses the total. Hormone held in the blood cannot reach the receptor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-6",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The gland releases more hormone, and the free level rises to 12 nM. What percent of the receptors is filled now?",
+   "stimulus": "kinase-nuclear-receptors-s2",
+   "why": {
+    "correct": "12 ÷ (12 + 3) = 80%. Four times the free level does not fill four times the receptors."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        12,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "More than 100% cannot be filled. Put the new level into C/(C + Kd)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-7",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The liver makes twice as many carrier proteins, and the total hormone rises until the free level is back at 3.0 nM. What has happened to the signal in the cells?",
+   "stimulus": "kinase-nuclear-receptors-s2",
+   "options": [
+    "It has doubled, since there is more hormone in the blood",
+    "It has halved, since more of the hormone is held back",
+    "It is about the same, since the free level is the same",
+    "It has stopped, since the receptors are now empty"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why doctors sometimes measure the free hormone and not only the total.",
+    "options": [
+     "The extra hormone is held by the extra protein.",
+     "The free level is the same as before.",
+     "Right: cells sense the free part.",
+     "At 3.0 nM half of them are filled."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-8",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the DNA sequence in the test gene called?",
+   "stimulus": "kinase-nuclear-receptors-s3",
+   "options": [
+    "A hormone response element",
+    "A second messenger",
+    "A receptor tyrosine kinase",
+    "A gap junction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The last row shows that the gene responds only when it carries this sequence.",
+    "options": [
+     "Right: it is where the receptor with its hormone sits down on the DNA.",
+     "That is a small molecule or ion that spreads through the cell.",
+     "That is a membrane protein.",
+     "That is a channel between two cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-9",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without its hormone-binding part, the receptor gives color with or without hormone. What does this suggest?",
+   "stimulus": "kinase-nuclear-receptors-s3",
+   "options": [
+    "The hormone-binding part is needed to find the DNA",
+    "The empty hormone-binding part keeps the receptor turned off",
+    "The hormone acts on the test gene without a receptor",
+    "The shortened receptor makes its own supply of hormone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In many steroid receptors, helper proteins hold the empty receptor inactive until the hormone arrives.",
+    "options": [
+     "Then removing it would take away the color.",
+     "Right: hormone releases a brake. Cut the brake off, and the receptor is partly on all the time.",
+     "With no receptor there is no response.",
+     "A receptor is not an enzyme that makes steroids."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-10",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has a change in the DNA-binding part of a steroid receptor, so it cannot hold DNA. The gland makes plenty of the hormone. What do you expect?",
+   "stimulus": "kinase-nuclear-receptors-s3",
+   "options": [
+    "A strong response, because the hormone level is high",
+    "A normal response, because the hormone still binds",
+    "A response through cAMP in place of the genes",
+    "Little response, because no genes are turned on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High hormone with a weak response is called hormone resistance.",
+    "options": [
+     "The receptor cannot pass the message on.",
+     "Binding hormone is one step. The next step is broken.",
+     "This receptor does not work through G proteins.",
+     "Right: the signal is there but is not heard. Giving more hormone would not help."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-11",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens first after a growth factor binds a receptor tyrosine kinase?",
+   "options": [
+    "The receptor moves into the nucleus",
+    "The receptor swaps GDP for GTP",
+    "Two receptor units pair and add phosphate to each other",
+    "The receptor opens a pore for ions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pair, add phosphate, dock, pass on.",
+    "options": [
+     "Receptors inside the cell do that. This one stays in the membrane.",
+     "G proteins do that.",
+     "Right: the phosphates become docking sites for other proteins.",
+     "Ligand-gated channels do that."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-12",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A muscle cell has 300,000 glucose carriers of the type that insulin moves. At rest 4% are on the surface. With insulin 32% are. How many carriers move to the surface?",
+   "why": {
+    "correct": "28% of 300,000 = 84,000 carriers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300000,
+      {
+       "fn": "sub",
+       "args": [
+        0.32,
+        0.04
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "carriers",
+    "askUnit": false,
+    "tol": 900,
+    "mistakes": [
+     {
+      "value": 96000,
+      "why": "That is the number on the surface with insulin. Take off the 12,000 that were there already."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-13",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a MAP kinase cascade, 6 copies of the first kinase are turned on. Each turns on 15 of the second, and each of those turns on 20 of the third. How many of the third are on?",
+   "why": {
+    "correct": "6 × 15 = 90, and 90 × 20 = 1800."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      15,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 41,
+      "why": "Each step multiplies. It does not add."
+     },
+     {
+      "value": 300,
+      "why": "That is for one copy of the first kinase. There are six."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-14",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Insulin raises the rate of glucose entry into a resting muscle cell. How?",
+   "options": [
+    "It carries glucose into the cell on its receptor",
+    "It has more glucose carriers put into the membrane",
+    "It turns the glucose carriers into pumps that use ATP",
+    "It opens channels that let glucose flow in with Na<sup>+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More carriers, higher maximum rate. The gradient still sets the direction.",
+    "options": [
+     "Insulin and glucose cross separately. Insulin does not carry it.",
+     "Right: vesicles with carriers fuse with the surface, by exocytosis.",
+     "They still work by facilitated diffusion.",
+     "Glucose does not cross in channels."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-15",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signals use receptors inside cells? Select all that apply.",
+   "options": [
+    "Insulin",
+    "Cortisol",
+    "Epinephrine",
+    "Thyroid hormone"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether the signal can get in. Proteins and polar signals work from the surface.",
+    "options": [
+     "It is a protein and cannot cross the membrane.",
+     "Right: a steroid, which crosses lipid.",
+     "It is polar and binds G protein-coupled receptors on the surface.",
+     "Right: it enters cells, mostly on carriers, and binds receptors in the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-16",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the kinase activity of one receptor tyrosine kinase and nothing else. Which step still happens? Select all that apply.",
+   "options": [
+    "The signal binds the receptor",
+    "The receptor adds phosphate to its partner",
+    "Proteins dock on the phosphates of the receptor",
+    "The MAP kinase cascade is turned on by it"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Several cancer drugs work in this way, on receptors that send growth signals when they should not.",
+    "options": [
+     "Right: binding is on the outside, and the drug acts on the inside.",
+     "That needs the kinase.",
+     "With no phosphates there is nothing to dock on.",
+     "It depends on the docking step."
+    ]
+   }
+  },
+  {
+   "id": "hph-kinase-nuclear-receptors-17",
+   "unit": "cell-signaling",
+   "topic": "kinase-nuclear-receptors",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each signal with its kind of receptor.",
+   "why": {
+    "correct": "The chemistry of the signal is a good first guide."
+   },
+   "specific": {
+    "frame": "Epinephrine uses a ___. Insulin uses a ___. Testosterone uses a ___.",
+    "slots": {
+     "a": {
+      "label": "Epinephrine",
+      "options": [
+       "G protein-coupled receptor",
+       "receptor tyrosine kinase",
+       "receptor inside the cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin and many growth factors use that type.",
+       "2": "Epinephrine is polar and does not cross the membrane well."
+      }
+     },
+     "b": {
+      "label": "Insulin",
+      "options": [
+       "receptor tyrosine kinase",
+       "G protein-coupled receptor",
+       "receptor inside the cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its receptor is itself a kinase.",
+       "2": "Insulin is a protein and stays outside."
+      }
+     },
+     "c": {
+      "label": "Testosterone",
+      "options": [
+       "receptor inside the cell",
+       "receptor tyrosine kinase",
+       "ligand-gated channel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That type sits in the membrane and binds proteins.",
+       "2": "Those act within milliseconds. Testosterone works through genes."
+      }
+     }
+    },
+    "model": "Epinephrine uses a G protein-coupled receptor. Insulin uses a receptor tyrosine kinase. Testosterone uses a receptor inside the cell."
+   }
+  }
+ ]
+}

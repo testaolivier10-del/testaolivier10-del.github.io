@@ -3777,6 +3777,89 @@
    ]
   },
   {
+   "id": "receptor-tyrosine-kinase",
+   "term": "receptor tyrosine kinase",
+   "aliases": [
+    "RTK",
+    "receptor kinase"
+   ],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "signal-receptor",
+    "protein-kinase"
+   ]
+  },
+  {
+   "id": "insulin-receptor",
+   "term": "insulin receptor",
+   "aliases": [],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "receptor-tyrosine-kinase"
+   ]
+  },
+  {
+   "id": "map-kinase-cascade",
+   "term": "MAP kinase cascade",
+   "aliases": [
+    "MAP kinase",
+    "MAPK"
+   ],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "receptor-tyrosine-kinase",
+    "signal-amplification"
+   ]
+  },
+  {
+   "id": "jak-stat-receptor",
+   "term": "JAK-STAT pathway",
+   "aliases": [
+    "JAK-STAT",
+    "cytokine receptor"
+   ],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "protein-kinase"
+   ]
+  },
+  {
+   "id": "receptor-guanylyl-cyclase",
+   "term": "guanylyl cyclase",
+   "aliases": [
+    "guanylate cyclase",
+    "cGMP",
+    "cyclic GMP"
+   ],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "second-messenger"
+   ]
+  },
+  {
+   "id": "nuclear-receptor",
+   "term": "intracellular receptor",
+   "aliases": [
+    "nuclear receptor",
+    "steroid receptor"
+   ],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "hormone-response-element",
+   "term": "hormone response element",
+   "aliases": [
+    "response element"
+   ],
+   "taughtIn": "kinase-nuclear-receptors",
+   "dependsOn": [
+    "nuclear-receptor"
+   ]
+  },
+  {
    "id": "membrane-potential",
    "term": "membrane potential",
    "aliases": [
@@ -4264,6 +4347,94 @@
    "taughtIn": "voltage-gated-channels",
    "dependsOn": [
     "absolute-refractory-period"
+   ]
+  },
+  {
+   "id": "sensory-transduction",
+   "term": "sensory transduction",
+   "aliases": [],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "membrane-potential"
+   ]
+  },
+  {
+   "id": "receptor-potential",
+   "term": "receptor potential",
+   "aliases": [
+    "generator potential"
+   ],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "sensory-transduction",
+    "graded-potential"
+   ]
+  },
+  {
+   "id": "sensory-receptor-classes",
+   "term": "mechanoreceptor",
+   "aliases": [
+    "chemoreceptor",
+    "photoreceptor",
+    "thermoreceptor"
+   ],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "sensory-transduction"
+   ]
+  },
+  {
+   "id": "adequate-stimulus",
+   "term": "adequate stimulus",
+   "aliases": [],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "sensory-transduction"
+   ]
+  },
+  {
+   "id": "labeled-line",
+   "term": "labeled line",
+   "aliases": [
+    "labelled line",
+    "labeled line code"
+   ],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "sensory-transduction"
+   ]
+  },
+  {
+   "id": "receptive-field",
+   "term": "receptive field",
+   "aliases": [],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "sensory-transduction"
+   ]
+  },
+  {
+   "id": "sensory-adaptation",
+   "term": "receptor adaptation",
+   "aliases": [
+    "sensory adaptation",
+    "tonic receptor",
+    "phasic receptor",
+    "slowly adapting",
+    "rapidly adapting"
+   ],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "receptor-potential"
+   ]
+  },
+  {
+   "id": "lateral-inhibition",
+   "term": "lateral inhibition",
+   "aliases": [],
+   "taughtIn": "sensory-receptors-coding",
+   "dependsOn": [
+    "receptive-field"
    ]
   },
   {

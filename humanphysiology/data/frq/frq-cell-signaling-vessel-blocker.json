@@ -1,0 +1,184 @@
+{
+ "id": "frq-cell-signaling-vessel-blocker",
+ "type": "problem",
+ "points": 9,
+ "title": "A blocker and a strip of vein",
+ "units": [
+  "cell-signaling"
+ ],
+ "topics": [
+  "receptors-dose-response"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Contraction with and without a blocker",
+  "invented": true,
+  "text": "A strip of vein tightens when an agonist called Fenol-3 is added. The test is repeated with 60 nM of a blocker, Zantor, in the bath. Responses are percent of the largest contraction that the strip can make.",
+  "table": {
+   "caption": "Contraction of a vein strip (invented data for practice)",
+   "cols": [
+    "Fenol-3 (nM)",
+    "Response alone (%)",
+    "Response with Zantor (%)"
+   ],
+   "rows": [
+    [
+     "1",
+     "20",
+     "6"
+    ],
+    [
+     "4",
+     "50",
+     "20"
+    ],
+    [
+     "16",
+     "80",
+     "50"
+    ],
+    [
+     "64",
+     "94",
+     "80"
+    ],
+    [
+     "1000",
+     "100",
+     "98"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Read the EC<sub>50</sub> of Fenol-3 without and with Zantor.",
+   "rubric": [
+    {
+     "point": "4 nM without the blocker.",
+     "accept": [
+      "4 nM"
+     ]
+    },
+    {
+     "point": "16 nM with the blocker.",
+     "accept": [
+      "16 nM"
+     ]
+    }
+   ],
+   "sample": "Half of the maximum is 50%. Alone, that takes 4 nM. With Zantor it takes 16 nM."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What kind of antagonist is Zantor? Give the evidence from the table.",
+   "rubric": [
+    {
+     "point": "A competitive antagonist.",
+     "accept": [
+      "competitive, or one that can be overcome"
+     ]
+    },
+    {
+     "point": "The curve shifts right, but at 1000 nM the response is nearly the same (98% and 100%), so high agonist overcomes the block.",
+     "accept": [
+      "same top with a higher EC50"
+     ]
+    }
+   ],
+   "sample": "Zantor is a competitive antagonist. More Fenol-3 is needed at each level of response, but at 1000 nM the response is 98%, almost the same as without the blocker. Enough agonist wins the site back."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "For a competitive antagonist, the EC<sub>50</sub> rises by the factor 1 + [antagonist]/K<sub>d</sub>. Find the K<sub>d</sub> of Zantor. Then find the EC<sub>50</sub> you would expect with 180 nM Zantor.",
+   "rubric": [
+    {
+     "point": "The factor is 16/4 = 4.",
+     "accept": [
+      "4"
+     ]
+    },
+    {
+     "point": "60/K<sub>d</sub> = 3, so K<sub>d</sub> = 20 nM.",
+     "accept": [
+      "20 nM"
+     ]
+    },
+    {
+     "point": "With 180 nM the factor is 1 + 180/20 = 10, so the EC<sub>50</sub> is 40 nM.",
+     "accept": [
+      "40 nM"
+     ]
+    }
+   ],
+   "sample": "The factor is 16/4 = 4, so 1 + 60/K<sub>d</sub> = 4 and K<sub>d</sub> = 60/3 = 20 nM. With 180 nM of Zantor the factor is 1 + 180/20 = 10, and the EC<sub>50</sub> is 10 × 4 = 40 nM.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       60,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           16,
+           4
+          ]
+         },
+         1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nM",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "Take 1 off the factor of 4 before you divide: 60 ÷ 3."
+      },
+      {
+       "value": 180,
+       "why": "60/Kd equals 3, so divide 60 by 3. Do not multiply."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Another strip is kept in a high level of Fenol-3 for two days and then washed. Predict how its EC<sub>50</sub> for Fenol-3 compares with that of a fresh strip, and explain why.",
+   "rubric": [
+    {
+     "point": "The EC<sub>50</sub> is higher: the strip is less sensitive (its top may fall as well).",
+     "accept": [
+      "the curve shifts right"
+     ]
+    },
+    {
+     "point": "A long strong signal makes the cells remove receptors or uncouple them, so more agonist is needed for the same number of working receptors.",
+     "accept": [
+      "down-regulation or desensitization"
+     ]
+    }
+   ],
+   "sample": "The EC<sub>50</sub> will be higher, so the strip is less sensitive. During two days of strong signal the cells take receptors in from the surface and make fewer of them. With fewer receptors, a higher concentration is needed to turn on the same number. If too few are left, the top falls as well."
+  }
+ ]
+}
