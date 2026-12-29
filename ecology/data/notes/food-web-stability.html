@@ -1,0 +1,60 @@
+<p>In the 1950s Charles Elton looked at where animal numbers explode. It happens in crop fields and on small islands, he noted, rarely in tropical forests. Robert MacArthur had a reason for it: if a predator has many kinds of prey, the loss of one hardly matters. So complex communities should be more stable. It sounded right. Then someone checked it with mathematics.</p>
+
+<h2>Measuring complexity</h2>
+<p>Count the species, <i>S</i>, and the feeding links, <i>L</i>. Two numbers follow.</p>
+<ul>
+<li><b>Link density:</b> <i>L</i>/<i>S</i>, the links per species.</li>
+<li><b>Connectance:</b> the share of possible links that are there.</li>
+</ul>
+<p>$$C = \frac{L}{S^2}$$</p>
+<p>There are <i>S</i>² possible links if each species could eat each, its own kind included. Some classes divide by <i>S</i>(<i>S</i> − 1), or by half of that when the direction of a link does not matter. Name your version. Real webs mostly lie between about 0.03 and 0.3.</p>
+<div class="worked">
+<p><b>Worked problem: describe a web.</b> A cave web has 20 species and 48 links.</p>
+<p><b>1. Link density:</b> 48/20 = 2.4 links per species.</p>
+<p><b>2. Connectance:</b> 48/400 = 0.12.</p>
+<p><b>3. With <i>S</i>(<i>S</i> − 1):</b> 48/380 = 0.126. The versions differ little unless the web is small.</p>
+</div>
+
+<h2>May's surprise</h2>
+<p>In 1972 Robert May built webs in which links are placed at random and have random strengths. Each species on its own would return to its equilibrium. Would the whole web return after a small push? He found a sharp limit. The web is almost surely stable if</p>
+<p>$$\sigma \sqrt{SC} < 1$$</p>
+<p>and almost surely unstable above it. Here σ (sigma) is the typical strength of a link, measured against how strongly each species holds itself in check. More species, more links or stronger links all push a web toward the limit.</p>
+<figure id="fig-may" data-fig="stability-may-limit"><figcaption>Computed from May's rule. The green area is stable at connectance 0.10.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: over the limit?</b> A random web has 50 species, connectance 0.08 and σ = 0.45. Is it stable? What if 30 species invade and <i>C</i> stays the same?</p>
+<p><b>1. Now:</b> <i>SC</i> = 50 × 0.08 = 4. σ√4 = 0.90. Below 1: stable.</p>
+<p><b>2. After the invasion:</b> <i>SC</i> = 80 × 0.08 = 6.4. σ√6.4 = 1.14. Above 1: unstable.</p>
+<p><b>3. A way out:</b> if the links get weaker, σ below 1/2.53 = 0.40, the larger web is stable again.</p>
+</div>
+
+<h2>How real webs get away with it</h2>
+<p>May did not claim that rainforests must fall apart. He showed that size alone does not bring stability, so something in the <i>structure</i> of real webs must. Three answers have support:</p>
+<ul>
+<li><b>Weak links.</b> Most measured links are weak, a few are strong. Kevin McCann, Alan Hastings and Gary Huxel (1998) showed in models that weak side links damp the swings between a hunter and its main prey.</li>
+<li><b>Compartments.</b> Species in one part of the web are linked mostly with each other. A shock then stays in its part. May mentioned this in his paper of 1972.</li>
+<li><b>Flexible eaters.</b> Animals that switch to whatever is common let rare prey recover.</li>
+</ul>
+<figure id="fig-comp" data-fig="stability-compartments"><figcaption>Each web has 12 species and 18 links. The arrangement differs.</figcaption></figure>
+
+<h2>What happens when species are lost?</h2>
+<p>Stability can also mean that a web keeps its species when some are taken out. When a species loses its last food, it goes too. This is a <b>secondary extinction</b>. Jennifer Dunne, Richard Williams and Neo Martinez (2002) removed species in the computer from 16 real webs with 25 to 172 species. The share that can be removed before half of the web is gone is its <b>robustness</b>.</p>
+<table class="compare">
+<thead><tr><th>Question</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Which losses hurt most?</td><td>The best connected species, in each of the webs</td></tr>
+<tr><td>Does connectance help?</td><td>Yes. Webs with more links per possible link lost fewer species.</td></tr>
+<tr><td>Does a large number of species help?</td><td>Not clearly</td></tr>
+</tbody>
+</table>
+<p>Note that connectance <i>helps</i> here and <i>hurts</i> in May's model. That is no contradiction. The two studies ask different questions: "do numbers return after a small push?" and "how many species follow when one is lost?"</p>
+
+<h2>So, are complex communities more stable?</h2>
+<p>Ask back: stable in what sense, and complex in what way? Total plant mass of a community often varies less from year to year when there are more species, while the numbers of each single species may vary more. A later chapter on ecosystems looks at such experiments. Simple rules like "diversity makes stability" are too simple in both directions.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by <i>S</i> when connectance is asked.</b> That gives link density.</li>
+<li><b>Forgetting the square root</b> in May's rule.</li>
+<li><b>Applying May's rule to a real web as a verdict.</b> It holds for random webs.</li>
+<li><b>Stopping after the first secondary extinction.</b> Check who depended on that species.</li>
+</ul>
