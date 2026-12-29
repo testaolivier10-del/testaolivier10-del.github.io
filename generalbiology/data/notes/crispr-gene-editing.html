@@ -1,0 +1,55 @@
+<p>In 2023 the US and Britain approved a treatment for sickle cell disease in which a patient’s own blood stem cells are edited and put back. The tool used on those cells was found by people studying how bacteria defend themselves against viruses, and nobody was looking for a treatment at the time.</p>
+
+<h2>A bacterial memory of phages</h2>
+<p>Many bacteria carry an odd piece of chromosome: short repeated sequences with other short pieces in between. The pieces between match the DNA of phages. The repeats gave the system its name, CRISPR, which stands for clustered regularly interspaced short palindromic repeats.</p>
+<p>The cell copies each stored piece into a short RNA. The RNA joins a protein, Cas9 in one well-studied system, and leads it to DNA that matches. Cas9 cuts that DNA through both strands. A phage whose DNA is cut cannot take over the cell. If a cell survives a new phage, it can store a piece of that phage and be ready next time.</p>
+<p>Emmanuelle Charpentier and Jennifer Doudna showed in 2012 that the two RNAs of the system could be joined into one <b>guide RNA</b>, and that changing its sequence pointed Cas9 wherever they liked. They shared the Nobel Prize in Chemistry in 2020.</p>
+
+<h2>Cut, then let the cell repair</h2>
+<p>About 20 bases of the guide pair with one strand of the target DNA. Cas9 then makes a <b>double-strand break</b>. (Cas9 also needs a short signal next to the target, called a PAM. The bacterium’s own stored pieces lack it, which is why the cell does not cut itself.)</p>
+<figure id="fig-cut" data-fig="crispr-gene-editing-cut"><figcaption>Change the guide RNA and the same protein cuts a different place.</figcaption></figure>
+<p>The cut itself changes nothing. What matters is the repair, and the cell has two main ways:</p>
+<ul>
+<li><b>Joining the ends back together.</b> Quick, and often a few bases are lost or added. If the number is not a multiple of three, the reading frame shifts and an early stop codon usually follows. The gene is then a <b>gene knockout</b>.</li>
+<li><b>Copying from a template.</b> If a DNA piece with the wanted sequence and matching ends is supplied, the cell can use it to repair the break. This writes in an exact change, but it works in a smaller share of cells.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: which repairs knock the gene out?</b> Four cells are sequenced after a cut in the middle of a coding region. Cell 1 lost 1 base. Cell 2 lost 6. Cell 3 gained 2. Cell 4 is unchanged. Which proteins are likely to be lost?</p>
+<p><b>1. Count in threes.</b> Codons are three bases, so a change that is a multiple of three keeps the frame.</p>
+<p><b>2. Cell 1.</b> 1 is not a multiple of 3. The frame shifts, and the protein is almost certainly lost.</p>
+<p><b>3. Cell 2.</b> 6 is a multiple of 3. Two amino acids are missing, and the rest of the protein is normal. It may still work.</p>
+<p><b>4. Cell 3.</b> 2 is not a multiple of 3. The frame shifts.</p>
+<p><b>5. Cell 4.</b> Either it was never cut, or the ends were joined back perfectly. The protein is normal.</p>
+<p>So cells 1 and 3 are knockouts. This is why labs sequence many cells, not just one.</p>
+</div>
+
+<h2>Off-target cuts</h2>
+<p>A 20-base sequence usually appears once in a genome. But pairing can hold with one or two mismatches, so places that are nearly the same can be cut too. Before any use in people, a lab searches the genome for near matches and sequences them in treated cells.</p>
+<div class="worked">
+<p><b>Worked problem: compare two guides.</b> Guide 1 changes the target in 70% of cells and one off-target site in 7%. Guide 2 changes the target in 40% and its worst off-target site in 1%. Which is better for a treatment?</p>
+<p><b>1. Ratio for guide 1.</b> 70/7 = 10 on-target changes for each off-target one.</p>
+<p><b>2. Ratio for guide 2.</b> 40/1 = 40.</p>
+<p><b>3. Choose.</b> Guide 2. A lower rate of work is easy to live with when you can grow and test the cells. Cutting a gene that controls cell division is not.</p>
+</div>
+
+<h2>What editing is used for</h2>
+<table class="compare">
+<thead><tr><th>Use</th><th>What is edited</th><th>Where it stands</th></tr></thead>
+<tbody>
+<tr><th>Research</th><td>Genes in cells, flies, fish and mice</td><td>Everyday work. A knockout shows what a gene does.</td></tr>
+<tr><th>Farming</th><td>Genes of crops and farm animals</td><td>Edited crops are sold in some countries; rules differ widely.</td></tr>
+<tr><th><b>Gene therapy</b>, outside the body</td><td>A patient’s blood stem cells</td><td>Approved for sickle cell disease and beta thalassemia since 2023.</td></tr>
+<tr><th>Gene therapy, inside the body</td><td>Cells of the liver or the eye, for example</td><td>In trials. Getting the tool to the right cells is the hard part.</td></tr>
+<tr><th><b>Germline editing</b></td><td>Eggs, sperm or an early embryo</td><td>Banned or tightly restricted almost everywhere.</td></tr>
+</tbody>
+</table>
+<p>The line between the last two rows is the one that most of the public debate is about. A somatic edit affects one patient who can agree to it. A germline edit would be passed to their children and to all later generations, which no one today can agree to in advance. In 2018 a scientist in China announced that he had edited embryos that became twin girls. Scientists around the world condemned the work as unsafe and unjustified, and a Chinese court sent him to prison.</p>
+<p>Newer tools build on the same aiming system. Base editors change one letter without cutting both strands, and prime editors write in short new sequences. In 2025 doctors in Philadelphia treated an infant, known as KJ, who had a rare liver enzyme disorder, with a base editor designed for his own mutation within about six months of his diagnosis.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking Cas9 rewrites DNA.</b> It cuts. The cell’s repair makes the change.</li>
+<li><b>Expecting every cut to knock out the gene.</b> Only a shift of the reading frame reliably does that.</li>
+<li><b>Confusing the guide RNA with mRNA.</b> The guide is not translated.</li>
+<li><b>Calling any editing of a patient germline editing.</b> It is germline only if the change can reach their children.</li>
+</ul>

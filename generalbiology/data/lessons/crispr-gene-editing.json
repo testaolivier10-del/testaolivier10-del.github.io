@@ -1,0 +1,71 @@
+{
+ "topic": "crispr-gene-editing",
+ "hook": "A bacterium keeps pieces of the viruses that once attacked it, filed between short repeats in its own chromosome. It copies them into short RNAs that lead a cutting protein to any DNA that matches. Two researchers saw that the aim could be changed by changing the RNA, and that a protein which cuts wherever you point it would be useful far beyond bacteria.",
+ "prereq": [
+  {
+   "q": "What is a double-strand break in DNA, and what follows it?",
+   "options": [
+    "A cut through both strands that the cell must repair",
+    "A single wrong base that polymerase fixes",
+    "A gap between two Okazaki fragments"
+   ],
+   "correct": 0,
+   "why": "From Proofreading, DNA repair and telomeres: a break through both strands is serious, and cells have systems to close it.",
+   "review": "dna-repair-telomeres"
+  },
+  {
+   "q": "Which kind of mutation most often destroys a protein?",
+   "options": [
+    "A shift of the reading frame",
+    "A change of one amino acid",
+    "A change in an intron"
+   ],
+   "correct": 0,
+   "why": "From Mutations and their effects: every codon after the shift is read wrongly.",
+   "review": "gene-mutations"
+  }
+ ],
+ "figure": {
+  "figure": "crispr-gene-editing-cut",
+  "caption": "The guide RNA pairs with the DNA, and Cas9 cuts there."
+ },
+ "chain": [
+  {
+   "cause": "A guide RNA pairs with a 20-base stretch of DNA",
+   "effect": "Cas9 cuts both strands at that place"
+  },
+  {
+   "cause": "The cell repairs the break",
+   "effect": "bases are often lost or added"
+  },
+  {
+   "cause": "A few lost or added bases shift the reading frame",
+   "effect": "the protein is not made, and the gene is knocked out"
+  },
+  {
+   "cause": "A matching piece of DNA is supplied with the cut",
+   "effect": "the cell can copy it in, which makes an exact change"
+  }
+ ],
+ "ideas": [
+  "The guide aims, Cas9 cuts, the cell repairs. The repair is what changes the gene.",
+  "Changing the guide changes the target. Nothing about the protein changes.",
+  "Near matches elsewhere in the genome can be cut too. Fewer matching bases means fewer off-target cuts.",
+  "Somatic editing changes a patient. Germline editing changes their descendants, and almost all countries restrict it."
+ ],
+ "misconception": {
+  "wrong": "CRISPR rewrites a gene to whatever sequence you choose.",
+  "right": "Cas9 only cuts. Without a supplied template the cell repairs the break roughly, so the usual result is a broken gene, not a new one."
+ },
+ "check": [
+  "gbi-crispr-gene-editing-1",
+  "gbi-crispr-gene-editing-2",
+  "gbi-crispr-gene-editing-3",
+  "gbi-crispr-gene-editing-5",
+  "gbi-crispr-gene-editing-6",
+  "gbi-crispr-gene-editing-12",
+  "gbi-crispr-gene-editing-14",
+  "gbi-crispr-gene-editing-16"
+ ],
+ "summary": "CRISPR-Cas9 comes from a bacterial defense against phages. A guide RNA pairs with a chosen 20 bases of DNA, and the Cas9 protein cuts both strands there. The cell repairs the cut, often losing or adding bases, which knocks the gene out. With a template supplied, an exact change can be made instead. The method is used in research, in agriculture and now in approved treatments."
+}

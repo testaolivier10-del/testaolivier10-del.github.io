@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "crispr-gene-editing-s1": {
+   "kind": "quantitative",
+   "title": "Where the bacteria got it",
+   "text": "In a bacterium, stretches of phage DNA sit between short repeats in the chromosome. The bacterium copies them into short RNAs. Each RNA leads a cutting protein to DNA that matches it. Researchers tested a strain that carries a piece of phage P1 in this array.",
+   "invented": true,
+   "table": {
+    "caption": "Survival after phages were added (invented data for practice)",
+    "cols": [
+     "Bacteria",
+     "Phage added",
+     "Colonies that survived per 10,000 cells"
+    ],
+    "rows": [
+     [
+      "With the P1 piece",
+      "P1",
+      "9,100"
+     ],
+     [
+      "With the P1 piece",
+      "P7",
+      "120"
+     ],
+     [
+      "Without it",
+      "P1",
+      "130"
+     ],
+     [
+      "Without it",
+      "P7",
+      "110"
+     ]
+    ]
+   }
+  },
+  "crispr-gene-editing-s2": {
+   "kind": "quantitative",
+   "title": "Three guides in zebrafish",
+   "text": "A lab wants to knock out a gene in zebrafish. It injects Cas9 with one of three guide RNAs into fertilized eggs, then sequences the gene in the young fish. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "Results for 100 fish per guide (invented data for practice)",
+    "cols": [
+     "Guide",
+     "Fish with a change at the target",
+     "Fish with no working protein"
+    ],
+    "rows": [
+     [
+      "A",
+      "78 of 100",
+      "24 of 100"
+     ],
+     [
+      "B",
+      "12 of 100",
+      "4 of 100"
+     ],
+     [
+      "C",
+      "84 of 100",
+      "56 of 100"
+     ]
+    ]
+   }
+  },
+  "crispr-gene-editing-s3": {
+   "kind": "quantitative",
+   "title": "A guide and its near matches",
+   "text": "A guide RNA matches a 20-base stretch of a gene. A computer searches the genome for other places that are nearly the same. The lab sequences each of them in treated cells. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "Changes at four sites (invented data for practice)",
+    "cols": [
+     "Site",
+     "Bases that differ from the guide",
+     "Cells with a change at this site"
+    ],
+    "rows": [
+     [
+      "Target",
+      "0",
+      "61%"
+     ],
+     [
+      "Site 2",
+      "1",
+      "14%"
+     ],
+     [
+      "Site 3",
+      "3",
+      "2%"
+     ],
+     [
+      "Site 4",
+      "5",
+      "0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-crispr-gene-editing-1",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What decides where Cas9 cuts?",
+   "options": [
+    "The shape of the Cas9 protein",
+    "The nearest restriction site",
+    "The place where the chromosome is most open",
+    "A guide RNA that pairs with it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Aiming by base pairing is what makes the tool easy to point.",
+    "options": [
+     "The same protein can be aimed at any of millions of places.",
+     "Restriction enzymes use those. Cas9 does not.",
+     "Open chromatin helps, but it does not pick the site.",
+     "Right: change the guide and the same protein cuts somewhere else."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-2",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which comparison shows that the stored piece protects the cells?",
+   "stimulus": "crispr-gene-editing-s1",
+   "options": [
+    "The rows with phage P1",
+    "The two rows with phage P7",
+    "The two rows for bacteria with the P1 piece",
+    "The two rows without the piece"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change one thing at a time: here, whether the cells carry the stored piece.",
+    "options": [
+     "Right: with the piece 9,100 survive, without it 130.",
+     "Both are near 120, so nothing differs.",
+     "This shows that the protection works against P1 and not P7, which is a different point.",
+     "Neither strain is protected, so they look alike."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-3",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result with phage P7 add?",
+   "stimulus": "crispr-gene-editing-s1",
+   "options": [
+    "P7 kills bacteria faster than P1",
+    "The stored piece also protects against P7",
+    "The protection works only against the phage it matches",
+    "P7 fails to infect these bacteria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is what makes the system a memory, and what makes it useful as a tool.",
+    "options": [
+     "The survival without the stored piece is about the same for both.",
+     "Then survival would be high in that row too.",
+     "Right: a stored piece of P1 is no help against a different phage.",
+     "Then most cells would survive it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-4",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A researcher replaces the stored piece with a piece of the bacterium’s own chromosome. What is the likely result?",
+   "stimulus": "crispr-gene-editing-s1",
+   "options": [
+    "The cells gain resistance to phage P7",
+    "The cells cut their own DNA",
+    "Nothing changes",
+    "The cells copy their chromosome twice as fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real bacteria avoid this: a short signal next to the target, missing in their own array, is needed before the protein cuts.",
+    "options": [
+     "The guide would match no phage at all.",
+     "Right: the system aims at whatever the stored piece matches.",
+     "The guide decides the target, so a new guide means a new target.",
+     "A guide RNA does not control replication."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-5",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among the fish that guide C changed at the target, what percent had no working protein?",
+   "stimulus": "crispr-gene-editing-s2",
+   "why": {
+    "correct": "$\\frac{56}{84} \\times 100 = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      56,
+      84
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "That is the percent of all 100 fish. The question asks about the 84 that were changed."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        84,
+        100
+       ]
+      },
+      "why": "That is the share of fish changed at all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-6",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do many changed fish still make a working protein?",
+   "stimulus": "crispr-gene-editing-s2",
+   "options": [
+    "Cas9 cut the wrong gene in them",
+    "The guide RNA was translated into a protein",
+    "Their cells made a second copy of the gene",
+    "Repair kept the reading frame"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A knockout usually needs a shift of the reading frame, which gives an early stop codon.",
+    "options": [
+     "Then the target gene would be unchanged, and the lab saw a change there.",
+     "Guide RNAs are not translated.",
+     "Repair of a cut does not copy a gene to a new place.",
+     "Right: adding or losing 3, 6 or 9 bases changes a few amino acids but does not shift the frame."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-7",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Guide B gave few changes. What is the most useful next step?",
+   "stimulus": "crispr-gene-editing-s2",
+   "options": [
+    "Design a new guide for the gene",
+    "Inject twice as many fish with guide B",
+    "Use a restriction enzyme instead",
+    "Give up on knocking out this gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The protein is the same in all three. Only the guide differs.",
+    "options": [
+     "Right: guides differ a lot in how well they work, and trying another is routine.",
+     "That gives more fish with the same low rate.",
+     "It would cut every matching site in the genome.",
+     "Guide A and guide C both worked on this gene."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-8",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pattern in the table?",
+   "stimulus": "crispr-gene-editing-s3",
+   "options": [
+    "The longer the site, the more often it is cut",
+    "Sites away from the target stay uncut",
+    "More differences, less cutting",
+    "Just the perfectly matched site is cut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pairing can hold with a mismatch or two, which is why off-target cuts happen.",
+    "options": [
+     "All four are 20 bases long.",
+     "Site 2 was changed in 14% of cells.",
+     "Right: 0, 1, 3 and 5 differences give 61%, 14%, 2% and 0%.",
+     "Sites 2 and 3 were cut as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-9",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do labs check sites like these before thinking about treating a patient?",
+   "stimulus": "crispr-gene-editing-s3",
+   "options": [
+    "They show whether the guide RNA is long enough",
+    "A wrong cut can damage another gene",
+    "They measure how many cells took up the Cas9",
+    "They show which parent the chromosome came from"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Editing cells outside the body also lets a lab test them before putting them back.",
+    "options": [
+     "The length is set when the guide is designed.",
+     "Right: a change in a gene that controls cell division is one reason for care.",
+     "That is measured by the change at the target.",
+     "The table says nothing about that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-10",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab wants fewer off-target cuts. Which change is most likely to help?",
+   "stimulus": "crispr-gene-editing-s3",
+   "options": [
+    "Leave Cas9 in the cells for longer",
+    "Use a longer guide, of 40 bases",
+    "Add more cells to the dish",
+    "Pick a target with poorer near matches"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Designing the guide well does more than anything that comes after.",
+    "options": [
+     "More time gives more chances to cut the wrong place.",
+     "Longer guides do not work better in this system, and the first 20 do the aiming.",
+     "The share of cells with an off-target change would not fall.",
+     "Right: a site with 5 differences was not cut at all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-11",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Casgevy, approved in the US in December 2023, treats sickle cell disease. Blood stem cells are taken from the patient, edited so that they make fetal hemoglobin again, and put back. Why is this somatic and not germline editing?",
+   "options": [
+    "Blood stem cells are edited, not eggs or sperm",
+    "The change is made outside the body",
+    "A single gene is changed",
+    "The patient is an adult"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The line is drawn by whether the change can be inherited.",
+    "options": [
+     "Right: the change stays in this patient and is not passed to children.",
+     "Where it is made does not decide it. Which cells are changed does.",
+     "A germline edit can also change one gene.",
+     "Children aged 12 and older can receive it too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-12",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the trial behind that approval, 29 of 31 patients who could be assessed went at least 12 months with no severe pain crisis. What percent is that?",
+   "why": {
+    "correct": "$\\frac{29}{31} \\times 100 = 94\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      29,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29,
+        44
+       ]
+      },
+      "why": "44 patients were treated, but 31 could be assessed at that point."
+     },
+     {
+      "value": 2,
+      "why": "That is the number who did not reach it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-13",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "Aim, cut, repair."
+   },
+   "specific": {
+    "frame": "In editing, ___ chooses the target and ___ makes the cut. The ___ then repairs the break, often adding or losing a few bases.",
+    "slots": {
+     "a": {
+      "label": "Chooses",
+      "options": [
+       "a guide RNA",
+       "the Cas9 protein",
+       "a primer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same protein works with any guide.",
+       "2": "Primers start DNA copying."
+      }
+     },
+     "b": {
+      "label": "Cuts",
+      "options": [
+       "Cas9",
+       "ligase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ligase joins DNA."
+      }
+     },
+     "c": {
+      "label": "Repairs",
+      "options": [
+       "cell",
+       "guide RNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The guide only pairs with the DNA."
+      }
+     }
+    },
+    "model": "In editing, a guide RNA chooses the target and Cas9 makes the cut. The cell then repairs the break, often adding or losing a few bases."
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-14",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does editing with CRISPR differ from making recombinant DNA with a plasmid? Select all that apply.",
+   "options": [
+    "The change is made at a chosen place in the cell’s own chromosome",
+    "No enzyme cuts DNA in editing",
+    "The cell’s own repair finishes the job",
+    "Editing is limited to bacteria"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One adds a gene. The other changes a gene in place.",
+    "options": [
+     "Right: a plasmid adds DNA that sits apart from the chromosome.",
+     "Not right: Cas9 cuts both strands.",
+     "Right: the lab cuts, and repair decides the outcome.",
+     "Not right: it works in plants, animals and human cells too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-15",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new disease allele has been found. Which uses of editing would most biologists today call ready for careful trials in people? Select all that apply.",
+   "options": [
+    "Editing embryos so that no descendant has the allele",
+    "Editing a patient’s own blood cells outside the body and returning them",
+    "Editing the allele in sperm before fertilization",
+    "Editing an adult’s whole body in one go"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In 2018 a scientist in China edited embryos that became babies. The work was widely condemned, and he was sent to prison.",
+    "options": [
+     "Not right: germline editing is banned or tightly restricted in most countries.",
+     "Right: this is how approved treatments work now, and the cells can be checked first.",
+     "Not right: that is germline editing again.",
+     "Not right: no method reaches every cell, and delivery to the right tissue is the hard part."
+    ]
+   }
+  },
+  {
+   "id": "gbi-crispr-gene-editing-16",
+   "unit": "biotechnology-genomes",
+   "topic": "crispr-gene-editing",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements about a cut made by Cas9 are right? Select all that apply.",
+   "options": [
+    "The cell repairs it, and the repair is what changes the gene",
+    "The guide RNA is built into the chromosome at the cut",
+    "A cut by itself knocks the gene out",
+    "If a matching DNA piece is supplied, the cell can copy it into the cut"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Cutting is the easy part. What you get depends on how the cell repairs it.",
+    "options": [
+     "Right: Cas9 only cuts.",
+     "Not right: it pairs with the DNA and leaves.",
+     "Not right: many repairs put the sequence back as it was.",
+     "Right: that is how an exact change is made."
+    ]
+   }
+  }
+ ]
+}
