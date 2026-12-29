@@ -1,0 +1,837 @@
+{
+ "stimuli": {
+  "standard-error-bars-s1": {
+   "kind": "quantitative",
+   "title": "Mushroom caps in three woods",
+   "text": "A student measures the cap width of one kind of mushroom in random samples from three woods.",
+   "invented": true,
+   "table": {
+    "caption": "Cap width in three woods (invented data for practice)",
+    "cols": [
+     "Wood",
+     "Mushrooms",
+     "Mean (mm)",
+     "Standard deviation (mm)"
+    ],
+    "rows": [
+     [
+      "Beech",
+      "25",
+      "52",
+      "20"
+     ],
+     [
+      "Birch",
+      "64",
+      "61",
+      "24"
+     ],
+     [
+      "Pine",
+      "4",
+      "58",
+      "5"
+     ]
+    ]
+   }
+  },
+  "standard-error-bars-s2": {
+   "kind": "quantitative",
+   "title": "Swimming speed, three times over",
+   "text": "Three reports use the same data: the swimming speed of 36 trout, with a mean of 23 cm/s. Each draws the mean with a bar on each side. One shows the standard deviation, one the standard error, and one twice the standard error. The captions do not say which.",
+   "invented": true,
+   "table": {
+    "caption": "Error bars without a label (invented data for practice)",
+    "cols": [
+     "Report",
+     "Drawn as"
+    ],
+    "rows": [
+     [
+      "K",
+      "23 ± 1 cm/s"
+     ],
+     [
+      "L",
+      "23 ± 6 cm/s"
+     ],
+     [
+      "M",
+      "23 ± 2 cm/s"
+     ]
+    ]
+   }
+  },
+  "standard-error-bars-s3": {
+   "kind": "quantitative",
+   "title": "Eye infections in seal pups",
+   "text": "Biologists check random samples of seal pups on three beaches for an eye infection.",
+   "invented": true,
+   "table": {
+    "caption": "Eye infections on three beaches (invented data for practice)",
+    "cols": [
+     "Beach",
+     "Pups checked",
+     "Infected"
+    ],
+    "rows": [
+     [
+      "North",
+      "100",
+      "20"
+     ],
+     [
+      "Harbor",
+      "100",
+      "50"
+     ],
+     [
+      "Reef",
+      "400",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-standard-error-bars-1",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the standard error of the mean describe?",
+   "options": [
+    "How much the individuals in a sample typically differ",
+    "How far a sample mean tends to be from the truth",
+    "How many mistakes were made while the data were measured",
+    "How far the sample is likely to lean to one side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The standard deviation is about individuals. The standard error is about means.",
+    "options": [
+     "That is the standard deviation.",
+     "Right: it is the spread of the sampling distribution.",
+     "\"Error\" here means the luck of the draw, not a mistake.",
+     "A lean is bias. The standard error does not detect it."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-2",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the standard error of the mean for the Beech wood, in mm?",
+   "stimulus": "standard-error-bars-s1",
+   "why": {
+    "correct": "$\\frac{20}{\\sqrt{25}} = \\frac{20}{5} = 4$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "se",
+     "args": [
+      20,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        25
+       ]
+      },
+      "why": "Divide by the square root of <i>n</i>, which is 5, not by <i>n</i> itself."
+     },
+     {
+      "value": 20,
+      "why": "That is the standard deviation of single mushrooms. The mean varies less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-3",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the standard error of the mean for the Birch wood. Then give its value in mm.",
+   "stimulus": "standard-error-bars-s1",
+   "why": {
+    "correct": "$\\frac{24}{\\sqrt{64}} = 3$ mm. These mushrooms vary more than those in the Beech wood, but the mean is known better, because more were measured."
+   },
+   "setup": {
+    "answer": "24/sqrt(64)",
+    "mistakes": [
+     {
+      "expr": "24/64*1",
+      "why": "Take the square root of 64 first."
+     },
+     {
+      "expr": "sqrt(24)/64",
+      "why": "The root belongs to the sample size, not to the standard deviation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "se",
+      "args": [
+       24,
+       64
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-4",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Pine wood has the smallest standard error, 2.5 mm. Why should you be careful with it?",
+   "stimulus": "standard-error-bars-s1",
+   "options": [
+    "A small standard error is a sign of bias in the sample",
+    "The standard error is wrong unless 30 or more are measured",
+    "A standard error of 2.5 mm is large next to a mean of 58 mm",
+    "It rests on a standard deviation from just 4 mushrooms"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The standard error uses <i>s</i>, which is itself an estimate. With tiny samples it can be far off.",
+    "options": [
+     "The two are not connected.",
+     "The formula holds for any sample size.",
+     "It is about 4% of the mean. The size is not the problem.",
+     "Right: 4 values give a rough idea of σ, so the standard error is rough too."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-5",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student wants a standard error of 2 mm for the Beech wood. How many mushrooms does that take, if the standard deviation stays at 20 mm?",
+   "stimulus": "standard-error-bars-s1",
+   "why": {
+    "correct": "$\\frac{20}{\\sqrt{n}} = 2$ gives $\\sqrt{n} = 10$, so $n = 100$. Half the standard error takes 4 times the 25 mushrooms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        20,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Twice the sample divides the standard error by 1.41, not by 2."
+     },
+     {
+      "value": 10,
+      "why": "That is the square root of <i>n</i>. Square it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-6",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which report shows the standard deviation, and how can you tell?",
+   "stimulus": "standard-error-bars-s2",
+   "options": [
+    "Report K, because the standard deviation is the smallest of the three",
+    "Report L, because $\\frac{6}{\\sqrt{36}} = 1$ and that matches K",
+    "Report M, because the standard deviation is usually the middle value",
+    "There is no way to tell, because the captions are missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide the largest number by the square root of <i>n</i> and see whether you get the smallest.",
+    "options": [
+     "With 36 fish the standard deviation is 6 times the standard error.",
+     "Right: 6 is the standard deviation, 1 the standard error, and 2 is twice that.",
+     "There is no such rule. Check the numbers with $\\sqrt{n}$.",
+     "The sample size and the three numbers fit together in just one way."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-7",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone measures 144 trout from the same river and draws all three graphs again. What do you expect?",
+   "stimulus": "standard-error-bars-s2",
+   "options": [
+    "Bars K and M get about half as long, and L stays about the same",
+    "Bars K, L and M each get about half as long as they were",
+    "Bar L gets about half as long, and bars K and M stay the same",
+    "Bars K, L and M each get longer, since more fish means more spread"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Standard error bars show how well the mean is known. Standard deviation bars show the fish.",
+    "options": [
+     "Right: 4 times the fish halves the standard error. The fish differ as much as before.",
+     "The standard deviation does not shrink with more data.",
+     "That is the wrong way around.",
+     "More fish do not make the river's trout differ more."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-8",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fourth report, from another river, gives a speed of 19 ± 1.5 cm/s (standard error) for 16 trout. What is the standard deviation, in cm/s?",
+   "stimulus": "standard-error-bars-s2",
+   "why": {
+    "correct": "Work backward: $s = SE \\times \\sqrt{n} = 1.5 \\times \\sqrt{16} = 6$ cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        4
+       ]
+      },
+      "why": "You divided. The standard deviation is larger than the standard error, so multiply by $\\sqrt{16}$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        16
+       ]
+      },
+      "why": "Multiply by the square root of 16, which is 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-9",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard error of the sample proportion for the North beach? Give at least two decimal places.",
+   "stimulus": "standard-error-bars-s3",
+   "why": {
+    "correct": "$\\hat{p} = 0.20$, and $\\sqrt{\\frac{0.20 \\times 0.80}{100}} = \\sqrt{0.0016} = 0.04$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            0.2
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          0.8
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Take the square root at the end."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.2,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "The top is $\\hat{p}(1 - \\hat{p})$, so multiply by 0.80 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-10",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "North and Harbor have the same sample size. Which sample proportion has the larger standard error?",
+   "stimulus": "standard-error-bars-s3",
+   "options": [
+    "North, since 0.20 is the smaller proportion of the two",
+    "They are equal, since both samples have 100 pups",
+    "Harbor, since $p(1 - p)$ is largest when <i>p</i> is one half",
+    "Harbor, since more infected pups make the sample less random"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Try it: 0.5 × 0.5 = 0.25, and 0.2 × 0.8 = 0.16.",
+    "options": [
+     "A proportion near 0 leaves less room to vary.",
+     "The standard error of a proportion depends on <i>p</i> as well as on <i>n</i>.",
+     "Right: it is 0.050 for Harbor and 0.040 for North.",
+     "How the pups were drawn does not depend on the infection."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-11",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Reef beach has just 1,000 pups, so 400 is a large part of them. The usual formula gives a standard error of 0.0200. What does the finite population correction make of it? Give at least four decimal places.",
+   "stimulus": "standard-error-bars-s3",
+   "why": {
+    "correct": "The correction factor is $\\sqrt{\\frac{1000 - 400}{1000 - 1}} = 0.775$. So the standard error is $0.0200 \\times 0.775 = 0.0155$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            {
+             "fn": "sub",
+             "args": [
+              1,
+              0.2
+             ]
+            }
+           ]
+          },
+          400
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          600,
+          999
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.02,
+        {
+         "fn": "div",
+         "args": [
+          600,
+          999
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root of $\\frac{600}{999}$ before you multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.02,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            400,
+            999
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The top is the number of pups <i>not</i> sampled, 600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-12",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four snails crawl 12, 15, 17 and 20 cm in a minute. What is the standard error of the mean, in cm?",
+   "why": {
+    "correct": "The mean is 16. The squared deviations are 16, 1, 1 and 16, which add to 34. So $s = \\sqrt{\\frac{34}{3}} = 3.37$ cm and $SE = \\frac{3.37}{\\sqrt{4}} = 1.68$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "se",
+     "args": [
+      {
+       "fn": "sd",
+       "args": [
+        [
+         12,
+         15,
+         17,
+         20
+        ]
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sd",
+       "args": [
+        [
+         12,
+         15,
+         17,
+         20
+        ]
+       ]
+      },
+      "why": "That is the standard deviation. Divide it by $\\sqrt{4}$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            34,
+            4
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The variance of a sample divides the sum of squares by $n - 1 = 3$, not by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-13",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A study is repeated with 9 times as many plants. Complete the statement.",
+   "why": {
+    "correct": "The standard deviation describes the population. The standard error describes your knowledge of the mean."
+   },
+   "specific": {
+    "frame": "The standard deviation of the plants will be ___. The standard error of the mean will be ___.",
+    "slots": {
+     "a": {
+      "label": "Standard deviation",
+      "options": [
+       "about the same",
+       "about one third as large",
+       "about 3 times as large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More plants do not make the plants more alike.",
+       "2": "Measuring more plants does not make them differ more."
+      }
+     },
+     "b": {
+      "label": "Standard error",
+      "options": [
+       "about one third as large",
+       "about one ninth as large",
+       "about the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It falls with the square root of the sample size, and the root of 9 is 3.",
+       "2": "A larger sample gives a more precise mean."
+      }
+     }
+    },
+    "model": "The standard deviation of the plants will be about the same. The standard error of the mean will be about one third as large."
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-14",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A graph shows two means with error bars. The caption says \"bars show the standard error\". Which conclusions are safe? Select all that apply.",
+   "options": [
+    "About 95% of the individuals lie inside each bar",
+    "The group with longer bars has more variable individuals",
+    "The mean with shorter bars is the more precise one",
+    "If the bars do not touch, the true means are different"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Read the caption first, then the sample sizes.",
+    "options": [
+     "Standard error bars describe the mean, not individuals.",
+     "Not surely. It may just have fewer individuals.",
+     "Right: the standard error measures precision.",
+     "That needs more than a look at the bars. The two samples can miss in opposite directions."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-15",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper wants to show readers how much birth weight varies from one baby to the next. What should its error bars show?",
+   "options": [
+    "The standard deviation",
+    "The standard error of the mean",
+    "Twice the standard error",
+    "The finite population correction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Choose the bar that answers the question of the graph.",
+    "options": [
+     "Right: the question is about individual babies.",
+     "That shows how well the mean is known, and it shrinks as more babies are added.",
+     "That is still about the mean.",
+     "That is a factor for adjusting a standard error."
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-16",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student picks 5 leaves from each of 12 shrubs and averages the leaves of each shrub. The 12 shrub means have a standard deviation of 1.8 cm. What is the standard error of the overall mean, in cm?",
+   "why": {
+    "correct": "The shrubs are the independent units, so $n = 12$: $\\frac{1.8}{\\sqrt{12}} = 0.52$ cm. Leaves from one shrub are alike, so they do not count as 60 separate values."
+   },
+   "numeric": {
+    "from": {
+     "fn": "se",
+     "args": [
+      1.8,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "se",
+       "args": [
+        1.8,
+        60
+       ]
+      },
+      "why": "60 counts the leaves. Leaves of one shrub are not independent, so use the 12 shrubs."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        12
+       ]
+      },
+      "why": "Divide by the square root of 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-standard-error-bars-17",
+   "unit": "estimation",
+   "topic": "standard-error-bars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper gives a standard deviation of 8 beats per minute and a standard error of 0.5 beats per minute. How many people were measured?",
+   "why": {
+    "correct": "$\\sqrt{n} = \\frac{8}{0.5} = 16$, so $n = 16^2 = 256$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8,
+        0.5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "16 is the square root of <i>n</i>. Square it."
+     },
+     {
+      "value": 4,
+      "why": "Divide 8 by 0.5, then square. Multiplying gives 4, which is not a sample size here."
+     }
+    ]
+   }
+  }
+ ]
+}

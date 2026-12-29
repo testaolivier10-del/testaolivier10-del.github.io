@@ -1,0 +1,71 @@
+{
+ "topic": "standard-error-bars",
+ "hook": "Two graphs show the same experiment. In one, the error bars are long and the groups seem to blur together. In the other, the bars are tiny and the difference looks clear. Nobody lied. They drew two different things.",
+ "prereq": [
+  {
+   "q": "What does the standard deviation describe?",
+   "options": [
+    "How much individuals differ",
+    "How far off the mean is",
+    "How large the sample is"
+   ],
+   "correct": 0,
+   "why": "It is the typical distance of an individual from the mean.",
+   "review": "standard-deviation-variance"
+  },
+  {
+   "q": "What does one dot in a sampling distribution of the mean stand for?",
+   "options": [
+    "The mean of one whole sample",
+    "One individual",
+    "The true mean"
+   ],
+   "correct": 0,
+   "why": "The sampling distribution is made of sample means.",
+   "review": "sampling-distribution-idea"
+  }
+ ],
+ "figure": {
+  "figure": "standard-error-three-bars",
+  "caption": "Same frogs, same mean, three different bars. The caption has to say which one it is."
+ },
+ "chain": [
+  {
+   "cause": "Individuals differ, with standard deviation σ",
+   "effect": "a sample mean can miss the true mean"
+  },
+  {
+   "cause": "A sample holds <i>n</i> independent individuals",
+   "effect": "their highs and lows partly cancel"
+  },
+  {
+   "cause": "The spread of the mean shrinks by the square root of <i>n</i>",
+   "effect": "the standard error is σ/√<i>n</i>"
+  },
+  {
+   "cause": "You replace σ with <i>s</i>",
+   "effect": "you can find the standard error from one sample"
+  }
+ ],
+ "ideas": [
+  "$SE = \\frac{s}{\\sqrt{n}}$ for a mean, and $\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}$ for a proportion.",
+  "To halve the standard error, take 4 times the data.",
+  "Standard deviation bars show the individuals. Standard error bars show how well the mean is known.",
+  "Read the caption and the sample size before you compare error bars."
+ ],
+ "misconception": {
+  "wrong": "Short error bars mean that the individuals are very alike.",
+  "right": "Short standard error bars can come from a huge sample of very different individuals. Ask what the bars show."
+ },
+ "check": [
+  "bst-standard-error-bars-1",
+  "bst-standard-error-bars-2",
+  "bst-standard-error-bars-4",
+  "bst-standard-error-bars-5",
+  "bst-standard-error-bars-6",
+  "bst-standard-error-bars-9",
+  "bst-standard-error-bars-13",
+  "bst-standard-error-bars-14"
+ ],
+ "summary": "The standard error is the standard deviation of a sampling distribution: the typical miss of an estimate. For a mean it is the standard deviation divided by the square root of the sample size. For a proportion it is the square root of p(1 − p)/n. It shrinks slowly as the sample grows. Error bars can show the standard deviation, the standard error or an interval, so the caption has to name them."
+}

@@ -1,0 +1,66 @@
+<p>Sixteen tree frogs each make one jump. Their mean is 41 cm and their standard deviation is 6 cm (invented data). The next frog may well jump 47 cm, or 35. But how far might the <i>mean</i> be from the true mean of all the frogs in the forest? Surely less than 6 cm. The question is how much less.</p>
+
+<h2>The spread of a mean</h2>
+<p>The last topic gave the mean its own distribution, the sampling distribution. The standard deviation of that distribution is called the <b>standard error</b>. For the mean of a random sample:</p>
+<p>$$SE = \frac{\sigma}{\sqrt{n}} \qquad \text{estimated by} \qquad \frac{s}{\sqrt{n}}$$</p>
+<p>You rarely know σ, so you put the sample standard deviation <i>s</i> in its place. Other names are standard error of the mean and SEM. Some classes keep "standard error" for the version with <i>s</i> and call the version with σ "the standard deviation of the sample mean". The arithmetic is the same.</p>
+<div class="worked">
+<p><b>Worked problem: the frogs.</b> Find the standard error of the mean jump, and say what it means.</p>
+<p><b>1. Pieces.</b> $s = 6$ cm and $n = 16$.</p>
+<p><b>2. Divide by the root.</b> $\frac{6}{\sqrt{16}} = \frac{6}{4} = 1.5$ cm.</p>
+<p><b>3. Read it.</b> Means of 16 frogs typically land about 1.5 cm from the true mean. A single frog typically lands about 6 cm from it.</p>
+</div>
+<p>Why the square root? For independent values, variances add. The sum of <i>n</i> values has a variance of $n\sigma^2$. The mean is the sum divided by <i>n</i>, so its variance is $\frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$. Its square root is $\frac{\sigma}{\sqrt{n}}$.</p>
+<figure id="fig-n" data-fig="standard-error-by-n"><figcaption>The first few individuals help a lot. After that, precision gets expensive.</figcaption></figure>
+<p>So to cut the standard error in half, you need 4 times the data. To cut it to a tenth, you need 100 times the data.</p>
+
+<h2>Standard deviation or standard error?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Standard deviation</th><th>Standard error</th></tr></thead>
+<tbody>
+<tr><th>Describes</th><td>how much individuals differ</td><td>how far the mean may be off</td></tr>
+<tr><th>Belongs to</th><td>the data</td><td>an estimate</td></tr>
+<tr><th>With more data</th><td>settles near σ</td><td>shrinks toward 0</td></tr>
+<tr><th>Use it to say</th><td>"frogs vary this much"</td><td>"we know the mean this well"</td></tr>
+</tbody>
+</table>
+<p>You can go from one to the other if you know <i>n</i>.</p>
+<div class="worked">
+<p><b>Worked problem: a paper gives the wrong one for you.</b> A paper reports that 49 newborn foals weighed "48 ± 1.2 kg (mean ± SE)". You want to know how much foals differ.</p>
+<p><b>1. Rearrange.</b> $SE = \frac{s}{\sqrt{n}}$ gives $s = SE \times \sqrt{n}$.</p>
+<p><b>2. Numbers.</b> $1.2 \times \sqrt{49} = 1.2 \times 7 = 8.4$ kg.</p>
+<p><b>3. Read it.</b> A foal of 40 or 56 kg would be ordinary. Had you read 1.2 kg as the spread of the foals, you would have called both of them extreme.</p>
+</div>
+
+<h2>The standard error of a proportion</h2>
+<p>Each individual either has the trait or does not. The spread then follows from <i>p</i> itself, so you need no separate standard deviation. The <b>standard error of a proportion</b> is</p>
+<p>$$SE = \sqrt{\frac{p(1 - p)}{n}}$$</p>
+<p>Since you do not know <i>p</i>, use $\hat{p}$. If 36 of 144 oysters hold a parasite, $\hat{p} = 0.25$ and $SE = \sqrt{\frac{0.25 \times 0.75}{144}} = 0.036$. For the same <i>n</i>, the standard error is largest at a proportion of 0.5.</p>
+
+<h2>Error bars</h2>
+<p>An <b>error bar</b> is a line through a mean on a graph. Three kinds are common, and they look alike.</p>
+<figure id="fig-bars" data-fig="standard-error-three-bars"><figcaption>With 16 frogs, the standard deviation is 4 times the standard error. With 100 frogs it would be 10 times.</figcaption></figure>
+<ul>
+<li><b>Standard deviation.</b> It shows the scatter of the individuals.</li>
+<li><b>Standard error.</b> It shows the precision of the mean. These are the shortest bars, and one reason why some authors like them.</li>
+<li><b>About twice the standard error.</b> It shows a 95% interval, which comes in the topic after next.</li>
+</ul>
+<p>A bar without a label tells you nothing. When you draw one, name it in the caption and give <i>n</i>. When you read one, look for both. With small samples, plot the data points too.</p>
+<p>And do not judge a difference between two groups by whether the bars touch. That needs the standard error of the <i>difference</i>, and later chapters give it.</p>
+
+<h2>When the sample is most of the population</h2>
+<p>The formula takes the population to be much larger than the sample. If you measure 60 of the 80 cranes in a reserve, little is left to be unsure about. Multiply the standard error by the <b>finite population correction</b>:</p>
+<p>$$\sqrt{\frac{N - n}{N - 1}}$$</p>
+<p>For the cranes it is $\sqrt{\frac{20}{79}} = 0.50$, so the standard error is half as large. A common rule says to skip the correction when the sample is less than 5% or 10% of the population. Then the factor is so close to 1 that nobody would notice.</p>
+<p>That has a surprising side. The size of a <i>large</i> population hardly matters. A random sample of 1,000 is as precise for a city of a million as for a country of 300 million.</p>
+
+<h2>What the standard error leaves out</h2>
+<p>It measures the luck of random sampling. It does not see bias, a scale that reads too high, or measurements that are not independent. Ten jumps from each of 16 frogs are not 160 frogs. If you use $n = 160$, the standard error comes out far too small.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by <i>n</i>.</b> Divide by its square root.</li>
+<li><b>Dividing twice.</b> If the paper already gives the standard error, do not divide again.</li>
+<li><b>Reading ± without checking what follows it.</b> Look in the caption or the methods.</li>
+<li><b>Calling the standard error the error of the study.</b> It covers one kind of error only.</li>
+</ul>
