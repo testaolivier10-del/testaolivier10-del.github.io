@@ -52,7 +52,7 @@
       "375"
      ],
      [
-      "Standard deviation of U",
+      "Standard deviation of U, not corrected for ties",
       "59.2"
      ],
      [
@@ -92,7 +92,7 @@
      ],
      [
       "4",
-      "Noise at 12 nests in a city and 14 in a forest; strong right skew, no zeros"
+      "Noise at 12 nests in a city and 14 in a forest; strong right skew, but the logs look normal"
      ]
     ]
    }
@@ -395,7 +395,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "For which study is the Mann-Whitney U test the clearest choice?",
+   "q": "A team uses a t-test wherever the data, or their logs, look normal. For which study is the Mann-Whitney U test then the right choice?",
    "stimulus": "mann-whitney-s3",
    "options": [
     "Study 1",
@@ -410,7 +410,7 @@
      "A two-sample t-test fits, and it gives a difference in grams.",
      "Right: two independent groups, few values and outliers.",
      "These data are paired.",
-     "The test would work, but logs and a t-test are just as good and give a ratio."
+     "The test would work, but this team would run a two-sample t-test on the logs, which also gives a ratio."
     ]
    }
   },

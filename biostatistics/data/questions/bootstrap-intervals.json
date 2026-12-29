@@ -3,7 +3,7 @@
   "bootstrap-intervals-s1": {
    "kind": "quantitative",
    "title": "Five fevers",
-   "text": "Five children had a fever for 2, 3, 5, 8 and 12 days. A student wants bootstrap samples of these data by drawing slips of paper from a hat.",
+   "text": "Five children had a fever for 1, 4, 6, 7 and 10 days. A student wants bootstrap samples of these data by drawing slips of paper from a hat.",
    "invented": true,
    "table": {
     "caption": "Four lists (invented data for practice)",
@@ -14,19 +14,19 @@
     "rows": [
      [
       "W",
-      "3, 3, 8, 12, 3"
+      "4, 4, 7, 10, 4"
      ],
      [
       "X",
-      "2, 3, 5, 8"
+      "1, 4, 6, 7"
      ],
      [
       "Y",
-      "2, 4, 5, 8, 12"
+      "1, 5, 6, 7, 10"
      ],
      [
       "Z",
-      "12, 8, 5, 3, 2"
+      "10, 7, 6, 4, 1"
      ]
     ]
    }
@@ -135,9 +135,9 @@
    "why": {
     "correct": "Same size, real values only, repeats allowed.",
     "options": [
-     "Right: 3 was drawn three times. That is allowed, since each slip goes back into the hat.",
+     "Right: 4 was drawn three times. That is allowed, since each slip goes back into the hat.",
      "It has four values. A bootstrap sample has as many as the real one, five.",
-     "4 is not one of the real values.",
+     "5 is not one of the real values.",
      "Right: each slip was drawn once. That is rare, but it can happen."
     ]
    }
@@ -153,19 +153,13 @@
    "q": "What is the median of list W?",
    "stimulus": "bootstrap-intervals-s1",
    "why": {
-    "correct": "Sorted: 3, 3, 3, 8, 12. The middle value is 3."
+    "correct": "Sorted: 4, 4, 4, 7, 10. The middle value is 4."
    },
    "numeric": {
     "from": {
      "fn": "median",
      "args": [
-      [
-       3,
-       3,
-       8,
-       12,
-       3
-      ]
+      [4, 4, 7, 10, 4]
      ]
     },
     "prob": false,
@@ -176,8 +170,8 @@
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 8,
-      "why": "Sort the values first. 8 stands in the middle of the unsorted list."
+      "value": 7,
+      "why": "Sort the values first. 7 stands in the middle of the unsorted list."
      }
     ]
    }
@@ -190,7 +184,7 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the chance that the child with 12 days is missing from a bootstrap sample of five draws?",
+   "q": "What is the chance that the child with 10 days is missing from a bootstrap sample of five draws?",
    "stimulus": "bootstrap-intervals-s1",
    "why": {
     "correct": "Each draw misses that slip with a chance of $\\frac{4}{5}$. Five times in a row: $0.8^5 = 0.33$."
@@ -250,8 +244,8 @@
     "correct": "Putting the slip back is what makes the samples differ.",
     "options": [
      "They would not vary at all in their values.",
-     "Right: just the order would change, so each median would be 5.",
-     "The median would be 5 each time.",
+     "Right: just the order would change, so each median would be 6.",
+     "The median would be 6 each time.",
      "Drawing from the hat gives just real values."
     ]
    }

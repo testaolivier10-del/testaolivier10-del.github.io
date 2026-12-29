@@ -40,15 +40,15 @@
     [
      "Difference (min)",
      "6",
-     "−1",
+     "−2",
      "4",
      "11",
-     "−3",
-     "2",
+     "−5",
+     "3",
      "8",
-     "5",
+     "7",
      "29",
-     "7"
+     "9"
     ]
    ]
   }
@@ -66,19 +66,19 @@
      ]
     },
     {
-     "point": "The negative differences, −1 and −3, have ranks 1 and 3, with a sum of 4.",
+     "point": "The negative differences, −2 and −5, have ranks 1 and 4, with a sum of 5.",
      "accept": [
-      "4"
+      "5"
      ]
     },
     {
-     "point": "The positive ranks add up to 51.",
+     "point": "The positive ranks add up to 50.",
      "accept": [
-      "55 − 4"
+      "55 − 5"
      ]
     }
    ],
-   "sample": "One difference, 29 minutes, is far from the others, and there are just 10 pairs. Ranks limit the pull of that value. Sorted by size, the differences are 1, 2, 3, 4, 5, 6, 7, 8, 11 and 29. The negative ones, −1 and −3, have ranks 1 and 3, which add up to 4. All ranks add up to 55, so the positive ones add up to 51.",
+   "sample": "One difference, 29 minutes, is far from the others, and there are just 10 pairs. Ranks limit the pull of that value. Sorted by size, the differences are 2, 3, 4, 5, 6, 7, 8, 9, 11 and 29. The negative ones, −2 and −5, have ranks 1 and 4, which add up to 5. All ranks add up to 55, so the positive ones add up to 50.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -87,15 +87,15 @@
       "args": [
        [
         6,
-        -1,
+        -2,
         4,
         11,
-        -3,
-        2,
+        -5,
+        3,
         8,
-        5,
+        7,
         29,
-        7
+        9
        ]
       ],
       "pick": "minus"
@@ -105,7 +105,7 @@
      "mistakes": [
       {
        "value": 2,
-       "why": "There are 2 negative differences. Add up their ranks, 1 and 3."
+       "why": "There are 2 negative differences. Add up their ranks, 1 and 4."
       }
      ]
     }
@@ -117,7 +117,7 @@
    "prompt": "For 10 pairs, a two-sided signed-rank test at α = 0.05 rejects if the smaller sum is 8 or less. State the conclusion in context.",
    "rubric": [
     {
-     "point": "Reject the null hypothesis, since 4 is not above 8.",
+     "point": "Reject the null hypothesis, since 5 is not above 8.",
      "accept": [
       "reject"
      ]
@@ -129,7 +129,7 @@
      ]
     }
    ],
-   "sample": "The smaller sum, 4, is not above 8, so reject the null hypothesis. People tend to fall asleep faster on nights with earplugs. The order of the nights was random, so the earplugs are a fair explanation."
+   "sample": "The smaller sum, 5, is not above 8, so reject the null hypothesis. People tend to fall asleep faster on nights with earplugs. The order of the nights was random, so the earplugs are a fair explanation."
   },
   {
    "label": "c",
@@ -137,7 +137,7 @@
    "prompt": "Describe how to run a permutation test on the <i>mean</i> difference with these data. How many equally likely patterns are there?",
    "rubric": [
     {
-     "point": "Flip the sign of each difference or not, by coin toss, find the mean each time, and count how often it is at least as far from 0 as the real mean, 6.8 minutes.",
+     "point": "Flip the sign of each difference or not, by coin toss, find the mean each time, and count how often it is at least as far from 0 as the real mean, 7.0 minutes.",
      "accept": [
       "sign flipping, compare with the real mean"
      ]
@@ -149,15 +149,15 @@
      ]
     }
    ],
-   "sample": "If earplugs did nothing, each difference could just as well have had the other sign. So keep the ten sizes, give each one a plus or a minus by coin toss, and find the mean. Do this for all patterns. The p-value is the share of patterns with a mean at least as far from 0 as the real one, 6.8 minutes, in either direction. There are $2^{10} = 1024$ patterns."
+   "sample": "If earplugs did nothing, each difference could just as well have had the other sign. So keep the ten sizes, give each one a plus or a minus by coin toss, and find the mean. Do this for all patterns. The p-value is the share of patterns with a mean at least as far from 0 as the real one, 7.0 minutes, in either direction. There are $2^{10} = 1024$ patterns."
   },
   {
    "label": "d",
    "points": 2,
-   "prompt": "A computer draws 10,000 bootstrap samples of the ten differences. The 2.5th and 97.5th percentiles of their medians are 1.5 and 9.0 minutes. Interpret this interval. Then name one problem that more bootstrap samples would <i>not</i> solve.",
+   "prompt": "A computer draws 10,000 bootstrap samples of the ten differences. The 2.5th and 97.5th percentiles of their medians are 1.0 and 9.5 minutes. Interpret this interval. Then name one problem that more bootstrap samples would <i>not</i> solve.",
    "rubric": [
     {
-     "point": "With 95% confidence, the median time gained with earplugs in the population is between 1.5 and 9 minutes.",
+     "point": "With 95% confidence, the median time gained with earplugs in the population is between 1.0 and 9.5 minutes.",
      "accept": [
       "interval for the population median difference, in context"
      ]
@@ -171,7 +171,7 @@
      ]
     }
    ],
-   "sample": "We are 95% confident that the median gain with earplugs lies between 1.5 and 9.0 minutes in the population that these people stand for. More bootstrap samples would make the ends of the interval steadier, but there would still be just ten people. They would also not help if these ten are not typical sleepers."
+   "sample": "We are 95% confident that the median gain with earplugs lies between 1.0 and 9.5 minutes in the population that these people stand for. More bootstrap samples would make the ends of the interval steadier, but there would still be just ten people. They would also not help if these ten are not typical sleepers."
   }
  ]
 }
