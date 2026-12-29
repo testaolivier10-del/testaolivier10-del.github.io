@@ -1,0 +1,196 @@
+{
+ "id": "frq-apple-grafts",
+ "type": "problem",
+ "points": 10,
+ "title": "Grafting apple trees",
+ "units": [
+  "distributions"
+ ],
+ "topics": [
+  "binomial-probabilities",
+  "geometric-hypergeometric",
+  "random-variable-mean-variance"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "A nursery and its grafts",
+  "text": "A nursery joins a shoot of one apple variety to the roots of another. This is called a graft. Each graft takes with probability 0.85, independently of the others. A small customer orders 12 trees, and the nursery makes exactly 12 grafts. A large customer orders 200.",
+  "table": {
+   "caption": "The orders (invented data for practice)",
+   "cols": [
+    "Order",
+    "Grafts made",
+    "Chance that a graft takes"
+   ],
+   "rows": [
+    [
+     "Small",
+     "12",
+     "0.85"
+    ],
+    [
+     "Large",
+     "200",
+     "0.85"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why the number of grafts that take in the small order has a binomial distribution. Then find the probability that all 12 take.",
+   "rubric": [
+    {
+     "point": "Fixed number of trials (12), two outcomes, the same chance 0.85, independent trials.",
+     "accept": [
+      "at least three of the four conditions, in the words of the problem"
+     ]
+    },
+    {
+     "point": "$0.85^{12}$ = 0.142.",
+     "accept": [
+      "0.14"
+     ]
+    }
+   ],
+   "sample": "There are 12 grafts, a number fixed in advance. Each one takes or fails, each has the same chance of 0.85, and they do not affect each other. The chance that all take is $0.85^{12}$ = 0.142."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the probability that at least 11 of the 12 grafts take.",
+   "rubric": [
+    {
+     "point": "Exactly 11: 12 × $0.85^{11}$ × 0.15.",
+     "accept": [
+      "C(12, 11) × 0.85^11 × 0.15"
+     ]
+    },
+    {
+     "point": "This is 0.301.",
+     "accept": [
+      "0.30"
+     ]
+    },
+    {
+     "point": "Add the chance of 12: 0.301 + 0.142 = 0.443.",
+     "accept": [
+      "0.44"
+     ]
+    }
+   ],
+   "sample": "Exactly 11 means one failure, which can be any of the 12: 12 × $0.85^{11}$ × 0.15 = 0.301. Adding the chance of all 12 gives 0.301 + 0.142 = 0.443.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "binomialRange",
+      "args": [
+       12,
+       11,
+       12,
+       0.85
+      ]
+     },
+     "prob": false,
+     "tol": 0.003,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "binomial",
+        "args": [
+         12,
+         11,
+         0.85
+        ]
+       },
+       "why": "That is exactly 11. \"At least 11\" includes 12."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             0.85,
+             11
+            ]
+           },
+           0.15
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           0.85,
+           12
+          ]
+         }
+        ]
+       },
+       "why": "The one failure can be any of 12 grafts. Multiply by 12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "For the large order, find the mean and the standard deviation of the number of grafts that take. In the end 152 take. Is that surprising if the chance is really 0.85? Explain.",
+   "rubric": [
+    {
+     "point": "Mean 200 × 0.85 = 170.",
+     "accept": [
+      "170 trees"
+     ]
+    },
+    {
+     "point": "Standard deviation √(200 × 0.85 × 0.15) = 5.05.",
+     "accept": [
+      "5.0 to 5.1"
+     ]
+    },
+    {
+     "point": "152 is about 3.6 standard deviations below the mean, so it would be very surprising. The chance was probably lower this time.",
+     "accept": [
+      "more than 3 standard deviations away"
+     ]
+    }
+   ],
+   "sample": "The mean is 200 × 0.85 = 170 and the standard deviation is √25.5 = 5.05. The result, 152, is 18 below the mean, or 3.6 standard deviations. That would be very rare if the chance were 0.85 for each graft. Something seems to have lowered it, such as dry shoots or a new worker."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A worker makes one graft after another. What is the probability that the fifth graft is the first to fail? How many grafts does the worker make, on average, up to and including the first failure?",
+   "rubric": [
+    {
+     "point": "$0.85^4$ × 0.15 = 0.078.",
+     "accept": [
+      "four that take, then a failure"
+     ]
+    },
+    {
+     "point": "1/0.15 = 6.7 grafts.",
+     "accept": [
+      "about 7"
+     ]
+    }
+   ],
+   "sample": "Now \"success\" in the geometric sense is a failed graft, with p = 0.15. Four grafts take and the fifth fails: $0.85^4$ × 0.15 = 0.078. The average wait is 1/0.15 = 6.7 grafts."
+  }
+ ]
+}

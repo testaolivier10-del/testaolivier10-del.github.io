@@ -1,0 +1,206 @@
+{
+ "id": "frq-mites-on-honeybees",
+ "type": "problem",
+ "points": 10,
+ "title": "Mites and mass in a bee hive",
+ "units": [
+  "distributions"
+ ],
+ "topics": [
+  "poisson-counts",
+  "z-scores-normal-areas",
+  "normal-curve"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "Two hundred honeybees",
+  "text": "A beekeeper takes 200 worker bees from a hive and counts the mites on each bee. The mean is 0.80 mites per bee and the variance is 1.75. The mass of a worker bee in this hive is close to a normal distribution with a mean of 102 mg and a standard deviation of 8 mg.",
+  "table": {
+   "caption": "Mites per bee (invented data for practice)",
+   "cols": [
+    "Mites",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "rows": [
+    [
+     "Bees",
+     "125",
+     "36",
+     "14",
+     "10",
+     "9",
+     "6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Suppose that mites landed on bees at random. Use a Poisson distribution with a mean of 0.80 to find the probability that a bee has no mites and the probability that it has at least 2.",
+   "rubric": [
+    {
+     "point": "P(0) = $e^{-0.8}$ = 0.449.",
+     "accept": [
+      "0.45"
+     ]
+    },
+    {
+     "point": "P(1) = 0.80 × 0.449 = 0.359.",
+     "accept": [
+      "0.36"
+     ]
+    },
+    {
+     "point": "P(at least 2) = 1 − 0.449 − 0.359 = 0.191.",
+     "accept": [
+      "0.19"
+     ]
+    }
+   ],
+   "sample": "P(0) = $e^{-0.8}$ = 0.449 and P(1) = 0.80 × 0.449 = 0.359. So P(at least 2) = 1 − 0.449 − 0.359 = 0.191.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "poisson",
+          "args": [
+           0,
+           0.8
+          ]
+         },
+         {
+          "fn": "poisson",
+          "args": [
+           1,
+           0.8
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "poisson",
+        "args": [
+         2,
+         0.8
+        ]
+       },
+       "why": "That is exactly 2. \"At least 2\" includes 3, 4 and more."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "poisson",
+          "args": [
+           0,
+           0.8
+          ]
+         }
+        ]
+       },
+       "why": "That is at least 1. Subtract the chance of exactly 1 as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Compare the real counts with this model. Use the number of bees with no mites and the variance. What pattern do you see, and what could cause it?",
+   "rubric": [
+    {
+     "point": "The model expects 200 × 0.449 = 90 bees without mites, but 125 had none.",
+     "accept": [
+      "far more empty bees than expected"
+     ]
+    },
+    {
+     "point": "The variance is about twice the mean (1.75/0.80 = 2.2), so the mites are clumped.",
+     "accept": [
+      "overdispersed",
+      "variance above the mean"
+     ]
+    },
+    {
+     "point": "A sensible cause, such as: mites pass between bees that sit close together, or some bees are easier to climb onto.",
+     "accept": [
+      "bees of some ages carry more",
+      "mites breed in certain cells"
+     ]
+    }
+   ],
+   "sample": "At random, about 90 of the 200 bees would have no mites. In fact 125 had none, and 25 bees had 3 or more. The variance is 1.75/0.80 = 2.2 times the mean. The mites are clumped. Perhaps they pass between bees that work close together, so some groups of bees carry many."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What proportion of worker bees weighs less than 90 mg?",
+   "rubric": [
+    {
+     "point": "z = (90 − 102)/8 = −1.5.",
+     "accept": [
+      "−1.50"
+     ]
+    },
+    {
+     "point": "The area to the left is 0.067.",
+     "accept": [
+      "0.0668",
+      "about 7%"
+     ]
+    }
+   ],
+   "sample": "The z-score is (90 − 102)/8 = −1.5. The area to the left of −1.5 is 0.067, so about 7% of worker bees weigh less than 90 mg."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Above which mass are the heaviest 5% of the bees? Could you use the same method to find how many mites the most infested 5% carry? Explain.",
+   "rubric": [
+    {
+     "point": "102 + 1.645 × 8 = 115 mg.",
+     "accept": [
+      "115.2 mg"
+     ]
+    },
+    {
+     "point": "No: mite counts are small, skewed whole numbers, so a normal curve does not describe them.",
+     "accept": [
+      "the distribution is not normal",
+      "many bees have 0"
+     ]
+    }
+   ],
+   "sample": "With 95% below, z = 1.645, and the mass is 102 + 1.645 × 8 = 115 mg. The method does not work for the mites. Their counts pile up at 0 and have a long tail to the right, so they are far from normal. For them, count through the table."
+  }
+ ]
+}
