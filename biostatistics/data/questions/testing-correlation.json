@@ -1,0 +1,811 @@
+{
+ "stimuli": {
+  "testing-correlation-s1": {
+   "kind": "quantitative",
+   "title": "Moss on fallen logs",
+   "text": "An ecologist picks 27 fallen logs at random in a forest. For each log she measures the thickness of the moss and the moisture of the wood. The plot shows an even cloud without outliers.",
+   "invented": true,
+   "table": {
+    "caption": "Moss thickness and wood moisture (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Logs",
+      "27"
+     ],
+     [
+      "<i>r</i>",
+      "0.42"
+     ],
+     [
+      "Critical <i>t</i> for 25 df, α = 0.05, two-sided",
+      "2.060"
+     ]
+    ]
+   }
+  },
+  "testing-correlation-s2": {
+   "kind": "quantitative",
+   "title": "Four measurements on 40 goats",
+   "text": "A veterinarian records four variables on 40 unrelated goats and prints every pair.",
+   "invented": true,
+   "table": {
+    "caption": "Correlation matrix, <i>r</i> with its two-sided p-value (invented data for practice)",
+    "cols": [
+     "",
+     "Age",
+     "Hoof length",
+     "Iron in blood"
+    ],
+    "rows": [
+     [
+      "Hoof length",
+      "0.52 (p = 0.0006)",
+      "",
+      ""
+     ],
+     [
+      "Iron in blood",
+      "−0.35 (p = 0.027)",
+      "−0.04 (p = 0.81)",
+      ""
+     ],
+     [
+      "Body mass",
+      "0.28 (p = 0.080)",
+      "0.33 (p = 0.038)",
+      "0.10 (p = 0.54)"
+     ]
+    ]
+   }
+  },
+  "testing-correlation-s3": {
+   "kind": "quantitative",
+   "title": "Hand strength, one week apart",
+   "text": "A physical therapist measures the hand strength of 52 volunteers twice, one week apart. The correlation between the two days is <i>r</i> = 0.70.",
+   "invented": true,
+   "table": {
+    "caption": "An interval for the population correlation (invented data for practice)",
+    "cols": [
+     "Step",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Fisher <i>z</i> of 0.70",
+      "0.867"
+     ],
+     [
+      "Standard error, $\\frac{1}{\\sqrt{n - 3}}$",
+      "0.143"
+     ],
+     [
+      "95% limits on the <i>z</i> scale",
+      "0.587 and 1.147"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-testing-correlation-1",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the test statistic <i>t</i>, then give its value.",
+   "stimulus": "testing-correlation-s1",
+   "why": {
+    "correct": "$t = 0.42 \\sqrt{\\frac{25}{1 - 0.1764}} = 0.42 \\times 5.51 = 2.31$."
+   },
+   "setup": {
+    "answer": "0.42 * sqrt((27 - 2) / (1 - 0.42^2))",
+    "mistakes": [
+     {
+      "expr": "0.42 * sqrt((27 - 2) / (1 - 0.42))",
+      "why": "Square <i>r</i> before you subtract it from 1."
+     },
+     {
+      "expr": "0.42 * sqrt(27 / (1 - 0.42^2))",
+      "why": "Use <i>n</i> − 2, not <i>n</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "rTest",
+      "args": [
+       0.42,
+       27
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-testing-correlation-2",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right conclusion at α = 0.05?",
+   "stimulus": "testing-correlation-s1",
+   "options": [
+    "Fail to reject: 0.42 is below the critical value 2.060",
+    "Reject: the data are evidence of a correlation in this forest",
+    "Reject: the data show that wet wood makes the moss grow thicker",
+    "Reject: the correlation in the forest is 0.42"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "State the conclusion about the population of logs, in words, without a cause.",
+    "options": [
+     "Compare <i>t</i>, not <i>r</i>, with the critical value of <i>t</i>.",
+     "Right: 2.31 is beyond 2.060, so p is below 0.05 (it is 0.029).",
+     "The logs were observed as they lay. The test cannot tell cause from association.",
+     "0.42 is the estimate. The test only says that 0 fits badly."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-3",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the same <i>r</i> had come from 12 logs. What would <i>t</i> be?",
+   "stimulus": "testing-correlation-s1",
+   "why": {
+    "correct": "$t = 0.42 \\sqrt{\\frac{10}{0.8236}} = 1.46$. The critical value for 10 degrees of freedom is 2.228, so the same <i>r</i> would not be significant."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rTest",
+     "args": [
+      0.42,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "rTest",
+       "args": [
+        0.42,
+        27
+       ]
+      },
+      "why": "That is the value for 27 logs. With 12 logs, <i>n</i> − 2 = 10."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.42,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            12,
+            0.8236
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use <i>n</i> − 2 = 10 in the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-4",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which discovery would do the most harm to this test?",
+   "stimulus": "testing-correlation-s1",
+   "options": [
+    "The moss was measured in millimeters and moisture in percent",
+    "The two variables have different standard deviations",
+    "No one knows which variable is the explanatory one",
+    "The 27 logs came from 3 trees that each broke into 9 pieces"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Independence comes from the design. No formula can repair it.",
+    "options": [
+     "<i>r</i> has no units, so any mix is fine.",
+     "They nearly always do. The formula divides by both.",
+     "The test treats both variables alike.",
+     "Right: pieces of a tree are alike, so there are not 27 independent units."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-5",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the six correlations have p at or below 0.05?",
+   "stimulus": "testing-correlation-s2",
+   "why": {
+    "correct": "Three: age with hoof length, age with iron, and hoof length with body mass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The negative correlation counts too. Its p-value is 0.027."
+     },
+     {
+      "value": 1,
+      "why": "Compare each p-value with 0.05, not each <i>r</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-6",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The veterinarian had no hypothesis in advance and tested all six pairs. What is the Bonferroni cutoff for each p-value, with a family of tests at 0.05?",
+   "stimulus": "testing-correlation-s2",
+   "why": {
+    "correct": "$\\frac{0.05}{6} = 0.0083$. Now just age with hoof length passes (p = 0.0006)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bonferroni",
+     "args": [
+      0.05,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.05,
+        4
+       ]
+      },
+      "why": "There are 4 variables but 6 pairs, so 6 tests."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05,
+        6
+       ]
+      },
+      "why": "Divide by the number of tests. Do not multiply α."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-7",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can be said about hoof length and iron?",
+   "stimulus": "testing-correlation-s2",
+   "options": [
+    "The correlation in the whole goat population is equal to 0",
+    "Longer hooves lower the iron, since the sign is negative",
+    "These data show no clear linear pattern",
+    "The chance that they are unrelated is 81%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "p = 0.81 means that an <i>r</i> at least this far from 0 would be common if ρ were 0.",
+    "options": [
+     "A large p-value does not prove a value of 0.",
+     "−0.04 is well within chance of 0, and no cause was tested.",
+     "Right: <i>r</i> is close to 0 and p is large.",
+     "That turns the p-value around. It assumes no correlation from the start."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-8",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Turn the lower limit back into a correlation: $r = \\frac{e^{2z} - 1}{e^{2z} + 1}$ with <i>z</i> = 0.587.",
+   "stimulus": "testing-correlation-s3",
+   "why": {
+    "correct": "$e^{1.174} = 3.235$, so $r = \\frac{2.235}{4.235} = 0.53$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.587
+           ]
+          }
+         ]
+        },
+        1
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.587
+           ]
+          }
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.587,
+      "why": "That is still on the <i>z</i> scale. Turn it back into a correlation."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "exp",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              0.2935
+             ]
+            }
+           ]
+          },
+          1
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "exp",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              0.2935
+             ]
+            }
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      },
+      "why": "The exponent is 2<i>z</i>, not <i>z</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-9",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The upper limit turns into 0.82. What does the interval from 0.53 to 0.82 say?",
+   "stimulus": "testing-correlation-s3",
+   "options": [
+    "Any population correlation in this range fits the data well",
+    "For 95% of the volunteers the correlation is in this range",
+    "Hand strength grew between 53% and 82% in a week",
+    "A second study has a 95% chance to give exactly 0.70"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The interval is about ρ, the correlation in the population.",
+    "options": [
+     "Right: the range holds the plausible values of ρ.",
+     "One correlation belongs to the whole group, not to each person.",
+     "A correlation is not a growth rate.",
+     "No study has to repeat the same value."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-10",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The interval runs from 0.17 below the estimate to 0.12 above it. Why is it not symmetric?",
+   "stimulus": "testing-correlation-s3",
+   "options": [
+    "The therapist rounded the two limits in different ways",
+    "The second day was measured with a different device",
+    "<i>r</i> cannot go above 1, so there is less room on that side",
+    "A sample of 52 volunteers is too small for a symmetric interval around <i>r</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On the <i>z</i> scale the interval is symmetric. Turning it back bends it.",
+    "options": [
+     "Rounding cannot make a gap of this size.",
+     "Nothing in the text says so, and the interval would not show it.",
+     "Right: near 1 the sampling distribution of <i>r</i> has a long tail toward 0.",
+     "With 52 pairs and an <i>r</i> of 0, the interval would be symmetric."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-11",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which null hypothesis does the usual test for a correlation check?",
+   "options": [
+    "The sample correlation <i>r</i> is 0",
+    "The population correlation ρ is 0",
+    "The two variables have equal means",
+    "The population correlation ρ is 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In symbols: ρ = 0.",
+    "options": [
+     "<i>r</i> is known. The hypothesis is about the population.",
+     "Right: no linear relationship in the population.",
+     "That is the null hypothesis of a paired t-test.",
+     "A perfect line is almost never a sensible claim to test."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-12",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With <i>n</i> = 10,000 patients, <i>r</i> = 0.05 between height and cholesterol. What is <i>t</i>?",
+   "why": {
+    "correct": "$t = 0.05 \\sqrt{\\frac{9998}{0.9975}} = 5.0$, so p is far below 0.001. The correlation is almost surely not 0, and it is almost surely tiny. Significant does not mean strong."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rTest",
+     "args": [
+      0.05,
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05,
+        10000
+       ]
+      },
+      "why": "Take the square root of $\\frac{n - 2}{1 - r^2}$ before you multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-13",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "For 18 pairs, the critical <i>t</i> with 16 degrees of freedom is 2.120. The smallest significant correlation is $r = \\frac{t}{\\sqrt{df + t^2}}$. Write the setup, then give its value.",
+   "why": {
+    "correct": "$r = \\frac{2.120}{\\sqrt{16 + 4.494}} = 0.47$. With 18 pairs, any <i>r</i> closer to 0 than 0.47 is not significant at 0.05."
+   },
+   "setup": {
+    "answer": "2.120 / sqrt(16 + 2.120^2)",
+    "mistakes": [
+     {
+      "expr": "2.120 / sqrt(18 + 2.120^2)",
+      "why": "Use the degrees of freedom, <i>n</i> − 2 = 16."
+     },
+     {
+      "expr": "2.120 / (16 + 2.120^2)",
+      "why": "Take the square root of the bottom."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2.12,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           16,
+           {
+            "fn": "pow",
+            "args": [
+             2.12,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "bst-testing-correlation-14",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample of 28 pairs has <i>r</i> = 0.60. Its Fisher <i>z</i> is 0.693. What is the lower 95% limit on the <i>z</i> scale? (Use 1.96.)",
+   "why": {
+    "correct": "The standard error is $\\frac{1}{\\sqrt{28 - 3}} = 0.20$, so $0.693 - 1.96 \\times 0.20 = 0.301$. Turned back, that is <i>r</i> = 0.29."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.693,
+      {
+       "fn": "mul",
+       "args": [
+        1.96,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "sqrt",
+           "args": [
+            25
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.6,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "Start from the <i>z</i> value, 0.693, not from <i>r</i>."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.693,
+        0.2
+       ]
+      },
+      "why": "Multiply the standard error by 1.96 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-15",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts would make you doubt the p-value from a t-test for a correlation? Select all that apply.",
+   "options": [
+    "The points follow a clear curve",
+    "The value of <i>r</i> is negative",
+    "The sample has 35 independent pairs",
+    "One far outlier sits alone in a corner of the plot"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The test needs independent pairs, a linear form and no extreme outliers.",
+    "options": [
+     "Right: the test asks about a straight line.",
+     "A two-sided test handles both signs.",
+     "That is a good thing.",
+     "Right: a single point can create or hide a correlation."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-16",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team studies 9 frogs and finds <i>r</i> = 0.60 with p = 0.088. They write: “Body size and call pitch are not correlated.” What is the best reply?",
+   "options": [
+    "Correct, since p is above 0.05",
+    "Wrong, since 0.60 is a strong correlation in any study",
+    "Correct, if the test was two-sided",
+    "Too strong: 9 frogs leave room for anything from about −0.1 to 0.9"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Report the interval. It shows how little nine frogs can tell.",
+    "options": [
+     "A result above 0.05 is not proof of no correlation.",
+     "With 9 frogs, chance alone gives values like this fairly often.",
+     "The kind of test does not turn weak evidence into proof.",
+     "Right: the 95% interval is wide, so the study is just too small."
+    ]
+   }
+  },
+  {
+   "id": "bst-testing-correlation-17",
+   "unit": "correlation",
+   "topic": "testing-correlation",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 150 villages, the rainfall and the number of mosquito larvae have <i>r</i> = 0.31, p = 0.0001 and a 95% interval from 0.16 to 0.45. Complete the report.",
+   "why": {
+    "correct": "p speaks about the evidence, <i>r</i> about the strength, and the design about the cause."
+   },
+   "specific": {
+    "frame": "The evidence for a correlation is ___. The relationship itself is ___. The study ___ that rain causes more larvae.",
+    "slots": {
+     "a": {
+      "label": "Evidence",
+      "options": [
+       "strong",
+       "weak"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p = 0.0001 is strong evidence against ρ = 0."
+      }
+     },
+     "b": {
+      "label": "Relationship",
+      "options": [
+       "weak to moderate",
+       "very strong",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The whole interval lies below 0.5.",
+       "2": "The interval leaves out 0."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "does not show",
+       "shows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Villages differ in many ways, and no one assigned the rain."
+      }
+     }
+    },
+    "model": "The evidence for a correlation is strong. The relationship itself is weak to moderate. The study does not show that rain causes more larvae."
+   }
+  }
+ ]
+}

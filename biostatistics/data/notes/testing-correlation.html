@@ -1,0 +1,58 @@
+<p>Do wild boar near roads live with more stress? A team collects one hair sample from each of 22 boar and measures cortisol, a stress hormone that is stored in hair. The farther from a road, the lower the cortisol: <i>r</i> = −0.46 (invented data). But 22 animals are few. If distance had nothing to do with cortisol, could luck give an <i>r</i> like this?</p>
+
+<h2>Sample and population</h2>
+<p>From The correlation coefficient you can work out <i>r</i>. It is a statistic, so it changes from sample to sample. The parameter behind it is the <b>population correlation</b>, written with the Greek letter ρ (rho). The test asks whether ρ could be 0:</p>
+<p>$$H_0\!: \rho = 0 \qquad H_A\!: \rho \neq 0$$</p>
+<p>If the null hypothesis is true, <i>r</i> scatters around 0. With few pairs it scatters widely. The standard error of <i>r</i> under the null hypothesis is worked out from the data, and <i>t</i> counts how many standard errors <i>r</i> is from 0:</p>
+<p>$$t = \frac{r}{\sqrt{\frac{1 - r^2}{n - 2}}} = r\sqrt{\frac{n - 2}{1 - r^2}} \qquad df = n - 2$$</p>
+<p>This is the <b>t-test for a correlation</b>. Two degrees of freedom are lost because a line has two numbers to estimate.</p>
+
+<div class="worked">
+<p><b>Worked problem: boar and roads.</b> Test ρ = 0 at α = 0.05 with <i>r</i> = −0.46 and <i>n</i> = 22.</p>
+<p><b>1. Hypotheses.</b> ρ = 0 against ρ ≠ 0, for all boar in this region.</p>
+<p><b>2. Conditions.</b> One sample from each animal, and no two from one family group. The plot shows an even cloud without a curve or outliers.</p>
+<p><b>3. Statistic.</b> $t = -0.46\sqrt{\frac{20}{1 - 0.2116}} = -0.46 \times 5.037 = -2.32$.</p>
+<p><b>4. p-value.</b> With 20 degrees of freedom, the two-sided p is 0.031. (The critical value is 2.086.)</p>
+<p><b>5. Conclusion.</b> Reject the null hypothesis. There is evidence that hair cortisol falls with distance from roads in this population. It does not show that roads cause the stress. Farms, hunters and food also change with distance.</p>
+</div>
+
+<h2>The same <i>r</i>, more pairs</h2>
+<p>For each sample size there is a smallest <i>r</i> that is significant. Many books print it as a table.</p>
+<table class="compare">
+<thead><tr><th>Pairs, <i>n</i></th><th>5</th><th>10</th><th>20</th><th>30</th><th>50</th><th>100</th><th>500</th></tr></thead>
+<tbody><tr><th>Smallest significant <i>r</i> (two-sided, 0.05)</th><td>0.878</td><td>0.632</td><td>0.444</td><td>0.361</td><td>0.279</td><td>0.197</td><td>0.088</td></tr></tbody>
+</table>
+<figure id="fig-critical" data-fig="testing-correlation-critical"><figcaption>A correlation of 0.42 is not significant with 12 pairs and significant with 27.</figcaption></figure>
+<p>So "significant" tells you two different things in two different studies. With 5 pairs even <i>r</i> = 0.8 may be luck. With 500 pairs a hardly visible trend is significant. Always give <i>r</i> and <i>n</i> next to p.</p>
+
+<h2>How strong could it be? A confidence interval</h2>
+<p>The test says whether 0 fits. An interval says which values of ρ fit. There is one problem: when ρ is far from 0, <i>r</i> does not have a symmetric sampling distribution, because it cannot pass 1.</p>
+<figure id="fig-sampling" data-fig="testing-correlation-sampling"><figcaption>Near the end of the scale the values of <i>r</i> are squeezed on one side.</figcaption></figure>
+<p>The <b>Fisher z-transformation</b> stretches the scale so that the distribution becomes close to normal. It has its own standard error, which depends on <i>n</i> alone:</p>
+<p>$$z = \frac{1}{2}\ln\frac{1 + r}{1 - r} \qquad SE = \frac{1}{\sqrt{n - 3}}$$</p>
+<p>Make the interval for <i>z</i>, then turn both limits back with $r = \frac{e^{2z} - 1}{e^{2z} + 1}$. (This <i>z</i> is not a <i>z</i>-score of one value. The letter is just used twice.)</p>
+<div class="worked">
+<p><b>Worked problem: an interval for the boar.</b> Find a 95% interval for ρ.</p>
+<p><b>1. Transform.</b> $z = \frac{1}{2}\ln\frac{0.54}{1.46} = -0.497$.</p>
+<p><b>2. Standard error.</b> $\frac{1}{\sqrt{19}} = 0.229$.</p>
+<p><b>3. Limits for <i>z</i>.</b> $-0.497 \pm 1.96 \times 0.229$ gives −0.947 and −0.048.</p>
+<p><b>4. Turn back.</b> −0.947 becomes −0.74 and −0.048 becomes −0.05.</p>
+<p><b>5. Say it.</b> The population correlation is plausibly anywhere from −0.74, which is strong, to −0.05, which is next to nothing. The test rejected 0, but 22 boar say little about the strength.</p>
+</div>
+<p>If your class does not teach this transformation, you can still read such an interval in software output.</p>
+
+<h2>Conditions, and what to do without them</h2>
+<ul>
+<li><b>Independent pairs.</b> One pair from each unit, and units that are not tied to each other.</li>
+<li><b>A linear form.</b> Look at the plot.</li>
+<li><b>Both variables roughly normal, no extreme outliers.</b> With large samples this matters less. For skewed data or ranks, use the method in the next topic, or shuffle one column many times as in Permutation tests.</li>
+</ul>
+<p>Software often prints a <b>correlation matrix</b>, a table with every pair of many variables. Ten variables make 45 pairs. At α = 0.05 you expect about two false alarms among them if nothing is related. Correct for it, as in Multiple testing.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using <i>n</i> or <i>n</i> − 1 degrees of freedom.</b> For a correlation it is <i>n</i> − 2, with <i>n</i> the number of pairs.</li>
+<li><b>Comparing <i>r</i> with a critical <i>t</i>.</b> Each table has its own scale.</li>
+<li><b>Reading a small p as a strong correlation.</b> Look at <i>r</i>.</li>
+<li><b>Reading a large p as "no relationship".</b> The sample may be small, or the form may be a curve.</li>
+</ul>
