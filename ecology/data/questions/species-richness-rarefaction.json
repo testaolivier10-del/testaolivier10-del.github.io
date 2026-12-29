@@ -1,0 +1,789 @@
+{
+ "stimuli": {
+  "species-richness-rarefaction-s1": {
+   "kind": "quantitative",
+   "title": "Moths at two lamps",
+   "text": "A light trap on a heath catches 600 moths. A trap in an old orchard catches 150. The heath sample is then rarefied.",
+   "invented": true,
+   "table": {
+    "caption": "Two light traps (invented data for practice)",
+    "cols": [
+     "Site",
+     "Moths caught",
+     "Species caught",
+     "Species expected in 150 moths"
+    ],
+    "rows": [
+     [
+      "Heath",
+      "600",
+      "48",
+      "23.6"
+     ],
+     [
+      "Orchard",
+      "150",
+      "31",
+      "31"
+     ]
+    ]
+   }
+  },
+  "species-richness-rarefaction-s2": {
+   "kind": "quantitative",
+   "title": "Stream insects by hand",
+   "text": "A net from a stream holds 10 insects: 6 mayflies, 3 caddisflies and 1 stonefly, each of one species. You want to know how many species 3 insects, drawn at random, would show. There are $\\binom{10}{3} = 120$ ways to draw 3 of 10.",
+   "invented": true,
+   "table": {
+    "caption": "Ten insects from a stream (invented data for practice)",
+    "cols": [
+     "Species",
+     "Insects in the net",
+     "Ways to draw 3 insects without it"
+    ],
+    "rows": [
+     [
+      "Mayfly",
+      "6",
+      "4"
+     ],
+     [
+      "Caddisfly",
+      "3",
+      "35"
+     ],
+     [
+      "Stonefly",
+      "1",
+      "84"
+     ]
+    ]
+   }
+  },
+  "species-richness-rarefaction-s3": {
+   "kind": "quantitative",
+   "title": "Mites in two gardens",
+   "text": "Soil mites are sorted from two gardens. Both samples hold 22 species. An estimate of the true number is Chao1: $S_{Chao1} = S_{seen} + \\frac{f_1^2}{2 f_2}$. Here $f_1$ is the number of species seen once and $f_2$ the number seen twice.",
+   "invented": true,
+   "table": {
+    "caption": "Soil mites (invented data for practice)",
+    "cols": [
+     "Garden",
+     "Species seen",
+     "Seen once",
+     "Seen twice"
+    ],
+    "rows": [
+     [
+      "North",
+      "22",
+      "8",
+      "4"
+     ],
+     [
+      "South",
+      "22",
+      "2",
+      "4"
+     ]
+    ]
+   }
+  },
+  "species-richness-rarefaction-s4": {
+   "kind": "quantitative",
+   "title": "Two meadows, more and more plots",
+   "text": "Students lay plots of 1 m² in a hay meadow and a dune, and add up the species found so far.",
+   "invented": true,
+   "table": {
+    "caption": "Species found with growing effort (invented data for practice)",
+    "cols": [
+     "Plots so far",
+     "Hay meadow: species so far",
+     "Dune: species so far"
+    ],
+    "rows": [
+     [
+      "1",
+      "9",
+      "5"
+     ],
+     [
+      "4",
+      "18",
+      "12"
+     ],
+     [
+      "16",
+      "27",
+      "23"
+     ],
+     [
+      "32",
+      "29",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-species-richness-rarefaction-1",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does rarefaction tell you?",
+   "options": [
+    "How many species you would find if you searched the whole place",
+    "How many species a sample would show if it were smaller",
+    "How many species have become rare since the last survey",
+    "How evenly the individuals are shared among the species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rarefied samples can be compared fairly.",
+    "options": [
+     "That is an estimate upward. Rarefaction goes down, to a smaller sample.",
+     "Right: it brings samples of different size to the same number of individuals.",
+     "The name comes from thinning out a sample, not from rare species.",
+     "That is evenness, the subject of the next topic."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-2",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At equal sample size, how many more species does the orchard have than the heath?",
+   "stimulus": "species-richness-rarefaction-s1",
+   "why": {
+    "correct": "At 150 moths the orchard has 31 species and the heath is expected to have 23.6. The difference is 7.4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31,
+      23.6
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -17,
+      "why": "You compared 31 with 48, but the heath sample had four times as many moths."
+     },
+     {
+      "value": 17,
+      "why": "You compared the raw counts. The heath sample had four times as many moths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-3",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about the two sites?",
+   "stimulus": "species-richness-rarefaction-s1",
+   "options": [
+    "The heath is richer, since its trap caught 48 species",
+    "The two are equal, since the heath has fewer species per moth",
+    "Nothing can be said until both traps have caught 600 moths",
+    "The orchard is richer, when both are judged at 150 moths"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare at the size of the smaller sample.",
+    "options": [
+     "A larger catch finds more species even in a poorer place.",
+     "Species per moth drops as any sample grows. It is no fair measure.",
+     "You cannot stretch the small sample, but you can shrink the large one.",
+     "Right: at the same number of moths it has more species."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-4",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student scales the heath down by proportion: 48 × 150/600 = 12 species. Why is this wrong?",
+   "stimulus": "species-richness-rarefaction-s1",
+   "options": [
+    "Species do not add up in proportion to moths",
+    "The student should have divided by the number of species",
+    "The heath and the orchard are home to different species of moth",
+    "The catch of a lamp depends on the weather"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The curve of species against individuals bends. A straight line through the origin does not follow it.",
+    "options": [
+     "Right: the first moths bring in common species quickly, and later ones are mostly repeats. A quarter of the moths still holds about half of the species.",
+     "No division of this kind gives the expected number.",
+     "That is true or not, but the slip is in the calculation for the heath alone.",
+     "It does, but that would not make a proportion right."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-5",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the team keep the same at both sites, so that rarefaction gives a fair answer?",
+   "stimulus": "species-richness-rarefaction-s1",
+   "options": [
+    "The number of moths caught in each of the traps",
+    "The number of species in each trap",
+    "The kind of lamp and the way of trapping",
+    "The number of people who empty the traps"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A calculation cannot repair two different methods.",
+    "options": [
+     "Rarefaction takes care of this.",
+     "That is the result, not a condition.",
+     "Right: a different lamp attracts other moths. Rarefaction corrects for the number caught, not for the method.",
+     "This matters little if all moths are counted."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-6",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How likely is it that 3 insects drawn at random include no stonefly?",
+   "stimulus": "species-richness-rarefaction-s2",
+   "why": {
+    "correct": "In 84 of the 120 draws there is no stonefly: $\\frac{84}{120} = 0.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "choose",
+       "args": [
+        9,
+        3
+       ]
+      },
+      {
+       "fn": "choose",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the chance for one insect. Three are drawn."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the chance that the stonefly is included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-7",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many species do you expect in a draw of 3 insects?",
+   "stimulus": "species-richness-rarefaction-s2",
+   "why": {
+    "correct": "Each species counts with the chance that it is included. $3 - \\frac{4 + 35 + 84}{120} = 3 - 1.025 = 1.975$, about 2 species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          4,
+          35,
+          84
+         ]
+        },
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          4,
+          35,
+          84
+         ]
+        },
+        120
+       ]
+      },
+      "why": "That is the number of species you expect to miss. Take it from 3."
+     },
+     {
+      "value": 0.9,
+      "why": "That is 3 species times 3/10. The number of species does not shrink in proportion."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-8",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A net from a second stream holds just 3 insects, of 3 different species. What follows?",
+   "stimulus": "species-richness-rarefaction-s2",
+   "options": [
+    "The second stream is poorer, since fewer insects were caught",
+    "It may be richer: the first net shows about 2 species in 3 insects",
+    "The streams are equally rich, since both of the nets held 3 species",
+    "The second stream has 10 species, since each insect was new"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare at 3 insects: 3 species against about 2.",
+    "options": [
+     "The size of the catch is what we correct for.",
+     "Right, but with only 3 insects the evidence is thin.",
+     "The first net needed 10 insects to show 3 species.",
+     "You cannot go from 3 insects to a total like this."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-9",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the number of mite species in the North garden.",
+   "stimulus": "species-richness-rarefaction-s3",
+   "why": {
+    "correct": "$22 + \\frac{8^2}{2 \\times 4} = 22 + 8 = 30$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      22,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          8,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        22,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "Square the number of species seen once: 8 × 8 = 64."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        22,
+        {
+         "fn": "div",
+         "args": [
+          64,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "The bottom is 2 times <i>f</i><sub>2</sub>, that is 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-10",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the estimated species did the North sample find?",
+   "stimulus": "species-richness-rarefaction-s3",
+   "why": {
+    "correct": "$\\frac{22}{30} = 73\\%$. About one species in four is still missing from the list."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      22,
+      {
+       "fn": "add",
+       "args": [
+        22,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            8,
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        22
+       ]
+      },
+      "why": "That is the share of species seen once. Divide the species seen by the estimate, 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-11",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both teams sort a second bag of soil of the same size. Which list will probably grow more?",
+   "stimulus": "species-richness-rarefaction-s3",
+   "options": [
+    "North, since many of its species were seen just once",
+    "South, since few of its species were seen just once",
+    "Neither, since both lists have 22 species",
+    "Both alike, since the bags have the same size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What you saw once hints at what you have not seen yet.",
+    "options": [
+     "Right: many singletons are a sign that more species are waiting. The estimates are 30 and 22.5.",
+     "Few singletons mean that the list is almost complete.",
+     "Equal lists can be complete to different degrees.",
+     "The bags are alike, but what is still unseen differs."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-12",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From plot 17 to plot 32, how many new species did each added plot bring on the dune, on average?",
+   "stimulus": "species-richness-rarefaction-s4",
+   "why": {
+    "correct": "$\\frac{30 - 23}{16} = 0.44$ species for each plot."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        23
+       ]
+      },
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "species per plot",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        32
+       ]
+      },
+      "why": "That is the average over all plots. Use the gain between 16 and 32 plots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-13",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the table?",
+   "stimulus": "species-richness-rarefaction-s4",
+   "options": [
+    "The dune has more species at each number of plots",
+    "Which one looks richer depends on the number of plots",
+    "The meadow has more species at each number of plots",
+    "Both lists were complete after 16 plots"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "State the effort or area whenever you give a number of species.",
+    "options": [
+     "With 1, 4 and 16 plots the meadow has more.",
+     "Right: the curves cross between 16 and 32 plots.",
+     "At 32 plots the dune leads, 30 to 29.",
+     "Both grew after that, and the dune by 7 species."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-14",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which list is closer to being complete at 32 plots, and how do you see it?",
+   "stimulus": "species-richness-rarefaction-s4",
+   "options": [
+    "The dune, since it has the higher number at the end",
+    "The dune, since it started with the lower number",
+    "The meadow, since its list has almost stopped growing",
+    "The meadow, since it had the higher number after the first plot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A flat curve means that more effort finds little that is new.",
+    "options": [
+     "A high number does not mean that the search is done.",
+     "The start says nothing about what is still missing.",
+     "Right: 16 more plots brought just 2 species.",
+     "Look at the end of the curve, not at the start."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-15",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A survey reports 14 plant species per square meter in a pasture and 11 in a wood. The whole wood has more species than the whole pasture. How can both be true?",
+   "options": [
+    "That is impossible: more per square meter means more in total",
+    "Trees were left out of the count per square meter",
+    "The pasture was sampled with too few plots",
+    "Species density and total richness are different things"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first is species density, the second is species richness.",
+    "options": [
+     "A large place can hold many species that are spread thinly.",
+     "No such error is needed.",
+     "More plots would give a better average, but not turn it round.",
+     "Right: many plants of the wood are rare or far apart, so one plot catches few of them."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-16",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would raise the number of species on a list even if the community stays the same? Select all that apply.",
+   "options": [
+    "Measuring the plants already listed more carefully",
+    "Counting more individuals",
+    "Rarefying the sample to fewer individuals",
+    "Searching for more hours at the same place"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "That is why effort has to be equal, or corrected for, before you compare.",
+    "options": [
+     "This improves the sizes, not the list.",
+     "Right: each extra individual has a chance to be a new species.",
+     "This lowers the number.",
+     "Right: longer searches find hidden and rare species."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-richness-rarefaction-17",
+   "unit": "community-diversity",
+   "topic": "species-richness-rarefaction",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the plan for a fair comparison.",
+   "why": {
+    "correct": "The smallest sample sets the size."
+   },
+   "specific": {
+    "frame": "Pond A has 80 snails in the sample, pond B has 320. Rarefy ___ to ___ snails. Then compare the ___.",
+    "slots": {
+     "a": {
+      "label": "Which sample",
+      "options": [
+       "pond B",
+       "pond A"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The small sample stays as it is."
+      }
+     },
+     "b": {
+      "label": "To which size",
+      "options": [
+       "80",
+       "320",
+       "200"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You cannot make up snails that were not caught.",
+       "2": "Both samples must end at the same size. Pond A has just 80."
+      }
+     },
+     "c": {
+      "label": "What to compare",
+      "options": [
+       "number of species",
+       "number of snails"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is equal after rarefaction, by design."
+      }
+     }
+    },
+    "model": "Rarefy pond B to 80 snails. Then compare the number of species."
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+<p>By 1943 the entomologist A. S. Corbet had a collection of over 9,000 butterflies from Malaya. It held 620 species. For 118 of them he had a single specimen, and for 74 just two. Clearly there were more species out there that he had not caught yet. He and two colleagues, the statistician R. A. Fisher and the entomologist C. B. Williams, asked what such a list can tell you about the species that are not on it. Ecologists still work with that question.</p>
+
+<h2>Richness depends on effort</h2>
+<p><b>Species richness</b> (<i>S</i>) is the number of species in a community. In practice you know only the number in your sample. A larger sample has more species, even in the same place.</p>
+<figure id="fig-frames" data-fig="richness-two-frames"><figcaption>Each color and shape is a species. Nothing differs between the two frames but their size.</figcaption></figure>
+<p>Plot the number of species found so far against the number of plots or individuals, and you get a <b>species accumulation curve</b>. It rises steeply at first, because the common species come quickly. Then it bends, because you mostly meet species you already have. When it is nearly flat, few species are missing.</p>
+<p><b>Species density</b> is the number of species in a fixed area, such as 14 species per m². It also depends on how crowded the plants are, so it is not the same as richness.</p>
+
+<h2>Rarefaction: shrink the larger sample</h2>
+<p>Two samples of different size are not comparable as they are. You cannot stretch the small one. But you can ask: if I had caught fewer individuals in the larger sample, how many species would I expect? This is <b>rarefaction</b>. Imagine drawing <i>n</i> individuals at random from the full sample, again and again, and averaging the number of species.</p>
+<figure id="fig-rare" data-fig="richness-rarefaction"><figcaption>Computed for the two invented moth samples. The dashed line marks the size of the smaller one.</figcaption></figure>
+<p>A formula gives the average without any drawing. With <i>N</i> individuals in all and <i>N<sub>i</sub></i> of species <i>i</i>:</p>
+<p>$$E(S_n) = \sum_i \left[1 - \frac{\binom{N - N_i}{n}}{\binom{N}{n}}\right]$$</p>
+<p>The fraction is the chance that a draw of <i>n</i> misses species <i>i</i> altogether. One minus that is the chance to see it. Add up over the species.</p>
+<div class="worked">
+<p><b>Worked problem: rarefy a small sample.</b> A dish of pond water has 8 animals: 5 of species A, 2 of B and 1 of C. How many species would you expect among 2 of them?</p>
+<p><b>1. All ways to draw 2 of 8:</b> 28.</p>
+<p><b>2. Ways to miss each species:</b> without A, 2 of the 3 others: 3 ways. Without B, 2 of 6: 15 ways. Without C, 2 of 7: 21 ways.</p>
+<p><b>3. Chance to see each:</b> A: 1 − 3/28 = 0.893. B: 1 − 15/28 = 0.464. C: 1 − 21/28 = 0.250.</p>
+<p><b>4. Add:</b> 0.893 + 0.464 + 0.250 = 1.61 species.</p>
+<p><b>5. Check:</b> the result lies between 1 and 2, as it must for two animals.</p>
+</div>
+<p>In practice a computer does this. What you need to know is how to read the result:</p>
+<ul>
+<li>Rarefy all samples to the size of the <b>smallest</b>.</li>
+<li>Curves can cross. Then the answer depends on the sample size, and you say so.</li>
+<li>Rarefaction corrects for the number caught. It cannot correct for different traps, seasons or skills.</li>
+<li>A very small sample gives little information. Rarefying everything to 10 animals throws most of the data away.</li>
+</ul>
+
+<h2>How many are still missing?</h2>
+<p>Look at the rare ones. A species you saw once, a <b>singleton</b>, was nearly missed. If many species are singletons, many others were probably missed altogether. Anne Chao (1984) turned this into a simple estimate, now called <b>Chao1</b>:</p>
+<p>$$S_{Chao1} = S_{seen} + \frac{f_1^2}{2 f_2}$$</p>
+<p>Here <i>f</i><sub>1</sub> is the number of species seen exactly once and <i>f</i><sub>2</sub> the number seen exactly twice. Some programs use a slightly changed form that also works when <i>f</i><sub>2</sub> is 0. The result is best read as "at least about this many".</p>
+<div class="worked">
+<p><b>Worked problem: the missing butterflies.</b> Corbet had 620 species, 118 seen once and 74 seen twice. Estimate the true number.</p>
+<p><b>1. Square the singletons:</b> 118² = 13,924.</p>
+<p><b>2. Divide by twice the doubles:</b> 13,924/148 = 94.</p>
+<p><b>3. Add:</b> 620 + 94 = 714 species, or more.</p>
+<p><b>4. How complete was the collection?</b> 620/714 = 87% at best.</p>
+</div>
+
+<h2>Which tool when?</h2>
+<table class="compare">
+<thead><tr><th>Question</th><th>Tool</th></tr></thead>
+<tbody>
+<tr><td>Have I searched long enough?</td><td>Species accumulation curve: is it flat?</td></tr>
+<tr><td>Which of two samples is richer?</td><td>Rarefaction to the same number of individuals</td></tr>
+<tr><td>How many species are there really?</td><td>Chao1 or a similar estimate</td></tr>
+<tr><td>How many species fit in a small area?</td><td>Species density</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing species by individuals.</b> A quarter of the sample does not hold a quarter of the species.</li>
+<li><b>Rarefying upward.</b> It goes only from large to small.</li>
+<li><b>Giving a richness without the effort.</b> "48 species" means little. "48 species in 600 moths" means something.</li>
+<li><b>Reading richness as the whole of diversity.</b> It ignores how common each species is. That comes next.</li>
+</ul>
