@@ -1,0 +1,192 @@
+{
+ "id": "frq-gut-a-blocked-bile-duct",
+ "type": "problem",
+ "points": 10,
+ "title": "A blocked duct, and what stops working",
+ "units": [
+  "digestive-physiology"
+ ],
+ "topics": [
+  "pancreas-bile-liver",
+  "fat-vitamin-mineral-absorption",
+  "gut-regulation"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tests in an invented adult",
+  "invented": true,
+  "text": "A stone sits where the bile duct and the pancreatic duct open into the duodenum. The person eats 90 g of fat a day. The tests were done before the stone was removed.",
+  "table": {
+   "caption": "Tests before the stone was removed (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value",
+    "Usual"
+   ],
+   "rows": [
+    [
+     "Fat in stool (g/day)",
+     "33",
+     "under 7"
+    ],
+    [
+     "Total bilirubin in blood (mg/dL)",
+     "8.6",
+     "0.3 to 1.2"
+    ],
+    [
+     "Water-soluble share of bilirubin (%)",
+     "76",
+     "under 40"
+    ],
+    [
+     "Stool color",
+     "Pale",
+     "Brown"
+    ],
+    [
+     "Urine color",
+     "Dark",
+     "Normal"
+    ],
+    [
+     "Time for blood to clot",
+     "Long",
+     "Normal"
+    ],
+    [
+     "Duodenal pH 20 min after a meal",
+     "3.4",
+     "6 to 7"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the share of the fat that is absorbed. Name the two parts of digestion that the stone blocks.",
+   "rubric": [
+    {
+     "point": "90 − 33 = 57 g absorbed, which is 63%.",
+     "accept": [
+      "63%",
+      "57 g of 90"
+     ]
+    },
+    {
+     "point": "Bile acids and pancreatic juice are both blocked: no emulsifying, no micelles, no lipase and no bicarbonate.",
+     "accept": [
+      "both ducts open at the same spot"
+     ]
+    }
+   ],
+   "sample": "Absorbed: 90 − 33 = 57 g, and 57/90 = 63%. A healthy gut takes up about 95%. Both ducts are blocked at the same spot. Without bile acids the fat stays in large drops and no micelles carry the pieces to the lining. Without pancreatic juice there is no lipase to cut the fat and no bicarbonate to neutralize the acid.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       57,
+       90
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         33,
+         90
+        ]
+       },
+       "why": "That is the share lost in the stool. Subtract it from 100%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Explain the pale stool, the dark urine and the high water-soluble share of bilirubin.",
+   "rubric": [
+    {
+     "point": "The liver has made the pigment water-soluble, but it cannot leave through the blocked duct, so it backs up into the blood.",
+     "accept": [
+      "conjugated bilirubin backs up"
+     ]
+    },
+    {
+     "point": "Only the water-soluble form passes the kidney filter, so the urine darkens.",
+     "accept": [
+      "the water-soluble form is filtered"
+     ]
+    },
+    {
+     "point": "No pigment reaches the gut, so the bacteria make no brown products.",
+     "accept": [
+      "stool loses its color"
+     ]
+    }
+   ],
+   "sample": "The liver cell still attaches its sugar, so most of the bilirubin in the blood is the water-soluble form. It cannot leave by the duct, so it backs up into the blood. That form is not bound to albumin, so the kidney filters it and the urine turns dark. Nothing reaches the colon, where bacteria would normally make the brown products, so the stool is pale."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why blood takes longer to clot, and name the vitamin.",
+   "rubric": [
+    {
+     "point": "Vitamin K is fat-soluble and is absorbed in micelles, which are missing.",
+     "accept": [
+      "vitamin K is not absorbed"
+     ]
+    },
+    {
+     "point": "The liver needs it to finish several clotting factors, so clotting slows.",
+     "accept": [
+      "clotting factors are not finished"
+     ]
+    }
+   ],
+   "sample": "Vitamin K travels with the fat, in micelles. Without bile acids it is hardly absorbed. The liver needs vitamin K to finish several clotting factors, so fewer working factors are made and the blood takes longer to clot. The stores of vitamin K are small, so this shows up within weeks."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The duodenal pH is 3.4 after a meal. Say which hormone should answer this, what it would do, and what it means for the enzymes that are still reaching the gut.",
+   "rubric": [
+    {
+     "point": "Acid releases secretin from the duodenum.",
+     "accept": [
+      "secretin"
+     ]
+    },
+    {
+     "point": "Secretin calls for bicarbonate from the duct cells of the pancreas, which would raise the pH to 6 or 7.",
+     "accept": [
+      "bicarbonate neutralizes the acid"
+     ]
+    },
+    {
+     "point": "The bicarbonate cannot get through either, and pancreatic enzymes work poorly below about pH 4.",
+     "accept": [
+      "low pH stops the enzymes"
+     ]
+    }
+   ],
+   "sample": "Acid in the duodenum releases secretin, which calls for a watery juice rich in bicarbonate from the duct cells. Here that juice cannot get past the stone. So the acid is not neutralized and the pH stays near 3.4. Pancreatic enzymes need a near-neutral pH, so even the little that reaches the gut works poorly. The secretin level itself is high, because its signal is never removed."
+  }
+ ]
+}
