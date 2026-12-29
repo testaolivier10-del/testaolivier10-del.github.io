@@ -1,0 +1,71 @@
+{
+ "topic": "quartiles-box-plots",
+ "hook": "\"Your baby is at the 40th percentile for weight.\" Parents often hear a grade of 40 out of 100. It means something else: out of 100 babies of the same age and sex, about 40 weigh less.",
+ "prereq": [
+  {
+   "q": "What is the median of 95, 110, 120, 125, 140 and 150?",
+   "options": [
+    "122.5",
+    "120",
+    "125"
+   ],
+   "correct": 0,
+   "why": "Two values are in the middle, 120 and 125. Go halfway.",
+   "review": "mean-median-mode"
+  },
+  {
+   "q": "Which one is pulled up strongly by one very large value?",
+   "options": [
+    "The standard deviation",
+    "The median",
+    "The mode"
+   ],
+   "correct": 0,
+   "why": "Distances are squared, so a far value counts a lot.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "box-plot-anatomy",
+  "caption": "Twelve dives become five numbers and one flagged point."
+ },
+ "chain": [
+  {
+   "cause": "Put the data in order and cut them in half",
+   "effect": "the cut is the median"
+  },
+  {
+   "cause": "Cut each half in half again",
+   "effect": "you get Q1 and Q3, with a quarter of the data in each part"
+  },
+  {
+   "cause": "Subtract Q1 from Q3",
+   "effect": "the IQR gives the width of the middle half and ignores the extremes"
+  },
+  {
+   "cause": "Go 1.5 × IQR beyond each quartile",
+   "effect": "values outside those limits are flagged as outliers"
+  }
+ ],
+ "ideas": [
+  "IQR = Q3 − Q1. It goes with the median, as the standard deviation goes with the mean.",
+  "Outlier limits: $Q_1 - 1.5 \\times IQR$ and $Q_3 + 1.5 \\times IQR$. Flagged means \"look at me\", not \"delete me\".",
+  "Each part of a box plot holds about 25% of the data. Long part: spread out. Short part: packed.",
+  "Quartile rules differ between books and programs. Small differences are normal, so name the rule you used."
+ ],
+ "misconception": {
+  "wrong": "The right part of the box is longer, so more of the data lie there.",
+  "right": "Each part of the box holds about a quarter of the data. A longer part means that this quarter is more spread out."
+ },
+ "check": [
+  "bst-quartiles-box-plots-1",
+  "bst-quartiles-box-plots-2",
+  "bst-quartiles-box-plots-3",
+  "bst-quartiles-box-plots-5",
+  "bst-quartiles-box-plots-7",
+  "bst-quartiles-box-plots-9",
+  "bst-quartiles-box-plots-11",
+  "bst-quartiles-box-plots-15"
+ ],
+ "summary": "Percentiles give a value's place in the ordered data, and the quartiles cut the data into four equal parts. The interquartile range, Q3 − Q1, is a resistant measure of spread. A box plot shows the median, the quartiles, the reach of the ordinary values and the outliers beyond 1.5 × IQR. It is made for comparing groups side by side, but it hides peaks."
+}

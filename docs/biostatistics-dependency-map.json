@@ -2501,6 +2501,73 @@
    ]
   },
   {
+   "id": "percentile",
+   "term": "percentile",
+   "aliases": [],
+   "taughtIn": "quartiles-box-plots",
+   "dependsOn": [
+    "relative-frequency"
+   ]
+  },
+  {
+   "id": "quartile",
+   "term": "quartile",
+   "aliases": [
+    "first quartile",
+    "third quartile"
+   ],
+   "taughtIn": "quartiles-box-plots",
+   "dependsOn": [
+    "percentile",
+    "median"
+   ]
+  },
+  {
+   "id": "interquartile-range",
+   "term": "interquartile range",
+   "aliases": [
+    "IQR"
+   ],
+   "taughtIn": "quartiles-box-plots",
+   "dependsOn": [
+    "quartile"
+   ]
+  },
+  {
+   "id": "five-number-summary",
+   "term": "five-number summary",
+   "aliases": [
+    "five-number summaries"
+   ],
+   "taughtIn": "quartiles-box-plots",
+   "dependsOn": [
+    "quartile",
+    "median"
+   ]
+  },
+  {
+   "id": "box-plot",
+   "term": "box plot",
+   "aliases": [
+    "boxplot",
+    "box-and-whisker plot"
+   ],
+   "taughtIn": "quartiles-box-plots",
+   "dependsOn": [
+    "five-number-summary"
+   ]
+  },
+  {
+   "id": "iqr-outlier-rule",
+   "term": "1.5 × IQR rule",
+   "aliases": [],
+   "taughtIn": "quartiles-box-plots",
+   "dependsOn": [
+    "interquartile-range",
+    "outlier"
+   ]
+  },
+  {
    "id": "observational-study",
    "term": "observational study",
    "aliases": [
