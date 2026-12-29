@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "plant-water-balance-s1": {
+   "kind": "visual",
+   "title": "From soil to air",
+   "text": "The picture shows water potential along the path of water through a tree at noon.",
+   "invented": true,
+   "figure": "water-potential-path"
+  },
+  "plant-water-balance-s2": {
+   "kind": "quantitative",
+   "title": "Roots in salty mud",
+   "text": "A salt marsh plant grows in mud soaked with sea water. The water potential of the mud is −2.5 MPa. The root cells are measured twice.",
+   "invented": true,
+   "table": {
+    "caption": "Root cells of a salt marsh plant (invented data for practice)",
+    "cols": [
+     "Time",
+     "Solute potential in the root (MPa)",
+     "Pressure potential in the root (MPa)"
+    ],
+    "rows": [
+     [
+      "Young plant, first day in the mud",
+      "−1.6",
+      "+0.4"
+     ],
+     [
+      "Two weeks later",
+      "−3.4",
+      "+0.5"
+     ]
+    ]
+   }
+  },
+  "plant-water-balance-s3": {
+   "kind": "quantitative",
+   "title": "Two trees in a drought",
+   "text": "A pine and a juniper grow side by side. No rain falls for 45 days. Leaf water potential is measured at noon.",
+   "invented": true,
+   "table": {
+    "caption": "Two answers to drought (invented data for practice)",
+    "cols": [
+     "Day",
+     "Pine: pores open (%)",
+     "Pine: leaf (MPa)",
+     "Juniper: pores open (%)",
+     "Juniper: leaf (MPa)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "−1.4",
+      "100",
+      "−1.6"
+     ],
+     [
+      "15",
+      "40",
+      "−1.9",
+      "85",
+      "−2.6"
+     ],
+     [
+      "30",
+      "10",
+      "−2.0",
+      "60",
+      "−3.8"
+     ],
+     [
+      "45",
+      "0",
+      "−2.0",
+      "35",
+      "−5.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-plant-water-balance-1",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which way does water move on its own?",
+   "options": [
+    "From small cells to large cells",
+    "From the leaves to the roots, whatever the soil",
+    "From low to high water potential",
+    "From high to low water potential"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The numbers are nearly always negative. −1.2 is lower than −0.3.",
+    "options": [
+     "Size does not decide the direction.",
+     "In a plant that loses water by day it goes the other way.",
+     "That is uphill. Water would need energy from outside.",
+     "Right: for example from −0.3 MPa to −1.2 MPa."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-2",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the drop in water potential from the soil to the leaf, in MPa?",
+   "stimulus": "plant-water-balance-s1",
+   "why": {
+    "correct": "$-0.3 - (-1.5) = 1.2$ MPa. This difference pulls water up the tree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.3,
+      -1.5
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "You added the two sizes. Both values are negative, so subtract one from the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-3",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where on the path is the drop by far the largest, and what does that mean?",
+   "stimulus": "plant-water-balance-s1",
+   "options": [
+    "From soil to root, so roots hold back most of the water",
+    "From root to stem, so tall trees fail to lift water",
+    "From leaf to air, so leaf pores control the loss best",
+    "From stem to leaf, so water stops moving in the wood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dry air is an enormous sink for water. A plant can do little about the air, but it can shut its pores.",
+    "options": [
+     "That drop is 0.3 MPa.",
+     "That drop is a few tenths of a MPa, and tall trees do lift it.",
+     "Right: the drop there is more than 90 MPa. Closing the pores stops most of the flow.",
+     "Water moves there as well, down a small drop."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-4",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The soil dries out to −1.7 MPa, and the leaf is still at −1.5 MPa. What happens to the flow?",
+   "stimulus": "plant-water-balance-s1",
+   "options": [
+    "It stops, unless the leaf drops below −1.7 MPa",
+    "It goes on as before, because the air is still dry",
+    "It gets faster, because dry soil gives up water easily",
+    "It goes on, since −1.7 is a higher number than −1.5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many crops wilt for good when the soil reaches about −1.5 MPa. Some desert shrubs go down to −6 MPa and below.",
+    "options": [
+     "Right: water would now rather move from the leaf to the soil.",
+     "Air pulls water from the leaf, but the leaf gets none from the soil.",
+     "Dry soil holds its last water tightly.",
+     "−1.7 is lower than −1.5."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-5",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the water potential of the root cells after two weeks, in MPa?",
+   "stimulus": "plant-water-balance-s2",
+   "why": {
+    "correct": "$\\psi = \\psi_s + \\psi_p = -3.4 + 0.5 = -2.9$ MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -3.4,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": -3.9,
+      "why": "The pressure is positive. Add it, do not subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-6",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which case can the root take up water from the mud?",
+   "stimulus": "plant-water-balance-s2",
+   "options": [
+    "On the first day, but not after two weeks",
+    "After two weeks, but not on the first day",
+    "In both cases, because the mud is wet at any time",
+    "In neither case, because salt water kills roots"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wet mud can be as hard to drink from as a dry desert soil.",
+    "options": [
+     "On the first day the root has −1.2 MPa, higher than the mud.",
+     "Right: −2.9 is lower than −2.5, while −1.2 is higher.",
+     "Wet is not enough. Salt lowers the water potential of the mud.",
+     "This plant is alive and growing after two weeks."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-7",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The solute potential fell by 1.8 MPa. If this was done with dissolved sugar and other uncharged molecules, by how much did their concentration rise, in mol per liter? Use $\\psi_s = -CRT$ with $R = 0.00831$ L MPa/(mol K) and $T = 293$ K.",
+   "stimulus": "plant-water-balance-s2",
+   "why": {
+    "correct": "$C = \\frac{1.8}{0.00831 \\times 293} = \\frac{1.8}{2.435} = 0.74$ mol per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.8,
+      {
+       "fn": "mul",
+       "args": [
+        0.00831,
+        293
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol/L",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.4,
+        {
+         "fn": "mul",
+         "args": [
+          0.00831,
+          293
+         ]
+        }
+       ]
+      },
+      "why": "That is the total concentration after two weeks. The question asks for the rise."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        {
+         "fn": "mul",
+         "args": [
+          0.00831,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "The temperature has to be in kelvin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-8",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do the two trees differ?",
+   "stimulus": "plant-water-balance-s3",
+   "options": [
+    "The pine lets its leaves dry out and keeps its pores open",
+    "The juniper finds more water in the soil than the pine does",
+    "The pine shuts its pores early, the juniper much later",
+    "The juniper shuts its pores early, the pine much later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Neither way is best in all droughts. Each has its own risk.",
+    "options": [
+     "That describes the juniper.",
+     "Its leaves get much drier, not wetter.",
+     "Right: it avoids drying out, and it stops taking in carbon dioxide.",
+     "Its pores are still 35% open on day 45."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-9",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drought goes on for many months. What is the main danger for each tree?",
+   "stimulus": "plant-water-balance-s3",
+   "options": [
+    "Too much sugar for the pine and frozen wood for the juniper",
+    "Lack of sugar for the pine, air bubbles in the wood for the juniper",
+    "Air bubbles in the wood for the pine, too little light for the juniper",
+    "Rotting roots for both, because the soil stays wet for too long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Foresters call the two dangers carbon starvation and hydraulic failure.",
+    "options": [
+     "With closed pores the pine makes little sugar, and nothing here freezes.",
+     "Right: closed pores stop photosynthesis, and a strong pull can break the water columns.",
+     "The pine keeps the pull weak. Light is not changed by a drought.",
+     "The soil is dry."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-10",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does closing the pores cost the pine growth?",
+   "stimulus": "plant-water-balance-s3",
+   "options": [
+    "Closed pores let the leaf lose more water",
+    "Closed pores keep the light out of the leaf",
+    "Closed pores stop water from reaching the leaf",
+    "Closed pores keep out carbon dioxide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This trade of water for carbon runs through all of plant ecology.",
+    "options": [
+     "They cut the loss.",
+     "Light passes through the leaf surface.",
+     "Water comes through the stem and not through the pores.",
+     "Right: the gas for photosynthesis enters by the same door that water leaves."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-11",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Holding up a column of water takes 0.010 MPa per meter of height, and friction in the wood takes another 0.015 MPa per meter. Write the setup for the drop needed to bring water to a leaf 80 m up. Then give it in MPa.",
+   "why": {
+    "correct": "$(0.010 + 0.015) \\times 80 = 2.0$ MPa. With soil at −0.2 MPa the top leaves must be at −2.2 MPa or below."
+   },
+   "setup": {
+    "answer": "(0.010 + 0.015) * 80",
+    "mistakes": [
+     {
+      "expr": "0.010 * 80",
+      "why": "You left out friction."
+     },
+     {
+      "expr": "(0.010 + 0.015) / 80",
+      "why": "More height takes more pull, so multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         0.01,
+         0.015
+        ]
+       },
+       80
+      ]
+     },
+     "prob": false,
+     "unit": "MPa",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-12",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes water move up a tall tree on a sunny day? Select all that apply.",
+   "options": [
+    "Water evaporates from the leaves and pulls on the water behind it",
+    "The roots pump water up with energy from ATP",
+    "Water molecules hold on to each other, so the pull reaches the roots",
+    "Air pressure at the roots pushes the water to the top"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The sun pays for the lift by evaporating water. The tree spends almost nothing.",
+    "options": [
+     "Right: the pull starts at the top.",
+     "Roots can push a little at night, far too little for a tall tree by day.",
+     "Right: the column acts like a rope.",
+     "Air pressure can lift water about 10 m."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-13",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant is moved from a wet, shady spot to a dry, sunny one of the same soil. Its new growth should show which change? Select all that apply.",
+   "options": [
+    "Larger and thinner leaves",
+    "A higher root-to-shoot ratio",
+    "Pores that stay open at midday",
+    "Fewer roots in the deeper soil"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Growth goes to the part that gathers the scarcest thing: roots for water, leaves for light.",
+    "options": [
+     "They would lose more water and overheat in the sun.",
+     "Right: more of the new growth goes to roots, which gather what is short.",
+     "Closing at midday saves water.",
+     "Deep soil stays moist for longer."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-14",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A limp cell with a solute potential of −0.9 MPa and no pressure is put into pure water. Complete the description.",
+   "why": {
+    "correct": "At the end inside and outside are both 0: $-0.9 + 0.9 = 0$. We ignore that the solutes are thinned a little."
+   },
+   "specific": {
+    "frame": "At first the water potential of the cell is ___. Water moves ___. It stops when the pressure in the cell reaches about ___.",
+    "slots": {
+     "a": {
+      "label": "At the start",
+      "options": [
+       "−0.9 MPa",
+       "0 MPa"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the value of pure water. The cell has solutes."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "into the cell",
+       "out of the cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water moves toward the lower value, and that is inside."
+      }
+     },
+     "c": {
+      "label": "Pressure at the end",
+      "options": [
+       "+0.9 MPa",
+       "−0.9 MPa",
+       "0 MPa"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The wall pushes back, so the pressure is positive.",
+       "2": "Then the cell would still be at −0.9 MPa and would go on taking up water."
+      }
+     }
+    },
+    "model": "At first the water potential of the cell is −0.9 MPa. Water moves into the cell. It stops when the pressure in the cell reaches about +0.9 MPa."
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-15",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field of maize grows 1.8 kg of dry plant mass per m² and transpires 540 kg of water per m² in a season. How many kg of water does it use for each kg of plant?",
+   "why": {
+    "correct": "$\\frac{540}{1.8} = 300$ kg of water per kg of plant."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      540,
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        540
+       ]
+      },
+      "why": "That is plant per water. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-16",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two forests get the same rain. One stands on sand and the other on clay loam. After three dry weeks the trees on sand wilt first. Why?",
+   "options": [
+    "Sand lowers the water potential of the air",
+    "Sand holds its water too tightly for roots",
+    "Sand stores less water that roots can use",
+    "Sand has more salt than any other soil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The topic on soils calls this the available water.",
+    "options": [
+     "The soil does not change the air above the crowns.",
+     "Its pores are wide, so it holds water loosely and loses it.",
+     "Right: rain drains through it, and the small store runs out first.",
+     "Sand is not salty by nature."
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-17",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A leaf loses 3.0 mmol of water per m² each second for 10 hours. One mole of water is 18 g. How many kg of water does 1 m² of leaf lose?",
+   "why": {
+    "correct": "10 hours are 36,000 s. $3.0 \\times 36000 = 108000$ mmol, or 108 mol. Times 18 g gives 1,944 g, or 1.9 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        36000,
+        18
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          10,
+          18
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The rate is per second. Turn 10 hours into 36,000 seconds."
+     },
+     {
+      "value": 1944,
+      "why": "That is in grams. Divide by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-plant-water-balance-18",
+   "unit": "coping-environment",
+   "topic": "plant-water-balance",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leaf J has −1.0 MPa and leaf K has −2.2 MPa. Both hang on trees in the same soil, at −0.4 MPa. Which statement is right? Select all that apply.",
+   "options": [
+    "Neither leaf can draw water from the soil",
+    "The leaf at −1.0 MPa has the stronger pull on the soil water",
+    "Water would move from the leaf at −2.2 to the one at −1.0 MPa",
+    "The leaf at −2.2 MPa could go on drinking from a drier soil"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A lower leaf value is a stronger pull, but also a greater strain on the water columns.",
+    "options": [
+     "Both are lower than the soil, so water moves toward them.",
+     "Its difference is 0.6 MPa. The other has 1.8 MPa.",
+     "Water moves toward the lower value.",
+     "Right: it could draw water until the soil is near −2.2 MPa."
+    ]
+   }
+  }
+ ]
+}
