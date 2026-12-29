@@ -7926,6 +7926,90 @@
    ]
   },
   {
+   "id": "operon",
+   "term": "operon",
+   "aliases": [],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "promoter",
+    "gene-expression"
+   ]
+  },
+  {
+   "id": "operator",
+   "term": "operator",
+   "aliases": [],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "operon"
+   ]
+  },
+  {
+   "id": "repressor",
+   "term": "repressor",
+   "aliases": [],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "operator"
+   ]
+  },
+  {
+   "id": "regulatory-gene",
+   "term": "regulatory gene",
+   "aliases": [],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "repressor"
+   ]
+  },
+  {
+   "id": "inducible-operon",
+   "term": "inducible operon",
+   "aliases": [
+    "lac operon",
+    "inducer"
+   ],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "repressor"
+   ]
+  },
+  {
+   "id": "repressible-operon",
+   "term": "repressible operon",
+   "aliases": [
+    "trp operon",
+    "corepressor"
+   ],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "repressor"
+   ]
+  },
+  {
+   "id": "activator",
+   "term": "activator (of transcription)",
+   "aliases": [
+    "activator protein"
+   ],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "rna-polymerase"
+   ]
+  },
+  {
+   "id": "cap-protein",
+   "term": "CAP (catabolite activator protein)",
+   "aliases": [
+    "catabolite activator protein"
+   ],
+   "taughtIn": "operons-bacteria",
+   "dependsOn": [
+    "activator",
+    "cyclic-amp"
+   ]
+  },
+  {
    "id": "recombinant-dna",
    "term": "recombinant DNA",
    "aliases": [],
@@ -8237,6 +8321,86 @@
    "taughtIn": "crispr-gene-editing",
    "dependsOn": [
     "gamete"
+   ]
+  },
+  {
+   "id": "biotechnology",
+   "term": "biotechnology",
+   "aliases": [],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "recombinant-dna"
+   ]
+  },
+  {
+   "id": "transgenic-organism",
+   "term": "transgenic organism",
+   "aliases": [
+    "transgenic",
+    "genetically modified organism",
+    "GMO"
+   ],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "recombinant-dna"
+   ]
+  },
+  {
+   "id": "short-tandem-repeat",
+   "term": "short tandem repeat",
+   "aliases": [
+    "STR",
+    "STRs"
+   ],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "noncoding-dna"
+   ]
+  },
+  {
+   "id": "dna-profile",
+   "term": "DNA profile",
+   "aliases": [
+    "DNA fingerprint",
+    "DNA profiling"
+   ],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "short-tandem-repeat",
+    "pcr"
+   ]
+  },
+  {
+   "id": "environmental-dna",
+   "term": "environmental DNA",
+   "aliases": [
+    "eDNA"
+   ],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "pcr"
+   ]
+  },
+  {
+   "id": "bt-crop",
+   "term": "Bt crop",
+   "aliases": [
+    "Bt"
+   ],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "transgenic-organism"
+   ]
+  },
+  {
+   "id": "reproductive-cloning",
+   "term": "reproductive cloning",
+   "aliases": [
+    "nuclear transfer"
+   ],
+   "taughtIn": "biotechnology-uses",
+   "dependsOn": [
+    "nucleus"
    ]
   },
   {
@@ -8591,6 +8755,81 @@
    "dependsOn": [
     "phylogenetic-tree"
    ]
+  },
+  {
+   "id": "abiotic-synthesis",
+   "term": "abiotic synthesis",
+   "aliases": [
+    "abiotic"
+   ],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": [
+    "organic-molecule"
+   ]
+  },
+  {
+   "id": "miller-urey-experiment",
+   "term": "Miller-Urey experiment",
+   "aliases": [
+    "Miller and Urey"
+   ],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": [
+    "abiotic-synthesis",
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "hydrothermal-vent",
+   "term": "hydrothermal vent",
+   "aliases": [
+    "hydrothermal vents"
+   ],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": []
+  },
+  {
+   "id": "protocell",
+   "term": "protocell",
+   "aliases": [
+    "protocells",
+    "protobiont"
+   ],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": [
+    "phospholipid-bilayer"
+   ]
+  },
+  {
+   "id": "rna-world",
+   "term": "RNA world",
+   "aliases": [],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": [
+    "rna",
+    "enzyme"
+   ]
+  },
+  {
+   "id": "luca",
+   "term": "last universal common ancestor",
+   "aliases": [
+    "LUCA"
+   ],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": [
+    "phylogenetic-tree",
+    "domain-of-life"
+   ]
+  },
+  {
+   "id": "stromatolite",
+   "term": "stromatolite",
+   "aliases": [
+    "stromatolites"
+   ],
+   "taughtIn": "origin-of-first-life",
+   "dependsOn": []
   },
   {
    "id": "capsid",

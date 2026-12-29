@@ -1,0 +1,71 @@
+{
+ "topic": "virus-structure-cycles",
+ "hook": "A drop of sea water often holds about ten times as many viruses as bacteria. Not one of them is doing anything. A virus eats nothing, builds nothing and does not move by itself, until it touches the right cell.",
+ "prereq": [
+  {
+   "q": "What did the Hershey-Chase experiment show about phages?",
+   "options": [
+    "Their DNA enters the cell, most of the protein stays outside",
+    "Their protein enters the cell, the DNA stays outside",
+    "The whole phage enters the cell and divides"
+   ],
+   "correct": 0,
+   "why": "The DNA alone carries the instructions for new phages.",
+   "review": "dna-genetic-material"
+  },
+  {
+   "q": "What is needed to turn mRNA into protein?",
+   "options": [
+    "Ribosomes, tRNA, amino acids and energy",
+    "DNA polymerase and primers",
+    "A nucleus"
+   ],
+   "correct": 0,
+   "why": "A virus brings mRNA or genes, but none of this machinery.",
+   "review": "central-dogma-code"
+  }
+ ],
+ "figure": {
+  "figure": "virus-structure-cycles-cycles",
+  "caption": "Start at 1. The left path ends with a burst cell. The right path can go on for many generations."
+ },
+ "chain": [
+  {
+   "cause": "A phage meets a cell that its tail fits",
+   "effect": "it attaches and its DNA enters"
+  },
+  {
+   "cause": "The cell reads the phage genes",
+   "effect": "it builds phage DNA and phage proteins"
+  },
+  {
+   "cause": "The parts assemble and the wall is broken",
+   "effect": "the cell bursts and frees many phages"
+  },
+  {
+   "cause": "Or the phage DNA joins the chromosome instead",
+   "effect": "it is copied at each division until something wakes it"
+  }
+ ],
+ "ideas": [
+  "A virus is a genome of DNA or RNA in a protein capsid. Some have an envelope around it.",
+  "A virus has no ribosomes and makes no ATP. It multiplies only inside a host cell.",
+  "Lytic: make phages, burst the cell. Lysogenic: hide in the chromosome, be copied with it.",
+  "A temperate phage can do both. DNA damage often switches it to lytic."
+ ],
+ "misconception": {
+  "wrong": "A virus that is in a cell always destroys it quickly.",
+  "right": "In the lysogenic cycle the cell lives and divides, and the phage DNA is copied with its own."
+ },
+ "check": [
+  "gbi-virus-structure-cycles-1",
+  "gbi-virus-structure-cycles-2",
+  "gbi-virus-structure-cycles-3",
+  "gbi-virus-structure-cycles-5",
+  "gbi-virus-structure-cycles-6",
+  "gbi-virus-structure-cycles-12",
+  "gbi-virus-structure-cycles-13",
+  "gbi-virus-structure-cycles-18"
+ ],
+ "summary": "A virus is a genome in a protein shell, sometimes with an envelope. It needs a host cell for energy, raw materials and ribosomes. In the lytic cycle a phage makes many copies and bursts the cell. In the lysogenic cycle its DNA becomes a prophage and is copied with the chromosome, until a trigger such as DNA damage starts the lytic cycle."
+}

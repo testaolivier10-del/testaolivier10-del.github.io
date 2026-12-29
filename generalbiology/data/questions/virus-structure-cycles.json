@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "virus-structure-cycles-s1": {
+   "kind": "quantitative",
+   "title": "Two ways to leave copies",
+   "text": "Phage V always bursts its cell. One round takes 40 minutes and frees 50 phages. Phage T slips its DNA into the chromosome of its cell and stays there, and these cells divide every 40 minutes. Each phage starts with one infected cell in broth full of fresh bacteria.",
+   "invented": true,
+   "table": {
+    "caption": "Copies of two phages (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Phages of V, if each one finds a cell",
+     "Cells that carry the DNA of T"
+    ],
+    "rows": [
+     [
+      "0",
+      "1 infected cell",
+      "1"
+     ],
+     [
+      "40",
+      "50",
+      "2"
+     ],
+     [
+      "80",
+      "2,500",
+      "4"
+     ],
+     [
+      "120",
+      "?",
+      "8"
+     ]
+    ]
+   }
+  },
+  "virus-structure-cycles-s2": {
+   "kind": "quantitative",
+   "title": "Which step is broken?",
+   "text": "A lab has a phage that bursts its host in 30 minutes. Four mutants of it each lack one working protein. The lab infects cells with each and looks inside after 60 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Four phage mutants (invented data for practice)",
+    "cols": [
+     "Phage",
+     "Phage DNA in the cell",
+     "Empty phage heads in the cell",
+     "Complete phages in the cell",
+     "Cell bursts"
+    ],
+    "rows": [
+     [
+      "Original",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Mutant 1",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "Mutant 2",
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ],
+     [
+      "Mutant 3",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ],
+     [
+      "Mutant 4",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  },
+  "virus-structure-cycles-s3": {
+   "kind": "quantitative",
+   "title": "A long thread in a small box",
+   "text": "The DNA of a phage is packed into its head. One base pair takes up 0.34 nm of length.",
+   "invented": true,
+   "table": {
+    "caption": "Two phages (invented data for practice)",
+    "cols": [
+     "Phage",
+     "Genome (base pairs)",
+     "Inner width of the head (nm)"
+    ],
+    "rows": [
+     [
+      "A",
+      "40,000",
+      "50"
+     ],
+     [
+      "B",
+      "170,000",
+      "85"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-virus-structure-cycles-1",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many phages of V are there at 120 minutes, if each one keeps finding a cell?",
+   "stimulus": "virus-structure-cycles-s1",
+   "why": {
+    "correct": "Each round multiplies the number by 50: $50^3 = 125{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      50,
+      3
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        3
+       ]
+      },
+      "why": "You added 50 each round. Every one of the 2,500 phages makes 50 more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-2",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of cells that carry the DNA of T at 240 minutes. Then give the number.",
+   "stimulus": "virus-structure-cycles-s1",
+   "why": {
+    "correct": "There are $\\frac{240}{40} = 6$ divisions, and the DNA of T is copied each time: $2^6 = 64$."
+   },
+   "setup": {
+    "answer": "2^(240/40)",
+    "mistakes": [
+     {
+      "expr": "2*(240/40)",
+      "why": "That adds 2 per division. Each division doubles the number."
+     },
+     {
+      "expr": "2^40",
+      "why": "The exponent is the number of divisions, 240/40."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       2,
+       {
+        "fn": "div",
+        "args": [
+         240,
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-3",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now each phage starts in a pond with very few bacteria. Free phages lose their power to infect within a day. Which phage is better off, and why?",
+   "stimulus": "virus-structure-cycles-s1",
+   "options": [
+    "V, because 50 phages come out of each cell that bursts",
+    "T, because its DNA is copied with no search for cells",
+    "V, because bursting cells feed the other bacteria",
+    "T, because its free phages last longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Staying put pays when hosts are rare. Bursting pays when hosts are everywhere.",
+    "options": [
+     "Most of those 50 would never meet a cell in time.",
+     "Right: the cell it lives in passes the DNA on at each division.",
+     "That helps bacteria a little. It does not help V reach them.",
+     "T has no free phages while it stays in the chromosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-4",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pond is hit by strong ultraviolet light that damages DNA. What do many of the cells with T do?",
+   "stimulus": "virus-structure-cycles-s1",
+   "options": [
+    "They lose the DNA of T and go on dividing",
+    "They pass the DNA of T to daughter cells faster",
+    "They become immune to the light",
+    "They start making phages and burst"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the phage it makes sense: a badly damaged cell is a poor place to stay.",
+    "options": [
+     "Losing it can happen, but damage usually has another effect.",
+     "Damaged DNA slows or stops cell division.",
+     "Phage DNA gives no shield against light.",
+     "Right: DNA damage is a common switch from staying to leaving."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-5",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the protein missing in mutant 4 most likely do?",
+   "stimulus": "virus-structure-cycles-s2",
+   "options": [
+    "It breaks open the host’s wall",
+    "It copies the phage DNA inside the host cell",
+    "It joins heads and tails",
+    "It binds to the host’s surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the last step that worked. The broken protein belongs to the next one.",
+    "options": [
+     "Right: phages are finished, but they cannot get out.",
+     "Then no complete phages could form.",
+     "Complete phages are there, so the parts were joined.",
+     "The DNA got in, so binding worked."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-6",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mutant 3 makes heads but no complete phages. Which step fails?",
+   "stimulus": "virus-structure-cycles-s2",
+   "options": [
+    "Entry of the DNA",
+    "Making the protein for the heads",
+    "Packing DNA into the heads",
+    "Release from the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Self-assembly has steps of its own. Here the filling step is missing.",
+    "options": [
+     "The table shows phage DNA in the cell.",
+     "Heads are there, so their protein is made.",
+     "Right: the heads stay empty, so no phage is complete.",
+     "The cell bursts, so release works."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-7",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lab breaks the cells open by hand at 60 minutes. From which mutants can it collect phages that can put their DNA into a fresh cell? Select all that apply.",
+   "stimulus": "virus-structure-cycles-s2",
+   "options": [
+    "Mutant 1",
+    "Mutant 2",
+    "Mutant 3",
+    "Mutant 4"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Mutant 4 lacks just the tool for leaving.",
+    "options": [
+     "Not right: its DNA never entered, so no new phages were made.",
+     "Not right: it built no heads.",
+     "Not right: its heads are empty.",
+     "Right: its phages are complete. They were only locked in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-8",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One cell is infected by mutant 3 and mutant 4 at the same time. What do you expect?",
+   "stimulus": "virus-structure-cycles-s2",
+   "options": [
+    "No complete phages, because both are broken",
+    "Complete phages, and the cell bursts",
+    "Complete phages that stay locked in",
+    "Empty heads, and the cell bursts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Proteins from both phages mix in one cytoplasm.",
+    "options": [
+     "They are broken in different places. Each still has what the other lacks.",
+     "Right: mutant 4 brings the packing protein, and mutant 3 brings the protein that opens the cell.",
+     "The opening protein comes from mutant 3.",
+     "The packing protein comes from mutant 4 and works on every head in the cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-9",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the DNA of phage A, in micrometers?",
+   "stimulus": "virus-structure-cycles-s3",
+   "why": {
+    "correct": "$40{,}000 \\times 0.34 = 13{,}600$ nm. Divide by 1,000 to get 13.6 µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40000,
+        0.34
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 13600,
+      "why": "That is in nanometers. There are 1,000 nm in a micrometer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-10",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times longer than its head is wide is the DNA of phage B? Write the setup, then give the number.",
+   "stimulus": "virus-structure-cycles-s3",
+   "why": {
+    "correct": "$\\frac{170{,}000 \\times 0.34}{85} = \\frac{57{,}800}{85} = 680$ times."
+   },
+   "setup": {
+    "answer": "170000*0.34/85",
+    "mistakes": [
+     {
+      "expr": "170000*0.34/50",
+      "why": "That is the head of phage A. Phage B has a head 85 nm wide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         170000,
+         0.34
+        ]
+       },
+       85
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-11",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers mean for the phage?",
+   "stimulus": "virus-structure-cycles-s3",
+   "options": [
+    "The DNA has to be cut into short pieces before it goes in",
+    "Part of the DNA sticks out of the head",
+    "The head has to stretch as the host cell grows",
+    "The DNA is packed tightly, which costs energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The packed DNA is like a wound spring.",
+    "options": [
+     "It goes in as one thread. The numbers say nothing about cutting.",
+     "A phage protects all of its DNA inside the head.",
+     "A capsid is made of proteins with a set size.",
+     "Right: a motor protein that uses ATP pushes it in. The pressure later helps to push it out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-12",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a capsid?",
+   "options": [
+    "The membrane around some viruses",
+    "The protein shell around a virus’s genome",
+    "The DNA or RNA of a virus",
+    "A bacterium that carries phage DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Genome plus capsid is the smallest kit a virus can have.",
+    "options": [
+     "That is the envelope. Many viruses have none.",
+     "Right: it protects the DNA or RNA.",
+     "That is the genome, which is inside the capsid.",
+     "That cell carries a prophage. A capsid is part of the virus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-13",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does every virus get from the cell it infects? Select all that apply.",
+   "options": [
+    "Ribosomes to build its proteins",
+    "Its genes",
+    "The proteins that let it attach",
+    "Amino acids and nucleotides",
+    "ATP"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "The virus brings the instructions. The cell has the factory.",
+    "options": [
+     "Right: no virus has working ribosomes of its own.",
+     "Not right: the virus brings its own genes.",
+     "Not right: they were already on the virus when it arrived.",
+     "Right: these are the raw materials for new viruses.",
+     "Right: viruses have no metabolism that makes it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-14",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Soap breaks up phospholipid membranes. Which virus does it destroy most easily?",
+   "options": [
+    "One with a capsid and no envelope",
+    "One with DNA in place of RNA",
+    "One with an envelope",
+    "One with a very small capsid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Influenza viruses and coronaviruses have envelopes. Noroviruses do not.",
+    "options": [
+     "A bare protein shell stands up to soap much better, though rubbing and rinsing still wash it off.",
+     "The genome sits inside. What matters is the outermost layer.",
+     "Right: its outer layer is a phospholipid membrane, and it cannot enter cells without it.",
+     "Size does not make a protein shell dissolve in soap."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-15",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A virus that infects only tobacco and its relatives lands on a person’s hand. Why does it not infect the skin?",
+   "options": [
+    "It cannot attach to human cells or enter them",
+    "Human cells have no ribosomes that it could use",
+    "Plant viruses have no genes",
+    "Human skin has no DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The match between virus and cell sets the host range.",
+    "options": [
+     "Right: entry depends on a match between the virus and the cell.",
+     "Human cells have plenty of ribosomes.",
+     "They have genes for their own proteins.",
+     "Skin cells have DNA. It would not matter here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-16",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the steps of a lytic cycle in order.",
+   "why": {
+    "correct": "Attach, enter, make parts, assemble, release."
+   },
+   "specific": {
+    "frame": "The phage attaches to the cell, then ___. The cell then ___. At the end ___.",
+    "slots": {
+     "a": {
+      "label": "Second step",
+      "options": [
+       "its DNA enters the cell",
+       "the whole phage enters the cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In most phages the capsid stays outside."
+      }
+     },
+     "b": {
+      "label": "What the cell does",
+      "options": [
+       "makes phage DNA and phage proteins",
+       "divides and passes the DNA on"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the lysogenic cycle."
+      }
+     },
+     "c": {
+      "label": "The end",
+      "options": [
+       "new phages burst out",
+       "the phage DNA joins the chromosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how a lysogenic cycle starts."
+      }
+     }
+    },
+    "model": "The phage attaches and its DNA enters the cell. The cell makes phage DNA and phage proteins, which assemble. At the end new phages burst out."
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-17",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A throat bacterium is harmless. After a phage infects it, some cells survive and now make a strong toxin, and so do their descendants. What is the best explanation?",
+   "options": [
+    "The phage bursts the cells and sets free a toxin",
+    "The phage capsid is the toxin",
+    "The toxin gene came in with a prophage",
+    "The infection made a random mutation in each cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is real: the toxins of diphtheria and cholera are coded by phage genes.",
+    "options": [
+     "The toxin makers are alive and dividing.",
+     "The capsid stays outside and is not passed on to descendants.",
+     "Right: it is copied with the chromosome, so all descendants have it.",
+     "The same change in all survivors points to one shared cause."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-18",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Doctors want to use phages against bacteria in an infected wound. Why would they choose a phage that can do only the lytic cycle?",
+   "options": [
+    "It would leave the other kinds of bacteria in the wound unharmed",
+    "A temperate phage may leave cells alive, with new genes",
+    "A temperate phage is too large to attach to bacteria",
+    "It multiplies inside human cells as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The aim is dead bacteria, not bacteria with a new passenger.",
+    "options": [
+     "A narrow host range helps with that. Lytic or not is another matter.",
+     "Right: cells with a prophage survive, and a prophage can carry a toxin gene.",
+     "It attaches just as well.",
+     "Phages infect bacteria, not human cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-virus-structure-cycles-19",
+   "unit": "viruses-prokaryotes",
+   "topic": "virus-structure-cycles",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a cell with a prophage are right? Select all that apply.",
+   "options": [
+    "It bursts within an hour of being infected",
+    "Its daughter cells carry the prophage too",
+    "It makes complete phages at each division",
+    "It can later switch to the lytic cycle"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Quiet, copied, and able to wake up.",
+    "options": [
+     "Not right: that is the lytic cycle. This cell lives on.",
+     "Right: the prophage is copied with the chromosome.",
+     "Not right: most phage genes are switched off.",
+     "Right: DNA damage is a common trigger."
+    ]
+   }
+  }
+ ]
+}
