@@ -12,6 +12,7 @@ recalculated in plain Python from Earth's orbit and matches. All 10 figures look
 - `sunlight-seasons` notes: the flashlight comparison was nearly word for word the AP® one; now a slanted cut through a baguette.
 - `global-winds` 10 (ship to the Caribbean): now an albatross at 50° S. 11 (why the trades are northeasterly): now the same step south of the equator.
 - `mountain-climates` 1 (what is a rain shadow): now what to expect in a town that lies in one.
+- Glossary entry for rain shadow (General Biology) and one step of the El Niño lesson chain (AP®): reworded.
 - `soil-ecology` 1 (particles by size): now three samples told apart by touch; the notes gained two sentences that teach it. 14 (percent clay): new
   numbers (3.6, 4.2, 4.2 cm; 35%), because the old ones mirrored an AP® item with the same answer.
 
