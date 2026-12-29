@@ -4569,6 +4569,54 @@
     "independent-samples",
     "pooled-variance"
    ]
+  },
+  {
+   "id": "unequal-variances",
+   "term": "unequal variances",
+   "aliases": [
+    "unequal spreads"
+   ],
+   "taughtIn": "welch-t",
+   "dependsOn": [
+    "variance",
+    "pooled-variance"
+   ]
+  },
+  {
+   "id": "welch-t-test",
+   "term": "Welch's t-test",
+   "aliases": [
+    "Welch t-test",
+    "Welch's test",
+    "Welch test",
+    "unequal variances t-test"
+   ],
+   "taughtIn": "welch-t",
+   "dependsOn": [
+    "two-sample-t-test",
+    "unequal-variances"
+   ]
+  },
+  {
+   "id": "welch-degrees-of-freedom",
+   "term": "Welch degrees of freedom",
+   "aliases": [
+    "Satterthwaite",
+    "Welch-Satterthwaite"
+   ],
+   "taughtIn": "welch-t",
+   "dependsOn": [
+    "degrees-of-freedom"
+   ]
+  },
+  {
+   "id": "conservative-degrees-of-freedom",
+   "term": "conservative degrees of freedom",
+   "aliases": [],
+   "taughtIn": "welch-t",
+   "dependsOn": [
+    "welch-degrees-of-freedom"
+   ]
   }
  ],
  "circularDependencies": []

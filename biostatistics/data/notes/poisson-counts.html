@@ -1,0 +1,57 @@
+<p>A biologist lays a grid over a forest floor and counts the oak seedlings in each square. Some squares have none, and one has seven. Is something special about the square with seven? Or is that just what happens when seedlings land anywhere, by pure chance? To answer, you need to know what pure chance looks like.</p>
+
+<h2>Events without trials</h2>
+<p>The binomial distribution counts successes in a fixed number of trials. Here there are no trials. You can count the seedlings that are there, but not the ones that are "not there". The same is true for calls in an hour, mutations in a stretch of DNA, or bacteria in a drop of water.</p>
+<p>The <b>Poisson distribution</b> (say "pwah-SOHN", after the French mathematician Siméon Denis Poisson) describes such counts when</p>
+<ul>
+<li>events happen independently, so one does not attract or repel another,</li>
+<li>the average rate is the same everywhere, or all the time,</li>
+<li>two events do not happen at exactly the same point.</li>
+</ul>
+<p>With a mean of μ events per unit, the chance of <i>k</i> events in one unit is</p>
+<p>$$P(X = k) = \frac{\mu^k e^{-\mu}}{k!} \qquad e = 2.718...$$</p>
+<p>Many books write λ (lambda) in place of μ. The value for no events is short: $P(0) = e^{-\mu}$, because $\mu^0$ and 0! are both 1.</p>
+<div class="worked">
+<p><b>Worked problem: seedlings.</b> Oak seedlings are scattered at random with a mean of 1.2 per square. What proportion of squares should have no seedling, exactly 2, and at least 3?</p>
+<p><b>1. None:</b> $e^{-1.2} = 0.301$.</p>
+<p><b>2. One:</b> $1.2 \times 0.301 = 0.361$.</p>
+<p><b>3. Two:</b> $\frac{1.2^2 \times 0.301}{2} = 0.217$.</p>
+<p><b>4. At least 3:</b> 1 − (0.301 + 0.361 + 0.217) = 0.121.</p>
+<p><b>5. In real squares.</b> Of 200 squares, about 60 should be empty and about 24 should have 3 or more. Crowded squares appear with no cause but chance.</p>
+</div>
+
+<h2>Match the mean to the unit</h2>
+<p>The mean belongs to a unit. If there are 1.2 seedlings per square, there are 2.4 per two squares and 0.6 per half square. Change the mean first, then use the formula.</p>
+<div class="worked">
+<p><b>Worked problem: a longer watch.</b> Shooting stars appear at an average of 5 per hour. How likely is it that you see at least one in the next 12 minutes?</p>
+<p><b>1. New mean:</b> 12 minutes is 0.2 hours, so μ = 5 × 0.2 = 1.0.</p>
+<p><b>2. None:</b> $e^{-1} = 0.368$.</p>
+<p><b>3. At least one:</b> 1 − 0.368 = 0.632.</p>
+</div>
+
+<h2>Mean and variance are equal</h2>
+<p>A Poisson variable has a variance equal to its mean, so its standard deviation is √μ. One number fixes everything. For a small mean the distribution leans to the right. For a large one it is close to symmetric.</p>
+<figure id="fig-means" data-fig="poisson-three-means"><figcaption>The larger the mean, the wider and the more symmetric the distribution.</figcaption></figure>
+<p>This gives a quick check of real data. Work out the <b>variance-to-mean ratio</b> of your counts.</p>
+<table class="compare">
+<thead><tr><th>Ratio</th><th>Pattern</th><th>Typical reason</th></tr></thead>
+<tbody>
+<tr><th>about 1</th><td>random</td><td>events ignore each other</td></tr>
+<tr><th>above 1</th><td>clumped</td><td>young stay near parents, good spots are few, illness spreads</td></tr>
+<tr><th>below 1</th><td>evenly spaced</td><td>animals defend space, plants compete for water</td></tr>
+</tbody>
+</table>
+<figure id="fig-patterns" data-fig="poisson-three-patterns"><figcaption>Even the random plot has empty squares and small groups. People often take such groups for a real cluster.</figcaption></figure>
+<p>Try it on eight squares with 0, 0, 0, 1, 1, 2, 5 and 7 seedlings. The mean is 2. The squared distances from it add up to 48, so the variance is 48/7 = 6.9. The ratio is 6.9/2 = 3.4, which points to clumps. Squares under a parent tree are full, and the others are nearly empty.</p>
+<p>In living nature, <b>clumped</b> counts are the most common. Statisticians call this overdispersion. A sample will hardly ever give a ratio of exactly 1, so do not read much into 1.1. Chapter 11 has a test for whether counts fit a Poisson distribution.</p>
+
+<h2>A stand-in for the binomial</h2>
+<p>Suppose a mutation appears in 1 of 20,000 cells, and you look at 50,000 cells. This is binomial, but 50,000! is no fun. When <i>n</i> is large and <i>p</i> is small, a Poisson distribution with μ = <i>np</i> gives almost the same probabilities. Here μ = 2.5, and the chance of finding no mutant is $e^{-2.5} = 0.082$. A common rule asks for <i>n</i> of at least 100 and <i>np</i> of at most 10.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the mean of the wrong unit.</b> Per hour is not per night.</li>
+<li><b>Forgetting the factorial.</b> Divide by <i>k</i>!, not by <i>k</i>.</li>
+<li><b>Expecting each unit to hold the mean.</b> With a mean of 1.2, almost a third of the squares are empty.</li>
+<li><b>Using it for events that spread.</b> Cases of measles in a school set off more cases, so they are not independent.</li>
+</ul>

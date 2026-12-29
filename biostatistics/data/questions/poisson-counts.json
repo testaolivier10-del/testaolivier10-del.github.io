@@ -1,0 +1,769 @@
+{
+ "stimuli": {
+  "poisson-counts-s1": {
+   "kind": "quantitative",
+   "title": "Orchids in square plots",
+   "text": "Orchids are scattered at random over a large meadow, with a mean of 2.0 plants per square meter. Let <i>X</i> be the number in a random plot of one square meter.",
+   "invented": true,
+   "table": {
+    "caption": "Poisson distribution with a mean of 2.0 (invented data for practice)",
+    "cols": [
+     "Orchids, x",
+     "Probability"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.135"
+     ],
+     [
+      "1",
+      "0.271"
+     ],
+     [
+      "2",
+      "0.271"
+     ],
+     [
+      "3",
+      "?"
+     ],
+     [
+      "4",
+      "0.090"
+     ],
+     [
+      "5 or more",
+      "0.053"
+     ]
+    ]
+   }
+  },
+  "poisson-counts-s2": {
+   "kind": "quantitative",
+   "title": "Barnacles, ants and buttercups",
+   "text": "A student counts three kinds of organisms in 50 equal plots each, and finds the mean and variance of the counts.",
+   "invented": true,
+   "table": {
+    "caption": "Counts in plots (invented data for practice)",
+    "cols": [
+     "Organism",
+     "Mean per plot",
+     "Variance"
+    ],
+    "rows": [
+     [
+      "Barnacles",
+      "6.0",
+      "21.0"
+     ],
+     [
+      "Ant nests",
+      "4.0",
+      "1.2"
+     ],
+     [
+      "Buttercups",
+      "3.0",
+      "3.2"
+     ]
+    ]
+   }
+  },
+  "poisson-counts-s3": {
+   "kind": "quantitative",
+   "title": "Calls to a night line",
+   "text": "A poison information line gets an average of 1.5 calls an hour at night. Calls come independently of each other.",
+   "invented": true,
+   "table": {
+    "caption": "Program output: Poisson, mean 1.5 (invented data for practice)",
+    "cols": [
+     "Calls in an hour, k",
+     "P(X ≤ k)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.2231"
+     ],
+     [
+      "1",
+      "0.5578"
+     ],
+     [
+      "2",
+      "0.8088"
+     ],
+     [
+      "3",
+      "0.9344"
+     ],
+     [
+      "4",
+      "0.9814"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-poisson-counts-1",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which count is most likely to follow a Poisson distribution?",
+   "options": [
+    "Boys among the next 10 births",
+    "Meteors seen in an hour",
+    "Births until the first girl",
+    "The height of a random adult"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With a Poisson count you can say how many events happened, but not how many did not happen.",
+    "options": [
+     "That has a fixed number of trials, so it is binomial.",
+     "Right: events that come independently, at some average rate, in a stretch of time.",
+     "That counts trials until a success. It is geometric.",
+     "That is a measurement, not a count."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-2",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the probability of exactly 3 orchids. Then give its value.",
+   "stimulus": "poisson-counts-s1",
+   "why": {
+    "correct": "$\\frac{2^3 e^{-2}}{3!} = \\frac{8 \\times 0.1353}{6} = 0.180$."
+   },
+   "setup": {
+    "answer": "2^3 * e^(-2) / 3!",
+    "mistakes": [
+     {
+      "expr": "2^3 * e^(-2)",
+      "why": "The last step is missing: divide by 3! = 6."
+     },
+     {
+      "expr": "3^2 * e^(-3) / 2!",
+      "why": "You swapped the mean and the count. The mean is 2 and the count is 3."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "poisson",
+      "args": [
+       3,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "bst-poisson-counts-3",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that a plot has at least one orchid?",
+   "stimulus": "poisson-counts-s1",
+   "why": {
+    "correct": "$1 - e^{-2} = 1 - 0.135 = 0.865$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "poisson",
+       "args": [
+        0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "poisson",
+       "args": [
+        0,
+        2
+       ]
+      },
+      "why": "That is the chance of an empty plot. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "poisson",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is exactly one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-4",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that a plot of <i>half</i> a square meter has no orchid?",
+   "stimulus": "poisson-counts-s1",
+   "why": {
+    "correct": "Half the area has half the mean: 1.0 plant. So $e^{-1} = 0.368$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "poisson",
+     "args": [
+      0,
+      1
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "poisson",
+       "args": [
+        0,
+        2
+       ]
+      },
+      "why": "The mean has to match the size of the plot. Half a square meter has a mean of 1."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        {
+         "fn": "poisson",
+         "args": [
+          0,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Halve the mean, not the probability."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-5",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of <i>X</i>?",
+   "stimulus": "poisson-counts-s1",
+   "why": {
+    "correct": "The variance of a Poisson variable equals its mean, 2.0. So the standard deviation is $\\sqrt{2} = 1.41$ plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the variance. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-6",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the variance-to-mean ratio for the barnacles?",
+   "stimulus": "poisson-counts-s2",
+   "why": {
+    "correct": "$\\frac{21.0}{6.0} = 3.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        21
+       ]
+      },
+      "why": "Put the variance on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-7",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pattern do the barnacle counts suggest?",
+   "stimulus": "poisson-counts-s2",
+   "options": [
+    "Clumped: they settle in groups",
+    "Random: they settle anywhere",
+    "Even: they keep their distance",
+    "Unclear: a ratio says nothing about patterns"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Barnacle larvae settle near other barnacles, so finding one makes another nearby more likely.",
+    "options": [
+     "Right: the variance is 3.5 times the mean. Some plots are crowded and others are empty.",
+     "A random pattern has a variance near the mean, 6.0.",
+     "An even pattern has a variance below the mean.",
+     "Comparing the variance with the mean is a standard way to describe a pattern."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-8",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could explain the ant nests, with a variance far below the mean?",
+   "stimulus": "poisson-counts-s2",
+   "options": [
+    "Nests attract other nests, so that they form clusters",
+    "Nests lie at random, and the student was lucky",
+    "Colonies drive others away, so nests are spread out",
+    "The plots were much too small to hold a nest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each organism that fights for space tends toward even spacing.",
+    "options": [
+     "That would raise the variance above the mean.",
+     "A ratio of 0.3 in 50 plots is far from the 1 of a random pattern.",
+     "Right: each plot then holds about the same number.",
+     "Then most counts would be 0, and the mean would not be 4."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-9",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which organism would a Poisson distribution give good probabilities?",
+   "stimulus": "poisson-counts-s2",
+   "options": [
+    "Barnacles",
+    "Ant nests",
+    "Barnacles and buttercups",
+    "Buttercups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A Poisson distribution has a variance equal to its mean. Checking this takes ten seconds.",
+    "options": [
+     "They are clumped. The Poisson distribution would predict too few empty and too few crowded plots.",
+     "They are too evenly spaced for it.",
+     "Barnacles have a variance 3.5 times the mean.",
+     "Right: 3.2 is close to 3.0."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-10",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "One nurse can handle 3 calls an hour. In what proportion of hours are there more?",
+   "stimulus": "poisson-counts-s3",
+   "why": {
+    "correct": "\"More than 3\" is 1 minus \"3 or fewer\": $1 - 0.9344 = 0.0656$, or about 1 hour in 15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "poisson",
+           "args": [
+            0,
+            1.5
+           ]
+          },
+          {
+           "fn": "poisson",
+           "args": [
+            1,
+            1.5
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "poisson",
+           "args": [
+            2,
+            1.5
+           ]
+          },
+          {
+           "fn": "poisson",
+           "args": [
+            3,
+            1.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.1912,
+      "why": "You used the row for 2. That gives 3 or more, and 3 calls can still be handled."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-11",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability of no call at all in a two-hour stretch?",
+   "stimulus": "poisson-counts-s3",
+   "why": {
+    "correct": "The mean for two hours is 3.0, so $e^{-3} = 0.0498$. That is also $0.2231^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "poisson",
+     "args": [
+      0,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "poisson",
+       "args": [
+        0,
+        1.5
+       ]
+      },
+      "why": "That is for one hour. Double the mean."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "poisson",
+         "args": [
+          0,
+          1.5
+         ]
+        }
+       ]
+      },
+      "why": "Both hours have to be quiet, so chances multiply. They do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-12",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a news story about toxic mushrooms, calls arrive in bursts. Why does the Poisson distribution no longer fit?",
+   "stimulus": "poisson-counts-s3",
+   "options": [
+    "The mean number of calls has gone up",
+    "Calls are no longer independent of each other",
+    "The number of calls is no longer a whole number",
+    "More people live in the region than before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bursts make the variance larger than the mean, just like clumps in space.",
+    "options": [
+     "A larger mean alone is no problem. Any mean will do.",
+     "Right: one cause sets off many calls, and the average rate changes from hour to hour.",
+     "Calls are still counted.",
+     "A change in size would alter the mean, not the pattern."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-13",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rare reaction strikes 1 in 5,000 people given a vaccine. In a town, 10,000 people get it. Use a Poisson distribution to find the probability of no reaction at all.",
+   "why": {
+    "correct": "The mean is $10000 \\times \\frac{1}{5000} = 2$, so $e^{-2} = 0.135$. The exact binomial value is 0.1353 as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "poisson",
+     "args": [
+      0,
+      2
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "The expected number is 2, but a count of 0 can still happen. Use the formula with a mean of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-14",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Flies lay eggs at random on 80 slices of fruit, with a mean of 2.5 eggs per slice. How many slices would you expect to stay free of eggs?",
+   "why": {
+    "correct": "$e^{-2.5} = 0.0821$, and $80 \\times 0.0821 = 6.6$ slices. Even with 2.5 eggs per slice on average, some slices escape."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "poisson",
+       "args": [
+        0,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "poisson",
+       "args": [
+        0,
+        2.5
+       ]
+      },
+      "why": "That is the probability for one slice. Multiply by 80."
+     },
+     {
+      "value": 32,
+      "why": "You divided 80 by the mean. Use the chance of zero eggs, e to the power −2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-15",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "When is it safe to use a Poisson distribution in place of a binomial one?",
+   "options": [
+    "When <i>n</i> is small and <i>p</i> is near 0.5",
+    "When <i>n</i> and <i>p</i> are both large",
+    "When <i>n</i> is large and <i>p</i> is small",
+    "When the trials depend on each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A common rule of thumb asks for <i>n</i> of at least 100 and <i>np</i> of 10 or less. Some books use other numbers.",
+    "options": [
+     "There the two shapes differ a good deal.",
+     "Then the count is close to <i>n</i>, and the spread is far below that of a Poisson.",
+     "Right: then 1 − <i>p</i> is almost 1, so the variance <i>np</i>(1 − <i>p</i>) is almost the mean <i>np</i>.",
+     "Neither distribution allows that."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-16",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true of each Poisson distribution? Select all that apply.",
+   "options": [
+    "Its variance is equal to its mean",
+    "Its largest possible value is <i>n</i>",
+    "Its mean has to be a whole number",
+    "It is less skewed when its mean is larger"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "One number, the mean, fixes the whole distribution.",
+    "options": [
+     "Right: this is the mark of the Poisson distribution.",
+     "There is no <i>n</i>. Any count can happen, though large ones are very unlikely.",
+     "The mean is an average, such as 1.5 calls. The counts are whole.",
+     "Right: a mean of 1 gives a long right tail, and a mean of 30 looks almost symmetric."
+    ]
+   }
+  },
+  {
+   "id": "bst-poisson-counts-17",
+   "unit": "distributions",
+   "topic": "poisson-counts",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lake has on average 3 zebra mussels per 10 stones. Complete the statement, assuming a random pattern.",
+   "why": {
+    "correct": "Always fit the mean to the size of the unit first."
+   },
+   "specific": {
+    "frame": "For 20 stones the mean is ___ mussels, the variance is ___, and the probability of finding none is ___.",
+    "slots": {
+     "a": {
+      "label": "Mean",
+      "options": [
+       "6",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for 10 stones. Twice as many stones have twice the mean."
+      }
+     },
+     "b": {
+      "label": "Variance",
+      "options": [
+       "6",
+       "2.45",
+       "36"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the standard deviation.",
+       "2": "Do not square. The variance equals the mean."
+      }
+     },
+     "c": {
+      "label": "None",
+      "options": [
+       "0.0025",
+       "0.0498",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for 10 stones, with a mean of 3.",
+       "2": "It is small, but not zero."
+      }
+     }
+    },
+    "model": "For 20 stones the mean is 6 mussels, the variance is 6, and the probability of finding none is 0.0025."
+   }
+  }
+ ]
+}
