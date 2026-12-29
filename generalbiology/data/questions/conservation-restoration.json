@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "conservation-restoration-s1": {
+   "kind": "quantitative",
+   "title": "The return of the Iberian lynx",
+   "text": "The Iberian lynx is a cat of Spain and Portugal that lives mostly on rabbits. Around 2002 it was close to extinction. Since then people have brought back rabbits, made roads safer and bred lynx in centers. From 2011 to 2025, 424 of them were released.",
+   "source": "Census of Spain and Portugal, Spanish environment ministry (MITECO), June 2026",
+   "table": {
+    "caption": "Counts of the Iberian lynx",
+    "cols": [
+     "Year",
+     "Lynx counted"
+    ],
+    "rows": [
+     [
+      "2002",
+      "94"
+     ],
+     [
+      "2021",
+      "1,365"
+     ],
+     [
+      "2024",
+      "2,401"
+     ],
+     [
+      "2025",
+      "2,663"
+     ]
+    ]
+   }
+  },
+  "conservation-restoration-s2": {
+   "kind": "quantitative",
+   "title": "Bridges for gliders",
+   "text": "A wide highway cuts a wood in Australia in two. Small gliding marsupials live on both sides and cannot glide across it. Rope bridges are hung over the road. Hair samples show how much the two sides differ genetically (0 = no difference).",
+   "invented": true,
+   "table": {
+    "caption": "Gliders on two sides of a road (invented data for practice)",
+    "cols": [
+     "",
+     "Before the bridges",
+     "5 years after",
+     "10 years after"
+    ],
+    "rows": [
+     [
+      "Crossings per week",
+      "0",
+      "6",
+      "21"
+     ],
+     [
+      "Genetic difference between the sides",
+      "0.12",
+      "0.10",
+      "0.05"
+     ]
+    ]
+   }
+  },
+  "conservation-restoration-s3": {
+   "kind": "quantitative",
+   "title": "Planting a bay",
+   "text": "Seagrass in a bay died from dirty water 60 years ago. The water has been clean for 15 years, but no seagrass came back, since the nearest plants are 90 km away. A team sows seeds on 10 plots and leaves 10 plots bare.",
+   "invented": true,
+   "table": {
+    "caption": "Seagrass plots (invented data for practice)",
+    "cols": [
+     "Year",
+     "Sown plots: ground covered (%)",
+     "Sown plots: young crabs per m²",
+     "Bare plots: ground covered (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "0.3",
+      "0"
+     ],
+     [
+      "4",
+      "31",
+      "2.1",
+      "0"
+     ],
+     [
+      "8",
+      "78",
+      "6.4",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-conservation-restoration-1",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the number grow from 2024 to 2025?",
+   "stimulus": "conservation-restoration-s1",
+   "why": {
+    "correct": "$\\frac{2{,}663 - 2{,}401}{2{,}401} = 0.109$, or 10.9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2663,
+        2401
+       ]
+      },
+      2401
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "value": 262,
+      "why": "That is the number of lynx added. Divide by the count of 2024."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        262,
+        2663
+       ]
+      },
+      "why": "Divide by the starting number, 2,401."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-2",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2025, 542 females bred or held a territory. Suppose 400 males fathered all the young. What is the effective population size? Use $N_e = \\frac{4mf}{m + f}$ from Mutation, genetic drift and gene flow.",
+   "stimulus": "conservation-restoration-s1",
+   "why": {
+    "correct": "$N_e = \\frac{4 \\times 400 \\times 542}{400 + 542} = \\frac{867{,}200}{942} = 921$, far below the 2,663 that were counted."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effectiveN",
+     "args": [
+      400,
+      542
+     ]
+    },
+    "prob": false,
+    "unit": "lynx",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 942,
+      "why": "That is the sum. The formula lowers it when the sexes are unequal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-3",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The last lynx lived in two small, separate groups. Why did managers mix animals from both groups when they bred them?",
+   "stimulus": "conservation-restoration-s1",
+   "options": [
+    "To make the two groups fight less in the wild",
+    "To raise the number of lynx in each litter",
+    "To bring back alleles lost by drift",
+    "To form a new species with better hunting skills"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bringing in new alleles to save a small population is called genetic rescue.",
+    "options": [
+     "Mixing animals does not change how they behave to rivals.",
+     "The size of a litter is not the aim.",
+     "Right: gene flow between them raises genetic diversity and lowers inbreeding.",
+     "Both groups belong to one species, and so do their young."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-4",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure treats the cause of the decline, and not just its result?",
+   "stimulus": "conservation-restoration-s1",
+   "options": [
+    "Bringing back rabbits",
+    "Breeding lynx in centers",
+    "Counting the lynx each year",
+    "Keeping frozen sperm of rare males"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both kinds are needed when a species is down to a few dozen.",
+    "options": [
+     "Right: without food and space, released animals would die as the others did.",
+     "This adds animals, but it does not change what killed them.",
+     "Counts show if the plan works. They do not help the animals directly.",
+     "This saves alleles for later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-5",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the genetic difference shrink?",
+   "stimulus": "conservation-restoration-s2",
+   "options": [
+    "Mutation makes the same new alleles on both sides",
+    "Gliders cross and breed on the other side",
+    "Genetic drift is stronger in larger groups of animals",
+    "Natural selection favors gliders that use ropes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bridge is a movement corridor.",
+    "options": [
+     "This would be an unlikely accident, and mutation is slow.",
+     "Right: this is gene flow, and it makes populations more alike.",
+     "Drift is weaker in larger groups, and it makes populations differ more.",
+     "This would not make the two sides alike in general."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-6",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Crossings rose in the first five years, but the genetic difference hardly changed. Why?",
+   "stimulus": "conservation-restoration-s2",
+   "options": [
+    "The gliders that crossed were too young to walk",
+    "The hair samples were mixed up in the lab",
+    "Crossing has no effect on the genes of a population of gliders",
+    "Alleles spread when newcomers breed, which takes time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why projects need to be watched for many years.",
+    "options": [
+     "Young that cannot walk do not cross.",
+     "There is no sign of this, and a simpler reason exists.",
+     "After ten years the effect is clear.",
+     "Right: there is a delay between the first visits and a change in the gene pool."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-7",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which risk do corridors bring with them?",
+   "stimulus": "conservation-restoration-s2",
+   "options": [
+    "Animals on both sides forget how to glide",
+    "The two populations lose alleles by mixing",
+    "A disease can cross as well",
+    "The road becomes wider"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In most cases studied, the gains were larger than the harm.",
+    "options": [
+     "The ropes do not change this skill in the woods.",
+     "Mixing adds alleles to both.",
+     "Right: what joins animals also joins their parasites.",
+     "A rope does not affect the road."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-8",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What held the seagrass back before the sowing?",
+   "stimulus": "conservation-restoration-s3",
+   "options": [
+    "Dirty water",
+    "A lack of seeds",
+    "The young crabs",
+    "A lack of light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before you restore a place, find out what limits it. Here it was arrival, as on a distant island.",
+    "options": [
+     "It had been clean for 15 years.",
+     "Right: the bare plots stayed bare, and the sown ones filled up.",
+     "They came with the seagrass.",
+     "Then the sown plants would have died too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-9",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Seagrass gives shelter to crabs and fish and holds the mud in place. What is it called in ecology?",
+   "stimulus": "conservation-restoration-s3",
+   "options": [
+    "An invasive species",
+    "A tertiary consumer",
+    "A parasite of the crabs",
+    "A foundation species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Restoring such a species first often lets the rest return by itself.",
+    "options": [
+     "It is native to the bay.",
+     "It is a plant, a producer.",
+     "The crabs gain from it.",
+     "Right: planting it brings back a frame in which many others live."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-10",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many times did the number of young crabs in the sown plots rise from year 1 to year 8?",
+   "stimulus": "conservation-restoration-s3",
+   "why": {
+    "correct": "$\\frac{6.4}{0.3} = 21$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.4,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 6.1,
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-11",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a region a biodiversity hotspot?",
+   "options": [
+    "Many endemic species and little habitat left",
+    "A hot climate and many animals of large size",
+    "Many parks and few people",
+    "A high net primary production"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About 36 regions are listed. Together the habitat that is left in them covers about 2.5% of the land.",
+    "options": [
+     "Right: so a small area holds much that could be lost.",
+     "Some hotspots are cool mountains, and size does not count.",
+     "That describes how a region is managed.",
+     "Some hotspots are dry and make little new plant mass."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-12",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trout population has fallen to 30 fish. The young are weak, and half of the eggs do not hatch. New trout from a healthy river are added. What result would show that inbreeding was the problem?",
+   "options": [
+    "More fish are in the river on the day after",
+    "Eggs with one new parent hatch more often",
+    "The new trout grow larger than the old ones",
+    "The old trout live a few years longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the eggs of two old trout still hatch badly in the same water, the water is not the reason.",
+    "options": [
+     "This is just because fish were added.",
+     "Right: they are heterozygous for more genes, so harmful recessive alleles are hidden.",
+     "Food could explain that.",
+     "New genes do not change fish that are already grown."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-13",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A model says that a population of 200 parrots dies out within 100 years in 90 of 1,000 runs. A population of 80 dies out in 340 runs. A plan calls for at least a 95% chance of lasting 100 years. What is the chance for the 200 parrots, in percent?",
+   "why": {
+    "correct": "It lasts in $1{,}000 - 90 = 910$ runs, or 91%. That is below 95%, so the minimum viable population is above 200."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        90
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the chance of dying out. Ask how often it lasts."
+     },
+     {
+      "value": 66,
+      "why": "That is the population of 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-14",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Wild ginseng is dug for its roots. Collectors agree to leave all young plants and to push the red seeds of each plant they dig into the soil. Why can this be sustainable?",
+   "options": [
+    "Roots grow back after they have been dug",
+    "Seeds have no value for the plant",
+    "Ginseng does better when it is dug",
+    "New plants can replace those that are taken"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Counting the plants each year shows if the plan works.",
+    "options": [
+     "A plant that is dug up is gone.",
+     "They are its offspring, and that is the point.",
+     "The plant that is dug dies.",
+     "Right: a harvest lasts if births keep up with it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-15",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On bare ground left by a mine, planted oaks die for lack of nitrogen. What would a restoration team most likely plant first?",
+   "options": [
+    "A dense stand of older oaks",
+    "Grasses that need rich soil",
+    "Alders, which have nitrogen-fixing partners",
+    "Nothing, since plants harm bare soil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This speeds up succession by facilitation.",
+    "options": [
+     "They would lack nitrogen as well.",
+     "The soil is poor.",
+     "Right: their fallen leaves add nitrogen to the soil, and oaks can follow.",
+     "Plants hold soil and build it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-16",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A country can protect 600 km² of a forest. Which arguments speak for one large reserve? Select all that apply.",
+   "options": [
+    "One fire or disease could sweep through the whole of it",
+    "It has less edge for its area",
+    "Several reserves could include different kinds of forest",
+    "Animals that need a lot of space can hold a large population there"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The answer depends on the species and the place. Many plans combine large cores with smaller reserves and corridors.",
+    "options": [
+     "Not right: this speaks for several separate reserves.",
+     "Right: more of it is interior.",
+     "Not right: this speaks for several reserves.",
+     "Right: a bear or a jaguar may need tens of km² each."
+    ]
+   }
+  },
+  {
+   "id": "gbi-conservation-restoration-17",
+   "unit": "ecosystems-global-change",
+   "topic": "conservation-restoration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Costa Rica has parks with a ring of farms and managed forest around them. Complete the description.",
+   "why": {
+    "correct": "This is called a zoned reserve."
+   },
+   "specific": {
+    "frame": "In the core, nature is ___. In the ring around it, people ___. The aim is that people have a ___ in keeping the forest.",
+    "slots": {
+     "a": {
+      "label": "Core",
+      "options": [
+       "left mostly undisturbed",
+       "turned into farmland"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The core is the protected part."
+      }
+     },
+     "b": {
+      "label": "Ring",
+      "options": [
+       "live and earn money without clearing the forest",
+       "may not enter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ring is where people live and work."
+      }
+     },
+     "c": {
+      "label": "Aim",
+      "options": [
+       "gain",
+       "loss"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plans that harm people nearby seldom last."
+      }
+     }
+    },
+    "model": "In the core, nature is left mostly undisturbed. In the ring around it, people live and earn money without clearing the forest. The aim is that people have a gain in keeping the forest."
+   }
+  }
+ ]
+}
