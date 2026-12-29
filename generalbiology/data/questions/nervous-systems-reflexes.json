@@ -480,9 +480,9 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "You step barefoot on a sharp shell and pull your foot up before you feel pain. Which statements are right? Select all that apply.",
+   "q": "Your hand brushes a cactus, and your arm pulls back before you feel pain. Which statements are right? Select all that apply.",
    "options": [
-    "The order to lift the foot comes from the brain",
+    "The order to pull back comes from the brain",
     "Interneurons in the spinal cord take part",
     "The path has no synapses, which is why it is fast",
     "The muscles are told by the autonomic nervous system"
@@ -491,7 +491,7 @@
     1
    ],
    "why": {
-    "correct": "At the same time, other interneurons make the opposite leg stiffen, so you do not fall.",
+    "correct": "At the same time, other interneurons silence the muscles that would straighten the arm.",
     "options": [
      "Not right: it comes from the spinal cord. The brain hears of it a moment later.",
      "Right: they link the sensory neuron to motor neurons of several muscles.",
@@ -508,7 +508,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "A person’s spinal cord is cut through at chest height. Tapping the knee still makes the leg kick. Why?",
+   "q": "A year ago, a person’s spinal cord was cut through at chest height. Tapping the knee makes the leg kick. Why?",
    "options": [
     "The cut ends grew together again",
     "The brain sends its order through the blood",
@@ -517,7 +517,7 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "The person cannot feel the tap or kick on purpose, since both need a link to the brain.",
+    "correct": "The person cannot feel the tap or kick on purpose, since both need a link to the brain. (In the first days or weeks after such an injury, reflexes are often missing.)",
     "options": [
      "Axons of the human spinal cord hardly regrow.",
      "The kick comes far too fast for that.",
@@ -534,19 +534,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A signal runs 0.9 m from the foot to the spinal cord at 60 m/s and 0.9 m back at 90 m/s. Three synapses take 0.5 ms each. Set up the total time in ms.",
+   "q": "A signal runs 1.1 m from the foot to the spinal cord at 55 m/s and 1.1 m back at 88 m/s. Three synapses take 0.5 ms each. Set up the total time in ms.",
    "why": {
-    "correct": "In: 15 ms. Out: 10 ms. Synapses: 1.5 ms. Total: 26.5 ms."
+    "correct": "In: 20 ms. Out: 12.5 ms. Synapses: 1.5 ms. Total: 34 ms."
    },
    "setup": {
-    "answer": "0.9/60*1000+0.9/90*1000+3*0.5",
+    "answer": "1.1/55*1000+1.1/88*1000+3*0.5",
     "mistakes": [
      {
-      "expr": "1.8/150*1000+3*0.5",
+      "expr": "2.2/143*1000+3*0.5",
       "why": "Do not add the speeds. Work out the time of each stretch."
      },
      {
-      "expr": "0.9/60*1000+0.9/90*1000+0.5",
+      "expr": "1.1/55*1000+1.1/88*1000+0.5",
       "why": "There are three synapses, so count 0.5 ms three times."
      }
     ],
@@ -561,8 +561,8 @@
          {
           "fn": "div",
           "args": [
-           0.9,
-           60
+           1.1,
+           55
           ]
          }
         ]
@@ -574,8 +574,8 @@
          {
           "fn": "div",
           "args": [
-           0.9,
-           90
+           1.1,
+           88
           ]
          }
         ]

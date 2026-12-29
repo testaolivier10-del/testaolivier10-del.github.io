@@ -53,40 +53,46 @@
   },
   "action-potentials-s2": {
    "kind": "quantitative",
-   "title": "Stronger and stronger",
-   "text": "The axon of a sea slug gets a tap of electric current, a bit stronger each time. The sensor sits 5 mm away from the tap. The axon rests at −65 mV.",
+   "title": "A steady current",
+   "text": "An axon of a sea slug rests at −65 mV. A lab sends a steady current into it for 100 ms, a bit stronger each time. A sensor 5 mm along the axon counts the action potentials that pass and measures how high they peak.",
    "invented": true,
    "table": {
-    "caption": "Five taps on one axon (invented data for practice)",
+    "caption": "Five currents into one axon (invented data for practice)",
     "cols": [
-     "Tap",
-     "Voltage made by the tap itself (mV)",
+     "Test",
+     "Voltage made by the current itself (mV)",
+     "Action potentials at the sensor",
      "Peak at the sensor (mV)"
     ],
     "rows": [
      [
       "1",
       "−61",
-      "−65"
+      "0",
+      "none"
      ],
      [
       "2",
       "−57",
-      "−65"
+      "0",
+      "none"
      ],
      [
       "3",
       "−52",
+      "2",
       "+30"
      ],
      [
       "4",
       "−46",
+      "5",
       "+30"
      ],
      [
       "5",
       "−40",
+      "9",
       "+30"
      ]
     ]
@@ -296,12 +302,12 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "Look for the step from no signal to a full one.",
+    "correct": "Look for the step from no action potential to the first ones.",
     "options": [
-     "Tap 1 reached −61 mV and nothing arrived at the sensor.",
-     "Tap 2 reached −57 mV and still nothing arrived.",
-     "Right: tap 2 failed and tap 3 worked.",
-     "Tap 3, at −52 mV, had already fired the axon."
+     "Test 1 reached −61 mV and nothing arrived at the sensor.",
+     "Test 2 reached −57 mV and still nothing arrived.",
+     "Right: test 2 failed and test 3 worked.",
+     "Test 3, at −52 mV, had already fired the axon."
     ]
    }
   },
@@ -313,7 +319,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Tap 2 changed the voltage by 8 mV. Why did the sensor, 5 mm away, see nothing?",
+   "q": "The current of test 2 changed the voltage by 8 mV. Why did the sensor, 5 mm away, see nothing?",
    "stimulus": "action-potentials-s2",
    "options": [
     "The axon was still in its refractory period at that moment",
@@ -340,22 +346,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "What will the sensor show if a sixth tap is stronger still and reaches −35 mV?",
+   "q": "In a sixth test, the current is stronger still and reaches −35 mV. What will the sensor most likely show?",
    "stimulus": "action-potentials-s2",
    "options": [
-    "A peak of about +45 mV",
-    "A peak of about +20 mV",
-    "No peak, because the tap is too strong",
-    "A peak of about +30 mV"
+    "More action potentials, with peaks of about +45 mV",
+    "Fewer action potentials, with peaks of about +20 mV",
+    "A flat line, because the current is too strong",
+    "More action potentials, with peaks of about +30 mV"
    ],
    "correct": 3,
    "why": {
-    "correct": "The strength of a stimulus shows up in how often a neuron fires.",
+    "correct": "The strength of a stimulus shows up in how often a neuron fires, up to the limit set by its refractory period.",
     "options": [
-     "The size does not grow with the stimulus.",
-     "The size does not shrink with it either.",
-     "Anything above threshold fires the axon.",
-     "Right: all or none."
+     "There will be more of them, but their size does not grow with the stimulus.",
+     "Number and size both go the wrong way. From test 3 to test 5 the count rose and the peak stayed.",
+     "A voltage above threshold fires the axon.",
+     "Right: all or none in size, but more of them."
     ]
    }
   },
@@ -545,36 +551,30 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "After each action potential, an axon cannot fire again for 2.5 ms. What is the largest number of action potentials it can send per second?",
+   "q": "An axon of an electric fish can fire up to 500 times per second and no faster. About how long is its refractory period, in ms?",
    "why": {
-    "correct": "One second is 1,000 ms: $\\frac{1{,}000}{2.5} = 400$ per second."
+    "correct": "One second is 1,000 ms: $\\frac{1{,}000}{500} = 2$ ms from one action potential to the next."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       1000,
-      2.5
+      500
      ]
     },
     "prob": false,
-    "unit": "per second",
+    "unit": "ms",
     "askUnit": false,
-    "tol": 1,
+    "tol": 0.02,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        1000,
-        2.5
-       ]
-      },
-      "why": "You multiplied. Ask how many 2.5 ms gaps fit in 1,000 ms."
+      "value": 0.002,
+      "why": "That is in seconds. Multiply by 1,000."
      },
      {
-      "value": 0.4,
-      "why": "Turn the second into 1,000 ms first."
+      "value": 0.5,
+      "why": "Your fraction is upside down. Divide 1,000 ms by the 500 action potentials."
      }
     ]
    }
@@ -638,7 +638,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "You touch a warm cup, then a hot one. How does one sensory axon tell the brain that the second is hotter?",
+   "q": "A pencil rests on your fingertip, then someone presses it down. How does one sensory axon tell the brain that the second push is stronger?",
    "options": [
     "With a taller action potential",
     "With an action potential that travels faster",
@@ -692,12 +692,12 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Which changes would make an axon conduct faster? Select all that apply.",
+   "q": "A computer model of an axon sends a signal from one end to the other in 10 ms. Which changes would shorten that time? Select all that apply.",
    "options": [
-    "Lowering its temperature",
-    "Making it wider",
-    "Wrapping it in myelin",
-    "Giving it a stronger stimulus"
+    "Lowering the temperature",
+    "Doubling the width",
+    "Adding myelin with nodes of Ranvier",
+    "Starting it with a stronger stimulus"
    ],
    "correct": [
     1,
