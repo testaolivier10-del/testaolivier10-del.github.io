@@ -28,27 +28,43 @@
   },
   "prey-defenses-s2": {
    "kind": "quantitative",
-   "title": "Three bad-tasting beetles",
-   "text": "In a valley live 40 young birds. Each one has to taste 3 beetles of a pattern before it leaves that pattern alone. Three species of beetles taste equally bad.",
+   "title": "Chicks learn a pattern",
+   "text": "Young chicks get 10 crumbs a day, each on a small paper disc with a pattern. Bitter crumbs are pecked once and dropped. In group 1 all crumbs are bitter and carry one pattern. In group 2 all are bitter, but there are two patterns, five discs of each. In group 3 there is one pattern, and half of the crumbs taste good.",
    "invented": true,
    "table": {
-    "caption": "Beetles in the valley (invented data for practice)",
+    "caption": "Crumbs pecked per chick, out of 10 a day (invented data for practice)",
     "cols": [
-     "Species",
-     "Number of beetles"
+     "Group",
+     "Day 1",
+     "Day 2",
+     "Day 3",
+     "Day 4",
+     "Sum"
     ],
     "rows": [
      [
-      "A",
-      "2,000"
+      "1: one pattern, all bitter",
+      "8",
+      "4",
+      "2",
+      "1",
+      "15"
      ],
      [
-      "B",
-      "600"
+      "2: two patterns, all bitter",
+      "8",
+      "6",
+      "5",
+      "3",
+      "22"
      ],
      [
-      "C",
-      "150"
+      "3: one pattern, half bitter",
+      "8",
+      "7",
+      "7",
+      "6",
+      "28"
      ]
     ]
    }
@@ -253,23 +269,17 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Suppose that each species has its own pattern. What percent of species C is lost while the birds learn?",
+   "q": "What percent of the crumbs in group 1 were pecked over the four days?",
    "stimulus": "prey-defenses-s2",
    "why": {
-    "correct": "The birds take $40 \\times 3 = 120$ beetles of each pattern. For C that is $\\frac{120}{150} = 80\\%$."
+    "correct": "There were $4 \\times 10 = 40$ crumbs. $\\frac{15}{40} = 37.5\\%$. Most of the losses came on the first two days, before the chicks had learned."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        40,
-        3
-       ]
-      },
-      150
+      15,
+      40
      ]
     },
     "prob": false,
@@ -278,12 +288,12 @@
     "tol": 0.8,
     "mistakes": [
      {
-      "value": 120,
-      "why": "That is the number lost. Divide by 150."
+      "value": 15,
+      "why": "That is the number pecked. Divide by the 40 crumbs offered."
      },
      {
-      "value": 2,
-      "why": "You used 3 beetles in all. Each of the 40 birds has to learn."
+      "value": 150,
+      "why": "There were 10 crumbs on each of four days, 40 in all."
      }
     ]
    }
@@ -296,29 +306,35 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "Now all three species have the same pattern. Write the setup for the percent of beetles lost. Then give the number.",
+   "q": "All crumbs were bitter in groups 1 and 2. By what percent does sharing one pattern lower the number pecked, compared with two patterns? Write the setup, then give the number.",
    "stimulus": "prey-defenses-s2",
    "why": {
-    "correct": "The birds still take 120 in all, now from $2{,}000 + 600 + 150 = 2{,}750$ beetles: $\\frac{120}{2750} = 4.4\\%$."
+    "correct": "With two patterns 22 were pecked, with one 15. $\\frac{22 - 15}{22} = 31.8\\%$ fewer. Each new pattern has to be learned from the start."
    },
    "setup": {
-    "answer": "100 * 40 * 3 / (2000 + 600 + 150)",
+    "answer": "100 * (22 - 15) / 22",
     "mistakes": [
      {
-      "expr": "100 * 40 * 3 * 3 / (2000 + 600 + 150)",
-      "why": "There is one pattern to learn, not three."
+      "expr": "100 * (22 - 15) / 15",
+      "why": "Compare with the case of two patterns, so divide by 22."
+     },
+     {
+      "expr": "100 * 15 / 22",
+      "why": "That is what is left. The question asks for the drop."
      }
     ],
     "then": {
      "from": {
       "fn": "pct",
       "args": [
-       120,
-       2750
+       7,
+       22
       ]
      },
      "prob": false,
-     "tol": 0.05
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.4
     }
    }
   },
@@ -330,22 +346,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Which species gains most from sharing a pattern?",
+   "q": "What does group 3 show about warning patterns?",
    "stimulus": "prey-defenses-s2",
    "options": [
-    "A, since it has the most members to protect",
-    "B, since it lies between the other two",
-    "They gain the same, since the loss is 4.4% for each",
-    "C, since it was the rarest"
+    "Chicks learn fastest if some of the crumbs taste good",
+    "Chicks do not care about the taste of a crumb",
+    "A pattern works best if it is new to the chicks each day",
+    "A pattern teaches little if many of its wearers taste good"
    ],
    "correct": 3,
    "why": {
-    "correct": "So the rarest species is under the strongest selection to look like the common one.",
+    "correct": "Group 3 differs from group 1 in one thing: half of its crumbs are harmless.",
     "options": [
-     "A drops from 6% to 4.4%, a small gain.",
-     "B drops from 20% to 4.4%, less than C.",
-     "The loss is the same now. It was very different before.",
-     "Right: its loss falls from 80% to 4.4%."
+     "They learned most slowly there: still 6 of 10 on day 4.",
+     "They stopped pecking where all crumbs were bitter.",
+     "The pattern stayed the same in groups 1 and 3.",
+     "Right: a peck often paid, so the chicks went on. Harmless mimics weaken a warning in this way."
     ]
    }
   },
@@ -357,7 +373,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 1,
-   "q": "What is this kind of likeness called?",
+   "q": "Several species of bitter beetles all wear one pattern, like the crumbs in group 1. What is this kind of likeness called?",
    "stimulus": "prey-defenses-s2",
    "options": [
     "Batesian mimicry",
