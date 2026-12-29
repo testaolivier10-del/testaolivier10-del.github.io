@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "lymphoid-organs-s1": {
+   "kind": "quantitative",
+   "title": "Beads from the foot",
+   "text": "Invented data. Glowing beads are injected under the skin of a mouse’s foot and later counted in the lymph node behind the knee. Small beads can flow into lymphatic vessels. Large beads are too big to drain on their own.",
+   "invented": true,
+   "table": {
+    "caption": "Beads in the lymph node (invented data for practice)",
+    "cols": [
+     "Beads and mice",
+     "Beads in the node at 2 hours",
+     "Beads in the node at 24 hours"
+    ],
+    "rows": [
+     [
+      "Small beads, ordinary mice",
+      "9,000",
+      "9,400"
+     ],
+     [
+      "Large beads, ordinary mice",
+      "40",
+      "6,200"
+     ],
+     [
+      "Large beads, mice without dendritic cells",
+      "35",
+      "60"
+     ]
+    ]
+   }
+  },
+  "lymphoid-organs-s2": {
+   "kind": "quantitative",
+   "title": "Finding a rare match",
+   "text": "Rounded, invented values for one lymph node in a small animal. A naive T cell stays in a node for a while, leaves, and visits another.",
+   "invented": true,
+   "table": {
+    "caption": "Traffic through one node (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "T cells passing through the node each day",
+      "6,000,000"
+     ],
+     [
+      "T cells that fit one particular virus",
+      "1 in 250,000"
+     ],
+     [
+      "Usual time one T cell stays",
+      "18 hours"
+     ],
+     [
+      "Time after infection when T cells stop leaving the node",
+      "up to 3 days"
+     ]
+    ]
+   }
+  },
+  "lymphoid-organs-s3": {
+   "kind": "quantitative",
+   "title": "Removing an organ",
+   "text": "Invented data. Mice get a harmless protein either under the skin or into the blood. A week later the strength of the adaptive response is measured, as a percent of ordinary mice.",
+   "invented": true,
+   "table": {
+    "caption": "Response after a week (%) (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Protein under the skin",
+     "Protein into the blood"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "100",
+      "100"
+     ],
+     [
+      "Spleen removed",
+      "97",
+      "14"
+     ],
+     [
+      "Without lymph nodes",
+      "9",
+      "92"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-lymphoid-organs-1",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pair are the primary lymphoid organs?",
+   "options": [
+    "Spleen and lymph nodes",
+    "Bone marrow and thymus",
+    "Thymus and spleen",
+    "Tonsils and bone marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Primary: where lymphocytes grow up. Secondary: where they go to work.",
+    "options": [
+     "Mature lymphocytes respond there. They do not develop there.",
+     "Right: lymphocytes are made and mature there.",
+     "The thymus is primary, but the spleen is secondary.",
+     "The marrow is primary, but the tonsils are secondary."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-2",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the spleen filter?",
+   "options": [
+    "Lymph from the arms and legs",
+    "Air from the lungs",
+    "Food from the stomach",
+    "Blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lymph nodes filter lymph. The spleen filters blood.",
+    "options": [
+     "Lymph nodes along the way filter that.",
+     "The airways and lungs have their own defenses.",
+     "The gut has its own lymphoid tissue.",
+     "Right: it is the secondary lymphoid organ for microbes in the blood."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-3",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do large beads most likely reach the node?",
+   "stimulus": "lymphoid-organs-s1",
+   "options": [
+    "They flow in with the lymph, but slowly",
+    "They travel in the blood",
+    "Dendritic cells carry them",
+    "The node grows toward the foot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two routes to a node: free flow in lymph within hours, and delivery by cells within about a day.",
+    "options": [
+     "Then they would also arrive in mice without dendritic cells.",
+     "The node behind the knee filters lymph that comes from the foot.",
+     "Right: without these cells almost none arrive, even after 24 hours.",
+     "Nothing in the data suggests that, and small beads arrive in 2 hours."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-4",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the large beads that arrive by 24 hours in ordinary mice still arrive when dendritic cells are missing? Give one decimal place.",
+   "stimulus": "lymphoid-organs-s1",
+   "why": {
+    "correct": "60/6,200 = 0.0097, or about 1.0%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      60,
+      6200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6200,
+        60
+       ]
+      },
+      "why": "That is how many times fewer arrive. Divide 60 by 6,200 for the percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-5",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bacteria enter a cut on the hand. Which lymph nodes swell first?",
+   "stimulus": "lymphoid-organs-s1",
+   "options": [
+    "Nodes at the elbow and in the armpit",
+    "Nodes in the groin",
+    "Nodes on both sides of the neck",
+    "The nodes of the whole body at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Swelling points back to the place of infection, and doctors use that.",
+    "options": [
+     "Right: they lie along the vessels that drain the hand and arm.",
+     "They drain the legs and lower body.",
+     "They drain mainly the head and neck.",
+     "Lymph from the hand goes first to the nodes on its own route."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-6",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many T cells that fit the virus pass through this node each day?",
+   "stimulus": "lymphoid-organs-s2",
+   "why": {
+    "correct": "6,000,000 / 250,000 = 24 cells a day, about one each hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6000000.0,
+      250000
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250000,
+        24
+       ]
+      },
+      "why": "Divide the number of cells passing by 250,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-7",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose instead that the matching T cells were spread evenly in the skin and never moved, with 1 match in each 50 cm² of skin. Write the setup for the number of matching cells near a scratch that covers 0.5 cm². Then give the number.",
+   "stimulus": "lymphoid-organs-s2",
+   "why": {
+    "correct": "0.5 cm² / 50 cm² per cell = 0.01 cells. On average only 1 scratch in 100 would have a match nearby."
+   },
+   "setup": {
+    "answer": "0.5/50",
+    "mistakes": [
+     {
+      "expr": "50/0.5",
+      "why": "That is upside down. Divide the area of the scratch by the area for each cell."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.5,
+       50
+      ]
+     },
+     "prob": false,
+     "tol": 0.0006
+    }
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-8",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these two answers show about lymph nodes?",
+   "stimulus": "lymphoid-organs-s2",
+   "options": [
+    "They make new matching cells from other T cells",
+    "They bring rare cells and targets together",
+    "They store most T cells of the body until needed",
+    "They keep microbes away from T cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The lymph node solves a search problem.",
+    "options": [
+     "A T cell keeps the receptor it has. Nodes do not change it.",
+     "Right: a steady stream of T cells passes the place where samples arrive.",
+     "The cells stay for hours and move on.",
+     "They do the opposite: samples of microbes are shown to T cells there."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-9",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Early in an infection the node stops T cells from leaving for a while. What is the likely benefit?",
+   "stimulus": "lymphoid-organs-s2",
+   "options": [
+    "It keeps the virus from entering the blood",
+    "It lets the T cells rest before they divide",
+    "It gives the T cells a new receptor",
+    "More T cells see the samples"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is one reason why nodes swell. Later, the dividing of matching cells adds more.",
+    "options": [
+     "The vessels that let T cells out are not a gate for viruses.",
+     "Resting is not the point. The search goes on.",
+     "A T cell’s receptor does not change.",
+     "Right: cells keep coming in, so the crowd grows and a match is found sooner."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-10",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the pattern show?",
+   "stimulus": "lymphoid-organs-s3",
+   "options": [
+    "Each organ serves its own route of entry",
+    "The spleen matters more than lymph nodes",
+    "Lymph nodes matter more than the spleen",
+    "The two organs do the same job twice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think of the route in: skin and lymph to a node, blood to the spleen.",
+    "options": [
+     "Right: the skin route needs nodes, and the blood route needs the spleen.",
+     "For the skin route the spleen hardly matters.",
+     "For the blood route the nodes hardly matter.",
+     "Then removing one would change little."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-11",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times stronger is the response to protein in the blood in ordinary mice than in mice without a spleen?",
+   "stimulus": "lymphoid-organs-s3",
+   "why": {
+    "correct": "100/14 = 7.1 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        14
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-12",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman’s spleen was removed after an accident. What should she know?",
+   "stimulus": "lymphoid-organs-s3",
+   "options": [
+    "Her skin wounds can no longer heal",
+    "She can no longer make red blood cells",
+    "Bacteria in her blood are more dangerous",
+    "She has lost her T cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People without a spleen are offered extra vaccines, above all against bacteria with a sugar coat, and are told to seek care quickly for a fever.",
+    "options": [
+     "Healing does not depend on the spleen.",
+     "The marrow makes them. The spleen clears old ones.",
+     "Right: the main filter of the blood is gone, so such infections can become severe fast.",
+     "T cells are spread over many organs."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-13",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 3 L of lymph returns to the blood each day. If this flow stopped, what percent of a 5 L blood volume would be missing after 8 hours, if nothing else changed?",
+   "why": {
+    "correct": "8 hours is a third of a day, so 1 L is missing: 1/5 = 20%. Lymph vessels keep the blood volume up as well as carrying samples."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          24
+         ]
+        }
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        5
+       ]
+      },
+      "why": "That is for a whole day. Take 8 of 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-14",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace a naive T cell from its birth to a first match. Put the places in order.",
+   "options": [
+    "Bone marrow",
+    "Thymus",
+    "Blood",
+    "T cell zone of a lymph node",
+    "Lymph vessel leaving the node, then blood again",
+    "T cell zone of a second node, where a match is found"
+   ],
+   "why": {
+    "correct": "Born in marrow, trained in the thymus, then patrolling between blood and secondary lymphoid organs."
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-15",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the parts of a lymph node are right? Select all that apply.",
+   "options": [
+    "Follicles hold mostly B cells",
+    "T cells and B cells are mixed evenly through the node",
+    "Lymph enters through several vessels and leaves by one or two",
+    "Red blood cells are cleared in the outer zone"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The zones touch, and that is where T and B cells that fit the same microbe can meet.",
+    "options": [
+     "Right: B cells gather in the outer region.",
+     "They have their own zones, which touch.",
+     "Right: afferent means arriving, and efferent means exiting.",
+     "That is a job of the red pulp of the spleen."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-16",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a secondary lymphoid organ or tissue? Select all that apply.",
+   "options": [
+    "Thymus",
+    "Red bone marrow",
+    "Liver of an adult",
+    "Tonsils"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask whether lymphocytes develop there or respond there.",
+    "options": [
+     "T cells mature there, so it is primary.",
+     "It is where lymphocytes are made.",
+     "It has many macrophages but is not a lymphoid organ.",
+     "Right: they sample what enters the mouth and nose."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphoid-organs-17",
+   "unit": "immune-overview",
+   "topic": "lymphoid-organs",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The thymus shrinks from childhood on. Why do most adults still have T cells?",
+   "options": [
+    "The spleen takes over the training",
+    "Existing T cells live long and divide",
+    "Bone marrow turns B cells into T cells",
+    "Adults no longer lose any T cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Output of new T cells falls with age, which may be one reason why older adults respond less well to new microbes.",
+    "options": [
+     "No other organ replaces the thymus to any large degree.",
+     "Right: the pool made early in life keeps itself going for decades.",
+     "The two kinds do not change into each other.",
+     "They do, but slowly, and the rest divide to fill the gap."
+    ]
+   }
+  }
+ ]
+}

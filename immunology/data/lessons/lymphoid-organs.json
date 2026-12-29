@@ -1,0 +1,71 @@
+{
+ "topic": "lymphoid-organs",
+ "hook": "You have a sore throat, and there are two tender lumps under your jaw. They are not the infection. They are the places where your lymphocytes have just found what they were looking for.",
+ "prereq": [
+  {
+   "q": "Where do T cells mature?",
+   "options": [
+    "In the thymus",
+    "In the blood",
+    "In the skin"
+   ],
+   "correct": 0,
+   "why": "T stands for thymus.",
+   "review": "lymphocyte-types"
+  },
+  {
+   "q": "Which cell carries pieces of microbes to lymphocytes?",
+   "options": [
+    "The dendritic cell",
+    "The mast cell",
+    "The platelet"
+   ],
+   "correct": 0,
+   "why": "Dendritic cells link the tissues to lymphocytes.",
+   "review": "myeloid-cells"
+  }
+ ],
+ "figure": {
+  "figure": "lymph-node-section",
+  "caption": "Samples come in with the lymph. T and B cells wait in their own zones."
+ },
+ "chain": [
+  {
+   "cause": "Lymphocytes mature in bone marrow or thymus",
+   "effect": "naive cells leave for the blood, each with its own receptor"
+  },
+  {
+   "cause": "Fluid drains from an infected tissue into lymph vessels",
+   "effect": "samples and dendritic cells reach the nearest lymph node"
+  },
+  {
+   "cause": "Naive lymphocytes pass through node after node",
+   "effect": "the few that fit meet their target within hours to days"
+  },
+  {
+   "cause": "The matching cells stay and multiply",
+   "effect": "the node swells, and later new defenders leave with the lymph"
+  }
+ ],
+ "ideas": [
+  "Primary: bone marrow and thymus. Secondary: lymph nodes, spleen, lymphoid tissue of the linings.",
+  "Skin and organs drain to lymph nodes. Blood goes through the spleen.",
+  "B cells sit in follicles, T cells in the zone between and below them.",
+  "Naive cells keep moving. That is how a rare match finds its target."
+ ],
+ "misconception": {
+  "wrong": "Swollen lymph nodes are full of microbes.",
+  "right": "They are mostly full of lymphocytes: held back at first, and then multiplying."
+ },
+ "check": [
+  "imm-lymphoid-organs-1",
+  "imm-lymphoid-organs-2",
+  "imm-lymphoid-organs-3",
+  "imm-lymphoid-organs-5",
+  "imm-lymphoid-organs-8",
+  "imm-lymphoid-organs-10",
+  "imm-lymphoid-organs-12",
+  "imm-lymphoid-organs-14"
+ ],
+ "summary": "Lymphocytes are made and mature in primary lymphoid organs. They meet their targets in secondary ones. Lymph nodes sample tissues through the lymph, the spleen samples the blood, and lymphoid tissue in the linings samples the gut and airways. Naive lymphocytes circulate among them, so that rare matches are found in time."
+}
