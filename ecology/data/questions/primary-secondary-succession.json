@@ -2,53 +2,53 @@
  "stimuli": {
   "primary-secondary-succession-s1": {
    "kind": "quantitative",
-   "title": "A farm given back",
-   "text": "Fields in one valley were abandoned at different times. Ecologists record how much of the ground each group of plants covers. Layers overlap, so a row can add up to more than 100%.",
+   "title": "Old burns in a northern forest",
+   "text": "Fires burned different parts of a cold northern valley, and the year of each fire is known. Ecologists record how much of the ground each group of plants covers in each burn. Layers overlap, so a row can add up to more than 100%.",
    "invented": true,
    "table": {
     "caption": "Percent cover (invented data for practice)",
     "cols": [
-     "Years since plowing",
-     "Annual weeds",
-     "Grasses and asters",
-     "Pines",
-     "Oaks and hickories"
+     "Years since the fire",
+     "Fireweed",
+     "Aspen and birch",
+     "Spruce",
+     "Mosses of deep shade"
     ],
     "rows": [
      [
+      "2",
+      "55",
+      "6",
+      "1",
+      "0"
+     ],
+     [
+      "10",
+      "20",
+      "35",
+      "4",
+      "2"
+     ],
+     [
+      "40",
       "1",
       "80",
-      "15",
+      "18",
+      "12"
+     ],
+     [
+      "90",
       "0",
-      "0"
+      "45",
+      "60",
+      "50"
      ],
      [
-      "5",
-      "10",
-      "85",
-      "5",
-      "0"
-     ],
-     [
-      "25",
+      "180",
       "0",
-      "20",
-      "85",
-      "5"
-     ],
-     [
+      "8",
       "70",
-      "0",
-      "5",
-      "75",
-      "40"
-     ],
-     [
-      "160",
-      "0",
-      "5",
-      "10",
-      "90"
+      "85"
      ]
     ]
    }
@@ -195,19 +195,19 @@
    "q": "Which group fills the role of pioneer species here?",
    "stimulus": "primary-secondary-succession-s1",
    "options": [
-    "Annual weeds",
-    "Grasses and asters",
-    "Pines",
-    "Oaks and hickories"
+    "Fireweed",
+    "Aspen and birch",
+    "Spruce",
+    "Mosses of deep shade"
    ],
    "correct": 0,
    "why": {
-    "correct": "Annual weeds sprout from seeds in the soil, live fast and leave many seeds.",
+    "correct": "Fireweed has light seeds that ride the wind and roots that can sprout after a fire. It needs full sun.",
     "options": [
-     "Right: they cover 80% in the first year and are gone by year 25.",
-     "They peak at year 5, after the weeds.",
-     "They are the first trees, but not the first plants.",
-     "They come last."
+     "Right: it covers 55% after two years and is nearly gone by year 40.",
+     "They peak at year 40, long after the fireweed.",
+     "It grows slowly and leads only after more than a century.",
+     "They come last, once the ground is shaded."
     ]
    }
   },
@@ -219,10 +219,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "By how many percentage points a year did pine cover grow on average from year 5 to year 25?",
+   "q": "By how many percentage points a year did the cover of aspen and birch grow on average from year 10 to year 40?",
    "stimulus": "primary-secondary-succession-s1",
    "why": {
-    "correct": "$\\frac{85 - 5}{25 - 5} = 4$ percentage points a year."
+    "correct": "$\\frac{80 - 35}{40 - 10} = 1.5$ percentage points a year."
    },
    "numeric": {
     "from": {
@@ -231,11 +231,11 @@
       {
        "fn": "sub",
        "args": [
-        85,
-        5
+        80,
+        35
        ]
       },
-      20
+      30
      ]
     },
     "prob": false,
@@ -245,15 +245,15 @@
       "from": {
        "fn": "div",
        "args": [
-        85,
-        25
+        80,
+        40
        ]
       },
-      "why": "Start at year 5, when cover was already 5%."
+      "why": "Start at year 10, when cover was already 35%."
      },
      {
-      "value": 80,
-      "why": "That is the total gain. Divide it by the 20 years."
+      "value": 45,
+      "why": "That is the total gain. Divide it by the 30 years."
      }
     ]
    }
@@ -266,22 +266,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "What must be true for the table to show how a single field changes?",
+   "q": "A sixth burn, 130 years old, lies in a wet hollow where the soil stays frozen all summer. Why would the ecologists leave it out of the row?",
    "stimulus": "primary-secondary-succession-s1",
    "options": [
-    "The fields have the same size and shape",
-    "The fields have few or no species in common",
-    "The fields differ in little but their age",
-    "The fields lie next to each other in a row"
+    "It is older than the burn with the most aspen",
+    "It would have few plant species of its own",
+    "It differs from the others in more than its age",
+    "It burned in a year that no one remembers"
    ],
    "correct": 2,
    "why": {
-    "correct": "This is the weak point of a chronosequence. If the oldest field had better soil from the start, age is not the only cause.",
+    "correct": "This is the rule for a chronosequence: read sites as time only if they are alike in all but age. In the hollow, frozen soil could explain the plants as well as age does.",
     "options": [
-     "Size matters little for percent cover.",
-     "They share many, since they are stages of one change.",
-     "Right: same soil, same climate, same history of farming.",
-     "They need to be alike, not in a row."
+     "Age is what the row is meant to vary.",
+     "The number of species is not a reason to leave a site out.",
+     "Right: ice and wet soil change the plants, whatever the age.",
+     "The year of the fire is known."
     ]
    }
   },
@@ -293,12 +293,12 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The 70 year old field burns, and the tops of all trees die. Which start of succession is most likely?",
+   "q": "The 90 year old burn catches fire again, and the tops of all trees die. Which start of succession is most likely?",
    "stimulus": "primary-secondary-succession-s1",
    "options": [
     "Lichens on rock, since the fire took the plants away",
-    "Oak sprouts and weeds, since roots and seeds are in the soil",
-    "Pines of the same age as before, since pines came after grass",
+    "Aspen shoots and fireweed, since roots and seeds are in the soil",
+    "Spruces as old as before, since spruce came after aspen",
     "No plants for some decades, since burned soil is dead"
    ],
    "correct": 1,
@@ -307,7 +307,7 @@
     "options": [
      "The soil is still there, so this is not primary succession.",
      "Right: living remains give the new community a head start.",
-     "The pines were killed. New ones start from seed.",
+     "The spruces were killed. New ones start from seed.",
      "Seeds and roots below the top layer survive most fires."
     ]
    }
