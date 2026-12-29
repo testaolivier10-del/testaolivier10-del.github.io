@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "photorespiration-c4-cam-s1": {
+   "kind": "quantitative",
+   "title": "A warm afternoon in a potato leaf",
+   "text": "As a leaf warms up, rubisco picks O₂ more often. The table counts what 100 rubisco reactions in a potato leaf do at three temperatures. For every two reactions with O₂, one CO₂ is lost again in photorespiration.",
+   "invented": true,
+   "table": {
+    "caption": "What 100 rubisco reactions do (invented data for practice)",
+    "cols": [
+     "Leaf temperature (°C)",
+     "Reactions with CO₂",
+     "Reactions with O₂"
+    ],
+    "rows": [
+     [
+      "15",
+      "84",
+      "16"
+     ],
+     [
+      "25",
+      "76",
+      "24"
+     ],
+     [
+      "35",
+      "66",
+      "34"
+     ]
+    ]
+   }
+  },
+  "photorespiration-c4-cam-s2": {
+   "kind": "quantitative",
+   "title": "Two grasses in one greenhouse",
+   "text": "Wheat is a C<sub>3</sub> plant and corn is a C<sub>4</sub> plant. CO<sub>2</sub> uptake is measured in bright light at two levels of CO<sub>2</sub> in the air.",
+   "invented": true,
+   "table": {
+    "caption": "CO₂ uptake (µmol per m² each second); ppm is parts per million (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Uptake at 150 ppm CO₂",
+     "Uptake at 400 ppm CO₂",
+     "Uptake at 800 ppm CO₂"
+    ],
+    "rows": [
+     [
+      "Wheat",
+      "6",
+      "22",
+      "34"
+     ],
+     [
+      "Corn",
+      "25",
+      "36",
+      "37"
+     ]
+    ]
+   }
+  },
+  "photorespiration-c4-cam-s3": {
+   "kind": "quantitative",
+   "title": "A leaf through a day and a night",
+   "text": "A biologist follows an agave plant in a dry garden. Every six hours, the opening of its stomata and the malic acid in its leaves are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Agave over one day (invented data for practice)",
+    "cols": [
+     "Time",
+     "Stomata (% open)",
+     "Malic acid (mmol per kg)"
+    ],
+    "rows": [
+     [
+      "6 p.m.",
+      "5",
+      "20"
+     ],
+     [
+      "Midnight",
+      "70",
+      "95"
+     ],
+     [
+      "6 a.m.",
+      "45",
+      "170"
+     ],
+     [
+      "Noon",
+      "2",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-photorespiration-c4-cam-1",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What starts photorespiration?",
+   "options": [
+    "Mitochondria use O<sub>2</sub> faster in bright light",
+    "Rubisco joins O<sub>2</sub> to RuBP",
+    "Photosystem II releases more O<sub>2</sub> than usual",
+    "Stomata open wide and let in more CO<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two gases compete for one enzyme. The ratio of CO<sub>2</sub> to O<sub>2</sub> around it decides which wins more often.",
+    "options": [
+     "That is respiration, a different process with ATP as its gain.",
+     "Right: the same enzyme takes the wrong gas.",
+     "That adds to the O<sub>2</sub> in the leaf, but the process starts at rubisco.",
+     "More CO<sub>2</sub> makes photorespiration less likely."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-2",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When do the stomata of a CAM plant open?",
+   "options": [
+    "At noon, when the light is strongest",
+    "Day and night, as long as the soil is dry",
+    "After rain has fallen on the leaves",
+    "At night, when the air is cooler and more humid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The CO<sub>2</sub> is stored as malic acid until the light returns.",
+    "options": [
+     "That would cost the most water.",
+     "Dry soil makes plants close their stomata.",
+     "CAM plants open them on dry nights as well.",
+     "Right: less water is lost for each CO<sub>2</sub> that comes in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-3",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many CO<sub>2</sub> are lost by photorespiration in 100 reactions at 25 °C?",
+   "stimulus": "photorespiration-c4-cam-s1",
+   "why": {
+    "correct": "One is lost for every two reactions with O<sub>2</sub>: $\\frac{24}{2} = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "It takes two reactions with O<sub>2</sub> to lose one CO<sub>2</sub>."
+     },
+     {
+      "value": 48,
+      "why": "Divide by two. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-4",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net gain of CO<sub>2</sub> in 100 reactions at 35 °C?",
+   "stimulus": "photorespiration-c4-cam-s1",
+   "why": {
+    "correct": "Fixed: 66. Lost: $\\frac{34}{2} = 17$. Net: 66 − 17 = 49."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      66,
+      {
+       "fn": "div",
+       "args": [
+        34,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "You took away all 34. Only half as many CO<sub>2</sub> are lost as there are reactions with O<sub>2</sub>."
+     },
+     {
+      "value": 66,
+      "why": "That is what is fixed. Some of it is lost again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-5",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percentage of the CO<sub>2</sub> that is fixed is lost again at 35 °C?",
+   "stimulus": "photorespiration-c4-cam-s1",
+   "why": {
+    "correct": "$\\frac{17}{66} = 26\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        17,
+        66
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the number lost. Divide it by the 66 that were fixed."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          34,
+          66
+         ]
+        },
+        100
+       ]
+      },
+      "why": "One CO<sub>2</sub> is lost for two reactions with O<sub>2</sub>, so halve it first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-6",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a hot, dry day the potato closes its stomata to save water. What happens inside the leaf?",
+   "stimulus": "photorespiration-c4-cam-s1",
+   "options": [
+    "CO<sub>2</sub> falls and O<sub>2</sub> rises, so rubisco reacts with O<sub>2</sub> more often",
+    "CO<sub>2</sub> rises and O<sub>2</sub> falls, so rubisco reacts with CO<sub>2</sub> more often",
+    "Both gases leave the leaf through its waxy layer, so rubisco stops working",
+    "Both gases stay as they were, since the stomata are for water vapor alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heat and drought push the same way: toward photorespiration.",
+    "options": [
+     "Right: the light reactions go on making O<sub>2</sub> while CO<sub>2</sub> is used up and not replaced.",
+     "CO<sub>2</sub> gets in through the stomata. With them closed it runs low.",
+     "Hardly any gas passes through the wax.",
+     "All three gases use the same pores."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-7",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does corn do so much better than wheat at 150 ppm?",
+   "stimulus": "photorespiration-c4-cam-s2",
+   "options": [
+    "Corn has no rubisco, so it is not slowed by O<sub>2</sub>",
+    "Corn makes its own CO<sub>2</sub> from water and light",
+    "Corn collects CO<sub>2</sub> with a second enzyme and gathers it around rubisco",
+    "Corn opens its stomata at night and stores the CO<sub>2</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The extra step works like a pump. It keeps CO<sub>2</sub> high in the place where rubisco works.",
+    "options": [
+     "Corn has rubisco. It uses it in the bundle-sheath cells.",
+     "No plant makes CO<sub>2</sub> in that way.",
+     "Right: PEP carboxylase works well even when CO<sub>2</sub> is scarce.",
+     "That is what CAM plants do."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-8",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the uptake of wheat rise from 400 to 800 ppm?",
+   "stimulus": "photorespiration-c4-cam-s2",
+   "why": {
+    "correct": "$\\frac{34 - 22}{22} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          34,
+          22
+         ]
+        },
+        22
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the rise itself. Divide it by 22 to get a percentage."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12,
+          34
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide by the starting value, 22, not by the final one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-9",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Corn gains almost nothing from 400 to 800 ppm. What is the best explanation?",
+   "stimulus": "photorespiration-c4-cam-s2",
+   "options": [
+    "Its PEP carboxylase stops working when CO<sub>2</sub> is that high",
+    "Its rubisco already has nearly all the CO<sub>2</sub> it can use",
+    "Its light reactions switch off when there is a lot of CO<sub>2</sub>",
+    "Its photorespiration rises as fast as the CO<sub>2</sub> does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pump helps when supply is short. When supply is ample, the pump has less to offer.",
+    "options": [
+     "Uptake stays high, so the enzyme is still at work.",
+     "Right: the pump had filled the bundle sheath at 400 ppm, so more outside changes little.",
+     "Then uptake would fall sharply.",
+     "More CO<sub>2</sub> makes photorespiration smaller, and corn has very little."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-10",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the numbers tell you about how the agave takes in carbon?",
+   "stimulus": "photorespiration-c4-cam-s3",
+   "options": [
+    "It is a CAM plant: it stores CO<sub>2</sub> as acid by night and uses it by day",
+    "It is a C<sub>4</sub> plant: it stores CO<sub>2</sub> as acid in a second kind of cell at noon",
+    "It is a C<sub>3</sub> plant: it takes in CO<sub>2</sub> at noon and makes acid as a waste",
+    "It is not a photosynthetic plant: it lives on acid taken from the soil"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same time or different time? That is how to tell C<sub>4</sub> from CAM.",
+    "options": [
+     "Right: the stomata are open while the acid builds up and closed while it is used.",
+     "The acid falls toward noon. In C<sub>4</sub> plants both steps go on at the same time.",
+     "Its stomata are nearly closed at noon.",
+     "Agave leaves are green, and the acid rises and falls each day."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-11",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does malic acid build up between 6 p.m. and 6 a.m., in mmol per kg per hour?",
+   "stimulus": "photorespiration-c4-cam-s3",
+   "why": {
+    "correct": "$\\frac{170 - 20}{12} = 12.5$ mmol per kg each hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        170,
+        20
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/kg/h",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        170,
+        12
+       ]
+      },
+      "why": "Take away the 20 that was there at 6 p.m. first."
+     },
+     {
+      "value": 150,
+      "why": "That is the total rise. Divide it by 12 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-12",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One evening, a grower does one thing to the agave. Which of these would leave its Calvin cycle with very little CO<sub>2</sub> at noon the next day?",
+   "stimulus": "photorespiration-c4-cam-s3",
+   "options": [
+    "Watering the plant well before it gets dark",
+    "Making the night air a little less humid",
+    "Raising the CO<sub>2</sub> in the air",
+    "Sealing the leaves with wax until morning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "By day a CAM plant lives on what came in at night.",
+    "options": [
+     "More water would make it easier to open the stomata at night.",
+     "The stomata of a CAM plant would still open for much of the night.",
+     "That would help it store more acid.",
+     "Right: with no CO<sub>2</sub> coming in at night, there is no acid to use at noon."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-13",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of both C<sub>4</sub> and CAM plants? Select all that apply.",
+   "options": [
+    "PEP carboxylase fixes CO<sub>2</sub> first",
+    "The two steps happen in two kinds of cell",
+    "Rubisco and the Calvin cycle make the sugar",
+    "The stomata stay closed through the day"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two answers to one problem: apart in space, or apart in time.",
+    "options": [
+     "Right: it makes an acid with four carbons in both.",
+     "Not shared. That is C<sub>4</sub>. In CAM plants one cell does both, at different times.",
+     "Right: the extra step comes before the Calvin cycle and does not replace it.",
+     "Not shared. C<sub>4</sub> plants open theirs in the day."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-14",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which place would a C<sub>3</sub> plant most likely do better than a C<sub>4</sub> plant? Select all that apply.",
+   "options": [
+    "A hot, open grassland with strong sun",
+    "A cool, shady forest floor",
+    "A hot field that dries out in summer"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "C<sub>4</sub> has a price: about two more ATP for each CO<sub>2</sub>.",
+    "options": [
+     "Not here. Heat and strong light favor C<sub>4</sub>.",
+     "Right: photorespiration is low in the cool, and the extra ATP for the C<sub>4</sub> step is hard to pay for in dim light.",
+     "Not here. C<sub>4</sub> plants can keep their stomata nearly closed and still fix CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-15",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Calvin cycle uses 3 ATP for each CO<sub>2</sub>, and the C<sub>4</sub> step adds 2. Set up the ATP a corn plant uses to fix 6 CO<sub>2</sub>.",
+   "why": {
+    "correct": "6 × (3 + 2) = 30 ATP, against 18 in a C<sub>3</sub> plant that has no photorespiration."
+   },
+   "setup": {
+    "answer": "6*(3+2)",
+    "mistakes": [
+     {
+      "expr": "6*3",
+      "why": "That is a C<sub>3</sub> plant. Add the 2 ATP of the extra step."
+     },
+     {
+      "expr": "6*3+2",
+      "why": "The extra 2 ATP are needed for each CO<sub>2</sub>, not once."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6,
+       {
+        "fn": "add",
+        "args": [
+         3,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "id": "gbi-photorespiration-c4-cam-16",
+   "unit": "photosynthesis",
+   "topic": "photorespiration-c4-cam",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "C<sub>4</sub>: two places. CAM: two times."
+   },
+   "specific": {
+    "frame": "C<sub>4</sub> plants keep the two steps apart in ___. CAM plants keep them apart in ___. The gain in both is less ___.",
+    "slots": {
+     "a": {
+      "label": "C₄",
+      "options": [
+       "space",
+       "time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In C₄ plants both steps run at the same moment, in different cells."
+      }
+     },
+     "b": {
+      "label": "CAM",
+      "options": [
+       "time",
+       "space"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In CAM plants one cell does both, first by night and then by day."
+      }
+     },
+     "c": {
+      "label": "Gain",
+      "options": [
+       "photorespiration",
+       "photosynthesis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They would not gain from less photosynthesis."
+      }
+     }
+    },
+    "model": "C₄ plants keep the two steps apart in space. CAM plants keep them apart in time. The gain in both is less photorespiration."
+   }
+  }
+ ]
+}

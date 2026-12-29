@@ -1,0 +1,183 @@
+{
+ "id": "frq-two-forage-crops-dry-valley",
+ "type": "problem",
+ "points": 8,
+ "title": "Two crops for a dry valley",
+ "units": [
+  "photosynthesis"
+ ],
+ "topics": [
+  "photorespiration-c4-cam",
+  "calvin-cycle",
+  "light-pigments"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Alfalfa or sorghum?",
+  "invented": true,
+  "text": "A farmer in a hot, dry valley wants to grow feed for animals. Alfalfa is a C<sub>3</sub> plant and sorghum is a C<sub>4</sub> plant. On a clear afternoon at 34 °C the farmer's adviser measures one leaf of each. A mmol is 1,000 µmol.",
+  "table": {
+   "caption": "One leaf of each crop (invented data for practice)",
+   "cols": [
+    "Crop",
+    "CO₂ taken up (µmol per m² each second)",
+    "Water vapor lost (mmol per m² each second)"
+   ],
+   "rows": [
+    [
+     "Alfalfa",
+     "20",
+     "9.0"
+    ],
+    [
+     "Sorghum",
+     "32",
+     "6.4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For each crop, find how many water molecules the leaf loses for each CO<sub>2</sub> it takes up.",
+   "rubric": [
+    {
+     "point": "Alfalfa: 9,000/20 = 450.",
+     "accept": [
+      "450 water for each CO2"
+     ]
+    },
+    {
+     "point": "Sorghum: 6,400/32 = 200.",
+     "accept": [
+      "200 water for each CO2"
+     ]
+    }
+   ],
+   "sample": "Change mmol into µmol first. Alfalfa: 9.0 mmol = 9,000 µmol, and 9,000/20 = 450 water for each CO<sub>2</sub>. Sorghum: 6,400/32 = 200.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         9,
+         1000
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 0.45,
+       "why": "The water is in mmol and the CO2 in µmol. Multiply the water by 1,000 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain how sorghum can take up more CO<sub>2</sub> while it loses less water.",
+   "rubric": [
+    {
+     "point": "PEP carboxylase fixes CO<sub>2</sub> even when there is little of it in the leaf, and it does not react with O<sub>2</sub>.",
+     "accept": [
+      "the C4 step gathers CO2 around rubisco"
+     ]
+    },
+    {
+     "point": "So the stomata can stay less open, which lets out less water, and photorespiration stays low.",
+     "accept": [
+      "partly closed stomata still give enough CO2"
+     ]
+    }
+   ],
+   "sample": "Sorghum catches CO<sub>2</sub> with PEP carboxylase, which works well when CO<sub>2</sub> is scarce and ignores O<sub>2</sub>. The CO<sub>2</sub> is released around rubisco in the bundle sheath, so photorespiration is low. The leaf gets enough CO<sub>2</sub> with its stomata less open, and so it loses less water."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The Calvin cycle uses 3 ATP for each CO<sub>2</sub>, and the C<sub>4</sub> step adds 2. How many ATP does sorghum use to build one six carbon sugar, and how many more is that than the Calvin cycle alone?",
+   "rubric": [
+    {
+     "point": "6 × 5 = 30 ATP.",
+     "accept": [
+      "30"
+     ]
+    },
+    {
+     "point": "That is 12 more than the 18 of the Calvin cycle alone.",
+     "accept": [
+      "12 more"
+     ]
+    }
+   ],
+   "sample": "A six carbon sugar needs 6 CO<sub>2</sub>. Sorghum uses 6 × (3 + 2) = 30 ATP. The Calvin cycle alone uses 6 × 3 = 18, so sorghum spends 12 more.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6,
+       {
+        "fn": "add",
+        "args": [
+         3,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 18,
+       "why": "That is the Calvin cycle alone. Add 2 ATP for each of the 6 CO2."
+      },
+      {
+       "value": 20,
+       "why": "The extra 2 ATP are needed for each CO2, not once for the whole sugar."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A second farm lies in a cool valley with many cloudy days. Which crop may have the advantage in photosynthesis there? Give two reasons.",
+   "rubric": [
+    {
+     "point": "Alfalfa: in cool air rubisco picks O<sub>2</sub> less often, so there is little photorespiration to avoid.",
+     "accept": [
+      "C3 plant, low photorespiration when cool"
+     ]
+    },
+    {
+     "point": "In weak light ATP is limited, so the extra ATP of the C<sub>4</sub> step is hard to pay for.",
+     "accept": [
+      "the extra ATP cost of C4 matters in dim light"
+     ]
+    }
+   ],
+   "sample": "Alfalfa may do better. In cool air photorespiration is low, so the C<sub>4</sub> step brings little gain. On cloudy days the light reactions make less ATP, and sorghum has to spend extra ATP on every CO<sub>2</sub>."
+  }
+ ]
+}
