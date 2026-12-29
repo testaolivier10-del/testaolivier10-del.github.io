@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "histograms-shape-s1": {
+   "kind": "visual",
+   "title": "Days in the hospital after a hip operation",
+   "text": "The histogram shows how long 100 patients stayed. Each class includes its left edge and not its right edge, so the first bar holds stays from 0 up to but not including 2 days.",
+   "invented": true,
+   "figure": "histogram-hospital-stay"
+  },
+  "histograms-shape-s2": {
+   "kind": "quantitative",
+   "title": "Jaw length in male beetles",
+   "text": "A student measures the jaws of 60 male beetles of one species.",
+   "invented": true,
+   "table": {
+    "caption": "Jaw lengths of 60 beetles (invented data for practice)",
+    "cols": [
+     "Jaw length (mm)",
+     "Beetles"
+    ],
+    "rows": [
+     [
+      "4 to under 6",
+      "3"
+     ],
+     [
+      "6 to under 8",
+      "14"
+     ],
+     [
+      "8 to under 10",
+      "9"
+     ],
+     [
+      "10 to under 12",
+      "4"
+     ],
+     [
+      "12 to under 14",
+      "8"
+     ],
+     [
+      "14 to under 16",
+      "16"
+     ],
+     [
+      "16 to under 18",
+      "6"
+     ]
+    ]
+   }
+  },
+  "histograms-shape-s3": {
+   "kind": "quantitative",
+   "title": "Hedgehogs before winter",
+   "text": "Volunteers weigh 14 hedgehogs in the fall. The stem gives hundreds of grams and the leaf gives tens, so 5 | 1 means 510 g.",
+   "invented": true,
+   "table": {
+    "caption": "Stem-and-leaf plot of 14 weights (invented data for practice)",
+    "cols": [
+     "Stem",
+     "Leaves"
+    ],
+    "rows": [
+     [
+      "4",
+      "2 8"
+     ],
+     [
+      "5",
+      "1 5 7 9"
+     ],
+     [
+      "6",
+      "0 3 3 6 8"
+     ],
+     [
+      "7",
+      "2 4"
+     ],
+     [
+      "8",
+      ""
+     ],
+     [
+      "9",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-histograms-shape-1",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a histogram differ from a bar graph?",
+   "options": [
+    "A histogram shows percents, and a bar graph shows counts",
+    "A histogram has bars that lie flat, and a bar graph has upright bars",
+    "A histogram is for small data sets, and a bar graph is for large ones",
+    "A histogram has a number line below the bars, and a bar graph has separate groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A histogram is for a numerical variable. A bar graph is for a categorical one.",
+    "options": [
+     "Both can show either one.",
+     "A bar graph can be drawn either way.",
+     "Histograms work best with many values.",
+     "Right: that is why the bars of a histogram touch and cannot be put in another order."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-2",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What proportion of the patients stayed less than 4 days?",
+   "stimulus": "histograms-shape-s1",
+   "why": {
+    "correct": "The first two bars hold $6 + 34 = 40$ patients: $\\frac{40}{100} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      100
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "value": 0.34,
+      "why": "That is the second bar alone. Stays under 2 days count as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-3",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "A patient stayed exactly 6.0 days. In which bar is this patient?",
+   "stimulus": "histograms-shape-s1",
+   "options": [
+    "The bar from 4 to 6",
+    "Half in the bar on each side of 6",
+    "The bar from 6 to 8",
+    "In no bar, because 6 is a boundary"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Programs differ here. Some include the right edge. The rule should be stated, or edges chosen that no value can hit.",
+    "options": [
+     "That class stops just short of 6.",
+     "Each value goes into exactly one class.",
+     "Right: each class includes its left edge.",
+     "The rule for edges is there so that each value has a place."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-4",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would you describe the shape?",
+   "stimulus": "histograms-shape-s1",
+   "options": [
+    "Skewed left, because most of the bars that are tall lie on the left",
+    "Skewed right, with one peak",
+    "Symmetric, with one peak",
+    "Bimodal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Times and costs are often skewed right. They cannot go below zero, but a few can be very long.",
+    "options": [
+     "The name goes with the long tail, not with the tall bars.",
+     "Right: the tail stretches toward long stays.",
+     "The left side drops at once and the right side drops slowly.",
+     "There is one peak, from 2 to 4 days."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-5",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you <i>not</i> learn from this histogram?",
+   "stimulus": "histograms-shape-s1",
+   "options": [
+    "The exact length of the longest stay",
+    "Whether most stays were shorter than a week",
+    "Which class holds the most patients",
+    "How many patients stayed 8 days or longer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A histogram trades detail for a clear picture.",
+    "options": [
+     "Right: it lies from 16 up to 18 days. The exact value is lost when values go into classes.",
+     "You can: the bars for 0 to 6 days already hold 66 of the 100.",
+     "You can: the tallest bar, from 2 to 4 days.",
+     "You can: add the last five bars, 20 patients."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-6",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most striking feature of this distribution?",
+   "stimulus": "histograms-shape-s2",
+   "options": [
+    "A long tail toward long jaws",
+    "One value that lies far away from the rest",
+    "Two peaks, one near 7 mm and one near 15 mm",
+    "One broad peak in the middle, near 11 mm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look along the counts: 3, 14, 9, 4, 8, 16, 6. Up, down, up, down.",
+    "options": [
+     "The counts rise again after 12 mm. That is a second peak, not a tail.",
+     "Each class has at least three beetles, with no gaps.",
+     "Right: 14 and 16 beetles, with a dip to 4 between them. It is bimodal.",
+     "The middle class has the fewest beetles but one."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-7",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student redraws it with two classes, 4 to under 12 and 12 to under 20. What does the new histogram show?",
+   "stimulus": "histograms-shape-s2",
+   "options": [
+    "Two bars of equal height, and the peaks are gone",
+    "Two bars, the first one much taller",
+    "The same two peaks, but wider",
+    "A distribution that is skewed right"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Classes that are too wide hide the shape. Classes that are too narrow leave a ragged row of tiny bars. Try a few widths.",
+    "options": [
+     "Right: each class holds 30 beetles, so the picture looks flat.",
+     "$3 + 14 + 9 + 4 = 30$ and $8 + 16 + 6 = 30$.",
+     "With two bars there is no dip left to see between them.",
+     "Two equal bars show no tail at all."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-8",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most useful next question about the two peaks?",
+   "stimulus": "histograms-shape-s2",
+   "options": [
+    "Which peak shows the true jaw length of the species?",
+    "Which beetles should be dropped to get one peak?",
+    "Were the jaws measured with a ruler that is too short?",
+    "Are two kinds of males mixed together?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When you see two peaks, look for a variable that splits the data, and graph the groups apart.",
+    "options": [
+     "Both do. The species seems to have two common sizes.",
+     "Dropping data to get a nicer shape destroys the finding.",
+     "A short ruler would cut off the long jaws. It would not make a dip in the middle.",
+     "Right: two peaks often mean two groups, such as large and small forms or two sites."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-9",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the beetles have jaws of 14 mm or longer?",
+   "stimulus": "histograms-shape-s2",
+   "why": {
+    "correct": "$\\frac{16 + 6}{60} = \\frac{22}{60} = 0.367$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      22,
+      60
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        60
+       ]
+      },
+      "why": "You counted the class from 14 to 16 alone. Longer jaws count too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        60
+       ]
+      },
+      "why": "You started at 12 mm. The question starts at 14 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-10",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hedgehogs weigh less than 600 g?",
+   "stimulus": "histograms-shape-s3",
+   "why": {
+    "correct": "Count the leaves in the rows for 400 and 500: $2 + 4 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "The 0 in the next row is a hedgehog of exactly 600 g, which is not less than 600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-11",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much more does the heaviest hedgehog weigh than the second heaviest, in g?",
+   "stimulus": "histograms-shape-s3",
+   "why": {
+    "correct": "The heaviest is 9 | 6, or 960 g. The next is 7 | 4, or 740 g. The difference is 220 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      960,
+      740
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        96,
+        74
+       ]
+      },
+      "why": "Use the key: 9 | 6 means 960 g, not 96 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-12",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the volunteers do about the hedgehog of 960 g?",
+   "stimulus": "histograms-shape-s3",
+   "options": [
+    "Delete it, since it does not fit the others",
+    "Check the record, and keep it if it is right",
+    "Change it to 740 g, the next largest",
+    "Weigh more hedgehogs until it no longer stands out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An outlier is a reason to look, not a reason to delete. If you leave one out, say so and say why.",
+    "options": [
+     "An unusual value can be real, and it can be the most interesting one.",
+     "Right: first look for a slip, such as 690 written as 960. If it is real, it stays.",
+     "That invents a measurement.",
+     "More data are welcome, but the question about this record remains."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-13",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which variables would you expect to be skewed right? Select all that apply.",
+   "options": [
+    "Minutes that patients wait in an emergency room",
+    "Height of adult women in one town",
+    "Number of eggs of a parasite in each of 200 sheep",
+    "Weeks of pregnancy at birth"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Think about the limits. A floor at zero with no ceiling often gives a tail to the right.",
+    "options": [
+     "Right: most wait a while, a few wait for many hours, and nobody waits less than zero.",
+     "Heights of one sex form a roughly symmetric hill.",
+     "Right: most sheep have few, and a few sheep carry a great many.",
+     "Most births come near 39 weeks and some come much earlier, so the long tail is on the left."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-14",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab has 9 enzyme readings from each of two strains of yeast. Which graph is best?",
+   "options": [
+    "A dot plot for each strain, on the same number line",
+    "A histogram for each strain with 10 classes",
+    "A pie chart for each strain",
+    "A bar for each strain that shows its total"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With small samples, show each value. Classes need a few dozen values before a shape can be trusted.",
+    "options": [
+     "Right: with 9 values you can show every one, and the shared line makes the strains easy to compare.",
+     "Nine values in ten classes leave mostly empty space.",
+     "A pie shows parts of a whole, not measured values.",
+     "A total hides how the readings differ within a strain."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-15",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ages in a clinic are grouped into 0 to 10, 10 to 20, 20 to 30 and one wide class, 30 to 60, with 48 patients. When classes differ in width, the height should be patients per year of age. Write the setup for the height of the wide bar. Then give the number.",
+   "why": {
+    "correct": "The class is 30 years wide: $\\frac{48}{60 - 30} = 1.6$ patients per year of age."
+   },
+   "setup": {
+    "answer": "48 / (60 - 30)",
+    "mistakes": [
+     {
+      "expr": "48 / (4 * 15)",
+      "why": "Divide by the width of the class, which is 60 minus 30 years."
+     },
+     {
+      "expr": "48 / (20 - 10)",
+      "why": "That is the width of the other classes. This one runs from 30 to 60."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       48,
+       30
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-histograms-shape-16",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two classes measure the same 40 leaves. One draws a smooth hill and the other a ragged histogram with gaps. What is the most likely reason?",
+   "options": [
+    "One class made mistakes while measuring",
+    "The leaves changed between the two measurements",
+    "The second class used much narrower classes",
+    "The first class used a sample and the second a population"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The shape you see depends on the class width as well as on the data. A rough guide is 5 to 20 classes, with more classes for more data.",
+    "options": [
+     "Good data can give both pictures.",
+     "A few hours would not turn a hill into gaps.",
+     "Right: with 40 leaves in 30 narrow classes, many classes stay empty by chance.",
+     "Both used the same 40 leaves."
+    ]
+   }
+  },
+  {
+   "id": "bst-histograms-shape-17",
+   "unit": "graphs-summaries",
+   "topic": "histograms-shape",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A histogram of age at death in a wealthy country has a tall hill near 85 years and a long, low stretch down to infancy. Complete the statement.",
+   "why": {
+    "correct": "Find the tail first, and name the shape after it."
+   },
+   "specific": {
+    "frame": "The distribution is skewed ___, because the long tail points toward ___ values. Most deaths happen at ___ ages.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "left",
+       "right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The name follows the tail, and the tail points to young ages."
+      }
+     },
+     "b": {
+      "label": "Tail",
+      "options": [
+       "small",
+       "large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hill is at the large ages. The tail runs the other way."
+      }
+     },
+     "c": {
+      "label": "Hill",
+      "options": [
+       "high",
+       "low"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tall part of the histogram is near 85."
+      }
+     }
+    },
+    "model": "The distribution is skewed left, because the long tail points toward small values. Most deaths happen at high ages."
+   }
+  }
+ ]
+}

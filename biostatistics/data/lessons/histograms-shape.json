@@ -1,0 +1,71 @@
+{
+ "topic": "histograms-shape",
+ "hook": "A hospital says that patients stay \"about 5 days\" after a hip operation. A histogram shows more: most go home after 2 to 6 days, and a few stay for two weeks. One number would never have told you about them.",
+ "prereq": [
+  {
+   "q": "Days in the hospital is a...",
+   "options": [
+    "numerical variable",
+    "nominal variable",
+    "ordinal variable"
+   ],
+   "correct": 0,
+   "why": "It is an amount, and differences between values make sense.",
+   "review": "variable-types"
+  },
+  {
+   "q": "Out of 80 patients, 20 stayed one day. What is the relative frequency?",
+   "options": [
+    "0.25",
+    "20",
+    "0.20"
+   ],
+   "correct": 0,
+   "why": "20/80 = 0.25.",
+   "review": "frequency-tables-bar-graphs"
+  }
+ ],
+ "figure": {
+  "figure": "four-distribution-shapes",
+  "caption": "Name a skewed shape after its tail, not after its hill."
+ },
+ "chain": [
+  {
+   "cause": "The number line is cut into classes of equal width",
+   "effect": "each value falls into exactly one class"
+  },
+  {
+   "cause": "The values in each class are counted",
+   "effect": "bars that touch show where values pile up"
+  },
+  {
+   "cause": "The class width is changed",
+   "effect": "the picture changes, although the data do not"
+  },
+  {
+   "cause": "The shape shows a tail, two peaks or a lonely value",
+   "effect": "you know what to ask next about the data"
+  }
+ ],
+ "ideas": [
+  "Describe a distribution by its shape, its center, its spread and anything unusual.",
+  "<b>Skewed right</b>: the long tail points to large values. <b>Skewed left</b>: it points to small values.",
+  "Two peaks often mean two groups in one data set. Split them.",
+  "Small data set: dot plot or stem-and-leaf plot. Large data set: histogram."
+ ],
+ "misconception": {
+  "wrong": "Most of the patients are on the left side of the histogram, so it is skewed left.",
+  "right": "Skew is named after the long tail. The tail points right, toward long stays, so the distribution is skewed right."
+ },
+ "check": [
+  "bst-histograms-shape-1",
+  "bst-histograms-shape-2",
+  "bst-histograms-shape-4",
+  "bst-histograms-shape-5",
+  "bst-histograms-shape-6",
+  "bst-histograms-shape-7",
+  "bst-histograms-shape-14",
+  "bst-histograms-shape-15"
+ ],
+ "summary": "A histogram cuts a number line into classes and shows how many values fall in each. Read its shape, center, spread and outliers. The tail gives a skewed shape its name, and two peaks suggest two mixed groups. Try more than one class width, and show every value when the data set is small."
+}
