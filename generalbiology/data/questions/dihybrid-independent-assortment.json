@@ -2,30 +2,30 @@
  "stimuli": {
   "dihybrid-independent-assortment-s1": {
    "kind": "quantitative",
-   "title": "Radish plants with two traits",
-   "text": "In a line of radishes, hairy leaves (<i>H</i>) are dominant over smooth (<i>h</i>), and purple stems (<i>P</i>) over green (<i>p</i>). The genes are on different chromosomes. Plants that are <i>HhPp</i> were crossed with each other.",
+   "title": "Nasturtiums with two traits",
+   "text": "In a line of nasturtiums, trailing growth (<i>T</i>) is dominant over bushy (<i>t</i>), and red petals (<i>R</i>) over yellow (<i>r</i>). The genes are on different chromosomes. Plants that are <i>TtRr</i> were crossed with each other.",
    "invented": true,
    "table": {
-    "caption": "320 offspring of HhPp × HhPp (invented data for practice)",
+    "caption": "320 offspring of TtRr × TtRr (invented data for practice)",
     "cols": [
      "Phenotype",
      "Number of plants"
     ],
     "rows": [
      [
-      "Hairy, purple",
+      "Trailing, red",
       "178"
      ],
      [
-      "Hairy, green",
+      "Trailing, yellow",
       "62"
      ],
      [
-      "Smooth, purple",
+      "Bushy, red",
       "59"
      ],
      [
-      "Smooth, green",
+      "Bushy, yellow",
       "21"
      ]
     ]
@@ -113,10 +113,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many smooth, green plants does the 9:3:3:1 ratio predict among 320?",
+   "q": "How many bushy, yellow plants does the 9:3:3:1 ratio predict among 320?",
    "stimulus": "dihybrid-independent-assortment-s1",
    "why": {
-    "correct": "One part in 16 is <i>hhpp</i>: $\\frac{320}{16} = 20$."
+    "correct": "One part in 16 is <i>ttrr</i>: $\\frac{320}{16} = 20$."
    },
    "numeric": {
     "from": {
@@ -137,7 +137,7 @@
     "mistakes": [
      {
       "value": 80,
-      "why": "One quarter is the share of plants that are smooth. Only a quarter of those are green as well."
+      "why": "One quarter is the share of plants that are bushy. Only a quarter of those are yellow as well."
      },
      {
       "from": {
@@ -160,7 +160,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many hairy, purple plants does it predict?",
+   "q": "How many trailing, red plants does it predict?",
    "stimulus": "dihybrid-independent-assortment-s1",
    "why": {
     "correct": "Nine parts in 16: $320 \\times \\frac{9}{16} = 180$."
@@ -184,7 +184,7 @@
     "mistakes": [
      {
       "value": 240,
-      "why": "That is the number of hairy plants of either stem color, 3/4 of 320."
+      "why": "That is the number of trailing plants of either petal color, 3/4 of 320."
      },
      {
       "value": 178,
@@ -201,22 +201,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Look at leaves alone, and ignore stem color. What do the data show?",
+   "q": "Look at growth alone, and ignore petal color. What do the data show?",
    "stimulus": "dihybrid-independent-assortment-s1",
    "options": [
-    "9 hairy plants to 1 smooth plant",
-    "178 hairy plants to 21 smooth plants",
-    "As many hairy plants as smooth plants",
-    "3 hairy plants to 1 smooth plant"
+    "9 trailing plants to 1 bushy plant",
+    "178 trailing plants to 21 bushy plants",
+    "As many trailing plants as bushy plants",
+    "3 trailing plants to 1 bushy plant"
    ],
    "correct": 3,
    "why": {
     "correct": "A 9:3:3:1 ratio is two 3:1 ratios at the same time.",
     "options": [
-     "Add both stem colors for each leaf type first.",
-     "That leaves out the plants with the other stem color.",
-     "There are 240 hairy and 80 smooth plants.",
-     "Right: 178 + 62 = 240 hairy and 59 + 21 = 80 smooth."
+     "Add both petal colors for each growth type first.",
+     "That leaves out the plants with the other petal color.",
+     "There are 240 trailing and 80 bushy plants.",
+     "Right: 178 + 62 = 240 trailing and 59 + 21 = 80 bushy."
     ]
    }
   },
@@ -228,10 +228,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "What fraction of the hairy, green plants should breed true for both traits?",
+   "q": "What fraction of the trailing, yellow plants should breed true for both traits?",
    "stimulus": "dihybrid-independent-assortment-s1",
    "why": {
-    "correct": "They are all <i>pp</i>. For leaves they are 1 <i>HH</i> to 2 <i>Hh</i>, so 1/3 are <i>HHpp</i>."
+    "correct": "They are all <i>rr</i>. For growth they are 1 <i>TT</i> to 2 <i>Tt</i>, so 1/3 are <i>TTrr</i>."
    },
    "numeric": {
     "from": {
@@ -252,11 +252,11 @@
         16
        ]
       },
-      "why": "That is their share of all offspring. The question asks about the hairy, green ones."
+      "why": "That is their share of all offspring. The question asks about the trailing, yellow ones."
      },
      {
       "value": 0.25,
-      "why": "A quarter of <i>all</i> plants are <i>HH</i>. Smooth plants are left out here."
+      "why": "A quarter of <i>all</i> plants are <i>TT</i>. Bushy plants are left out here."
      }
     ]
    }

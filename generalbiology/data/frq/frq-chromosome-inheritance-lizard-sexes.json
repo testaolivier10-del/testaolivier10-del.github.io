@@ -1,0 +1,155 @@
+{
+ "id": "frq-chromosome-inheritance-lizard-sexes",
+ "type": "problem",
+ "points": 8,
+ "title": "A lizard with unknown sex chromosomes",
+ "units": [
+  "chromosome-inheritance"
+ ],
+ "topics": [
+  "sex-linked-traits"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Brown and blue tails",
+  "text": "Nobody knows yet how sex is set in a small lizard. Either females are XX and males XY, or males are ZZ and females ZW. A zoo has a brown-tailed line and a blue-tailed line, and both breed true. One gene decides the tail color. The keepers cross the lines in both directions.",
+  "table": {
+   "caption": "Offspring of two crosses (invented data for practice)",
+   "cols": [
+    "Cross",
+    "Father",
+    "Mother",
+    "Sons",
+    "Daughters"
+   ],
+   "rows": [
+    [
+     "1",
+     "blue",
+     "brown",
+     "26 brown",
+     "24 blue"
+    ],
+    [
+     "2",
+     "brown",
+     "blue",
+     "23 brown",
+     "25 brown"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which allele is dominant, and how do you know that the gene is on a sex chromosome?",
+   "rubric": [
+    {
+     "point": "Brown is dominant: all offspring of cross 2 are brown although one parent is blue.",
+     "accept": [
+      "brown hides blue in cross 2"
+     ]
+    },
+    {
+     "point": "Swapping the parents changes the result, and in cross 1 sons and daughters differ.",
+     "accept": [
+      "a gene on an autosome would give the same result both ways"
+     ]
+    }
+   ],
+   "sample": "Brown is dominant, because all offspring of cross 2 are brown although their mother is blue. The gene is on a sex chromosome: the two crosses give different results, and in cross 1 the color goes with sex."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Decide between the two systems. Show what XX and XY would predict for cross 1, and why it does not fit.",
+   "rubric": [
+    {
+     "point": "With XX and XY, the daughters of cross 1 would get a brown allele from their mother and be brown. In fact they are blue.",
+     "accept": [
+      "the prediction for daughters or sons under XY does not match"
+     ]
+    },
+    {
+     "point": "So females have the single copy: they are ZW, and males are ZZ.",
+     "accept": [
+      "ZW females and ZZ males"
+     ]
+    }
+   ],
+   "sample": "If females were XX, the brown mother of cross 1 would give a brown allele to every child, so all would be brown. But the daughters are blue. They must have just one copy of the gene, the one from their father. So females are ZW and males are ZZ."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Write the genotypes of the parents and the offspring of cross 1. Use Z<sup>+</sup> for brown and Z<sup><i>b</i></sup> for blue.",
+   "rubric": [
+    {
+     "point": "Father Z<sup><i>b</i></sup>Z<sup><i>b</i></sup>, mother Z<sup>+</sup>W.",
+     "accept": [
+      "both parents right"
+     ]
+    },
+    {
+     "point": "Sons Z<sup>+</sup>Z<sup><i>b</i></sup>, daughters Z<sup><i>b</i></sup>W.",
+     "accept": [
+      "both kinds of offspring right"
+     ]
+    }
+   ],
+   "sample": "The father is Z<sup><i>b</i></sup>Z<sup><i>b</i></sup> and the mother Z<sup>+</sup>W. Sons get Z<sup>+</sup> from their mother and Z<sup><i>b</i></sup> from their father, so they are brown. Daughters get W from their mother and Z<sup><i>b</i></sup> from their father, so they are blue."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Sons and daughters of cross 1 are mated with each other and have 80 young. How many blue males do you expect?",
+   "rubric": [
+    {
+     "point": "The cross is Z<sup>+</sup>Z<sup><i>b</i></sup> × Z<sup><i>b</i></sup>W, which gives four equal classes.",
+     "accept": [
+      "four genotypes, 1/4 each"
+     ]
+    },
+    {
+     "point": "Blue males are Z<sup><i>b</i></sup>Z<sup><i>b</i></sup>, 1/4 of the young: 20.",
+     "accept": [
+      "80/4 = 20"
+     ]
+    }
+   ],
+   "sample": "The parents are Z<sup>+</sup>Z<sup><i>b</i></sup> and Z<sup><i>b</i></sup>W. Their young are Z<sup>+</sup>Z<sup><i>b</i></sup> (brown males), Z<sup><i>b</i></sup>Z<sup><i>b</i></sup> (blue males), Z<sup>+</sup>W (brown females) and Z<sup><i>b</i></sup>W (blue females), 1/4 each. So 80/4 = 20 are blue males.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       80,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 40,
+       "why": "That is all of the blue young, males and females."
+      },
+      {
+       "value": 0,
+       "why": "That is right for the young of cross 2. Here the mother has a blue allele on her Z."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -43,15 +43,15 @@
   },
   "mendel-segregation-s2": {
    "kind": "quantitative",
-   "title": "Three wire-haired terriers",
-   "text": "In this breed one gene decides whether the coat is wiry or smooth. Wiry (<i>W</i>) is dominant and smooth (<i>w</i>) is recessive. A kennel wants to know which wire-haired males carry <i>w</i>, so each was mated with smooth females.",
+   "title": "Three banded geckos",
+   "text": "In a line of geckos one gene decides whether the tail is banded or plain. Banded (<i>B</i>) is dominant and plain (<i>b</i>) is recessive. A breeder wants to know which banded males carry <i>b</i>, so each was mated with plain females.",
    "invented": true,
    "table": {
-    "caption": "Pups from three testcrosses (invented data for practice)",
+    "caption": "Young from three testcrosses (invented data for practice)",
     "cols": [
      "Male",
-     "Wiry pups",
-     "Smooth pups"
+     "Banded young",
+     "Plain young"
     ],
     "rows": [
      [
@@ -277,22 +277,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "Which male is certain to be <i>Ww</i>?",
+   "q": "Which male is certain to be <i>Bb</i>?",
    "stimulus": "mendel-segregation-s2",
    "options": [
-    "Moss, since he has smooth pups",
-    "Biscuit, since he has the most pups",
-    "Finch, since he has the fewest pups",
-    "Biscuit and Finch, since both have wiry coats"
+    "Moss, since he has plain young",
+    "Biscuit, since he has the most young",
+    "Finch, since he has the fewest young",
+    "Biscuit and Finch, since both have banded tails"
    ],
    "correct": 0,
    "why": {
-    "correct": "One smooth pup is enough to settle it. No number of wiry pups is a complete proof.",
+    "correct": "One plain young gecko is enough to settle it. No number of banded young is a complete proof.",
     "options": [
-     "Right: a smooth pup is <i>ww</i>, and one of its <i>w</i> alleles came from him.",
-     "He has no smooth pups, so nothing shows that he carries <i>w</i>.",
-     "Two wiry pups fit both <i>WW</i> and <i>Ww</i>.",
-     "A wiry coat fits <i>WW</i> and <i>Ww</i>."
+     "Right: a plain young gecko is <i>bb</i>, and one of its <i>b</i> alleles came from him.",
+     "He has no plain young, so nothing shows that he carries <i>b</i>.",
+     "Two banded young fit both <i>BB</i> and <i>Bb</i>.",
+     "A banded tail fits <i>BB</i> and <i>Bb</i>."
     ]
    }
   },
@@ -307,19 +307,19 @@
    "q": "What is the best next step for Finch?",
    "stimulus": "mendel-segregation-s2",
    "options": [
-    "Call him <i>WW</i>, since he has no smooth pups",
-    "Call him <i>Ww</i>, since he has so few pups",
-    "Wait for more pups from smooth females",
-    "Mate him with a <i>WW</i> female to be sure"
+    "Call him <i>BB</i>, since he has no plain young",
+    "Call him <i>Bb</i>, since he has so few young",
+    "Wait for more young from plain females",
+    "Mate him with a <i>BB</i> female to be sure"
    ],
    "correct": 2,
    "why": {
-    "correct": "Each wiry pup makes <i>WW</i> more likely, but two are weak evidence.",
+    "correct": "Each banded young gecko makes <i>BB</i> more likely, but two are weak evidence.",
     "options": [
-     "A <i>Ww</i> male would have two wiry pups in a row quite often, 1 time in 4.",
+     "A <i>Bb</i> male would have two banded young in a row quite often, 1 time in 4.",
      "A small number is no evidence for either genotype.",
-     "Right: two pups are too few to tell <i>WW</i> from <i>Ww</i>.",
-     "Then all pups would be wiry whatever his genotype is."
+     "Right: two young are too few to tell <i>BB</i> from <i>Bb</i>.",
+     "Then all young would be banded whatever his genotype is."
     ]
    }
   },
@@ -331,10 +331,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Moss is mated with a female who is also <i>Ww</i>. How many wiry pups do you expect among 24?",
+   "q": "Moss is mated with a female who is also <i>Bb</i>. How many banded young do you expect among 24?",
    "stimulus": "mendel-segregation-s2",
    "why": {
-    "correct": "<i>Ww</i> × <i>Ww</i> gives 3/4 wiry: $24 \\times \\frac{3}{4} = 18$."
+    "correct": "<i>Bb</i> × <i>Bb</i> gives 3/4 banded: $24 \\times \\frac{3}{4} = 18$."
    },
    "numeric": {
     "from": {
@@ -353,11 +353,11 @@
     "mistakes": [
      {
       "value": 12,
-      "why": "Half is right for a smooth partner. This one is <i>Ww</i>."
+      "why": "Half is right for a plain partner. This one is <i>Bb</i>."
      },
      {
       "value": 6,
-      "why": "That is the number of smooth pups."
+      "why": "That is the number of plain young."
      }
     ]
    }
@@ -370,13 +370,13 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "A visitor says: “Wiry is dominant, so most dogs of every breed must be wiry.” What is wrong with this?",
+   "q": "A visitor says: “Banded is dominant, so most geckos must be banded.” What is wrong with this?",
    "stimulus": "mendel-segregation-s2",
    "options": [
-    "Dominant alleles become rarer over time, so few dogs are wiry",
-    "Dominant describes what a <i>Ww</i> dog looks like, not how common <i>W</i> is",
-    "Dominant means that a wiry dog is stronger, so it says nothing about numbers",
-    "Most dogs are <i>Ww</i>, and those have a coat halfway between wiry and smooth"
+    "Dominant alleles become rarer over time, so few geckos are banded",
+    "Dominant describes what a <i>Bb</i> gecko looks like, not how common <i>B</i> is",
+    "Dominant means that a banded gecko is stronger, so it says nothing about numbers",
+    "Most geckos are <i>Bb</i>, and those have a tail halfway between banded and plain"
    ],
    "correct": 1,
    "why": {
@@ -385,7 +385,7 @@
      "Dominance does not make an allele rarer or more common.",
      "Right: a dominant allele can be rare and a recessive one common.",
      "Dominance has nothing to do with strength.",
-     "With full dominance a <i>Ww</i> dog is wiry."
+     "With full dominance a <i>Bb</i> gecko is banded."
     ]
    }
   },
