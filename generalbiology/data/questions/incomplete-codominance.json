@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "incomplete-codominance-s1": {
+   "kind": "quantitative",
+   "title": "Eggplants in three colors",
+   "text": "A grower crosses a line with dark purple fruit and a line with white fruit. All the offspring have violet fruit. Violet plants are then crossed with each other.",
+   "invented": true,
+   "table": {
+    "caption": "Offspring of violet × violet (invented data for practice)",
+    "cols": [
+     "Fruit",
+     "Number of plants"
+    ],
+    "rows": [
+     [
+      "Dark purple",
+      "41"
+     ],
+     [
+      "Violet",
+      "83"
+     ],
+     [
+      "White",
+      "36"
+     ]
+    ]
+   }
+  },
+  "incomplete-codominance-s2": {
+   "kind": "quantitative",
+   "title": "Four couples at a blood center",
+   "text": "Blood type depends on alleles <i>I</i><sup>A</sup>, <i>I</i><sup>B</sup> and <i>i</i>. The first two are codominant, and <i>i</i> is recessive to both.",
+   "invented": true,
+   "table": {
+    "caption": "Blood types in four families (invented data for practice)",
+    "cols": [
+     "Couple",
+     "Types of the parents",
+     "A child of theirs"
+    ],
+    "rows": [
+     [
+      "1",
+      "A and B",
+      "type O"
+     ],
+     [
+      "2",
+      "AB and O",
+      "not tested"
+     ],
+     [
+      "3",
+      "A and A",
+      "type O"
+     ],
+     [
+      "4",
+      "O and O",
+      "not tested"
+     ]
+    ]
+   }
+  },
+  "incomplete-codominance-s3": {
+   "kind": "quantitative",
+   "title": "Hairless dogs",
+   "text": "In some breeds a dog can be hairless or have a full coat. One gene decides it, with alleles <i>H</i> and <i>h</i>. Coated dogs are <i>hh</i>.",
+   "invented": true,
+   "table": {
+    "caption": "Pups born alive in many litters (invented data for practice)",
+    "cols": [
+     "Parents",
+     "Hairless pups",
+     "Coated pups"
+    ],
+    "rows": [
+     [
+      "Hairless × coated",
+      "29",
+      "31"
+     ],
+     [
+      "Hairless × hairless",
+      "42",
+      "19"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-incomplete-codominance-1",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A plant with red petals and a plant with white petals have offspring with red and white patches on every petal. What is this called?",
+   "options": [
+    "Incomplete dominance",
+    "Codominance",
+    "Full dominance",
+    "Multiple alleles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In between: incomplete dominance. Both at once: codominance.",
+    "options": [
+     "That would give a color in between, such as pink all over.",
+     "Right: both colors show fully, side by side.",
+     "Then one of the two colors would be hidden.",
+     "That is about how many alleles exist in a population. This cross needs just two."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-2",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "There are 160 plants. How many violet ones do you expect?",
+   "stimulus": "incomplete-codominance-s1",
+   "why": {
+    "correct": "The heterozygotes are 2 parts of 4: $160 \\times \\frac{2}{4} = 80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      160,
+      [
+       1,
+       2,
+       1
+      ],
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is 3/4. With full dominance two genotypes look alike, but here each has its own color."
+     },
+     {
+      "value": 40,
+      "why": "That is one of the two homozygous classes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-3",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cross gives violet fruit in all of the offspring?",
+   "stimulus": "incomplete-codominance-s1",
+   "options": [
+    "Violet × violet",
+    "Violet × dark purple",
+    "Dark purple × white",
+    "Violet × white"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Violet plants are heterozygous, so they do not breed true.",
+    "options": [
+     "That gives all three colors, 1:2:1.",
+     "Half of the offspring would be dark purple.",
+     "Right: each offspring gets one allele of each kind.",
+     "Half of the offspring would be white."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-4",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A violet plant is crossed with a white plant. How many white-fruited plants do you expect among 90 offspring?",
+   "stimulus": "incomplete-codominance-s1",
+   "why": {
+    "correct": "The violet parent gives the white allele half the time, and the white parent gives it each time: $90 \\times \\frac{1}{2} = 45$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        4
+       ]
+      },
+      "why": "One quarter comes from violet × violet."
+     },
+     {
+      "value": 0,
+      "why": "White is hidden from sight with full dominance. Here half of the offspring are homozygous for the white allele."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-5",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend says that these alleles blend, so Mendel was wrong. Which fact answers this best?",
+   "stimulus": "incomplete-codominance-s1",
+   "options": [
+    "Dark purple and white fruit come back in the next generation",
+    "Violet plants are the largest of the three groups",
+    "The first offspring had fruit of the same color",
+    "The counts are not exactly 40, 80 and 40"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Traits can look mixed while the alleles stay whole.",
+    "options": [
+     "Right: the alleles separated unchanged. Only the look of the heterozygote is in between.",
+     "They would be the largest group with or without blending of alleles.",
+     "Blending would also give one uniform color.",
+     "Small gaps are due to chance and fit either idea."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-6",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the genotypes of couple 1?",
+   "stimulus": "incomplete-codominance-s2",
+   "options": [
+    "<i>I</i><sup>A</sup><i>I</i><sup>A</sup> and <i>I</i><sup>B</sup><i>I</i><sup>B</sup>",
+    "<i>I</i><sup>A</sup><i>I</i><sup>B</sup> and <i>i</i><i>i</i>",
+    "<i>I</i><sup>A</sup><i>i</i> and <i>I</i><sup>B</sup><i>I</i><sup>B</sup>",
+    "<i>I</i><sup>A</sup><i>i</i> and <i>I</i><sup>B</sup><i>i</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A type O child shows that both parents carry <i>i</i>.",
+    "options": [
+     "Their children would all be type AB.",
+     "Those parents are types AB and O.",
+     "The second parent has no <i>i</i> to give, so no child could be type O.",
+     "Right: a type O child is <i>i</i><i>i</i> and got one <i>i</i> from each parent."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-7",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which blood types can the children of couple 2 have?",
+   "stimulus": "incomplete-codominance-s2",
+   "options": [
+    "A or B",
+    "AB or O",
+    "A, B, AB or O",
+    "AB alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children can all differ from both parents.",
+    "options": [
+     "Right: the AB parent gives <i>I</i><sup>A</sup> or <i>I</i><sup>B</sup>, and the O parent gives <i>i</i>.",
+     "These are the parents’ own types. No child can have either.",
+     "That needs parents who both carry <i>i</i>, one with <i>I</i><sup>A</sup> and one with <i>I</i><sup>B</sup>.",
+     "The O parent has neither <i>I</i><sup>A</sup> nor <i>I</i><sup>B</sup> to give."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-8",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that the next child of couple 3 has type A blood?",
+   "stimulus": "incomplete-codominance-s2",
+   "why": {
+    "correct": "The type O child shows that both parents are <i>I</i><sup>A</sup><i>i</i>. So 3/4 of their children are expected to have at least one <i>I</i><sup>A</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa",
+      "Aa",
+      "A_"
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Half are <i>I</i><sup>A</sup><i>i</i>, but <i>I</i><sup>A</sup><i>I</i><sup>A</sup> is type A as well."
+     },
+     {
+      "value": 1,
+      "why": "Two type A parents can have a type O child, and this couple already has one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-9",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that the next child of couple 1 has type AB blood?",
+   "stimulus": "incomplete-codominance-s2",
+   "why": {
+    "correct": "One parent gives <i>I</i><sup>A</sup> half the time, and the other gives <i>I</i><sup>B</sup> half the time: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.5,
+      0.5
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Both alleles are needed, one from each parent. Multiply the two halves."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "This is one gene, not two. A square has four boxes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-10",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hairless × hairless gives close to 2:1, and litters from this cross are about a quarter smaller than usual. What explains both facts?",
+   "stimulus": "incomplete-codominance-s3",
+   "options": [
+    "Coated pups are weaker, so fewer of them are born",
+    "Pups with <i>HH</i> die before birth",
+    "The allele <i>h</i> turns into <i>H</i> in some litters",
+    "Hairless dogs have two genes for coat, not one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missing class gives a ratio out of 3 in place of 4.",
+    "options": [
+     "Then the coated class would be smaller than 1/4, not larger. It is 1/3 here.",
+     "Right: 1 <i>HH</i> : 2 <i>Hh</i> : 1 <i>hh</i> loses its first class, which leaves 2:1 and smaller litters.",
+     "Alleles pass on unchanged. That would not make litters smaller.",
+     "The first cross gives 1:1, as one gene should."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-11",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the genotype of a living hairless dog?",
+   "stimulus": "incomplete-codominance-s3",
+   "options": [
+    "<i>HH</i>",
+    "<i>HH</i> or <i>Hh</i>",
+    "<i>Hh</i>",
+    "<i>hh</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For this gene every living hairless dog is heterozygous, so hairless dogs cannot breed true.",
+    "options": [
+     "These pups do not survive to birth.",
+     "That would be so if <i>HH</i> dogs could live.",
+     "Right: that is why hairless dogs mated with coated ones give 1:1.",
+     "Those dogs have a full coat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-12",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among 90 living pups from hairless × hairless, how many do you expect to have a coat?",
+   "stimulus": "incomplete-codominance-s3",
+   "why": {
+    "correct": "Among the pups that live, 1 in 3 is <i>hh</i>: $\\frac{90}{3} = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      90,
+      [
+       2,
+       1
+      ],
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        4
+       ]
+      },
+      "why": "One quarter is right for all fertilized eggs. Among living pups the <i>HH</i> class is gone."
+     },
+     {
+      "value": 60,
+      "why": "That is the number of hairless pups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-13",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene has 4 alleles in a population of mice. How many different genotypes are possible for this gene?",
+   "why": {
+    "correct": "There are 4 homozygous genotypes and 6 pairs of different alleles: $4 + 6 = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "choose",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Those are the homozygous genotypes alone. Add the heterozygous ones."
+     },
+     {
+      "value": 16,
+      "why": "That counts each heterozygote twice, once in each order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-14",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A woman with type AB blood and a man with type O blood plan two children. Write the setup for the chance that both children have type B blood. Then give the number.",
+   "why": {
+    "correct": "Each child has type A or type B with a chance of 1/2. Two children in a row: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "setup": {
+    "answer": "1/2 * 1/2",
+    "mistakes": [
+     {
+      "expr": "1/2 + 1/2",
+      "why": "Both children must be type B, so multiply."
+     },
+     {
+      "expr": "1/4 * 1/4",
+      "why": "For this couple 1/2 of the children are type B. A quarter would need two parents who both carry the recessive allele."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       2
+      ]
+     },
+     "prob": true,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-15",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Red (<i>R</i>) and white (<i>W</i>) are two alleles for petal color. Name the pattern from the look of the <i>RW</i> plant.",
+   "why": {
+    "correct": "All three patterns are named after what the heterozygote looks like."
+   },
+   "specific": {
+    "frame": "If <i>RW</i> is red, it is ___. If <i>RW</i> is pink, it is ___. If <i>RW</i> has red and white patches, it is ___.",
+    "slots": {
+     "a": {
+      "label": "RW is red",
+      "options": [
+       "full dominance",
+       "codominance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "White would have to show as well."
+      }
+     },
+     "b": {
+      "label": "RW is pink",
+      "options": [
+       "incomplete dominance",
+       "codominance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both colors would show separately, not as pink."
+      }
+     },
+     "c": {
+      "label": "RW has patches",
+      "options": [
+       "codominance",
+       "incomplete dominance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That gives one color in between."
+      }
+     }
+    },
+    "model": "If RW is red, it is full dominance. If RW is pink, it is incomplete dominance. If RW has red and white patches, it is codominance."
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-16",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a gene with three alleles in a population are right? Select all that apply.",
+   "options": [
+    "Each person carries three alleles of the gene",
+    "A person can carry any two of the three",
+    "One of the three is dominant over the other two",
+    "A gamete can carry two of the three"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "“Multiple” describes the population, not one person.",
+    "options": [
+     "Not right: a person has two homologs, so two alleles.",
+     "Right: the same one twice, or two different ones.",
+     "Not right: some pairs can be codominant, as with blood types.",
+     "Not right: a gamete gets one allele."
+    ]
+   }
+  },
+  {
+   "id": "gbi-incomplete-codominance-17",
+   "unit": "meiosis-mendel",
+   "topic": "incomplete-codominance",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In people with one sickle allele and one common allele of a hemoglobin gene, red blood cells contain both kinds of hemoglobin, and most of these people feel well. Which descriptions fit? Select all that apply.",
+   "options": [
+    "At the level of the protein the alleles are codominant",
+    "The common allele is lost in these people",
+    "For the disease the sickle allele is recessive",
+    "Dominance is a fixed property of an allele"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Say what you are measuring before you say “dominant”.",
+    "options": [
+     "Right: both proteins are made.",
+     "Not right: about half of their hemoglobin or more comes from it.",
+     "Right: the disease needs two copies of an allele that harms hemoglobin.",
+     "Not right: this example shows that it depends on what you look at."
+    ]
+   }
+  }
+ ]
+}

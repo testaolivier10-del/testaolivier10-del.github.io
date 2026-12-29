@@ -1,0 +1,71 @@
+{
+ "topic": "incomplete-codominance",
+ "hook": "Two parents, one with type A blood and one with type B, have a child with type O. Nurses see this often, and nothing is wrong. Three alleles of one gene explain it.",
+ "prereq": [
+  {
+   "q": "With full dominance, what does an <i>Aa</i> plant look like?",
+   "options": [
+    "The same as <i>AA</i>",
+    "Halfway between <i>AA</i> and <i>aa</i>",
+    "The same as <i>aa</i>"
+   ],
+   "correct": 0,
+   "why": "One dominant allele is enough.",
+   "review": "mendel-segregation"
+  },
+  {
+   "q": "Which genotypes come from <i>Aa</i> × <i>Aa</i>?",
+   "options": [
+    "1 <i>AA</i> : 2 <i>Aa</i> : 1 <i>aa</i>",
+    "3 <i>AA</i> : 1 <i>aa</i>",
+    "All <i>Aa</i>"
+   ],
+   "correct": 0,
+   "why": "The genotype ratio is 1:2:1, whatever the plants look like.",
+   "review": "mendel-segregation"
+  }
+ ],
+ "figure": {
+  "figure": "incomplete-codominance-three",
+  "caption": "Look down the shaded column. The heterozygote gives each pattern its name."
+ },
+ "chain": [
+  {
+   "cause": "Alleles separate into gametes as before",
+   "effect": "the genotypes are still 1:2:1"
+  },
+  {
+   "cause": "The heterozygote has a look of its own",
+   "effect": "the phenotypes are 1:2:1 as well, not 3:1"
+  },
+  {
+   "cause": "A gene has several alleles in the population",
+   "effect": "more genotypes and phenotypes are possible"
+  },
+  {
+   "cause": "Two copies of some alleles are lethal",
+   "effect": "a class is missing and 3:1 becomes 2:1"
+  }
+ ],
+ "ideas": [
+  "Incomplete dominance: in between. Codominance: both at once.",
+  "In both, the phenotype ratio of <i>Aa</i> × <i>Aa</i> is 1:2:1.",
+  "Blood types: <i>I</i><sup>A</sup> and <i>I</i><sup>B</sup> are codominant, and <i>i</i> is recessive to both.",
+  "A 2:1 ratio with small litters points to a lethal genotype."
+ ],
+ "misconception": {
+  "wrong": "If two traits look blended in the offspring, the alleles have mixed.",
+  "right": "The alleles stay separate. Cross the in-between plants, and the original colors come back."
+ },
+ "check": [
+  "gbi-incomplete-codominance-1",
+  "gbi-incomplete-codominance-2",
+  "gbi-incomplete-codominance-3",
+  "gbi-incomplete-codominance-6",
+  "gbi-incomplete-codominance-7",
+  "gbi-incomplete-codominance-8",
+  "gbi-incomplete-codominance-14",
+  "gbi-incomplete-codominance-17"
+ ],
+ "summary": "Dominance describes the heterozygote. It can look like one homozygote, fall in between, or show both traits. Genes can have more than two alleles, as the ABO blood group shows, but each person has two. When a genotype is lethal, its class is missing from the ratio."
+}
