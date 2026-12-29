@@ -11628,6 +11628,102 @@
    ]
   },
   {
+   "id": "intestinal-villus",
+   "term": "intestinal villus",
+   "aliases": [
+    "villus",
+    "villi",
+    "microvilli",
+    "microvillus"
+   ],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "gi-tract-wall"
+   ]
+  },
+  {
+   "id": "enterocyte",
+   "term": "enterocyte",
+   "aliases": [
+    "enterocytes"
+   ],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "intestinal-villus",
+    "apical-membrane"
+   ]
+  },
+  {
+   "id": "brush-border-enzyme",
+   "term": "brush border enzyme",
+   "aliases": [
+    "brush border enzymes",
+    "lactase",
+    "sucrase"
+   ],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "enterocyte",
+    "pancreatic-enzymes"
+   ]
+  },
+  {
+   "id": "monosaccharide",
+   "term": "monosaccharide",
+   "aliases": [
+    "monosaccharides",
+    "galactose",
+    "fructose"
+   ],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "brush-border-enzyme"
+   ]
+  },
+  {
+   "id": "glut5",
+   "term": "GLUT5",
+   "aliases": [],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "monosaccharide",
+    "facilitated-diffusion"
+   ]
+  },
+  {
+   "id": "pept1",
+   "term": "PEPT1",
+   "aliases": [],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "enterocyte",
+    "secondary-active-transport"
+   ]
+  },
+  {
+   "id": "lactose-intolerance",
+   "term": "lactose intolerance",
+   "aliases": [
+    "lactose malabsorption",
+    "lactase persistence"
+   ],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "brush-border-enzyme"
+   ]
+  },
+  {
+   "id": "celiac-disease",
+   "term": "celiac disease",
+   "aliases": [
+    "coeliac disease"
+   ],
+   "taughtIn": "carbohydrate-protein-absorption",
+   "dependsOn": [
+    "intestinal-villus"
+   ]
+  },
+  {
    "id": "pancreatic-islet",
    "term": "pancreatic islet",
    "aliases": [

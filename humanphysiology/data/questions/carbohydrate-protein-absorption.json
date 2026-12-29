@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "carbohydrate-protein-absorption-s1": {
+   "kind": "quantitative",
+   "title": "Three sugars in one stretch of gut",
+   "text": "In invented volunteers, a tube fills 30 cm of small intestine with a sugar solution. The amount taken up in an hour is measured three times.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of two sugars (invented data for practice)",
+    "cols": [
+     "Sugar",
+     "With Na<sup>+</sup> (mmol/h)",
+     "Without Na<sup>+</sup> (mmol/h)",
+     "With Na<sup>+</sup> and extra galactose (mmol/h)"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "48",
+      "5",
+      "27"
+     ],
+     [
+      "Fructose",
+      "21",
+      "21",
+      "21"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-protein-absorption-s2": {
+   "kind": "quantitative",
+   "title": "Free amino acids or short pieces?",
+   "text": "Glycine can be given as single molecules or as pairs (two glycines linked). Each solution holds the same total amount of glycine. Ola is healthy. Pim was born without a carrier for some single amino acids.",
+   "invented": true,
+   "table": {
+    "caption": "Glycine taken up (invented data for practice)",
+    "cols": [
+     "Person",
+     "Glycine as single molecules (mmol/h)",
+     "Glycine in pairs (mmol/h)"
+    ],
+    "rows": [
+     [
+      "Ola",
+      "24",
+      "42"
+     ],
+     [
+      "Pim",
+      "3",
+      "40"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-protein-absorption-s3": {
+   "kind": "quantitative",
+   "title": "Milk sugar and the breath",
+   "text": "Two invented adults drink 25 g of lactose in water. Some gut bacteria make hydrogen from sugar, and it leaves with the breath.",
+   "invented": true,
+   "table": {
+    "caption": "Lactose test (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Ravi: breath hydrogen (ppm)",
+     "Ravi: blood glucose (mg/dL)",
+     "Suki: breath hydrogen (ppm)",
+     "Suki: blood glucose (mg/dL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "4",
+      "86",
+      "5",
+      "88"
+     ],
+     [
+      "30",
+      "5",
+      "112",
+      "6",
+      "90"
+     ],
+     [
+      "60",
+      "4",
+      "118",
+      "9",
+      "91"
+     ],
+     [
+      "120",
+      "6",
+      "97",
+      "58",
+      "89"
+     ],
+     [
+      "180",
+      "5",
+      "88",
+      "74",
+      "88"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-carbohydrate-protein-absorption-1",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which form does starch from bread enter the blood?",
+   "options": [
+    "As short chains of glucose",
+    "As single glucose units",
+    "As starch grains taken in by vesicles",
+    "As lactose and sucrose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Carbohydrates are absorbed as single units, and proteins also as very short pieces.",
+    "options": [
+     "The lining has no carrier for chains.",
+     "Right: amylase makes short pieces, and enzymes of the brush border finish the job.",
+     "Starch is not taken in whole.",
+     "Those are other sugars from food. They have to be split as well."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-2",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the starch in a potato. Put the steps in order.",
+   "options": [
+    "Amylase cuts it into short chains",
+    "Brush border enzymes cut the chains into glucose",
+    "SGLT1 brings glucose into the enterocyte with Na<sup>+</sup>",
+    "Glucose leaves on the blood side through GLUT2",
+    "The portal vein takes it to the liver"
+   ],
+   "why": {
+    "correct": "The last cut happens right beside the carrier, so little is lost on the way."
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-3",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two columns in the middle tell you?",
+   "stimulus": "carbohydrate-protein-absorption-s1",
+   "options": [
+    "Glucose uptake needs sodium, and fructose uptake does not",
+    "Both sugars need sodium, but fructose needs less of it",
+    "Sodium speeds up digestion, and so more sugar is there",
+    "Fructose is pumped with ATP, and glucose leaks between cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "SGLT1 couples glucose to sodium. GLUT5 lets fructose follow its own gradient.",
+    "options": [
+     "Right: glucose falls to a tenth without it. Fructose stays at 21.",
+     "Fructose uptake is exactly the same without sodium.",
+     "Both are single sugars that need no digestion.",
+     "A leak would not depend on sodium like this."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-4",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does galactose slow the uptake of glucose?",
+   "stimulus": "carbohydrate-protein-absorption-s1",
+   "options": [
+    "It uses up the sodium in the gut",
+    "It blocks the enzyme that makes glucose",
+    "It is turned into glucose on the brush border",
+    "It competes for the same carrier"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Competition for a carrier: the same idea as two ligands for one binding site.",
+    "options": [
+     "The solution holds plenty of sodium.",
+     "Glucose is given ready to absorb.",
+     "That change takes place in the liver, after absorption.",
+     "Right: SGLT1 takes both. Fructose has its own carrier and is not affected."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-5",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "SGLT1 moves 2 Na<sup>+</sup> with each glucose. How much Na<sup>+</sup> enters with the glucose in an hour with sodium present, in mmol? Count only the uptake that depends on sodium.",
+   "stimulus": "carbohydrate-protein-absorption-s1",
+   "why": {
+    "correct": "48 − 5 = 43 mmol/h of glucose depend on sodium, and 2 × 43 = 86 mmol of sodium come along."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        48,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "5 mmol/h also enter without sodium. Subtract them first."
+     },
+     {
+      "value": 21.5,
+      "why": "It is two sodium ions for each glucose, so multiply by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-6",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion from Ola?",
+   "stimulus": "carbohydrate-protein-absorption-s2",
+   "options": [
+    "Pairs are cut in the gut fluid before anything is taken up",
+    "Pairs slip between the cells, since they are small",
+    "Pairs have a fast carrier of their own",
+    "Single molecules have no way in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Inside the cell most pairs are cut, so mainly single amino acids reach the blood.",
+    "options": [
+     "Then pairs could not be faster than single molecules.",
+     "They are larger than single amino acids, which do not slip through.",
+     "Right: this carrier is PEPT1. It works with H<sup>+</sup>.",
+     "24 mmol/h are."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-7",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Pim have no lack of protein in spite of the missing carrier?",
+   "stimulus": "carbohydrate-protein-absorption-s2",
+   "options": [
+    "The kidneys make the missing amino acids",
+    "Short pieces of protein still bring them in",
+    "The missing amino acids are not needed",
+    "The stomach takes up the amino acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hartnup disease is a real example of this pattern.",
+    "options": [
+     "Some amino acids cannot be made by the body at all.",
+     "Right: 40 mmol/h enter as pairs. The two routes back each other up.",
+     "Glycine is part of most proteins.",
+     "Hardly any nutrients are absorbed there."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-8",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is uptake faster for pairs than for single molecules in Ola?",
+   "stimulus": "carbohydrate-protein-absorption-s2",
+   "why": {
+    "correct": "42/24 = 1.75 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      42,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        42
+       ]
+      },
+      "why": "That is upside down. Pairs go on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        3
+       ]
+      },
+      "why": "That is Pim. Use the row of Ola."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-9",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who has little lactase?",
+   "stimulus": "carbohydrate-protein-absorption-s3",
+   "options": [
+    "Ravi, since blood glucose goes up",
+    "Suki, since hydrogen climbs and glucose does not",
+    "Both, since both have hydrogen in the breath",
+    "Ravi, since hydrogen stays low"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two signs that point the same way.",
+    "options": [
+     "It goes up because lactose was split and absorbed.",
+     "Right: the sugar was not split. It reached the bacteria of the colon.",
+     "Values of 4 to 6 ppm are there before the drink too.",
+     "Low hydrogen means that no sugar reached the bacteria."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-10",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the hydrogen of Suki rise only after an hour or more?",
+   "stimulus": "carbohydrate-protein-absorption-s3",
+   "options": [
+    "Lactase needs an hour to start its work",
+    "Hydrogen has to be made by the stomach first",
+    "The lungs hold hydrogen back at first",
+    "The sugar has to travel to the colon first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The delay is a rough measure of how long the small intestine takes to pass the drink.",
+    "options": [
+     "She has very little of it, and it would not make hydrogen.",
+     "The stomach does not make hydrogen gas.",
+     "A gas like this leaves within a breath or two.",
+     "Right: most gut bacteria live there, and the trip through the small intestine takes time."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-11",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suki absorbs none of the 25 g of lactose (342 g/mol). How much water does it hold in the gut if the fluid there stays at 300 mOsm/L? Give mL.",
+   "stimulus": "carbohydrate-protein-absorption-s3",
+   "why": {
+    "correct": "25/342 = 0.0731 mol, or 73 mOsm. 73/300 = 0.244 L, about 240 mL. Bacteria then cut it into more particles, so in the colon the pull gets stronger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          {
+           "fn": "div",
+           "args": [
+            25,
+            342
+           ]
+          }
+         ]
+        },
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          25,
+          300
+         ]
+        }
+       ]
+      },
+      "why": "Turn grams into millimoles first."
+     },
+     {
+      "value": 0.244,
+      "why": "That is in liters. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-12",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small intestine is a tube 3.0 m long and 2.5 cm wide. Folds, villi and microvilli make its surface about 130 times larger than that of a smooth tube. What is the surface, in m²?",
+   "why": {
+    "correct": "Smooth tube: π × 0.025 × 3.0 = 0.236 m². Times 130 gives 31 m², a bit less than half a badminton court."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      130,
+      {
+       "fn": "mul",
+       "args": [
+        3.14159,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          0.025
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m²",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.14159,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          0.025
+         ]
+        }
+       ]
+      },
+      "why": "That is the smooth tube. Multiply by 130."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        130,
+        {
+         "fn": "mul",
+         "args": [
+          3.14159,
+          {
+           "fn": "mul",
+           "args": [
+            3,
+            2.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "2.5 cm is 0.025 m. Turn both lengths into meters first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-13",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In untreated celiac disease the villi are flat. Which problems follow? Select all that apply.",
+   "options": [
+    "Loss of weight, because less is absorbed",
+    "Trouble with milk, because lactase sits on the lost cells",
+    "Loss of stomach acid, because parietal cells sit on villi",
+    "Too little bile made by the liver"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Without gluten in the food, the lining usually grows back over months.",
+    "options": [
+     "Right: much of the surface is gone.",
+     "Right: brush border enzymes go with the villi. They return when the villi do.",
+     "Not right: they are in the stomach, and it has no villi.",
+     "Not right: the liver goes on making it."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-14",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is absorbed without being split any further? Select all that apply.",
+   "options": [
+    "Sucrose, the sugar in a sugar bowl",
+    "Fructose from an apple",
+    "Casein, a protein in milk",
+    "Starch from rice"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask whether it is already a single unit.",
+    "options": [
+     "Not right: sucrase splits it into glucose and fructose.",
+     "Right: it is already a single sugar.",
+     "Not right: it is cut into amino acids and very short pieces.",
+     "Not right: it is a long chain of glucose."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-15",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks the sodium-potassium pump on the blood side of enterocytes. Which uptake suffers least?",
+   "options": [
+    "Glucose by SGLT1",
+    "Galactose by SGLT1",
+    "Fructose by GLUT5",
+    "Most single amino acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pump pays for all of the sodium-coupled uptake, although it sits on the other side of the cell.",
+    "options": [
+     "The sodium gradient fades, and SGLT1 runs on it.",
+     "It uses the same carrier as glucose.",
+     "Right: it moves down its own gradient. No sodium is needed.",
+     "Most of their carriers need sodium too."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-16",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child cannot absorb glucose or galactose from birth, but does well on food with fructose. Which protein is missing?",
+   "options": [
+    "SGLT1",
+    "GLUT5",
+    "Lactase",
+    "GLUT2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find what the two failing sugars share and the third does not.",
+    "options": [
+     "Right: it is the way in for both. The kidneys of such a child still take back most glucose, since SGLT2 is a different protein.",
+     "Then fructose would be the problem.",
+     "Then lactose alone would be a problem. Pure glucose would be absorbed.",
+     "Fructose leaves the cell by GLUT2 as well."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbohydrate-protein-absorption-17",
+   "unit": "digestive-physiology",
+   "topic": "carbohydrate-protein-absorption",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cup of milk has 12 g of lactose (342 g/mol). A tablet of lactase splits 85% of it. Write the setup for the glucose that is set free, in mmol. Then give the number.",
+   "why": {
+    "correct": "12/342 = 35.1 mmol of lactose. Each gives one glucose and one galactose, so 0.85 × 35.1 = 30 mmol of glucose."
+   },
+   "setup": {
+    "answer": "12/342*1000*0.85",
+    "mistakes": [
+     {
+      "expr": "12/342*1000*0.85*2",
+      "why": "Each lactose gives one glucose. The other half is galactose."
+     },
+     {
+      "expr": "12/342*1000*0.15",
+      "why": "That is the part that is not split."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         12,
+         342
+        ]
+       },
+       850
+      ]
+     },
+     "prob": false,
+     "unit": "mmol",
+     "tol": 0.4
+    }
+   }
+  }
+ ]
+}
