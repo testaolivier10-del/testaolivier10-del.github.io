@@ -1,0 +1,38 @@
+# General Biology, Biostatistics, Human Physiology, Ecology, Immunology (started 2026-12-28)
+
+The status file for all five. A fresh session reads this, `CLAUDE.md`, `docs/college-bio-courses.md` and `docs/college-science-courses.md`, not the chat.
+Branch `claude/college-courses-3`.
+
+## Owner brief (2026-12-28)
+- Asked for five more college courses, was shown these five in this order, and said "build all of those right now".
+- **Not any one college's curriculum.** As general as possible: every topic any college would teach in the course is in; when unsure, include it.
+- Textbooks are written as always: one order, bottom up, nothing used before it is taught. A student may still start anywhere.
+- **One title per course**, the one above. Other common names appear once, in a plain sentence on the course home, never as titles.
+- Not asked yet: going live, Premium on sale, the sitemap. Those need his word.
+
+| Course | Key and folder | Prefix | Other names (one sentence on the home) |
+|---|---|---|---|
+| General Biology | `generalbiology` | `gbi`, `Gbi` | Introductory Biology, Principles of Biology, Biology 1 and 2 |
+| Biostatistics | `biostatistics` | `bst`, `Bst` | Statistics for Biology, Statistics for the Life Sciences |
+| Human Physiology | `humanphysiology` | `hph`, `Hph` | Systems Physiology, Mammalian Physiology |
+| Ecology | `ecology` | `eco`, `Eco` | Principles of Ecology, General Ecology |
+| Immunology | `immunology` | `imm`, `Imm` | Introduction to Immunology, Immunobiology |
+
+## Brief: outline maker (one course each)
+Goal: the topic list of `<key>`, complete enough that a student at nearly any college finds every topic of their class.
+1. Read public syllabi or course outlines of 10 to 15 colleges of different types (community colleges, state universities, private, small
+   colleges, at least one outside the US) plus a professional society's core concepts if there is one, and the public table of contents of the main
+   textbooks. WebSearch and WebFetch only; a refused site is skipped, never reached another way. At most 30 web calls.
+   Say honestly which you opened and which you saw only as a search result.
+2. Tally the topics. In: anything taught in 2 or more, and anything in one that another college could reasonably teach. Leave out only labs
+   techniques and local material, and say what was left out. Lists are facts to compare; never copy a school's or book's order, headings or wording.
+3. Choose our own order: bottom up, each topic using only earlier ones. Name topics the way a student searches for them. One topic = one
+   lesson of about 1,000 words and 18 questions. Merge what is too thin, split what is too much.
+4. Do not copy the site's existing courses; look at `docs/{evolution,cellbiology,microbiology,genetics}-dependency-map.json` for size and grain.
+5. Write `docs/<key>-dependency-map.json` in exactly the shape of `docs/evolution-dependency-map.json` (`generalchemistry` for a two part
+   course), with `concepts: []`, `circularDependencies: []`, 6 `practices` that suit the course, `kind: "concept"`, unique kebab-case ids, `ced`
+   "chapter.topic", and `everydayWords` holding only words this course's reader truly knows. Every topic id must be unlike the others.
+   For each topic add `"seen": <number of colleges that teach it>`.
+6. Write `docs/college-courses-3-reviews/<key>-outline.md` (under 70 lines): sources opened, sources seen only in results, the tally of topics
+   that were a close call, what was left out and why, and what overlaps another LevlPrep course.
+Touch no other file. Do not commit, push, switch branches or start other agents. Reply in under 12 lines.

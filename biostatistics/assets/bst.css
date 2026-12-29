@@ -1,0 +1,497 @@
+/* Biostatistics course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/biostatistics-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed bst-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.bst; docs/biostatistics-spec.md decision 5, provisional), the
+   same values as body[data-course="biostatistics"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/biostatistics-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from bst-math.js), data figures (bst-plot.js), pedigrees
+   (bst-pedigree.js), typed setups and numbers. */
+body.bst{--ctint:#F0EBF2;--cink:#574A5E;}
+:root[data-theme="dark"] body.bst{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.bst-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.bst-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.bst-m mtext{font-family:var(--font-body,inherit);}
+.bst-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (bst-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.bst-plot-wrap{overflow-x:auto;max-width:100%;}
+.bst-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.bst-plot text{fill:var(--ink-2,var(--ink));}
+.bst-plot .bst-plot-axlabel,.bst-plot .bst-plot-label{font-weight:800;fill:var(--ink);}
+.bst-plot-grid line{stroke:var(--line);stroke-width:1;}
+.bst-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.bst-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.bst-plot-curve.is-dashed,.bst-plot-line.is-dashed{stroke-dasharray:6 5;}
+.bst-plot-line{stroke-width:1.8;}
+.bst-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.bst-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.bst-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.bst-plot-pt{stroke-width:2;}
+.bst-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.bst-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.bst-plot-bar.is-box{fill-opacity:.12;}
+.bst-plot-bar.is-shaded{fill-opacity:.6;}
+.bst-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.bst-plot .bst-plot-legend .bst-plot-bar{fill-opacity:.5;}
+.bst-plot text.bst-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.bst-plot .s1{stroke:#574A5E;color:#574A5E;} .bst-plot .s2{stroke:#0072B2;color:#0072B2;} .bst-plot .s3{stroke:#009E73;color:#009E73;}
+.bst-plot .s4{stroke:#D55E00;color:#D55E00;} .bst-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.bst-plot .bst-plot-pt.s1:not(.is-open){fill:#574A5E;} .bst-plot .bst-plot-pt.s2:not(.is-open){fill:#0072B2;} .bst-plot .bst-plot-pt.s3:not(.is-open){fill:#009E73;}
+.bst-plot .bst-plot-pt.s4:not(.is-open){fill:#D55E00;} .bst-plot .bst-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.bst-plot text.s1{fill:#574A5E;stroke:none;} .bst-plot text.s2{fill:#0072B2;stroke:none;} .bst-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .bst-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .bst-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .bst-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .bst-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .bst-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .bst-plot .bst-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .bst-plot .bst-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .bst-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .bst-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .bst-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.bst-plot text.s4,.bst-plot text.s5,:root[data-theme="dark"] .bst-plot text.s1,:root[data-theme="dark"] .bst-plot text.s2,:root[data-theme="dark"] .bst-plot text.s3,:root[data-theme="dark"] .bst-plot text.s4,:root[data-theme="dark"] .bst-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.bst-expr{display:grid;gap:6px;}
+.bst-expr label{font:800 14px var(--font-ui);}
+.bst-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.bst-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.bst-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.bst-expr-lhs{font-size:18px;white-space:nowrap;}
+.bst-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.bst-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.bst-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --bst-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --bst-o2-fill:#F6D2BD;
+  --bst-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --bst-deo2-fill:#C3DDF0;
+  --bst-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --bst-symp-fill:#F1DAE7;
+  --bst-para:#009E73;      /* parasympathetic: bluish green */
+  --bst-para-fill:#C4E8DC;
+  --bst-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --bst-aff-fill:#F8E3B8;
+  --bst-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --bst-eff-fill:#D2EAF8;
+  --bst-hi:#8E3B2E;        /* the high side of a gradient */
+  --bst-hi-fill:#EFD5CF;
+  --bst-lo:#5B6B8C;        /* the low side */
+  --bst-lo-fill:#E1E6F0;
+  --bst-memb:#6B5E3C;      /* membranes */
+  --bst-shape:#5D6B69;     /* neutral structure */
+  --bst-shape-fill:#EEF2F1;
+  --bst-causes:#1F2A28;    /* "causes" arrows */
+  --bst-flows:#1F2A28;     /* "flows to" arrows */
+  --bst-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --bst-o2:#FF9A5C;  --bst-o2-fill:rgba(213,94,0,0.28);
+  --bst-deo2:#6CB8EC; --bst-deo2-fill:rgba(0,114,178,0.30);
+  --bst-symp:#E7A5CA; --bst-symp-fill:rgba(204,121,167,0.26);
+  --bst-para:#4FD1AA; --bst-para-fill:rgba(0,158,115,0.26);
+  --bst-aff:#F3C04F;  --bst-aff-fill:rgba(230,159,0,0.26);
+  --bst-eff:#8FD0F5;  --bst-eff-fill:rgba(86,180,233,0.24);
+  --bst-hi:#F0A08F;   --bst-hi-fill:rgba(142,59,46,0.34);
+  --bst-lo:#AEBBD6;   --bst-lo-fill:rgba(91,107,140,0.30);
+  --bst-memb:#D8C58F;
+  --bst-shape:#B7C4C1; --bst-shape-fill:rgba(183,196,193,0.10);
+  --bst-causes:#E6EEEC; --bst-flows:#E6EEEC;
+  --bst-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.bst-fig svg, svg.bst-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.bst-stim-html svg{max-width:100%;height:auto;}
+.bst-fig .shape{fill:var(--bst-shape-fill);stroke:var(--bst-shape);stroke-width:2;}
+.bst-fig .o2{fill:var(--bst-o2-fill);stroke:var(--bst-o2);stroke-width:2;}
+.bst-fig .deo2{fill:var(--bst-deo2-fill);stroke:var(--bst-deo2);stroke-width:2;}
+.bst-fig .symp{fill:var(--bst-symp-fill);stroke:var(--bst-symp);stroke-width:2;}
+.bst-fig .para{fill:var(--bst-para-fill);stroke:var(--bst-para);stroke-width:2;}
+.bst-fig .aff{fill:var(--bst-aff-fill);stroke:var(--bst-aff);stroke-width:2;}
+.bst-fig .eff{fill:var(--bst-eff-fill);stroke:var(--bst-eff);stroke-width:2;}
+.bst-fig .hi{fill:var(--bst-hi-fill);stroke:var(--bst-hi);stroke-width:2;}
+.bst-fig .lo{fill:var(--bst-lo-fill);stroke:var(--bst-lo);stroke-width:2;}
+.bst-fig .memb{fill:none;stroke:var(--bst-memb);stroke-width:3;}
+.bst-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.bst-fig .line{fill:none !important;}
+.bst-fig .o2.line{stroke:var(--bst-o2);} .bst-fig .deo2.line{stroke:var(--bst-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   bst-core.js, so an author only writes class="causes" or class="flows". */
+.bst-fig .causes{fill:none;stroke:var(--bst-causes);stroke-width:2.5;marker-end:url(#bst-head-causes);}
+.bst-fig .flows{fill:none;stroke:var(--bst-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#bst-head-flows);}
+.bst-fig .o2.flows{stroke:var(--bst-o2);} .bst-fig .deo2.flows{stroke:var(--bst-deo2);}
+.bst-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.bst-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.bst-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#bst-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.bst-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.bst-crumb a{color:var(--muted);text-decoration:none;}
+.bst-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.bst-hero{padding-top:22px;}
+.bst-hero h1{max-width:24ch;}
+.bst-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.bst-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.bst-tag:hover{text-decoration:underline;}
+.bst-part{margin:0 0 30px;max-width:760px;}
+.bst-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.bst-part p,.bst-prose p,.bst-prose li{font-weight:600;line-height:1.7;}
+.bst-hint{color:var(--muted);font-size:14px;}
+.bst-small{color:var(--muted);font:700 14px var(--font-ui);}
+.bst-unbuilt{color:var(--muted);}
+.bst-links{margin:0;padding-left:20px;}
+.bst-links li{margin:4px 0;}
+.bst-plain{margin:6px 0 14px;padding-left:20px;}
+.bst-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.bst-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.bst-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.bst-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.bst-chain .bst-arrow{color:var(--cink);font-weight:900;}
+.bst-chain .bst-cause{font-weight:700;}
+.bst-ideas{margin:0;padding-left:20px;}.bst-ideas li{margin:0 0 10px;}
+.bst-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.bst-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.bst-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.bst-wrong b{color:var(--bad-text, #B3261E);}
+.bst-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.bst-figure{margin:18px 0 24px;}
+.bst-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.bst-credit{display:block;font-size:12px;margin-top:3px;}
+.bst-figimg{position:relative;display:inline-block;max-width:100%;}
+.bst-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .bst-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .bst-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.bst-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.bst-mask span{position:absolute;left:-9999px;}
+.bst-labels-hidden .bst-mask{background:var(--bst-mask);outline:2px solid var(--cink);cursor:pointer;}
+.bst-labels-hidden .bst-mask:focus-visible{outline:3px solid var(--accent);}
+.bst-labels-hidden .bst-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.bst-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.bst-prose{max-width:760px;}
+.bst-prose h2{font-size:26px;margin:34px 0 10px;}
+.bst-prose h3{font-size:18px;margin:24px 0 8px;}
+.bst-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.bst-prose table.compare th,.bst-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.bst-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.bst-prose table.compare tbody th{font-weight:800;}
+.bst-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.bst-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.bst-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.bst-preview{border:2px dashed var(--cink);}
+.bst-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.bst-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.bst-foot{padding:26px 0 40px;}
+.bst-gate{margin:0 0 18px;}.bst-gate .premium-card{margin:0;}.bst-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.bst-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.bst-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.bst-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; bst-lesson.js adds .bst-stepped (one part a step). */
+.bst-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.bst-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.bst-ls-main{min-width:0;}
+.bst-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.bst-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.bst-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.bst-ls-links a:hover,.bst-ls-chips a:hover{color:var(--cink);}
+.bst-ls-prog{display:flex;align-items:center;gap:12px;}
+.bst-ls-prog[hidden]{display:none;}
+.bst-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.bst-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.bst-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.bst-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.bst-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.bst-ls-steps a:hover{background:var(--hover-tint);}
+.bst-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.bst-ls-steps .done a{color:var(--ink);}
+.bst-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.bst-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.bst-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.bst-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.bst-ls-hint:empty{display:none;}
+.bst-ls-hint + .bst-ls-go{margin-left:0;}
+.bst-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.bst-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.bst-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.bst-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.bst-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.bst-ls-hero .eyebrow{color:var(--cink);}
+.bst-ls-hero .bst-tag{background:var(--white);}
+.bst-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.bst-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.bst-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.bst-ls [id],.bst-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.bst-ls [id],.bst-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.bst-stepped .bst-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.bst-ls-card .bst-part{max-width:72ch;}
+.bst-ls-card #figure{max-width:none;}
+.bst-stepped .bst-step{display:none;flex:1;margin:0;}
+.bst-stepped .bst-step.is-on{display:block;}
+.bst-step .bst-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.bst-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.bst-step h2:focus{outline:none;}
+.bst-step-body > :first-child{margin-top:0;}
+.bst-step-body > :last-child{margin-bottom:0;}
+.bst-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.bst-ls-actions[hidden],.bst-ls-actions [hidden]{display:none;}
+.bst-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.bst-ls-back:hover{color:var(--ink);}
+.bst-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.bst-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.bst-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.bst-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.bst-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.bst-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.bst-ls-chips a,.bst-ls-chips .bst-unbuilt,.bst-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.bst-ls-chips details{display:contents;}
+.bst-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.bst-stepped .bst-step.is-on{animation:bst-step-in .25s ease both;}}
+@keyframes bst-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .bst-ls{display:block;}
+  .bst-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .bst-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .bst-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .bst-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .bst-stepped .bst-ls-steps .t{display:none;}
+  .bst-stepped .bst-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.bst-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.bst-stepped .bst-step{display:block;margin:0 0 28px;}.bst-ls-prog,.bst-ls-actions{display:none;}.bst-stepped .bst-ls-steps .t{display:inline;}}
+@media print{.bst-ls{display:block;}.bst-ls-rail,.bst-ls-actions{display:none !important;}.bst-stepped .bst-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (bst-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.bst-qs{display:grid;gap:14px;}
+.bst-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.bst-q-stem{margin:0 0 10px;font-weight:700;}
+.bst-q-n{color:var(--cink);font-weight:900;}
+.bst-opts{margin:0;padding-left:20px;}
+.bst-opt-btns{display:grid;gap:8px;}
+.bst-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.bst-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.bst-opt[aria-disabled="true"]{cursor:default;}
+.bst-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.bst-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.bst-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.bst-opt .bst-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.bst-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.bst-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.bst-q-feedback .bst-verdict{font-weight:900;}
+.bst-q-feedback .ok{color:var(--good-text, #1B7B5B);} .bst-q-feedback .no{color:var(--bad-text, #B3261E);}
+.bst-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.bst-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.bst-order li.pos-ok{border-color:var(--good, #1B7B5B);} .bst-order li.pos-no{border-color:var(--bad, #B3261E);}
+.bst-order .bst-order-text{flex:1;font-weight:700;}
+.bst-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.bst-predict{width:100%;border-collapse:collapse;}
+.bst-predict th,.bst-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.bst-predict .bst-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.bst-predict .bst-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.bst-predict .bst-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.bst-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .bst-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.bst-predict .bst-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.bst-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .bst-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.bst-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.bst-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.bst-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.bst-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.bst-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.bst-filter input,.bst-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .bst-part h2{font-size:20px;}
+}
+@media print{
+  .bst-toggle-labels,.bst-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .bst-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.bst .table-wrap table.compare{display:table;overflow:visible;}
+.bst-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.bst-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.bst-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.bst-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (bst-book.js), so nothing on screen moves. */
+#bst-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.bst-opt,.bst-ls-go,.bst-ls-back,.bk-btn,.bst-check,.bst-dir button,.bst-order button,.bst-num input{min-height:44px;}
+.bst-order button{min-width:44px;}
+.bst-foot .report-btn,.bst-report-page .report-btn{min-height:44px;}
+.bst-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.bst-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.bst-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.bst-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.bst-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.bst-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.bst-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.bst-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.bst-mark.ok::before{content:"\2713  ";}.bst-mark.no::before{content:"\2715  ";}
+.bst-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.bst-predict .bst-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.bst-predict .bst-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.bst-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.bst-set>*,.bst-qs>*{min-width:0;}
+.bst-qs{grid-template-columns:minmax(0,1fr);}
+.bst-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.bst-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.bst-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.bst-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.bst-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.bst-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.bst-data th,table.bst-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.bst-data thead th{background:var(--ctint);color:var(--cink);}
+table.bst-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/biostatistics-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--bst-s1:#0072B2;--bst-s2:#D55E00;--bst-s3:#009E73;--bst-s4:#CC79A7;--bst-s5:#5E5E5E;}
+:root[data-theme="dark"]{--bst-s1:#6CB8EC;--bst-s2:#FF9A5C;--bst-s3:#4FD1AA;--bst-s4:#E7A5CA;--bst-s5:#C9C9C9;}
+.bst-chart{margin:4px 0;}
+.bst-svg{width:100%;max-width:560px;height:auto;display:block;}
+.bst-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.bst-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.bst-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.bst-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.bst-svg .series{fill:none;stroke-width:2.5;}
+.bst-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.bst-svg .s1{stroke:var(--bst-s1);} .bst-svg .s2{stroke:var(--bst-s2);} .bst-svg .s3{stroke:var(--bst-s3);} .bst-svg .s4{stroke:var(--bst-s4);} .bst-svg .s5{stroke:var(--bst-s5);} .bst-svg .series.s5{stroke-dasharray:7 4;}
+.bst-svg .pt.s1,.bst-svg .bar.s1{fill:var(--bst-s1);} .bst-svg .pt.s2,.bst-svg .bar.s2{fill:var(--bst-s2);} .bst-svg .pt.s3,.bst-svg .bar.s3{fill:var(--bst-s3);} .bst-svg .pt.s4,.bst-svg .bar.s4{fill:var(--bst-s4);} .bst-svg .pt.s5,.bst-svg .bar.s5{fill:var(--bst-s5);}
+.bst-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.bst-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.bst-legend .s1 i{background:var(--bst-s1);} .bst-legend .s2 i{background:var(--bst-s2);} .bst-legend .s3 i{background:var(--bst-s3);} .bst-legend .s4 i{background:var(--bst-s4);} .bst-legend .s5 i{background:var(--bst-s5);}
+.bst-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.bst-num{display:flex;flex-direction:column;gap:6px;}
+.bst-num label{font:800 14px var(--font-ui);}
+.bst-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.bst-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.bst-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bst-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.bst-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.bst-num input.bst-num-u{width:10ch;}
+.bst-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.bst-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.bst-num-parts li{display:flex;align-items:center;gap:6px;}
+.bst-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.bst-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in bst-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.bst-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.bst-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.bst-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.bst-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bst-cl-slot .bst-mark{margin-left:0;}
+.bst-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.bst-cl-write label{font:800 14px var(--font-ui);}
+.bst-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in biostatistics/glossary.html (build-biostatistics.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.bst-sheet-head h1{margin:6px 0 10px;}
+.bst-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.bst-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.bst-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.bst-sheet-topic h2 span{color:var(--cink);}
+.bst-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.bst-sheet-chain{color:var(--muted);}
+.bst-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.bst-sheet-terms dt{display:inline;font-weight:900;}
+.bst-sheet-terms dt::after{content:": ";}
+.bst-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.bst{background:#fff;color:#000;}
+  .bst-foot .privacy-link,.bst-crumb,.bst-nav-ref .btn-press,.report-btn{display:none !important;}
+  .bst-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .bst-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .bst-sheet-head h1{font-size:16pt;}
+  .bst-set{border-color:#999;}
+}
+@media (max-width:560px){.bst-sheet-grid{grid-template-columns:minmax(0,1fr);}.bst-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-biostatistics.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.bst-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.bst-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.bst-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.bst-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.bst-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/bst-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.bst-ped{margin:10px 0 4px;}
+.bst-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.bst-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bst-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.bst-ped-off,.bst-ped-on,.bst-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.bst-ped-line{fill:none;}
+.bst-ped-off{fill:var(--white,#fff);}
+.bst-ped-on,.bst-ped-mark{fill:var(--cink);}
+.bst-ped-mark{stroke:var(--ink);stroke-width:2;}
+.bst-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.bst-ped-svg .bst-ped-bst{font-weight:900;font-size:15px;fill:var(--cink);}
+.bst-ped-svg .bst-ped-label{font-weight:600;font-style:italic;}
+.bst-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.bst-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.bst-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.bst-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.bst-stim-src{margin:6px 0 0;}

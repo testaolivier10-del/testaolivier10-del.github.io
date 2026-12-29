@@ -1,0 +1,497 @@
+/* Immunology course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/immunology-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed imm-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.imm; docs/immunology-spec.md decision 5, provisional), the
+   same values as body[data-course="immunology"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/immunology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from imm-math.js), data figures (imm-plot.js), pedigrees
+   (imm-pedigree.js), typed setups and numbers. */
+body.imm{--ctint:#F0EBF2;--cink:#574A5E;}
+:root[data-theme="dark"] body.imm{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.imm-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.imm-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.imm-m mtext{font-family:var(--font-body,inherit);}
+.imm-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (imm-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.imm-plot-wrap{overflow-x:auto;max-width:100%;}
+.imm-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.imm-plot text{fill:var(--ink-2,var(--ink));}
+.imm-plot .imm-plot-axlabel,.imm-plot .imm-plot-label{font-weight:800;fill:var(--ink);}
+.imm-plot-grid line{stroke:var(--line);stroke-width:1;}
+.imm-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.imm-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.imm-plot-curve.is-dashed,.imm-plot-line.is-dashed{stroke-dasharray:6 5;}
+.imm-plot-line{stroke-width:1.8;}
+.imm-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.imm-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.imm-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.imm-plot-pt{stroke-width:2;}
+.imm-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.imm-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.imm-plot-bar.is-box{fill-opacity:.12;}
+.imm-plot-bar.is-shaded{fill-opacity:.6;}
+.imm-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.imm-plot .imm-plot-legend .imm-plot-bar{fill-opacity:.5;}
+.imm-plot text.imm-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.imm-plot .s1{stroke:#574A5E;color:#574A5E;} .imm-plot .s2{stroke:#0072B2;color:#0072B2;} .imm-plot .s3{stroke:#009E73;color:#009E73;}
+.imm-plot .s4{stroke:#D55E00;color:#D55E00;} .imm-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.imm-plot .imm-plot-pt.s1:not(.is-open){fill:#574A5E;} .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#0072B2;} .imm-plot .imm-plot-pt.s3:not(.is-open){fill:#009E73;}
+.imm-plot .imm-plot-pt.s4:not(.is-open){fill:#D55E00;} .imm-plot .imm-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.imm-plot text.s1{fill:#574A5E;stroke:none;} .imm-plot text.s2{fill:#0072B2;stroke:none;} .imm-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .imm-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .imm-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .imm-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .imm-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .imm-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .imm-plot .imm-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .imm-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .imm-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .imm-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.imm-plot text.s4,.imm-plot text.s5,:root[data-theme="dark"] .imm-plot text.s1,:root[data-theme="dark"] .imm-plot text.s2,:root[data-theme="dark"] .imm-plot text.s3,:root[data-theme="dark"] .imm-plot text.s4,:root[data-theme="dark"] .imm-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.imm-expr{display:grid;gap:6px;}
+.imm-expr label{font:800 14px var(--font-ui);}
+.imm-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.imm-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.imm-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.imm-expr-lhs{font-size:18px;white-space:nowrap;}
+.imm-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.imm-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.imm-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --imm-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --imm-o2-fill:#F6D2BD;
+  --imm-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --imm-deo2-fill:#C3DDF0;
+  --imm-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --imm-symp-fill:#F1DAE7;
+  --imm-para:#009E73;      /* parasympathetic: bluish green */
+  --imm-para-fill:#C4E8DC;
+  --imm-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --imm-aff-fill:#F8E3B8;
+  --imm-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --imm-eff-fill:#D2EAF8;
+  --imm-hi:#8E3B2E;        /* the high side of a gradient */
+  --imm-hi-fill:#EFD5CF;
+  --imm-lo:#5B6B8C;        /* the low side */
+  --imm-lo-fill:#E1E6F0;
+  --imm-memb:#6B5E3C;      /* membranes */
+  --imm-shape:#5D6B69;     /* neutral structure */
+  --imm-shape-fill:#EEF2F1;
+  --imm-causes:#1F2A28;    /* "causes" arrows */
+  --imm-flows:#1F2A28;     /* "flows to" arrows */
+  --imm-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --imm-o2:#FF9A5C;  --imm-o2-fill:rgba(213,94,0,0.28);
+  --imm-deo2:#6CB8EC; --imm-deo2-fill:rgba(0,114,178,0.30);
+  --imm-symp:#E7A5CA; --imm-symp-fill:rgba(204,121,167,0.26);
+  --imm-para:#4FD1AA; --imm-para-fill:rgba(0,158,115,0.26);
+  --imm-aff:#F3C04F;  --imm-aff-fill:rgba(230,159,0,0.26);
+  --imm-eff:#8FD0F5;  --imm-eff-fill:rgba(86,180,233,0.24);
+  --imm-hi:#F0A08F;   --imm-hi-fill:rgba(142,59,46,0.34);
+  --imm-lo:#AEBBD6;   --imm-lo-fill:rgba(91,107,140,0.30);
+  --imm-memb:#D8C58F;
+  --imm-shape:#B7C4C1; --imm-shape-fill:rgba(183,196,193,0.10);
+  --imm-causes:#E6EEEC; --imm-flows:#E6EEEC;
+  --imm-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.imm-fig svg, svg.imm-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.imm-stim-html svg{max-width:100%;height:auto;}
+.imm-fig .shape{fill:var(--imm-shape-fill);stroke:var(--imm-shape);stroke-width:2;}
+.imm-fig .o2{fill:var(--imm-o2-fill);stroke:var(--imm-o2);stroke-width:2;}
+.imm-fig .deo2{fill:var(--imm-deo2-fill);stroke:var(--imm-deo2);stroke-width:2;}
+.imm-fig .symp{fill:var(--imm-symp-fill);stroke:var(--imm-symp);stroke-width:2;}
+.imm-fig .para{fill:var(--imm-para-fill);stroke:var(--imm-para);stroke-width:2;}
+.imm-fig .aff{fill:var(--imm-aff-fill);stroke:var(--imm-aff);stroke-width:2;}
+.imm-fig .eff{fill:var(--imm-eff-fill);stroke:var(--imm-eff);stroke-width:2;}
+.imm-fig .hi{fill:var(--imm-hi-fill);stroke:var(--imm-hi);stroke-width:2;}
+.imm-fig .lo{fill:var(--imm-lo-fill);stroke:var(--imm-lo);stroke-width:2;}
+.imm-fig .memb{fill:none;stroke:var(--imm-memb);stroke-width:3;}
+.imm-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.imm-fig .line{fill:none !important;}
+.imm-fig .o2.line{stroke:var(--imm-o2);} .imm-fig .deo2.line{stroke:var(--imm-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   imm-core.js, so an author only writes class="causes" or class="flows". */
+.imm-fig .causes{fill:none;stroke:var(--imm-causes);stroke-width:2.5;marker-end:url(#imm-head-causes);}
+.imm-fig .flows{fill:none;stroke:var(--imm-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#imm-head-flows);}
+.imm-fig .o2.flows{stroke:var(--imm-o2);} .imm-fig .deo2.flows{stroke:var(--imm-deo2);}
+.imm-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.imm-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.imm-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#imm-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.imm-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.imm-crumb a{color:var(--muted);text-decoration:none;}
+.imm-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.imm-hero{padding-top:22px;}
+.imm-hero h1{max-width:24ch;}
+.imm-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.imm-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.imm-tag:hover{text-decoration:underline;}
+.imm-part{margin:0 0 30px;max-width:760px;}
+.imm-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.imm-part p,.imm-prose p,.imm-prose li{font-weight:600;line-height:1.7;}
+.imm-hint{color:var(--muted);font-size:14px;}
+.imm-small{color:var(--muted);font:700 14px var(--font-ui);}
+.imm-unbuilt{color:var(--muted);}
+.imm-links{margin:0;padding-left:20px;}
+.imm-links li{margin:4px 0;}
+.imm-plain{margin:6px 0 14px;padding-left:20px;}
+.imm-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.imm-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.imm-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.imm-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.imm-chain .imm-arrow{color:var(--cink);font-weight:900;}
+.imm-chain .imm-cause{font-weight:700;}
+.imm-ideas{margin:0;padding-left:20px;}.imm-ideas li{margin:0 0 10px;}
+.imm-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.imm-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.imm-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.imm-wrong b{color:var(--bad-text, #B3261E);}
+.imm-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.imm-figure{margin:18px 0 24px;}
+.imm-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.imm-credit{display:block;font-size:12px;margin-top:3px;}
+.imm-figimg{position:relative;display:inline-block;max-width:100%;}
+.imm-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .imm-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .imm-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.imm-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.imm-mask span{position:absolute;left:-9999px;}
+.imm-labels-hidden .imm-mask{background:var(--imm-mask);outline:2px solid var(--cink);cursor:pointer;}
+.imm-labels-hidden .imm-mask:focus-visible{outline:3px solid var(--accent);}
+.imm-labels-hidden .imm-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.imm-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.imm-prose{max-width:760px;}
+.imm-prose h2{font-size:26px;margin:34px 0 10px;}
+.imm-prose h3{font-size:18px;margin:24px 0 8px;}
+.imm-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.imm-prose table.compare th,.imm-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.imm-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.imm-prose table.compare tbody th{font-weight:800;}
+.imm-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.imm-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.imm-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.imm-preview{border:2px dashed var(--cink);}
+.imm-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.imm-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.imm-foot{padding:26px 0 40px;}
+.imm-gate{margin:0 0 18px;}.imm-gate .premium-card{margin:0;}.imm-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.imm-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.imm-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.imm-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; imm-lesson.js adds .imm-stepped (one part a step). */
+.imm-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.imm-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.imm-ls-main{min-width:0;}
+.imm-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.imm-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.imm-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.imm-ls-links a:hover,.imm-ls-chips a:hover{color:var(--cink);}
+.imm-ls-prog{display:flex;align-items:center;gap:12px;}
+.imm-ls-prog[hidden]{display:none;}
+.imm-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.imm-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.imm-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.imm-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.imm-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.imm-ls-steps a:hover{background:var(--hover-tint);}
+.imm-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.imm-ls-steps .done a{color:var(--ink);}
+.imm-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.imm-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.imm-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.imm-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.imm-ls-hint:empty{display:none;}
+.imm-ls-hint + .imm-ls-go{margin-left:0;}
+.imm-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.imm-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.imm-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.imm-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.imm-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.imm-ls-hero .eyebrow{color:var(--cink);}
+.imm-ls-hero .imm-tag{background:var(--white);}
+.imm-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.imm-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.imm-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.imm-ls [id],.imm-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.imm-ls [id],.imm-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.imm-stepped .imm-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.imm-ls-card .imm-part{max-width:72ch;}
+.imm-ls-card #figure{max-width:none;}
+.imm-stepped .imm-step{display:none;flex:1;margin:0;}
+.imm-stepped .imm-step.is-on{display:block;}
+.imm-step .imm-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.imm-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.imm-step h2:focus{outline:none;}
+.imm-step-body > :first-child{margin-top:0;}
+.imm-step-body > :last-child{margin-bottom:0;}
+.imm-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.imm-ls-actions[hidden],.imm-ls-actions [hidden]{display:none;}
+.imm-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.imm-ls-back:hover{color:var(--ink);}
+.imm-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.imm-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.imm-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.imm-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.imm-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.imm-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.imm-ls-chips a,.imm-ls-chips .imm-unbuilt,.imm-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.imm-ls-chips details{display:contents;}
+.imm-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.imm-stepped .imm-step.is-on{animation:imm-step-in .25s ease both;}}
+@keyframes imm-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .imm-ls{display:block;}
+  .imm-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .imm-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .imm-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .imm-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .imm-stepped .imm-ls-steps .t{display:none;}
+  .imm-stepped .imm-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.imm-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.imm-stepped .imm-step{display:block;margin:0 0 28px;}.imm-ls-prog,.imm-ls-actions{display:none;}.imm-stepped .imm-ls-steps .t{display:inline;}}
+@media print{.imm-ls{display:block;}.imm-ls-rail,.imm-ls-actions{display:none !important;}.imm-stepped .imm-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (imm-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.imm-qs{display:grid;gap:14px;}
+.imm-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.imm-q-stem{margin:0 0 10px;font-weight:700;}
+.imm-q-n{color:var(--cink);font-weight:900;}
+.imm-opts{margin:0;padding-left:20px;}
+.imm-opt-btns{display:grid;gap:8px;}
+.imm-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.imm-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.imm-opt[aria-disabled="true"]{cursor:default;}
+.imm-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.imm-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.imm-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.imm-opt .imm-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.imm-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.imm-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.imm-q-feedback .imm-verdict{font-weight:900;}
+.imm-q-feedback .ok{color:var(--good-text, #1B7B5B);} .imm-q-feedback .no{color:var(--bad-text, #B3261E);}
+.imm-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.imm-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.imm-order li.pos-ok{border-color:var(--good, #1B7B5B);} .imm-order li.pos-no{border-color:var(--bad, #B3261E);}
+.imm-order .imm-order-text{flex:1;font-weight:700;}
+.imm-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.imm-predict{width:100%;border-collapse:collapse;}
+.imm-predict th,.imm-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.imm-predict .imm-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.imm-predict .imm-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.imm-predict .imm-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.imm-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .imm-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.imm-predict .imm-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.imm-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .imm-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.imm-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.imm-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.imm-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.imm-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.imm-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.imm-filter input,.imm-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .imm-part h2{font-size:20px;}
+}
+@media print{
+  .imm-toggle-labels,.imm-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .imm-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.imm .table-wrap table.compare{display:table;overflow:visible;}
+.imm-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.imm-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.imm-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.imm-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (imm-book.js), so nothing on screen moves. */
+#imm-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.imm-opt,.imm-ls-go,.imm-ls-back,.bk-btn,.imm-check,.imm-dir button,.imm-order button,.imm-num input{min-height:44px;}
+.imm-order button{min-width:44px;}
+.imm-foot .report-btn,.imm-report-page .report-btn{min-height:44px;}
+.imm-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.imm-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.imm-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.imm-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.imm-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.imm-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.imm-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.imm-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.imm-mark.ok::before{content:"\2713  ";}.imm-mark.no::before{content:"\2715  ";}
+.imm-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.imm-predict .imm-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.imm-predict .imm-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.imm-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.imm-set>*,.imm-qs>*{min-width:0;}
+.imm-qs{grid-template-columns:minmax(0,1fr);}
+.imm-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.imm-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.imm-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.imm-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.imm-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.imm-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.imm-data th,table.imm-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.imm-data thead th{background:var(--ctint);color:var(--cink);}
+table.imm-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/immunology-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--imm-s1:#0072B2;--imm-s2:#D55E00;--imm-s3:#009E73;--imm-s4:#CC79A7;--imm-s5:#5E5E5E;}
+:root[data-theme="dark"]{--imm-s1:#6CB8EC;--imm-s2:#FF9A5C;--imm-s3:#4FD1AA;--imm-s4:#E7A5CA;--imm-s5:#C9C9C9;}
+.imm-chart{margin:4px 0;}
+.imm-svg{width:100%;max-width:560px;height:auto;display:block;}
+.imm-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.imm-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.imm-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.imm-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.imm-svg .series{fill:none;stroke-width:2.5;}
+.imm-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.imm-svg .s1{stroke:var(--imm-s1);} .imm-svg .s2{stroke:var(--imm-s2);} .imm-svg .s3{stroke:var(--imm-s3);} .imm-svg .s4{stroke:var(--imm-s4);} .imm-svg .s5{stroke:var(--imm-s5);} .imm-svg .series.s5{stroke-dasharray:7 4;}
+.imm-svg .pt.s1,.imm-svg .bar.s1{fill:var(--imm-s1);} .imm-svg .pt.s2,.imm-svg .bar.s2{fill:var(--imm-s2);} .imm-svg .pt.s3,.imm-svg .bar.s3{fill:var(--imm-s3);} .imm-svg .pt.s4,.imm-svg .bar.s4{fill:var(--imm-s4);} .imm-svg .pt.s5,.imm-svg .bar.s5{fill:var(--imm-s5);}
+.imm-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.imm-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.imm-legend .s1 i{background:var(--imm-s1);} .imm-legend .s2 i{background:var(--imm-s2);} .imm-legend .s3 i{background:var(--imm-s3);} .imm-legend .s4 i{background:var(--imm-s4);} .imm-legend .s5 i{background:var(--imm-s5);}
+.imm-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.imm-num{display:flex;flex-direction:column;gap:6px;}
+.imm-num label{font:800 14px var(--font-ui);}
+.imm-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.imm-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.imm-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.imm-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.imm-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.imm-num input.imm-num-u{width:10ch;}
+.imm-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.imm-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.imm-num-parts li{display:flex;align-items:center;gap:6px;}
+.imm-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.imm-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in imm-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.imm-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.imm-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.imm-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.imm-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.imm-cl-slot .imm-mark{margin-left:0;}
+.imm-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.imm-cl-write label{font:800 14px var(--font-ui);}
+.imm-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in immunology/glossary.html (build-immunology.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.imm-sheet-head h1{margin:6px 0 10px;}
+.imm-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.imm-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.imm-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.imm-sheet-topic h2 span{color:var(--cink);}
+.imm-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.imm-sheet-chain{color:var(--muted);}
+.imm-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.imm-sheet-terms dt{display:inline;font-weight:900;}
+.imm-sheet-terms dt::after{content:": ";}
+.imm-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.imm{background:#fff;color:#000;}
+  .imm-foot .privacy-link,.imm-crumb,.imm-nav-ref .btn-press,.report-btn{display:none !important;}
+  .imm-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .imm-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .imm-sheet-head h1{font-size:16pt;}
+  .imm-set{border-color:#999;}
+}
+@media (max-width:560px){.imm-sheet-grid{grid-template-columns:minmax(0,1fr);}.imm-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-immunology.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.imm-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.imm-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.imm-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.imm-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.imm-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/imm-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.imm-ped{margin:10px 0 4px;}
+.imm-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.imm-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.imm-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.imm-ped-off,.imm-ped-on,.imm-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.imm-ped-line{fill:none;}
+.imm-ped-off{fill:var(--white,#fff);}
+.imm-ped-on,.imm-ped-mark{fill:var(--cink);}
+.imm-ped-mark{stroke:var(--ink);stroke-width:2;}
+.imm-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.imm-ped-svg .imm-ped-imm{font-weight:900;font-size:15px;fill:var(--cink);}
+.imm-ped-svg .imm-ped-label{font-weight:600;font-style:italic;}
+.imm-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.imm-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.imm-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.imm-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.imm-stim-src{margin:6px 0 0;}

@@ -1,0 +1,497 @@
+/* Ecology course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/ecology-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed eco-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.eco; docs/ecology-spec.md decision 5, provisional), the
+   same values as body[data-course="ecology"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/ecology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from eco-math.js), data figures (eco-plot.js), pedigrees
+   (eco-pedigree.js), typed setups and numbers. */
+body.eco{--ctint:#F0EBF2;--cink:#574A5E;}
+:root[data-theme="dark"] body.eco{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.eco-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.eco-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.eco-m mtext{font-family:var(--font-body,inherit);}
+.eco-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (eco-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.eco-plot-wrap{overflow-x:auto;max-width:100%;}
+.eco-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.eco-plot text{fill:var(--ink-2,var(--ink));}
+.eco-plot .eco-plot-axlabel,.eco-plot .eco-plot-label{font-weight:800;fill:var(--ink);}
+.eco-plot-grid line{stroke:var(--line);stroke-width:1;}
+.eco-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.eco-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.eco-plot-curve.is-dashed,.eco-plot-line.is-dashed{stroke-dasharray:6 5;}
+.eco-plot-line{stroke-width:1.8;}
+.eco-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.eco-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.eco-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.eco-plot-pt{stroke-width:2;}
+.eco-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.eco-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.eco-plot-bar.is-box{fill-opacity:.12;}
+.eco-plot-bar.is-shaded{fill-opacity:.6;}
+.eco-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.eco-plot .eco-plot-legend .eco-plot-bar{fill-opacity:.5;}
+.eco-plot text.eco-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.eco-plot .s1{stroke:#574A5E;color:#574A5E;} .eco-plot .s2{stroke:#0072B2;color:#0072B2;} .eco-plot .s3{stroke:#009E73;color:#009E73;}
+.eco-plot .s4{stroke:#D55E00;color:#D55E00;} .eco-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.eco-plot .eco-plot-pt.s1:not(.is-open){fill:#574A5E;} .eco-plot .eco-plot-pt.s2:not(.is-open){fill:#0072B2;} .eco-plot .eco-plot-pt.s3:not(.is-open){fill:#009E73;}
+.eco-plot .eco-plot-pt.s4:not(.is-open){fill:#D55E00;} .eco-plot .eco-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.eco-plot text.s1{fill:#574A5E;stroke:none;} .eco-plot text.s2{fill:#0072B2;stroke:none;} .eco-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .eco-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .eco-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .eco-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .eco-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .eco-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .eco-plot .eco-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .eco-plot .eco-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .eco-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .eco-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .eco-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.eco-plot text.s4,.eco-plot text.s5,:root[data-theme="dark"] .eco-plot text.s1,:root[data-theme="dark"] .eco-plot text.s2,:root[data-theme="dark"] .eco-plot text.s3,:root[data-theme="dark"] .eco-plot text.s4,:root[data-theme="dark"] .eco-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.eco-expr{display:grid;gap:6px;}
+.eco-expr label{font:800 14px var(--font-ui);}
+.eco-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.eco-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.eco-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.eco-expr-lhs{font-size:18px;white-space:nowrap;}
+.eco-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.eco-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.eco-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --eco-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --eco-o2-fill:#F6D2BD;
+  --eco-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --eco-deo2-fill:#C3DDF0;
+  --eco-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --eco-symp-fill:#F1DAE7;
+  --eco-para:#009E73;      /* parasympathetic: bluish green */
+  --eco-para-fill:#C4E8DC;
+  --eco-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --eco-aff-fill:#F8E3B8;
+  --eco-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --eco-eff-fill:#D2EAF8;
+  --eco-hi:#8E3B2E;        /* the high side of a gradient */
+  --eco-hi-fill:#EFD5CF;
+  --eco-lo:#5B6B8C;        /* the low side */
+  --eco-lo-fill:#E1E6F0;
+  --eco-memb:#6B5E3C;      /* membranes */
+  --eco-shape:#5D6B69;     /* neutral structure */
+  --eco-shape-fill:#EEF2F1;
+  --eco-causes:#1F2A28;    /* "causes" arrows */
+  --eco-flows:#1F2A28;     /* "flows to" arrows */
+  --eco-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --eco-o2:#FF9A5C;  --eco-o2-fill:rgba(213,94,0,0.28);
+  --eco-deo2:#6CB8EC; --eco-deo2-fill:rgba(0,114,178,0.30);
+  --eco-symp:#E7A5CA; --eco-symp-fill:rgba(204,121,167,0.26);
+  --eco-para:#4FD1AA; --eco-para-fill:rgba(0,158,115,0.26);
+  --eco-aff:#F3C04F;  --eco-aff-fill:rgba(230,159,0,0.26);
+  --eco-eff:#8FD0F5;  --eco-eff-fill:rgba(86,180,233,0.24);
+  --eco-hi:#F0A08F;   --eco-hi-fill:rgba(142,59,46,0.34);
+  --eco-lo:#AEBBD6;   --eco-lo-fill:rgba(91,107,140,0.30);
+  --eco-memb:#D8C58F;
+  --eco-shape:#B7C4C1; --eco-shape-fill:rgba(183,196,193,0.10);
+  --eco-causes:#E6EEEC; --eco-flows:#E6EEEC;
+  --eco-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.eco-fig svg, svg.eco-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.eco-stim-html svg{max-width:100%;height:auto;}
+.eco-fig .shape{fill:var(--eco-shape-fill);stroke:var(--eco-shape);stroke-width:2;}
+.eco-fig .o2{fill:var(--eco-o2-fill);stroke:var(--eco-o2);stroke-width:2;}
+.eco-fig .deo2{fill:var(--eco-deo2-fill);stroke:var(--eco-deo2);stroke-width:2;}
+.eco-fig .symp{fill:var(--eco-symp-fill);stroke:var(--eco-symp);stroke-width:2;}
+.eco-fig .para{fill:var(--eco-para-fill);stroke:var(--eco-para);stroke-width:2;}
+.eco-fig .aff{fill:var(--eco-aff-fill);stroke:var(--eco-aff);stroke-width:2;}
+.eco-fig .eff{fill:var(--eco-eff-fill);stroke:var(--eco-eff);stroke-width:2;}
+.eco-fig .hi{fill:var(--eco-hi-fill);stroke:var(--eco-hi);stroke-width:2;}
+.eco-fig .lo{fill:var(--eco-lo-fill);stroke:var(--eco-lo);stroke-width:2;}
+.eco-fig .memb{fill:none;stroke:var(--eco-memb);stroke-width:3;}
+.eco-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.eco-fig .line{fill:none !important;}
+.eco-fig .o2.line{stroke:var(--eco-o2);} .eco-fig .deo2.line{stroke:var(--eco-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   eco-core.js, so an author only writes class="causes" or class="flows". */
+.eco-fig .causes{fill:none;stroke:var(--eco-causes);stroke-width:2.5;marker-end:url(#eco-head-causes);}
+.eco-fig .flows{fill:none;stroke:var(--eco-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#eco-head-flows);}
+.eco-fig .o2.flows{stroke:var(--eco-o2);} .eco-fig .deo2.flows{stroke:var(--eco-deo2);}
+.eco-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.eco-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.eco-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#eco-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.eco-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.eco-crumb a{color:var(--muted);text-decoration:none;}
+.eco-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.eco-hero{padding-top:22px;}
+.eco-hero h1{max-width:24ch;}
+.eco-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.eco-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.eco-tag:hover{text-decoration:underline;}
+.eco-part{margin:0 0 30px;max-width:760px;}
+.eco-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.eco-part p,.eco-prose p,.eco-prose li{font-weight:600;line-height:1.7;}
+.eco-hint{color:var(--muted);font-size:14px;}
+.eco-small{color:var(--muted);font:700 14px var(--font-ui);}
+.eco-unbuilt{color:var(--muted);}
+.eco-links{margin:0;padding-left:20px;}
+.eco-links li{margin:4px 0;}
+.eco-plain{margin:6px 0 14px;padding-left:20px;}
+.eco-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.eco-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.eco-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.eco-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.eco-chain .eco-arrow{color:var(--cink);font-weight:900;}
+.eco-chain .eco-cause{font-weight:700;}
+.eco-ideas{margin:0;padding-left:20px;}.eco-ideas li{margin:0 0 10px;}
+.eco-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.eco-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.eco-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.eco-wrong b{color:var(--bad-text, #B3261E);}
+.eco-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.eco-figure{margin:18px 0 24px;}
+.eco-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.eco-credit{display:block;font-size:12px;margin-top:3px;}
+.eco-figimg{position:relative;display:inline-block;max-width:100%;}
+.eco-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .eco-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .eco-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.eco-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.eco-mask span{position:absolute;left:-9999px;}
+.eco-labels-hidden .eco-mask{background:var(--eco-mask);outline:2px solid var(--cink);cursor:pointer;}
+.eco-labels-hidden .eco-mask:focus-visible{outline:3px solid var(--accent);}
+.eco-labels-hidden .eco-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.eco-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.eco-prose{max-width:760px;}
+.eco-prose h2{font-size:26px;margin:34px 0 10px;}
+.eco-prose h3{font-size:18px;margin:24px 0 8px;}
+.eco-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.eco-prose table.compare th,.eco-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.eco-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.eco-prose table.compare tbody th{font-weight:800;}
+.eco-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.eco-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.eco-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.eco-preview{border:2px dashed var(--cink);}
+.eco-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.eco-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.eco-foot{padding:26px 0 40px;}
+.eco-gate{margin:0 0 18px;}.eco-gate .premium-card{margin:0;}.eco-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.eco-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.eco-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.eco-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; eco-lesson.js adds .eco-stepped (one part a step). */
+.eco-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.eco-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.eco-ls-main{min-width:0;}
+.eco-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.eco-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.eco-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.eco-ls-links a:hover,.eco-ls-chips a:hover{color:var(--cink);}
+.eco-ls-prog{display:flex;align-items:center;gap:12px;}
+.eco-ls-prog[hidden]{display:none;}
+.eco-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.eco-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.eco-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.eco-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.eco-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.eco-ls-steps a:hover{background:var(--hover-tint);}
+.eco-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.eco-ls-steps .done a{color:var(--ink);}
+.eco-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.eco-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.eco-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.eco-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.eco-ls-hint:empty{display:none;}
+.eco-ls-hint + .eco-ls-go{margin-left:0;}
+.eco-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.eco-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.eco-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.eco-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.eco-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.eco-ls-hero .eyebrow{color:var(--cink);}
+.eco-ls-hero .eco-tag{background:var(--white);}
+.eco-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.eco-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.eco-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.eco-ls [id],.eco-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.eco-ls [id],.eco-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.eco-stepped .eco-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.eco-ls-card .eco-part{max-width:72ch;}
+.eco-ls-card #figure{max-width:none;}
+.eco-stepped .eco-step{display:none;flex:1;margin:0;}
+.eco-stepped .eco-step.is-on{display:block;}
+.eco-step .eco-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.eco-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.eco-step h2:focus{outline:none;}
+.eco-step-body > :first-child{margin-top:0;}
+.eco-step-body > :last-child{margin-bottom:0;}
+.eco-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.eco-ls-actions[hidden],.eco-ls-actions [hidden]{display:none;}
+.eco-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.eco-ls-back:hover{color:var(--ink);}
+.eco-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.eco-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.eco-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.eco-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.eco-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.eco-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.eco-ls-chips a,.eco-ls-chips .eco-unbuilt,.eco-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.eco-ls-chips details{display:contents;}
+.eco-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.eco-stepped .eco-step.is-on{animation:eco-step-in .25s ease both;}}
+@keyframes eco-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .eco-ls{display:block;}
+  .eco-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .eco-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .eco-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .eco-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .eco-stepped .eco-ls-steps .t{display:none;}
+  .eco-stepped .eco-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.eco-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.eco-stepped .eco-step{display:block;margin:0 0 28px;}.eco-ls-prog,.eco-ls-actions{display:none;}.eco-stepped .eco-ls-steps .t{display:inline;}}
+@media print{.eco-ls{display:block;}.eco-ls-rail,.eco-ls-actions{display:none !important;}.eco-stepped .eco-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (eco-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.eco-qs{display:grid;gap:14px;}
+.eco-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.eco-q-stem{margin:0 0 10px;font-weight:700;}
+.eco-q-n{color:var(--cink);font-weight:900;}
+.eco-opts{margin:0;padding-left:20px;}
+.eco-opt-btns{display:grid;gap:8px;}
+.eco-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.eco-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.eco-opt[aria-disabled="true"]{cursor:default;}
+.eco-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.eco-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.eco-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.eco-opt .eco-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.eco-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.eco-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.eco-q-feedback .eco-verdict{font-weight:900;}
+.eco-q-feedback .ok{color:var(--good-text, #1B7B5B);} .eco-q-feedback .no{color:var(--bad-text, #B3261E);}
+.eco-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.eco-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.eco-order li.pos-ok{border-color:var(--good, #1B7B5B);} .eco-order li.pos-no{border-color:var(--bad, #B3261E);}
+.eco-order .eco-order-text{flex:1;font-weight:700;}
+.eco-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.eco-predict{width:100%;border-collapse:collapse;}
+.eco-predict th,.eco-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.eco-predict .eco-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.eco-predict .eco-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.eco-predict .eco-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.eco-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .eco-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.eco-predict .eco-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.eco-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .eco-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.eco-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.eco-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.eco-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.eco-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.eco-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.eco-filter input,.eco-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .eco-part h2{font-size:20px;}
+}
+@media print{
+  .eco-toggle-labels,.eco-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .eco-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.eco .table-wrap table.compare{display:table;overflow:visible;}
+.eco-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.eco-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.eco-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.eco-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (eco-book.js), so nothing on screen moves. */
+#eco-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.eco-opt,.eco-ls-go,.eco-ls-back,.bk-btn,.eco-check,.eco-dir button,.eco-order button,.eco-num input{min-height:44px;}
+.eco-order button{min-width:44px;}
+.eco-foot .report-btn,.eco-report-page .report-btn{min-height:44px;}
+.eco-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.eco-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.eco-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.eco-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.eco-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.eco-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.eco-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.eco-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.eco-mark.ok::before{content:"\2713  ";}.eco-mark.no::before{content:"\2715  ";}
+.eco-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.eco-predict .eco-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.eco-predict .eco-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.eco-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.eco-set>*,.eco-qs>*{min-width:0;}
+.eco-qs{grid-template-columns:minmax(0,1fr);}
+.eco-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.eco-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.eco-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.eco-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.eco-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.eco-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.eco-data th,table.eco-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.eco-data thead th{background:var(--ctint);color:var(--cink);}
+table.eco-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/ecology-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--eco-s1:#0072B2;--eco-s2:#D55E00;--eco-s3:#009E73;--eco-s4:#CC79A7;--eco-s5:#5E5E5E;}
+:root[data-theme="dark"]{--eco-s1:#6CB8EC;--eco-s2:#FF9A5C;--eco-s3:#4FD1AA;--eco-s4:#E7A5CA;--eco-s5:#C9C9C9;}
+.eco-chart{margin:4px 0;}
+.eco-svg{width:100%;max-width:560px;height:auto;display:block;}
+.eco-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.eco-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.eco-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.eco-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.eco-svg .series{fill:none;stroke-width:2.5;}
+.eco-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.eco-svg .s1{stroke:var(--eco-s1);} .eco-svg .s2{stroke:var(--eco-s2);} .eco-svg .s3{stroke:var(--eco-s3);} .eco-svg .s4{stroke:var(--eco-s4);} .eco-svg .s5{stroke:var(--eco-s5);} .eco-svg .series.s5{stroke-dasharray:7 4;}
+.eco-svg .pt.s1,.eco-svg .bar.s1{fill:var(--eco-s1);} .eco-svg .pt.s2,.eco-svg .bar.s2{fill:var(--eco-s2);} .eco-svg .pt.s3,.eco-svg .bar.s3{fill:var(--eco-s3);} .eco-svg .pt.s4,.eco-svg .bar.s4{fill:var(--eco-s4);} .eco-svg .pt.s5,.eco-svg .bar.s5{fill:var(--eco-s5);}
+.eco-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.eco-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.eco-legend .s1 i{background:var(--eco-s1);} .eco-legend .s2 i{background:var(--eco-s2);} .eco-legend .s3 i{background:var(--eco-s3);} .eco-legend .s4 i{background:var(--eco-s4);} .eco-legend .s5 i{background:var(--eco-s5);}
+.eco-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.eco-num{display:flex;flex-direction:column;gap:6px;}
+.eco-num label{font:800 14px var(--font-ui);}
+.eco-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.eco-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.eco-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.eco-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.eco-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.eco-num input.eco-num-u{width:10ch;}
+.eco-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.eco-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.eco-num-parts li{display:flex;align-items:center;gap:6px;}
+.eco-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.eco-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in eco-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.eco-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.eco-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.eco-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.eco-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.eco-cl-slot .eco-mark{margin-left:0;}
+.eco-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.eco-cl-write label{font:800 14px var(--font-ui);}
+.eco-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in ecology/glossary.html (build-ecology.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.eco-sheet-head h1{margin:6px 0 10px;}
+.eco-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.eco-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.eco-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.eco-sheet-topic h2 span{color:var(--cink);}
+.eco-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.eco-sheet-chain{color:var(--muted);}
+.eco-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.eco-sheet-terms dt{display:inline;font-weight:900;}
+.eco-sheet-terms dt::after{content:": ";}
+.eco-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.eco{background:#fff;color:#000;}
+  .eco-foot .privacy-link,.eco-crumb,.eco-nav-ref .btn-press,.report-btn{display:none !important;}
+  .eco-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .eco-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .eco-sheet-head h1{font-size:16pt;}
+  .eco-set{border-color:#999;}
+}
+@media (max-width:560px){.eco-sheet-grid{grid-template-columns:minmax(0,1fr);}.eco-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-ecology.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.eco-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.eco-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.eco-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.eco-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.eco-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/eco-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.eco-ped{margin:10px 0 4px;}
+.eco-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.eco-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.eco-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.eco-ped-off,.eco-ped-on,.eco-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.eco-ped-line{fill:none;}
+.eco-ped-off{fill:var(--white,#fff);}
+.eco-ped-on,.eco-ped-mark{fill:var(--cink);}
+.eco-ped-mark{stroke:var(--ink);stroke-width:2;}
+.eco-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.eco-ped-svg .eco-ped-eco{font-weight:900;font-size:15px;fill:var(--cink);}
+.eco-ped-svg .eco-ped-label{font-weight:600;font-style:italic;}
+.eco-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.eco-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.eco-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.eco-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.eco-stim-src{margin:6px 0 0;}
