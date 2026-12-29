@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "energy-flow-productivity-s1": {
+   "kind": "quantitative",
+   "title": "A clear spring in Florida",
+   "text": "In the 1950s Howard Odum measured the flow of energy through Silver Springs, a warm, clear stream in Florida. The values are in kcal per m² per year.",
+   "source": "Odum 1957, Ecological Monographs",
+   "table": {
+    "caption": "Energy flow at Silver Springs",
+    "cols": [
+     "Trophic level",
+     "Taken up or fixed",
+     "New tissue made"
+    ],
+    "rows": [
+     [
+      "producers",
+      "20,810",
+      "8,833"
+     ],
+     [
+      "primary consumers",
+      "3,368",
+      "1,478"
+     ],
+     [
+      "secondary consumers",
+      "383",
+      "67"
+     ],
+     [
+      "tertiary consumers",
+      "21",
+      "6"
+     ]
+    ]
+   }
+  },
+  "energy-flow-productivity-s2": {
+   "kind": "quantitative",
+   "title": "A cricket and a quail",
+   "text": "A cricket and a quail are fed the same grain until each has eaten 1,000 kJ.",
+   "invented": true,
+   "table": {
+    "caption": "Two animals, one feed (invented data for practice)",
+    "cols": [
+     "",
+     "Cricket (kJ)",
+     "Quail (kJ)"
+    ],
+    "rows": [
+     [
+      "Eaten",
+      "1,000",
+      "1,000"
+     ],
+     [
+      "Leaves as droppings",
+      "420",
+      "260"
+     ],
+     [
+      "Used in respiration",
+      "370",
+      "720"
+     ],
+     [
+      "Growth",
+      "210",
+      "20"
+     ]
+    ]
+   }
+  },
+  "energy-flow-productivity-s3": {
+   "kind": "quantitative",
+   "title": "A mat of moss under a box",
+   "text": "A living mat of moss is laid on clean sand. A clear box, and then a black box, is set over it at noon. Carbon dioxide in the box is measured for one hour.",
+   "invented": true,
+   "table": {
+    "caption": "Carbon dioxide in two boxes (invented data for practice)",
+    "cols": [
+     "Box",
+     "Change in the carbon of the air (mg per m² in one hour)"
+    ],
+    "rows": [
+     [
+      "clear",
+      "−140"
+     ],
+     [
+      "black",
+      "+50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-energy-flow-productivity-1",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy did the producers use in their own respiration, in kcal per m² per year?",
+   "stimulus": "energy-flow-productivity-s1",
+   "why": {
+    "correct": "$20{,}810 - 8{,}833 = 11{,}977$ kcal per m² per year, more than half of what they fixed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20810,
+      8833
+     ]
+    },
+    "prob": false,
+    "unit": "kcal/m^2/year",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        20810,
+        8833
+       ]
+      },
+      "why": "Respiration is what is missing between fixed and stored. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-2",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the new tissue made by producers became new tissue in primary consumers?",
+   "stimulus": "energy-flow-productivity-s1",
+   "why": {
+    "correct": "$\\frac{1{,}478}{8{,}833} = 0.167$, or 16.7%. This is the trophic efficiency."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1478,
+      8833
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1478,
+        20810
+       ]
+      },
+      "why": "Use what the producers stored, 8,833, not all that they fixed."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1478,
+        3368
+       ]
+      },
+      "why": "That is the share of the energy taken up that was kept. It compares a level with itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-3",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which step was the smallest part passed on?",
+   "stimulus": "energy-flow-productivity-s1",
+   "options": [
+    "From producers to primary consumers",
+    "From primary to secondary consumers",
+    "From secondary to tertiary consumers",
+    "From sunlight to the energy fixed by producers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ten percent is a rule of thumb. Here the steps are 17%, 4.5% and 9%.",
+    "options": [
+     "That is 16.7%, the largest of the three.",
+     "Right: 67 of 1,478 is 4.5%.",
+     "That is 6 of 67, or 9%.",
+     "The table does not give the sunlight."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-4",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there no fifth level of consumers in this spring?",
+   "stimulus": "energy-flow-productivity-s1",
+   "options": [
+    "Larger predators do badly in clear water",
+    "The tertiary consumers eat too much of the food",
+    "Energy flows back to the producers at the top",
+    "Too little energy is left to feed one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A predator at that level would need a huge hunting ground.",
+    "options": [
+     "Clear water does not stop a predator.",
+     "They store 6 kcal per m². That is little, not much.",
+     "Energy does not flow back. It leaves as heat.",
+     "Right: 6 kcal per m² per year would yield less than 1 for the next level."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-5",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Production efficiency is growth divided by the energy absorbed (eaten minus droppings). What is it for the cricket, in percent?",
+   "stimulus": "energy-flow-productivity-s2",
+   "why": {
+    "correct": "Absorbed: $1{,}000 - 420 = 580$ kJ. $\\frac{210}{580} = 0.36$, or 36%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      210,
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        420
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "You divided by all that was eaten. Take off the droppings first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-6",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the quail keep so little for growth?",
+   "stimulus": "energy-flow-productivity-s2",
+   "options": [
+    "It burns most of its food to keep its body warm",
+    "It digests the grain less well than the cricket does",
+    "It eats much less than the cricket does",
+    "It lays its growth down as feathers, which do not count"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Birds and mammals make their own heat. Insects and fish do not, so more of their food becomes body.",
+    "options": [
+     "Right: 720 of the 740 kJ it absorbs go into respiration.",
+     "It loses less in its droppings than the cricket.",
+     "Both ate 1,000 kJ.",
+     "Feathers are tissue, and they count as growth."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-7",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farm wants 6,300 kJ of new cricket tissue. How many kJ of grain do the crickets have to eat?",
+   "stimulus": "energy-flow-productivity-s2",
+   "why": {
+    "correct": "210 kJ of growth takes 1,000 kJ of grain. So $6{,}300 \\times \\frac{1{,}000}{210} = 30{,}000$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6300,
+      {
+       "fn": "div",
+       "args": [
+        1000,
+        210
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6300,
+        0.21
+       ]
+      },
+      "why": "The grain has to be more than the growth, so divide by 0.21."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6300,
+        {
+         "fn": "div",
+         "args": [
+          210,
+          580
+         ]
+        }
+       ]
+      },
+      "why": "That is the energy absorbed. Part of the grain leaves as droppings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-8",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the gross primary production in the light, in mg of carbon per m² per hour? Assume that the moss respires as fast in the light as in the dark.",
+   "stimulus": "energy-flow-productivity-s3",
+   "why": {
+    "correct": "In the light the moss takes up 140 more than it gives off. It gives off 50. So it fixes $140 + 50 = 190$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      140,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mg/m^2/h",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is the net uptake. Add what the moss gave off at the same time."
+     },
+     {
+      "value": 90,
+      "why": "You subtracted. Respiration hides part of the uptake, so add it back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-9",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the clear box measure for this moss?",
+   "stimulus": "energy-flow-productivity-s3",
+   "options": [
+    "Gross primary production",
+    "Respiration alone",
+    "Net primary production",
+    "Secondary production"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With soil below, microbes would add carbon dioxide too. Then the box would show the balance of the whole ecosystem.",
+    "options": [
+     "Respiration goes on in the light and takes away part of it.",
+     "That is the black box.",
+     "Right: photosynthesis minus the moss’s own respiration.",
+     "There are no consumers on clean sand."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-10",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Over 24 hours with 10 hours of such light, does the moss gain or lose carbon?",
+   "stimulus": "energy-flow-productivity-s3",
+   "options": [
+    "It loses, since the night is longer than the day",
+    "It gains 700 mg per m²",
+    "It gains 1,400 mg per m²",
+    "It stays the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plants respire day and night. They fix carbon while there is light.",
+    "options": [
+     "The night is longer, but the hourly loss is smaller.",
+     "Right: $10 \\times 140 - 14 \\times 50 = 700$.",
+     "That leaves out 14 hours of darkness.",
+     "The gain by day and the loss by night are not equal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-11",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference between the paths of energy and of nutrients in an ecosystem?",
+   "options": [
+    "Energy is used again, and nutrients pass through once",
+    "Both are used again and again",
+    "Both pass through once and are lost",
+    "Energy passes through and leaves as heat, and nutrients are used again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Energy flows. Matter cycles.",
+    "options": [
+     "It is the other way round.",
+     "Energy leaves as heat and cannot be used again.",
+     "Nutrients go back to the soil and water.",
+     "Right: this is why ecosystems need sunlight each day."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-12",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers add nitrogen, phosphorus or both to barrels of lake water. Algae grow 1.1 times as much with nitrogen, 6 times with phosphorus and 6.2 times with both. What is the limiting nutrient?",
+   "options": [
+    "Phosphorus",
+    "Nitrogen",
+    "Both together",
+    "Light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Growth is held back by what is in shortest supply for its need.",
+    "options": [
+     "Right: adding it alone gives nearly the whole effect.",
+     "Alone it changes little.",
+     "Phosphorus alone does as much as both.",
+     "The barrels had the same light, and growth rose with a nutrient."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-13",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In part of the ocean the biomass of phytoplankton is smaller than that of the animals that eat it. How is this possible?",
+   "options": [
+    "The animals make part of their food themselves",
+    "Energy is created at the second level",
+    "Phytoplankton are eaten as fast as they grow",
+    "The animals live on sunlight that falls on their skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A shop with a small store can feed a town if the shelves are filled each day. The pyramid of energy is still the right way up.",
+    "options": [
+     "They cannot photosynthesize.",
+     "Energy is never created.",
+     "Right: they divide every day or two, so a small stock produces a lot in a year.",
+     "Animals do not live on light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-14",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Producers in a marsh have an NPP of 15,000 kJ per m² per year. The trophic efficiency is 12% to the primary consumers and 8% to the secondary consumers. How much do the secondary consumers produce, in kJ per m² per year?",
+   "why": {
+    "correct": "$15{,}000 \\times 0.12 = 1{,}800$, and $1{,}800 \\times 0.08 = 144$ kJ per m² per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15000,
+      {
+       "fn": "mul",
+       "args": [
+        0.12,
+        0.08
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/m^2/year",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15000,
+        0.2
+       ]
+      },
+      "why": "You added the percents. Take 12% first, and then 8% of the result."
+     },
+     {
+      "value": 1800,
+      "why": "That is the primary consumers. Go one step further."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-15",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An old forest holds 40,000 g of dry plant mass per m² and has an NPP of 1,000 g per m² per year. A reed bed holds 3,000 g and has an NPP of 2,000 g. Which is right?",
+   "options": [
+    "The reed bed is more productive, though it holds less mass",
+    "The forest is more productive, because it holds more mass",
+    "Both are equally productive, because both are full of plants",
+    "The forest is more productive, because old trees respire less"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Biomass is like the money in an account. NPP is the income.",
+    "options": [
+     "Right: NPP is a rate. The reeds make twice as much new tissue in a year.",
+     "Mass that is there is not mass that was made this year.",
+     "Compare the NPP: 1,000 and 2,000 g.",
+     "Large trees respire a lot, and that lowers their NPP."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-16",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person can eat corn, or beef from cattle that were fed corn. Which statements follow from trophic efficiency? Select all that apply.",
+   "options": [
+    "Beef holds no more energy than the grass or corn that cattle walk on",
+    "The same field of corn can feed more people when they eat the corn",
+    "Cattle break the laws of energy by wasting food",
+    "Eating beef puts people at the level of primary consumers"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Many cattle also graze on land where crops would not grow, so real choices are more complex.",
+    "options": [
+     "Not right: a gram of beef is rich in energy. The point is how much corn it took.",
+     "Right: one step with its large loss is left out.",
+     "Not right: the energy is not gone. It leaves as heat and in dung.",
+     "Not right: cattle are primary consumers, so people who eat them are secondary consumers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-energy-flow-productivity-17",
+   "unit": "ecosystems-global-change",
+   "topic": "energy-flow-productivity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about dead matter.",
+   "why": {
+    "correct": "Without decomposers the nutrients would stay locked in dead bodies."
+   },
+   "specific": {
+    "frame": "Most of what plants make is never eaten alive. It falls as dead leaves and wood, which is called ___. Earthworms eat it. Fungi and bacteria, the ___, break it down and set free ___.",
+    "slots": {
+     "a": {
+      "label": "Dead matter",
+      "options": [
+       "detritus",
+       "biomass of consumers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dead leaves come from producers."
+      }
+     },
+     "b": {
+      "label": "Fungi and bacteria",
+      "options": [
+       "decomposers",
+       "producers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They live on dead matter and do not make their own food from light."
+      }
+     },
+     "c": {
+      "label": "Set free",
+      "options": [
+       "mineral nutrients",
+       "light energy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Energy leaves as heat, not as light."
+      }
+     }
+    },
+    "model": "Most of what plants make is never eaten alive. It falls as dead leaves and wood, which is called detritus. Earthworms eat it. Fungi and bacteria, the decomposers, break it down and set free mineral nutrients."
+   }
+  }
+ ]
+}
