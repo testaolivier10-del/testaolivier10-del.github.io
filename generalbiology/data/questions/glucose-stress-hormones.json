@@ -41,36 +41,46 @@
   },
   "glucose-stress-hormones-s2": {
    "kind": "quantitative",
-   "title": "Calcium in four patients",
-   "text": "Calcium in the blood should be between 8.5 and 10.5 mg/dL, and parathyroid hormone (PTH) between 10 and 65 units.",
+   "title": "The first milk",
+   "text": "Two dairy cows give birth on day 0. The first milk takes a lot of calcium out of the blood. The usual range of calcium is 8.5 to 10.5 mg/dL.",
    "invented": true,
    "table": {
-    "caption": "Calcium and PTH (invented data for practice)",
+    "caption": "Calcium and parathyroid hormone (PTH) in two cows (invented data for practice)",
     "cols": [
-     "Patient",
-     "Calcium (mg/dL)",
-     "PTH (units)"
+     "Day",
+     "Cow A: calcium (mg/dL)",
+     "Cow A: PTH (units)",
+     "Cow B: calcium (mg/dL)",
+     "Cow B: PTH (units)"
     ],
     "rows": [
      [
-      "1",
-      "12.1",
-      "160"
+      "−2",
+      "9.5",
+      "30",
+      "9.4",
+      "28"
      ],
      [
-      "2",
-      "7.0",
-      "4"
+      "0",
+      "7.8",
+      "130",
+      "7.6",
+      "140"
+     ],
+     [
+      "1",
+      "8.3",
+      "115",
+      "5.4",
+      "220"
      ],
      [
       "3",
-      "7.4",
-      "170"
-     ],
-     [
-      "4",
-      "9.4",
-      "38"
+      "9.3",
+      "45",
+      "treated",
+      ""
      ]
     ]
    }
@@ -231,7 +241,7 @@
    "why": {
     "correct": "Insulin saves lives, and its dose has to fit food and exercise.",
     "options": [
-     "Right: shaking, sweating and confusion are signs. Sugar by mouth helps quickly.",
+     "Right: shaking, sweating and confusion are signs. Sugar by mouth helps quickly in a person who is awake and can swallow.",
      "A few milligrams of protein do not matter. Its message does.",
      "In this person it can release hardly any.",
      "Cells go on taking up glucose."
@@ -246,22 +256,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "In which patient do the parathyroid glands release PTH although there is too much calcium?",
+   "q": "Why does PTH rise in both cows on day 0?",
    "stimulus": "glucose-stress-hormones-s2",
    "options": [
-    "Patient 1",
-    "Patient 2",
-    "Patient 3",
-    "Patient 4"
+    "Calcium in the blood has fallen",
+    "The milk needs PTH as a nutrient",
+    "The calf has sent its hormones to the mother",
+    "The glands respond to too much calcium"
    ],
    "correct": 0,
    "why": {
     "correct": "Ask what the hormone should do at this level of calcium.",
     "options": [
-     "Right: calcium is high, so PTH should be low. A small tumor of one gland is a common cause.",
-     "Here calcium is low and PTH is missing.",
-     "Here PTH is high because calcium is low. The glands do what they should.",
-     "Both values are in the usual range."
+     "Right: both are below 8.5, and the parathyroid glands answer to that.",
+     "PTH is a signal, not a nutrient. The calf needs the calcium.",
+     "The calf has been born, and the table offers a simpler cause.",
+     "The level is below the usual range, not above it."
     ]
    }
   },
@@ -273,22 +283,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Patient 3 does not get enough vitamin D. Why is PTH high?",
+   "q": "Which effect of PTH helps to bring the calcium of cow A back up?",
    "stimulus": "glucose-stress-hormones-s2",
    "options": [
-    "PTH contains vitamin D",
-    "Vitamin D is a brake on the thyroid gland",
-    "The gut takes up too little calcium",
-    "PTH destroys vitamin D"
+    "Her kidneys let more calcium pass into the urine",
+    "Her thyroid releases more calcitonin",
+    "Her bones give off calcium",
+    "Her milk glands take up more calcium"
    ],
    "correct": 2,
    "why": {
-    "correct": "The blood is kept supplied at the expense of the bones. In time they get soft.",
+    "correct": "Bone is a store. The kidneys and the gut help as well.",
     "options": [
-     "PTH is a chain of amino acids.",
-     "The thyroid does not make PTH.",
-     "Right: the glands respond to low calcium with more PTH, which then takes calcium from bone.",
-     "PTH does the reverse. It helps the kidneys to turn vitamin D into its active form."
+     "PTH does the reverse: the kidneys keep calcium.",
+     "Calcitonin has the opposite effect.",
+     "Right: bone is broken down a little, and its calcium enters the blood.",
+     "That would lower the level in the blood further."
     ]
    }
   },
@@ -300,22 +310,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Patient 2 had an operation on the thyroid. What probably happened?",
+   "q": "Cow B becomes too weak to stand. Where does her loop most likely fail?",
    "stimulus": "glucose-stress-hormones-s2",
    "options": [
-    "The thyroid was left in place",
-    "The parathyroids were harmed",
-    "The operation removed calcium from the bones",
-    "The wound took up the PTH from the blood"
+    "At the sensor: her glands do not notice the low calcium",
+    "At the effectors: bone and kidneys respond poorly to PTH",
+    "At the signal: her glands have no PTH to release",
+    "Nowhere: calcium of 5.4 is her new set point"
    ],
    "correct": 1,
    "why": {
-    "correct": "Low calcium makes nerves fire too easily, and muscles cramp.",
+    "correct": "A vet gives calcium directly. The condition is called milk fever, although there is mostly no fever.",
     "options": [
-     "This would not explain the lack of PTH.",
-     "Right: they sit on the back of the thyroid and are only a few millimeters across.",
-     "Bones are not touched in this operation.",
-     "A wound does not collect a hormone."
+     "They do notice: PTH climbs to 220.",
+     "Right: the order is loud, but calcium goes on falling.",
+     "PTH is almost eight times as high as before the birth.",
+     "A healthy loop would not hold a level at which muscles fail."
     ]
    }
   },

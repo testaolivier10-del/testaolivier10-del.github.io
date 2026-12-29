@@ -2,67 +2,72 @@
  "stimuli": {
   "pituitary-hypothalamus-s1": {
    "kind": "quantitative",
-   "title": "Four blood tests",
-   "text": "The thyroid axis is tested in four people. The levels are given in units in which the usual value is 1.0.",
+   "title": "An injection of TRH",
+   "text": "Three people have too little thyroid hormone, and one is healthy. TSH is measured before and 30 minutes after an injection of TRH, the hormone with which the hypothalamus calls the pituitary. The levels are given in units in which the usual value is 1.0.",
    "invented": true,
    "table": {
-    "caption": "Blood tests (usual value = 1.0) (invented data for practice)",
+    "caption": "Test with TRH (usual value = 1.0) (invented data for practice)",
     "cols": [
      "Person",
-     "TSH from the pituitary",
-     "Thyroid hormone"
+     "Thyroid hormone",
+     "TSH before",
+     "TSH after TRH"
     ],
     "rows": [
      [
       "1",
       "1.0",
-      "1.0"
+      "1.0",
+      "9"
      ],
      [
       "2",
+      "0.3",
       "15",
-      "0.3"
+      "70"
      ],
      [
       "3",
+      "0.3",
       "0.1",
-      "0.3"
+      "0.1"
      ],
      [
       "4",
-      "0.02",
-      "3.1"
+      "0.3",
+      "0.1",
+      "6"
      ]
     ]
    }
   },
   "pituitary-hypothalamus-s2": {
    "kind": "quantitative",
-   "title": "A cut stalk",
-   "text": "In rats the stalk between hypothalamus and pituitary is cut, so that the small vessels no longer connect them. The pituitary still gets blood from other vessels. Hormone levels are measured one week later.",
+   "title": "Cells in four dishes",
+   "text": "Cells from the anterior pituitary of rats live in dishes. Each dish gets one addition. The TSH that the cells release in the next hour is measured.",
    "invented": true,
    "table": {
-    "caption": "Hormones of the anterior pituitary (units) (invented data for practice)",
+    "caption": "TSH released by the cells (invented data for practice)",
     "cols": [
-     "Hormone",
-     "Before",
-     "After"
+     "Added to the dish",
+     "TSH (units)"
     ],
     "rows": [
      [
-      "Growth hormone",
-      "20",
-      "5"
+      "Nothing",
+      "4"
      ],
      [
-      "TSH",
-      "8",
-      "2"
+      "Extract of muscle",
+      "4"
      ],
      [
-      "Prolactin",
-      "10",
-      "32"
+      "Extract of hypothalamus",
+      "28"
+     ],
+     [
+      "Extract of hypothalamus and thyroid hormone",
+      "7"
      ]
     ]
    }
@@ -170,9 +175,9 @@
    "why": {
     "correct": "High order, low product: look at the last gland.",
     "options": [
-     "Then TSH would be low as well.",
+     "Then TSH would be low before the injection.",
      "Its hormone is 15 times the usual level.",
-     "Right: little thyroid hormone means a weak brake, so the pituitary calls louder and louder.",
+     "Right: plenty of TSH reaches the thyroid, and still there is little thyroid hormone.",
      "Use by cells does not lead to such a high TSH with such a low hormone level."
     ]
    }
@@ -189,17 +194,17 @@
    "stimulus": "pituitary-hypothalamus-s1",
    "options": [
     "In the thyroid",
-    "In the pituitary or above it",
-    "In the receptors of the body cells for thyroid hormone",
+    "In the pituitary",
+    "In the hypothalamus alone",
     "There is no fault"
    ],
    "correct": 1,
    "why": {
-    "correct": "Low order, low product: look higher up in the chain.",
+    "correct": "Give a gland its signal and see whether it answers.",
     "options": [
      "A failing thyroid would drive TSH up.",
-     "Right: with so little thyroid hormone, TSH should be high. The order is missing.",
-     "Then the hormone level itself would not be low.",
+     "Right: even with TRH there is no TSH, so the pituitary cannot answer.",
+     "Then the pituitary would release TSH as soon as TRH arrives.",
      "0.3 is far below the usual value."
     ]
    }
@@ -212,22 +217,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Person 3 gets an injection of TSH. What happens?",
+   "q": "Before the injection, person 4 looks just like person 3. What does the injection add?",
    "stimulus": "pituitary-hypothalamus-s1",
    "options": [
-    "The thyroid releases more hormone",
-    "Nothing, since the thyroid is broken",
-    "The pituitary makes more TSH",
-    "The hypothalamus grows"
+    "The pituitary works and was not getting its signal",
+    "The thyroid is broken and no longer responds to any TSH",
+    "The pituitary makes TRH when it is needed",
+    "Nothing, since both have little thyroid hormone"
    ],
    "correct": 0,
    "why": {
-    "correct": "Doctors use this logic to find the weak link of an axis.",
+    "correct": "The fault lies at the top of the chain, in the hypothalamus or on the short way to the pituitary.",
     "options": [
-     "Right: this gland is healthy and was waiting for a signal.",
-     "The low TSH explains the low hormone level. There is no sign of a broken thyroid.",
-     "More thyroid hormone brakes the pituitary.",
-     "A single injection has no such effect."
+     "Right: with TRH from the syringe, TSH rises 60 times.",
+     "With a broken thyroid, TSH would be high from the start, as in person 2.",
+     "TRH comes from the hypothalamus, or here from the syringe.",
+     "They have the same level but answer differently, and that tells them apart."
     ]
    }
   },
@@ -239,22 +244,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "In person 4 the thyroid works without orders. Why is TSH almost zero?",
+   "q": "Why is the TSH of person 2 so high even before the injection?",
    "stimulus": "pituitary-hypothalamus-s1",
    "options": [
     "TSH is used up by the thyroid",
     "The pituitary has been destroyed",
     "Thyroid hormone turns into TSH",
-    "Thyroid hormone is a brake"
+    "The brake on the pituitary is weak"
    ],
    "correct": 3,
    "why": {
-    "correct": "In Graves disease, proteins of the immune system imitate TSH and keep the thyroid running.",
+    "correct": "Take away the end product of an axis, and the glands above it speed up.",
     "options": [
-     "Glands do not empty the blood of a hormone in this way.",
-     "It is healthy. It is held back.",
+     "Then there would be less of it in the blood, not more.",
+     "A destroyed gland releases nothing.",
      "The two are made in different glands from different parts.",
-     "Right: much of it is a strong one, and negative feedback shuts down TRH and TSH."
+     "Right: thyroid hormone normally holds back TRH and TSH. With only 0.3 of it, both are released more freely."
     ]
    }
   },
@@ -266,27 +271,25 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what percent does growth hormone fall?",
+   "q": "How many times as much TSH do the cells release with the extract of hypothalamus as with nothing added?",
    "stimulus": "pituitary-hypothalamus-s2",
    "why": {
-    "correct": "$\\frac{20 - 5}{20} = 0.75$, or 75%."
+    "correct": "$\\frac{28}{4} = 7$ times."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "div",
      "args": [
-      15,
-      20
+      28,
+      4
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 25,
-      "why": "That is what is left."
+      "value": 24,
+      "why": "That is the difference. Divide."
      }
     ]
    }
@@ -299,22 +302,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What does the row for prolactin show?",
+   "q": "Why did the researchers include the extract of muscle?",
    "stimulus": "pituitary-hypothalamus-s2",
    "options": [
-    "The hypothalamus mostly holds prolactin back",
-    "The hypothalamus drives the release of prolactin",
-    "Prolactin is made in the hypothalamus",
-    "The cut has turned other cells into prolactin cells"
+    "To see whether any extract of tissue has this effect",
+    "To give the cells the energy that they need",
+    "To find out whether muscle makes TSH for the body",
+    "To slow the cells down before the real test"
    ],
    "correct": 0,
    "why": {
-    "correct": "The brake is a small molecule called dopamine. Drugs that block dopamine can cause a flow of milk.",
+    "correct": "It is a control. The active substance in the other extract is TRH, a releasing hormone.",
     "options": [
-     "Right: without its signal, the pituitary releases more.",
-     "Then it would fall like the other two.",
-     "It goes on, and even rises, without any link to it.",
-     "One week and one cut do not call for such an idea. A lost brake is simpler."
+     "Right: muscle extract does nothing, so the hypothalamus holds something special.",
+     "Then the cells would need it in the other dishes as well.",
+     "The question is what makes pituitary cells release TSH.",
+     "It changes nothing: 4 units with it and 4 without it."
     ]
    }
   },
@@ -326,22 +329,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What would happen to ADH if the nerve cells that run through the stalk were cut as well?",
+   "q": "What does the last dish show about thyroid hormone?",
    "stimulus": "pituitary-hypothalamus-s2",
    "options": [
-    "It would rise, as prolactin does",
-    "It would stay the same, since the pituitary makes it",
-    "It would fall, since its path is cut",
-    "It would turn into oxytocin"
+    "It makes the cells release more TSH",
+    "It can act on the pituitary only by way of the brain",
+    "It holds back the pituitary cells themselves",
+    "It is needed for the extract to work"
    ],
    "correct": 2,
    "why": {
-    "correct": "The two parts of the pituitary are wired in different ways.",
+    "correct": "In the body, thyroid hormone brakes both levels: hypothalamus and pituitary.",
     "options": [
-     "ADH is not made by the pituitary, so no brake is lost there.",
-     "The posterior part stores and releases it. The hypothalamus makes it.",
-     "Right: ADH is made in the hypothalamus and travels inside the nerve cells.",
-     "They are two separate peptides."
+     "With it, TSH falls from 28 to 7.",
+     "There is no brain in the dish, and still it has an effect.",
+     "Right: the same extract gives 7 units and not 28, and only pituitary cells are there.",
+     "The extract works best without it."
     ]
    }
   },
@@ -415,7 +418,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A person’s posterior pituitary was destroyed in an accident. What do you expect without treatment?",
+   "q": "The nerve cells that make ADH in a person’s hypothalamus were destroyed in an accident. What do you expect without treatment?",
    "stimulus": "pituitary-hypothalamus-s3",
    "options": [
     "Very little urine and swollen legs",
