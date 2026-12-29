@@ -2760,6 +2760,76 @@
    ]
   },
   {
+   "id": "temperate-forest",
+   "term": "temperate forest (biome)",
+   "aliases": [],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "biome"
+   ]
+  },
+  {
+   "id": "spring-ephemeral",
+   "term": "spring ephemeral",
+   "aliases": [
+    "spring wildflower"
+   ],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "temperate-forest"
+   ]
+  },
+  {
+   "id": "boreal-forest",
+   "term": "boreal forest (biome)",
+   "aliases": [
+    "taiga"
+   ],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "biome"
+   ]
+  },
+  {
+   "id": "tundra",
+   "term": "tundra (biome)",
+   "aliases": [],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "biome"
+   ]
+  },
+  {
+   "id": "permafrost",
+   "term": "permafrost",
+   "aliases": [],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "tundra"
+   ]
+  },
+  {
+   "id": "active-layer",
+   "term": "active layer",
+   "aliases": [],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "permafrost"
+   ]
+  },
+  {
+   "id": "treeline",
+   "term": "treeline",
+   "aliases": [
+    "tree line",
+    "timberline"
+   ],
+   "taughtIn": "temperate-cold-biomes",
+   "dependsOn": [
+    "tundra"
+   ]
+  },
+  {
    "id": "natural-selection",
    "term": "natural selection",
    "aliases": [],
@@ -3529,9 +3599,7 @@
   {
    "id": "elasticity-analysis",
    "term": "elasticity",
-   "aliases": [
-    "sensitivity analysis"
-   ],
+   "aliases": [],
    "taughtIn": "leslie-matrix",
    "dependsOn": [
     "leslie-matrix"
@@ -3593,6 +3661,58 @@
    "taughtIn": "life-history-trade-offs",
    "dependsOn": [
     "life-history"
+   ]
+  },
+  {
+   "id": "semelparity",
+   "term": "semelparity",
+   "aliases": [
+    "semelparous"
+   ],
+   "taughtIn": "semelparity-iteroparity",
+   "dependsOn": [
+    "life-history"
+   ]
+  },
+  {
+   "id": "iteroparity",
+   "term": "iteroparity",
+   "aliases": [
+    "iteroparous"
+   ],
+   "taughtIn": "semelparity-iteroparity",
+   "dependsOn": [
+    "life-history"
+   ]
+  },
+  {
+   "id": "coles-paradox",
+   "term": "Cole's paradox",
+   "aliases": [],
+   "taughtIn": "semelparity-iteroparity",
+   "dependsOn": [
+    "semelparity",
+    "iteroparity"
+   ]
+  },
+  {
+   "id": "reproductive-effort",
+   "term": "reproductive effort",
+   "aliases": [],
+   "taughtIn": "semelparity-iteroparity",
+   "dependsOn": [
+    "cost-of-reproduction"
+   ]
+  },
+  {
+   "id": "bet-hedging",
+   "term": "bet hedging",
+   "aliases": [
+    "bet-hedging"
+   ],
+   "taughtIn": "semelparity-iteroparity",
+   "dependsOn": [
+    "geometric-mean"
    ]
   }
  ],

@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "temperate-cold-biomes-s1": {
+   "kind": "visual",
+   "title": "Keep your leaves or drop them?",
+   "text": "A model compares two kinds of trees. The graph shows the sugar gained in one year per square meter of leaf, after paying for the leaf. A deciduous leaf costs 110 g to build each year and gains 1.2 g on each growing day. An evergreen needle gains 0.8 g a day and costs 55 g a year, because its price is spread over four years.",
+   "invented": true,
+   "figure": "leaf-cost-season-length"
+  },
+  "temperate-cold-biomes-s2": {
+   "kind": "quantitative",
+   "title": "Light under a leafy forest",
+   "text": "Light at the ground of a deciduous forest is measured through the year. The leaf area of a low spring wildflower is measured as well.",
+   "invented": true,
+   "table": {
+    "caption": "Light and one wildflower (invented data for practice)",
+    "cols": [
+     "Date",
+     "Light at the ground (% of full light)",
+     "Wildflower leaves (cm² per plant)"
+    ],
+    "rows": [
+     [
+      "April 5",
+      "60",
+      "8"
+     ],
+     [
+      "April 25",
+      "52",
+      "70"
+     ],
+     [
+      "May 15",
+      "24",
+      "85"
+     ],
+     [
+      "June 10",
+      "6",
+      "20"
+     ],
+     [
+      "July 20",
+      "4",
+      "0"
+     ],
+     [
+      "November 5",
+      "55",
+      "0"
+     ]
+    ]
+   }
+  },
+  "temperate-cold-biomes-s3": {
+   "kind": "quantitative",
+   "title": "How deep does it thaw?",
+   "text": "On Arctic tundra the depth of thawed ground is measured in two kinds of plots. In one, the moss was left in place. In the other, it was removed in June.",
+   "invented": true,
+   "table": {
+    "caption": "Thaw depth (invented data for practice)",
+    "cols": [
+     "Date",
+     "With moss (cm)",
+     "Moss removed (cm)"
+    ],
+    "rows": [
+     [
+      "June 15",
+      "10",
+      "11"
+     ],
+     [
+      "July 15",
+      "24",
+      "35"
+     ],
+     [
+      "August 15",
+      "36",
+      "54"
+     ],
+     [
+      "September 10",
+      "38",
+      "58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-temperate-cold-biomes-1",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is permafrost?",
+   "options": [
+    "Snow that lies on the ground for months",
+    "Soil that freezes in winter and thaws in summer",
+    "Ground that stays frozen for two years or more",
+    "Ice that floats on the lakes of the far north"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plants root in the layer above it, which thaws for a few weeks or months.",
+    "options": [
+     "Snow lies on top of the ground. Permafrost is the ground itself.",
+     "That is the layer above it, which plants can use.",
+     "Right: it can be ice, soil or rock, as long as it stays at 0 °C or below.",
+     "Lake ice is water, and most of it melts in summer."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-2",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much does the deciduous leaf gain in a year with 160 growing days, after paying for the leaf? Answer in grams.",
+   "stimulus": "temperate-cold-biomes-s1",
+   "why": {
+    "correct": "$1.2 \\times 160 - 110 = 192 - 110 = 82$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.2,
+        160
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        160
+       ]
+      },
+      "why": "That is what the leaf earns. Now subtract what it cost, 110 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-3",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At how many growing days do the two kinds of leaf gain the same?",
+   "stimulus": "temperate-cold-biomes-s1",
+   "why": {
+    "correct": "Set $1.2 L - 110 = 0.8 L - 55$. Then $0.4 L = 55$ and $L = 137.5$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        110,
+        55
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        110,
+        1.2
+       ]
+      },
+      "why": "There the deciduous leaf breaks even. The question asks where the two lines meet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-4",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A valley has 85 growing days. Which kind of tree does the model favor, and why?",
+   "stimulus": "temperate-cold-biomes-s1",
+   "options": [
+    "Deciduous, because its leaf earns more on each day",
+    "Evergreen, because its needles last for years",
+    "Deciduous, because it saves water in winter",
+    "Neither, because both of the lines are below zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why evergreen needles rule much of the boreal forest.",
+    "options": [
+     "It does, but 85 days earn 102 g, less than the 110 g that the leaf cost.",
+     "Right: it gains $0.8 \\times 85 - 55 = 13$ g, while the deciduous leaf loses 8 g.",
+     "Water is not part of this model. In grams of sugar the deciduous leaf loses here.",
+     "The evergreen line is above zero from 69 days on."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-5",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the coldest parts of Siberia the main tree is larch, which drops its needles each autumn. What does that say about the model?",
+   "stimulus": "temperate-cold-biomes-s1",
+   "options": [
+    "The model is right, and larch will soon die out there",
+    "The model is wrong, so leaf costs have no effect",
+    "Larch has a growing season of more than 137 days",
+    "It leaves something out, such as winter damage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A model is useful for what it includes. An exception points to what it leaves out.",
+    "options": [
+     "Larch forests have grown there for thousands of years.",
+     "It explains a broad pattern. One exception does not remove the effect.",
+     "The season there is short.",
+     "Right: extreme cold, dry air and frozen ground can harm needles kept all winter. The model has no cost for that."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-6",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What best explains when this wildflower grows?",
+   "stimulus": "temperate-cold-biomes-s2",
+   "options": [
+    "It uses the light of early spring",
+    "It grows in the warmest months of the year",
+    "It needs deep shade to open its flowers",
+    "It grows as soon as the ground is bright"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It stores what it has made in a bulb or root and rests until the next April.",
+    "options": [
+     "Right: its leaves appear in the bright weeks of April and May and are gone in the shade of July.",
+     "July is warmest, and it has no leaves then.",
+     "Its leaves are largest while light is still high.",
+     "November is bright too, yet it has no leaves. By then it is cold, and winter is near."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-7",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for how many times brighter the ground is on April 5 than on June 10. Then give the number.",
+   "stimulus": "temperate-cold-biomes-s2",
+   "why": {
+    "correct": "$\\frac{60}{6} = 10$ times."
+   },
+   "setup": {
+    "answer": "60 / 6",
+    "mistakes": [
+     {
+      "expr": "60 - 6",
+      "why": "That is the difference in percent points. \"How many times\" needs a division."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       60,
+       6
+      ]
+     },
+     "prob": false,
+     "unit": "times",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-8",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Spring gets warmer. The trees now leaf out 12 days earlier, but this wildflower comes up only 5 days earlier. What happens to its season of light?",
+   "stimulus": "temperate-cold-biomes-s2",
+   "options": [
+    "It becomes 12 days longer",
+    "It becomes 17 days shorter",
+    "It becomes 7 days shorter",
+    "It stays as long as before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The window opens when the plant comes up and closes when the trees leaf out.",
+    "options": [
+     "The trees gain 12 days. The wildflower loses light from it.",
+     "The two shifts go in the same direction, so do not add them.",
+     "Right: the end comes 12 days earlier and the start 5 days earlier. $12 - 5 = 7$ days are lost.",
+     "That would need equal shifts."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-9",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the thaw deeper without moss on August 15?",
+   "stimulus": "temperate-cold-biomes-s3",
+   "why": {
+    "correct": "$\\frac{54 - 36}{36} = 0.50$, so 50% deeper."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        54,
+        36
+       ]
+      },
+      36
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          54,
+          36
+         ]
+        },
+        54
+       ]
+      },
+      "why": "You divided by the plots without moss. \"Deeper than with moss\" makes 36 cm the reference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-10",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the ground thaw less under moss?",
+   "stimulus": "temperate-cold-biomes-s3",
+   "options": [
+    "Moss gives off cold air during the day",
+    "Moss slows the flow of heat into soil",
+    "Moss draws salt out of the soil below",
+    "Moss roots break up the frozen layer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Trampling, fire or vehicles that remove the moss can therefore melt permafrost.",
+    "options": [
+     "Nothing gives off cold. Heat flows from warm to cold places.",
+     "Right: a thick, airy layer insulates the ground, as a blanket keeps ice from melting.",
+     "Salt plays no part in this comparison.",
+     "Mosses have no true roots, and breaking ice would not cool it."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-11",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tundra gets little rain, often under 250 mm a year. Why is its ground so wet in July?",
+   "stimulus": "temperate-cold-biomes-s3",
+   "options": [
+    "Rain is heavier there than in a rainforest",
+    "Plants pump water up from deep below",
+    "The sea floods the land each summer",
+    "Little of the water drains or evaporates"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So the tundra is dry like a desert in rainfall and full of ponds at the same time.",
+    "options": [
+     "The yearly total is tiny.",
+     "Below the thawed layer everything is frozen.",
+     "Most tundra lies above the reach of the tides.",
+     "Right: the frozen layer below stops it, and the air is cool."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-12",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trees reach their limit where the growing season averages about 6.4 °C. At 1,000 m on a mountain it averages 11.6 °C, and it gets 6.5 °C colder for each 1,000 m. At what height, in m, do you expect the treeline?",
+   "why": {
+    "correct": "It must get $11.6 - 6.4 = 5.2$ °C colder. That takes $\\frac{5.2}{6.5} \\times 1000 = 800$ m, so the line is at $1000 + 800 = 1800$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1000,
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            11.6,
+            6.4
+           ]
+          },
+          6.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "That is the climb from the station. Add the 1,000 m where you started."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          11.6,
+          6.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the climb to 0 °C. Trees stop at 6.4 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-13",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A climate diagram shows six months below 0 °C, a warmest month of 16 °C and 450 mm of rain and snow. Which statements fit this place? Select all that apply.",
+   "options": [
+    "Spruce, fir or pine probably covers much of it",
+    "It is too warm in summer for any trees",
+    "Dead needles rot slowly, so they pile up on the ground",
+    "Its trees drop their leaves because of a dry season"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Boreal forest is the largest forest belt outside the tropics.",
+    "options": [
+     "Right: long winters with a mild summer are the climate of boreal forest.",
+     "A summer month of 16 °C is well inside what trees need.",
+     "Right: cold keeps the work of soil life slow for most of the year.",
+     "The rain and snow are enough at these temperatures. Any leaf fall is due to the cold."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-14",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do Arctic tundra and the tundra high on a mountain near the equator have in common? Select all that apply.",
+   "options": [
+    "Winter nights that last for weeks",
+    "A growing season too cool for trees",
+    "Permafrost under most of the ground",
+    "One long summer day with a sun that does not set"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Mountain tundra near the equator can have frost on almost any night and mild sun at noon.",
+    "options": [
+     "Near the equator day and night are about 12 hours long all year.",
+     "Right: that is what makes both of them tundra.",
+     "It lies under most Arctic tundra, but it is patchy or missing on many mountains.",
+     "That happens near the poles. On an equatorial mountain the sun sets each evening."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-15",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a deciduous tree take nutrients out of its leaves before it drops them?",
+   "options": [
+    "So that the leaves fall faster from the tree",
+    "So that it can use them for new leaves in spring",
+    "So that the soil below becomes poorer",
+    "So that the bark can take over the work in winter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The green pigment is broken down in the process, and yellow pigments that were there all summer show up.",
+    "options": [
+     "A separation layer at the base of the stalk makes the leaf fall.",
+     "Right: nitrogen and phosphorus are pulled back into twigs and roots.",
+     "That would bring the tree no gain.",
+     "Bark does very little photosynthesis."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-16",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In 2020 the world had about 4.06 billion hectares of forest, and 27% of it was boreal (FAO). How many billion hectares is that?",
+   "why": {
+    "correct": "$4.06 \\times 0.27 = 1.10$ billion hectares."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.06,
+      0.27
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.06,
+        0.27
+       ]
+      },
+      "why": "Take a share of the total, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-17",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Roads in the far north are often built on a thick bed of gravel. What is the main reason?",
+   "options": [
+    "Gravel keeps summer heat from thawing the ground",
+    "Gravel gives off heat that melts snow from the road",
+    "Gravel lets trees grow along the side of the road",
+    "Gravel stops rain from freezing to ice on the road"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same holds for houses and pipelines. Many stand on posts so that cold air can pass below.",
+    "options": [
+     "Right: if the frozen ground below thaws, it slumps and the road breaks.",
+     "Gravel makes no heat of its own.",
+     "Trees are limited by the cool summer, not by the road.",
+     "Rain freezes on gravel as it does on other cold ground."
+    ]
+   }
+  },
+  {
+   "id": "eco-temperate-cold-biomes-18",
+   "unit": "biomes-waters",
+   "topic": "temperate-cold-biomes",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A region of boreal forest warms, and its growing season grows from 95 to 150 days. Rain rises enough to keep the soil moist. Complete the prediction, using the leaf model from this topic.",
+   "why": {
+    "correct": "Trees live long and seeds travel slowly, so the change in the forest lags behind the change in climate."
+   },
+   "specific": {
+    "frame": "Over many decades, ___ trees should gain ground. At the northern edge the treeline should move ___. Dead leaves and needles should rot ___.",
+    "slots": {
+     "a": {
+      "label": "Trees",
+      "options": [
+       "broad-leaved",
+       "needle-leaved"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With 150 days the broad leaf gains more. The lines cross at 137.5 days."
+      }
+     },
+     "b": {
+      "label": "Treeline",
+      "options": [
+       "north",
+       "south"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Warmer summers let trees live farther toward the pole."
+      }
+     },
+     "c": {
+      "label": "Rotting",
+      "options": [
+       "faster",
+       "more slowly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Warmth speeds up the work of bacteria and fungi while the soil is moist."
+      }
+     }
+    },
+    "model": "Over many decades, broad-leaved trees should gain ground. At the northern edge the treeline should move north. Dead leaves and needles should rot faster."
+   }
+  }
+ ]
+}
