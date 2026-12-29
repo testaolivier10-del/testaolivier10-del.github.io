@@ -79,26 +79,31 @@
   },
   "altruism-social-behavior-s3": {
    "kind": "quantitative",
-   "title": "Sisters in a beehive",
-   "text": "A honeybee queen’s eggs become females if fertilized and males if not. So a male has one set of chromosomes and gives all of it to every daughter. The queen gives each daughter half of hers. A worker is a daughter of the queen.",
+   "title": "Who shares a father?",
+   "text": "DNA tests show how often two helpers from the same nest have the same father. All helpers in a nest have the same mother. Wasp and ant males have a single set of chromosomes, so all sperm of one male are alike. Termite males have two sets, as we do.",
    "invented": true,
    "table": {
-    "caption": "What two workers share (invented data for practice)",
+    "caption": "Helpers in the nests of three insects (invented data for practice)",
     "cols": [
-     "Pair of workers",
-     "Share from the father in common",
-     "Share from the mother in common"
+     "Insect",
+     "Pairs of helpers with the same father",
+     "Chromosome sets of a male"
     ],
     "rows": [
      [
-      "Same father",
-      "all of it",
-      "half of it, on average"
+      "Paper wasp",
+      "100%",
+      "1"
      ],
      [
-      "Different fathers",
-      "none of it",
-      "half of it, on average"
+      "Leafcutter ant",
+      "10%",
+      "1"
+     ],
+     [
+      "Termite",
+      "100%",
+      "2"
      ]
     ]
    }
@@ -365,7 +370,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 3,
-   "q": "Half of a worker’s genes come from the father and half from the mother. Write the setup for the relatedness of two workers with the same father. Then give the number.",
+   "q": "Two wasp helpers are sisters. Half of the genes of each come from the father and half from the mother. Write the setup for their relatedness. Then give the number.",
    "stimulus": "altruism-social-behavior-s3",
    "why": {
     "correct": "The father’s half is fully shared: $0.5 \\times 1$. Of the mother’s half they share half: $0.5 \\times 0.5$. Together $r = 0.75$."
@@ -411,7 +416,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A queen usually mates with many males. Suppose that 10% of the pairs of workers in a hive have the same father ($r = 0.75$) and 90% have different fathers ($r = 0.25$). What is the average relatedness between workers?",
+   "q": "In the ant, two helpers with the same father have $r = 0.75$, and two with different fathers have $r = 0.25$. What is the average relatedness between helpers in an ant nest?",
    "stimulus": "altruism-social-behavior-s3",
    "why": {
     "correct": "$0.1 \\times 0.75 + 0.9 \\times 0.25 = 0.075 + 0.225 = 0.30$."
@@ -454,10 +459,10 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Some books explain the workers’ help by their high relatedness of 0.75. What do the last answer and the termites (ordinary diploid males and females, sterile helpers) say about this?",
+   "q": "Some books explain why such helpers give up breeding by the high relatedness of 0.75. What do the ant and the termite say about this?",
    "stimulus": "altruism-social-behavior-s3",
    "options": [
-    "It is confirmed, since termites are insects too",
+    "It is confirmed, since all three have helpers",
     "It cannot be the whole explanation",
     "It shows that workers are not related",
     "It proves that kin selection is wrong"
@@ -466,8 +471,8 @@
    "why": {
     "correct": "A sealed nest worth defending and a helper’s poor chance to breed alone both make B large and C small.",
     "options": [
-     "Termites have no 0.75. Their full siblings share 0.5.",
-     "Right: many hives average well below 0.75, and termites help without it. A low cost and a large gain matter too.",
+     "The ant average is 0.30, and termites with the same parents share 0.5.",
+     "Right: ants and termites help without 0.75. A low cost and a large gain matter too.",
      "0.30 is still well above 0.",
      "Kin selection needs $rB > C$, not $r = 0.75$."
     ]
