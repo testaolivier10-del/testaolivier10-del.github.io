@@ -4382,6 +4382,99 @@
    ]
   },
   {
+   "id": "nuclear-envelope",
+   "term": "nuclear envelope",
+   "aliases": [
+    "nuclear pore"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "phospholipid-bilayer",
+    "eukaryote"
+   ]
+  },
+  {
+   "id": "nucleolus",
+   "term": "nucleolus",
+   "aliases": [
+    "nucleoli"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "ribosome"
+   ]
+  },
+  {
+   "id": "endoplasmic-reticulum",
+   "term": "endoplasmic reticulum",
+   "aliases": [
+    "ER",
+    "rough ER",
+    "smooth ER"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "nuclear-envelope",
+    "ribosome"
+   ]
+  },
+  {
+   "id": "vesicle",
+   "term": "vesicle",
+   "aliases": [
+    "transport vesicle"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "phospholipid-bilayer"
+   ]
+  },
+  {
+   "id": "golgi-apparatus",
+   "term": "Golgi apparatus",
+   "aliases": [
+    "Golgi"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "vesicle",
+    "endoplasmic-reticulum"
+   ]
+  },
+  {
+   "id": "lysosome",
+   "term": "lysosome",
+   "aliases": [
+    "lysosomal"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "hydrolysis",
+    "ph"
+   ]
+  },
+  {
+   "id": "vacuole",
+   "term": "vacuole",
+   "aliases": [
+    "central vacuole"
+   ],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "plasma-membrane"
+   ]
+  },
+  {
+   "id": "endomembrane-system",
+   "term": "endomembrane system",
+   "aliases": [],
+   "taughtIn": "nucleus-endomembrane",
+   "dependsOn": [
+    "vesicle",
+    "golgi-apparatus"
+   ]
+  },
+  {
    "id": "selective-permeability",
    "term": "selective permeability",
    "aliases": [
@@ -4515,6 +4608,97 @@
    "taughtIn": "diffusion-channels",
    "dependsOn": [
     "integral-protein"
+   ]
+  },
+  {
+   "id": "osmosis",
+   "term": "osmosis",
+   "aliases": [
+    "osmotic"
+   ],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "diffusion",
+    "selective-permeability",
+    "solute"
+   ]
+  },
+  {
+   "id": "aquaporin",
+   "term": "aquaporin",
+   "aliases": [],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "channel-protein",
+    "osmosis"
+   ]
+  },
+  {
+   "id": "osmolarity",
+   "term": "osmolarity",
+   "aliases": [
+    "osmole"
+   ],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "molarity"
+   ]
+  },
+  {
+   "id": "tonicity",
+   "term": "tonicity",
+   "aliases": [],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "osmosis"
+   ]
+  },
+  {
+   "id": "hypertonic",
+   "term": "hypertonic",
+   "aliases": [],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "hypotonic",
+   "term": "hypotonic",
+   "aliases": [],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "isotonic",
+   "term": "isotonic",
+   "aliases": [],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "tonicity"
+   ]
+  },
+  {
+   "id": "turgor-pressure",
+   "term": "turgor pressure",
+   "aliases": [
+    "turgid",
+    "flaccid"
+   ],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "osmosis"
+   ]
+  },
+  {
+   "id": "plasmolysis",
+   "term": "plasmolysis",
+   "aliases": [],
+   "taughtIn": "osmosis-tonicity",
+   "dependsOn": [
+    "turgor-pressure"
    ]
   },
   {

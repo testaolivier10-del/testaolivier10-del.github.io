@@ -1,0 +1,779 @@
+{
+ "stimuli": {
+  "osmosis-tonicity-s1": {
+   "kind": "quantitative",
+   "title": "Strips of pumpkin",
+   "text": "Strips of raw pumpkin, each 50.0 mm long, are left for two hours in sucrose solutions. Sucrose hardly crosses the membranes of the pumpkin cells.",
+   "invented": true,
+   "table": {
+    "caption": "Length of pumpkin strips (invented data for practice)",
+    "cols": [
+     "Sucrose (M)",
+     "Length after 2 hours (mm)"
+    ],
+    "rows": [
+     [
+      "0.0",
+      "52.5"
+     ],
+     [
+      "0.2",
+      "51.2"
+     ],
+     [
+      "0.4",
+      "50.0"
+     ],
+     [
+      "0.6",
+      "48.9"
+     ],
+     [
+      "0.8",
+      "48.0"
+     ]
+    ]
+   }
+  },
+  "osmosis-tonicity-s2": {
+   "kind": "quantitative",
+   "title": "Red blood cells in three fluids",
+   "text": "The fluid inside red blood cells holds about 300 milliosmoles of dissolved particles per liter (mOsm/L). A lab puts cells in three solutions. NaCl and sucrose hardly cross the membrane. Urea crosses it.",
+   "invented": true,
+   "table": {
+    "caption": "Cells in three fluids (invented data for practice)",
+    "cols": [
+     "Fluid",
+     "Concentration (mM)",
+     "Volume of cells after 10 minutes (% of start)"
+    ],
+    "rows": [
+     [
+      "NaCl",
+      "150",
+      "100"
+     ],
+     [
+      "Sucrose",
+      "600",
+      "69"
+     ],
+     [
+      "Urea",
+      "300",
+      "(all burst)"
+     ]
+    ]
+   }
+  },
+  "osmosis-tonicity-s3": {
+   "kind": "quantitative",
+   "title": "A sliding wall",
+   "text": "A box is divided by a wall that can slide without friction. The wall is a membrane that lets water through and holds back both solutes. At the start there is 1.0 L on each side.",
+   "invented": true,
+   "table": {
+    "caption": "The box at the start (invented data for practice)",
+    "cols": [
+     "Side",
+     "Solute",
+     "Concentration (M)"
+    ],
+    "rows": [
+     [
+      "Left",
+      "Glucose (stays whole)",
+      "0.30"
+     ],
+     [
+      "Right",
+      "KCl (splits into 2 ions)",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "osmosis-tonicity-s4": {
+   "kind": "quantitative",
+   "title": "Bailing out a pond cell",
+   "text": "A single-celled swimmer from a pond has about 100 mOsm/L of particles inside. It collects extra water in a small sac and squirts it out. A student counts the squirts in water with different amounts of salt.",
+   "invented": true,
+   "table": {
+    "caption": "How often the cell pumps out water (invented data for practice)",
+    "cols": [
+     "Osmolarity of the water (mOsm/L)",
+     "Squirts per minute"
+    ],
+    "rows": [
+     [
+      "10",
+      "7.2"
+     ],
+     [
+      "50",
+      "4.0"
+     ],
+     [
+      "90",
+      "0.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-osmosis-tonicity-1",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A membrane lets water through but not sucrose. In which direction is the net movement of water?",
+   "options": [
+    "Toward the side with less sucrose, to spread the water out evenly",
+    "Toward the side with more water, because water attracts water",
+    "Toward the side with more sucrose",
+    "In neither direction, because the sucrose stays put"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the side with more particles that cannot cross. Water moves there.",
+    "options": [
+     "That side already has more free water. The net movement is the other way.",
+     "The net movement is away from the side with more free water.",
+     "Right: the side with more solute has less free water, so more water enters than leaves.",
+     "Water can move even when the solute cannot. That is what osmosis is."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-2",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the strip in pure water grow longer?",
+   "stimulus": "osmosis-tonicity-s1",
+   "why": {
+    "correct": "It gained 2.5 mm. $\\frac{2.5}{50.0} = 5.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        52.5,
+        50
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the gain in millimeters. Divide by the starting length for a percent."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        52.5,
+        50
+       ]
+      },
+      "why": "That is the final length as a percent of the start. Take away the first 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-3",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sucrose concentration is isotonic to the pumpkin cells, in M?",
+   "stimulus": "osmosis-tonicity-s1",
+   "why": {
+    "correct": "The strip kept its length in 0.4 M sucrose, so no net water moved."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      0.4,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Pure water made the strip longer, so water went in. Look for no change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-4",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sucrose stays whole in water. NaCl splits into two ions. What concentration of NaCl, in M, would be isotonic to the pumpkin cells? Treat both ions as unable to cross.",
+   "stimulus": "osmosis-tonicity-s1",
+   "why": {
+    "correct": "The cells match 0.4 osmoles of particles per liter. Each NaCl gives 2 particles, so 0.4 ÷ 2 = 0.2 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.4,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That would be right for sugar. Each NaCl counts twice."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        2
+       ]
+      },
+      "why": "Twice as many particles means you need half as much salt, not twice as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-5",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened in the cells of the strip in 0.8 M sucrose?",
+   "stimulus": "osmosis-tonicity-s1",
+   "options": [
+    "Sucrose moved in, and its weight made the strip sag and shorten",
+    "Water moved out, and the cells pressed less on their walls",
+    "Water moved in, and the cells burst and left gaps in the strip",
+    "Solutes moved out of the cells until the strip was in balance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More solute outside: water leaves. The strip gets shorter and limp.",
+    "options": [
+     "Sucrose hardly crosses these membranes.",
+     "Right: the solution was hypertonic, so the cells lost water and firmness.",
+     "In a strong solution the net movement is out. Cell walls also resist bursting.",
+     "The solutes mostly stay. Water is what moves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-6",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the osmolarity of the NaCl solution, in mOsm/L?",
+   "stimulus": "osmosis-tonicity-s2",
+   "why": {
+    "correct": "Each NaCl gives one Na<sup>+</sup> and one Cl<sup>−</sup>, so 150 mM × 2 = 300 mOsm/L. That matches the cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mOsm/L",
+    "units": [
+     "mOsm/L"
+    ],
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Count the particles after the salt splits. There are two for each NaCl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-7",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the tonicity of the sucrose solution to these cells?",
+   "stimulus": "osmosis-tonicity-s2",
+   "options": [
+    "Hypertonic: the cells shrank",
+    "Hypotonic: the cells shrank",
+    "Isotonic: the cells did not burst",
+    "Hypertonic: the cells swelled"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at what the cells do. Tonicity is defined by that.",
+    "options": [
+     "Right: 600 mOsm/L outside against 300 inside, so water left.",
+     "Cells swell in a hypotonic solution.",
+     "Isotonic means no change in volume. These cells lost almost a third.",
+     "The volume fell to 69%, so they did not swell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-8",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The urea solution also has 300 mOsm/L, yet the cells burst in it. Why?",
+   "stimulus": "osmosis-tonicity-s2",
+   "options": [
+    "Urea splits into many ions in water, so the solution was more concentrated than the table says",
+    "Urea stays outside and pulls water out of the cells until they break",
+    "Urea has the same osmolarity as the cells, and equal osmolarity means that cells swell",
+    "Urea enters the cells and adds to the particles there, so water follows it in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Osmolarity counts all particles. Tonicity depends on those that cannot cross. That is why the two words are not the same.",
+    "options": [
+     "Urea stays whole. And a more concentrated fluid would shrink the cells, not burst them.",
+     "Losing water shrinks cells. They burst from taking water in.",
+     "The NaCl solution had the same osmolarity too, and those cells kept their volume.",
+     "Right: a solute that can cross does not hold water outside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-9",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pure water put straight into a vein would burst red blood cells near the needle. Why?",
+   "stimulus": "osmosis-tonicity-s2",
+   "options": [
+    "It would make the plasma hypertonic, and water would leave the cells",
+    "It would make the plasma hypotonic, and water would enter the cells",
+    "It would carry salt into the cells, and the salt would break them",
+    "It would make the plasma isotonic, and the cells would lose their shape"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fluids for veins hold salt or sugar for this reason. A common one is 0.9% NaCl, about 154 mM.",
+    "options": [
+     "Water dilutes the plasma, and leaving water would shrink the cells.",
+     "Right: with too little solute outside, water rushes in.",
+     "NaCl hardly crosses the membrane, and pure water brings none.",
+     "In isotonic fluid the cells keep their volume and shape."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-10",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the osmolarity of the right side, in osmoles per liter?",
+   "stimulus": "osmosis-tonicity-s3",
+   "why": {
+    "correct": "KCl gives K<sup>+</sup> and Cl<sup>−</sup>: 0.10 × 2 = 0.20 osmoles per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "Count both ions. Each KCl gives two particles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-11",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does the wall slide?",
+   "stimulus": "osmosis-tonicity-s3",
+   "options": [
+    "Toward the right, because water moves into the left side",
+    "Toward the left, because water moves into the right side",
+    "Toward the left, because salt pulls water more strongly than sugar does",
+    "Nowhere, because each side started with one liter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the number of particles per liter, whatever they are made of.",
+    "options": [
+     "Right: 0.30 is more than 0.20, so the left side gains water and grows.",
+     "The right side has fewer particles, 0.20 against 0.30.",
+     "The kind of particle hardly matters. The number does.",
+     "Equal volume is not equal concentration."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-12",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the volume of the left side, in liters, when the wall stops?",
+   "stimulus": "osmosis-tonicity-s3",
+   "why": {
+    "correct": "It stops when both osmolarities are equal. There are 0.30 + 0.20 = 0.50 osmoles in 2.0 L, so 0.25 per liter. The left side holds 0.30 osmoles: $\\frac{0.30}{0.25} = 1.2$ L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        {
+         "fn": "add",
+         "args": [
+          0.3,
+          0.2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          0.2,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the right side. The left side has more solute, so it ends up larger."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "Count the KCl as two particles, so the total is 0.50 osmoles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-13",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each squirt removes 900 µm<sup>3</sup>, and the cell has a volume of 54,000 µm<sup>3</sup>. In the 50 mOsm/L water, how many minutes does the cell need to pump out its own volume of water?",
+   "stimulus": "osmosis-tonicity-s4",
+   "why": {
+    "correct": "4.0 × 900 = 3,600 µm<sup>3</sup> per minute. $\\frac{54000}{3600} = 15$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      54000,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        900
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        54000,
+        900
+       ]
+      },
+      "why": "That is the number of squirts. Divide by 4.0 squirts per minute to get the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-14",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the pattern in the table?",
+   "stimulus": "osmosis-tonicity-s4",
+   "options": [
+    "Salt slows the sac down, so the cell slowly fills with water",
+    "In fresher water less water enters, so the cell pumps harder to find some",
+    "The closer the water is to 100 mOsm/L, the less water enters by osmosis",
+    "The cell pumps salt out with the water, so salty water leaves it tired"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each step up of 40 mOsm/L lowers the count by 3.2, in line with the shrinking difference.",
+    "options": [
+     "If water piled up, the cell would burst. Less has to be pumped, because less comes in.",
+     "In fresher water the difference is larger, so more water enters.",
+     "Right: a smaller difference means less water to pump out.",
+     "The table shows a match with osmolarity, not with tiredness."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-15",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The cell is moved to water with 160 mOsm/L of salt that it cannot take in. What is the best prediction?",
+   "stimulus": "osmosis-tonicity-s4",
+   "options": [
+    "It squirts faster than before, and its volume stays the same",
+    "It stops squirting and shrinks as water leaves it",
+    "It stops squirting and swells as salt pulls water in",
+    "It squirts at 0.8 per minute, which is its slowest rate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cross 100 mOsm/L and the direction of osmosis reverses.",
+    "options": [
+     "Water no longer enters by osmosis, so there is nothing to bail out.",
+     "Right: the water around it is now hypertonic.",
+     "There is more solute outside, so the net movement of water is out.",
+     "The rate falls to zero when nothing comes in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-16",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A houseplant that was not watered droops. After watering it stands up again. Complete the statement.",
+   "why": {
+    "correct": "Soft stems and leaves are held up by water pressing on cell walls."
+   },
+   "specific": {
+    "frame": "Water enters the cells by osmosis because they hold ___ solute than the water in the soil. The cells then push on their ___, and this push is called ___.",
+    "slots": {
+     "a": {
+      "label": "Solute",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then water would leave the cells instead."
+      }
+     },
+     "b": {
+      "label": "What they push on",
+      "options": [
+       "walls",
+       "nuclei"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The nucleus is inside the cell. The stiff layer around the outside is what resists."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "turgor pressure",
+       "plasmolysis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what happens when a plant cell loses water."
+      }
+     }
+    },
+    "model": "Water enters the cells by osmosis because they hold more solute than the water in the soil. The cells then push on their walls, and this push is called turgor pressure."
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-17",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these happen when a plant cell is moved from pure water into a strongly hypertonic solution? Select all that apply.",
+   "options": [
+    "The cell bursts",
+    "Turgor pressure falls",
+    "The plasma membrane pulls away from the wall",
+    "The cell wall shrinks to a small ball around the membrane"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The wall stays and the living part shrinks inside it.",
+    "options": [
+     "Not true. It loses water, and the wall would resist bursting anyway.",
+     "Right: less water means less push on the wall.",
+     "Right: this is plasmolysis.",
+     "Not true. The stiff wall keeps most of its shape, and the membrane shrinks inside it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-18",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A kidney cell takes up water ten times faster after it adds a certain protein to its membrane. The final volume it reaches is the same as before. Which statement fits? Select all that apply.",
+   "options": [
+    "The protein pumps water in with energy from the cell",
+    "The protein is a carrier for salt",
+    "The protein makes the solution outside hypertonic",
+    "The protein is an aquaporin"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A channel changes how fast, not how far. The solutes decide how far.",
+    "options": [
+     "Not supported. A pump could push the volume past the old balance point.",
+     "Not supported. Extra salt inside would raise the final volume.",
+     "Not supported. Then the cell would shrink.",
+     "Right: a water channel speeds osmosis but does not change where it ends."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmosis-tonicity-19",
+   "unit": "membranes-transport",
+   "topic": "osmosis-tonicity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Honey can stand open on a shelf for months, and bacteria that land in it do not grow. What does osmosis have to do with this?",
+   "options": [
+    "Water moves from the honey into the bacteria, which burst",
+    "Sugar moves into the bacteria and blocks their membranes",
+    "Water moves out of the bacteria into the honey, so they dry out",
+    "Honey is isotonic to bacteria, so they get no water and no sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Jam, salted fish and dried ham are kept the same way.",
+    "options": [
+     "Honey has little free water. The net movement is the other way.",
+     "Osmosis is about water, and the sugar in honey mostly stays outside.",
+     "Right: honey is strongly hypertonic to them.",
+     "An isotonic fluid would cause no loss of water at all."
+    ]
+   }
+  }
+ ]
+}
