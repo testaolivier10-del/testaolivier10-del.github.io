@@ -1,0 +1,809 @@
+{
+ "stimuli": {
+  "mass-balance-s1": {
+   "kind": "quantitative",
+   "title": "One day of water",
+   "text": "Water gained and lost by a resting adult in a mild climate. The values are typical and rounded, and the person is in a steady state.",
+   "invented": true,
+   "table": {
+    "caption": "Water balance over 24 hours (invented data for practice)",
+    "cols": [
+     "Gained (mL/day)",
+     "",
+     "Lost (mL/day)",
+     ""
+    ],
+    "rows": [
+     [
+      "Drinks",
+      "1,500",
+      "Urine",
+      "1,500"
+     ],
+     [
+      "Water in food",
+      "750",
+      "Skin and breath",
+      "900"
+     ],
+     [
+      "Made by cells",
+      "250",
+      "Feces",
+      "100"
+     ]
+    ]
+   }
+  },
+  "mass-balance-s2": {
+   "kind": "quantitative",
+   "title": "Iron and a blood donor",
+   "text": "A typical man has about 3.5 g of iron in his body and loses 1 to 2 mg a day. One blood donation takes 200 to 250 mg. The table uses values from within these ranges.",
+   "source": "Range for a donation: Brittenham, Transfusion 51 (2011) 458; total and daily loss are typical textbook values",
+   "table": {
+    "caption": "Iron in a donor",
+    "cols": [
+     "Item",
+     "Iron (mg)"
+    ],
+    "rows": [
+     [
+      "In the body",
+      "3,500"
+     ],
+     [
+      "Normal loss per day",
+      "1"
+     ],
+     [
+      "Lost with one donation",
+      "225"
+     ],
+     [
+      "Absorbed per day after the donation",
+      "3"
+     ]
+    ]
+   }
+  },
+  "mass-balance-s3": {
+   "kind": "quantitative",
+   "title": "A drug on a drip",
+   "text": "A patient gets a drug through a drip at a constant 20 mg/h. The body removes a fixed fraction of the drug that is present: 25% per hour. The graph shows the amount in the body.",
+   "invented": true,
+   "figure": "mass-balance-drip"
+  },
+  "mass-balance-s4": {
+   "kind": "quantitative",
+   "title": "What went in and what came out",
+   "text": "Glucose is measured in the blood that enters and leaves two organs in a person who has not eaten overnight.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose balance of two organs (invented data for practice)",
+    "cols": [
+     "Organ",
+     "Blood flow (L/min)",
+     "Glucose going in (mM)",
+     "Glucose coming out (mM)"
+    ],
+    "rows": [
+     [
+      "Brain",
+      "0.75",
+      "5.0",
+      "4.5"
+     ],
+     [
+      "Liver",
+      "1.50",
+      "4.8",
+      "5.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-mass-balance-1",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the rule of mass balance say?",
+   "options": [
+    "The amount of a substance in the body stays the same",
+    "A person's mass depends on the balance of the food groups",
+    "Each organ holds the same amount of a substance",
+    "Change in amount = what is gained minus what is lost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is bookkeeping, like money in an account.",
+    "options": [
+     "That is true only when gain equals loss.",
+     "The rule is about counting a substance, not about a healthy diet.",
+     "Organs differ greatly in what they hold.",
+     "Right: nothing appears from nowhere or vanishes."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-2",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the water gained is made by the cells themselves?",
+   "stimulus": "mass-balance-s1",
+   "why": {
+    "correct": "The total gain is $1500 + 750 + 250 = 2500$ mL, and $\\frac{250}{2500} \\times 100 = 10\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      250,
+      2500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        250,
+        2250
+       ]
+      },
+      "why": "The total has to include the 250 mL made by the cells."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        250,
+        1500
+       ]
+      },
+      "why": "Compare with all of the water gained, not only with drinks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-3",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a hot day the person loses an extra 1,200 mL as sweat and drinks 700 mL more than usual. Food, feces and cells are unchanged. How much urine keeps the person in balance, in mL?",
+   "stimulus": "mass-balance-s1",
+   "why": {
+    "correct": "Gain: $2500 + 700 = 3200$ mL. Loss apart from urine: $900 + 1200 + 100 = 2200$ mL. So urine is $3200 - 2200 = 1000$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2500,
+        700
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        900,
+        1200,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1500,
+        1200
+       ]
+      },
+      "why": "You left out the extra 700 mL that the person drank."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1500,
+        700
+       ]
+      },
+      "why": "You left out the extra sweat, which takes water before the kidneys can."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-4",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another day the person drinks only 500 mL. The kidneys cut the urine to 600 mL, and all else is as in the table. By how much does body water change, in mL? Give the sign.",
+   "stimulus": "mass-balance-s1",
+   "why": {
+    "correct": "Gain: $500 + 750 + 250 = 1500$ mL. Loss: $600 + 900 + 100 = 1600$ mL. The change is $1500 - 1600 = -100$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        500,
+        750,
+        250
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        600,
+        900,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "The size is right. More is lost than gained, so the change is negative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        500,
+        1500
+       ]
+      },
+      "why": "You compared drinks with drinks. The urine has changed too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-5",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which loss can the body cut the most when water is short?",
+   "stimulus": "mass-balance-s1",
+   "options": [
+    "Urine, since the kidneys can make it more concentrated",
+    "Water in the breath, since breathing can stop for a while",
+    "Water through the skin at rest, since sweating can stop",
+    "Water in the feces, since it is the largest loss"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To hold a balance, the body needs at least one flow that it can adjust. For water there are two: thirst on one side and urine on the other.",
+    "options": [
+     "Right: this is the loss that is under tight control.",
+     "Breathing has to go on, and the air you breathe out is moist.",
+     "Some water passes through the skin without any sweat.",
+     "At 100 mL it is the smallest."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-6",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many days does it take to replace the iron of one donation?",
+   "stimulus": "mass-balance-s2",
+   "why": {
+    "correct": "Each day 3 mg come in and 1 mg is lost, a net gain of 2 mg. $\\frac{225}{2} = 113$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      225,
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        225,
+        3
+       ]
+      },
+      "why": "The normal loss of 1 mg a day goes on. Use the net gain."
+     },
+     {
+      "value": 225,
+      "why": "The net gain is 2 mg a day, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-7",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the body's iron does one donation remove?",
+   "stimulus": "mass-balance-s2",
+   "why": {
+    "correct": "$\\frac{225}{3500} \\times 100 = 6.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      225,
+      3500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3500,
+        225
+       ]
+      },
+      "why": "That is upside down: the donation is the part, and the body's iron is the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-8",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The body has no controlled way to excrete extra iron. What must happen to keep iron in balance?",
+   "stimulus": "mass-balance-s2",
+   "options": [
+    "The kidneys have to filter out iron after a rich meal",
+    "The body has to stop losing iron when its stores are full",
+    "The gut must adjust how much it absorbs",
+    "The cells have to use up iron as a fuel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the adjustable flow. For iron it is absorption, and for water and salt it is mostly excretion.",
+    "options": [
+     "The question says that no controlled excretion exists.",
+     "That would make the excess grow.",
+     "Right: with a loss that is nearly fixed, only the gain can be adjusted.",
+     "Iron is an element. It is not burned, and it stays iron."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-9",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the steady amount that the curve approaches, in mg?",
+   "stimulus": "mass-balance-s3",
+   "why": {
+    "correct": "The curve levels off at 80 mg. Check: 25% of 80 mg is 20 mg/h, just what the drip supplies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.25
+       ]
+      },
+      "why": "That multiplies the two rates. Ask for which amount 25% equals 20 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-10",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what net rate is the amount rising when 50 mg are in the body, in mg/h?",
+   "stimulus": "mass-balance-s3",
+   "why": {
+    "correct": "In: 20 mg/h. Out: $0.25 \\times 50 = 12.5$ mg/h. Net: $20 - 12.5 = 7.5$ mg/h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20,
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.25,
+        50
+       ]
+      },
+      "why": "That is the rate of removal. Subtract it from the rate of the drip."
+     },
+     {
+      "value": 20,
+      "why": "That is the gain alone. At 50 mg the body is removing some as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-11",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drip runs at the same rate all the time. Why does the curve flatten?",
+   "stimulus": "mass-balance-s3",
+   "options": [
+    "The drip slows down as the body fills up",
+    "Removal grows with the amount, until it equals the drip",
+    "The body runs out of space for the drug",
+    "Removal stops when the steady amount is reached"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A system in which loss grows with the amount finds its own steady state. No sensor is needed.",
+    "options": [
+     "The rate stays at 20 mg/h.",
+     "Right: more drug in the body means more removed each hour.",
+     "Nothing in the text sets a limit on space.",
+     "Removal is then at its highest, 20 mg/h."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-12",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kidney disease cuts the fraction removed to 10% per hour. The drip stays at 20 mg/h. What is the new steady amount, in mg?",
+   "stimulus": "mass-balance-s3",
+   "why": {
+    "correct": "At steady state 10% of the amount equals 20 mg/h, so the amount is $\\frac{20}{0.10} = 200$ mg. That is 2.5 times as much as before."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        0.4
+       ]
+      },
+      "why": "A slower removal lets more drug build up. It does not lower the amount."
+     },
+     {
+      "value": 80,
+      "why": "The steady amount depends on the fraction removed, and that has changed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-13",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the glucose used by the brain, in mmol per minute. Then give the number.",
+   "stimulus": "mass-balance-s4",
+   "why": {
+    "correct": "Mass flow is flow × concentration. In: $0.75 \\times 5.0 = 3.75$. Out: $0.75 \\times 4.5 = 3.375$. The brain keeps $0.75 \\times 0.5 = 0.375$ mmol/min."
+   },
+   "setup": {
+    "answer": "0.75 * (5.0 - 4.5)",
+    "mistakes": [
+     {
+      "expr": "0.75 * 5.0",
+      "why": "That is all the glucose that arrives. Most of it leaves again."
+     },
+     {
+      "expr": "(5.0 - 4.5) / 0.75",
+      "why": "Multiply by the flow: more blood carries more glucose."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.75,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.008
+    }
+   }
+  },
+  {
+   "id": "hph-mass-balance-14",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for the liver show?",
+   "stimulus": "mass-balance-s4",
+   "options": [
+    "The liver uses 0.9 mmol of glucose per minute",
+    "The liver neither uses nor makes glucose",
+    "The liver receives less blood than the brain",
+    "The liver adds glucose to the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "By mass balance, the extra glucose must come from inside the liver: from its stores or newly made.",
+    "options": [
+     "An organ that uses glucose sends out blood with less of it.",
+     "What comes out is higher than what goes in.",
+     "It receives twice as much, 1.50 L/min.",
+     "Right: 1.50 × (5.4 − 4.8) = 0.9 mmol/min more comes out than went in."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-15",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the liver adds 0.9 mmol/min, the brain uses 0.375 and all other organs together use 0.525. What happens to the glucose level of the blood?",
+   "stimulus": "mass-balance-s4",
+   "options": [
+    "It rises, since the liver adds more than the brain uses",
+    "It stays the same, since gain and loss are equal",
+    "It falls, since the person is not eating",
+    "It falls to zero in the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A steady level does not mean that nothing happens. Nearly 1 mmol passes through each minute.",
+    "options": [
+     "The other organs use glucose too.",
+     "Right: 0.375 + 0.525 = 0.9 mmol/min.",
+     "The liver supplies as much as the organs use, as long as its stores last.",
+     "The brain takes only a tenth of what arrives."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-16",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does a steady state differ from an equilibrium?",
+   "options": [
+    "In a steady state nothing moves in or out",
+    "A steady state is found outside living things, not in them",
+    "A steady state needs energy or a constant supply",
+    "An equilibrium changes with time and a steady state does not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A tub with the tap on and the drain open can hold a steady level. Shut both, and you have the equilibrium. At equilibrium with its surroundings, a cell is dead.",
+    "options": [
+     "In a steady state things move in and out at equal rates.",
+     "Living things are full of steady states. A lake with a river can be in one too.",
+     "Right: an equilibrium stays as it is with no input.",
+     "Neither one changes with time. That is why they are easy to confuse."
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-17",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person's blood holds 5.0 L, and the heart pumps 6.0 L/min. What is the turnover time of the blood, the average time for one trip around, in seconds?",
+   "why": {
+    "correct": "$\\frac{5.0}{6.0} = 0.83$ min, which is $0.83 \\times 60 = 50$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          6,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. Divide the amount in the pool by the flow."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        6
+       ]
+      },
+      "why": "That is in minutes. The question asks for seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-mass-balance-18",
+   "unit": "physiology-foundations",
+   "topic": "mass-balance",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A substance is in a steady state. Then its production doubles, and the fraction removed per hour stays the same. Which statements are true at the new steady state? Select all that apply.",
+   "options": [
+    "The amount in the body has doubled",
+    "The rate of removal is the same as before",
+    "Gain and loss are equal again",
+    "The amount goes on rising without a limit"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "After a change the system moves to a new steady state, where the higher loss matches the higher gain.",
+    "options": [
+     "Right: amount = gain / fraction removed.",
+     "Not right: removal has doubled, or the amount would still be rising.",
+     "Right: that is what a steady state means.",
+     "Not right: removal grows with the amount and catches up."
+    ]
+   }
+  }
+ ]
+}
