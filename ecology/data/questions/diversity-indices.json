@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "diversity-indices-s1": {
+   "kind": "quantitative",
+   "title": "Sea snails on two shores",
+   "text": "Students count 100 sea snails on each of two rocky shores. The same four species live on both.",
+   "invented": true,
+   "table": {
+    "caption": "Snails on two shores (invented data for practice)",
+    "cols": [
+     "Species",
+     "Cove",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Winkle",
+      "45",
+      "88"
+     ],
+     [
+      "Dogwhelk",
+      "30",
+      "4"
+     ],
+     [
+      "Topshell",
+      "15",
+      "4"
+     ],
+     [
+      "Limpet",
+      "10",
+      "4"
+     ]
+    ]
+   }
+  },
+  "diversity-indices-s2": {
+   "kind": "quantitative",
+   "title": "Bees on two roofs",
+   "text": "Wild bees are counted on two city roofs planted with flowers. <i>H</i>′ uses the natural log.",
+   "invented": true,
+   "table": {
+    "caption": "Bees on planted roofs (invented data for practice)",
+    "cols": [
+     "Roof",
+     "Species, S",
+     "Shannon index"
+    ],
+    "rows": [
+     [
+      "School",
+      "10",
+      "1.90"
+     ],
+     [
+      "Hospital",
+      "16",
+      "2.10"
+     ]
+    ]
+   }
+  },
+  "diversity-indices-s3": {
+   "kind": "quantitative",
+   "title": "Three reports, three versions",
+   "text": "Three teams report the diversity of fish on their reefs. All mean \"Simpson\", but each uses another version.",
+   "invented": true,
+   "table": {
+    "caption": "Simpson indices as reported (invented data for practice)",
+    "cols": [
+     "Reef",
+     "What the report gives",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Red reef",
+      "1 − D",
+      "0.80"
+     ],
+     [
+      "Blue reef",
+      "1/D",
+      "4.0"
+     ],
+     [
+      "Green reef",
+      "D",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "diversity-indices-s4": {
+   "kind": "quantitative",
+   "title": "Two fish out of ten",
+   "text": "A pond net holds 10 fish: 6 roach, 3 perch and 1 pike. For small samples, many classes use $D = \\sum \\frac{n(n-1)}{N(N-1)}$, since the second fish is picked from those that are left.",
+   "invented": true,
+   "table": {
+    "caption": "A small catch (invented data for practice)",
+    "cols": [
+     "Species",
+     "Fish, n"
+    ],
+    "rows": [
+     [
+      "Roach",
+      "6"
+     ],
+     [
+      "Perch",
+      "3"
+     ],
+     [
+      "Pike",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-diversity-indices-1",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Simpson's 1 − <i>D</i> is 0.7 for a sample. What does that mean?",
+   "options": [
+    "The sample holds 70% of the species that live there",
+    "The most common species makes up 70% of the sample",
+    "Two individuals picked at random differ in 70% of cases",
+    "The species are 70% as evenly shared as they could possibly be in a sample of this size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Picking two and comparing them is the idea behind the Simpson index.",
+    "options": [
+     "That would be a statement about how complete the sample is.",
+     "A share this large would give a low 1 − <i>D</i>.",
+     "Right: <i>D</i> is the chance that they match, so 1 − <i>D</i> is the chance that they do not.",
+     "That describes an evenness, a different number."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-2",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Shannon's <i>H</i>′ for the cove? Use the natural log.",
+   "stimulus": "diversity-indices-s1",
+   "why": {
+    "correct": "$-(0.45\\ln 0.45 + 0.30\\ln 0.30 + 0.15\\ln 0.15 + 0.10\\ln 0.10) = 0.359 + 0.361 + 0.285 + 0.230 = 1.24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "shannon",
+     "args": [
+      [
+       45,
+       30,
+       15,
+       10
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        4
+       ]
+      },
+      "why": "That is ln 4, the value for four equally common species. The shares here are unequal."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "shannon",
+         "args": [
+          [
+           45,
+           30,
+           15,
+           10
+          ]
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          10
+         ]
+        }
+       ]
+      },
+      "why": "You used the log to base 10. The question asks for the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-3",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Simpson's <i>D</i> for the cove, the sum of <i>p</i>²?",
+   "stimulus": "diversity-indices-s1",
+   "why": {
+    "correct": "$0.45^2 + 0.30^2 + 0.15^2 + 0.10^2 = 0.2025 + 0.09 + 0.0225 + 0.01 = 0.325$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpsonD",
+     "args": [
+      [
+       45,
+       30,
+       15,
+       10
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "simpsonIndex",
+       "args": [
+        [
+         45,
+         30,
+         15,
+         10
+        ]
+       ]
+      },
+      "why": "That is 1 − <i>D</i>. The question asks for <i>D</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-4",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the point, <i>D</i> = 0.779. What is the inverse Simpson index, 1/<i>D</i>, for the point?",
+   "stimulus": "diversity-indices-s1",
+   "why": {
+    "correct": "$\\frac{1}{0.779} = 1.28$. The shore has four species, but it is about as diverse as one with 1.3 equally common species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inverseSimpson",
+     "args": [
+      [
+       88,
+       4,
+       4,
+       4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "simpsonIndex",
+       "args": [
+        [
+         88,
+         4,
+         4,
+         4
+        ]
+       ]
+      },
+      "why": "That is 1 − <i>D</i>. Divide 1 by <i>D</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-5",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement compares the two shores correctly?",
+   "stimulus": "diversity-indices-s1",
+   "options": [
+    "They are equally rich, and the cove is more even",
+    "They are equally diverse, since both have four species",
+    "The point is more diverse, since its <i>D</i> is higher",
+    "The cove is richer, since its <i>H</i>′ is higher"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say which part of diversity differs: richness, evenness or both.",
+    "options": [
+     "Right: four species each, but at the point one species has 88% of the snails.",
+     "Diversity indices also count how the snails are shared.",
+     "A high <i>D</i> means that two snails often match. That is low diversity.",
+     "Richness is the same. The higher value comes from evenness."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-6",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the evenness <i>J</i> = <i>H</i>′/ln <i>S</i> on the school roof?",
+   "stimulus": "diversity-indices-s2",
+   "why": {
+    "correct": "$\\ln 10 = 2.303$, so $J = \\frac{1.90}{2.303} = 0.825$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.9,
+      {
+       "fn": "ln",
+       "args": [
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.19,
+      "why": "You divided by 10. Divide by the natural log of 10, the highest value that 10 species can reach."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-7",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many equally common species would give the <i>H</i>′ of the hospital roof?",
+   "stimulus": "diversity-indices-s2",
+   "why": {
+    "correct": "$e^{2.10} = 8.2$ species. That is about half of the 16 species that are there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of species present. They are not equally common, so the effective number is lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-8",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which roof is more even, and which has the higher Shannon index?",
+   "stimulus": "diversity-indices-s2",
+   "options": [
+    "The school roof leads in both",
+    "The hospital roof leads in both",
+    "The hospital roof is more even, and the school roof has the higher Shannon index",
+    "The school roof is more even, and the hospital roof has the higher index"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An index mixes richness and evenness. Report both parts as well.",
+    "options": [
+     "Its Shannon index is lower, 1.90 against 2.10.",
+     "Its evenness is 2.10/2.77 = 0.76, below the 0.83 of the school.",
+     "It is the other way round.",
+     "Right: 0.83 against 0.76 in evenness, but the hospital has six more species."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-9",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>D</i> for the Blue reef?",
+   "stimulus": "diversity-indices-s3",
+   "why": {
+    "correct": "$D = \\frac{1}{4.0} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The report gives 1/<i>D</i>. Turn it over to get <i>D</i>."
+     },
+     {
+      "value": 0.75,
+      "why": "That is 1 − <i>D</i>. The question asks for <i>D</i> itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-10",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Put the reefs in order of diversity.",
+   "stimulus": "diversity-indices-s3",
+   "options": [
+    "Green is highest, then Red, then Blue",
+    "Red and Green are equal, and Blue is lower",
+    "Blue is highest, then Red, then Green",
+    "Blue is highest, and Red and Green are equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First turn all values into the same version.",
+    "options": [
+     "Green and Red have the same <i>D</i>, 0.20.",
+     "Right: <i>D</i> is 0.20 for Red and Green and 0.25 for Blue. A lower <i>D</i> means more diversity.",
+     "You ordered the raw numbers. They are three different measures.",
+     "Blue has the highest <i>D</i>, so it is the least diverse."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-11",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the three teams do before they put their values in one graph?",
+   "stimulus": "diversity-indices-s3",
+   "options": [
+    "Agree on one version and say in the text which it is",
+    "Multiply the values of each team by its number of dives",
+    "Leave out the Blue reef, since its value is above 1",
+    "Take the average of the three versions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always name the formula next to a Simpson value.",
+    "options": [
+     "Right: the same name stands for three measures, and one of them runs backward.",
+     "This does not turn one version into another.",
+     "A value above 1 is fine for 1/<i>D</i>.",
+     "An average of different measures has no meaning."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-12",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>D</i> with this small sample formula?",
+   "stimulus": "diversity-indices-s4",
+   "why": {
+    "correct": "$\\frac{6 \\times 5 + 3 \\times 2 + 1 \\times 0}{10 \\times 9} = \\frac{36}{90} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        30,
+        6,
+        0
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "simpsonD",
+       "args": [
+        [
+         6,
+         3,
+         1
+        ]
+       ]
+      },
+      "why": "That is the sum of <i>p</i>². The small sample formula uses <i>n</i>(<i>n</i> − 1) and <i>N</i>(<i>N</i> − 1)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-13",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sum of <i>p</i>² for the same catch is 0.46. Why is it larger than 0.40?",
+   "stimulus": "diversity-indices-s4",
+   "options": [
+    "It leaves out the pike, since there is just one",
+    "It uses logs, which make small numbers larger",
+    "It lets you pick the same fish twice, which adds matches",
+    "It counts the species in the net, while the other formula counts the fish"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With hundreds of individuals the two formulas give nearly the same value.",
+    "options": [
+     "The pike adds 0.1² = 0.01.",
+     "There are no logs in either formula.",
+     "Right: with 10 fish, the same one comes up again in 1 of 10 picks.",
+     "Both use the numbers of fish."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-14",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which sample does the choice between the two formulas matter most?",
+   "stimulus": "diversity-indices-s4",
+   "options": [
+    "900 fish of 3 species",
+    "12 fish of 3 species",
+    "300 fish of 12 species",
+    "5,000 fish of 2 species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gap depends on the number of individuals, not on the number of species.",
+    "options": [
+     "With 900 fish the values differ by about 0.001.",
+     "Right: the chance of picking the same fish again is 1 in 12.",
+     "The difference is below 0.004.",
+     "Here the two values are practically equal."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-15",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Five species are equally common. Then one of them becomes twice as common, and the others stay as they were. What happens?",
+   "options": [
+    "Richness and <i>H</i>′ both fall",
+    "Richness falls and <i>H</i>′ stays the same",
+    "Richness and <i>H</i>′ both stay the same",
+    "Richness stays the same and <i>H</i>′ falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>H</i>′ is highest, ln <i>S</i>, when all shares are equal.",
+    "options": [
+     "No species is lost, so richness stays at 5.",
+     "It is the other way round.",
+     "The shares are no longer equal.",
+     "Right: five species remain, but they are shared less evenly."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-16",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One very rare species is added to a sample of 1,000 trees. Which of these change by a clear amount? Select all that apply.",
+   "options": [
+    "Species richness, <i>S</i>",
+    "Simpson's 1 − <i>D</i>",
+    "The share of the most common species",
+    "Inverse Simpson, 1/<i>D</i>"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Richness gives a rare species full weight. Simpson gives weight to the common ones. Shannon lies between.",
+    "options": [
+     "Right: it goes up by one whole species, however rare it is.",
+     "Not right: a share of 0.001 adds almost nothing to the sum of squares.",
+     "Not right: it changes by about one part in a thousand.",
+     "Not right: it depends mostly on the common species."
+    ]
+   }
+  },
+  {
+   "id": "eco-diversity-indices-17",
+   "unit": "community-diversity",
+   "topic": "diversity-indices",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two studies of beetles.",
+   "why": {
+    "correct": "Ecologists mostly use the natural log, but not all of them do."
+   },
+   "specific": {
+    "frame": "Study 1 gives <i>H</i>′ = 1.5 with natural logs. Study 2 gives <i>H</i>′ = 1.8 with logs to base 2. To compare them, multiply the value of study 2 by ln 2 = 0.693, which gives ___. So the beetles of ___ are more diverse. This shows that you must state the ___.",
+    "slots": {
+     "a": {
+      "label": "Converted value",
+      "options": [
+       "1.25",
+       "2.60"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You divided by 0.693. Base 2 gives larger numbers, so the natural log value is smaller."
+      }
+     },
+     "b": {
+      "label": "More diverse",
+      "options": [
+       "study 1",
+       "study 2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its value was larger just because of the base of the log."
+      }
+     },
+     "c": {
+      "label": "What to state",
+      "options": [
+       "base of the log",
+       "name of the beetles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That does not change <i>H</i>′."
+      }
+     }
+    },
+    "model": "The converted value is 1.25. So the beetles of study 1 are more diverse. This shows that you must state the base of the log."
+   }
+  }
+ ]
+}

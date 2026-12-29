@@ -1,0 +1,56 @@
+<p>Count 100 sea snails in a sheltered cove and 100 at a windy point (invented counts). Both shores have the same four species. In the cove the shares are 45%, 30%, 15% and 10%. At the point 88 of 100 snails are winkles. A species list would call the shores equal. Anyone who walks there would not.</p>
+<figure id="fig-shores" data-fig="diversity-two-shores"><figcaption>Twenty snails drawn for each shore, in about the right shares.</figcaption></figure>
+
+<h2>Two parts of diversity</h2>
+<p><b>Richness</b> is the number of species. <b>Evenness</b> is how equally the individuals are shared among them. To measure evenness you need the <b>relative abundance</b> of each species, its share of all individuals:</p>
+<p>$$p_i = \frac{n_i}{N}$$</p>
+<p>The shares add up to 1. A diversity index turns the list of shares into one number that goes up with richness and with evenness. Two are in every textbook.</p>
+
+<h2>The Shannon index</h2>
+<p>$$H' = -\sum p_i \ln p_i$$</p>
+<p>Multiply each share by its natural log, add, and drop the minus sign. <i>H</i>′ is 0 when there is one species. It reaches its highest value, ln <i>S</i>, when all <i>S</i> species are equally common. Some classes write <i>H</i> or use another base for the log (2 or 10). The base changes the number, so state it.</p>
+<div class="worked">
+<p><b>Worked problem: Shannon and evenness.</b> A light trap holds 50, 30 and 20 crane flies of three species. Find <i>H</i>′ and the evenness.</p>
+<p><b>1. Shares:</b> 0.50, 0.30, 0.20.</p>
+<p><b>2. Each −<i>p</i> ln <i>p</i>:</b> 0.50 × 0.693 = 0.347; 0.30 × 1.204 = 0.361; 0.20 × 1.609 = 0.322.</p>
+<p><b>3. Add:</b> <i>H</i>′ = 1.03.</p>
+<p><b>4. Highest possible value:</b> ln 3 = 1.10.</p>
+<p><b>5. Evenness</b> (Pielou): <i>J</i> = 1.03/1.10 = 0.94. The three species are shared almost equally.</p>
+</div>
+
+<h2>The Simpson index</h2>
+<p>Pick two individuals at random. How likely is it that they belong to the same species?</p>
+<p>$$D = \sum p_i^2$$</p>
+<p>A <b>high</b> <i>D</i> means that you keep meeting the same species, so diversity is <b>low</b>. That feels backward, so most people report a version that rises with diversity. Edward Simpson published the idea in 1949, and today "Simpson index" can mean any of these:</p>
+<table class="compare">
+<thead><tr><th>Version</th><th>Range</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td><i>D</i> = Σ <i>p</i>²</td><td>1/<i>S</i> to 1</td><td>Chance that two individuals match. High = low diversity.</td></tr>
+<tr><td>1 − <i>D</i></td><td>0 to 1 − 1/<i>S</i></td><td>Chance that they differ. High = high diversity.</td></tr>
+<tr><td>1/<i>D</i></td><td>1 to <i>S</i></td><td>Effective number of species. High = high diversity.</td></tr>
+</tbody>
+</table>
+<p>For small samples many classes use $D = \sum \frac{n(n-1)}{N(N-1)}$. It allows for the fact that the second individual is picked from those that are left. With a few hundred individuals the two formulas agree closely. Use the one your class uses, and name it.</p>
+<div class="worked">
+<p><b>Worked problem: three versions of one index.</b> Use the crane flies again: 50, 30, 20.</p>
+<p><b>1. Squares:</b> 0.25 + 0.09 + 0.04 = 0.38 = <i>D</i>.</p>
+<p><b>2. One minus <i>D</i>:</b> 0.62. Two flies differ in species 62% of the time.</p>
+<p><b>3. One over <i>D</i>:</b> 2.63. The trap is as diverse as one with 2.63 equally common species.</p>
+<p><b>4. Check:</b> 1/<i>D</i> has to lie between 1 and the number of species, 3. It does.</p>
+</div>
+
+<h2>Effective number of species</h2>
+<p>Is a rise of <i>H</i>′ from 2.0 to 2.3 large or small? Hard to say. Turn it into species: ask how many <b>equally common</b> species would give the same index. For Shannon this <b>effective number</b> is e<sup><i>H</i>′</sup>. For Simpson it is 1/<i>D</i>. So 2.0 becomes 7.4 species and 2.3 becomes 10.0 species, a gain of 35%.</p>
+<figure id="fig-eff" data-fig="diversity-effective-number"><figcaption>The four species of the cove are worth 3.08 equal ones.</figcaption></figure>
+<p>Richness, e<sup><i>H</i>′</sup> and 1/<i>D</i> form a family called Hill numbers, after Mark Hill (1973). They differ in how much weight rare species get. Richness counts a rare species as much as a common one. Shannon weighs species by their share. Simpson is ruled by the common ones. For the cove the three are 4, 3.44 and 3.08.</p>
+
+<h2>What an index hides</h2>
+<p>An index does not say <i>which</i> species are there. A lawn of weeds and a rare grassland can have the same <i>H</i>′. It also depends on sampling, as richness does. And a change in the index can come from richness, evenness or both. So report <i>S</i> and the evenness next to it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a high <i>D</i> as high diversity.</b> It is the chance of a match.</li>
+<li><b>Using counts in place of shares.</b> The <i>p</i> values must add up to 1.</li>
+<li><b>Mixing log bases or Simpson versions</b> in one comparison.</li>
+<li><b>Dividing <i>H</i>′ by <i>S</i>.</b> Evenness is <i>H</i>′/ln <i>S</i>.</li>
+</ul>
