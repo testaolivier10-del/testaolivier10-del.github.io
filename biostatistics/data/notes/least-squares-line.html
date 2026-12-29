@@ -1,0 +1,64 @@
+<p>In winter, salt from roads washes into ponds. A student raises wood frog tadpoles in five tanks with different amounts of salt and measures the mean length in each tank after three weeks (invented data).</p>
+<table class="compare">
+<thead><tr><th>Salt, <i>x</i> (g/L)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th>Length, <i>y</i> (mm)</th><td>14</td><td>13</td><td>11</td><td>10</td><td>7</td></tr></tbody>
+</table>
+<p>The correlation is −0.98, so the points lie close to a falling line. But how many millimeters does each gram of salt cost? For that you need the line itself.</p>
+
+<h2>The line and its parts</h2>
+<p>In algebra you wrote $y = mx + b$. In statistics the usual form is</p>
+<p>$$\hat{y} = a + bx$$</p>
+<p>(Other books write $b_0 + b_1x$. The meaning is the same.) The hat on <i>y</i> says that it is a <b>predicted value</b>, the height of the line at <i>x</i>, not an observation.</p>
+<ul>
+<li>The <b>slope</b> <i>b</i> is the change in the predicted <i>y</i> for each increase of one unit in <i>x</i>. Its units are units of <i>y</i> per unit of <i>x</i>.</li>
+<li>The <b>intercept</b> <i>a</i> is the prediction at <i>x</i> = 0.</li>
+<li>The <b>residual</b> of a point is observed minus predicted, $y - \hat{y}$. It is the vertical gap, positive above the line.</li>
+</ul>
+<figure id="fig-reading" data-fig="least-squares-reading"><figcaption>One line, three things to read. The dashed part lies outside the ages that were studied.</figcaption></figure>
+
+<h2>Which line is best?</h2>
+<p>A good line leaves small residuals. You cannot just add them, because positive and negative ones cancel. So square them first, as you did for the variance. The <b>least-squares line</b> is the one line with the smallest sum of squared residuals. Fitting it is called <b>simple linear regression</b>, and the line is also called the regression line.</p>
+<figure id="fig-squares" data-fig="least-squares-squares"><figcaption>A square on every residual. No other line gives a smaller total than 1.1.</figcaption></figure>
+<p>You do not have to try many lines. The best slope and intercept come straight from the data:</p>
+<p>$$b = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2} \qquad a = \bar{y} - b\bar{x}$$</p>
+<div class="worked">
+<p><b>Worked problem: salt and tadpoles.</b> Find the line, and the residual at 3 g/L.</p>
+<p><b>1. Means.</b> $\bar{x} = 2$ g/L and $\bar{y} = 11$ mm.</p>
+<p><b>2. Deviations.</b> For <i>x</i>: −2, −1, 0, 1, 2. For <i>y</i>: 3, 2, 0, −1, −4.</p>
+<p><b>3. Products.</b> $-6 - 2 + 0 - 1 - 8 = -17$.</p>
+<p><b>4. Squares of <i>x</i>.</b> $4 + 1 + 0 + 1 + 4 = 10$.</p>
+<p><b>5. Slope.</b> $b = \frac{-17}{10} = -1.7$ mm per g/L.</p>
+<p><b>6. Intercept.</b> $a = 11 - (-1.7)(2) = 14.4$ mm.</p>
+<p><b>7. Line.</b> Predicted length = 14.4 − 1.7 × salt.</p>
+<p><b>8. Residual at 3 g/L.</b> Predicted: $14.4 - 5.1 = 9.3$. Observed: 10. Residual: $10 - 9.3 = 0.7$ mm.</p>
+<p><b>9. Say it.</b> For each extra gram of salt per liter, the predicted length is 1.7 mm smaller. Here the intercept has a meaning too: 14.4 mm is the prediction without added salt.</p>
+</div>
+
+<h2>The line and <i>r</i></h2>
+<p>If you have only the summary numbers, use</p>
+<p>$$b = r\frac{s_y}{s_x}$$</p>
+<p>The slope and <i>r</i> have the same sign, but they answer different questions. <i>r</i> says how close the points are to the line and has no units. The slope says how steep the line is and changes with the units.</p>
+<p>The formula also shows regression toward the mean. If <i>x</i> is 2 standard deviations above its mean, the predicted <i>y</i> is just <i>r</i> × 2 standard deviations above its own.</p>
+<div class="worked">
+<p><b>Worked problem: tortoises.</b> In 64 tortoises, shell length has a mean of 30 cm and <i>s</i> = 5 cm. Mass has a mean of 5.0 kg and <i>s</i> = 2.0 kg. <i>r</i> = 0.90. Predict the mass of a tortoise of 34 cm.</p>
+<p><b>1. Slope.</b> $b = 0.90 \times \frac{2.0}{5} = 0.36$ kg per cm.</p>
+<p><b>2. Intercept.</b> $a = 5.0 - 0.36 \times 30 = -5.8$ kg.</p>
+<p><b>3. Predict.</b> $-5.8 + 0.36 \times 34 = 6.4$ kg.</p>
+<p><b>4. Check.</b> 34 cm is above the mean length, and 6.4 kg is above the mean mass. The negative intercept is no problem. No tortoise has a length of 0.</p>
+</div>
+
+<h2>Three facts worth knowing</h2>
+<ol>
+<li>The line passes through the point $(\bar{x}, \bar{y})$. That gives you a quick check.</li>
+<li>The residuals of the least-squares line add up to 0.</li>
+<li>Direction matters. The line that predicts <i>y</i> from <i>x</i> is not the line that predicts <i>x</i> from <i>y</i>. The first makes vertical gaps small, the second horizontal ones. Put the variable you want to predict on the vertical axis.</li>
+</ol>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying "will be" for one animal.</b> The line gives the average pattern. Say "the predicted length is".</li>
+<li><b>Leaving out the units</b> of the slope.</li>
+<li><b>Explaining an intercept</b> that lies far from the data.</li>
+<li><b>Residual with the wrong sign.</b> Observed first, then minus predicted.</li>
+<li><b>Reading a slope as an effect.</b> In an experiment such as the tanks it can be one. In an observational study it describes a difference between units.</li>
+</ul>
