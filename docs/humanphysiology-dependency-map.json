@@ -11439,6 +11439,100 @@
    ]
   },
   {
+   "id": "parietal-cell",
+   "term": "parietal cell",
+   "aliases": [
+    "oxyntic cell"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "hydrogen-atpase"
+   ]
+  },
+  {
+   "id": "gastric-proton-pump",
+   "term": "gastric H<sup>+</sup>/K<sup>+</sup> pump",
+   "aliases": [
+    "H+/K+-ATPase",
+    "proton pump of the stomach"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "parietal-cell",
+    "primary-active-transport"
+   ]
+  },
+  {
+   "id": "alkaline-tide",
+   "term": "alkaline tide",
+   "aliases": [],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "gastric-proton-pump",
+    "bicarbonate-reclamation"
+   ]
+  },
+  {
+   "id": "chief-cell",
+   "term": "chief cell",
+   "aliases": [
+    "pepsinogen",
+    "pepsin"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "parietal-cell"
+   ]
+  },
+  {
+   "id": "ecl-cell",
+   "term": "enterochromaffin-like cell",
+   "aliases": [
+    "ECL cell",
+    "ECL cells"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "gastrin",
+    "histamine"
+   ]
+  },
+  {
+   "id": "somatostatin",
+   "term": "somatostatin",
+   "aliases": [
+    "D cell",
+    "D cells"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "gastrin"
+   ]
+  },
+  {
+   "id": "gastric-mucosal-barrier",
+   "term": "gastric mucosal barrier",
+   "aliases": [
+    "mucous barrier"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "parietal-cell",
+    "prostacyclin"
+   ]
+  },
+  {
+   "id": "intrinsic-factor",
+   "term": "intrinsic factor",
+   "aliases": [
+    "vitamin B12"
+   ],
+   "taughtIn": "stomach-acid",
+   "dependsOn": [
+    "parietal-cell"
+   ]
+  },
+  {
    "id": "pancreatic-islet",
    "term": "pancreatic islet",
    "aliases": [
@@ -12796,6 +12890,90 @@
    ]
   },
   {
+   "id": "parturition",
+   "term": "parturition",
+   "aliases": [],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "single-unit-smooth-muscle"
+   ]
+  },
+  {
+   "id": "cervical-ripening",
+   "term": "cervical ripening",
+   "aliases": [],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "parturition"
+   ]
+  },
+  {
+   "id": "ferguson-reflex",
+   "term": "Ferguson reflex",
+   "aliases": [
+    "fetal ejection reflex"
+   ],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "vasopressin-oxytocin",
+    "positive-feedback"
+   ]
+  },
+  {
+   "id": "lactation",
+   "term": "lactation",
+   "aliases": [],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "parturition"
+   ]
+  },
+  {
+   "id": "mammary-alveolus",
+   "term": "mammary alveolus",
+   "aliases": [
+    "mammary alveoli",
+    "myoepithelial cell",
+    "myoepithelial cells"
+   ],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "lactation"
+   ]
+  },
+  {
+   "id": "colostrum",
+   "term": "colostrum",
+   "aliases": [],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "lactation"
+   ]
+  },
+  {
+   "id": "milk-ejection-reflex",
+   "term": "milk ejection reflex",
+   "aliases": [
+    "let-down reflex",
+    "milk let-down"
+   ],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "mammary-alveolus",
+    "vasopressin-oxytocin"
+   ]
+  },
+  {
+   "id": "lactational-amenorrhea",
+   "term": "lactational amenorrhea",
+   "aliases": [],
+   "taughtIn": "birth-lactation",
+   "dependsOn": [
+    "amenorrhea",
+    "lactation"
+   ]
+  },
+  {
    "id": "central-command",
    "term": "central command",
    "aliases": [],
@@ -13318,6 +13496,83 @@
    "dependsOn": [
     "pulmonary-edema"
    ]
+  },
+  {
+   "id": "organ-reserve",
+   "term": "organ reserve",
+   "aliases": [
+    "physiological reserve",
+    "homeostatic reserve"
+   ],
+   "taughtIn": "aging-physiology",
+   "dependsOn": [
+    "homeostasis"
+   ]
+  },
+  {
+   "id": "arterial-stiffening",
+   "term": "arterial stiffening",
+   "aliases": [
+    "stiffening of the arteries",
+    "pulse wave velocity"
+   ],
+   "taughtIn": "aging-physiology",
+   "dependsOn": [
+    "vascular-compliance",
+    "windkessel-effect"
+   ]
+  },
+  {
+   "id": "isolated-systolic-hypertension",
+   "term": "isolated systolic hypertension",
+   "aliases": [],
+   "taughtIn": "aging-physiology",
+   "dependsOn": [
+    "arterial-stiffening",
+    "pulse-pressure"
+   ]
+  },
+  {
+   "id": "sarcopenia",
+   "term": "sarcopenia",
+   "aliases": [],
+   "taughtIn": "aging-physiology",
+   "dependsOn": [
+    "muscle-hypertrophy"
+   ]
+  },
+  {
+   "id": "frailty",
+   "term": "frailty",
+   "aliases": [],
+   "taughtIn": "aging-physiology",
+   "dependsOn": [
+    "organ-reserve",
+    "sarcopenia"
+   ]
+  },
+  {
+   "id": "cellular-senescence",
+   "term": "cellular senescence",
+   "aliases": [
+    "senescent cell",
+    "senescent cells",
+    "telomere",
+    "telomeres"
+   ],
+   "taughtIn": "aging-physiology",
+   "dependsOn": [
+    "mitosis"
+   ]
+  },
+  {
+   "id": "longitudinal-study",
+   "term": "longitudinal study",
+   "aliases": [
+    "cross-sectional study"
+   ],
+   "taughtIn": "aging-physiology",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

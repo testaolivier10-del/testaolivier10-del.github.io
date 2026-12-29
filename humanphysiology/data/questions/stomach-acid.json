@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "stomach-acid-s1": {
+   "kind": "quantitative",
+   "title": "Acid in the stomach, base in the blood",
+   "text": "An invented volunteer swallows a tube. Values are at rest and 40 minutes after a meal of meat.",
+   "invented": true,
+   "table": {
+    "caption": "Stomach and its venous blood (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "At rest",
+     "After the meal"
+    ],
+    "rows": [
+     [
+      "pH of gastric juice",
+      "2.6",
+      "1.3"
+     ],
+     [
+      "Acid secreted (mmol/h)",
+      "3",
+      "24"
+     ],
+     [
+      "Venous HCO<sub>3</sub><sup>−</sup> from the stomach (mmol/L)",
+      "25",
+      "31"
+     ],
+     [
+      "Gastrin (ng/L)",
+      "18",
+      "88"
+     ]
+    ]
+   }
+  },
+  "stomach-acid-s2": {
+   "kind": "quantitative",
+   "title": "Four drugs on one stomach",
+   "text": "Acid secretion was measured after a test meal in an invented volunteer taking one drug at a time. Values are a percentage of the meal response with no drug.",
+   "invented": true,
+   "table": {
+    "caption": "Four ways to lower acid (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Acid after the meal (%)",
+     "Gastrin in blood (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "100",
+      "100"
+     ],
+     [
+      "W: blocks the histamine receptor",
+      "35",
+      "150"
+     ],
+     [
+      "X: blocks the H<sup>+</sup>/K<sup>+</sup> pump",
+      "5",
+      "320"
+     ],
+     [
+      "Y: blocks muscarinic receptors",
+      "60",
+      "70"
+     ],
+     [
+      "Z: an extra dose of somatostatin",
+      "20",
+      "30"
+     ]
+    ]
+   }
+  },
+  "stomach-acid-s3": {
+   "kind": "quantitative",
+   "title": "Four people with stomach trouble",
+   "text": "All cases are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Four stomachs (invented data for practice)",
+    "cols": [
+     "Person",
+     "Acid output",
+     "Gastrin",
+     "Other finding"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "Very high",
+      "Very high",
+      "A small tumor outside the stomach"
+     ],
+     [
+      "Ben",
+      "Very low",
+      "Very high",
+      "Antibodies against parietal cells"
+     ],
+     [
+      "Cas",
+      "Normal",
+      "Normal",
+      "Takes a painkiller that blocks prostaglandins"
+     ],
+     [
+      "Dia",
+      "High",
+      "High",
+      "Bacteria in the lining of the lower stomach"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-stomach-acid-1",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the pump of the parietal cell carry, and in which direction?",
+   "options": [
+    "H<sup>+</sup> out of the cell and Na<sup>+</sup> in",
+    "H<sup>+</sup> into the stomach and K<sup>+</sup> into the cell",
+    "Cl<sup>−</sup> into the stomach and HCO<sub>3</sub><sup>−</sup> into the cell",
+    "H<sup>+</sup> into the blood and K<sup>+</sup> into the stomach"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a primary active transporter, cousin to the sodium-potassium pump.",
+    "options": [
+     "The partner is potassium, not sodium.",
+     "Right, and it costs ATP each time.",
+     "Chloride does follow, but through a channel and not this pump.",
+     "That would make the blood acid and the stomach alkaline."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-2",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the H<sup>+</sup> concentration of the juice rise with the meal?",
+   "stimulus": "stomach-acid-s1",
+   "why": {
+    "correct": "10<sup>2.6 − 1.3</sup> = 10<sup>1.3</sup> = 20 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      2.6,
+      1.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "A pH difference is a power of 10, not a ratio of the pH numbers."
+     },
+     {
+      "from": {
+       "fn": "ratio",
+       "args": [
+        1.3,
+        2.6
+       ]
+      },
+      "why": "Lower pH means more H+, so the rise is 10 to the power of 1.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-3",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much H<sup>+</sup> is in 1.0 L of the juice after the meal, in mmol?",
+   "stimulus": "stomach-acid-s1",
+   "why": {
+    "correct": "10<sup>−1.3</sup> M is 0.050 M, which is 50 mmol in a liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "hFromPh",
+       "args": [
+        1.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1.3,
+      "why": "That is the pH. Turn it into a concentration first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "hFromPh",
+         "args": [
+          2.6
+         ]
+        }
+       ]
+      },
+      "why": "That is the resting juice at pH 2.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-4",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the bicarbonate of the blood leaving the stomach rise?",
+   "stimulus": "stomach-acid-s1",
+   "options": [
+    "Bicarbonate is taken back from the juice",
+    "The stomach makes bicarbonate from the protein in the meal",
+    "Each H<sup>+</sup> pumped out leaves a HCO<sub>3</sub><sup>−</sup> behind",
+    "The pancreas has already added bicarbonate to the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the alkaline tide. After a big meal the urine can turn alkaline for an hour or two.",
+    "options": [
+     "The juice is acid. There is no bicarbonate in it to take back.",
+     "Breaking down protein makes acid, not base.",
+     "Right: the two are made together in the cell, and the base goes to the blood.",
+     "The sample is venous blood from the stomach itself."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-5",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person vomits stomach content for two days. Predict the acid-base state.",
+   "stimulus": "stomach-acid-s1",
+   "options": [
+    "Metabolic alkalosis, since acid is lost and bicarbonate stays",
+    "Metabolic acidosis, since the stomach keeps making acid",
+    "Respiratory alkalosis, since vomiting speeds up breathing",
+    "No change, since the acid came from the blood in the first place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing volume and chloride then keeps the kidney from letting the extra bicarbonate go.",
+    "options": [
+     "Right: each H<sup>+</sup> lost in the vomit leaves its HCO<sub>3</sub><sup>−</sup> in the blood.",
+     "Making acid in the stomach adds base to the blood.",
+     "The first change is in bicarbonate, not in CO<sub>2</sub>.",
+     "The HCO<sub>3</sub><sup>−</sup> it left behind stays when the H<sup>+</sup> leaves the body."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-6",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does blocking one receptor, as W does, cut acid by nearly two thirds?",
+   "stimulus": "stomach-acid-s2",
+   "options": [
+    "Histamine is the sole signal the cell answers",
+    "Gastrin and nerves act partly through histamine",
+    "Histamine blocks the pump directly",
+    "Blocking the receptor also lowers gastrin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three signals meet at one cell, and they multiply rather than simply add.",
+    "options": [
+     "Acid falls to 35%, so something else still works.",
+     "Right: both make ECL cells release it, so blocking it removes part of their effect as well.",
+     "Histamine turns the cell on. It does not act on the pump itself.",
+     "Gastrin rose to 150%."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-7",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does gastrin rise most with drug X?",
+   "stimulus": "stomach-acid-s2",
+   "options": [
+    "The drug releases gastrin from the stomach wall",
+    "More food stays in the stomach and stretches it",
+    "The drug blocks the breakdown of gastrin in the liver",
+    "Almost no acid is made, so the brake is gone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same shape again: block the product, and the signal climbs.",
+    "options": [
+     "It acts on the parietal cell pump.",
+     "Emptying is not the main reason here.",
+     "Nothing suggests that.",
+     "Right: acid releases somatostatin, which holds gastrin back."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-8",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which drug would you expect to lower acid for the longest time after a single dose, and why?",
+   "stimulus": "stomach-acid-s2",
+   "options": [
+    "W, because histamine is the strongest everyday signal",
+    "Y, because nerve signals come first in a meal",
+    "X, because new pump molecules have to be made",
+    "Z, because somatostatin acts on three cells at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A drug that destroys its target lasts longer than the drug itself.",
+    "options": [
+     "Its effect ends as the drug leaves the blood.",
+     "Blocking them changes only part of the response.",
+     "Right: it binds the pump for good, so the effect lasts until the cell builds new pumps, which takes a day or more.",
+     "It is a peptide and is broken down within minutes."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-9",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which person is the high gastrin the cause rather than an answer?",
+   "stimulus": "stomach-acid-s3",
+   "options": [
+    "Ana",
+    "Ben",
+    "Cas",
+    "Dia"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Signal high and product high: the signal leads. Signal high and product low: the target has failed.",
+    "options": [
+     "Right: a tumor that makes gastrin on its own drives the acid.",
+     "Here gastrin is high because almost no acid holds it back.",
+     "Gastrin is normal.",
+     "Gastrin is high, but it is driven by the infection, not by a gastrin-making tumor."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-10",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Ben risk anemia after some years?",
+   "stimulus": "stomach-acid-s3",
+   "options": [
+    "Without acid, iron is harder to take up",
+    "Antibodies destroy red blood cells in the stomach",
+    "Low acid means that the stomach bleeds slowly",
+    "Parietal cells also make intrinsic factor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One cell, two products. Lose the cell and you lose both.",
+    "options": [
+     "True in part, but the lasting problem here is another one.",
+     "Red cells are not made or broken down there.",
+     "Nothing suggests bleeding.",
+     "Right: vitamin B12 needs it to be taken up in the ileum, and the stores last a few years."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-11",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the painkiller of Cas put the stomach at risk, although acid is normal?",
+   "stimulus": "stomach-acid-s3",
+   "options": [
+    "It makes the mucus thicker, so acid is trapped under it",
+    "It weakens the defense of the lining",
+    "It makes the pump work in reverse",
+    "It stops new lining cells from being made in the colon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Normal acid against a weakened wall is enough for an ulcer.",
+    "options": [
+     "Thicker mucus would protect the lining better.",
+     "Right: prostaglandins keep mucus, bicarbonate and blood flow going, and the drug blocks them.",
+     "No drug does that.",
+     "The lining of the stomach is the one at risk here."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-12",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cytosol of a parietal cell is at pH 7.2 and the juice it makes is at pH 1.2. How many times more H<sup>+</sup> is in the juice?",
+   "why": {
+    "correct": "10<sup>7.2 − 1.2</sup> = 10<sup>6</sup>, a million times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      7.2,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 10000,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference in pH units. Turn it into a factor."
+     },
+     {
+      "value": 72,
+      "why": "That divides one pH by the other. Count the units between them and raise 10 to that power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-13",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Moving 1 mol of H<sup>+</sup> against that gradient, with no help from voltage, costs about 5.9 kJ for each factor of 10. How much ATP does the stomach need for 50 mmol of acid, if hydrolyzing 1 mol of ATP gives about 50 kJ under cell conditions? Give mol of ATP.",
+   "why": {
+    "correct": "The gradient is 6 powers of 10, so 6 × 5.9 = 35.4 kJ/mol. For 0.050 mol that is 1.77 kJ, and 1.77/50 = 0.035 mol of ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.05,
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          5.9
+         ]
+        }
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.05,
+          5.9
+         ]
+        },
+        50
+       ]
+      },
+      "why": "The gradient is 6 powers of 10, so multiply 5.9 by 6 first."
+     },
+     {
+      "value": 1.77,
+      "why": "That is the energy in kJ. Divide by the 50 kJ that a mol of ATP gives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-14",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three signals act on the parietal cell. Which statements are right? Select all that apply.",
+   "options": [
+    "Gastrin reaches it through the blood",
+    "Acetylcholine reaches it through the blood",
+    "Histamine comes from ECL cells next door",
+    "Somatostatin makes the cell answer more strongly"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Blood, nerve, neighbor: the three routes from the chapter on signals.",
+    "options": [
+     "Right: it is a hormone from cells further down the stomach.",
+     "Not right: the vagus nerve releases it right at the cell.",
+     "Right: that is a paracrine signal.",
+     "Not right: it holds the answer back."
+    ]
+   }
+  },
+  {
+   "id": "hph-stomach-acid-15",
+   "unit": "digestive-physiology",
+   "topic": "stomach-acid",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What protects the lining of the stomach from its own acid? Select all that apply.",
+   "options": [
+    "A layer of mucus with bicarbonate trapped in it",
+    "Tight junctions between the lining cells",
+    "Pepsin, which digests acid",
+    "A thick layer of fat on the lining"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Add fast repair and good blood flow, which carries acid away.",
+    "options": [
+     "Right: at the cell surface the pH is near 7 even when the juice is at 2.",
+     "Right: they keep acid from leaking between the cells.",
+     "Not right: pepsin digests protein, and acid is not a protein.",
+     "Not right: there is no such layer."
+    ]
+   }
+  }
+ ]
+}
