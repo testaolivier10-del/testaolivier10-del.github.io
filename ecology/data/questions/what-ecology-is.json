@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "what-ecology-is-s1": {
+   "kind": "quantitative",
+   "title": "Life around a mountain hut",
+   "text": "A student spends a week at a mountain hut and keeps a notebook. Each line below is one entry.",
+   "invented": true,
+   "table": {
+    "caption": "Notebook entries (invented data for practice)",
+    "cols": [
+     "Entry",
+     "What the student wrote"
+    ],
+    "rows": [
+     [
+      "1",
+      "One marmot spent 42 minutes of each hour feeding."
+     ],
+     [
+      "2",
+      "There are 63 marmots in this meadow, 9 more than last year."
+     ],
+     [
+      "3",
+      "Of 31 plant species in the meadow, 5 make up most of the cover."
+     ],
+     [
+      "4",
+      "The meadow and its soil took up 6 mm of water a day and lost 4 mm a day to the air."
+     ],
+     [
+      "5",
+      "Snow lay until 20 May."
+     ]
+    ]
+   }
+  },
+  "what-ecology-is-s2": {
+   "kind": "quantitative",
+   "title": "Caterpillars in an oak wood",
+   "text": "In June one winter moth caterpillar eats 0.60 g of oak leaf (dry weight) before it drops to the ground. An average of 70 caterpillars feed above each square meter of ground. The oaks grow 350 g of leaf per square meter in the year.",
+   "invented": true,
+   "table": {
+    "caption": "An oak wood in June (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Leaf eaten by one caterpillar",
+      "0.60 g"
+     ],
+     [
+      "Caterpillars per square meter of ground",
+      "70"
+     ],
+     [
+      "Leaf grown per square meter of ground",
+      "350 g"
+     ],
+     [
+      "Area of the wood",
+      "4,000 m²"
+     ]
+    ]
+   }
+  },
+  "what-ecology-is-s3": {
+   "kind": "quantitative",
+   "title": "Where an island lizard lives",
+   "text": "A lizard species is found on some small islands and not on others. The table shows five islands.",
+   "invented": true,
+   "table": {
+    "caption": "Lizards on five islands (invented data for practice)",
+    "cols": [
+     "Island",
+     "Lowest winter temperature (°C)",
+     "Rats present?",
+     "Lizards per hectare"
+    ],
+    "rows": [
+     [
+      "Alder",
+      "6",
+      "No",
+      "310"
+     ],
+     [
+      "Birch",
+      "7",
+      "No",
+      "290"
+     ],
+     [
+      "Cedar",
+      "6",
+      "Yes",
+      "12"
+     ],
+     [
+      "Dogwood",
+      "−5",
+      "No",
+      "0"
+     ],
+     [
+      "Elm",
+      "7",
+      "Yes",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-what-ecology-is-1",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question is an ecological question?",
+   "options": [
+    "How does a kidney cell pump salt across its membrane?",
+    "Why does this moss grow on one side of the valley?",
+    "Which amino acids does this gene code for?",
+    "Should the town turn its marsh into a park?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ecology asks where organisms live, how many there are, and which interactions explain it.",
+    "options": [
+     "This is about the inside of one cell. Nothing in it concerns the surroundings of an organism.",
+     "Right: it asks where an organism lives and what in its surroundings explains that.",
+     "This is a question of molecular biology.",
+     "This asks what people ought to do. Ecology can inform the choice, but the choice also rests on values."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-2",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which entry is about a population?",
+   "stimulus": "what-ecology-is-s1",
+   "options": [
+    "Entry 2",
+    "Entry 1",
+    "Entry 3",
+    "Entry 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A population is one species in one place.",
+    "options": [
+     "Right: it counts the members of one species in one place.",
+     "That follows a single animal, so it is about an individual.",
+     "That compares many species, so it is about a community.",
+     "That follows water through living and nonliving parts, so it is about an ecosystem."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-3",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which entry describes the community?",
+   "stimulus": "what-ecology-is-s1",
+   "options": [
+    "Entry 1",
+    "Entry 2",
+    "Entry 3",
+    "Entry 5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A community is made of several species. It leaves out the soil, the water and the air.",
+    "options": [
+     "That is one animal and its behavior.",
+     "That is one species, a population.",
+     "Right: it is about all the plant species living together.",
+     "Snow is a physical condition. It is not a set of species."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-4",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Entry 4 is about the ecosystem and not only the community. What makes the difference?",
+   "stimulus": "what-ecology-is-s1",
+   "options": [
+    "It covers more species than the other entries do",
+    "It was measured over more than a single day",
+    "It is written with numbers and units",
+    "It follows matter between life, soil and air"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask whether the physical surroundings are part of the system being studied.",
+    "options": [
+     "It names no species. Size of the species list is a community matter.",
+     "Any level can be studied over a short or a long time.",
+     "Entries at every level here use numbers.",
+     "Right: an ecosystem includes the physical surroundings and the flows that link them to life."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-5",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the marmot population grow since last year?",
+   "stimulus": "what-ecology-is-s1",
+   "why": {
+    "correct": "Last year there were $63 - 9 = 54$ marmots. The rise is $\\frac{9}{54} = 0.167$, or 16.7%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      54
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        63
+       ]
+      },
+      "why": "You divided by this year's number. Growth is measured from the starting number, 54."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-6",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much leaf does the whole caterpillar population eat above one square meter of ground, in grams?",
+   "stimulus": "what-ecology-is-s2",
+   "why": {
+    "correct": "Each of the 70 caterpillars eats 0.60 g: $0.60 \\times 70 = 42$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        0.6
+       ]
+      },
+      "why": "You divided. Each caterpillar adds its own 0.60 g, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-7",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of the leaf growth that the caterpillars eat. Then give the percent.",
+   "stimulus": "what-ecology-is-s2",
+   "why": {
+    "correct": "$\\frac{0.60 \\times 70}{350} \\times 100 = 12\\%$."
+   },
+   "setup": {
+    "answer": "0.60 * 70 / 350 * 100",
+    "mistakes": [
+     {
+      "expr": "70 / 350 * 100",
+      "why": "You compared the number of caterpillars with grams of leaf. First turn caterpillars into grams eaten."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.6,
+         70
+        ]
+       },
+       350
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-8",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilograms of leaf do caterpillars eat in the whole wood?",
+   "stimulus": "what-ecology-is-s2",
+   "why": {
+    "correct": "$42$ g on each of $4{,}000$ m² is $168{,}000$ g, which is 168 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        70,
+        4000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        70,
+        4000
+       ]
+      },
+      "why": "That is in grams. Divide by 1,000 for kilograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-9",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A late frost kills half the caterpillars. Assume that each survivor eats as before. Which prediction follows from these numbers alone?",
+   "stimulus": "what-ecology-is-s2",
+   "options": [
+    "The share of the leaf that is eaten falls to 6%",
+    "The oaks grow twice as much leaf next year",
+    "The birds of the wood lose half their food",
+    "The share of the leaf that is eaten stays at 12%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Numbers from one level carry you to the next only as far as the links you have measured.",
+    "options": [
+     "Right: half as many caterpillars eat half as much, 21 g of 350 g.",
+     "Nothing in the table links this year's loss to next year's growth.",
+     "The table does not say what birds eat. They may have other prey.",
+     "The share depends on the number of caterpillars, and that number was halved."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-10",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pair of islands best shows a possible effect of rats?",
+   "stimulus": "what-ecology-is-s3",
+   "options": [
+    "Alder and Dogwood",
+    "Cedar and Dogwood",
+    "Birch and Elm",
+    "Cedar and Elm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare places that are alike except for the factor you are asking about.",
+    "options": [
+     "Neither has rats. They differ in winter cold.",
+     "They differ in both rats and cold, so the two causes cannot be told apart.",
+     "Right: winters are the same, 7 °C, and only Elm has rats.",
+     "Both have rats, so there is nothing to compare."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-11",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many lizards per hectare does Birch have as Elm? Round to the nearest whole number.",
+   "stimulus": "what-ecology-is-s3",
+   "why": {
+    "correct": "$\\frac{290}{9} = 32$. The island without rats has about 32 times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      290,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        290,
+        9
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-12",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the lizard.",
+   "stimulus": "what-ecology-is-s3",
+   "why": {
+    "correct": "Both kinds of factor matter for this species, on different islands."
+   },
+   "specific": {
+    "frame": "Winter cold is ___ factor. Rats are ___ factor. On Dogwood, the likely reason that lizards are missing is ___.",
+    "slots": {
+     "a": {
+      "label": "Winter cold is",
+      "options": [
+       "an abiotic",
+       "a biotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Temperature is a physical condition. It is not alive."
+      }
+     },
+     "b": {
+      "label": "Rats are",
+      "options": [
+       "a biotic",
+       "an abiotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rats are living things in the lizard's environment."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "cold winters",
+       "rats"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are no rats on Dogwood."
+      }
+     }
+    },
+    "model": "Winter cold is an abiotic factor. Rats are a biotic factor. On Dogwood the likely reason is cold winters, because it has no rats and is the only island with frost."
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-13",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which are abiotic factors for a trout in a stream? Select all that apply.",
+   "options": [
+    "The oxygen dissolved in the water",
+    "The insects that drift past",
+    "A parasite on its gills",
+    "The speed of the current"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Abiotic means not living: physical and chemical conditions.",
+    "options": [
+     "Right: a chemical condition of the water.",
+     "These are living things, so they are biotic.",
+     "A parasite is alive, so it is biotic.",
+     "Right: a physical condition."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-14",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is an emergent property of a community?",
+   "options": [
+    "The body mass of its largest animal",
+    "The number of species in it",
+    "The age at which its oaks first flower",
+    "The daily rainfall that it receives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test it by asking whether the separate parts have the feature. If they do not, it emerges at the higher level.",
+    "options": [
+     "One animal has a body mass by itself.",
+     "Right: no single population has a number of species. The feature appears only when species are put together.",
+     "That belongs to individuals of one species.",
+     "Rain is an abiotic condition. It is not made by putting the species together."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-15",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Beavers dam a stream, and a pond forms. What does this show about organisms and their environment?",
+   "options": [
+    "The environment acts on organisms, and the effect runs one way",
+    "Living things can change biotic factors but leave abiotic ones alone",
+    "Organisms respond to their environment and also change it",
+    "A pond stops being part of nature once an animal has built it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interactions go both ways. Trees shade the ground below them, and earthworms mix the soil they live in.",
+    "options": [
+     "Here the animals changed the place, so the effect also runs the other way.",
+     "Water depth and speed are abiotic, and the beavers changed both.",
+     "Right: the stream shaped where beavers could live, and the beavers reshaped the stream.",
+     "A beaver pond is as natural as the stream that fed it."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-16",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A council asks an ecologist whether a wetland should be drained. Which part of the answer can ecology give?",
+   "options": [
+    "Whether jobs matter more than birds",
+    "Which side of the debate is morally right",
+    "How the council members ought to vote",
+    "What will likely happen to its frogs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ecology is a science. People use it when they make decisions, together with economics, law and ethics.",
+    "options": [
+     "That weighs one value against another. Science cannot settle it.",
+     "Ecology describes and explains nature. It does not rank moral views.",
+     "A vote also depends on costs, laws and values.",
+     "Right: this is a claim about nature that can be tested with evidence."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-17",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A team wants to know why salmon numbers fell in one river. The fish hatch in the river and grow up in the ocean. Which plan fits the problem best?",
+   "options": [
+    "Measure conditions in the river and in the ocean over several years",
+    "Study one pool of the river closely for a week in summer, from dawn to dusk",
+    "Keep young salmon in a tank and record what they eat",
+    "Count the salmon again next year in the same place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The scale of a study, in space and time, must match the scale of the process.",
+    "options": [
+     "Right: the cause may lie in either place, and salmon take years to complete a life cycle.",
+     "A week in one pool misses most of the life of the fish.",
+     "This tells you about feeding. It cannot show where fish are being lost.",
+     "Another count shows whether the fall goes on. It does not show why."
+    ]
+   }
+  },
+  {
+   "id": "eco-what-ecology-is-18",
+   "unit": "ecology-science",
+   "topic": "what-ecology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two answers to \"Why do these birds fly south in autumn?\" are: \"Shorter days change their hormones\" and \"Birds that left before winter raised more young.\" How are they related?",
+   "options": [
+    "They conflict, so one of the two has to be wrong",
+    "The first says how it works, and the second says why it evolved",
+    "The first is about ecology, and the second is about something else",
+    "The second is a guess, and the first is a fact"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Why\" has two meanings in biology: the mechanism now, and the history of selection behind it.",
+    "options": [
+     "They answer different questions, so both can be right.",
+     "Right: one is the mechanism inside the bird, and the other is the evolutionary reason.",
+     "Ecologists ask both kinds of question.",
+     "Both are claims that can be tested."
+    ]
+   }
+  }
+ ]
+}
