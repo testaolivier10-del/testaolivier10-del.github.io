@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "baroreceptor-reflex-s1": {
+   "kind": "quantitative",
+   "title": "Firing in the carotid nerve",
+   "text": "One nerve fiber from the carotid sinus of an anesthetized animal was recorded while the pressure in the sinus was held at different values. A second fiber came from an animal whose pressure had been high for three months.",
+   "invented": true,
+   "table": {
+    "caption": "Firing of two nerve fibers (invented data for practice)",
+    "cols": [
+     "Pressure in the sinus (mmHg)",
+     "Usual animal (spikes per s)",
+     "Animal with long-lasting high pressure (spikes per s)"
+    ],
+    "rows": [
+     [
+      "60",
+      "2",
+      "0"
+     ],
+     [
+      "80",
+      "14",
+      "2"
+     ],
+     [
+      "100",
+      "38",
+      "10"
+     ],
+     [
+      "120",
+      "62",
+      "30"
+     ],
+     [
+      "140",
+      "74",
+      "54"
+     ],
+     [
+      "160",
+      "78",
+      "70"
+     ]
+    ]
+   }
+  },
+  "baroreceptor-reflex-s2": {
+   "kind": "quantitative",
+   "title": "Standing up",
+   "text": "A healthy volunteer lies on a table for ten minutes and then stands. Values are given lying, about 10 seconds after standing, and after a minute. Right atrial pressure is close to zero throughout.",
+   "invented": true,
+   "table": {
+    "caption": "Three moments (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Lying",
+     "10 seconds",
+     "1 minute"
+    ],
+    "rows": [
+     [
+      "Heart rate (beats/min)",
+      "62",
+      "86",
+      "76"
+     ],
+     [
+      "Stroke volume (mL)",
+      "84",
+      "50",
+      "58"
+     ],
+     [
+      "Mean arterial pressure (mmHg)",
+      "88",
+      "72",
+      "90"
+     ]
+    ]
+   }
+  },
+  "baroreceptor-reflex-s3": {
+   "kind": "quantitative",
+   "title": "How strong is the reflex?",
+   "text": "In an experiment, 10% of the blood is drawn from two groups of invented animals. In one group the nerves from the pressure sensors have been cut.",
+   "invented": true,
+   "table": {
+    "caption": "Loss of 10% of the blood (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean pressure before (mmHg)",
+     "Mean pressure after (mmHg)"
+    ],
+    "rows": [
+     [
+      "Nerves cut",
+      "100",
+      "65"
+     ],
+     [
+      "Nerves intact",
+      "100",
+      "93"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-baroreceptor-reflex-1",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the pressure sensors in the carotid sinus actually respond to?",
+   "options": [
+    "The level of oxygen in the blood that passes them",
+    "The speed of the blood that streams along the wall",
+    "The number of heartbeats that reach them in a minute",
+    "The stretch of the wall that they are embedded in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "They are stretch sensors. Pressure counts only because it stretches the wall. That is why a stiff artery makes them less sensitive.",
+    "options": [
+     "Other sensors nearby, in the carotid bodies, do that.",
+     "Fast flow acts on the lining of the vessel, not on these nerve endings.",
+     "They fire with each pulse, but it is not the count that they sense.",
+     "Right: pressure stretches the wall, and stretch opens channels in the nerve ending."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-2",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How steep is the response of the usual animal between 100 and 120 mmHg, in spikes per second for each mmHg?",
+   "stimulus": "baroreceptor-reflex-s1",
+   "why": {
+    "correct": "(62 − 38)/(120 − 100) = 24/20 = 1.2 spikes per second for each mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        62,
+        38
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62,
+        120
+       ]
+      },
+      "why": "Use the changes between the two points, not one point alone."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        24
+       ]
+      },
+      "why": "That is upside down. The spikes go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-3",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which range does the usual fiber give the brain the most information about a change in pressure?",
+   "stimulus": "baroreceptor-reflex-s1",
+   "options": [
+    "From 60 to 80 mmHg",
+    "From 80 to 120 mmHg",
+    "From 120 to 140 mmHg",
+    "From 140 to 160 mmHg"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The curve is steepest around the usual pressure. That is where a small change is noticed best.",
+    "options": [
+     "It gains 12 spikes per second there.",
+     "Right: it gains 24 spikes per second for each 20 mmHg, the steepest part.",
+     "It gains 12 spikes per second there.",
+     "It gains 4. The fiber is close to its maximum."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-4",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will happen if the pressure of the animal with long-lasting high pressure is lowered quickly from 140 to 100 mmHg?",
+   "stimulus": "baroreceptor-reflex-s1",
+   "options": [
+    "Its brain will read this as normal, as 100 mmHg is a usual value",
+    "Its brain will read this as high, as the fiber still fires a little",
+    "Its brain will read this as low and will raise the heart rate",
+    "Its brain will not notice, as the sensors were destroyed long ago"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is resetting. The reflex now guards the high value. It is one reason why a high pressure is brought down slowly.",
+    "options": [
+     "For this fiber 100 mmHg means 10 spikes per second in place of 54.",
+     "Firing has dropped a lot, which is the sign of a low pressure.",
+     "Right: firing falls from 54 to 10, so the reflex fights the change.",
+     "They work well. Their range has moved."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-5",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what sinus pressure does the shifted fiber fire at the rate that the usual fiber has at 100 mmHg? Assume straight lines between points. Give mmHg.",
+   "stimulus": "baroreceptor-reflex-s1",
+   "why": {
+    "correct": "The usual fiber fires 38 per second at 100 mmHg. The shifted one goes from 30 to 54 between 120 and 140, so 38 is a third of the way: 120 + 20 × 8/24 = 127 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      120,
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            38,
+            30
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            54,
+            30
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "At 140 it fires 54 per second already. Look for 38."
+     },
+     {
+      "value": 110,
+      "why": "At 110 the shifted fiber fires about 20 per second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-6",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cardiac output after one minute, in L/min?",
+   "stimulus": "baroreceptor-reflex-s2",
+   "why": {
+    "correct": "76 × 58 = 4408 mL/min = 4.4 L/min. Lying, it was 5.2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cardiacOutput",
+     "args": [
+      76,
+      58
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cardiacOutput",
+       "args": [
+        62,
+        58
+       ]
+      },
+      "why": "Use the heart rate after one minute, 76."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-7",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percent has the total peripheral resistance risen after one minute, compared with lying?",
+   "stimulus": "baroreceptor-reflex-s2",
+   "why": {
+    "correct": "Lying: 88/5.21 = 16.9 mmHg per L/min. After one minute: 90/4.41 = 20.4. The rise is 3.5/16.9 = 21%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            90,
+            {
+             "fn": "cardiacOutput",
+             "args": [
+              76,
+              58
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            88,
+            {
+             "fn": "cardiacOutput",
+             "args": [
+              62,
+              84
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            90,
+            88
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That is the change in pressure. Divide each pressure by its own cardiac output first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-8",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does stroke volume stay low, although the reflex makes the heart contract more strongly?",
+   "stimulus": "baroreceptor-reflex-s2",
+   "options": [
+    "Blood stays in the leg veins, so the ventricle fills less",
+    "The faster rate leaves far too little time for filling",
+    "The higher resistance shuts the aortic valve too soon",
+    "The vagus nerve weakens the ventricle in a standing person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The reflex does not undo the cause. It holds the pressure with a smaller output, by raising the resistance.",
+    "options": [
+     "Right: preload is lower for as long as the person stands still.",
+     "A rate of 76 leaves plenty of time.",
+     "Mean pressure is about the same as lying, so this is a small effect.",
+     "The vagus is less active on standing, and it has little hold on ventricular force."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-9",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which nerve change is the first to speed up the heart after standing?",
+   "stimulus": "baroreceptor-reflex-s2",
+   "options": [
+    "More firing of the sympathetic nerves",
+    "Less firing of the vagus nerves",
+    "More firing of the carotid sinus nerve",
+    "Less firing of the nerves to the calf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From \"Contractility, afterload and control of the heart\": the vagus acts in under a second, and norepinephrine needs seconds.",
+    "options": [
+     "It takes several seconds to reach its effect.",
+     "Right: letting go of the brake acts within a beat or two.",
+     "It fires less, as pressure has dropped.",
+     "They have no say in the heart rate."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-10",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From \"Negative feedback\", gain is the correction divided by the error that is left. What is the gain here?",
+   "stimulus": "baroreceptor-reflex-s3",
+   "why": {
+    "correct": "Without the reflex the pressure falls by 35 mmHg, with it by 7. The correction is 28, and 28/7 = 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        35,
+        7
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is 35/7. Subtract the error first to get the correction: 35 − 7 = 28."
+     },
+     {
+      "value": 0.8,
+      "why": "That is the share corrected. Divide by the error that is left, not by the whole change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-11",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another disturbance would raise the pressure by 40 mmHg without the reflex. By how much does it rise in an intact animal with this gain, in mmHg?",
+   "stimulus": "baroreceptor-reflex-s3",
+   "why": {
+    "correct": "Error = change without control / (1 + gain) = 40/5 = 8 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Divide by 1 + gain. The error is one part, and the correction is four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-12",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Over a whole day, the average pressure in animals with cut nerves is nearly normal, but it swings widely. What does this show?",
+   "stimulus": "baroreceptor-reflex-s3",
+   "options": [
+    "The reflex sets the long-term level, and the swings come from the pump",
+    "The reflex has no function, as the average pressure is not changed",
+    "The reflex keeps pressure high, so that cutting it brings pressure down",
+    "The reflex smooths out changes, and something else sets the average"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The reflex is a shock absorber. The level over weeks is a matter for a later chapter.",
+    "options": [
+     "If it set the level, the average would be far off without it.",
+     "The swings show what is lost.",
+     "The average did not go down.",
+     "Right: the kidneys, by way of blood volume, do most of the long-term work."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-13",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tight collar presses on both carotid sinuses from outside and stretches their walls. What follows? Select all that apply.",
+   "options": [
+    "The heart slows down",
+    "Arterial pressure falls",
+    "Sympathetic firing goes up",
+    "Arterioles in the gut narrow"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The brain acts on the message and has no other way to check it. Some people faint from a tight collar.",
+    "options": [
+     "Right: the sensors fire faster, as if pressure were high, and the vagus is switched on.",
+     "Right: slower heart, wider arterioles and looser veins all lower it.",
+     "Not right: more firing from the sensors holds sympathetic nerves back.",
+     "Not right: with less sympathetic firing they widen."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-14",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mean arterial pressure suddenly falls. Which step of the reflex is right? Select all that apply.",
+   "options": [
+    "The sensors fire faster to raise the alarm",
+    "The medulla sends more signals down the vagus",
+    "Sympathetic nerves constrict arterioles and veins",
+    "The arterioles of the brain close with the others"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Write arrows and go once around: pressure ↓, firing ↓, sympathetic ↑ and vagus ↓, output ↑ and resistance ↑, pressure ↑.",
+    "options": [
+     "Not right: less stretch means less firing. A quieter nerve is the alarm.",
+     "Not right: vagal firing is cut back, so the heart speeds up.",
+     "Right: resistance rises, and stored blood moves toward the heart.",
+     "Not right: brain arterioles take little part, which protects the flow to the brain."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-15",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes a drug that blocks α1 receptors. On standing up they feel faint, and their heart races. Why?",
+   "options": [
+    "The drug blocks the sensors, so that the brain does not see the fall",
+    "The drug blocks the vagus, so the heart fails to slow down enough",
+    "The vessels cannot narrow, so the heart alone has to respond",
+    "The heart does not respond, so the vessels have to narrow a lot"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The reflex has several arms. Block one and the others work harder, but they may not be enough.",
+    "options": [
+     "The racing heart shows that the brain has noticed.",
+     "α1 receptors are not on the path from the vagus to the heart.",
+     "Right: arterioles and veins do not answer norepinephrine, but the β1 receptors of the heart do.",
+     "It is the other way around: the heart races."
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-16",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person who stands has a mean arterial pressure of 92 mmHg at the level of the heart. The brain is 26 cm higher, and each 13 cm of blood column takes away 10 mmHg. Write the setup for the mean arterial pressure at the brain. Then give the number.",
+   "why": {
+    "correct": "Two steps of 13 cm take away 20 mmHg: 92 − 20 = 72 mmHg. The carotid sinus sits near this height, so it guards the pressure where the brain needs it."
+   },
+   "setup": {
+    "answer": "92 - (26/13)*10",
+    "mistakes": [
+     {
+      "expr": "92 + (26/13)*10",
+      "why": "Pressure falls above the heart and rises below it."
+     },
+     {
+      "expr": "92 - (13/26)*10",
+      "why": "Turn the fraction over: 26 cm is two steps of 13 cm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       92,
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         {
+          "fn": "div",
+          "args": [
+           26,
+           13
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6
+    },
+    "units": [
+     "cm"
+    ]
+   }
+  },
+  {
+   "id": "hph-baroreceptor-reflex-17",
+   "unit": "blood-vessels",
+   "topic": "baroreceptor-reflex",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the loop for a sudden rise in arterial pressure.",
+   "why": {
+    "correct": "The sensors speed up and the sympathetic nerves slow down. The switch of sign happens in the medulla."
+   },
+   "specific": {
+    "frame": "The walls of the carotid sinus stretch ___, so the sensors fire ___. The medulla then ___ sympathetic firing, and pressure comes back down.",
+    "slots": {
+     "a": {
+      "label": "Stretch",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A higher pressure pushes the wall outward."
+      }
+     },
+     "b": {
+      "label": "Firing",
+      "options": [
+       "faster",
+       "more slowly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Firing goes with stretch."
+      }
+     },
+     "c": {
+      "label": "Sympathetic nerves",
+      "options": [
+       "lowers",
+       "raises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would push the pressure up further."
+      }
+     }
+    },
+    "model": "The walls of the carotid sinus stretch more, so the sensors fire faster. The medulla then lowers sympathetic firing, and pressure comes back down."
+   }
+  }
+ ]
+}

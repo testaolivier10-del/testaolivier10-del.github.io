@@ -5699,6 +5699,93 @@
    ]
   },
   {
+   "id": "neuromuscular-junction",
+   "term": "neuromuscular junction",
+   "aliases": [
+    "NMJ"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": []
+  },
+  {
+   "id": "motor-end-plate",
+   "term": "motor end plate",
+   "aliases": [
+    "end plate"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "neuromuscular-junction"
+   ]
+  },
+  {
+   "id": "end-plate-potential",
+   "term": "end-plate potential",
+   "aliases": [
+    "EPP",
+    "end plate potential"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "motor-end-plate",
+    "graded-potential"
+   ]
+  },
+  {
+   "id": "neuromuscular-safety-factor",
+   "term": "safety factor",
+   "aliases": [
+    "safety margin"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "end-plate-potential"
+   ]
+  },
+  {
+   "id": "acetylcholinesterase",
+   "term": "acetylcholinesterase",
+   "aliases": [
+    "AChE",
+    "cholinesterase inhibitor"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "neuromuscular-junction"
+   ]
+  },
+  {
+   "id": "myasthenia-gravis",
+   "term": "myasthenia gravis",
+   "aliases": [],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "neuromuscular-safety-factor"
+   ]
+  },
+  {
+   "id": "lambert-eaton-syndrome",
+   "term": "Lambert-Eaton syndrome",
+   "aliases": [
+    "Lambert-Eaton"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "neuromuscular-junction"
+   ]
+  },
+  {
+   "id": "curare",
+   "term": "curare",
+   "aliases": [
+    "neuromuscular blocker"
+   ],
+   "taughtIn": "neuromuscular-junction",
+   "dependsOn": [
+    "motor-end-plate"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
@@ -7070,6 +7157,87 @@
    "dependsOn": [
     "pleural-pressure",
     "elastic-recoil"
+   ]
+  },
+  {
+   "id": "minute-ventilation",
+   "term": "minute ventilation",
+   "aliases": [],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "tidal-volume"
+   ]
+  },
+  {
+   "id": "dead-space",
+   "term": "dead space",
+   "aliases": [
+    "anatomical dead space",
+    "anatomic dead space"
+   ],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "conducting-zone"
+   ]
+  },
+  {
+   "id": "alveolar-dead-space",
+   "term": "alveolar dead space",
+   "aliases": [],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "dead-space",
+    "alveolus"
+   ]
+  },
+  {
+   "id": "physiological-dead-space",
+   "term": "physiological dead space",
+   "aliases": [
+    "physiologic dead space",
+    "Bohr equation"
+   ],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "dead-space",
+    "alveolar-dead-space",
+    "mass-balance"
+   ]
+  },
+  {
+   "id": "alveolar-ventilation",
+   "term": "alveolar ventilation",
+   "aliases": [],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "minute-ventilation",
+    "dead-space"
+   ]
+  },
+  {
+   "id": "hyperventilation",
+   "term": "hyperventilation",
+   "aliases": [
+    "hyperventilate",
+    "hyperventilates",
+    "hyperventilating"
+   ],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "alveolar-ventilation"
+   ]
+  },
+  {
+   "id": "hypoventilation",
+   "term": "hypoventilation",
+   "aliases": [
+    "hypoventilate",
+    "hypoventilates",
+    "hypoventilating"
+   ],
+   "taughtIn": "alveolar-ventilation",
+   "dependsOn": [
+    "alveolar-ventilation"
    ]
   },
   {
