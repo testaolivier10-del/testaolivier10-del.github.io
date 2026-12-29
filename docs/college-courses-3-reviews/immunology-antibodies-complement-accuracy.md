@@ -12,6 +12,7 @@
 - `antibody-structure` notes: the sentence on the four chains matched our Microbiology notes. Reworded.
 - `antibody-isotypes` lesson hook: "most" of the antibody made each day never enters the blood. By the usual estimates it is well under half, so "a large share".
 - `antibody-effector-functions` (health): "within an hour the patient may be out of danger" after antivenom, and "a drop" of antibody saves a life, were too strong. Reworded.
+- `antigens-epitopes` item 1: "killed vaccines", a term that the vaccine chapter now owns, is gone from an explanation.
 - Figure `antibody-structure-cuts`: the papain line crossed the light chains. It now lies between the arms and the hinge bonds.
 
 ## Figures
