@@ -15,7 +15,7 @@ Sets and problems too close to our other courses, rewritten and solved again (sa
 Facts and wording:
 - Myasthenia in a newborn "gets well without treatment": such a baby can need care. Plasma exchange also ignores antibody moving in from the tissues.
 - "Epinephrine reverses" anaphylaxis: "works against". HIV: untested blood added to the ways it spreads.
-- Map: "vitamin B12" was claimed by 18.x `intrinsic-factor`, so 11.1 failed the order check. The alias is now "vitamin B12 absorption".
+- Map: "vitamin B12" was claimed by 18.3 `intrinsic-factor`, so 11.1 failed the order check. The alias is now "vitamin B12 absorption".
 - Figures: tube labels ("too many red cells: 27% and 62%") put under their own tubes; labels at the right edge of the iron and antibody figures moved in.
 
 ## Generality
@@ -23,7 +23,8 @@ PTT or aPTT, extrinsic and intrinsic, HLA or MHC, leukocyte, INR with its formul
 is right (some texts leave it out). No item marks one wrong.
 
 ## Overlap
-`college_overlap.py`, then questions of 4 General Biology and 8 A&P topics, sets of 9 Microbiology topics, all Immunology set titles and 8 Immunology topics in full.
+`college_overlap.py`, then lists of question stems (cut short) from 4 General Biology, 8 A&P and 8 Immunology topics, sets of 9 Microbiology topics, and the
+titles and openings of all Immunology sets. Not read: explanations and notes of those topics, beyond the script.
 Still shared in topic, with other data: PT and aPTT patterns, IgG in a baby, herd immunity with an imperfect vaccine, HIV over years, clone counts.
 
 ## Figures
