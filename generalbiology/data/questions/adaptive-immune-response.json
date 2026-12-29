@@ -3,10 +3,10 @@
   "adaptive-immune-response-s1": {
    "kind": "quantitative",
    "title": "Who needs whom?",
-   "text": "B cells and T cells that fit one protein are grown in dishes, with or without this protein. In dish 5 a fine filter keeps the two kinds of cell apart, but fluid and small proteins pass through.",
+   "text": "B cells that fit one protein are grown in dishes, with or without T cells and with or without this protein. The T cells of dishes 2 to 4 fit the same protein. The helper T cells of dish 5 fit another protein, which is not in the dish.",
    "invented": true,
    "table": {
-    "caption": "Antibody made in five dishes (invented data for practice)",
+    "caption": "Who needs whom? (invented data for practice)",
     "cols": [
      "Dish",
      "Cells",
@@ -40,85 +40,81 @@
      ],
      [
       "5",
-      "B cells and helper T cells, filter between",
+      "B cells and helper T cells for another protein",
       "yes",
-      "9"
+      "4"
      ]
     ]
    }
   },
   "adaptive-immune-response-s2": {
    "kind": "quantitative",
-   "title": "Who gets killed?",
-   "text": "Cytotoxic T cells are taken from a mouse of strain K that has recovered from virus A. They are mixed with target cells for four hours. Strain L has other MHC molecules.",
+   "title": "Filming killers at work",
+   "text": "Cytotoxic T cells are taken from a mouse that has recovered from virus A. They crawl through a dish with four kinds of cell, each dyed in its own color. A camera counts which cells they touch and which die after the touch. Strain L has other MHC molecules than the mouse.",
    "invented": true,
    "table": {
-    "caption": "Target cells after four hours (invented data for practice)",
+    "caption": "Filming killers at work (invented data for practice)",
     "cols": [
-     "Target cells",
-     "Infected with",
-     "Dead targets (%)"
+     "Cells in the dish",
+     "Touched by a T cell",
+     "Died after the touch"
     ],
     "rows": [
      [
-      "Strain K",
-      "virus A",
-      "64"
+      "The mouse’s own cells, virus A",
+      "48",
+      "36"
      ],
      [
-      "Strain K",
-      "virus B",
-      "10"
+      "The mouse’s own cells, virus B",
+      "45",
+      "0"
      ],
      [
-      "Strain K",
-      "nothing",
-      "10"
+      "The mouse’s own cells, no virus",
+      "50",
+      "0"
      ],
      [
-      "Strain L",
-      "virus A",
-      "11"
-     ],
-     [
-      "Strain K, no T cells added",
-      "virus A",
-      "10"
+      "Cells of strain L, virus A",
+      "46",
+      "0"
      ]
     ]
    }
   },
   "adaptive-immune-response-s3": {
    "kind": "quantitative",
-   "title": "How strong is the serum?",
-   "text": "Serum is the clear part of clotted blood and holds the antibodies. Serum of a recovered patient is diluted and mixed with a virus. The mix goes on a layer of cells, and each infection leaves a small hole.",
+   "title": "The first milk of a foal",
+   "text": "A mare’s placenta lets no antibodies through. A foal gets them from the first milk, and its gut takes them up whole for about a day after birth. A vet sorts 200 foals by the hour of their first milk, 50 in each group.",
    "invented": true,
    "table": {
-    "caption": "Virus infections with and without serum (invented data for practice)",
+    "caption": "The first milk of a foal (invented data for practice)",
     "cols": [
-     "Serum",
-     "Holes in the layer"
+     "First milk after",
+     "Antibodies in the blood on day 2 (g/L)",
+     "Foals with an infection in the first month"
     ],
     "rows": [
      [
-      "none",
-      "80"
-     ],
-     [
-      "diluted 1 in 10,000",
-      "78"
-     ],
-     [
-      "diluted 1 in 1,000",
-      "40"
-     ],
-     [
-      "diluted 1 in 100",
+      "1 hour",
+      "16",
       "4"
      ],
      [
-      "diluted 1 in 10",
-      "0"
+      "6 hours",
+      "12",
+      "6"
+     ],
+     [
+      "12 hours",
+      "6",
+      "15"
+     ],
+     [
+      "24 hours",
+      "1",
+      "28"
      ]
     ]
    }
@@ -163,19 +159,19 @@
    "q": "What does dish 5 add to the story?",
    "stimulus": "adaptive-immune-response-s1",
    "options": [
-    "Contact between the cells matters",
+    "The helper has to fit the same protein",
     "Cytokines from T cells have no effect",
     "The protein could not reach the B cells",
-    "The filter killed the helper T cells"
+    "These helper T cells had died in the dish"
    ],
    "correct": 0,
    "why": {
-    "correct": "The helper T cell touches the B cell and talks to it with surface proteins and cytokines.",
+    "correct": "B cell and helper have to agree on the target. That makes a false alarm less likely.",
     "options": [
-     "Right: cytokines pass the filter, yet the yield fell from 84 to 9.",
-     "The yield of 9 is above that of dish 1, so they may help a little.",
-     "Small proteins pass through the filter.",
-     "Nothing shows that, and a filter alone does not harm cells."
+     "Right: helper T cells are present, yet the yield stays near that of B cells alone.",
+     "These T cells were not switched on, so they had no reason to release any.",
+     "It was added in the same way as in dish 2.",
+     "Nothing points to that. They simply met nothing that fits."
     ]
    }
   },
@@ -200,8 +196,8 @@
     "correct": "Look for the pair in which one thing differs.",
     "options": [
      "They differ in the T cells.",
-     "They differ in the T cells and the filter.",
-     "They differ in the filter.",
+     "They differ in the T cells.",
+     "They differ in what the helper T cells fit.",
      "Right: same cells, with and without the protein."
     ]
    }
@@ -241,23 +237,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "About 10% of the targets die without any T cells. Of the other 90%, what percent did the T cells kill in the first row?",
+   "q": "What percent of the mouse’s own cells with virus A died after they were touched?",
    "stimulus": "adaptive-immune-response-s2",
    "why": {
-    "correct": "$\\frac{64 - 10}{90} = \\frac{54}{90} = 0.60$, or 60%."
+    "correct": "$\\frac{36}{48} = 0.75$, or 75%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        64,
-        10
-       ]
-      },
-      90
+      36,
+      48
      ]
     },
     "prob": false,
@@ -265,12 +255,12 @@
     "tol": 0.6,
     "mistakes": [
      {
-      "value": 54,
-      "why": "You removed the 10% that die anyway. Now divide by the 90% that were left to kill."
+      "value": 36,
+      "why": "That is the number of cells. Divide by the 48 that were touched."
      },
      {
-      "value": 64,
-      "why": "Take off the 10% that die without T cells first."
+      "value": 25,
+      "why": "That is the share that lived. The question asks for those that died."
      }
     ]
    }
@@ -283,7 +273,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Strain L cells with virus A are not killed. Why?",
+   "q": "The T cells touch strain L cells with virus A but do not kill them. Why?",
    "stimulus": "adaptive-immune-response-s2",
    "options": [
     "Virus A does not infect strain L",
@@ -295,8 +285,8 @@
    "why": {
     "correct": "T cells recognize a foreign piece on their own kind of plate.",
     "options": [
-     "The table says that they are infected.",
-     "The same T cells killed strain K cells.",
+     "The table says that they have the virus.",
+     "The same T cells, in the same dish, killed 36 other cells.",
      "Right: a T cell receptor binds the piece and the MHC molecule together.",
      "They have a different version."
     ]
@@ -313,18 +303,18 @@
    "q": "Which result shows that the killing is specific for one virus?",
    "stimulus": "adaptive-immune-response-s2",
    "options": [
-    "64% against 10% with virus B",
-    "64% against 11% with strain L",
-    "10% without T cells",
-    "10% without a virus"
+    "36 of 48 against 0 of 45 with virus B",
+    "36 of 48 against 0 of 46 with strain L",
+    "45 to 50 cells of each kind were touched",
+    "0 of 50 without a virus"
    ],
    "correct": 0,
    "why": {
     "correct": "Each row answers its own question.",
     "options": [
-     "Right: same strain, other virus, no killing above the background.",
+     "Right: same kind of cell, other virus, no killing.",
      "That shows the need for the right MHC molecule.",
-     "That is the background.",
+     "That shows that the T cells check all kinds. Touching is not killing.",
      "That shows that healthy cells are spared."
     ]
    }
@@ -337,10 +327,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what percent does serum diluted 1 in 100 cut the number of infections?",
+   "q": "By what percent is the antibody level lower when the first milk comes after 12 hours and not after 1 hour?",
    "stimulus": "adaptive-immune-response-s3",
    "why": {
-    "correct": "$\\frac{80 - 4}{80} = 0.95$, or 95%."
+    "correct": "$\\frac{16 - 6}{16} = 0.625$, or 62.5%."
    },
    "numeric": {
     "from": {
@@ -349,24 +339,24 @@
       {
        "fn": "sub",
        "args": [
-        80,
-        4
+        16,
+        6
        ]
       },
-      80
+      16
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.5,
+    "tol": 0.6,
     "mistakes": [
      {
-      "value": 5,
-      "why": "That is the share of infections that still happen. The cut is the rest."
+      "value": 37.5,
+      "why": "That is the share that is still there. The question asks how much is missing."
      },
      {
-      "value": 76,
-      "why": "That is the number of holes prevented. Divide it by 80."
+      "value": 10,
+      "why": "That is the difference in g/L. Divide it by 16."
      }
     ]
    }
@@ -379,22 +369,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What are the antibodies most likely doing here?",
+   "q": "Human babies are born with plenty of antibodies in the blood, and foals are not. Which difference explains it?",
    "stimulus": "adaptive-immune-response-s3",
    "options": [
-    "Punching holes in the layer of cells",
-    "Covering the parts the virus attaches with",
-    "Calling macrophages to the dish",
-    "Killing the cells that are infected"
+    "A human baby drinks milk before birth",
+    "Human IgG crosses the placenta",
+    "Foals are born without any lymphocytes",
+    "A horse makes no IgG"
    ],
    "correct": 1,
    "why": {
-    "correct": "No other immune cell is needed for this effect.",
+    "correct": "Two mammals, two routes for the same gift from the mother.",
     "options": [
-     "The holes come from the virus. More antibody means fewer of them.",
-     "Right: a covered virus cannot enter. This is neutralization.",
-     "The dish holds one kind of cell.",
-     "Then holes would appear all the same."
+     "No milk is made for a baby before birth.",
+     "Right: a human baby has its mother’s IgG on the first day.",
+     "They have them. But their own response takes weeks to build up.",
+     "The adult horse does, and IgG is a large part of what the first milk brings."
     ]
    }
   },
@@ -406,31 +396,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "You need 5 mL of serum diluted 1 in 1,000. How many µL of serum do you take? (1 mL = 1,000 µL)",
+   "q": "A foal has 4.0 L of plasma. How many grams of antibody are in it when the level is 16 g/L?",
    "stimulus": "adaptive-immune-response-s3",
    "why": {
-    "correct": "5 mL are 5,000 µL, and $\\frac{5000}{1000} = 5$ µL. Then add fluid up to 5 mL."
+    "correct": "$4.0 \\times 16 = 64$ g."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      5000,
-      1000
+      4,
+      16
      ]
     },
     "prob": false,
-    "unit": "µL",
+    "unit": "g",
     "askUnit": false,
-    "tol": 0.02,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 50,
-      "why": "That would be a dilution of 1 in 100."
+      "value": 4,
+      "why": "You divided. Each liter holds 16 g, so multiply."
      },
      {
-      "value": 0.005,
-      "why": "That is in mL. Multiply by 1,000 for µL."
+      "value": 24,
+      "why": "That fits the level of 6 g/L. Use 16 g/L."
      }
     ]
    }
@@ -443,22 +433,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A second patient’s serum cuts the holes to 40 when diluted 1 in 100. How do the two compare?",
+   "q": "Why do foals that drink late fall ill more often?",
    "stimulus": "adaptive-immune-response-s3",
    "options": [
-    "The second has 10 times as many of these antibodies",
-    "Both have equal amounts, since both reach 40",
-    "The second has no antibodies against the virus",
-    "The first is about 10 times as strong"
+    "Their gut no longer digests the milk",
+    "Late milk puts bacteria into their blood",
+    "Their plasma cells have been used up",
+    "Few antibodies block and mark their microbes"
    ],
    "correct": 3,
    "why": {
-    "correct": "The more you can dilute a serum, the more antibody it holds, or the better its antibodies bind.",
+    "correct": "Antibodies do not kill by themselves. Without them, though, the other defenses work half blind.",
     "options": [
-     "It has to be used stronger, so it is weaker.",
-     "They reach it at different dilutions.",
-     "It halves the infections, so it has some.",
-     "Right: it does the same job when diluted ten times more."
+     "The gut digests milk well. What it stops doing is taking up antibodies whole.",
+     "The table shows antibodies, not bacteria from the milk.",
+     "A newborn foal has hardly made any plasma cells yet.",
+     "Right: toxins stay active, and phagocytes find less to hold on to."
     ]
    }
   },

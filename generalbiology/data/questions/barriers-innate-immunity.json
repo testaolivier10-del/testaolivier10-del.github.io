@@ -2,72 +2,76 @@
  "stimuli": {
   "barriers-innate-immunity-s1": {
    "kind": "quantitative",
-   "title": "Dust on the escalator",
-   "text": "The windpipe is lined with mucus that cilia push up toward the throat. Researchers breathe the same small dose of harmless bacteria into three groups of rabbits, kept in different air. They measure how fast the mucus moves and how many live bacteria reach the deep lung.",
+   "title": "The slime on a carp",
+   "text": "Carp wear a coat of slime. A fish farm tests what it is worth. Three groups of 40 carp go into water with the same number of harmful bacteria. Group 2 is wiped with a dry towel first. Group 3 keeps its slime, but a chemical blocks the lysozyme in it.",
    "invented": true,
    "table": {
-    "caption": "Mucus and bacteria (invented data for practice)",
+    "caption": "The slime on a carp (invented data for practice)",
     "cols": [
-     "Air for two weeks",
-     "Speed of the mucus (mm per minute)",
-     "Live bacteria in the deep lung after 6 hours"
+     "Group",
+     "Slime left (mg per cm²)",
+     "Bacteria in the skin after a day (per g)",
+     "Fish ill after a week"
     ],
     "rows": [
      [
-      "Clean and moist",
-      "8.0",
-      "300"
+      "1: left alone",
+      "2.0",
+      "200",
+      "2"
      ],
      [
-      "Cold and dry",
-      "4.0",
-      "1,500"
+      "2: wiped",
+      "0.4",
+      "3,000",
+      "14"
      ],
      [
-      "Smoky",
-      "1.6",
-      "9,000"
+      "3: lysozyme blocked",
+      "2.0",
+      "1,200",
+      "7"
      ]
     ]
    }
   },
   "barriers-innate-immunity-s2": {
    "kind": "quantitative",
-   "title": "Which receptor is missing?",
-   "text": "Macrophages from three lines of mice are grown in dishes. Each dish gets one pure molecule taken from microbes. Researchers then measure a cytokine that the cells release.",
+   "title": "Three answers from three people",
+   "text": "Macrophages are grown from the blood of three people. Each dish gets one pure molecule taken from microbes. Researchers then measure a cytokine that the cells release (pg per mL).",
    "invented": true,
    "table": {
-    "caption": "Cytokine released (units) (invented data for practice)",
+    "caption": "Three answers from three people (invented data for practice)",
     "cols": [
      "Molecule added",
-     "Line P",
-     "Line Q",
-     "Line R"
+     "Person P",
+     "Person Q",
+     "Person R"
     ],
     "rows": [
      [
       "Lipopolysaccharide",
-      "95",
-      "3",
-      "91"
+      "610",
+      "14",
+      "580"
      ],
      [
       "Flagellin",
-      "60",
-      "58",
-      "2"
+      "330",
+      "345",
+      "11"
      ],
      [
       "Double-stranded RNA",
-      "44",
-      "47",
-      "45"
+      "205",
+      "190",
+      "210"
      ],
      [
       "Nothing",
-      "2",
-      "3",
-      "2"
+      "9",
+      "12",
+      "10"
      ]
     ]
    }
@@ -123,37 +127,30 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "A speck of dust lands 60 mm below the throat. How many minutes does its trip to the throat take in clean, moist air?",
+   "q": "What percent of the wiped carp fell ill?",
    "stimulus": "barriers-innate-immunity-s1",
    "why": {
-    "correct": "Time is distance over speed: $\\frac{60}{8.0} = 7.5$ minutes."
+    "correct": "$\\frac{14}{40} = 0.35$, or 35%."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pct",
      "args": [
-      60,
-      8
+      14,
+      40
      ]
     },
     "prob": false,
-    "unit": "min",
-    "askUnit": false,
-    "tol": 0.05,
+    "unit": "%",
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 480,
-      "why": "You multiplied. Divide the distance by the speed."
+      "value": 14,
+      "why": "That is the number of fish. Divide by the 40 fish in the group."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        60,
-        4
-       ]
-      },
-      "why": "That is the speed in cold, dry air. In clean, moist air it is 8.0 mm per minute."
+      "value": 5,
+      "why": "That is the group that was left alone."
      }
     ]
    }
@@ -166,29 +163,35 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many times as many bacteria reach the deep lung in smoky air as in clean air?",
+   "q": "How many times as many bacteria are in the skin of wiped carp as in the skin of carp left alone?",
    "stimulus": "barriers-innate-immunity-s1",
    "why": {
-    "correct": "$\\frac{9000}{300} = 30$ times as many, while the mucus moves at one fifth of the speed."
+    "correct": "$\\frac{3000}{200} = 15$ times as many."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      9000,
-      300
+      3000,
+      200
      ]
     },
     "prob": false,
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 8700,
+      "value": 2800,
       "why": "That is the difference. “How many times as many” asks for a ratio."
      },
      {
-      "value": 5,
-      "why": "That compares the speeds. The question asks about the bacteria."
+      "from": {
+       "fn": "div",
+       "args": [
+        1200,
+        200
+       ]
+      },
+      "why": "That compares group 3 with group 1. The question asks about the wiped fish."
      }
     ]
    }
@@ -204,19 +207,19 @@
    "q": "Which statement do the data support?",
    "stimulus": "barriers-innate-immunity-s1",
    "options": [
-    "Smoke kills most of the bacteria that reach the lung",
-    "Cold air makes bacteria divide faster",
-    "Slower mucus lets more bacteria get deep",
-    "Mucus stops bacteria by itself, without moving"
+    "Wiping made the bacteria in the water divide faster",
+    "Slime keeps bacteria out completely",
+    "With less slime, more bacteria get in",
+    "The towel carried the disease"
    ],
    "correct": 2,
    "why": {
-    "correct": "Mucus traps, and cilia carry the trap away. Both parts are needed.",
+    "correct": "A barrier is judged by how much gets through, not by whether anything does.",
     "options": [
-     "More live bacteria were found in smoky air.",
-     "Growth rate was not measured, and slower mucus explains the rise.",
-     "Right: as speed falls from 8.0 to 1.6, the count rises from 300 to 9,000.",
-     "In all three groups there is mucus. Its speed differs."
+     "The growth of bacteria in the water was not measured, and all groups got the same number.",
+     "Even with a whole coat, 200 bacteria per gram got in and 2 fish fell ill.",
+     "Right: slime fell to a fifth, and the bacteria in the skin rose from 200 to 3,000.",
+     "All fish met the bacteria in the water. Nothing points to the towel."
     ]
    }
   },
@@ -228,22 +231,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "What happens to most of the bacteria that arrive at the throat on the mucus?",
+   "q": "What does group 3 add to the story?",
    "stimulus": "barriers-innate-immunity-s1",
    "options": [
-    "They are swallowed and grow in the stomach",
-    "They are killed by stomach acid",
-    "They go back down the windpipe",
-    "They pass through the throat into the blood"
+    "Slime works just by being thick",
+    "The slime also fights with an enzyme",
+    "Lysozyme is food for the bacteria",
+    "The chemical washed the slime away"
    ],
    "correct": 1,
    "why": {
-    "correct": "Barriers work in a row. Each lets few microbes through.",
+    "correct": "Many barriers are both a wall and a weapon.",
     "options": [
-     "They are swallowed, but the stomach is too acid for most of them.",
-     "Right: one barrier hands them to the next. The stomach is at about pH 1.5 to 3.5.",
-     "The cilia beat toward the throat.",
-     "An unbroken lining keeps them out."
+     "Its slime is as thick as in group 1, yet more bacteria got in.",
+     "Right: with the enzyme blocked, bacteria rose from 200 to 1,200 behind a whole coat.",
+     "Then blocking it would lower the number of bacteria. It rose.",
+     "The slime was still 2.0 mg per cm²."
     ]
    }
   },
@@ -255,7 +258,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What is most likely wrong with the macrophages of line Q?",
+   "q": "What is most likely wrong with the macrophages of person Q?",
    "stimulus": "barriers-innate-immunity-s2",
    "options": [
     "They lack one kind of receptor",
@@ -268,9 +271,9 @@
     "correct": "One missing answer among several good ones points to one missing receptor.",
     "options": [
      "Right: they answer to the other two molecules, so the rest of the machinery works.",
-     "They make 58 and 47 units with other molecules.",
+     "They release 345 and 190 pg per mL with other molecules.",
      "They answer to flagellin and to RNA.",
-     "Without any molecule they are as quiet as line P."
+     "Without any molecule they are as quiet as the cells of person P."
     ]
    }
   },
@@ -282,7 +285,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which microbe would line R notice least well?",
+   "q": "Which microbe would the cells of person R notice least well?",
    "stimulus": "barriers-innate-immunity-s2",
    "options": [
     "A virus that makes double-stranded RNA",
@@ -294,10 +297,10 @@
    "why": {
     "correct": "Most microbes carry several telltale molecules, so losing one receptor seldom blinds the cell.",
     "options": [
-     "Line R answers to this RNA as well as line P does.",
-     "Its lipopolysaccharide gives a strong answer in line R.",
-     "Line R misses the flagellin but still senses the lipopolysaccharide.",
-     "Right: it has no lipopolysaccharide, and line R does not sense flagellin. Receptors for wall parts, not tested here, may still help."
+     "These cells answer to this RNA as well as those of person P do.",
+     "Its lipopolysaccharide gives a strong answer in these cells.",
+     "The cells miss the flagellin but still sense the lipopolysaccharide.",
+     "Right: it has no lipopolysaccharide, and these cells do not sense flagellin. Receptors for wall parts, not tested here, may still help."
     ]
    }
   },
@@ -340,7 +343,7 @@
    "stimulus": "barriers-innate-immunity-s2",
    "options": [
     "To give the cells time to rest",
-    "To find out which of the lines grows fastest",
+    "To find out whose cells grow fastest",
     "To show the release without any signal",
     "To see if the molecules are harmful"
    ],
@@ -350,7 +353,7 @@
     "options": [
      "Each dish holds its own cells.",
      "Growth was not measured.",
-     "Right: this is the control. A reading of 2 or 3 means no response.",
+     "Right: this is the control. A reading near 10 means no response.",
      "A dish without molecules cannot show that."
     ]
    }

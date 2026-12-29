@@ -48,25 +48,25 @@
   },
   "vaccines-immune-disorders-s2": {
    "kind": "quantitative",
-   "title": "An outbreak at a boarding school",
-   "text": "A disease passes through a school. All pupils had contact with it.",
+   "title": "Cough in a boarding kennel",
+   "text": "A cough goes through a kennel. All dogs had contact with it.",
    "invented": true,
    "table": {
-    "caption": "Cases by vaccination (invented data for practice)",
+    "caption": "Cough in a boarding kennel (invented data for practice)",
     "cols": [
      "Group",
-     "Pupils",
+     "Dogs",
      "Fell ill"
     ],
     "rows": [
      [
       "Vaccinated",
-      "800",
-      "16"
+      "240",
+      "18"
      ],
      [
       "Not vaccinated",
-      "25",
+      "20",
       "10"
      ]
     ]
@@ -74,11 +74,11 @@
   },
   "vaccines-immune-disorders-s3": {
    "kind": "quantitative",
-   "title": "Four patients",
+   "title": "What is under attack?",
    "text": "Four people (invented) see a doctor. The table shows the main findings.",
    "invented": true,
    "table": {
-    "caption": "Findings (invented data for practice)",
+    "caption": "What is under attack? (invented data for practice)",
     "cols": [
      "Patient",
      "What happened",
@@ -87,13 +87,13 @@
     "rows": [
      [
       "1",
-      "hives and trouble breathing minutes after eating shrimp",
-      "much IgE against a shrimp protein"
+      "a nurse with itching and wheezing minutes after putting on rubber gloves",
+      "much IgE against a protein in the rubber"
      ],
      [
       "2",
-      "muscles that tire quickly",
-      "antibodies against a receptor on the person’s own muscle cells"
+      "always cold and tired; the thyroid is shrinking",
+      "antibodies and T cells against an enzyme of the person’s own thyroid"
      ],
      [
       "3",
@@ -234,17 +234,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What percent of the pupils who were not vaccinated fell ill?",
+   "q": "What percent of the dogs that were not vaccinated fell ill?",
    "stimulus": "vaccines-immune-disorders-s2",
    "why": {
-    "correct": "$\\frac{10}{25} = 0.40$, or 40%. For the vaccinated it was $\\frac{16}{800}$, or 2%."
+    "correct": "$\\frac{10}{20} = 0.50$, or 50%. For the vaccinated it was $\\frac{18}{240}$, or 7.5%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
       10,
-      25
+      20
      ]
     },
     "prob": false,
@@ -256,13 +256,13 @@
        "fn": "pct",
        "args": [
         10,
-        26
+        28
        ]
       },
-      "why": "You divided by all who fell ill. Divide by the 25 pupils in the group."
+      "why": "You divided by all dogs that fell ill. Divide by the 20 dogs in the group."
      },
      {
-      "value": 2,
+      "value": 7.5,
       "why": "That is the vaccinated group."
      }
     ]
@@ -279,17 +279,17 @@
    "q": "The effectiveness of a vaccine is the percent by which it lowers the risk of falling ill. Write the setup, using the two risks as decimals. Then give the percent.",
    "stimulus": "vaccines-immune-disorders-s2",
    "why": {
-    "correct": "$\\frac{0.40 - 0.02}{0.40} = 0.95$. The vaccine cut the risk by 95%."
+    "correct": "$\\frac{0.50 - 0.075}{0.50} = 0.85$. The vaccine cut the risk by 85%."
    },
    "setup": {
-    "answer": "(0.40-0.02)/0.40*100",
+    "answer": "(0.50-0.075)/0.50*100",
     "mistakes": [
      {
-      "expr": "(0.40-0.02)*100",
-      "why": "That is the difference in percentage points. Compare it with the risk without the vaccine, 0.40."
+      "expr": "(0.50-0.075)*100",
+      "why": "That is the difference in percentage points. Compare it with the risk without the vaccine, 0.50."
      },
      {
-      "expr": "0.02/0.40*100",
+      "expr": "0.075/0.50*100",
       "why": "That is the share of the risk that is left. The vaccine removed the rest."
      }
     ],
@@ -300,11 +300,11 @@
        {
         "fn": "sub",
         "args": [
-         0.4,
-         0.02
+         0.5,
+         0.075
         ]
        },
-       0.4
+       0.5
       ]
      },
      "prob": false,
@@ -321,21 +321,21 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "A pupil says: “More vaccinated pupils fell ill, 16 against 10, so the vaccine is useless.” What is wrong?",
+   "q": "An owner says: “More vaccinated dogs fell ill, 18 against 10, so the vaccine is useless.” What is wrong?",
    "stimulus": "vaccines-immune-disorders-s2",
    "options": [
-    "The numbers were counted in the wrong way",
-    "Vaccinated pupils do not fall ill with this disease",
+    "The sick dogs were counted in the wrong way",
+    "Vaccinated dogs do not fall ill with this cough",
     "The two groups differ in size",
-    "Ten is a larger number than sixteen"
+    "Ten is a larger number than eighteen"
    ],
    "correct": 2,
    "why": {
-    "correct": "When most people are vaccinated, many of the few cases will be vaccinated people. The risk tells the story.",
+    "correct": "When most are vaccinated, many of the few cases will be vaccinated too. The risk tells the story.",
     "options": [
      "Nothing points to that.",
-     "No vaccine protects each person. Here 16 vaccinated pupils fell ill.",
-     "Right: there are 32 times as many vaccinated pupils. Compare the risks, 2% and 40%, not the counts.",
+     "No vaccine protects each animal. Here 18 vaccinated dogs fell ill.",
+     "Right: there are 12 times as many vaccinated dogs. Compare the risks, 7.5% and 50%, not the counts.",
      "It is smaller. The point is the size of the groups."
     ]
    }
@@ -358,10 +358,10 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Ask what is being attacked: self, food, a graft, or nothing at all.",
+    "correct": "Ask what is being attacked: self, something harmless, a graft, or nothing at all.",
     "options": [
-     "The target is a protein from food, so this is an allergy.",
-     "Right: the antibodies bind a protein of the person’s own body.",
+     "The target is a harmless protein from a glove, so this is an allergy.",
+     "Right: the target is a protein of the person’s own body.",
      "Here a part of the defense is missing.",
      "The target is tissue from another person."
     ]
@@ -402,21 +402,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Patient 1 had eaten shrimp before without trouble. How does that fit?",
+   "q": "Patient 1 had worn such gloves for a year without trouble. How does that fit?",
    "stimulus": "vaccines-immune-disorders-s3",
    "options": [
-    "The first contact put IgE on the mast cells",
+    "Earlier contacts put IgE on the mast cells",
     "An allergy needs no earlier contact",
-    "The first shrimp held no protein",
-    "The shrimp protein is an enzyme for hives"
+    "The first gloves held no protein",
+    "The rubber protein is an enzyme that causes itching"
    ],
    "correct": 0,
    "why": {
-    "correct": "The first contact prepares, a later one sets it off.",
+    "correct": "The first contacts prepare, a later one sets it off.",
     "options": [
-     "Right: the later contact links this IgE, and histamine pours out.",
+     "Right: a later contact links this IgE, and histamine pours out.",
      "For this kind of allergy the IgE has to be made first.",
-     "All shrimp have this muscle protein.",
+     "They were of the same kind.",
      "The reaction comes from the person’s own mast cells."
     ]
    }
@@ -432,7 +432,7 @@
    "q": "Drugs that slow T cells help patient 4 keep the kidney. What is the price?",
    "stimulus": "vaccines-immune-disorders-s3",
    "options": [
-    "More allergies to shrimp",
+    "More allergies to rubber",
     "Loss of the antibodies within a day or two",
     "More infections and some cancers",
     "A change in the MHC of the kidney"
@@ -459,7 +459,7 @@
    "q": "What do most vaccines give the body?",
    "options": [
     "Antibodies from another person",
-    "A harmless form of a pathogen",
+    "A harmless form or part of a pathogen",
     "A drug that kills bacteria on contact",
     "White blood cells from a donor"
    ],
@@ -482,9 +482,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "One case of a disease infects 12 others when nobody is immune. To stop its spread, a share of 1 − 1/12 of the people must be immune. The vaccine protects 95% of those who get it. What percent of the people must be vaccinated?",
+   "q": "One case of a disease infects 8 others when nobody is immune. To stop its spread, a share of 1 − 1/8 of the people must be immune. The vaccine protects 95% of those who get it. What percent of the people must be vaccinated?",
    "why": {
-    "correct": "Immune share: $1 - \\frac{1}{12} = 0.917$. Since 95 of 100 vaccinated people become immune, divide: $\\frac{0.917}{0.95} = 0.965$, or about 96%."
+    "correct": "Immune share: $1 - \\frac{1}{8} = 0.875$. Since 95 of 100 vaccinated people become immune, divide: $\\frac{0.875}{0.95} = 0.921$, or about 92%."
    },
    "numeric": {
     "from": {
@@ -498,7 +498,7 @@
          "fn": "div",
          "args": [
           1,
-          12
+          8
          ]
         }
        ]
@@ -511,25 +511,7 @@
     "tol": 0.7,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "sub",
-         "args": [
-          1,
-          {
-           "fn": "div",
-           "args": [
-            1,
-            12
-           ]
-          }
-         ]
-        }
-       ]
-      },
+      "value": 87.5,
       "why": "That is the share that must be immune. Not everyone who is vaccinated becomes immune, so more must get it."
      },
      {
@@ -537,19 +519,7 @@
        "fn": "mul",
        "args": [
         95,
-        {
-         "fn": "sub",
-         "args": [
-          1,
-          {
-           "fn": "div",
-           "args": [
-            1,
-            12
-           ]
-          }
-         ]
-        }
+        0.875
        ]
       },
       "why": "You multiplied by 0.95. That gives a lower number, but more people are needed, so divide."
@@ -646,34 +616,40 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The MHC genes lie close together and are passed on as a block. Brothers and sisters have a 1 in 4 chance of the same two blocks. A patient has 3 siblings. What is the chance that at least one is a match?",
+   "q": "The MHC genes lie close together and are passed on as a block. Brothers and sisters have a 1 in 4 chance of the same two blocks. A patient has 5 brothers and sisters. What is the chance that at least one is a match?",
    "why": {
-    "correct": "No match among three: $(\\frac{3}{4})^3 = 0.42$. At least one: $1 - 0.42 = 0.58$."
+    "correct": "No match among five: $(\\frac{3}{4})^5 = 0.24$. At least one: $1 - 0.24 = 0.76$."
    },
    "numeric": {
     "from": {
      "fn": "atLeastOne",
      "args": [
       0.25,
-      3
+      5
      ]
     },
     "prob": true,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 0.75,
-      "why": "You added the chances. Find the chance of no match at all and subtract it from 1."
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.75
+       ]
+      },
+      "why": "That is the chance for one brother or sister. Find the chance that none of the five matches and subtract it from 1."
      },
      {
       "from": {
        "fn": "pow",
        "args": [
-        0.25,
-        3
+        0.75,
+        5
        ]
       },
-      "why": "That is the chance that all three match."
+      "why": "That is the chance of no match at all. Subtract it from 1."
      }
     ]
    }

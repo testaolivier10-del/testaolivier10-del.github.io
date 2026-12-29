@@ -31,35 +31,35 @@
   },
   "antigens-b-t-cells-s2": {
    "kind": "quantitative",
-   "title": "Raw and boiled",
-   "text": "A protein from goat milk is offered to receptors in three forms: folded, boiled so that it unfolds, and cut into pieces of 10 to 15 amino acids. Four clones of lymphocytes are tested. For the T cells, cells that can show pieces of protein on their surface are added too.",
+   "title": "Bee venom and wasp venom",
+   "text": "A protein from bee venom is offered to four clones of lymphocytes, folded and unfolded by a chemical. A wasp venom has a protein with the same folded shape, but most of its amino acids are different. For the T cells, cells that can show pieces of protein on their surface are added too.",
    "invented": true,
    "table": {
-    "caption": "Which form is recognized? (invented data for practice)",
+    "caption": "Bee venom and wasp venom (invented data for practice)",
     "cols": [
      "Clone",
-     "Folded protein",
-     "Boiled protein",
-     "Short pieces"
+     "Bee protein, folded",
+     "Bee protein, unfolded",
+     "Wasp protein, folded"
     ],
     "rows": [
      [
       "B cell clone 1",
       "binds",
       "no",
-      "no"
+      "binds"
      ],
      [
       "B cell clone 2",
       "binds",
       "binds",
-      "binds"
+      "no"
      ],
      [
       "T cell clone 3",
       "responds",
       "responds",
-      "responds"
+      "no"
      ],
      [
       "T cell clone 4",
@@ -72,31 +72,29 @@
   },
   "antigens-b-t-cells-s3": {
    "kind": "quantitative",
-   "title": "From few to many",
-   "text": "A mouse gets an injection of a virus protein. Researchers count the T cells in the spleen that fit one piece of it.",
+   "title": "Two clones in one spleen",
+   "text": "A mouse gets an injection of a virus protein. Researchers read the receptor genes of its B cells, so they can tell one clone from another. They follow two clones whose receptors fit the protein, one well and one poorly.",
    "invented": true,
    "table": {
-    "caption": "T cells for one antigen (invented data for practice)",
+    "caption": "Two clones in one spleen (invented data for practice)",
     "cols": [
-     "Day",
-     "T cells that fit"
+     "Clone",
+     "Fit",
+     "Cells on day 0",
+     "Cells on day 7"
     ],
     "rows": [
      [
-      "0",
-      "150"
+      "J",
+      "good",
+      "5",
+      "10,240"
      ],
      [
-      "3",
-      "2,400"
-     ],
-     [
+      "K",
+      "poor",
       "6",
-      "153,600"
-     ],
-     [
-      "7",
-      "307,200"
+      "96"
      ]
     ]
    }
@@ -257,16 +255,16 @@
    "options": [
     "A shape made by the folded chain",
     "A short run of amino acids in a row",
-    "A sugar that boiling makes",
+    "A sugar that the chemical makes",
     "A piece held by an MHC molecule"
    ],
    "correct": 0,
    "why": {
     "correct": "B cells can bind shapes, which exist only while the protein is folded.",
     "options": [
-     "Right: unfolding destroys it, although the order of the amino acids is unchanged.",
-     "That would survive boiling, as with clone 2.",
-     "Clone 1 does not bind the boiled form.",
+     "Right: unfolding destroys it, and the wasp protein, folded the same way, has it too.",
+     "That would survive unfolding, as with clone 2.",
+     "Clone 1 does not bind the unfolded form.",
      "That is what T cells see. B cell receptors bind the antigen itself."
     ]
    }
@@ -279,7 +277,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Clone 3 responds to all three forms. Why does folding not matter to it?",
+   "q": "Clone 3 responds to the bee protein folded or unfolded. Why does folding not matter to it?",
    "stimulus": "antigens-b-t-cells-s2",
    "options": [
     "T cell receptors bind any protein they meet",
@@ -291,7 +289,7 @@
    "why": {
     "correct": "B cell: the antigen as it is. T cell: a piece on a plate.",
     "options": [
-     "Clone 4 responds to none of the forms.",
+     "Clone 3 does not respond to the wasp protein, and clone 4 responds to neither.",
      "A receptor binds. It does not cut or unfold.",
      "One clone has one kind.",
      "Right: a T cell sees a short piece in an MHC molecule, whatever the protein looked like before."
@@ -312,7 +310,7 @@
     "It is not a real T cell",
     "Its receptor fits another antigen",
     "The protein killed it",
-    "It has not been boiled"
+    "The protein was too small for it"
    ],
    "correct": 1,
    "why": {
@@ -321,7 +319,7 @@
      "Nothing points to that.",
      "Right: most lymphocytes do not fit any one antigen.",
      "The same protein did no harm to clone 3.",
-     "The protein was boiled, not the cells."
+     "Clone 3 responds to the same protein. Size is not the obstacle."
     ]
    }
   },
@@ -333,7 +331,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Clones 1 and 2 bind the same milk protein. Which conclusions fit? Select all that apply.",
+   "q": "Clones 1 and 2 bind the same bee protein. Which conclusions fit? Select all that apply.",
    "stimulus": "antigens-b-t-cells-s2",
    "options": [
     "They have the same receptor",
@@ -347,7 +345,7 @@
    "why": {
     "correct": "An antigen is the whole thing. An epitope is the part that is gripped.",
     "options": [
-     "Not right: they respond differently to boiled protein.",
+     "Not right: they respond differently to the unfolded and the wasp protein.",
      "Right: the two clones bind different parts or shapes of it.",
      "Not right: then they would share one receptor.",
      "Not right: both bind a protein, and nothing here shows a sugar or fat."
@@ -362,10 +360,45 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many times did these cells double from day 3 to day 6?",
+   "q": "How many times as many cells of clone J are there on day 7 as on day 0?",
    "stimulus": "antigens-b-t-cells-s3",
    "why": {
-    "correct": "$\\frac{153{,}600}{2{,}400} = 64 = 2^6$, so 6 doublings in 3 days."
+    "correct": "$\\frac{10{,}240}{5} = 2{,}048$ times as many. For clone K it is $\\frac{96}{6} = 16$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10240,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 10235,
+      "why": "That is the difference. “How many times as many” asks for a ratio."
+     },
+     {
+      "value": 16,
+      "why": "That is clone K. Divide the two counts of clone J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-antigens-b-t-cells-10",
+   "unit": "immune-system",
+   "topic": "antigens-b-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If no cell died, how many doublings did clone J go through?",
+   "stimulus": "antigens-b-t-cells-s3",
+   "why": {
+    "correct": "Double 1 again and again: 2, 4, 8 and so on. $2^{11} = 2{,}048$, so 11 doublings. Clone K doubled 4 times."
    },
    "numeric": {
     "from": {
@@ -374,13 +407,7 @@
       {
        "fn": "log10",
        "args": [
-        {
-         "fn": "div",
-         "args": [
-          153600,
-          2400
-         ]
-        }
+        2048
        ]
       },
       {
@@ -395,67 +422,12 @@
     "tol": 0.05,
     "mistakes": [
      {
-      "value": 64,
-      "why": "That is how many times larger the number became. Count how often you double 1 to reach 64."
+      "value": 4,
+      "why": "That is clone K, with 16 times as many cells."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        {
-         "fn": "log10",
-         "args": [
-          {
-           "fn": "div",
-           "args": [
-            153600,
-            150
-           ]
-          }
-         ]
-        },
-        {
-         "fn": "log10",
-         "args": [
-          2
-         ]
-        }
-       ]
-      },
-      "why": "That counts from day 0. Start at day 3."
-     }
-    ]
-   }
-  },
-  {
-   "id": "gbi-antigens-b-t-cells-10",
-   "unit": "immune-system",
-   "topic": "antigens-b-t-cells",
-   "type": "numeric",
-   "practice": "4",
-   "level": "apply",
-   "diff": 2,
-   "q": "If the pace of days 3 to 6 is kept, how many hours does one doubling take?",
-   "stimulus": "antigens-b-t-cells-s3",
-   "why": {
-    "correct": "Three days are 72 hours, and $\\frac{72}{6} = 12$ hours. From day 6 to day 7 there is just one doubling, so the pace is slowing."
-   },
-   "numeric": {
-    "from": {
-     "fn": "div",
-     "args": [
-      72,
-      6
-     ]
-    },
-    "prob": false,
-    "unit": "h",
-    "askUnit": false,
-    "tol": 0.1,
-    "mistakes": [
-     {
-      "value": 0.5,
-      "why": "That is in days. Multiply by 24."
+      "value": 1024,
+      "why": "Halving the number does not count doublings. Count how often you double 1 to reach 2,048."
      }
     ]
    }
@@ -468,22 +440,22 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Where do the 307,200 cells of day 7 come from?",
+   "q": "Where do the 10,240 cells of clone J come from?",
    "stimulus": "antigens-b-t-cells-s3",
    "options": [
-    "T cells changed their receptors to fit the protein",
-    "The protein was built into many T cells",
+    "Other B cells changed their receptors to fit the protein",
+    "The protein was built into many B cells",
     "The few that fitted divided again and again",
-    "The liver made new T cells for this protein"
+    "The liver made new B cells for this protein"
    ],
    "correct": 2,
    "why": {
     "correct": "The antigen selects. It does not instruct.",
     "options": [
-     "A mature T cell keeps the receptor it has.",
+     "The receptor genes show that they belong to one clone, which was there on day 0.",
      "The antigen is bound. It does not become part of the cell.",
      "Right: this is clonal selection.",
-     "T cells mature in the thymus, before they meet the antigen."
+     "B cells come from the bone marrow, and nothing there knows which antigen will come."
     ]
    }
   },
@@ -495,7 +467,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What would the count for a different, unrelated antigen look like over the same week?",
+   "q": "What would the count for a B cell clone that fits a different, unrelated antigen look like over the same week?",
    "stimulus": "antigens-b-t-cells-s3",
    "options": [
     "It would stay about the same",
@@ -600,30 +572,30 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "About 1 naive T cell in 200,000 fits a certain piece of a virus. A mouse has about 40 million such cells. How many of them fit?",
+   "q": "A stain marks the naive T cells of a mouse that fit one piece of a virus. It finds 240 of them among 36 million naive T cells. One cell in how many fits?",
    "why": {
-    "correct": "$\\frac{40{,}000{,}000}{200{,}000} = 200$ cells."
+    "correct": "$\\frac{36{,}000{,}000}{240} = 150{,}000$, so about 1 cell in 150,000."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      40000000.0,
-      200000
+      36000000.0,
+      240
      ]
     },
     "prob": false,
-    "tol": 1,
+    "tol": 100,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        40000000.0,
-        20000
+        36000000.0,
+        2400
        ]
       },
-      "why": "Check the zeros: 200,000 goes into 40 million 200 times."
+      "why": "Check the zeros: 240 goes into 36 million 150,000 times."
      }
     ]
    }
