@@ -1,0 +1,62 @@
+<p>Picture a cell with a high level of K<sup>+</sup> inside and one kind of open channel, for K<sup>+</sup>. Potassium starts to leave. A moment later the net flow has stopped, although the gradient is as steep as before. Something is holding the potassium in. That something is a voltage, and the potassium made it.</p>
+
+<h2>How a gradient becomes a voltage</h2>
+<p>Follow the charges. K<sup>+</sup> carries a positive charge out, and its negative partners cannot follow. The inside is left slightly negative, and the outside slightly positive. This voltage across the membrane is the <b>membrane potential</b>. We always give it as inside minus outside.</p>
+<figure id="fig-chambers" data-fig="nernst-equilibrium-potential-chambers"><figcaption>Only the charges right at the membrane are out of balance. The two solutions stay as they were.</figcaption></figure>
+<p>Now two forces act on each K<sup>+</sup>:</p>
+<ul>
+<li><b>The concentration gradient</b> pushes it out.</li>
+<li><b>The electrical pull</b> of the negative inside draws it back.</li>
+</ul>
+<p>Together they are the <b>electrochemical gradient</b>. The more K<sup>+</sup> leaves, the stronger the pull, until as much K<sup>+</sup> enters as leaves. The voltage at which this happens is the <b>equilibrium potential</b> of the ion, written <i>E</i><sub>K</sub>. It is also called the Nernst potential.</p>
+<p>How many ions does it take? In a cell 20 μm across, about 1 K<sup>+</sup> in every 50,000. The voltage is large because the charges sit right on the two faces of a very thin membrane. So a membrane potential can change in an instant while the concentrations stay the same.</p>
+
+<h2>The Nernst equation</h2>
+<p>The <b>Nernst equation</b> turns two concentrations into that voltage. At body temperature, 37 °C:</p>
+<p>$$E = \frac{61.5}{z} \times \log\frac{C_{out}}{C_{in}}$$</p>
+<p><i>E</i> is in millivolts, <i>z</i> is the charge of the ion with its sign, and the log is base 10. The 61.5 holds the gas constant, the temperature and the charge on a mole of ions. Books round it to 60, 61 or 62. In a dish at 20 °C it is about 58.</p>
+<p>Three things to notice:</p>
+<ul>
+<li>Only the <b>ratio</b> counts. 5 over 50 gives the same answer as 10 over 100.</li>
+<li>Each factor of 10 adds one step of 61.5 mV, or half a step if the charge is 2.</li>
+<li>If the two sides are equal, the log is 0 and so is the voltage.</li>
+</ul>
+<figure id="fig-lines" data-fig="nernst-equilibrium-potential-lines"><figcaption>Four ions with their usual concentrations. The slope of each line depends on the charge.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Ion</th><th>Outside (mM)</th><th>Inside (mM)</th><th>Equilibrium potential</th></tr></thead>
+<tbody>
+<tr><th>K<sup>+</sup></th><td>4</td><td>145</td><td>−96 mV</td></tr>
+<tr><th>Na<sup>+</sup></th><td>140</td><td>12</td><td>+66 mV</td></tr>
+<tr><th>Cl<sup>−</sup></th><td>114</td><td>5 to 15</td><td>about −85 to −55 mV</td></tr>
+<tr><th>Ca<sup>2+</sup> (free)</th><td>about 1.2</td><td>about 0.0001</td><td>about +125 mV</td></tr>
+</tbody>
+</table>
+<p>These are typical values for a human cell. Tables differ by a few millimolar, so yours may show −90 mV for K<sup>+</sup> or +60 mV for Na<sup>+</sup>. Use the numbers you are given.</p>
+<div class="worked">
+<p><b>Worked problem: check the sign before you calculate.</b> A muscle cell has 4.5 mM K<sup>+</sup> outside and 160 mM inside. Find <i>E</i><sub>K</sub>.</p>
+<p><b>1. Predict the sign.</b> K<sup>+</sup> wants to leave. A positive ion is held in by a negative inside, so the answer is negative.</p>
+<p><b>2. Ratio, outside over inside.</b> 4.5/160 = 0.0281.</p>
+<p><b>3. Log.</b> log 0.0281 = −1.55.</p>
+<p><b>4. Multiply.</b> 61.5 × (−1.55) = −95 mV. The sign matches the prediction.</p>
+</div>
+<p>The sign check works for any ion. Ask which way it wants to go, then ask which inside voltage would stop it. Na<sup>+</sup> wants in, and a positive inside would stop it. Cl<sup>−</sup> also wants in, but it is negative, so a negative inside stops it.</p>
+<div class="worked">
+<p><b>Worked problem: potassium in the blood goes up.</b> K<sup>+</sup> outside a cell rises from 4 to 7 mM while the inside stays at 145 mM. How far does <i>E</i><sub>K</sub> move?</p>
+<p><b>1. Before.</b> 61.5 × log(4/145) = −96 mV.</p>
+<p><b>2. After.</b> 61.5 × log(7/145) = 61.5 × (−1.316) = −81 mV.</p>
+<p><b>3. Change.</b> 15 mV less negative.</p>
+<p><b>4. Shortcut.</b> The inside did not change, so the shift is 61.5 × log(7/4) = 15 mV.</p>
+<p>Three millimolar sounds small. But 4 mM is a small number, so the ratio changes a lot. This is why the body guards K<sup>+</sup> in the blood so tightly. The same 3 mM added to 140 mM of Na<sup>+</sup> would shift its equilibrium potential by less than 1 mV.</p>
+</div>
+
+<h2>What the number does not say</h2>
+<p>An equilibrium potential belongs to an <i>ion</i>. It is not the voltage of the cell. It tells you where that ion would take the cell if it were the only one that could cross. Real membranes let several ions through at once, and the next two topics put them together.</p>
+<p>It also says nothing about how many channels are open. With one open channel or a thousand, the balance point is the same. More channels only get there faster.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> Outside goes on top. The sign check catches this.</li>
+<li><b>Forgetting the charge.</b> Divide by −1 for Cl<sup>−</sup> and by 2 for Ca<sup>2+</sup>.</li>
+<li><b>Using the natural log with 61.5.</b> With ln, the factor is 26.7.</li>
+<li><b>Saying that flow has stopped.</b> <i>Net</i> flow has stopped. Ions still cross both ways.</li>
+</ul>

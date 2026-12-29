@@ -1,0 +1,72 @@
+{
+ "topic": "nernst-equilibrium-potential",
+ "hook": "A cell the size of a dust grain can hold a voltage across its skin of oil. It needs no battery. A difference in potassium and a hole that only potassium fits through will do it.",
+ "prereq": [
+  {
+   "q": "Potassium is higher inside a cell. Which way does it diffuse through an open channel?",
+   "options": [
+    "Out of the cell",
+    "Into the cell",
+    "Both ways, with no net flow"
+   ],
+   "correct": 0,
+   "why": "Net movement runs from high to low concentration.",
+   "review": "diffusion-ficks-law"
+  },
+  {
+   "q": "What decides which ions can use a channel?",
+   "options": [
+    "The fit and charge of its pore",
+    "The amount of ATP in the cell",
+    "The size of the whole cell"
+   ],
+   "correct": 0,
+   "why": "Each channel type has a narrow filter that suits one ion or a few.",
+   "review": "channels-carriers"
+  }
+ ],
+ "figure": {
+  "figure": "nernst-equilibrium-potential-chambers",
+  "caption": "The first ions to cross build a voltage. The voltage then holds back the rest."
+ },
+ "chain": [
+  {
+   "cause": "Channels let only K<sup>+</sup> through",
+   "effect": "K<sup>+</sup> leaves down its concentration gradient"
+  },
+  {
+   "cause": "Positive charge leaves alone",
+   "effect": "the inside becomes negative"
+  },
+  {
+   "cause": "The negative inside pulls K<sup>+</sup> back",
+   "effect": "net flow slows as the voltage grows"
+  },
+  {
+   "cause": "Pull equals push",
+   "effect": "net flow is zero, at the equilibrium potential"
+  }
+ ],
+ "ideas": [
+  "Voltage is always inside minus outside.",
+  "At 37 °C, <i>E</i> = (61.5/<i>z</i>) × log(outside/inside). Some classes round 61.5 to 60, 61 or 62.",
+  "Typical values: K<sup>+</sup> about −90, Na<sup>+</sup> about +60, Cl<sup>−</sup> about −65, Ca<sup>2+</sup> about +120 mV.",
+  "A tenfold change in the ratio moves <i>E</i> by 61.5 mV for a charge of 1, and by half that for a charge of 2.",
+  "Very few ions move, so concentrations stay the same."
+ ],
+ "misconception": {
+  "wrong": "The voltage appears because the concentrations have evened out.",
+  "right": "The concentrations hardly change. About 1 K<sup>+</sup> in 50,000 leaves a cell 20 μm across, and the gradient stays in place, balanced by the voltage."
+ },
+ "check": [
+  "hph-nernst-equilibrium-potential-1",
+  "hph-nernst-equilibrium-potential-2",
+  "hph-nernst-equilibrium-potential-3",
+  "hph-nernst-equilibrium-potential-5",
+  "hph-nernst-equilibrium-potential-6",
+  "hph-nernst-equilibrium-potential-9",
+  "hph-nernst-equilibrium-potential-14",
+  "hph-nernst-equilibrium-potential-16"
+ ],
+ "summary": "Give an ion a concentration difference and its own open channel, and it builds a voltage. The voltage grows until its pull equals the push of the gradient. That is the equilibrium potential, and the Nernst equation finds it from the charge and the two concentrations. For K<sup>+</sup> it is near −90 mV, and for Na<sup>+</sup> near +60 mV."
+}
