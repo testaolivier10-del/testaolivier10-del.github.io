@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "controls-blinding-s1": {
+   "kind": "quantitative",
+   "title": "A menthol patch for headaches",
+   "text": "150 adults with frequent headaches are split by lot into three groups of 50. One group gets nothing for a month. One wears a plain patch that smells of mint. One wears the same patch with menthol. The table shows how many fewer headache days they had than in the month before.",
+   "invented": true,
+   "table": {
+    "caption": "Headache days saved in one month (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean drop in headache days"
+    ],
+    "rows": [
+     [
+      "No patch",
+      "0.8"
+     ],
+     [
+      "Plain patch (placebo)",
+      "2.1"
+     ],
+     [
+      "Menthol patch",
+      "3.0"
+     ]
+    ]
+   }
+  },
+  "controls-blinding-s2": {
+   "kind": "quantitative",
+   "title": "Looking for a fish virus in pond water",
+   "text": "A lab test makes a sample glow if it holds DNA of a certain fish virus. Each run tests a pond sample next to two others: pure water, and water to which virus DNA was added.",
+   "invented": true,
+   "table": {
+    "caption": "Five runs of the test (invented data for practice)",
+    "cols": [
+     "Run",
+     "Pure water",
+     "Water with virus DNA",
+     "Pond sample"
+    ],
+    "rows": [
+     [
+      "1",
+      "dark",
+      "glows",
+      "glows"
+     ],
+     [
+      "2",
+      "dark",
+      "glows",
+      "dark"
+     ],
+     [
+      "3",
+      "glows",
+      "glows",
+      "glows"
+     ],
+     [
+      "4",
+      "dark",
+      "dark",
+      "dark"
+     ],
+     [
+      "5",
+      "dark",
+      "glows",
+      "glows"
+     ]
+    ]
+   }
+  },
+  "controls-blinding-s3": {
+   "kind": "quantitative",
+   "title": "Two raters, one set of photos",
+   "text": "Photos of 60 mouse wounds are scored for healing from 0 to 10. Half of the mice got a new gel, the others got the same gel without the active part. Rater 1 knows which mouse is which. Rater 2 sees the photos in mixed order with code numbers.",
+   "invented": true,
+   "table": {
+    "caption": "Mean healing scores (invented data for practice)",
+    "cols": [
+     "Rater",
+     "Mean score, new gel",
+     "Mean score, plain gel"
+    ],
+    "rows": [
+     [
+      "1: knows the groups",
+      "7.4",
+      "5.2"
+     ],
+     [
+      "2: does not know",
+      "6.3",
+      "6.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-controls-blinding-1",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the job of a control group?",
+   "options": [
+    "To make the study larger and so more precise",
+    "To give unlucky people a chance to be treated later",
+    "To show what happens without the thing being tested",
+    "To check that the instruments give exact readings"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"It got better\" means little. \"It got better than the control group\" means something.",
+    "options": [
+     "Each group adds units, but that is not what a control group is for.",
+     "Some studies do offer that. It is a courtesy and not the purpose.",
+     "Right: the effect is the difference from that group.",
+     "Calibration does that."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-2",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much of the drop is due to the menthol itself, in days?",
+   "stimulus": "controls-blinding-s1",
+   "why": {
+    "correct": "The two patches differ in just the menthol: $3.0 - 2.1 = 0.9$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.0,
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.0,
+      "why": "That includes what a plain patch does and what time does. Subtract the placebo group."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.0,
+        0.8
+       ]
+      },
+      "why": "That compares menthol with nothing at all. It still includes the effect of wearing a patch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-3",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large is the effect of wearing a patch and expecting help, without any menthol, in days?",
+   "stimulus": "controls-blinding-s1",
+   "why": {
+    "correct": "Compare the plain patch with no patch: $2.1 - 0.8 = 1.3$ days. This is the placebo effect in this study."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.1,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "The group without a patch improved by 0.8 days anyway. Subtract that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-4",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the drop in the menthol group would have come without menthol? Write the setup, then give the number.",
+   "stimulus": "controls-blinding-s1",
+   "why": {
+    "correct": "The plain patch gave 2.1 of the 3.0 days: $\\frac{2.1}{3.0} \\times 100 = 70$ percent."
+   },
+   "setup": {
+    "answer": "2.1 / 3.0 * 100",
+    "mistakes": [
+     {
+      "expr": "(3.0 - 2.1) / 3.0 * 100",
+      "why": "That is the part that menthol added. The question asks about the rest."
+     },
+     {
+      "expr": "0.8 / 3.0 * 100",
+      "why": "That leaves out the effect of wearing a patch. The plain patch shows both together."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2.1,
+         3.0
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "bst-controls-blinding-5",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did even the group without a patch have fewer headache days?",
+   "stimulus": "controls-blinding-s1",
+   "options": [
+    "They were given a placebo without being told",
+    "People tend to join a study in a bad month",
+    "They have taken menthol in secret",
+    "Counting headaches cures some of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many complaints come and go. Without this group, the change over time would be credited to the patch.",
+    "options": [
+     "The table says that they got nothing.",
+     "Right: after a bad month, an ordinary one is likely to follow, with or without treatment.",
+     "Nothing suggests that, and it is not needed to explain a small change.",
+     "There is a simpler reason, which has to do with when people sign up."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-6",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In how many of the five runs can you trust the result for the pond sample?",
+   "stimulus": "controls-blinding-s2",
+   "why": {
+    "correct": "A run counts if pure water stays dark and the sample with added DNA glows: runs 1, 2 and 5. That is $5 - 2 = 3$ runs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Check the two other samples of each run. In runs 3 and 4 one of them did not behave."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of runs that failed, or of trusted runs that glow. Run 2 is sound too, although its pond sample is dark."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-7",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does run 3 tell you?",
+   "stimulus": "controls-blinding-s2",
+   "options": [
+    "Nothing about the pond, since even pure water glows",
+    "The pond holds virus, since its sample glows",
+    "The pond holds no virus, since the control is wrong",
+    "The test misses the virus when it is there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A negative control catches false alarms.",
+    "options": [
+     "Right: the negative control failed. Something may have been contaminated with DNA.",
+     "Pure water glows as well, so a glow means nothing in this run.",
+     "A failed control does not show the opposite. It shows nothing.",
+     "The sample with added DNA did glow."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-8",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In run 4 the pond sample is dark. Why is it wrong to report \"no virus found, so the pond is clean\"?",
+   "stimulus": "controls-blinding-s2",
+   "options": [
+    "Pure water stayed dark, which it should not do",
+    "One dark sample needs two more to confirm it",
+    "The pond sample was darker than pure water",
+    "The run could not have shown the virus anyway"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A positive control makes a \"nothing found\" believable.",
+    "options": [
+     "Pure water should stay dark. That part went well.",
+     "More dark samples from the same faulty run would not help.",
+     "The table does not say so, and both count as dark.",
+     "Right: water with added DNA stayed dark, so the test did not work that day."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-9",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What effect of the new gel does rater 2 find, in points?",
+   "stimulus": "controls-blinding-s3",
+   "why": {
+    "correct": "$6.3 - 6.0 = 0.3$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.3,
+      6.0
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.2
+       ]
+      },
+      "why": "That is the effect according to rater 1, who knew the groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-10",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many points of the effect found by rater 1 disappear when the rater does not know the groups?",
+   "stimulus": "controls-blinding-s3",
+   "why": {
+    "correct": "Rater 1 finds $7.4 - 5.2 = 2.2$ points and rater 2 finds 0.3. So $2.2 - 0.3 = 1.9$ points vanish."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        6.3,
+        6.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.4,
+        6.3
+       ]
+      },
+      "why": "That compares the raters on the new gel alone. Work out the effect for each rater first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-11",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation of the gap between the raters?",
+   "stimulus": "controls-blinding-s3",
+   "options": [
+    "Rater 1 cheated to make the gel look good",
+    "Rater 2 has less experience with wounds",
+    "Rater 1 expected healing and scored that way",
+    "The mice healed faster when rater 1 looked"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is measurement bias. Code numbers and mixed order cost little and remove it.",
+    "options": [
+     "Possible but not needed. Honest people see what they expect.",
+     "That would add scatter to both groups, and not a lean toward one.",
+     "Right: scores leave room for judgment, and expectations fill it.",
+     "Both raters scored the same photos."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-12",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which response would knowing the groups do the least harm?",
+   "stimulus": "controls-blinding-s3",
+   "options": [
+    "How lively a mouse seems",
+    "Whether a mouse is alive on day 30",
+    "How red the skin looks",
+    "How much pain a face shows"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The softer the measurement, the more it needs blinding. Blinding is still worth having for hard ones, since it also keeps the care equal.",
+    "options": [
+     "\"Seems\" leaves a lot of room for judgment.",
+     "Right: two people would hardly disagree on this.",
+     "Redness judged by eye depends on who looks.",
+     "Such scores can be useful, but expectations shift them easily."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-13",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug dissolves in alcohol and is dripped onto cells in a dish. What should the control dishes get?",
+   "options": [
+    "The same amount of alcohol without the drug",
+    "Nothing, so that the cells stay as they are",
+    "The same amount of water without the drug",
+    "Half of the dose of the drug, in alcohol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the control in each detail but one. A control of this kind is often called a vehicle control.",
+    "options": [
+     "Right: then just the drug differs. Alcohol alone could harm cells.",
+     "Then drug and alcohol differ together, and you cannot tell which one acted.",
+     "Water does not show what the alcohol does.",
+     "That is a second treatment. It does not show what happens without the drug."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-14",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A trial compares a yoga class with a stretching class for back pain. The people know which class they attend. What can the researchers still do?",
+   "options": [
+    "Give up, since blinding is impossible here",
+    "Tell each group that the other class is useless",
+    "Ask the yoga teacher to score the pain of both groups",
+    "Have the pain scores collected by someone who is not told"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Report who was blinded. Here it was the assessors, but not the patients.",
+    "options": [
+     "Part of the blinding is still possible.",
+     "That would create the very expectations that blinding is meant to avoid.",
+     "The teacher knows the groups and has a stake in the result.",
+     "Right: the assessors can be blinded even when the patients cannot."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-15",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about placebos are right? Select all that apply.",
+   "options": [
+    "They help to separate the drug from the act of being treated",
+    "They cure an infection about as well as a drug would",
+    "They are used when patients know which group they are in",
+    "They may be replaced by the best existing treatment"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A control group can get a placebo, the usual treatment or nothing. It depends on the question and on what is right for the patients.",
+    "options": [
+     "Right: both groups get the act of being treated.",
+     "The placebo effect is seen mostly in things people feel and report, such as pain. It does not kill germs.",
+     "If patients know, the placebo cannot do its job.",
+     "Right: when a good treatment exists, the new one is usually compared with that, for ethical reasons."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-16",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a sham operation?",
+   "options": [
+    "An operation that was stopped before it was finished",
+    "A fake operation that leaves out the step being tested",
+    "An operation done by a student under supervision",
+    "An older operation that the new one is meant to replace"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It does for surgery what a pill without the drug does for medicine. It carries some risk, so it needs a strong reason and full consent.",
+    "options": [
+     "Its steps are planned from the start.",
+     "Right: the patient has the same preparation, cuts and care.",
+     "Who operates does not make it a sham.",
+     "That would be a comparison with the usual treatment."
+    ]
+   }
+  },
+  {
+   "id": "bst-controls-blinding-17",
+   "unit": "study-design",
+   "topic": "controls-blinding",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team tests whether magnets sewn into a wristband ease wrist pain. Complete the plan.",
+   "why": {
+    "correct": "A placebo and a double-blind plan. One more trap: people can find out with a paper clip, so ask them at the end what they think they wore."
+   },
+   "specific": {
+    "frame": "The control group wears ___. The people ___ whether their band has magnets. The nurse who asks about pain ___ either.",
+    "slots": {
+     "a": {
+      "label": "Control",
+      "options": [
+       "the same band without magnets",
+       "no band",
+       "a band with stronger magnets"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the band itself differs as well as the magnets.",
+       "2": "That is another treatment and not a control."
+      }
+     },
+     "b": {
+      "label": "Patients",
+      "options": [
+       "are not told",
+       "are told"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their expectations would then differ between the groups."
+      }
+     },
+     "c": {
+      "label": "Assessor",
+      "options": [
+       "does not know",
+       "decides, but does not know"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lots should decide who gets which band, and not the nurse."
+      }
+     }
+    },
+    "model": "The control group wears the same band without magnets. The people are not told whether their band has magnets. The nurse who asks about pain does not know either."
+   }
+  }
+ ]
+}

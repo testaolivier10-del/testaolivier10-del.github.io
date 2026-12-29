@@ -2343,6 +2343,79 @@
    ]
   },
   {
+   "id": "mean",
+   "term": "mean (average)",
+   "aliases": [],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "numerical-variable"
+   ]
+  },
+  {
+   "id": "median",
+   "term": "median",
+   "aliases": [],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "numerical-variable"
+   ]
+  },
+  {
+   "id": "mode",
+   "term": "mode",
+   "aliases": [
+    "modes"
+   ],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "frequency"
+   ]
+  },
+  {
+   "id": "resistant-statistic",
+   "term": "resistant statistic",
+   "aliases": [
+    "resistant measure",
+    "robust statistic"
+   ],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "outlier",
+    "median"
+   ]
+  },
+  {
+   "id": "weighted-mean",
+   "term": "weighted mean",
+   "aliases": [
+    "weighted average"
+   ],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "mean"
+   ]
+  },
+  {
+   "id": "trimmed-mean",
+   "term": "trimmed mean",
+   "aliases": [],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "mean",
+    "outlier"
+   ]
+  },
+  {
+   "id": "geometric-mean",
+   "term": "geometric mean",
+   "aliases": [],
+   "taughtIn": "mean-median-mode",
+   "dependsOn": [
+    "mean",
+    "skewed-distribution"
+   ]
+  },
+  {
    "id": "observational-study",
    "term": "observational study",
    "aliases": [
@@ -2454,6 +2527,97 @@
    "taughtIn": "confounding-cause",
    "dependsOn": [
     "association"
+   ]
+  },
+  {
+   "id": "control-group",
+   "term": "control group",
+   "aliases": [
+    "control groups"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "designed-experiment"
+   ]
+  },
+  {
+   "id": "negative-control",
+   "term": "negative control",
+   "aliases": [
+    "negative controls"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "control-group"
+   ]
+  },
+  {
+   "id": "positive-control",
+   "term": "positive control",
+   "aliases": [
+    "positive controls"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "control-group"
+   ]
+  },
+  {
+   "id": "placebo",
+   "term": "placebo",
+   "aliases": [
+    "placebos"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "control-group"
+   ]
+  },
+  {
+   "id": "placebo-effect",
+   "term": "placebo effect",
+   "aliases": [
+    "placebo response"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "placebo"
+   ]
+  },
+  {
+   "id": "sham-procedure",
+   "term": "sham procedure",
+   "aliases": [
+    "sham surgery",
+    "sham"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "placebo"
+   ]
+  },
+  {
+   "id": "blinding",
+   "term": "blinding",
+   "aliases": [
+    "blinded",
+    "unblinded",
+    "masking"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "measurement-bias"
+   ]
+  },
+  {
+   "id": "double-blind",
+   "term": "double-blind",
+   "aliases": [
+    "single-blind"
+   ],
+   "taughtIn": "controls-blinding",
+   "dependsOn": [
+    "blinding"
    ]
   },
   {
@@ -2630,6 +2794,76 @@
    "taughtIn": "vital-statistics-adjusted-rates",
    "dependsOn": [
     "age-specific-rate"
+   ]
+  },
+  {
+   "id": "two-by-two-table",
+   "term": "two-by-two table",
+   "aliases": [
+    "2 × 2 table",
+    "2-by-2 table",
+    "two-by-two tables"
+   ],
+   "taughtIn": "risk-ratio-difference",
+   "dependsOn": [
+    "incidence-proportion"
+   ]
+  },
+  {
+   "id": "risk-ratio",
+   "term": "risk ratio",
+   "aliases": [
+    "relative risk",
+    "risk ratios"
+   ],
+   "taughtIn": "risk-ratio-difference",
+   "dependsOn": [
+    "incidence-proportion",
+    "two-by-two-table"
+   ]
+  },
+  {
+   "id": "risk-difference",
+   "term": "risk difference",
+   "aliases": [
+    "absolute risk reduction",
+    "risk differences"
+   ],
+   "taughtIn": "risk-ratio-difference",
+   "dependsOn": [
+    "incidence-proportion",
+    "two-by-two-table"
+   ]
+  },
+  {
+   "id": "relative-risk-reduction",
+   "term": "relative risk reduction",
+   "aliases": [],
+   "taughtIn": "risk-ratio-difference",
+   "dependsOn": [
+    "risk-ratio"
+   ]
+  },
+  {
+   "id": "number-needed-to-treat",
+   "term": "number needed to treat",
+   "aliases": [
+    "NNT"
+   ],
+   "taughtIn": "risk-ratio-difference",
+   "dependsOn": [
+    "risk-difference"
+   ]
+  },
+  {
+   "id": "number-needed-to-harm",
+   "term": "number needed to harm",
+   "aliases": [
+    "NNH"
+   ],
+   "taughtIn": "risk-ratio-difference",
+   "dependsOn": [
+    "risk-difference"
    ]
   },
   {
