@@ -1,0 +1,658 @@
+{
+ "stimuli": {
+  "emerging-viruses-prions-s1": {
+   "kind": "quantitative",
+   "title": "A fever in a river town",
+   "text": "Six people in a river town fall ill with an unknown virus. A lab reads the same 2,000 nucleotides of its RNA from each person and from viruses found in animals nearby. The table shows how many of them differ from patient 1.",
+   "invented": true,
+   "table": {
+    "caption": "RNA compared with patient 1 (invented data for practice)",
+    "cols": [
+     "Virus sample from",
+     "Nucleotides that differ from patient 1"
+    ],
+    "rows": [
+     [
+      "Patients 2 to 6",
+      "0 to 2"
+     ],
+     [
+      "Raccoon dogs at a fur farm",
+      "8"
+     ],
+     [
+      "Bats in a cave nearby",
+      "90"
+     ],
+     [
+      "Pigs in the town",
+      "610"
+     ]
+    ]
+   }
+  },
+  "emerging-viruses-prions-s2": {
+   "kind": "quantitative",
+   "title": "Extracts and hamsters",
+   "text": "A lab takes brain extract from a hamster that died of a prion disease and injects it into four groups of hamsters. The groups differ in how many working copies of the gene for the normal prion protein they have.",
+   "invented": true,
+   "table": {
+    "caption": "A prion disease in four groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "Copies of the gene",
+     "Extract",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "untreated",
+      "ill after 140 days"
+     ],
+     [
+      "2",
+      "2",
+      "treated with enzymes that destroy DNA and RNA",
+      "ill after 143 days"
+     ],
+     [
+      "3",
+      "1",
+      "untreated",
+      "ill after 270 days"
+     ],
+     [
+      "4",
+      "0",
+      "untreated",
+      "healthy after 600 days"
+     ]
+    ]
+   }
+  },
+  "emerging-viruses-prions-s3": {
+   "kind": "quantitative",
+   "title": "From one case to many",
+   "text": "In a town where nobody is immune, each person with virus W infects 3 others on average. Each round takes 5 days.",
+   "invented": true,
+   "table": {
+    "caption": "Virus W (invented data for practice)",
+    "cols": [
+     "Round",
+     "New cases"
+    ],
+    "rows": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "9"
+     ],
+     [
+      "3",
+      "27"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-emerging-viruses-prions-1",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the nucleotides are the same in patient 1 and in the bat virus?",
+   "stimulus": "emerging-viruses-prions-s1",
+   "why": {
+    "correct": "$\\frac{2{,}000 - 90}{2{,}000} = 0.955$, or 95.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2000,
+        90
+       ]
+      },
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        2000
+       ]
+      },
+      "why": "That is the percent that differ. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-2",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "From which animals did the virus most likely pass to people?",
+   "stimulus": "emerging-viruses-prions-s1",
+   "options": [
+    "Bats, because many viruses come from bats",
+    "Raccoon dogs, because their virus is the closest match",
+    "Pigs, because they live nearest to people",
+    "The animals played no part, because their viruses are not identical"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fewest differences means the most recent common ancestor among these samples.",
+    "options": [
+     "Here the bat virus differs far more than that of the raccoon dogs.",
+     "Right: 8 differences point to a recent shared ancestor.",
+     "Their virus differs most. It is a distant relative.",
+     "A virus changes a little as it is copied. A close match is enough."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-3",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The viruses of the six patients are almost identical. What does that suggest?",
+   "stimulus": "emerging-viruses-prions-s1",
+   "options": [
+    "One recent start, and spread from there",
+    "The virus does not mutate",
+    "The virus has been in people for hundreds of years",
+    "The patients are members of one family"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Little variety in the samples means little time since the start.",
+    "options": [
+     "Right: six separate jumps from different animals would show more variety.",
+     "There are up to 2 differences after a short time, so it does.",
+     "Then the samples would differ much more.",
+     "Relatives can catch different viruses, and strangers the same one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-4",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which next steps would test the idea that the fur farm was the source? Select all that apply.",
+   "stimulus": "emerging-viruses-prions-s1",
+   "options": [
+    "Test the farm workers for signs of a past infection",
+    "Read more of the pig virus from the town",
+    "Ask whether the first patients had contact with the farm",
+    "Give the patients antibiotics and see whether they recover"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A match in RNA is one clue. Contacts and dates are others.",
+    "options": [
+     "Right: they would have met the virus first.",
+     "Not right: this virus is too different to be the source.",
+     "Right: the order of cases and contacts can support or weaken the idea.",
+     "Not right: antibiotics do not act on viruses, and it says nothing about the source."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-5",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do groups 1 and 2 show together?",
+   "stimulus": "emerging-viruses-prions-s2",
+   "options": [
+    "That the disease needs a virus",
+    "That the enzymes cure the disease in most cases",
+    "That DNA and RNA are not needed",
+    "That the hamsters had different genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare groups that differ in one thing. Here it is the enzyme treatment.",
+    "options": [
+     "A virus would lose its genome to the enzymes.",
+     "Group 2 fell ill almost as fast.",
+     "Right: destroying them made no real difference.",
+     "Both groups have two copies of the gene."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-6",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did group 4 stay healthy?",
+   "stimulus": "emerging-viruses-prions-s2",
+   "options": [
+    "Their immune defense destroyed the extract",
+    "The extract had lost its power by then",
+    "They were given a smaller amount",
+    "They had no normal protein to convert"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No raw material, no chain reaction.",
+    "options": [
+     "Nothing in the table points to the immune defense.",
+     "The same untreated extract made groups 1 and 3 ill.",
+     "The table names no difference in the amount.",
+     "Right: a prion can only turn copies of that protein into its own shape."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-7",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Group 3 fell ill later than group 1. Which explanation fits the idea of a chain reaction best?",
+   "stimulus": "emerging-viruses-prions-s2",
+   "options": [
+    "One copy of the gene is enough to repair misfolded protein",
+    "With less normal protein, conversion goes more slowly",
+    "Group 3 made a different protein",
+    "Group 3 was infected with a weaker prion"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Half the raw material, about half the speed.",
+    "options": [
+     "Then group 1, with two copies, should do better, not worse.",
+     "Right: each conversion needs a normal protein to meet a misfolded one.",
+     "Its one copy is a normal copy of the same gene.",
+     "All groups got extract from the same animal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-8",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of new cases in round 7. Then give the number.",
+   "stimulus": "emerging-viruses-prions-s3",
+   "why": {
+    "correct": "Each round multiplies by 3: $3^7 = 2{,}187$."
+   },
+   "setup": {
+    "answer": "3^7",
+    "mistakes": [
+     {
+      "expr": "3*7",
+      "why": "That adds 3 per round. The cases of each round infect 3 others each."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       3,
+       7
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-9",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of a person’s contacts must be protected, so that each case infects just 1 other on average?",
+   "stimulus": "emerging-viruses-prions-s3",
+   "why": {
+    "correct": "Of every 3 people who would be infected, 2 have to be protected: $1 - \\frac{1}{3} = 0.67$, or 67%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "That is the share that may stay unprotected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-10",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "With testing and masks, a case of W infects 0.8 others on average. What happens to the outbreak?",
+   "stimulus": "emerging-viruses-prions-s3",
+   "options": [
+    "It grows, but more slowly",
+    "It stops at once",
+    "It shrinks and dies out",
+    "It stays at the same number of cases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The line between growing and shrinking is 1.",
+    "options": [
+     "Growth needs a number above 1.",
+     "New cases still appear for a while. Each round is a little smaller.",
+     "Right: 100 cases lead to 80, then 64, then 51.",
+     "That happens when the number is exactly 1."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-11",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a prion?",
+   "options": [
+    "A misfolded protein that converts normal copies",
+    "A ring of RNA that infects plants",
+    "A virus without an envelope",
+    "A bacterium that lives in the cells of the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Prion diseases include Creutzfeldt-Jakob disease in people and scrapie in sheep.",
+    "options": [
+     "Right: it passes on a shape, not a genome.",
+     "That is a viroid.",
+     "A prion has no genome and no capsid.",
+     "A prion is not a cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-12",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What separates a viroid from a virus? Select all that apply.",
+   "options": [
+    "A viroid is made of protein alone",
+    "A viroid has no capsid",
+    "A viroid codes for no protein",
+    "A viroid can multiply outside a cell"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Viroid: RNA alone. Prion: protein alone. Virus: both, or DNA in place of RNA.",
+    "options": [
+     "Not right: that is a prion. A viroid is RNA.",
+     "Right: it is naked RNA.",
+     "Right: enzymes of the plant do all the work.",
+     "Not right: it needs a plant cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-13",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Creutzfeldt-Jakob disease affects about 1.5 people per million each year. How many new cases a year do you expect in a country of 38 million?",
+   "why": {
+    "correct": "$1.5 \\times 38 = 57$ cases a year. Real counts vary around this number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      38
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38,
+        1.5
+       ]
+      },
+      "why": "Multiply the rate per million by the number of millions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-14",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The influenza genome comes in 8 pieces. Two flu viruses infect one cell, and each new virus gets each piece from one of them at random. How many combinations are possible?",
+   "why": {
+    "correct": "Two choices for each of 8 pieces: $2^8 = 256$. Two of these are the original viruses, so 254 are new."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "You added 2 for each piece. Choices multiply."
+     },
+     {
+      "value": 64,
+      "why": "That is 8 squared. There are 2 choices for each of 8 pieces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-15",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can reassortment change a flu virus more suddenly than mutation does?",
+   "options": [
+    "Mutation leaves the surface proteins as they are",
+    "Reassortment makes the virus copy itself faster",
+    "Mutations are repaired in RNA viruses",
+    "A whole gene from another virus arrives in one step"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many small steps against one large step.",
+    "options": [
+     "It can, a little at a time.",
+     "It changes which genes come together, not the copying speed.",
+     "Their copying enzymes have little or no proofreading.",
+     "Right: for example, a surface protein that few people have met."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-16",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cooked beef from a sick cow can still carry prions. Why does cooking not help?",
+   "options": [
+    "Prions are protected by a thick cell wall",
+    "The misfolded form stays stable at kitchen heat",
+    "Prions sit in the bones, where heat does not reach",
+    "Cooking turns normal protein into prions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Food safety rules keep brain and spinal cord of cattle out of the food supply for this reason.",
+    "options": [
+     "A prion is a protein, not a cell.",
+     "Right: it resists temperatures that unfold most proteins.",
+     "They are found mostly in the brain and nerves.",
+     "Heat unfolds the normal protein. It does not make prions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-emerging-viruses-prions-17",
+   "unit": "viruses-prokaryotes",
+   "topic": "emerging-viruses-prions",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each description.",
+   "why": {
+    "correct": "“Pandemic” describes how far a disease spreads, not how severe it is."
+   },
+   "specific": {
+    "frame": "Cases rise well above the usual number in one region: ___. The same disease spreads over several continents: ___. A virus passes from bats to people: ___.",
+    "slots": {
+     "a": {
+      "label": "One region",
+      "options": [
+       "an epidemic",
+       "a pandemic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is for a spread over many countries."
+      }
+     },
+     "b": {
+      "label": "Several continents",
+      "options": [
+       "a pandemic",
+       "an epidemic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the word for a region."
+      }
+     },
+     "c": {
+      "label": "Bats to people",
+      "options": [
+       "spillover",
+       "reassortment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is mixing of genome pieces in one cell."
+      }
+     }
+    },
+    "model": "A rise in one region is an epidemic. A spread over continents is a pandemic. A jump from an animal to people is spillover."
+   }
+  }
+ ]
+}
