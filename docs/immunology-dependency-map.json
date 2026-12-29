@@ -5202,9 +5202,7 @@
   {
    "id": "double-negative-thymocyte",
    "term": "double-negative",
-   "aliases": [
-    "double negative"
-   ],
+   "aliases": [],
    "taughtIn": "thymus-t-cell-development",
    "dependsOn": [
     "thymocyte",
@@ -5214,9 +5212,7 @@
   {
    "id": "double-positive-thymocyte",
    "term": "double-positive",
-   "aliases": [
-    "double positive"
-   ],
+   "aliases": [],
    "taughtIn": "thymus-t-cell-development",
    "dependsOn": [
     "double-negative-thymocyte"
@@ -5225,9 +5221,7 @@
   {
    "id": "single-positive-thymocyte",
    "term": "single-positive",
-   "aliases": [
-    "single positive"
-   ],
+   "aliases": [],
    "taughtIn": "thymus-t-cell-development",
    "dependsOn": [
     "double-positive-thymocyte"
@@ -5774,6 +5768,102 @@
    ]
   },
   {
+   "id": "innate-lymphoid-cell",
+   "term": "innate lymphoid cell",
+   "aliases": [
+    "ILC",
+    "ILCs",
+    "ILC1",
+    "ILC2",
+    "ILC3",
+    "ILC2s",
+    "ILC3s"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "natural-killer-cell",
+    "master-transcription-factor"
+   ]
+  },
+  {
+   "id": "lymphoid-tissue-inducer-cell",
+   "term": "lymphoid tissue inducer cell",
+   "aliases": [
+    "LTi cell"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "innate-lymphoid-cell"
+   ]
+  },
+  {
+   "id": "gamma-delta-t-cell",
+   "term": "gamma delta T cell",
+   "aliases": [
+    "γδ T cell"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "gamma-delta-t-cell-receptor"
+   ]
+  },
+  {
+   "id": "phosphoantigen",
+   "term": "phosphoantigen",
+   "aliases": [
+    "butyrophilin"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "gamma-delta-t-cell"
+   ]
+  },
+  {
+   "id": "nkt-cell",
+   "term": "NKT cell",
+   "aliases": [
+    "natural killer T cell",
+    "iNKT cell",
+    "invariant NKT cell"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "cd1d"
+   ]
+  },
+  {
+   "id": "cd1d",
+   "term": "CD1d",
+   "aliases": [
+    "CD1",
+    "CD1 molecule"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "mhc-class-i"
+   ]
+  },
+  {
+   "id": "mait-cell",
+   "term": "MAIT cell",
+   "aliases": [
+    "mucosal-associated invariant T cell"
+   ],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "mr1"
+   ]
+  },
+  {
+   "id": "mr1",
+   "term": "MR1",
+   "aliases": [],
+   "taughtIn": "innate-like-lymphocytes",
+   "dependsOn": [
+    "mhc-class-i"
+   ]
+  },
+  {
    "id": "ig-alpha-beta",
    "term": "Igα/Igβ",
    "aliases": [
@@ -5837,6 +5927,88 @@
    "dependsOn": [
     "b-cell-receptor",
     "antigen-presentation"
+   ]
+  },
+  {
+   "id": "t-dependent-antigen",
+   "term": "T-dependent antigen",
+   "aliases": [
+    "T-dependent",
+    "thymus-dependent antigen"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "helper-t-cell",
+    "antigen"
+   ]
+  },
+  {
+   "id": "linked-recognition",
+   "term": "linked recognition",
+   "aliases": [
+    "linked help"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "t-dependent-antigen",
+    "antigen-presentation"
+   ]
+  },
+  {
+   "id": "hapten-carrier-effect",
+   "term": "hapten-carrier effect",
+   "aliases": [
+    "carrier effect"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "hapten",
+    "linked-recognition"
+   ]
+  },
+  {
+   "id": "t-b-border",
+   "term": "T-B border",
+   "aliases": [
+    "border of the follicle"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "lymphoid-follicle"
+   ]
+  },
+  {
+   "id": "icos",
+   "term": "ICOS",
+   "aliases": [
+    "ICOS ligand"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "helper-t-cell"
+   ]
+  },
+  {
+   "id": "plasmablast",
+   "term": "plasmablast",
+   "aliases": [
+    "plasmablasts"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "plasma-cell"
+   ]
+  },
+  {
+   "id": "extrafollicular-response",
+   "term": "extrafollicular response",
+   "aliases": [
+    "primary focus",
+    "extrafollicular focus"
+   ],
+   "taughtIn": "t-cell-help-b-cells",
+   "dependsOn": [
+    "plasmablast"
    ]
   }
  ],
