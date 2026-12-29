@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "complement-pathways-s1": {
+   "kind": "quantitative",
+   "title": "Serum with one protein missing",
+   "text": "Serum is the fluid of clotted blood, and it holds complement. A lab removes one protein at a time and adds the serum to three kinds of beads. The table gives the amount of C3b fixed to the beads, as a percent of that with full serum.",
+   "invented": true,
+   "table": {
+    "caption": "C3b fixed to beads (invented data for practice)",
+    "cols": [
+     "Missing from the serum",
+     "Beads with IgM bound",
+     "Beads with mannose",
+     "Beads with mold cell wall"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "C1q",
+      "12",
+      "98",
+      "97"
+     ],
+     [
+      "MBL",
+      "99",
+      "10",
+      "100"
+     ],
+     [
+      "C4",
+      "10",
+      "9",
+      "96"
+     ],
+     [
+      "factor B",
+      "40",
+      "35",
+      "3"
+     ],
+     [
+      "C3",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "complement-pathways-s2": {
+   "kind": "quantitative",
+   "title": "Which way in?",
+   "text": "Three kinds of bacteria are mixed with human serum. Then the serum is changed in one of two ways. The classical and lectin pathways need calcium. The alternative pathway needs magnesium, which is left in place. The table gives the percent of bacteria that carry C3b after 10 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria carrying C3b (invented data for practice)",
+    "cols": [
+     "Bacterium",
+     "Full serum",
+     "Calcium removed",
+     "Antibodies removed"
+    ],
+    "rows": [
+     [
+      "Strain 1",
+      "92",
+      "90",
+      "91"
+     ],
+     [
+      "Strain 2",
+      "88",
+      "6",
+      "4"
+     ],
+     [
+      "Strain 3",
+      "85",
+      "5",
+      "84"
+     ]
+    ]
+   }
+  },
+  "complement-pathways-s3": {
+   "kind": "quantitative",
+   "title": "From one antibody to a coat of C3b",
+   "text": "A simple model of the classical pathway: one activated C1 cuts 30 molecules of C4, and 20% of the C4b sticks to the microbe. Each C4b on the microbe forms one C3 convertase. Each convertase cuts 200 molecules of C3 before it falls apart, and 10% of the C3b sticks.",
+   "invented": true,
+   "table": {
+    "caption": "Numbers for the model (invented data for practice)",
+    "cols": [
+     "Step",
+     "Number"
+    ],
+    "rows": [
+     [
+      "C4 cut by one C1",
+      "30"
+     ],
+     [
+      "share of C4b that sticks",
+      "20%"
+     ],
+     [
+      "C3 cut by one convertase",
+      "200"
+     ],
+     [
+      "share of C3b that sticks",
+      "10%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-complement-pathways-1",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "At which step do the three complement pathways meet?",
+   "options": [
+    "Binding of MBL to a sugar",
+    "Binding of C1q to antibody",
+    "Cutting C4 into C4a and C4b",
+    "Cutting C3 into C3a and C3b"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three ways in, one center: C3.",
+    "options": [
+     "That starts the lectin pathway alone.",
+     "That starts the classical pathway alone.",
+     "The classical and lectin pathways share this step. The alternative pathway skips it.",
+     "Right: each pathway builds an enzyme that does this."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-2",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pathway do the beads with mold cell wall start?",
+   "stimulus": "complement-pathways-s1",
+   "options": [
+    "The classical pathway",
+    "The alternative pathway",
+    "The lectin pathway",
+    "A fourth, unknown pathway"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the row that brings the column close to zero.",
+    "options": [
+     "Removing C1q or C4 would then have a large effect.",
+     "Right: they need factor B and do well without C1q, MBL and C4.",
+     "Removing MBL or C4 would then have a large effect.",
+     "The data fit a known one: the beads need factor B and C3."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-3",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without C4, two kinds of beads get little C3b. What does this show?",
+   "stimulus": "complement-pathways-s1",
+   "options": [
+    "C4 is what binds to both antibody and mannose",
+    "C4 is a part of both C1q and MBL in the serum",
+    "C4 is needed to cut C3 on each kind of surface",
+    "Two of the pathways use C4 in their convertase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After the first step the classical and lectin pathways are the same.",
+    "options": [
+     "C1q binds the antibody, and MBL binds the mannose.",
+     "The rows show that removing one of the three does not give the same pattern as another.",
+     "The third kind of beads gets 96% without it.",
+     "Right: the classical and lectin pathways build the same enzyme from C4 and C2."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-4",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Beads with IgM start the classical pathway. Why do they lose 60% of their C3b when <b>factor B</b> is missing?",
+   "stimulus": "complement-pathways-s1",
+   "options": [
+    "Factor B is part of the enzyme made from C4 and C2",
+    "Factor B holds the IgM in place on the beads",
+    "The classical pathway starts with factor B on IgM",
+    "The alternative pathway normally amplifies the rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The alternative pathway is a way in and also a loudspeaker for the other two.",
+    "options": [
+     "That enzyme does not contain factor B.",
+     "The IgM was bound before the serum was added.",
+     "It starts with C1. Without C1q almost nothing is fixed.",
+     "Right: each new C3b can pick up factor B and form another convertase."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-5",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Serum from a patient gives 11, 10 and 98 on the three kinds of beads. Which protein might be missing?",
+   "stimulus": "complement-pathways-s1",
+   "options": [
+    "C1q",
+    "C3",
+    "Factor D",
+    "C2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pattern matches the row for C4, and C2 works at the same place.",
+    "options": [
+     "Then the beads with mannose would work well.",
+     "Then all the values would be near 0.",
+     "It works with factor B, so the third kind of beads would fail.",
+     "Right: like C4, it belongs to the classical and lectin pathways and not to the alternative one."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-6",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pathway marks strain 3?",
+   "stimulus": "complement-pathways-s2",
+   "options": [
+    "The lectin pathway",
+    "The classical pathway",
+    "The three pathways equally",
+    "The alternative pathway"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two yes or no questions separate the three pathways: calcium, and antibody.",
+    "options": [
+     "Right: it needs calcium and no antibody.",
+     "Then removing antibodies would have stopped it.",
+     "Then removing calcium would leave a good part of the marking.",
+     "Then it would work without calcium."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-7",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What starts the marking of strain 2?",
+   "stimulus": "complement-pathways-s2",
+   "options": [
+    "Phagocytes that swallow it",
+    "C3b that lands on it by chance",
+    "Sugars that MBL can bind",
+    "Antibodies already bound to it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The serum donor must have met this strain, or one like it, before.",
+    "options": [
+     "No cells were in the tube.",
+     "That needs neither antibody nor calcium.",
+     "Then it would work without antibodies.",
+     "Right: both changes stop it, which fits the classical pathway."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-8",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Serum from a person who has never met any of the three strains is used. What do you expect?",
+   "stimulus": "complement-pathways-s2",
+   "options": [
+    "The three strains are marked as well as before",
+    "Strains 1 and 3 are marked, and strain 2 is not",
+    "The three strains are left without any C3b",
+    "Strain 2 is marked, and strains 1 and 3 are not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Complement is part of innate immunity, and antibodies can use it as well.",
+    "options": [
+     "The marking of strain 2 fell to 4% without antibodies.",
+     "Right: the alternative and lectin pathways work before any antibody exists.",
+     "Two of the pathways belong to innate immunity and are ready from birth.",
+     "Strain 2 is the one that depends on antibody."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-9",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many C3 convertases does one activated C1 lead to?",
+   "stimulus": "complement-pathways-s3",
+   "why": {
+    "correct": "$30 \\times 0.20 = 6$ C4b on the surface, and each forms one convertase."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is how many C4 are cut. Only 20% of the C4b sticks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-10",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many C3b molecules end up on the microbe for one activated C1? Write the setup, then the number.",
+   "stimulus": "complement-pathways-s3",
+   "why": {
+    "correct": "$30 \\times 0.20 \\times 200 \\times 0.10 = 120$ C3b."
+   },
+   "setup": {
+    "answer": "30 * 0.20 * 200 * 0.10",
+    "mistakes": [
+     {
+      "expr": "30 * 200 * 0.10",
+      "why": "You left out that 20% of the C4b sticks."
+     },
+     {
+      "expr": "30 * 0.20 * 200",
+      "why": "That is all the C3b that is made. 10% of it sticks."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         0.2
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         200,
+         0.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "imm-complement-pathways-11",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many C3a molecules are released into the fluid at the same time?",
+   "stimulus": "complement-pathways-s3",
+   "why": {
+    "correct": "Each C3 that is cut gives one C3a, and C3a does not stick: $6 \\times 200 = 1{,}200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        0.2
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That counts the C3b that sticks. C3a is made at each cut, whether or not the C3b sticks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-12",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Most C3b does not stick. Why is that good for our own cells nearby?",
+   "stimulus": "complement-pathways-s3",
+   "options": [
+    "Loose C3b is too large to leave the microbe",
+    "Loose C3b is soon spent in a reaction with water",
+    "Loose C3b can stick to microbes and to no other cell",
+    "Loose C3b is taken back and rebuilt into C3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The short life of the reactive bond keeps the attack local.",
+    "options": [
+     "It drifts off easily. What it loses is the power to bond.",
+     "Right: its reactive bond lasts for a tiny fraction of a second, so C3b lands close to where it is made.",
+     "C3b can bond to proteins and sugars on our cells too. Our cells need extra protection from it.",
+     "A cut protein is not put back together."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-13",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "IgM drifts freely in the blood of each of us, along with C1. Why does it not start complement there?",
+   "options": [
+    "It is found in the blood in amounts too small for that",
+    "It is carried away from C1 by the red blood cells",
+    "It has no Fc regions as long as it is not bound",
+    "It has to bind a surface and bend before C1q can hold on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signal is antibody that has bound something. That is how the body avoids starting complement for no reason.",
+    "options": [
+     "There is about 1.5 mg/mL, more than enough.",
+     "Both proteins are dissolved in the plasma and meet all the time.",
+     "The Fc regions are present. They are out of reach for C1q.",
+     "Right: free IgM is flat, and the places for C1q are hidden."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-14",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One bound IgM can start the classical pathway. IgG needs several molecules bound close together. Why?",
+   "options": [
+    "C1q needs the J chain in order to be activated",
+    "C1q has a higher affinity for light chains of IgM",
+    "C1q has to hold two or more Fc regions at once",
+    "C1q ignores the heavy chains of IgG molecules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A single C1q head binds weakly. Two or more together hold, which is avidity again.",
+    "options": [
+     "What it needs is several Fc regions close together.",
+     "C1q binds the constant region of heavy chains.",
+     "Right: one IgM offers five, and one IgG offers one.",
+     "It does bind IgG1 and IgG3 well, when they are close together."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-15",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of the classical pathway in order.",
+   "options": [
+    "Antibody binds to a microbe",
+    "C1q holds two or more Fc regions, and C1 becomes active",
+    "C1 cuts C4 and then C2",
+    "C4b and the large piece of C2 form a C3 convertase",
+    "C3 is cut, and C3b sticks to the microbe",
+    "A C3b joins the convertase, which now cuts C5"
+   ],
+   "why": {
+    "correct": "The numbers were given in the order of discovery, so C4 comes before C2 and C3."
+   }
+  },
+  {
+   "id": "imm-complement-pathways-16",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can work in a baby who has not made any antibodies yet? Select all that apply.",
+   "options": [
+    "The alternative pathway",
+    "The classical pathway, started by the baby's own IgM",
+    "The classical pathway, started by free C1q in the blood",
+    "Cutting of C5 without any C3",
+    "The lectin pathway"
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "why": {
+    "correct": "(IgG from the mother can start the classical pathway in a newborn.)",
+    "options": [
+     "It starts with C3, which is present at birth.",
+     "The question says that the baby has made no antibody.",
+     "C1q needs bound antibody or a few other triggers. Free in the blood it stays quiet.",
+     "A C5 convertase contains C3b.",
+     "MBL and its enzymes come from the liver and need no earlier contact."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-pathways-17",
+   "unit": "antibodies-complement",
+   "topic": "complement-pathways",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the C3 convertases.",
+   "why": {
+    "correct": "Different parts, the same job."
+   },
+   "specific": {
+    "frame": "The classical and lectin pathways build theirs from ___. The alternative pathway builds its own from ___. Adding one more ___ turns each into a C5 convertase.",
+    "slots": {
+     "a": {
+      "label": "Classical and lectin",
+      "options": [
+       "C4b and a piece of C2",
+       "C3b and a piece of factor B"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the enzyme of the alternative pathway."
+      }
+     },
+     "b": {
+      "label": "Alternative",
+      "options": [
+       "C3b and a piece of factor B",
+       "C1q and MBL"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These two recognize targets. They are not parts of a convertase."
+      }
+     },
+     "c": {
+      "label": "The extra piece",
+      "options": [
+       "C3b",
+       "C3a"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "C3a floats away and acts as a signal."
+      }
+     }
+    },
+    "model": "The classical and lectin pathways build theirs from C4b and a piece of C2. The alternative pathway builds its own from C3b and a piece of factor B. Adding one more C3b turns each into a C5 convertase."
+   }
+  }
+ ]
+}
