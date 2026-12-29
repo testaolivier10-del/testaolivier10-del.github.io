@@ -7274,6 +7274,97 @@
    ]
   },
   {
+   "id": "oral-tolerance-term",
+   "term": "oral tolerance",
+   "aliases": [],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": []
+  },
+  {
+   "id": "food-antigen",
+   "term": "food antigen",
+   "aliases": [
+    "food antigens",
+    "dietary antigen"
+   ],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "antigen"
+   ]
+  },
+  {
+   "id": "tolerogenic-dendritic-cell",
+   "term": "tolerogenic dendritic cell",
+   "aliases": [
+    "tolerogenic dendritic cells",
+    "CD103 dendritic cell"
+   ],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "dendritic-cell",
+    "mesenteric-lymph-node"
+   ]
+  },
+  {
+   "id": "retinoic-acid-gut",
+   "term": "retinoic acid",
+   "aliases": [],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "tolerogenic-dendritic-cell"
+   ]
+  },
+  {
+   "id": "celiac-disease",
+   "term": "celiac disease",
+   "aliases": [
+    "coeliac disease"
+   ],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "oral-tolerance-term",
+    "hla-polymorphism"
+   ]
+  },
+  {
+   "id": "gluten-peptide",
+   "term": "gluten peptide",
+   "aliases": [
+    "gluten",
+    "gliadin peptide",
+    "gliadin"
+   ],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "celiac-disease"
+   ]
+  },
+  {
+   "id": "transglutaminase-2",
+   "term": "transglutaminase 2",
+   "aliases": [
+    "tissue transglutaminase",
+    "tTG",
+    "TG2"
+   ],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "gluten-peptide"
+   ]
+  },
+  {
+   "id": "villous-atrophy",
+   "term": "villous atrophy",
+   "aliases": [
+    "flattened villi",
+    "blunted villi"
+   ],
+   "taughtIn": "oral-tolerance",
+   "dependsOn": [
+    "celiac-disease"
+   ]
+  },
+  {
    "id": "extracellular-bacterium",
    "term": "extracellular bacterium",
    "aliases": [
@@ -7381,7 +7472,7 @@
    "taughtIn": "intracellular-bacteria-immunity",
    "dependsOn": [
     "intracellular-bacterium",
-    "class-i-presentation"
+    "antigen-presentation"
    ]
   },
   {
@@ -7418,7 +7509,6 @@
    ],
    "taughtIn": "intracellular-bacteria-immunity",
    "dependsOn": [
-    "type-iv-hypersensitivity-free",
     "latent-tuberculosis"
    ]
   },
