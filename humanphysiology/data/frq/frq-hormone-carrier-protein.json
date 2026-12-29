@@ -1,0 +1,217 @@
+{
+ "id": "frq-hormone-carrier-protein",
+ "type": "problem",
+ "points": 9,
+ "title": "A hormone and its carrier in the blood",
+ "units": [
+  "cells-molecules"
+ ],
+ "topics": [
+  "protein-binding-enzymes",
+  "cells-genes-proteins"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Bound and free hormone",
+  "invented": true,
+  "text": "A hormone travels in the blood mostly bound to a carrier protein made by the liver. Only the free hormone can enter cells. Its target protein inside the cells has a dissociation constant of 0.50 nM. A gland controls the free level. Another hormone, given as a drug, makes the liver produce twice as much carrier within a few weeks.",
+  "table": {
+   "caption": "Hormone in the blood (invented data for practice)",
+   "cols": [
+    "",
+    "Before the drug",
+    "Six weeks into treatment"
+   ],
+   "rows": [
+    [
+     "Total hormone (nM)",
+     "100",
+     "200"
+    ],
+    [
+     "Free hormone (nM)",
+     "0.25",
+     "0.25"
+    ],
+    [
+     "Carrier protein (nM)",
+     "300",
+     "600"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percentage of the hormone in the blood is free before the drug and after six weeks?",
+   "rubric": [
+    {
+     "point": "Before: 0.25/100 = 0.25%.",
+     "accept": [
+      "0.25%"
+     ]
+    },
+    {
+     "point": "After: 0.25/200 = 0.13%.",
+     "accept": [
+      "0.125%"
+     ]
+    }
+   ],
+   "sample": "Before the drug, 0.25/100 × 100 = 0.25% is free. After six weeks it is 0.25/200 × 100 = 0.13%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       0.25,
+       200
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         0.25,
+         100
+        ]
+       },
+       "why": "That is the value before the drug. Check your number for after six weeks."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What share of the target proteins inside the cells is filled? Assume that the free level in the cells is the same as in the blood.",
+   "rubric": [
+    {
+     "point": "Uses [L]/([L] + Kd) with the free level, not the total.",
+     "accept": [
+      "0.25/(0.25 + 0.50)"
+     ]
+    },
+    {
+     "point": "0.33, or 33%.",
+     "accept": [
+      "one third"
+     ]
+    }
+   ],
+   "sample": "Only free hormone counts: 0.25/(0.25 + 0.50) = 0.33. One third of the target proteins is filled, before and after.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "bound",
+        "args": [
+         0.25,
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "bound",
+          "args": [
+           100,
+           0.5
+          ]
+         }
+        ]
+       },
+       "why": "You used the total hormone. Only the free part reaches the target."
+      },
+      {
+       "value": 50,
+       "why": "Half would be filled at 0.50 nM. The free level is 0.25 nM."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A doctor sees only the total level after six weeks and suspects that the gland is overactive. Explain why this is wrong.",
+   "rubric": [
+    {
+     "point": "The free level has not changed, and only the free hormone acts.",
+     "accept": [
+      "the target proteins are filled to the same degree"
+     ]
+    },
+    {
+     "point": "The total rose because there is more carrier, so more hormone is bound.",
+     "accept": [
+      "more binding sites hold more hormone"
+     ]
+    }
+   ],
+   "sample": "The total doubled because the blood contains twice as much carrier. The free hormone is still 0.25 nM, so the cells receive the same signal. The gland works normally."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the first hours after extra carrier appears, the free level falls slightly. Describe how negative feedback brings it back.",
+   "rubric": [
+    {
+     "point": "The gland (or its sensor) detects the low free level and releases more hormone.",
+     "accept": [
+      "an error signal raises the release"
+     ]
+    },
+    {
+     "point": "The extra hormone fills the new carrier sites until the free level is back at its set point.",
+     "accept": [
+      "release returns to normal once the free level is restored"
+     ]
+    }
+   ],
+   "sample": "New carrier binds some of the free hormone, so the free level drops. The control system senses this and the gland releases more. The hormone fills the new sites until the free level is back to 0.25 nM. Then the release goes back to its usual rate."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The amount of carrier rose over weeks, not minutes. Name the process in liver cells that explains the delay.",
+   "rubric": [
+    {
+     "point": "Gene expression: the liver cells make more messenger RNA and more protein, which takes time to build up.",
+     "accept": [
+      "transcription and translation"
+     ]
+    }
+   ],
+   "sample": "The drug raises the expression of the carrier gene. The cells have to transcribe it, translate it and export the protein, and the amount in the blood builds up slowly."
+  }
+ ]
+}

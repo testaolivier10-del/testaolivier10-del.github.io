@@ -1,0 +1,72 @@
+{
+ "topic": "cellular-energy",
+ "hook": "Your body holds about 100 grams of ATP and uses about 50 kilograms of it a day, even if you stay in bed. Each molecule is spent and rebuilt hundreds of times. Here is how.",
+ "prereq": [
+  {
+   "q": "A pool is steady, and 2 kg flow through it each hour. What must the supply be?",
+   "options": [
+    "2 kg per hour",
+    "0 kg per hour",
+    "More than 2 kg per hour"
+   ],
+   "correct": 0,
+   "why": "In a steady state gain equals loss.",
+   "review": "mass-balance"
+  },
+  {
+   "q": "What does it mean that an enzyme is saturated?",
+   "options": [
+    "Practically all of its sites are busy",
+    "It has been used up",
+    "It has no substrate"
+   ],
+   "correct": 0,
+   "why": "More substrate then hardly raises the rate.",
+   "review": "protein-binding-enzymes"
+  }
+ ],
+ "figure": {
+  "figure": "energy-glucose-path",
+  "caption": "Most of the ATP comes at the end, when electrons reach oxygen."
+ },
+ "chain": [
+  {
+   "cause": "Glucose is split in the cytosol",
+   "effect": "2 ATP and 2 pyruvate, with some electrons carried off by NADH"
+  },
+  {
+   "cause": "Pyruvate enters the mitochondria and is taken apart",
+   "effect": "CO<sub>2</sub> is released, and more electrons are collected"
+  },
+  {
+   "cause": "Electrons run down the chain to oxygen",
+   "effect": "hydrogen ions are pumped across the inner membrane"
+  },
+  {
+   "cause": "Hydrogen ions flow back through an enzyme",
+   "effect": "ATP is made, about 26 for each glucose"
+  }
+ ],
+ "ideas": [
+  "With oxygen: about 30 ATP per glucose. Without: 2 ATP and 2 lactate.",
+  "Oxygen is the last stop for the electrons. Without it the chain and the citric acid cycle stand still.",
+  "Lactate is a fuel for other tissues, not a poison.",
+  "Fat gives about 2.5 times more ATP per gram than glucose, but only with oxygen.",
+  "ATP is spent on pumps, on building proteins and on movement. It is made on demand."
+ ],
+ "misconception": {
+  "wrong": "Cells make lactate only when they have run out of oxygen.",
+  "right": "They make it when glycolysis runs faster than the mitochondria take up pyruvate, often with oxygen present. Red blood cells make it all the time."
+ },
+ "check": [
+  "hph-cellular-energy-1",
+  "hph-cellular-energy-2",
+  "hph-cellular-energy-3",
+  "hph-cellular-energy-6",
+  "hph-cellular-energy-7",
+  "hph-cellular-energy-8",
+  "hph-cellular-energy-10",
+  "hph-cellular-energy-17"
+ ],
+ "summary": "ATP is spent and rebuilt within minutes. Glycolysis gives 2 ATP per glucose without oxygen. In the mitochondria the citric acid cycle and the electron transport chain finish the job, with about 30 ATP in all. The chain builds a hydrogen ion gradient, and the flow back makes the ATP. Without enough oxygen, pyruvate turns into lactate, which keeps glycolysis going."
+}
