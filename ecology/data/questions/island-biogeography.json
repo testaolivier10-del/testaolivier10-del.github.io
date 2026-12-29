@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "island-biogeography-s1": {
+   "kind": "quantitative",
+   "title": "An island in balance",
+   "text": "A mainland has 120 species of land snails that could reach an island. In a simple model both curves are straight lines. On the empty island 6.0 new species settle per year. If all 120 were present, 9.0 would die out per year.",
+   "invented": true,
+   "table": {
+    "caption": "Snails on an island (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Symbol",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Species in the source pool",
+      "<i>P</i>",
+      "120"
+     ],
+     [
+      "Arrival rate on an empty island (species per year)",
+      "<i>I</i>",
+      "6.0"
+     ],
+     [
+      "Extinction rate with all species present (species per year)",
+      "<i>E</i>",
+      "9.0"
+     ]
+    ]
+   }
+  },
+  "island-biogeography-s2": {
+   "kind": "quantitative",
+   "title": "Eight years of frogs",
+   "text": "An island is searched each year in the same way. Some frog species are present in the first year, some in the last.",
+   "invented": true,
+   "table": {
+    "caption": "Frog species on one island (invented data for practice)",
+    "cols": [
+     "",
+     "Species"
+    ],
+    "rows": [
+     [
+      "Present in year 1",
+      "20"
+     ],
+     [
+      "Present in year 9",
+      "21"
+     ],
+     [
+      "Present in both years",
+      "14"
+     ]
+    ]
+   }
+  },
+  "island-biogeography-s3": {
+   "kind": "quantitative",
+   "title": "Size, distance and birds",
+   "text": "Six islands off one coast have been searched for breeding land birds.",
+   "invented": true,
+   "table": {
+    "caption": "Birds of six islands (invented data for practice)",
+    "cols": [
+     "Island",
+     "Area (km²)",
+     "Distance to the coast (km)",
+     "Bird species"
+    ],
+    "rows": [
+     [
+      "A",
+      "200",
+      "10",
+      "52"
+     ],
+     [
+      "B",
+      "200",
+      "150",
+      "31"
+     ],
+     [
+      "C",
+      "10",
+      "10",
+      "24"
+     ],
+     [
+      "D",
+      "10",
+      "150",
+      "11"
+     ],
+     [
+      "E",
+      "200",
+      "400",
+      "18"
+     ],
+     [
+      "F",
+      "10",
+      "400",
+      "5"
+     ]
+    ]
+   }
+  },
+  "island-biogeography-s4": {
+   "kind": "quantitative",
+   "title": "Tubs as islands",
+   "text": "Tubs of clean water are placed in a dry field, half of them 10 m from a lake and half 500 m from it. The water animals in them are listed for a year.",
+   "invented": true,
+   "table": {
+    "caption": "Mean number of species per tub (invented data for practice)",
+    "cols": [
+     "Month",
+     "Near tubs (species)",
+     "Far tubs (species)"
+    ],
+    "rows": [
+     [
+      "1",
+      "9",
+      "3"
+     ],
+     [
+      "3",
+      "16",
+      "7"
+     ],
+     [
+      "6",
+      "18",
+      "10"
+     ],
+     [
+      "9",
+      "17",
+      "12"
+     ],
+     [
+      "12",
+      "18",
+      "14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-island-biogeography-1",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is in balance on an island at equilibrium, according to the theory?",
+   "options": [
+    "Births and deaths in each population",
+    "Predators and prey",
+    "The areas of the island and the mainland",
+    "Arrivals of new species and extinctions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The number is steady, but the list of species goes on changing.",
+    "options": [
+     "That is about one species. The theory counts species.",
+     "They are not part of the theory.",
+     "Areas do not balance. They affect the rates.",
+     "Right: the number of species then stays about the same."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-2",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With straight lines, arrivals are $I(1 - S/P)$ and extinctions are $E\\,S/P$. Find the number of species <i>S</i> at equilibrium. Write the setup, then give the number.",
+   "stimulus": "island-biogeography-s1",
+   "why": {
+    "correct": "$I(1 - \\frac{S}{P}) = E\\frac{S}{P}$ gives $S = \\frac{IP}{I + E} = \\frac{6.0 \\times 120}{15} = 48$ species."
+   },
+   "setup": {
+    "answer": "6.0 * 120 / (6.0 + 9.0)",
+    "mistakes": [
+     {
+      "expr": "9.0 * 120 / (6.0 + 9.0)",
+      "why": "That puts the extinction rate on top. More arrivals mean more species, so <i>I</i> belongs there."
+     },
+     {
+      "expr": "6.0 * 120 / 9.0",
+      "why": "Divide by the sum of the two rates."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "islandS",
+      "args": [
+       6,
+       9,
+       120
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "unit": "species",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "eco-island-biogeography-3",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many species are replaced per year at this equilibrium?",
+   "stimulus": "island-biogeography-s1",
+   "why": {
+    "correct": "Extinctions: $9.0 \\times \\frac{48}{120} = 3.6$ per year. Arrivals: $6.0 \\times (1 - \\frac{48}{120}) = 3.6$. The two agree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9,
+        48
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "species per year",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7.2,
+      "why": "Arrivals and extinctions are two views of the same replacement. Do not add them."
+     },
+     {
+      "value": 0,
+      "why": "The number of species is steady, but the list changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-4",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second island of the same size lies farther out, and its arrival rate when empty is 3.0. What is its equilibrium number of species?",
+   "stimulus": "island-biogeography-s1",
+   "why": {
+    "correct": "$\\frac{3.0 \\times 120}{3.0 + 9.0} = 30$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "islandS",
+     "args": [
+      3,
+      9,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "The number does not halve when the arrival rate halves. The sum in the denominator changes too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-5",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which island replaces more species per year?",
+   "stimulus": "island-biogeography-s1",
+   "options": [
+    "The near one",
+    "The far one",
+    "Both the same, since both are in balance",
+    "Neither, since numbers are steady"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High arrival rates bring fast replacement. This is a prediction that can be tested.",
+    "options": [
+     "Right: 3.6 against 2.25 a year. More species arrive, so more also have to go.",
+     "There $9.0 \\times \\frac{30}{120} = 2.25$ a year.",
+     "Balance means equal arrivals and losses on each island, not equal rates on both.",
+     "Species come and go although their number holds."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-6",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many species were lost between the two years?",
+   "stimulus": "island-biogeography-s2",
+   "why": {
+    "correct": "$20 - 14 = 6$ species were lost, and $21 - 14 = 7$ were gained."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the change in the number. It hides the losses and gains."
+     },
+     {
+      "value": 7,
+      "why": "Those are the species gained."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-7",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Turnover is often given as (gained + lost) divided by (number in year 1 + number in year 9). What is it in percent per year, over the 8 years?",
+   "stimulus": "island-biogeography-s2",
+   "why": {
+    "correct": "$\\frac{6 + 7}{20 + 21} = 0.317$, or 31.7% in 8 years. $\\frac{31.7}{8} = 4.0$% per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          6,
+          7
+         ]
+        },
+        41
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 31.7,
+      "why": "That is for all 8 years. Divide by 8."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          13,
+          20
+         ]
+        },
+        8
+       ]
+      },
+      "why": "Divide by the sum of both species numbers, 41."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-8",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is this figure probably too low for the true turnover?",
+   "stimulus": "island-biogeography-s2",
+   "options": [
+    "Frogs that were overlooked in year 9 are counted as lost",
+    "The island had one species more in the end",
+    "Some species vanish and come back in between",
+    "The searches were made in the same way each year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Overlooked species work in the opposite direction. That is why searches have to be thorough and frequent.",
+    "options": [
+     "That would make it too high.",
+     "This has no effect of that kind.",
+     "Right: such events leave no trace in two lists 8 years apart.",
+     "That makes them comparable."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-9",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which pair shows the effect of distance alone?",
+   "stimulus": "island-biogeography-s3",
+   "options": [
+    "A and D",
+    "A and B",
+    "A and C",
+    "B and C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To see one factor, hold the other one constant.",
+    "options": [
+     "They differ in area and in distance.",
+     "Right: both have 200 km².",
+     "They are at the same distance and differ in area.",
+     "They differ in both."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-10",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 10 km from the coast, how many times as many species has the large island as the small one?",
+   "stimulus": "island-biogeography-s3",
+   "why": {
+    "correct": "$\\frac{52}{24} = 2.2$ times. At 400 km it is $\\frac{18}{5} = 3.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      52,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the difference. Divide instead."
+     },
+     {
+      "value": 20,
+      "why": "That is the ratio of the areas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-11",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The species-area line is steeper far from the coast. Why is that expected?",
+   "stimulus": "island-biogeography-s3",
+   "options": [
+    "Far islands are smaller on average",
+    "Far islands have fewer habitats than near ones",
+    "Large islands far out get more arrivals than near ones",
+    "Arrivals keep up small islands near the coast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the rescue effect that you know from metapopulations. Steady arrivals prevent some of the extinctions.",
+    "options": [
+     "The areas are the same in each pair.",
+     "Nothing suggests this, and it would not make the line steeper by itself.",
+     "Far islands get fewer.",
+     "Right: far out, a species lost on a small island is seldom replaced."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-12",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biologist finds that island A has 14 species found nowhere else, and all six islands are 5 million years old. What does the simple theory leave out here?",
+   "stimulus": "island-biogeography-s3",
+   "options": [
+    "New species that form on the island",
+    "The loss of species on small islands",
+    "The distance to the coast",
+    "The number of species on the mainland"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On old, remote islands such as Hawaii, speciation supplies many of the species.",
+    "options": [
+     "Right: the theory adds species by arrival alone.",
+     "That is half of the theory.",
+     "It is built in through the arrival rate.",
+     "That is the source pool."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-13",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what mean rate did species accumulate in the far tubs from month 1 to month 6, in species per month?",
+   "stimulus": "island-biogeography-s4",
+   "why": {
+    "correct": "$\\frac{10 - 3}{6 - 1} = 1.4$ species per month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        6
+       ]
+      },
+      "why": "Start from the 3 species of month 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-14",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which tubs seem to have reached a balance?",
+   "stimulus": "island-biogeography-s4",
+   "options": [
+    "Both kinds, since a year has passed",
+    "The far tubs, since they gain species slowly",
+    "The near tubs, since they stay at 17 or 18 species",
+    "Neither kind, since the numbers differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A steady number is what the theory predicts. To show turnover, compare the lists of month 6 and month 12.",
+    "options": [
+     "The far tubs still gain about 2 species per 3 months.",
+     "Slow gain is not balance.",
+     "Right: from month 6 on the number hardly changes.",
+     "Two islands can both be in balance at different numbers."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-15",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "New near tubs hold a quarter of the water. What does the theory predict?",
+   "stimulus": "island-biogeography-s4",
+   "options": [
+    "Fewer species, since fewer of them arrive in a year",
+    "Fewer species, since more of them die out",
+    "As many species, since the distance is the same",
+    "More species, since each one is easier to find"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If small tubs are also hit by fewer flying beetles, arrivals drop too. That is the target effect.",
+    "options": [
+     "In the basic theory distance sets arrivals, and that is the same.",
+     "Right: smaller populations are lost more often.",
+     "Size matters as well.",
+     "Searching is not part of the theory."
+    ]
+   }
+  },
+  {
+   "id": "eco-island-biogeography-16",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the two curves of the theory.",
+   "why": {
+    "correct": "Where the curves cross, the number of species is steady."
+   },
+   "specific": {
+    "frame": "As an island fills with species, the rate at which new species arrive ___. The rate at which species die out ___. A smaller island has a ___ extinction curve.",
+    "slots": {
+     "a": {
+      "label": "Arrivals",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fewer species of the pool are still missing, so fewer newcomers are new."
+      }
+     },
+     "b": {
+      "label": "Extinctions",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More species are there that can be lost, and each has less room."
+      }
+     },
+     "c": {
+      "label": "Small island",
+      "options": [
+       "steeper",
+       "flatter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its populations are small and die out more often."
+      }
+     }
+    },
+    "model": "As an island fills with species, the rate at which new species arrive falls. The rate at which species die out rises. A smaller island has a steeper extinction curve."
+   }
+  },
+  {
+   "id": "eco-island-biogeography-17",
+   "unit": "biogeography-landscapes",
+   "topic": "island-biogeography",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which places can be studied as habitat islands? Select all that apply.",
+   "options": [
+    "Mountaintops with cool forest above a hot desert",
+    "A stretch of open ocean",
+    "Ponds in a dry plain",
+    "A forest without breaks across a country"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The theory fits best where the land in between is hostile. Around many patches it is not a true sea: some species cross it or live in it.",
+    "options": [
+     "Right: the desert is the sea for forest species.",
+     "It has no borders of the kind that matter here.",
+     "Right: for water animals, land is the barrier.",
+     "There is no unlike land around small patches."
+    ]
+   }
+  }
+ ]
+}

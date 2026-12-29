@@ -1,0 +1,71 @@
+{
+ "topic": "island-biogeography",
+ "hook": "In the 1960s two biologists had a tent put over a whole island. Then the insects and spiders inside were killed with gas, and the tent came off. The island was a clump of mangrove trees in Florida Bay, about 12 m across. How many species would come back, and would they be the same ones?",
+ "prereq": [
+  {
+   "q": "In the Levins model, when does the share of occupied patches stay the same?",
+   "options": [
+    "When as many patches are settled as lost",
+    "When no patch is lost",
+    "When all patches are full"
+   ],
+   "correct": 0,
+   "why": "Balance of gains and losses is the same idea here, now for species.",
+   "review": "metapopulations"
+  },
+  {
+   "q": "What does a value of <i>z</i> = 0.30 among islands mean?",
+   "options": [
+    "Ten times the area holds about twice the species",
+    "Ten times the area holds 30% more species",
+    "30% of the species live on each island"
+   ],
+   "correct": 0,
+   "why": "10 to the power 0.30 is 2.0.",
+   "review": "species-area-curves"
+  }
+ ],
+ "figure": {
+  "figure": "island-equilibrium-curves",
+  "caption": "Look down from each crossing point to read the number of species."
+ },
+ "chain": [
+  {
+   "cause": "An empty island gets new species",
+   "effect": "the number rises, and fewer of the arrivals are new"
+  },
+  {
+   "cause": "More species share the space",
+   "effect": "each has fewer members, and more of them die out"
+  },
+  {
+   "cause": "Arrivals and losses become equal",
+   "effect": "the number of species settles"
+  },
+  {
+   "cause": "Species go on coming and going",
+   "effect": "the number stays, and the list changes"
+  }
+ ],
+ "ideas": [
+  "Near or far changes arrivals. Large or small changes extinctions.",
+  "Straight lines: <i>S</i> = <i>IP</i>/(<i>I</i> + <i>E</i>).",
+  "Steady number, changing list: that is turnover.",
+  "Patches of habitat on land are not perfect islands, since the land between them is not a sea."
+ ],
+ "misconception": {
+  "wrong": "An island at equilibrium has a fixed set of species.",
+  "right": "The number is about steady. The species behind it keep changing."
+ },
+ "check": [
+  "eco-island-biogeography-1",
+  "eco-island-biogeography-2",
+  "eco-island-biogeography-3",
+  "eco-island-biogeography-5",
+  "eco-island-biogeography-8",
+  "eco-island-biogeography-9",
+  "eco-island-biogeography-11",
+  "eco-island-biogeography-14"
+ ],
+ "summary": "Robert MacArthur and Edward O. Wilson saw the number of species on an island as a balance. New species arrive, at a rate that falls with distance and with the number already there. Species die out, at a rate that is higher on small islands and rises as the island fills. The number settles where the two rates are equal, while the species go on changing. Experiments on mangrove islands support the main idea. The simple theory leaves out the traits of species, habitat, and the birth of new species."
+}
