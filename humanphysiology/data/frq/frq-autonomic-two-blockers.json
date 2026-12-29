@@ -1,0 +1,147 @@
+{
+ "id": "frq-autonomic-two-blockers",
+ "type": "problem",
+ "points": 10,
+ "title": "Two blockers and a beating heart",
+ "units": [
+  "motor-autonomic-control"
+ ],
+ "topics": [
+  "autonomic-nervous-system",
+  "autonomic-receptors"
+ ],
+ "practices": [
+  "1",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A heart with its nerve",
+  "invented": true,
+  "text": "A heart is kept beating in a bath with its vagus nerve still attached. The nerve can be stimulated far from the heart, before the ganglion. Acetylcholine can also be dripped straight onto the heart. The test is repeated with drug Q and with drug R in the bath. Neither drug alone changes the rate.",
+  "table": {
+   "caption": "Heart rate in beats per minute (invented data for practice)",
+   "cols": [
+    "Drug in the bath",
+    "Nothing else",
+    "Vagus stimulated",
+    "Acetylcholine on the heart"
+   ],
+   "rows": [
+    [
+     "None",
+     "124",
+     "70",
+     "73"
+    ],
+    [
+     "Q",
+     "124",
+     "123",
+     "72"
+    ],
+    [
+     "R",
+     "124",
+     "122",
+     "123"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "At which place in the path does drug Q act, and on which receptor? Use two results as evidence.",
+   "rubric": [
+    {
+     "point": "In the ganglion, on nicotinic receptors.",
+     "accept": [
+      "between the first and the second neuron"
+     ]
+    },
+    {
+     "point": "Stimulating the vagus no longer slows the heart, so the path is interrupted.",
+     "accept": [
+      "123 against 70"
+     ]
+    },
+    {
+     "point": "Acetylcholine on the heart still works, so the receptors of the heart are free.",
+     "accept": [
+      "72 against 73"
+     ]
+    }
+   ],
+   "sample": "With Q, stimulating the vagus has no effect (123 against 70 beats per minute), so the signal is stopped on its way. Acetylcholine dripped onto the heart still slows it to 72, so the receptors of the heart are not blocked. The remaining place is the ganglion, where acetylcholine from the first neuron acts on nicotinic receptors."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which receptor does drug R block? Give the evidence.",
+   "rubric": [
+    {
+     "point": "The muscarinic (M2) receptor of the heart.",
+     "accept": [
+      "muscarinic"
+     ]
+    },
+    {
+     "point": "Even acetylcholine placed on the heart itself has no effect.",
+     "accept": [
+      "123 in the last column"
+     ]
+    }
+   ],
+   "sample": "R blocks the muscarinic receptors of the heart, of the M2 type. With R in the bath, acetylcholine that reaches the heart directly has no effect, so the receptors at the end of the path are occupied."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Now the axons of the second neuron, beyond the ganglion, are stimulated. Predict the effect on heart rate with Q and with R.",
+   "rubric": [
+    {
+     "point": "With Q the heart slows down, because the blocked place lies before the stimulated one.",
+     "accept": [
+      "Q: works"
+     ]
+    },
+    {
+     "point": "With R nothing changes, because the released acetylcholine finds its receptors blocked.",
+     "accept": [
+      "R: no effect"
+     ]
+    }
+   ],
+   "sample": "With Q the heart slows down. The signal starts beyond the ganglion, and the rest of the path is intact. With R the rate stays near 124. The axons release acetylcholine, but the muscarinic receptors are blocked."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "A drug like Q and a drug like R are each given to a healthy person. Both raise the heart rate at rest. When the person stands up, just one of them lets the blood pressure drop badly. Which one, and why? Explain also why both raise the resting rate.",
+   "rubric": [
+    {
+     "point": "Both remove the effect of the vagus, which dominates in the heart at rest.",
+     "accept": [
+      "loss of vagal tone"
+     ]
+    },
+    {
+     "point": "The drug like Q lets the pressure drop.",
+     "accept": [
+      "the ganglion blocker"
+     ]
+    },
+    {
+     "point": "It blocks the sympathetic ganglia too, so the small arteries and veins no longer tighten. The drug like R leaves this path alone, since norepinephrine acts on α1 receptors there.",
+     "accept": [
+      "sympathetic path is blocked by Q alone"
+     ]
+    }
+   ],
+   "sample": "At rest the vagus holds the heart back. Both drugs take this brake away, so the rate rises. The drug like Q causes the fall in pressure on standing. All autonomic ganglia use nicotinic receptors, so it stops the sympathetic path as well, and the vessels of the legs do not tighten. The drug like R blocks muscarinic receptors. The sympathetic nerves can still tighten the vessels through norepinephrine and α1 receptors."
+  }
+ ]
+}
