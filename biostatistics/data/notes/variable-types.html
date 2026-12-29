@@ -1,0 +1,56 @@
+<p>A field crew comes back with notes on 40 bean plants. For each plant they wrote the flower color, the leaf damage (none, light or heavy), the number of seeds in the top pod and the height of the stem. That is four pieces of information, and they do not behave the same way. You can average the heights. You cannot average the colors.</p>
+
+<h2>Units and variables</h2>
+<p>The <b>observational unit</b> is the thing you describe, here one plant. A <b>variable</b> is anything you record that can differ from unit to unit. Forty plants with four variables give a table of 40 rows and 4 columns, plus a column that names the plant.</p>
+<p>Always ask what one row stands for. If each plant is visited twice, a row is one <i>visit to a plant</i>, and 80 rows are still only 40 plants. Forgetting this makes a study look larger than it is.</p>
+
+<h2>Four kinds of variable</h2>
+<p>First ask whether the values are groups or amounts. A <b>categorical variable</b> puts each unit into a group. A <b>numerical variable</b> is an amount. Then ask one more question about each.</p>
+<table class="compare">
+<thead><tr><th>Kind</th><th>Values</th><th>Examples</th><th>What makes sense</th></tr></thead>
+<tbody>
+<tr><th>Nominal</th><td>groups with no order</td><td>species, blood type, clinic</td><td>counting each group</td></tr>
+<tr><th>Ordinal</th><td>groups in order</td><td>mild, moderate, severe</td><td>counting, ranking</td></tr>
+<tr><th>Discrete</th><td>separate numbers, usually counts</td><td>eggs in a nest, seizures in a week</td><td>counting, adding, averaging</td></tr>
+<tr><th>Continuous</th><td>any value in a range</td><td>mass, time, glucose level</td><td>adding, averaging, measuring more finely</td></tr>
+</tbody>
+</table>
+<figure id="fig-types" data-fig="variable-types-one-plant"><figcaption>Four things you could record about one plant. The stem ends between two marks of the ruler, and a finer ruler would give another digit. A pod never holds 3.5 seeds.</figcaption></figure>
+<p>Other names are common. Categorical is also called <b>qualitative</b>, and numerical is also called <b>quantitative</b>. A variable with just two groups, such as infected or not infected, is called <b>binary</b> or dichotomous.</p>
+
+<h2>Numbers that are not amounts</h2>
+<p>Files often store groups as digits: 1 for female and 2 for male, or 1, 2 and 3 for three clinics. The digits are names. Here is a quick test: <i>does the difference between two values mean something?</i> Clinic 3 minus clinic 1 means nothing, so clinic is nominal. Pain scored 1, 2 or 3 has an order, but nobody can say that the step from 1 to 2 equals the step from 2 to 3. It is ordinal.</p>
+<p>Some books split amounts in one more way. On an <b>interval scale</b> the zero is just a chosen point, such as 0 °C, so differences make sense and ratios do not: 20 °C is not twice as warm as 10 °C. On a <b>ratio scale</b> zero means none, so 20 g is twice 10 g. The full list is then nominal, ordinal, interval and ratio.</p>
+<div class="worked">
+<p><b>Worked problem: classify five columns.</b> A hospital file has these columns: ward number, days in hospital (whole days), hemoglobin (g/dL), burn degree (first, second, third) and number of earlier visits. Classify each.</p>
+<p><b>1. Groups or amounts?</b> Ward number and burn degree are groups. The other three are amounts.</p>
+<p><b>2. Do the groups have an order?</b> Wards do not: nominal. Burn degrees do: ordinal.</p>
+<p><b>3. Counted or measured?</b> Earlier visits are counted: discrete. Hemoglobin is measured: continuous.</p>
+<p><b>4. The tricky one.</b> Time is continuous, but here it was recorded in whole days. Most people call it continuous with rounding. A class that treats a count of days as discrete is not wrong either. Say which way you read it.</p>
+</div>
+
+<h2>Explanatory and response variables</h2>
+<p>Many questions link two variables. "Do ponds with fish have fewer tadpoles?" uses fish to explain tadpoles. Fish is the <b>explanatory variable</b> and the number of tadpoles is the <b>response variable</b>. You will also meet the names independent and dependent variable, or predictor and outcome.</p>
+<p>The question sets the roles, not the variable. Body mass is the response in "does diet affect mass?" and explanatory in "does mass help to predict blood pressure?" Calling a variable explanatory does not prove that it causes anything.</p>
+
+<h2>A table that a computer can read</h2>
+<p>Two rules cover most of it: <b>one row for each observation, one column for each variable</b>. Give each column a short name with its unit, put one value in each cell, and keep a note that explains every code.</p>
+<div class="worked">
+<p><b>Worked problem: fix a table.</b> A notebook has one row for each of 8 mice and three columns: "Mon", "Wed" and "Fri", each holding the grams of food eaten. How should it look for analysis?</p>
+<p><b>1. Name the variables.</b> There are three: mouse, day and food eaten. "Mon" is a <i>value</i> of the variable day.</p>
+<p><b>2. Decide on the row.</b> One observation is one mouse on one day.</p>
+<p><b>3. Count the rows.</b> $8 \times 3 = 24$ rows with 3 columns.</p>
+<p><b>4. Handle gaps.</b> If mouse 5 was not measured on Friday, keep that row and leave the food cell empty or marked NA. Do not type 0. Zero means that the mouse ate nothing.</p>
+</div>
+<p>Old files sometimes use 99 or 999 for "missing". Find these codes before you average anything. Also write down <i>why</i> values are missing. If the sickest patients skipped the last visit, the values you have no longer describe the whole group.</p>
+
+<h2>Keep the detail</h2>
+<p>Record amounts as amounts. "Blood pressure 138" can become "high" or "not high" later. "High" can never become 138 again, and cutting a number into two groups throws away much of what it could tell you.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Trusting digits.</b> Codes, room numbers and phone numbers are labels.</li>
+<li><b>Calling a rounded measurement discrete.</b> Age in years is still a measured time.</li>
+<li><b>Mixing up the unit and the variable.</b> The plant is the unit. Its height is a variable.</li>
+<li><b>Counting rows as individuals</b> when the same individual has several rows.</li>
+</ul>

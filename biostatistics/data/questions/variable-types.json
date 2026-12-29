@@ -1,0 +1,755 @@
+{
+ "stimuli": {
+  "variable-types-s1": {
+   "kind": "quantitative",
+   "title": "Visits to an asthma clinic",
+   "text": "Each row is one visit. Inhalers are coded 1, 2 and 3 for three brands. A peak flow of 999 means that it was not measured.",
+   "invented": true,
+   "table": {
+    "caption": "Five clinic visits (invented data for practice)",
+    "cols": [
+     "Visit",
+     "Patient",
+     "Inhaler",
+     "Attacks last month",
+     "Peak flow (L/min)",
+     "Asthma control"
+    ],
+    "rows": [
+     [
+      "1",
+      "P03",
+      "2",
+      "1",
+      "420",
+      "good"
+     ],
+     [
+      "2",
+      "P07",
+      "1",
+      "6",
+      "999",
+      "poor"
+     ],
+     [
+      "3",
+      "P11",
+      "3",
+      "0",
+      "385",
+      "good"
+     ],
+     [
+      "4",
+      "P07",
+      "1",
+      "4",
+      "310",
+      "partial"
+     ],
+     [
+      "5",
+      "P15",
+      "2",
+      "2",
+      "365",
+      "partial"
+     ]
+    ]
+   }
+  },
+  "variable-types-s2": {
+   "kind": "quantitative",
+   "title": "Tadpoles and fish",
+   "text": "A team asks whether fish in a pond go with fewer tadpoles. They visit six ponds, count tadpoles inside a frame on the bottom, and score how much of the bank is covered by plants.",
+   "invented": true,
+   "table": {
+    "caption": "Six ponds (invented data for practice)",
+    "cols": [
+     "Pond",
+     "Fish",
+     "Bank cover",
+     "Area sampled (m<sup>2</sup>)",
+     "Tadpoles counted"
+    ],
+    "rows": [
+     [
+      "Alder",
+      "no",
+      "high",
+      "3.5",
+      "84"
+     ],
+     [
+      "Birch",
+      "yes",
+      "low",
+      "2.0",
+      "6"
+     ],
+     [
+      "Cedar",
+      "no",
+      "medium",
+      "4.0",
+      "72"
+     ],
+     [
+      "Dogwood",
+      "yes",
+      "medium",
+      "2.5",
+      "15"
+     ],
+     [
+      "Elm",
+      "yes",
+      "high",
+      "3.0",
+      "24"
+     ],
+     [
+      "Fern",
+      "no",
+      "low",
+      "1.5",
+      "27"
+     ]
+    ]
+   }
+  },
+  "variable-types-s3": {
+   "kind": "quantitative",
+   "title": "Body mass of six rats",
+   "text": "A lab weighs six rats on three days. This is how the notebook looks. A dash means that the scale was broken.",
+   "invented": true,
+   "table": {
+    "caption": "Notebook page (invented data for practice)",
+    "cols": [
+     "Rat",
+     "Day 0 (g)",
+     "Day 7 (g)",
+     "Day 14 (g)"
+    ],
+    "rows": [
+     [
+      "R1",
+      "212",
+      "228",
+      "241"
+     ],
+     [
+      "R2",
+      "198",
+      "210",
+      "–"
+     ],
+     [
+      "R3",
+      "205",
+      "219",
+      "230"
+     ],
+     [
+      "R4",
+      "220",
+      "233",
+      "249"
+     ],
+     [
+      "R5",
+      "201",
+      "–",
+      "226"
+     ],
+     [
+      "R6",
+      "208",
+      "223",
+      "237"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-variable-types-1",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a variable continuous?",
+   "options": [
+    "It is measured again and again over time",
+    "Its values are written as whole numbers",
+    "It can take any value within a range",
+    "Its groups come in a natural order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Measured amounts such as length, mass, time and concentration are continuous. Counts are discrete.",
+    "options": [
+     "How often it is measured does not matter. Think of the values it can take.",
+     "Whole numbers with nothing between them point to a discrete variable.",
+     "Right: between any two lengths there is another possible length.",
+     "That describes an ordinal variable."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-2",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the observational unit in this table?",
+   "stimulus": "variable-types-s1",
+   "options": [
+    "A visit to the clinic",
+    "A patient of the clinic",
+    "A month of treatment",
+    "An attack of asthma"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what one row stands for. If a patient can appear twice, five rows are not five patients.",
+    "options": [
+     "Right: each row is one visit. Patient P07 has two rows.",
+     "Patient P07 appears twice, so a row is not a patient.",
+     "Attacks are counted over a month, but no row stands for a month.",
+     "Attacks are counted inside a row. They do not have rows."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-3",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average peak flow of the visits where it was measured, in L/min?",
+   "stimulus": "variable-types-s1",
+   "why": {
+    "correct": "Leave out the 999, which stands for \"not measured\": $\\frac{420 + 385 + 310 + 365}{4} = \\frac{1480}{4} = 370$ L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       420,
+       385,
+       310,
+       365
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         420,
+         999,
+         385,
+         310,
+         365
+        ]
+       ]
+      },
+      "why": "You counted the code 999 as a real reading. It marks a missing value."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1480,
+        5
+       ]
+      },
+      "why": "You added the four readings but divided by five visits. One visit has no reading."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-4",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The average of the Inhaler column is 1.8. What does it tell you?",
+   "stimulus": "variable-types-s1",
+   "options": [
+    "The typical visit used about 1.8 inhalers",
+    "Brand 2 is a little stronger than brand 1",
+    "Most of the patients used the second brand",
+    "It tells you nothing about the inhalers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A number can be a name in disguise. Test it: would an average or a difference mean anything?",
+    "options": [
+     "The codes name brands. They do not count inhalers.",
+     "The numbers 1, 2 and 3 were handed out as names, with no order.",
+     "Two of the five visits used brand 2.",
+     "Right: the numbers are labels, so arithmetic on them has no meaning."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-5",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which column holds an ordinal variable?",
+   "stimulus": "variable-types-s1",
+   "options": [
+    "Inhaler",
+    "Asthma control",
+    "Attacks last month",
+    "Patient"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ordinal means groups in order. How far apart the groups are is not known.",
+    "options": [
+     "The brands have no natural order, so it is nominal.",
+     "Right: poor, partial and good are groups, and they go from worse to better.",
+     "That is a count, so it is numerical and discrete.",
+     "P03 and P07 are names. One is not more than the other."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-6",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For the question the team asks, which is the explanatory variable?",
+   "stimulus": "variable-types-s2",
+   "options": [
+    "The number of tadpoles counted",
+    "The name of the pond",
+    "Whether the pond has fish",
+    "The area that was sampled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say the question as \"does X help to explain Y?\" X is explanatory and Y is the response.",
+    "options": [
+     "That is the result they want to explain, the response variable.",
+     "A name tells the rows apart. It explains nothing.",
+     "Right: fish are used to explain the number of tadpoles.",
+     "It is needed to make the counts comparable, but the question is not about area."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-7",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many tadpoles per square meter were found in Alder pond?",
+   "stimulus": "variable-types-s2",
+   "why": {
+    "correct": "$\\frac{84}{3.5} = 24$ tadpoles per m<sup>2</sup>. The areas differ, so raw counts cannot be compared fairly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      3.5
+     ]
+    },
+    "prob": false,
+    "unit": "tadpoles/m^2",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        84,
+        3.5
+       ]
+      },
+      "why": "You multiplied. \"Per square meter\" means divide by the area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-8",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pond had the most tadpoles for its area?",
+   "stimulus": "variable-types-s2",
+   "options": [
+    "Alder, with 24 per square meter",
+    "Fern, because its frame was the smallest",
+    "Cedar, because its frame was the largest",
+    "Elm, with 24 tadpoles in the frame"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A new variable made from two others, such as a count per area, often answers the question better than either one alone.",
+    "options": [
+     "Right: 84/3.5 = 24. Next come Cedar and Fern, with 18 each.",
+     "Fern had 27/1.5 = 18 per square meter.",
+     "Cedar had 72/4.0 = 18 per square meter.",
+     "24 is the count at Elm. For 3.0 square meters that is 8 per square meter."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-9",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team could have measured bank cover as a percent. What is lost by writing low, medium or high?",
+   "stimulus": "variable-types-s2",
+   "options": [
+    "The order of the ponds from bare to covered",
+    "How much the ponds within one group differ",
+    "The chance to compare the ponds with fish and without",
+    "The link between a pond and its tadpoles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You can turn a measured number into groups later. You cannot turn groups back into numbers.",
+    "options": [
+     "Low, medium and high still keep that order.",
+     "Right: 70% and 95% both become \"high\", and the difference is gone.",
+     "The groups still allow that comparison.",
+     "Each row still holds both."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-10",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most programs want one measured mass in each row. How many rows would that table have, counting the missing readings?",
+   "stimulus": "variable-types-s3",
+   "why": {
+    "correct": "Each rat has 3 weighings: $6 \\times 3 = 18$ rows, two of them marked as missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "rows",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number of rats. Each rat needs one row for each day."
+     },
+     {
+      "value": 16,
+      "why": "You left out the two missing readings. They keep their rows, marked as missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-11",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which columns would that new table need?",
+   "stimulus": "variable-types-s3",
+   "options": [
+    "Day 0, Day 7 and Day 14",
+    "R1, R2, R3, R4, R5 and R6",
+    "Rat and mass",
+    "Rat, day and mass"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One row for each observation, one column for each variable. \"Day\" was hiding in the column titles.",
+    "options": [
+     "Those are three columns for one variable, mass. That is the notebook layout.",
+     "Rats are units. They belong in rows.",
+     "Without the day you could not tell which weighing is which.",
+     "Right: one column for each variable."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-12",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student types 0 in place of each dash. What happens to the average mass on day 14?",
+   "stimulus": "variable-types-s3",
+   "options": [
+    "It drops, because a rat of 0 g is counted",
+    "It rises, because one more rat is counted",
+    "It stays the same, because 0 adds nothing",
+    "The program stops, because 0 is not a mass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The true average of the five rats is 236.6 g. With a false zero it becomes 197.2 g. Mark missing values as missing.",
+    "options": [
+     "Right: the sum stays the same, but it is shared among six rats and not five.",
+     "Counting a zero adds nothing to the sum and one to the number of rats.",
+     "The sum is the same. The number of rats goes from five to six.",
+     "A program works it out without a word. That is the danger."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-13",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of the 18 planned weighings is missing?",
+   "stimulus": "variable-types-s3",
+   "why": {
+    "correct": "2 of 18 are missing: $\\frac{2}{18} = 0.11$. A report should say how many are missing and why."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      18
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        6
+       ]
+      },
+      "why": "You divided by the rats. The question is about weighings, 18 in all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-14",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these variables are continuous? Select all that apply.",
+   "options": [
+    "Number of eggs in a nest",
+    "Time for a wound to close",
+    "Stage of a cancer (I, II, III or IV)",
+    "Concentration of glucose in blood"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether a value between two values is possible. There is no 4.5th egg, but there is a time between 4 and 5 days.",
+    "options": [
+     "Eggs are counted, so it is discrete.",
+     "Right: time can take any value in a range.",
+     "These are groups in order, so it is ordinal.",
+     "Right: it is a measured amount, even when the meter shows whole numbers."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-15",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four variables are stored as numbers. For which one does a difference between two values make sense? Select all that apply.",
+   "options": [
+    "Hospital room number",
+    "Pain score, where 1 is mild, 2 is moderate and 3 is severe",
+    "Number of beats of the heart in one minute",
+    "Site code, where 1 is Lima and 2 is Oslo"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Arithmetic needs a numerical variable. Being written in digits is not enough.",
+    "options": [
+     "Room 310 minus room 305 is not five of anything. It is a label.",
+     "The order is real, but nobody knows whether 1 to 2 is the same step as 2 to 3.",
+     "Right: 80 beats is 10 more than 70 beats.",
+     "The codes are names of places."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-16",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One pond is at 10 °C and another at 20 °C. Why is it wrong to say that the second is twice as warm?",
+   "options": [
+    "Temperature is a categorical variable",
+    "Zero on the Celsius scale is not \"no heat\"",
+    "Temperature changes during the day",
+    "Thermometers are not exact enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some books call this an interval scale: differences make sense, ratios do not. A mass or a length has a true zero, so \"twice as heavy\" is fine. That is a ratio scale.",
+    "options": [
+     "It is numerical. The difference of 10 degrees is real.",
+     "Right: 0 °C is where water freezes. In °F the same ponds are at 50 and 68, which is not double.",
+     "It does, but the statement would be wrong at a single moment too.",
+     "A perfect thermometer would not help. The zero is the trouble."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-17",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A form asks for age in whole years. How is age usually classified?",
+   "options": [
+    "Discrete, because the form shows whole numbers",
+    "Ordinal, because older people come later",
+    "Continuous, but recorded with rounding",
+    "Nominal, because age puts people in groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Classify the thing itself, not the way it was rounded. Every measured value is rounded somewhere.",
+    "options": [
+     "The rounding is in the form. Age itself passes through every value.",
+     "It has an order, but the differences between ages are real amounts as well.",
+     "Right: a person of \"19\" can be 19.1 or 19.8 years old.",
+     "Age has an order and real distances."
+    ]
+   }
+  },
+  {
+   "id": "bst-variable-types-18",
+   "unit": "data-samples",
+   "topic": "variable-types",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study asks whether the hours a nurse worked in a shift help to explain the number of charting errors. Complete the statement.",
+   "why": {
+    "correct": "Role comes from the question. Type comes from the values."
+   },
+   "specific": {
+    "frame": "Hours worked is the ___ variable, and it is ___. The number of errors is ___.",
+    "slots": {
+     "a": {
+      "label": "Role",
+      "options": [
+       "explanatory",
+       "response"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The response is the result to be explained, the errors."
+      }
+     },
+     "b": {
+      "label": "Type of hours",
+      "options": [
+       "continuous",
+       "discrete",
+       "nominal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A shift can last 8.25 hours, so values in between exist.",
+       "2": "Hours are amounts, not names."
+      }
+     },
+     "c": {
+      "label": "Type of errors",
+      "options": [
+       "discrete",
+       "continuous",
+       "ordinal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Errors are counted: 0, 1, 2, 3.",
+       "2": "Errors are counted, so 4 is twice as many as 2."
+      }
+     }
+    },
+    "model": "Hours worked is the explanatory variable, and it is continuous. The number of errors is discrete."
+   }
+  }
+ ]
+}
