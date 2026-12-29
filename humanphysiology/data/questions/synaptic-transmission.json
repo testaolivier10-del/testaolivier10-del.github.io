@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "synaptic-transmission-s1": {
+   "kind": "quantitative",
+   "title": "Three drugs, three steps",
+   "text": "A synapse is studied with three drugs, one at a time. Values are a percent of normal. In the last column, transmitter is puffed straight onto the receiving cell.",
+   "invented": true,
+   "table": {
+    "caption": "Where does each drug act? (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Action potential reaches the terminal",
+     "Ca<sup>2+</sup> entering the terminal",
+     "Transmitter released",
+     "Response to the action potential",
+     "Response to a puff of transmitter"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "yes",
+      "100",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "Drug 1",
+      "yes",
+      "4",
+      "2",
+      "2",
+      "100"
+     ],
+     [
+      "Drug 2",
+      "yes",
+      "100",
+      "3",
+      "3",
+      "99"
+     ],
+     [
+      "Drug 3",
+      "yes",
+      "100",
+      "100",
+      "5",
+      "6"
+     ]
+    ]
+   }
+  },
+  "synaptic-transmission-s2": {
+   "kind": "quantitative",
+   "title": "Counting packets",
+   "text": "At one synapse, the transmitter from a single vesicle causes a depolarization of 0.40 mV. The average response to an action potential is measured at three levels of Ca<sup>2+</sup> in the bath.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium and release (invented data for practice)",
+    "cols": [
+     "Ca<sup>2+</sup> outside (mM)",
+     "Average response (mV)"
+    ],
+    "rows": [
+     [
+      "0.2",
+      "0.10"
+     ],
+     [
+      "0.4",
+      "1.6"
+     ],
+     [
+      "2.0",
+      "24"
+     ]
+    ]
+   }
+  },
+  "synaptic-transmission-s3": {
+   "kind": "visual",
+   "title": "Timing at a synapse",
+   "text": "The graph shows recordings from both sides of one chemical synapse, at the same time scale.",
+   "invented": true,
+   "figure": "synaptic-transmission-timing"
+  }
+ },
+ "items": [
+  {
+   "id": "hph-synaptic-transmission-1",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step does drug 1 block?",
+   "stimulus": "synaptic-transmission-s1",
+   "options": [
+    "The action potential in the axon",
+    "The fusion of vesicles with the membrane",
+    "The entry of Ca<sup>2+</sup> into the terminal",
+    "The receptors on the receiving cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the first number in the row that is not normal. Some cone snails hunt with a venom that acts here.",
+    "options": [
+     "It still reaches the terminal.",
+     "Release is low, but the first thing to fail is earlier.",
+     "Right: Ca<sup>2+</sup> entry is gone, and all that follows fails with it.",
+     "A puff of transmitter works as usual."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-2",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drug could be botulinum toxin, which cuts SNARE proteins?",
+   "stimulus": "synaptic-transmission-s1",
+   "options": [
+    "Drug 1",
+    "Drug 2",
+    "Drug 3",
+    "Any of the three"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The trigger is there and the machine that it triggers is broken.",
+    "options": [
+     "SNARE proteins act after Ca<sup>2+</sup> has come in.",
+     "Right: Ca<sup>2+</sup> enters normally, but almost no vesicle fuses.",
+     "Release is normal with this drug.",
+     "They fail at three different steps."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-3",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains drug 3?",
+   "stimulus": "synaptic-transmission-s1",
+   "options": [
+    "It breaks down vesicles before they fuse",
+    "It speeds up the release of the transmitter",
+    "It makes Ca<sup>2+</sup> leave the terminal faster",
+    "It blocks the receptors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From \"Receptors\": an antagonist binds without switching the receptor on.",
+    "options": [
+     "Release is normal.",
+     "Release is 100%, no more than usual.",
+     "Ca<sup>2+</sup> entry and release are both normal.",
+     "Right: transmitter is released, but the receiving cell hardly responds, not even to a puff."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-4",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which drugs would an agonist, applied from outside, still cause a normal response?",
+   "stimulus": "synaptic-transmission-s1",
+   "options": [
+    "Drugs 1 and 2",
+    "Drugs 2 and 3",
+    "Drugs 1 and 3",
+    "Drug 3 alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An agonist skips the terminal, so it can bypass a fault there.",
+    "options": [
+     "Right: the receptors and the receiving cell are unharmed.",
+     "With drug 3 even a puff of transmitter fails.",
+     "Drug 3 acts at the receptors.",
+     "That is the one where it would fail."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-5",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many vesicles does an average action potential release at 2.0 mM Ca<sup>2+</sup>?",
+   "stimulus": "synaptic-transmission-s2",
+   "why": {
+    "correct": "24/0.40 = 60 vesicles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      0.4
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 9.6,
+      "why": "You multiplied. Ask how many packets of 0.40 mV make 24 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-6",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When Ca<sup>2+</sup> doubles from 0.2 to 0.4 mM, release grows by a factor of 2<sup><i>n</i></sup>. What is <i>n</i>?",
+   "stimulus": "synaptic-transmission-s2",
+   "why": {
+    "correct": "1.6/0.10 = 16 = 2<sup>4</sup>, so <i>n</i> = 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.6,
+          0.1
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the factor itself. Ask which power of 2 gives it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-7",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 0.2 mM Ca<sup>2+</sup> the average response is 0.10 mV, although one vesicle gives 0.40 mV. What happens on single trials?",
+   "stimulus": "synaptic-transmission-s2",
+   "options": [
+    "Each action potential releases a quarter of a vesicle",
+    "Each vesicle holds a quarters usual load",
+    "Most release nothing, and some release one vesicle",
+    "Receptors respond at a quarter of their usual strength"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The response comes in whole packets. This is what quantal means. Averages hide it.",
+    "options": [
+     "A vesicle gives up its load as a unit in this model.",
+     "Ca<sup>2+</sup> outside sets how many fuse, not how full they are.",
+     "Right: about one packet in four trials averages to 0.10 mV.",
+     "A single packet still gives 0.40 mV when it is released."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-8",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the delay from the peak of the action potential in the terminal to the start of the response, in ms?",
+   "stimulus": "synaptic-transmission-s3",
+   "why": {
+    "correct": "The peak is at 1.0 ms and the response starts at 1.8 ms: 0.8 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.8,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 2.6,
+      "why": "That is where the response peaks. Read where it leaves the baseline."
+     },
+     {
+      "value": 1.8,
+      "why": "That is the time on the axis. Subtract the time of the peak, 1.0 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-9",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens during most of this delay?",
+   "stimulus": "synaptic-transmission-s3",
+   "options": [
+    "Transmitter diffuses across the cleft",
+    "Ca<sup>2+</sup> channels open, and Ca<sup>2+</sup> triggers fusion",
+    "Transmitter is made inside the terminal",
+    "The receiving cell waits for its K<sup>+</sup> to leave"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From \"Diffusion\": time depends on the square of the distance, so 20 nm is nothing.",
+    "options": [
+     "A gap of 20 nm takes far less time than this, about a microsecond.",
+     "Right: Ca<sup>2+</sup> enters late, as the terminal repolarizes, and then vesicles fuse.",
+     "It is stored in vesicles, ready beforehand.",
+     "The response starts when transmitter opens its channels."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-10",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A signal travels 0.60 m along axons at 50 m/s and crosses three synapses like this one. How long does it take in total, in ms? Use the delay that you read from the graph.",
+   "stimulus": "synaptic-transmission-s3",
+   "why": {
+    "correct": "Axons: 0.60/50 = 0.012 s = 12 ms. Synapses: 3 × 0.8 = 2.4 ms. Total 14.4 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          0.6,
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Add the delays at the three synapses."
+     },
+     {
+      "value": 12.8,
+      "why": "There are three synapses, so add the delay three times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-11",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What directly triggers a vesicle to fuse and release its transmitter?",
+   "options": [
+    "Na<sup>+</sup> that enters with the action potential",
+    "K<sup>+</sup> that leaves the terminal",
+    "ATP that binds to the vesicle",
+    "Ca<sup>2+</sup> that enters through voltage-gated channels"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The electrical signal becomes a chemical one through Ca<sup>2+</sup>.",
+    "options": [
+     "Na<sup>+</sup> depolarizes the terminal. It does not trigger fusion.",
+     "That repolarizes the terminal.",
+     "ATP is used to prepare vesicles, not as the trigger.",
+     "Right: it binds a sensor on the vesicle, and the SNARE proteins do the rest."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-12",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The free Ca<sup>2+</sup> in a terminal is 0.10 μM at rest. Next to an open channel it reaches 50 μM. By what factor does it rise?",
+   "why": {
+    "correct": "50/0.10 = 500 times. Because the resting level is so low, a small inflow makes a strong signal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50,
+      0.1
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 49.9,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-13",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks the reuptake carrier for one transmitter. Which effects do you expect at once? Select all that apply.",
+   "options": [
+    "The transmitter stays in the cleft for longer",
+    "More vesicles fuse for each action potential",
+    "Receptors are activated for longer",
+    "The receiving cell stops responding"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many antidepressants block the reuptake of serotonin. The effect at the synapse is fast, though the effect on mood takes weeks.",
+    "options": [
+     "Right: the main way out is closed.",
+     "Fusion depends on Ca<sup>2+</sup>, not on reuptake.",
+     "Right: they respond while the transmitter is there.",
+     "It responds more, at least at first."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-14",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are true of a chemical synapse but not of an electrical one? Select all that apply.",
+   "options": [
+    "It passes a signal from one cell to another",
+    "It needs channels in the membrane",
+    "It can depolarize the receiving cell",
+    "It can turn a depolarization into an inhibition"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A chemical synapse is slower. In return it can change the sign and the strength of a signal.",
+    "options": [
+     "Both do.",
+     "An electrical synapse uses gap junction channels.",
+     "Both can.",
+     "Right: the effect depends on the transmitter and the receptor, so the sign can change."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-15",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tetanus toxin cuts the same kind of protein as botulinum toxin, yet muscles lock tight instead of going weak. What explains the difference?",
+   "options": [
+    "It opens Ca<sup>2+</sup> channels at nerve endings on the muscle, so more is released",
+    "It cuts receptors on the muscle, so they stay switched on",
+    "It works in neurons that normally inhibit",
+    "It works faster than botulinum toxin does"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same block has opposite results, depending on which synapses are silenced.",
+    "options": [
+     "Its action is to cut SNARE proteins, not to open channels.",
+     "It works inside nerve terminals.",
+     "Right: with the inhibition gone, the neurons that drive the muscles fire too much.",
+     "Speed would not turn weakness into cramp."
+    ]
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-16",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps at a chemical synapse in order.",
+   "options": [
+    "An action potential depolarizes the terminal",
+    "Voltage-gated Ca<sup>2+</sup> channels open",
+    "Vesicles fuse with the terminal membrane",
+    "Transmitter binds receptors on the receiving cell",
+    "Transmitter is removed from the cleft"
+   ],
+   "why": {
+    "correct": "Voltage, calcium, fusion, binding, removal. The signal goes from electrical to chemical and back to electrical."
+   }
+  },
+  {
+   "id": "hph-synaptic-transmission-17",
+   "unit": "synapses-brain",
+   "topic": "synaptic-transmission",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person eats food with botulinum toxin, and it reaches the nerve endings at the muscles. Complete the chain.",
+   "why": {
+    "correct": "No fusion, no transmitter, no contraction. Weak breathing muscles are what makes the illness dangerous."
+   },
+   "specific": {
+    "frame": "The toxin cuts ___, so vesicles cannot ___. The muscles become ___.",
+    "slots": {
+     "a": {
+      "label": "Target",
+      "options": [
+       "SNARE proteins",
+       "receptors on the muscle",
+       "Ca²⁺ channels"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The receptors are unharmed. They get no transmitter.",
+       "2": "Ca²⁺ still enters. The step after it fails."
+      }
+     },
+     "b": {
+      "label": "Vesicle step",
+      "options": [
+       "fuse",
+       "fill with transmitter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are full. They cannot release their load."
+      }
+     },
+     "c": {
+      "label": "Muscles",
+      "options": [
+       "weak",
+       "stiff and cramped"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs too much signal. Here the signal is missing."
+      }
+     }
+    },
+    "model": "The toxin cuts SNARE proteins, so vesicles cannot fuse. The muscles become weak."
+   }
+  }
+ ]
+}
