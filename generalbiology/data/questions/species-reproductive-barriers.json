@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "species-reproductive-barriers-s1": {
+   "kind": "quantitative",
+   "title": "Two frogs in a quarry pond",
+   "text": "Two kinds of frogs, X and Y, use the same quarry pond. Researchers noted when they breed. They let females choose between two loudspeakers that played the calls of X and of Y. In the lab they also mixed eggs of X with sperm of Y.",
+   "invented": true,
+   "table": {
+    "caption": "What keeps X and Y apart (invented data for practice)",
+    "cols": [
+     "What was measured",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Nights on which X breeds",
+      "34"
+     ],
+     [
+      "Of these, nights on which Y breeds too",
+      "16"
+     ],
+     [
+      "X females that hopped to the X call",
+      "46 of 50"
+     ],
+     [
+      "Eggs of X fertilized with sperm of Y",
+      "300"
+     ],
+     [
+      "Hybrids that grew into adults",
+      "12"
+     ],
+     [
+      "Hybrid adults that were fertile",
+      "0"
+     ]
+    ]
+   }
+  },
+  "species-reproductive-barriers-s2": {
+   "kind": "quantitative",
+   "title": "Three gates between two lilies",
+   "text": "Two lilies, P and Q, grow in one valley. The table follows what can happen to pollen of P. Each row counts only what got through the row before.",
+   "invented": true,
+   "table": {
+    "caption": "Pollen of P and the flowers of Q (invented data for practice)",
+    "cols": [
+     "Step",
+     "Share that gets through"
+    ],
+    "rows": [
+     [
+      "Pollen of P lands on a flower of Q, not of P",
+      "0.10"
+     ],
+     [
+      "The pollen tube of P reaches an egg cell of Q",
+      "0.25"
+     ],
+     [
+      "The hybrid seed grows into an adult plant",
+      "0.60"
+     ],
+     [
+      "The adult hybrid is fertile",
+      "0.50"
+     ]
+    ]
+   }
+  },
+  "species-reproductive-barriers-s3": {
+   "kind": "quantitative",
+   "title": "Which definition works?",
+   "text": "Four cases from a biologist’s notebook.",
+   "invented": true,
+   "table": {
+    "caption": "Four cases (invented data for practice)",
+    "cols": [
+     "Case",
+     "What is known"
+    ],
+    "rows": [
+     [
+      "1",
+      "Clam shells from rock 90 million years old"
+     ],
+     [
+      "2",
+      "Tiny pond animals that are all female and copy themselves without mating"
+     ],
+     [
+      "3",
+      "Two crickets that look alike. Their songs differ, and they never mate with each other"
+     ],
+     [
+      "4",
+      "Two ducks that look different and often have fertile offspring together in the wild"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-species-reproductive-barriers-1",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On what percent of its breeding nights could X meet breeding frogs of Y?",
+   "stimulus": "species-reproductive-barriers-s1",
+   "why": {
+    "correct": "$\\frac{16}{34} = 0.47$, or 47%. Season is a barrier, but one with a big gap in it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      34
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        34
+       ]
+      },
+      "why": "That is the share of nights without Y."
+     },
+     {
+      "value": 16,
+      "why": "That is the number of nights. Divide it by all 34 breeding nights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-2",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which barrier does the loudspeaker test show?",
+   "stimulus": "species-reproductive-barriers-s1",
+   "options": [
+    "Mechanical isolation of the two frogs",
+    "Temporal isolation",
+    "Behavioral isolation",
+    "Gametic isolation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A call is a mating signal. Choosing by signal is behavior.",
+    "options": [
+     "That is about body parts that do not fit. No frog mated in this test.",
+     "Both calls were played at the same time, so timing plays no part here.",
+     "Right: females pick the call of their own kind.",
+     "No eggs or sperm were used in this test."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-3",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the hybrid eggs reached adulthood?",
+   "stimulus": "species-reproductive-barriers-s1",
+   "why": {
+    "correct": "$\\frac{12}{300} = 0.04$, or 4%. Reduced hybrid viability is strong here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        288,
+        300
+       ]
+      },
+      "why": "That is the share that died."
+     },
+     {
+      "value": 0,
+      "why": "None of the adults were fertile, but 12 did grow up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-4",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The researchers found no gene flow between X and Y in the pond. Suppose the calls became alike and females no longer chose. What is the best prediction?",
+   "stimulus": "species-reproductive-barriers-s1",
+   "options": [
+    "The two kinds would merge within a few generations",
+    "Eggs would be wasted, but X and Y would stay separate",
+    "Hybrids would become fertile, because they would be more common",
+    "Nothing would change, because the seasons do not overlap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Several barriers stand in a row. When one falls, the next still holds.",
+    "options": [
+     "Hybrid adults are sterile, so no genes could pass on through them.",
+     "Right: most hybrids die and the rest are sterile, so there is still no gene flow.",
+     "Being common does not repair a hybrid’s meiosis or development.",
+     "They overlap on 16 nights."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-5",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the share of pollen landings of P that end in a fertile hybrid adult. Then give the number.",
+   "stimulus": "species-reproductive-barriers-s2",
+   "why": {
+    "correct": "All four steps have to succeed: $0.10 \\times 0.25 \\times 0.60 \\times 0.50 = 0.0075$, less than 1 in 100."
+   },
+   "setup": {
+    "answer": "0.10 * 0.25 * 0.60 * 0.50",
+    "mistakes": [
+     {
+      "expr": "0.10 + 0.25 + 0.60 + 0.50",
+      "why": "Each step has to follow the one before. For “and then”, multiply."
+     },
+     {
+      "expr": "0.10 * 0.25 * 0.60",
+      "why": "The hybrid also has to be fertile. Include the last row."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       0.1,
+       0.25,
+       0.6,
+       0.5
+      ]
+     },
+     "prob": true,
+     "tol": 0.0002
+    }
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-6",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rows of the table are prezygotic barriers? Select all that apply.",
+   "stimulus": "species-reproductive-barriers-s2",
+   "options": [
+    "Where the pollen lands",
+    "Whether the pollen tube reaches the egg cell",
+    "Whether the hybrid seed grows up",
+    "Whether the hybrid plant is fertile"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Ask one thing: has a zygote formed yet?",
+    "options": [
+     "Right: no zygote has formed yet.",
+     "Right: this decides whether fertilization happens at all.",
+     "Not right: a seed holds an embryo, so the zygote already exists.",
+     "Not right: a grown hybrid is long past the zygote."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-7",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gardener carries pollen from P to Q by hand, so that every landing is on Q. How does the share of fertile hybrids change?",
+   "stimulus": "species-reproductive-barriers-s2",
+   "options": [
+    "It stays the same, because the other steps are untouched",
+    "It becomes 1, because the barrier is gone",
+    "It falls, because less pollen reaches P",
+    "It becomes ten times as large, 0.075"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is how plant breeders get crosses that hardly happen in nature.",
+    "options": [
+     "The first step was 0.10 and is now 1. The product has to change.",
+     "Three other steps still stop most of the pollen.",
+     "The question is about landings on Q that end in a hybrid.",
+     "Right: $1 \\times 0.25 \\times 0.60 \\times 0.50 = 0.075$."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-8",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which cases can the biological species concept not be tested at all? Select all that apply.",
+   "stimulus": "species-reproductive-barriers-s3",
+   "options": [
+    "Case 1",
+    "Case 2",
+    "Case 3",
+    "Case 4"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The concept needs living organisms that reproduce sexually.",
+    "options": [
+     "Right: nobody can watch these clams breed.",
+     "Right: “can they interbreed” has no meaning for animals that do not mate.",
+     "Not right: we know that the crickets do not mate, so the concept gives a clear answer.",
+     "Not right: we know that the ducks do interbreed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-9",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the morphological and the biological species concepts say about case 3?",
+   "stimulus": "species-reproductive-barriers-s3",
+   "options": [
+    "One species by form, two by breeding",
+    "Two species by form, but just one by breeding",
+    "One species by both concepts",
+    "Two species by both concepts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Species that look the same but do not interbreed are often called cryptic species.",
+    "options": [
+     "Right: they look alike, but they do not breed with each other.",
+     "It is the other way around.",
+     "The two groups do not mate, so they are isolated.",
+     "By form alone nobody would separate them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-10",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A colleague wants to keep the ducks of case 4 as two species. Which fact would support that best?",
+   "stimulus": "species-reproductive-barriers-s3",
+   "options": [
+    "The two ducks have different colors",
+    "Hybrids stay rare, and the DNA of the two stays different",
+    "The two ducks have been seen on the same lake",
+    "Hybrid ducks lay as many eggs in a year as their parents do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many good species exchange a few genes. What counts is whether they stay distinct.",
+    "options": [
+     "Color can differ widely within a species. Think of dogs.",
+     "Right: with little gene flow in fact, the two remain distinct groups, though hybrids exist.",
+     "Living side by side says nothing about breeding.",
+     "That points the other way: genes can flow through them freely."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-11",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A horse has 64 chromosomes in its body cells and a donkey has 62. Write the setup for the number in a mule, their offspring. Then give the number.",
+   "why": {
+    "correct": "Each parent gives a haploid gamete: $32 + 31 = 63$. An odd number cannot form pairs in meiosis."
+   },
+   "setup": {
+    "answer": "64/2 + 62/2",
+    "mistakes": [
+     {
+      "expr": "64 + 62",
+      "why": "Gametes carry half of a parent’s chromosomes."
+     },
+     {
+      "expr": "(64 + 62)/4",
+      "why": "Halve each parent’s number once, then add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         64,
+         2
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         62,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-12",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a mule a sign that horses and donkeys are separate species?",
+   "options": [
+    "It is stronger than either of its parents",
+    "It looks like a mix of its two parents",
+    "It is almost always sterile",
+    "Most mules are bred by people on farms"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is reduced hybrid fertility, a postzygotic barrier.",
+    "options": [
+     "Strength is no test of species. It has nothing to do with gene flow.",
+     "Offspring within a species can also look mixed.",
+     "Right: genes cannot pass from horses to donkeys through mules.",
+     "That is true, but it is not what keeps the two species apart."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-13",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two groups of moths meet again after a long time apart. Their hybrids are always sterile. Which females leave more offspring that can breed?",
+   "options": [
+    "Females that mate with any male they meet first",
+    "Females that pick males of their own group",
+    "Females that pick males of the other group",
+    "Both kinds of females equally, since each lays eggs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A costly postzygotic barrier can favor a prezygotic one. The next topic gives this a name.",
+    "options": [
+     "Some of their eggs become sterile hybrids and are lost.",
+     "Right: none of their eggs are wasted on sterile hybrids, so choosiness can spread.",
+     "Their offspring are sterile, so their genes stop there.",
+     "What counts is offspring that can breed, and sterile hybrids cannot."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-14",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A botanist has dried plants from a museum and small DNA samples from them, but no living plants. Which species concepts can be applied? Select all that apply.",
+   "options": [
+    "Morphological",
+    "Biological",
+    "Phylogenetic",
+    "Ecological, from the plants alone"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Pick the concept that fits the evidence you have.",
+    "options": [
+     "Right: the form can be measured on dried plants.",
+     "Not right: dried plants cannot be crossed.",
+     "Right: DNA shows which plants share an ancestor of their own.",
+     "Not right: this one needs to know how the plants lived in their habitat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-15",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Name the barrier in each case.",
+   "why": {
+    "correct": "Go in time order: place, hour, signal, fit, gametes."
+   },
+   "specific": {
+    "frame": "Two moths fly at different hours: ___. Sea snails whose shells coil in opposite directions cannot line up to mate: ___. Sperm cannot bind to the egg of another coral: ___.",
+    "slots": {
+     "a": {
+      "label": "Different hours",
+      "options": [
+       "temporal isolation",
+       "habitat isolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They can live in the same place. It is the hour that differs."
+      }
+     },
+     "b": {
+      "label": "Shells do not line up",
+      "options": [
+       "mechanical isolation",
+       "behavioral isolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They do try to mate. Their bodies do not fit."
+      }
+     },
+     "c": {
+      "label": "Sperm cannot bind",
+      "options": [
+       "gametic isolation",
+       "reduced hybrid viability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No zygote forms, so there is no hybrid."
+      }
+     }
+    },
+    "model": "Different hours are temporal isolation. Bodies that do not fit are mechanical isolation. Sperm and egg that do not match are gametic isolation."
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-16",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two rice lines from different regions are crossed. The first generation of plants is tall and fertile. Many plants of the second generation are stunted and set no seed. What is this?",
+   "options": [
+    "Gametic isolation",
+    "Reduced hybrid viability",
+    "Reduced hybrid fertility",
+    "Hybrid breakdown"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gene combinations that worked together in each parent line are broken up when the hybrids make gametes.",
+    "options": [
+     "Fertilization worked twice.",
+     "The first hybrids were strong and tall.",
+     "The first hybrids were fertile.",
+     "Right: the trouble starts in the generation after the first hybrids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-17",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mountain range separates two groups of lizards that could breed if they met. Are they reproductively isolated in the biologist’s sense?",
+   "options": [
+    "No, because the mountain is no part of their biology",
+    "Yes, because no genes move between them",
+    "Yes, because living on two sides of a mountain is habitat isolation",
+    "No, because lizards on both sides look the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Distance stops meetings. A biological barrier stops breeding even when they meet.",
+    "options": [
+     "Right: reproductive isolation means barriers in the organisms themselves.",
+     "Gene flow has stopped, but the cause is outside the lizards.",
+     "Habitat isolation means that two groups in one area use different places by nature.",
+     "Looks do not decide it. Ask whether they could and would breed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-species-reproductive-barriers-18",
+   "unit": "species-phylogeny",
+   "topic": "species-reproductive-barriers",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about species concepts are right? Select all that apply.",
+   "options": [
+    "Biologists have proved that one concept is right and the others wrong",
+    "The biological species concept is easy to use for bacteria",
+    "Two species that make a hybrid now and then are one species",
+    "A phylogenetic species is set apart by ancestry and traits, with no test of breeding"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Populations split gradually, so any sharp definition will have hard cases.",
+    "options": [
+     "Not right: each works for some organisms and questions.",
+     "Not right: bacteria divide and do not mate, though they can swap DNA.",
+     "Not right: many species make a hybrid now and then and still stay distinct.",
+     "Right: so it can be used for organisms that never mate."
+    ]
+   }
+  }
+ ]
+}
