@@ -1,0 +1,71 @@
+{
+ "topic": "risk-ratio-difference",
+ "hook": "\"New drug cuts heart attacks in half!\" That could mean from 40 in 100 people down to 20. It could also mean from 2 in 10,000 down to 1. The headline is the same. The choice you would make is not.",
+ "prereq": [
+  {
+   "q": "How do you find an incidence proportion?",
+   "options": [
+    "New cases / people at risk at the start",
+    "New cases / all current cases",
+    "People at risk / new cases"
+   ],
+   "correct": 0,
+   "why": "This proportion is the risk that we compare here.",
+   "review": "prevalence-incidence"
+  },
+  {
+   "q": "Why are people in a trial assigned at random?",
+   "options": [
+    "So that the groups differ by chance alone, apart from the treatment",
+    "So that the groups stand for the whole country",
+    "So that the groups have the same number of people"
+   ],
+   "correct": 0,
+   "why": "Then a difference in risk can be put down to the treatment or to chance.",
+   "review": "randomization-replication"
+  }
+ ],
+ "figure": {
+  "figure": "risk-ratio-difference-dots",
+  "caption": "Six red dots in place of ten. The ratio, the difference and the number needed to treat all describe this one picture."
+ },
+ "chain": [
+  {
+   "cause": "You find the risk in each group",
+   "effect": "both groups are on the same scale, whatever their size"
+  },
+  {
+   "cause": "You divide the two risks",
+   "effect": "you see how many times as likely the outcome is"
+  },
+  {
+   "cause": "You subtract the two risks",
+   "effect": "you see how many people in 100 are affected"
+  },
+  {
+   "cause": "You turn the difference over",
+   "effect": "you see how many must be treated to spare one"
+  }
+ ],
+ "ideas": [
+  "Risk ratio = risk in group 1 / risk in group 2. No effect: 1.",
+  "Risk difference = risk 1 − risk 2. No effect: 0.",
+  "Relative risk reduction = 1 − risk ratio.",
+  "Number needed to treat = 1 / size of the risk difference, rounded up."
+ ],
+ "misconception": {
+  "wrong": "A risk ratio of 0.40 means that the risk fell by 40%.",
+  "right": "It means that 40% of the risk is left, so the risk fell by 60%."
+ },
+ "check": [
+  "bst-risk-ratio-difference-1",
+  "bst-risk-ratio-difference-2",
+  "bst-risk-ratio-difference-3",
+  "bst-risk-ratio-difference-4",
+  "bst-risk-ratio-difference-10",
+  "bst-risk-ratio-difference-11",
+  "bst-risk-ratio-difference-12",
+  "bst-risk-ratio-difference-17"
+ ],
+ "summary": "Compare two groups by working out the risk in each. The risk ratio says how many times as likely an outcome is, and the risk difference says how many more or fewer people have it. The number needed to treat turns the difference into people. A ratio alone can make a tiny effect sound large, so ask for the baseline risk."
+}
