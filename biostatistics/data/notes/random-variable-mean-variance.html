@@ -1,0 +1,59 @@
+<p>Open the nest of a kestrel in summer and count the chicks that will leave it. It may be 0, 1, 2, 3 or 4. From years of records, a biologist gives each number a probability (invented here):</p>
+<table class="compare">
+<thead><tr><th>Chicks, <i>x</i></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th><i>P</i>(<i>X</i> = <i>x</i>)</th><td>0.10</td><td>0.15</td><td>0.25</td><td>0.30</td><td>0.20</td></tr></tbody>
+</table>
+
+<h2>A number that depends on chance</h2>
+<p>A <b>random variable</b> is a number whose value depends on chance. We write it with a capital letter, <i>X</i>, and use a small <i>x</i> for the values it can take. Its <b>probability distribution</b> is the list of values with their probabilities. Two rules hold for each such list: no probability is below 0, and together they add up to 1.</p>
+<p>The number of chicks is a <b>discrete random variable</b>, because you can list its values. The weight of a chick is a <b>continuous random variable</b>, because it can be any number in a range. This topic and the next three deal with counts. The normal distribution, later in this chapter, is for measurements.</p>
+<p>A frequency table describes data you have. A probability distribution describes the process that makes the data.</p>
+
+<h2>The expected value</h2>
+<p>Imagine 100 nests. About 10 have 0 chicks, 15 have 1, 25 have 2, 30 have 3 and 20 have 4. Average them, and you have the <b>expected value</b>. The short way is to weight each value by its probability:</p>
+<p>$$E(X) = \mu = \text{sum of } x \times P(x)$$</p>
+<p>Here it is 0(0.10) + 1(0.15) + 2(0.25) + 3(0.30) + 4(0.20) = 2.35 chicks.</p>
+<figure id="fig-balance" data-fig="expected-value-balance"><figcaption>If the bars were weights on a plank, it would balance at 2.35.</figcaption></figure>
+<p>No nest has 2.35 chicks. The number is about the long run: 1,000 nests should give about 2,350 chicks. It is the mean of the distribution, so it gets the letter μ, like the mean of a population.</p>
+
+<h2>Variance and standard deviation</h2>
+<p>How far do single nests stray from 2.35? The <b>variance of a random variable</b> is the weighted average of the squared distances from the mean.</p>
+<p>$$\sigma^2 = \text{sum of } (x - \mu)^2 \times P(x)$$</p>
+<p>There is no "<i>n</i> − 1" here. That belongs to samples, and this is the full distribution. By hand, a shortcut is faster: take the mean of the squares, and subtract the square of the mean.</p>
+<div class="worked">
+<p><b>Worked problem: the spread of the kestrel nests.</b> Find the variance and the standard deviation of <i>X</i>.</p>
+<p><b>1. Mean of the squares:</b> 0(0.10) + 1(0.15) + 4(0.25) + 9(0.30) + 16(0.20) = 7.05.</p>
+<p><b>2. Square of the mean:</b> 2.35² = 5.5225.</p>
+<p><b>3. Variance:</b> 7.05 − 5.5225 = 1.53.</p>
+<p><b>4. Standard deviation:</b> √1.53 = 1.24 chicks. Typical nests lie about 1.2 chicks from the mean.</p>
+</div>
+
+<h2>Shift, stretch, add</h2>
+<p>You often need a new variable made from an old one. Three rules cover most cases.</p>
+<table class="compare">
+<thead><tr><th>New variable</th><th>Mean</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><th><i>X</i> + <i>a</i> (add a constant)</th><td>μ + <i>a</i></td><td>the same</td></tr>
+<tr><th><i>bX</i> (multiply by a constant)</th><td><i>b</i>μ</td><td><i>b</i>²σ²</td></tr>
+<tr><th><i>X</i> + <i>Y</i> (independent)</th><td>the means add</td><td>the variances add</td></tr>
+<tr><th><i>X</i> − <i>Y</i> (independent)</th><td>the means subtract</td><td>the variances <i>add</i></td></tr>
+</tbody>
+</table>
+<p>Means add even if <i>X</i> and <i>Y</i> depend on each other. The simple rule for variances needs independence.</p>
+<p>The last row surprises people. A difference is more uncertain than either part, because either part can be off. We will lean on this rule whenever we compare two groups.</p>
+<div class="worked">
+<p><b>Worked problem: feeding two nests.</b> A warden watches two kestrel nests that do not affect each other. Each chick needs 60 g of food a day, and each pair of parents 150 g. Find the mean and the standard deviation of the total food needed per day.</p>
+<p><b>1. Total chicks.</b> Mean: 2.35 + 2.35 = 4.70. Variance: 1.5275 + 1.5275 = 3.055.</p>
+<p><b>2. Food in grams:</b> 60 × chicks + 300 for the four parents.</p>
+<p><b>3. Mean:</b> 60 × 4.70 + 300 = 582 g.</p>
+<p><b>4. Standard deviation.</b> For the chicks it is √3.055 = 1.75. Multiply by 60: 105 g. The 300 g add nothing to the spread.</p>
+</div>
+<p>Note step 1. Two different nests give a standard deviation of 1.75, not 2 × 1.24 = 2.47. A poor nest is often paired with a better one, and part of the spread cancels.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Averaging the values without the probabilities.</b> (0 + 1 + 2 + 3 + 4)/5 is right only if all values are equally likely.</li>
+<li><b>Rounding the expected value to a possible value.</b> Keep 2.35. It is an average.</li>
+<li><b>Adding standard deviations.</b> Add variances, then take the square root.</li>
+<li><b>Expecting the average soon.</b> Three nests can easily average 1 or 4. The promise is for many nests.</li>
+</ul>
