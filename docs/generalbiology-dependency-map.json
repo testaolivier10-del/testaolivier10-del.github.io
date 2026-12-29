@@ -8285,6 +8285,98 @@
    ]
   },
   {
+   "id": "proto-oncogene",
+   "term": "proto-oncogene",
+   "aliases": [],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "growth-factor"
+   ]
+  },
+  {
+   "id": "oncogene",
+   "term": "oncogene (cancer gene)",
+   "aliases": [],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "proto-oncogene"
+   ]
+  },
+  {
+   "id": "tumor-suppressor-gene",
+   "term": "tumor suppressor gene",
+   "aliases": [],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "checkpoint"
+   ]
+  },
+  {
+   "id": "p53",
+   "term": "p53",
+   "aliases": [
+    "TP53"
+   ],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "tumor-suppressor-gene"
+   ]
+  },
+  {
+   "id": "ras-protein",
+   "term": "Ras",
+   "aliases": [],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "proto-oncogene"
+   ]
+  },
+  {
+   "id": "two-hit-model",
+   "term": "two-hit model",
+   "aliases": [
+    "two-hit hypothesis",
+    "second hit"
+   ],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "tumor-suppressor-gene"
+   ]
+  },
+  {
+   "id": "benign-malignant-tumor",
+   "term": "benign and malignant tumors",
+   "aliases": [
+    "benign",
+    "malignant"
+   ],
+   "taughtIn": "cancer-genes",
+   "dependsOn": []
+  },
+  {
+   "id": "metastasis",
+   "term": "metastasis",
+   "aliases": [
+    "metastases",
+    "metastasize"
+   ],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "benign-malignant-tumor"
+   ]
+  },
+  {
+   "id": "carcinogen",
+   "term": "carcinogen",
+   "aliases": [
+    "carcinogens"
+   ],
+   "taughtIn": "cancer-genes",
+   "dependsOn": [
+    "mutagen"
+   ]
+  },
+  {
    "id": "recombinant-dna",
    "term": "recombinant DNA",
    "aliases": [],
@@ -9778,6 +9870,127 @@
    ]
   },
   {
+   "id": "nutritional-autotroph",
+   "term": "autotroph (carbon source)",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": []
+  },
+  {
+   "id": "heterotroph",
+   "term": "heterotroph",
+   "aliases": [
+    "heterotrophic"
+   ],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "nutritional-autotroph"
+   ]
+  },
+  {
+   "id": "photoautotroph",
+   "term": "photoautotroph",
+   "aliases": [
+    "photoheterotroph"
+   ],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "nutritional-autotroph"
+   ]
+  },
+  {
+   "id": "chemoautotroph",
+   "term": "chemoautotroph",
+   "aliases": [
+    "chemoheterotroph"
+   ],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "nutritional-autotroph"
+   ]
+  },
+  {
+   "id": "nitrogen-fixation",
+   "term": "nitrogen fixation",
+   "aliases": [
+    "nitrogen-fixing"
+   ],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": []
+  },
+  {
+   "id": "decomposer",
+   "term": "decomposer",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "heterotroph"
+   ]
+  },
+  {
+   "id": "extremophile",
+   "term": "extremophile",
+   "aliases": [
+    "thermophile",
+    "halophile"
+   ],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "archaea"
+   ]
+  },
+  {
+   "id": "methanogen",
+   "term": "methanogen",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "archaea"
+   ]
+  },
+  {
+   "id": "pathogen",
+   "term": "pathogen",
+   "aliases": [
+    "pathogenic"
+   ],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": []
+  },
+  {
+   "id": "exotoxin",
+   "term": "exotoxin",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "endotoxin",
+   "term": "endotoxin",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": [
+    "pathogen",
+    "lipopolysaccharide"
+   ]
+  },
+  {
+   "id": "microbiome",
+   "term": "microbiome",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": []
+  },
+  {
+   "id": "bioremediation",
+   "term": "bioremediation",
+   "aliases": [],
+   "taughtIn": "bacteria-archaea-roles",
+   "dependsOn": []
+  },
+  {
    "id": "land-plant",
    "term": "land plant",
    "aliases": [
@@ -11254,6 +11467,99 @@
    "dependsOn": [
     "capillary-vessel",
     "ventricle-heart"
+   ]
+  },
+  {
+   "id": "cardiac-cycle",
+   "term": "cardiac cycle",
+   "aliases": [
+    "systole",
+    "diastole"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "ventricle-heart"
+   ]
+  },
+  {
+   "id": "heart-valve",
+   "term": "heart valve",
+   "aliases": [
+    "atrioventricular valve",
+    "semilunar valve"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "ventricle-heart"
+   ]
+  },
+  {
+   "id": "sinoatrial-node",
+   "term": "sinoatrial node",
+   "aliases": [
+    "SA node",
+    "pacemaker of the heart"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "atrium"
+   ]
+  },
+  {
+   "id": "electrocardiogram",
+   "term": "electrocardiogram",
+   "aliases": [
+    "ECG",
+    "EKG"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "sinoatrial-node"
+   ]
+  },
+  {
+   "id": "cardiac-output",
+   "term": "cardiac output",
+   "aliases": [
+    "stroke volume"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "ventricle-heart"
+   ]
+  },
+  {
+   "id": "blood-pressure-arterial",
+   "term": "blood pressure (arterial)",
+   "aliases": [
+    "systolic pressure",
+    "diastolic pressure"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "cardiac-cycle",
+    "artery-vessel"
+   ]
+  },
+  {
+   "id": "lymphatic-system",
+   "term": "lymphatic system",
+   "aliases": [
+    "lymph",
+    "lymphatic vessel"
+   ],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "capillary-vessel"
+   ]
+  },
+  {
+   "id": "atherosclerosis",
+   "term": "atherosclerosis",
+   "aliases": [],
+   "taughtIn": "heart-blood-pressure",
+   "dependsOn": [
+    "artery-vessel"
    ]
   }
  ],

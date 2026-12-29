@@ -1,0 +1,734 @@
+{
+ "stimuli": {
+  "extinctions-radiations-s1": {
+   "kind": "quantitative",
+   "title": "The sea floor as a tape recorder",
+   "text": "New sea floor forms along a ridge in the middle of an ocean and moves away on both sides at the same speed. A ship drills into the floor at three places on one side of the ridge.",
+   "invented": true,
+   "table": {
+    "caption": "Age of the sea floor (invented data for practice)",
+    "cols": [
+     "Distance from the ridge (km)",
+     "Age of the sea floor (million years)"
+    ],
+    "rows": [
+     [
+      "150",
+      "5"
+     ],
+     [
+      "600",
+      "20"
+     ],
+     [
+      "1,350",
+      "45"
+     ]
+    ]
+   }
+  },
+  "extinctions-radiations-s2": {
+   "kind": "quantitative",
+   "title": "Five great losses",
+   "text": "The table gives estimates for five events. A genus holds one or more species.",
+   "source": "Barnosky and others, Nature, 2011, table 1. Dates have since been refined, and some newer estimates are lower.",
+   "table": {
+    "caption": "Estimated losses",
+    "cols": [
+     "Event",
+     "Millions of years ago",
+     "Genera lost (%)",
+     "Species lost (%)"
+    ],
+    "rows": [
+     [
+      "End of the Ordovician",
+      "about 443",
+      "57",
+      "86"
+     ],
+     [
+      "Late Devonian",
+      "about 359",
+      "35",
+      "75"
+     ],
+     [
+      "End of the Permian",
+      "about 251",
+      "56",
+      "96"
+     ],
+     [
+      "End of the Triassic",
+      "about 200",
+      "47",
+      "80"
+     ],
+     [
+      "End of the Cretaceous",
+      "about 65",
+      "40",
+      "76"
+     ]
+    ]
+   }
+  },
+  "extinctions-radiations-s3": {
+   "kind": "quantitative",
+   "title": "After the crash",
+   "text": "Two groups of sea snails lived through a mass extinction. The table shows the number of species.",
+   "invented": true,
+   "table": {
+    "caption": "Species of two groups (invented data for practice)",
+    "cols": [
+     "Time",
+     "Group 1",
+     "Group 2"
+    ],
+    "rows": [
+     [
+      "Just before",
+      "160",
+      "25"
+     ],
+     [
+      "Just after",
+      "8",
+      "15"
+     ],
+     [
+      "5 million years later",
+      "11",
+      "48"
+     ],
+     [
+      "20 million years later",
+      "13",
+      "190"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-extinctions-radiations-1",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilometers does this side move in a million years?",
+   "stimulus": "extinctions-radiations-s1",
+   "why": {
+    "correct": "$\\frac{600}{20} = 30$ km per million years. The other two places give the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        600
+       ]
+      },
+      "why": "That is million years per kilometer. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-2",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for this speed in centimeters per year. One kilometer is 100,000 cm. Then give the number.",
+   "stimulus": "extinctions-radiations-s1",
+   "why": {
+    "correct": "$\\frac{30 \\times 100{,}000}{1{,}000{,}000} = 3$ cm a year, about as fast as fingernails grow."
+   },
+   "setup": {
+    "answer": "30 * 100000 / 1000000",
+    "mistakes": [
+     {
+      "expr": "30 * 1000 / 1000000",
+      "why": "That uses 1,000, the number of meters in a kilometer. You need centimeters."
+     },
+     {
+      "expr": "30 * 100000 * 1000000",
+      "why": "The distance takes a million years. Divide by them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         100000
+        ]
+       },
+       1000000
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-3",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both sides move away from the ridge at 30 km per million years. How far apart are two coasts, in km, that were joined 110 million years ago?",
+   "stimulus": "extinctions-radiations-s1",
+   "why": {
+    "correct": "The gap grows by $2 \\times 30 = 60$ km per million years: $60 \\times 110 = 6{,}600$ km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      30,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        110
+       ]
+      },
+      "why": "That is the movement of one side. The other side moves as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          110
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The two movements add up. They are not shared out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-4",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small freshwater fish is found in rocks on both of these coasts. The rocks are 150 million years old. What explains this best?",
+   "stimulus": "extinctions-radiations-s1",
+   "options": [
+    "It swam across the open ocean",
+    "Its home was one area that later split",
+    "It evolved twice in the same form",
+    "It was carried over by the first people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the age of the fossil with the date of the split.",
+    "options": [
+     "It lived in rivers and lakes, and there was no ocean between the coasts yet.",
+     "Right: the coasts were joined until 110 million years ago.",
+     "The same species does not arise twice. One origin on joined land is far simpler.",
+     "The fossils are about 150 million years older than the first people."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-5",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Suppose that 2,500 genera lived just before the end of the Triassic. How many of them were lost, by this estimate?",
+   "stimulus": "extinctions-radiations-s2",
+   "why": {
+    "correct": "47% of 2,500: $0.47 \\times 2{,}500 = 1{,}175$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2500,
+      0.47
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        0.8
+       ]
+      },
+      "why": "80% is for species. The question asks for genera."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        0.53
+       ]
+      },
+      "why": "That is the number that survived."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-6",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the loss of species always larger than the loss of genera?",
+   "stimulus": "extinctions-radiations-s2",
+   "options": [
+    "Because there are fewer species than genera",
+    "Because genera are younger than species",
+    "Because some of the species are counted twice by mistake",
+    "Because a genus lives on in any one species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count at a higher rank, and the loss looks smaller.",
+    "options": [
+     "There are more species. Each genus has at least one.",
+     "A genus is at least as old as its oldest species.",
+     "No such mistake is needed. The pattern follows from the definition.",
+     "Right: a genus of ten species is lost just when all ten are."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-7",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newer study puts the species lost at the end of the Permian at about 81%. What should you conclude?",
+   "stimulus": "extinctions-radiations-s2",
+   "options": [
+    "The event did not happen",
+    "The first study was dishonest",
+    "Such numbers are estimates and depend on the method",
+    "The number of species in old rocks is beyond study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say “about”, and name the source.",
+    "options": [
+     "A loss of four in five species is still enormous.",
+     "Different methods and more data give different estimates.",
+     "Right: species are inferred from genera and from an uneven fossil record.",
+     "They can, with a margin. Both studies agree that it was a huge loss."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-8",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the species of group 1 were lost?",
+   "stimulus": "extinctions-radiations-s3",
+   "why": {
+    "correct": "$\\frac{160 - 8}{160} = 0.95$, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        160,
+        8
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "unit": "%",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        160
+       ]
+      },
+      "why": "That is the share that survived."
+     },
+     {
+      "value": 152,
+      "why": "That is the number of species. Divide it by 160."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-9",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to group 2?",
+   "stimulus": "extinctions-radiations-s3",
+   "options": [
+    "It lost 40% and then radiated",
+    "It grew all along, from the start to the end",
+    "It died out and came back",
+    "It turned into group 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fewer rivals and empty places in nature gave it room.",
+    "options": [
+     "Right: from 25 to 15, and then to 190 within 20 million years.",
+     "It fell from 25 to 15 first.",
+     "It never fell to zero. Extinct groups do not come back.",
+     "The two groups are counted apart, and nothing links them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-10",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student writes: “Group 1 was poorly adapted, so it lost.” What is the best reply?",
+   "stimulus": "extinctions-radiations-s3",
+   "options": [
+    "Right, because the weaker group is the one that loses",
+    "It did well until conditions changed for a short time",
+    "Wrong, because group 1 has more species in the end",
+    "Wrong, because extinction has nothing to do with traits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mass extinctions change the rules for a while. That can turn the course of history.",
+    "options": [
+     "Before the event it had over six times as many species as group 2.",
+     "Right: success in normal times is no protection in a rare disaster.",
+     "It has 13 against 190.",
+     "Traits such as a wide range can help, but not the same ones as in normal times."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-11",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would make an adaptive radiation more likely? Select all that apply.",
+   "options": [
+    "A few birds reach islands with many kinds of food and no rivals",
+    "A continent is already full of similar species",
+    "A new trait lets a group use something nobody used before",
+    "A species lives in one uniform habitat with strong gene flow"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Room, variety and isolation are the ingredients.",
+    "options": [
+     "Right: there are many free ways to make a living.",
+     "Not right: rivals hold the places.",
+     "Right: wings and jaws opened new ways of life.",
+     "Not right: there is little to split it and little to adapt to."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-12",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All 40 species of beetles on an island group are more closely related to each other than to any beetle elsewhere. They feed on bark, leaves, fungi or fruit. What does this suggest?",
+   "options": [
+    "Forty kinds of beetles flew in from the mainland",
+    "The islands were once joined to the mainland",
+    "The forty kinds of beetles share one way of life",
+    "One kind arrived and gave rise to all of them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A clade in one place with many ways of life is the mark of an adaptive radiation.",
+    "options": [
+     "Then each would have its closest relative on the mainland.",
+     "That alone would bring several unrelated kinds.",
+     "They have at least four different diets.",
+     "Right: they form a clade, and they are adapted to different foods."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-13",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the background rate is 1 extinction per million species in a year. How many of 10,000 bird species would you expect to die out in 100 years?",
+   "why": {
+    "correct": "10,000 species × 100 years = 1 million species-years. At 1 per million, that is 1 species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10000,
+        100
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That would be 1% of the species. The rate is one in a million for each year."
+     },
+     {
+      "value": 0.01,
+      "why": "That is the number for one year. Multiply by 100 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-14",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Clay from 66 million years ago, all over the world, holds much iridium, a metal that is rare in Earth’s crust and common in asteroids. How does this support an impact?",
+   "options": [
+    "The dinosaurs ate plants rich in iridium",
+    "Iridium is poison and killed the plankton",
+    "Dust from a shattered asteroid settled worldwide",
+    "Iridium shows that the layer is 66 million years old"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One layer, all over the world, with the mark of an asteroid.",
+    "options": [
+     "Iridium in food would not lie in a thin layer around the globe.",
+     "The amounts were tiny. The dust, cold and dark did the harm.",
+     "Right: and a crater of the same age, about 180 km wide, lies in Mexico.",
+     "The age comes from radioactive isotopes in ash."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-15",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What was Pangaea?",
+   "options": [
+    "An ocean that covered nearly all of the land",
+    "A supercontinent that joined nearly all of the land",
+    "The asteroid that hit Earth 66 million years ago",
+    "The first animal that lived on land"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It began to break up about 200 million years ago.",
+    "options": [
+     "It was land. One large ocean lay around it.",
+     "Right: it was complete about 300 million years ago.",
+     "That event ended the Cretaceous, when Pangaea had long broken up.",
+     "It is the name of a landmass."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-16",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two continents that were apart for 60 million years join. What is the most likely first effect on land animals?",
+   "options": [
+    "Each species splits into two new ones",
+    "Animals of the two continents fuse into one species",
+    "Nothing, because animals stay where they are born",
+    "Species mix and compete, and some die out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Horses, bears and cats moved south into South America. Armadillos and opossums moved north.",
+    "options": [
+     "Splitting needs a barrier. Here one disappears.",
+     "After 60 million years most can no longer breed with each other.",
+     "Animals spread when a way opens.",
+     "Right: this happened when North and South America were joined by land."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-17",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mammal fossils from just after 66 million years ago are mostly small. Ten million years later there are many kinds, from tiny to as large as a cow. Which conclusions fit? Select all that apply.",
+   "options": [
+    "The impact made mammals grow",
+    "Mammals first arose after the impact",
+    "Mammals radiated after the large dinosaurs were gone",
+    "Large mammals had driven out the dinosaurs"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Order matters: first the loss, then the spread.",
+    "options": [
+     "Not right: it killed. The growth came over many generations of selection.",
+     "Not right: small ones are known from long before.",
+     "Right: the free places and the timing fit an adaptive radiation.",
+     "Not right: the large ones came later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-extinctions-radiations-18",
+   "unit": "history-of-life",
+   "topic": "extinctions-radiations",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Background extinction, mass extinction or adaptive radiation?",
+   "why": {
+    "correct": "Look at the rate, the area and the direction."
+   },
+   "specific": {
+    "frame": "A few species of clams are lost in each million years: ___. Four in five species vanish worldwide in under 100,000 years: ___. One lizard gives rise to climbers, diggers and swimmers: ___.",
+    "slots": {
+     "a": {
+      "label": "A few in a million years",
+      "options": [
+       "background extinction",
+       "mass extinction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The loss is slow and small."
+      }
+     },
+     "b": {
+      "label": "Four in five species",
+      "options": [
+       "mass extinction",
+       "background extinction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The loss is far above the usual rate and worldwide."
+      }
+     },
+     "c": {
+      "label": "One lizard, many ways of life",
+      "options": [
+       "adaptive radiation",
+       "mass extinction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Species are gained here, not lost."
+      }
+     }
+    },
+    "model": "The clams are background extinction, the worldwide loss is a mass extinction, and the lizards are an adaptive radiation."
+   }
+  }
+ ]
+}
