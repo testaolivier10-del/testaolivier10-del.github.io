@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "invertebrate-plant-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Two routes in a fly",
+   "text": "Fruit flies are pricked with a needle dipped in one microbe. The table gives the share alive after seven days, for normal flies and for flies with one signaling route broken.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of flies with one route broken (invented data for practice)",
+    "cols": [
+     "Microbe",
+     "Normal flies alive (%)",
+     "Toll route broken (%)",
+     "Imd route broken (%)"
+    ],
+    "rows": [
+     [
+      "sterile prick only",
+      "96",
+      "94",
+      "93"
+     ],
+     [
+      "a mold",
+      "88",
+      "9",
+      "85"
+     ],
+     [
+      "a Gram-positive bacterium",
+      "90",
+      "14",
+      "82"
+     ],
+     [
+      "a Gram-negative bacterium",
+      "87",
+      "79",
+      "6"
+     ]
+    ]
+   }
+  },
+  "invertebrate-plant-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Walling off an egg",
+   "text": "A wasp lays an egg inside a fly larva. The larva answers with layers of hemocytes and a dark coat. Four groups of larvae are compared.",
+   "invented": true,
+   "table": {
+    "caption": "Walling off of wasp eggs in four groups (invented data for practice)",
+    "cols": [
+     "Larvae",
+     "Wasp eggs walled off (%)",
+     "Dark coat present",
+     "Adult flies that emerge (%)"
+    ],
+    "rows": [
+     [
+      "normal",
+      "72",
+      "yes",
+      "69"
+     ],
+     [
+      "few hemocytes",
+      "8",
+      "faint",
+      "11"
+     ],
+     [
+      "phenoloxidase blocked",
+      "31",
+      "no",
+      "29"
+     ],
+     [
+      "normal, wasp egg removed by surgery",
+      "not applicable",
+      "not applicable",
+      "94"
+     ]
+    ]
+   }
+  },
+  "invertebrate-plant-immunity-s3": {
+   "kind": "quantitative",
+   "title": "Three layers in a leaf",
+   "text": "Leaves of a small plant are infected with four bacterial strains. Counts are colony-forming units per square centimeter of leaf after three days. The plant line either carries the surface receptor for flagellin or not, and carries a resistance gene or not.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria in a leaf after three days (invented data for practice)",
+    "cols": [
+     "Bacterial strain",
+     "On a normal plant",
+     "On a plant without the flagellin receptor",
+     "On a plant without the matching resistance gene"
+    ],
+    "rows": [
+     [
+      "wild strain",
+      "620,000",
+      "2,900,000",
+      "620,000"
+     ],
+     [
+      "strain without flagellin",
+      "2,400,000",
+      "2,500,000",
+      "2,400,000"
+     ],
+     [
+      "strain lacking its effector proteins",
+      "14,000",
+      "310,000",
+      "14,000"
+     ],
+     [
+      "strain carrying one extra effector protein",
+      "9,000",
+      "11,000",
+      "4,100,000"
+     ]
+    ]
+   }
+  },
+  "invertebrate-plant-immunity-s4": {
+   "kind": "quantitative",
+   "title": "A leaf that was never infected",
+   "text": "The lower leaves of a plant are given a mild infection. Six days later the upper leaves, which were never touched, are infected with a strong pathogen. Counts are per square centimeter.",
+   "invented": true,
+   "table": {
+    "caption": "The upper leaf after treatment of the lower one (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Pathogen in the upper leaf",
+     "Salicylic acid in the upper leaf (relative)",
+     "Defense proteins in the upper leaf"
+    ],
+    "rows": [
+     [
+      "no lower-leaf infection",
+      "1,800,000",
+      "1",
+      "few"
+     ],
+     [
+      "lower leaf infected",
+      "47,000",
+      "9",
+      "many"
+     ],
+     [
+      "lower leaf infected, plant unable to build salicylic acid",
+      "1,500,000",
+      "1",
+      "few"
+     ],
+     [
+      "no lower-leaf infection, salicylic acid applied",
+      "90,000",
+      "8",
+      "many"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-invertebrate-plant-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about the two routes?",
+   "stimulus": "invertebrate-plant-immunity-s1",
+   "options": [
+    "The two routes do the same job twice over",
+    "The Toll route handles each of the microbes here",
+    "Neither route matters once the cuticle is pricked",
+    "Each route covers a different set of microbes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fly reads which kind of microbe is present and switches on the matching set of antimicrobial peptides.",
+    "options": [
+     "Then breaking one would leave the fly protected by the other in every row.",
+     "Flies without it survive the Gram-negative bacterium at 79%.",
+     "Three of the four rows fall far below the normal survival.",
+     "Right: Toll for the mold and the Gram-positive bacterium, Imd for the Gram-negative one."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times lower is survival after the mold in flies with the Toll route broken than in normal flies?",
+   "stimulus": "invertebrate-plant-immunity-s1",
+   "why": {
+    "correct": "$\\frac{88}{9} \\approx 9.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      88,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 79,
+      "why": "That is the difference in percentage points, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The first row is the control. What does it rule out?",
+   "stimulus": "invertebrate-plant-immunity-s1",
+   "options": [
+    "That the broken routes make flies die of the wound itself",
+    "That the needle carried the microbe into the fly",
+    "That the microbes used are harmful to flies",
+    "That the Toll route exists in flies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Every row of a table like this is only as good as its control.",
+    "options": [
+     "Right: all three groups survive a sterile prick about equally.",
+     "The needle is how the infection is given.",
+     "Three rows show that they are, in the right mutant.",
+     "The mold row shows that it does and that it matters."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect in flies with both routes broken, given a Gram-positive bacterium?",
+   "stimulus": "invertebrate-plant-immunity-s1",
+   "options": [
+    "Survival of 100%, since no signaling means no damage",
+    "Survival near 90%, as in normal flies",
+    "Survival near 82%, as with the Imd route broken",
+    "Survival at or below 14%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These flies have no antibody and no lymphocytes. What they have, they need.",
+    "options": [
+     "The flies die of the infection, not of the signaling.",
+     "Both routes that could help are broken.",
+     "That group still has a working Toll route, which is the one that matters here.",
+     "Right: the route that handles it is gone, and the other adds little here."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the clearest reading of the first three rows?",
+   "stimulus": "invertebrate-plant-immunity-s2",
+   "options": [
+    "Hemocytes matter most, and the coat adds to their work",
+    "Neither hemocytes nor the coat changes the outcome here",
+    "Hemocytes do their work once phenoloxidase is blocked",
+    "The dark coat by itself decides how the larva ends up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cells build the wall and the enzyme cascade hardens and poisons it.",
+    "options": [
+     "Right: 8% without hemocytes, 31% without the dark coat.",
+     "Both of those groups fall far below the normal 72%.",
+     "Blocking the enzyme lowers the share of eggs walled off.",
+     "Without phenoloxidase 31% of the eggs are still walled off."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the share of adults that emerge fall when hemocytes are few?",
+   "stimulus": "invertebrate-plant-immunity-s2",
+   "why": {
+    "correct": "$\\frac{69}{11} \\approx 6.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      69,
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "That is the difference in percentage points, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the last row in the study at all?",
+   "stimulus": "invertebrate-plant-immunity-s2",
+   "options": [
+    "It shows that hemocytes are not needed for survival",
+    "It shows that a wasp egg does a larva no harm at all",
+    "It shows that melanization is harmful to the larva",
+    "It shows how many larvae survive the surgery"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A ceiling is as useful as a floor when you read an experiment.",
+    "options": [
+     "Those larvae are normal and still have all their hemocytes.",
+     "Removing the egg raises survival from 69% to 94%.",
+     "Nothing in that row measures the dark coat or the enzyme.",
+     "Right: 94% is the ceiling against which the other rows are read."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this defense have in common with a granuloma?",
+   "stimulus": "invertebrate-plant-immunity-s2",
+   "options": [
+    "Both wall off what is too large to swallow",
+    "Both are built in the wall of the gut and nowhere else",
+    "Both kill the invader within the first few minutes",
+    "Both depend on antibody bound to the invader surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Different kingdoms, the same idea, built from different parts.",
+    "options": [
+     "Right: the problem of size has few answers in any animal.",
+     "Both are built in tissue, wherever the invader happens to be.",
+     "Neither does; both contain the invader over days.",
+     "Invertebrates make no antibody of any kind."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the first column of the third row show?",
+   "stimulus": "invertebrate-plant-immunity-s3",
+   "options": [
+    "The leaf has no defense to speak of against this bacterium",
+    "The resistance gene of this plant recognizes the wild strain",
+    "Flagellin is needed before the bacteria can grow at all",
+    "Effectors are what let the wild strain grow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first layer works until the pathogen blocks it, which is what effectors are for.",
+    "options": [
+     "A difference of 44 times says that it has a working defense.",
+     "Removing that gene changes nothing at all for the wild strain.",
+     "The strain without flagellin grows better than the wild strain.",
+     "Right: without them the count falls from 620,000 to 14,000."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the wild strain grow better on a plant without the flagellin receptor?",
+   "stimulus": "invertebrate-plant-immunity-s3",
+   "why": {
+    "correct": "$\\frac{2{,}900{,}000}{620{,}000} \\approx 4.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2900000,
+      620000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2280000,
+      "why": "That is the difference in colony-forming units, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the last row?",
+   "stimulus": "invertebrate-plant-immunity-s3",
+   "options": [
+    "The extra effector leaves the bacterium growing badly",
+    "The extra effector blocks the receptor for flagellin",
+    "The resistance gene binds the flagellin of the bacterium",
+    "The resistance gene recognizes the extra effector"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An effector that one plant never notices is the thing that gives it away to another. This is why resistance can be bred in and then lost.",
+    "options": [
+     "Without the resistance gene the same strain reaches 4,100,000.",
+     "Then the plant without that receptor would not do better.",
+     "The flagellin receptor is a different protein, and it sits at the surface.",
+     "Right: the strain is held at 9,000 unless that gene is missing."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the two layers of plant defense are right? Select all that apply.",
+   "stimulus": "invertebrate-plant-immunity-s3",
+   "options": [
+    "The first layer needs mobile immune cells",
+    "The first layer reads shared microbial molecules",
+    "The second layer uses antibody made by leaf cells",
+    "The second layer reads proteins the pathogen delivers"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Two layers, no cells that travel, no memory of single molecules.",
+    "options": [
+     "Plants have none; each cell defends itself.",
+     "Flagellin is carried by many bacteria, which is what makes it a pattern.",
+     "Plants make no antibody and have no lymphocytes.",
+     "A plant NLR recognizes an effector or the damage it does."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four rows show together?",
+   "stimulus": "invertebrate-plant-immunity-s4",
+   "options": [
+    "A signal travels upward and raises readiness",
+    "Salicylic acid is a poison that kills the pathogen outright",
+    "The infection of the lower leaf spreads to the upper leaf",
+    "The upper leaf happens to become resistant by chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is systemic acquired resistance. It is not memory of a particular molecule, and it fades over weeks.",
+    "options": [
+     "Right: the untouched leaf is better defended and the acid is needed.",
+     "Applying it works, but the third row shows that it acts through the plant.",
+     "Then the upper leaf would be worse off rather than better.",
+     "Three of the rows line up exactly with the treatment that was given."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the pathogen count lower in the upper leaf after the lower leaf was infected?",
+   "stimulus": "invertebrate-plant-immunity-s4",
+   "why": {
+    "correct": "$\\frac{1{,}800{,}000}{47{,}000} \\approx 38$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1800000,
+      47000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1753000,
+      "why": "That is the difference in counts, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the last row useful?",
+   "stimulus": "invertebrate-plant-immunity-s4",
+   "options": [
+    "It shows that the acid alone can raise the readiness",
+    "It shows that the pathogen makes salicylic acid",
+    "It shows that the acid harms the plant",
+    "It shows that the lower leaf makes no acid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chemicals that set off this state are used in farming, since a plant on alert gives up some growth.",
+    "options": [
+     "Right: no infection is needed if the signal is supplied.",
+     "The acid was applied by the experimenter.",
+     "Nothing here measures harm to the plant.",
+     "That leaf is not measured in this row."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this differ from the memory you have met in earlier chapters?",
+   "stimulus": "invertebrate-plant-immunity-s4",
+   "options": [
+    "It is general readiness, not memory of a molecule",
+    "It protects against the same strain and no other",
+    "It lasts for the whole life of the plant, as memory does not",
+    "It is carried through the plant by cells that travel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plants defend themselves well with no lymphocytes at all, which is worth remembering when memory starts to look inevitable.",
+    "options": [
+     "Right: no receptor was selected and no clone of cells was made.",
+     "It raises readiness against a wide range of pathogens.",
+     "Immune memory can last decades, and this state fades over weeks.",
+     "Plants have no immune cells that move from leaf to leaf."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a hemocyte?",
+   "options": [
+    "The version of a B cell that a fly carries",
+    "A blood cell of an invertebrate",
+    "A plant cell that makes salicylic acid in a leaf",
+    "The dark pigment that darkens an insect wound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Invertebrate defense is carried by cells of this kind and by proteins in the fluid around them.",
+    "options": [
+     "Flies have no B cells and make no antibody at all.",
+     "Right: it swallows microbes and helps to wall off larger invaders.",
+     "Plants have neither blood nor blood cells of any kind.",
+     "That is melanin, which hemocytes help to make."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these does a vertebrate have that a plant and an insect do not? Select all that apply.",
+   "options": [
+    "Cells or layers that wall off an invader too large to swallow",
+    "Receptors that read conserved microbial molecules",
+    "Receptors built by cutting and joining gene segments",
+    "Antibodies against one particular microbe",
+    "Antimicrobial peptides released into body fluid"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Two of the five are the vertebrate addition. The rest are older than all of us.",
+    "options": [
+     "Hemocytes do this in insects, and macrophages do it in us.",
+     "Plants, insects and we all have them.",
+     "The RAG recombinase does this in jawed vertebrates.",
+     "Plants and insects make none.",
+     "Insects release them from the fat body, and we have our own."
+    ]
+   }
+  },
+  {
+   "id": "imm-invertebrate-plant-immunity-19",
+   "unit": "infection-evolution",
+   "topic": "invertebrate-plant-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the two layers of plant defense.",
+   "why": {
+    "correct": "Each plant cell carries both layers, because no cell can come to help."
+   },
+   "specific": {
+    "frame": "A receptor on the surface of a plant cell binds a shared molecule such as part of flagellin, which starts ___. Pathogens deliver ___ to block it. A plant NLR inside the cell recognizes those proteins and sets off a stronger answer, often with ___.",
+    "slots": {
+     "a": {
+      "label": "The first layer",
+      "options": [
+       "pattern-triggered immunity",
+       "clonal selection of plant lymphocytes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plants have no lymphocytes and no clonal selection."
+      }
+     },
+     "b": {
+      "label": "What pathogens deliver",
+      "options": [
+       "effector proteins",
+       "antibodies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pathogens do not make antibodies, and neither do plants."
+      }
+     },
+     "c": {
+      "label": "The stronger answer",
+      "options": [
+       "death of the cells at the site of infection",
+       "division of the infected cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Division would give the pathogen more living tissue to use."
+      }
+     }
+    },
+    "model": "Pattern-triggered immunity; effector proteins; death of the infected cells."
+   }
+  }
+ ]
+}
