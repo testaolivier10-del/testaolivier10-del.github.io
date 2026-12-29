@@ -64,31 +64,31 @@
   },
   "sampling-bias-error-s3": {
    "kind": "quantitative",
-   "title": "Four lab balances",
-   "text": "A standard mass of exactly 50.00 g is put on each of four balances four times.",
+   "title": "Four glucose meters",
+   "text": "A lab checks four blood glucose meters with a test liquid that holds exactly 140 mg/dL of glucose. Each meter measures five drops of it.",
    "invented": true,
    "table": {
-    "caption": "Checking four balances (invented data for practice)",
+    "caption": "Checking four meters (invented data for practice)",
     "cols": [
-     "Balance",
-     "Readings (g)"
+     "Meter",
+     "Readings (mg/dL)"
     ],
     "rows": [
      [
-      "P",
-      "50.31, 50.30, 50.32, 50.31"
+      "Red",
+      "151, 152, 151, 153, 153"
      ],
      [
-      "Q",
-      "49.61, 50.52, 50.21, 49.66"
+      "Blue",
+      "128, 155, 137, 149, 131"
      ],
      [
-      "R",
-      "50.01, 50.00, 49.99, 50.00"
+      "Green",
+      "140, 141, 139, 140, 140"
      ],
      [
-      "S",
-      "51.10, 50.20, 50.90, 50.60"
+      "Gray",
+      "149, 172, 158, 166, 145"
      ]
     ]
    }
@@ -446,10 +446,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "On average, how far above the true value does balance P read, in g?",
+   "q": "On average, how far above the true value does the red meter read, in mg/dL?",
    "stimulus": "sampling-bias-error-s3",
    "why": {
-    "correct": "The four readings average 50.31 g, so P reads $50.31 - 50.00 = 0.31$ g too high."
+    "correct": "The five readings average $\\frac{760}{5} = 152$ mg/dL, so the red meter reads $152 - 140 = 12$ mg/dL too high."
    },
    "numeric": {
     "from": {
@@ -459,24 +459,29 @@
        "fn": "mean",
        "args": [
         [
-         50.31,
-         50.3,
-         50.32,
-         50.31
+         151,
+         152,
+         151,
+         153,
+         153
         ]
        ]
       },
-      50
+      140
      ]
     },
     "prob": false,
-    "unit": "g",
+    "unit": "mg/dL",
     "askUnit": false,
-    "tol": 0.005,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 0.02,
-      "why": "That is how far apart the readings are, highest minus lowest. Compare their average with 50.00."
+      "value": 2,
+      "why": "That is how far apart the readings are, highest minus lowest. Compare their average with 140."
+     },
+     {
+      "value": 152,
+      "why": "That is the average reading. Subtract the true value, 140."
      }
     ]
    }
@@ -489,21 +494,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which balance could you still trust after subtracting one fixed number from each reading?",
+   "q": "Which meter could you still trust after subtracting one fixed number from each reading?",
    "stimulus": "sampling-bias-error-s3",
    "options": [
-    "P, because it is off by the same amount each time",
-    "Q, because its readings average 50.00 g",
-    "S, because it reads too high each time",
-    "Q or S, because both have large errors"
+    "Red, because it is off by almost the same amount each time",
+    "Blue, because its readings average 140 mg/dL",
+    "Gray, because it reads too high each time",
+    "Blue or gray, because both have large errors"
    ],
    "correct": 0,
    "why": {
     "correct": "A steady error can be measured and removed. That is what calibration does.",
     "options": [
-     "Right: subtract 0.31 g, and its readings land on 50.00 within 0.01 g.",
-     "The average is right, but single readings miss by up to 0.5 g in both directions.",
-     "It is too high by anything from 0.2 to 1.1 g, so no single number repairs it.",
+     "Right: subtract 12, and each reading lands within 1 mg/dL of 140.",
+     "The average is right, but single readings miss by up to 15 mg/dL, some too high and some too low.",
+     "It is too high by anything from 5 to 32 mg/dL, so no single number repairs it.",
      "A fixed number can repair a fixed error. These errors change from reading to reading."
     ]
    }
@@ -516,7 +521,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "How would you describe balance Q?",
+   "q": "How would you describe the blue meter?",
    "stimulus": "sampling-bias-error-s3",
    "options": [
     "Precise and biased",
@@ -528,10 +533,10 @@
    "why": {
     "correct": "Judge two things apart: do the readings agree with each other, and do they center on the truth?",
     "options": [
-     "That fits P, whose readings agree but lie too high.",
-     "That fits R, whose readings agree and lie at 50.00.",
-     "That fits S, whose readings are scattered and too high.",
-     "Right: the readings are scattered, but on both sides of 50.00, and they average 50.00."
+     "That fits the red meter, whose readings agree but lie too high.",
+     "That fits the green meter, whose readings agree and lie at 140.",
+     "That fits the gray meter, whose readings are scattered and too high.",
+     "Right: the readings are scattered, but on both sides of 140, and they average 140."
     ]
    }
   },
