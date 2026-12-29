@@ -1,0 +1,71 @@
+{
+ "topic": "exponential-growth",
+ "hook": "For about 25 years, biologists on Sable Island in Canada tagged the gray seal pups born there. The number of pups grew by 12.8% a year, so it doubled about every 6 years. Nothing about the seals changed in that time. There were just more and more mothers.",
+ "prereq": [
+  {
+   "q": "A population goes from 200 to 260 in a year. What is λ?",
+   "options": [
+    "1.3",
+    "0.3",
+    "60"
+   ],
+   "correct": 0,
+   "why": "λ is the later count over the earlier one: 260/200 = 1.3.",
+   "review": "geometric-growth"
+  },
+  {
+   "q": "A population of 100 has λ = 2 per year. How many are there after 3 years?",
+   "options": [
+    "800",
+    "600",
+    "300"
+   ],
+   "correct": 0,
+   "why": "100 × 2 × 2 × 2 = 800.",
+   "review": "geometric-growth"
+  }
+ ],
+ "figure": {
+  "figure": "exponential-growth-steeper-same-r",
+  "caption": "Duckweed on a tank. Left: the number of fronds. Right: what each frond adds."
+ },
+ "chain": [
+  {
+   "cause": "Births and deaths happen all the time",
+   "effect": "the population changes smoothly, at a rate <i>dN/dt</i>"
+  },
+  {
+   "cause": "Each individual adds <i>r</i> = <i>b</i> − <i>d</i> on average",
+   "effect": "the whole population adds <i>r</i> times <i>N</i>"
+  },
+  {
+   "cause": "<i>N</i> gets larger",
+   "effect": "<i>dN/dt</i> gets larger too, and the curve steepens"
+  },
+  {
+   "cause": "<i>r</i> stays the same",
+   "effect": "the doubling time stays the same"
+  }
+ ],
+ "ideas": [
+  "<i>dN/dt</i> = <i>rN</i>, with <i>r</i> = <i>b</i> − <i>d</i>. The left side is individuals per time. <i>r</i> is per time.",
+  "<i>N</i><sub><i>t</i></sub> = <i>N</i><sub>0</sub>e<sup><i>rt</i></sup>, so <i>r</i> = ln(<i>N</i><sub><i>t</i></sub>/<i>N</i><sub>0</sub>)/<i>t</i>.",
+  "Doubling time = 0.693/<i>r</i>.",
+  "λ = e<sup><i>r</i></sup> and <i>r</i> = ln λ. Growth means <i>r</i> above 0, or λ above 1."
+ ],
+ "misconception": {
+  "wrong": "A steeper and steeper curve means that each animal is having more and more young.",
+  "right": "Each animal adds the same as before. The curve steepens because there are more animals."
+ },
+ "check": [
+  "eco-exponential-growth-1",
+  "eco-exponential-growth-2",
+  "eco-exponential-growth-3",
+  "eco-exponential-growth-4",
+  "eco-exponential-growth-5",
+  "eco-exponential-growth-6",
+  "eco-exponential-growth-14",
+  "eco-exponential-growth-15"
+ ],
+ "summary": "When births and deaths go on all the time, growth is smooth: <i>dN/dt</i> = <i>rN</i>. The per capita rate <i>r</i> is births minus deaths for one individual. If it stays the same, the population grows exponentially, doubling every 0.693/<i>r</i> units of time. The model links to yearly steps through λ = e<sup><i>r</i></sup>, and it holds only while there is food and space for all."
+}

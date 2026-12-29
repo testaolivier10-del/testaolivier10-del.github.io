@@ -1,0 +1,57 @@
+<p>A few fronds of duckweed drift into a stock tank. Four days later there are twice as many. By the end of the month the water is green from side to side. There is no breeding season here. Each frond buds when it is ready, at any hour, so the number climbs smoothly instead of in yearly steps.</p>
+
+<h2>From one individual to the whole population</h2>
+<p>Start with one average individual. In a short time it has some chance of giving birth, <i>b</i>, and some chance of dying, <i>d</i>. Both are per individual per unit of time. The difference is what one individual adds:</p>
+<p>$$r = b - d$$</p>
+<p>This is the <b>per capita growth rate</b> ("per head"). If <i>b</i> = 0.38 and <i>d</i> = 0.13 per day, then <i>r</i> = 0.25 per day. Nobody arrives or leaves in this model.</p>
+<p>A population of <i>N</i> individuals adds <i>N</i> times as much. The growth of the whole population is written <i>dN/dt</i>, which you can read as "the change in <i>N</i> per unit of time, at this moment":</p>
+<p>$$\frac{dN}{dt} = rN$$</p>
+<p>If <i>r</i> stays the same, this is <b>exponential growth</b>.</p>
+<figure id="fig-r" data-fig="exponential-growth-steeper-same-r"><figcaption>Left: the number of fronds and how fast it rises on day 3 and day 10. Right: the amount added per frond, which stays flat.</figcaption></figure>
+<p>Keep the two rates apart. <i>dN/dt</i> is in individuals per day, and it rises as <i>N</i> rises. <i>r</i> is per day, and it does not.</p>
+
+<h2>The number at any time</h2>
+<p>$$N_t = N_0 e^{rt} \qquad r = \frac{\ln(N_t/N_0)}{t} \qquad t_{double} = \frac{\ln 2}{r} = \frac{0.693}{r}$$</p>
+<p>Here e is 2.718, <i>N</i><sub>0</sub> is the starting number and ln is the natural logarithm. The <b>doubling time</b> does not depend on <i>N</i>. Going from 10 to 20 takes as long as going from a million to two million.</p>
+<div class="worked">
+<p><b>Worked problem: from two counts to a forecast.</b> A reservoir gets its first zebra mussels. Divers find 30 per square meter one June and 210 per square meter 18 months later. If growth is exponential, when will there be 3,000 per square meter?</p>
+<p><b>1. Find <i>r</i>:</b> $r = \frac{\ln(210/30)}{18} = \frac{1.946}{18} = 0.108$ per month.</p>
+<p><b>2. Find the time from the first count:</b> $t = \frac{\ln(3000/30)}{0.108} = \frac{4.605}{0.108} = 42.6$ months.</p>
+<p><b>3. Check with doublings:</b> the doubling time is 0.693/0.108 = 6.4 months. Going from 30 to 3,000 is 100 times, or 6.6 doublings, and 6.6 × 6.4 = 42. Good.</p>
+<p><b>4. State the limit:</b> this holds only if food and hard surfaces do not run short before then.</p>
+</div>
+
+<h2>A straight line on a log scale</h2>
+<p>Take the log of both sides and the curve becomes a line: ln <i>N</i><sub><i>t</i></sub> = ln <i>N</i><sub>0</sub> + <i>rt</i>. The slope is <i>r</i>. So the test for exponential growth is to plot ln <i>N</i> against time and look for a straight line. If it bends down, <i>r</i> is falling.</p>
+
+<h2>How <i>r</i> and λ fit together</h2>
+<table class="compare">
+<thead><tr><th></th><th>Geometric</th><th>Exponential</th></tr></thead>
+<tbody>
+<tr><th>Breeding</th><td>Once per step, such as each spring</td><td>All the time</td></tr>
+<tr><th>Rate</th><td>λ, a multiplier for one step</td><td><i>r</i>, a rate per unit of time</td></tr>
+<tr><th>No change</th><td>λ = 1</td><td><i>r</i> = 0</td></tr>
+<tr><th>Formula</th><td><i>N</i><sub><i>t</i></sub> = <i>N</i><sub>0</sub>λ<sup><i>t</i></sup></td><td><i>N</i><sub><i>t</i></sub> = <i>N</i><sub>0</sub>e<sup><i>rt</i></sup></td></tr>
+<tr><th>Link</th><td>λ = e<sup><i>r</i></sup></td><td><i>r</i> = ln λ</td></tr>
+</tbody>
+</table>
+<p>The two models agree at every whole step. Some books call both of them exponential.</p>
+<div class="worked">
+<p><b>Worked problem: the seals of Sable Island.</b> Bowen and colleagues (2003) reported that pup numbers grew by 12.8% a year. Find λ, <i>r</i> and the doubling time.</p>
+<p><b>1. λ:</b> growth of 12.8% is λ = 1.128 per year.</p>
+<p><b>2. <i>r</i>:</b> ln 1.128 = 0.120 per year.</p>
+<p><b>3. Doubling time:</b> 0.693/0.120 = 5.8 years.</p>
+<p>Notice that <i>r</i> is a little smaller than 0.128. The gap grows with the rate: λ = 2 is growth of 100%, but <i>r</i> is 0.69.</p>
+</div>
+
+<h2>How fast can a species go?</h2>
+<p>With plenty of food, no crowding and good weather, a species reaches its highest <i>r</i>. This is its <b>intrinsic rate of increase</b>, <i>r</i><sub>max</sub>. (Some classes use this name for any steady <i>r</i>.) Small species tend to have high values, because they mature sooner. Bacteria can double in under an hour, water fleas in days, and elephants need well over ten years.</p>
+<p>Real populations reach this pace for a while when a few individuals meet a lot of room: a species in a new place, or one recovering after hunting ends. It cannot last. Later surveys on Sable Island found that the growth in pups had slowed.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing <i>r</i> and <i>dN/dt</i>.</b> One is per individual. The other is for the whole population.</li>
+<li><b>Putting λ where <i>r</i> belongs.</b> e<sup>1.128</sup> is not the yearly growth of the seals.</li>
+<li><b>Dropping the time unit.</b> 0.02 per day and 0.02 per year are 365 times apart.</li>
+<li><b>Using the difference of counts for <i>r</i>.</b> Use the log of their ratio.</li>
+</ul>

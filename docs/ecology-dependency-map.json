@@ -1885,6 +1885,89 @@
    "dependsOn": []
   },
   {
+   "id": "hypothesis",
+   "term": "hypothesis",
+   "aliases": [
+    "hypotheses"
+   ],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "manipulative-experiment",
+   "term": "manipulative experiment",
+   "aliases": [],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "control-group",
+   "term": "control group",
+   "aliases": [
+    "control plot",
+    "control plots"
+   ],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": [
+    "manipulative-experiment"
+   ]
+  },
+  {
+   "id": "confounding-variable",
+   "term": "confounding variable",
+   "aliases": [
+    "confounding factor",
+    "confounding"
+   ],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": []
+  },
+  {
+   "id": "replicate",
+   "term": "replicate",
+   "aliases": [
+    "replication"
+   ],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": [
+    "manipulative-experiment"
+   ]
+  },
+  {
+   "id": "pseudoreplication",
+   "term": "pseudoreplication",
+   "aliases": [
+    "pseudoreplicates"
+   ],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": [
+    "replicate"
+   ]
+  },
+  {
+   "id": "natural-experiment",
+   "term": "natural experiment",
+   "aliases": [],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": [
+    "control-group",
+    "confounding-variable"
+   ]
+  },
+  {
+   "id": "baci-design",
+   "term": "before-after-control-impact design",
+   "aliases": [
+    "BACI"
+   ],
+   "taughtIn": "experiments-ecology",
+   "dependsOn": [
+    "control-group"
+   ]
+  },
+  {
    "id": "geometric-growth",
    "term": "geometric growth",
    "aliases": [

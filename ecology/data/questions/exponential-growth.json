@@ -1,0 +1,802 @@
+{
+ "stimuli": {
+  "exponential-growth-s1": {
+   "kind": "quantitative",
+   "title": "Duckweed in a stock tank",
+   "text": "A farmer finds a few fronds of duckweed in a large stock tank full of nutrients and counts them every 4 days. Fronds bud at all hours of the day.",
+   "invented": true,
+   "table": {
+    "caption": "Duckweed counts (invented data for practice)",
+    "cols": [
+     "Day",
+     "Fronds"
+    ],
+    "rows": [
+     [
+      "0",
+      "50"
+     ],
+     [
+      "4",
+      "111"
+     ],
+     [
+      "8",
+      "248"
+     ],
+     [
+      "12",
+      "551"
+     ]
+    ]
+   }
+  },
+  "exponential-growth-s2": {
+   "kind": "quantitative",
+   "title": "Aphids on a greenhouse rose",
+   "text": "A grower tracks aphids on one bush. Winged aphids cannot get in or out. On Monday there are 2,000.",
+   "invented": true,
+   "table": {
+    "caption": "Aphid rates (invented data for practice)",
+    "cols": [
+     "Rate",
+     "Per aphid per day"
+    ],
+    "rows": [
+     [
+      "Births, <i>b</i>",
+      "0.38"
+     ],
+     [
+      "Deaths, <i>d</i>",
+      "0.13"
+     ]
+    ]
+   }
+  },
+  "exponential-growth-s3": {
+   "kind": "quantitative",
+   "title": "Two water fleas in jars",
+   "text": "Two species are grown apart in large jars, with fresh algae each day. The table gives the natural log of the number per jar.",
+   "invented": true,
+   "table": {
+    "caption": "Log counts (invented data for practice)",
+    "cols": [
+     "Day",
+     "ln <i>N</i>, species S",
+     "ln <i>N</i>, species L"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0",
+      "3.6"
+     ],
+     [
+      "5",
+      "3.5",
+      "4.1"
+     ],
+     [
+      "10",
+      "5.0",
+      "4.6"
+     ],
+     [
+      "15",
+      "6.5",
+      "5.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-exponential-growth-1",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the equation <i>dN/dt</i> = <i>rN</i>, what does <i>r</i> stand for?",
+   "options": [
+    "What each individual adds per unit of time, on average",
+    "The number of individuals added to the population per unit of time",
+    "The number of young that each female has in her whole life",
+    "The factor that multiplies the population each year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>r</i> is per individual per time. Multiply it by <i>N</i> to get individuals per time.",
+    "options": [
+     "Right: it is the growth rate per individual, births minus deaths.",
+     "That is <i>dN/dt</i>, the growth of the whole population.",
+     "That counts births over a lifetime and leaves out deaths and time.",
+     "That is λ. The two are linked by λ = e<sup><i>r</i></sup>."
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-2",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>r</i> from day 0 to day 8, per day. Then give the number.",
+   "stimulus": "exponential-growth-s1",
+   "why": {
+    "correct": "From $N_t = N_0 e^{rt}$, $r = \\frac{\\ln(N_t/N_0)}{t} = \\frac{\\ln 4.96}{8} = \\frac{1.601}{8} = 0.20$ per day."
+   },
+   "setup": {
+    "answer": "ln(248/50)/8",
+    "mistakes": [
+     {
+      "expr": "(248-50)/8",
+      "why": "That is the average number of fronds added per day. Use the log of the ratio."
+     },
+     {
+      "expr": "ln(248/50)",
+      "why": "Divide by the 8 days as well."
+     },
+     {
+      "expr": "ln(50/248)/8",
+      "why": "The later count goes on top. Growth gives a positive <i>r</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "rFromCounts",
+      "args": [
+       50,
+       248,
+       8
+      ]
+     },
+     "prob": false,
+     "unit": "per day",
+     "askUnit": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "eco-exponential-growth-3",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take <i>r</i> as 0.20 per day. What is the doubling time, in days?",
+   "stimulus": "exponential-growth-s1",
+   "why": {
+    "correct": "$t_{double} = \\frac{\\ln 2}{r} = \\frac{0.693}{0.20} = 3.5$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "doubling",
+     "args": [
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.2
+       ]
+      },
+      "why": "You left out ln 2. In 1/<i>r</i> days the population grows 2.7 times."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.693,
+        0.2
+       ]
+      },
+      "why": "Divide 0.693 by <i>r</i>. Faster growth means a shorter time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-4",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast is the population growing on day 12, in fronds per day?",
+   "stimulus": "exponential-growth-s1",
+   "why": {
+    "correct": "$\\frac{dN}{dt} = rN = 0.20 \\times 551 = 110$ fronds per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      551
+     ]
+    },
+    "prob": false,
+    "unit": "fronds/day",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          551,
+          248
+         ]
+        },
+        4
+       ]
+      },
+      "why": "That is the average over days 8 to 12. The rate on day 12 itself is higher."
+     },
+     {
+      "value": 0.2,
+      "why": "That is the rate for one frond. Multiply by the number of fronds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-5",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare day 0 with day 12. What has changed?",
+   "stimulus": "exponential-growth-s1",
+   "options": [
+    "Each frond is budding about 11 times faster",
+    "The doubling time has become shorter",
+    "Both <i>r</i> and the number added per day have gone up",
+    "More fronds are added per day, but not more per frond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The curve gets steeper because there are more individuals, not because each does more.",
+    "options": [
+     "<i>r</i> is 0.20 per day at both times.",
+     "It depends on <i>r</i> alone, and <i>r</i> did not change.",
+     "Only one of them did. Check the ratio over each 4 days.",
+     "Right: 10 a day at the start and 110 on day 12, from 11 times as many fronds."
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-6",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>r</i>, per day?",
+   "stimulus": "exponential-growth-s2",
+   "why": {
+    "correct": "$r = b - d = 0.38 - 0.13 = 0.25$ per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.38,
+      0.13
+     ]
+    },
+    "prob": false,
+    "unit": "per day",
+    "askUnit": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.38,
+        0.13
+       ]
+      },
+      "why": "Deaths remove aphids, so subtract them."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.38,
+        0.13
+       ]
+      },
+      "why": "That is births per death. The rate is the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-7",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many aphids will there be 6 days later? Give a number to the nearest hundred.",
+   "stimulus": "exponential-growth-s2",
+   "why": {
+    "correct": "$N = 2000 \\times e^{0.25 \\times 6} = 2000 \\times e^{1.5} = 2000 \\times 4.48 = 8{,}963$, or about 9,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "expGrow",
+     "args": [
+      2000,
+      0.25,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 70,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        2.5
+       ]
+      },
+      "why": "You added 25% of the first number each day. The new aphids breed as well."
+     },
+     {
+      "from": {
+       "fn": "geoGrow",
+       "args": [
+        2000,
+        1.25,
+        6
+       ]
+      },
+      "why": "You used λ = 1.25. With <i>r</i> = 0.25, λ is e<sup>0.25</sup> = 1.28."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-8",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ladybirds are released and raise the death rate. What death rate per aphid per day would hold the number steady?",
+   "stimulus": "exponential-growth-s2",
+   "why": {
+    "correct": "A steady number needs <i>r</i> = 0, so <i>d</i> = <i>b</i> = 0.38 per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.38,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "per day",
+    "askUnit": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the extra death rate needed on top of the 0.13 that was already there."
+     },
+     {
+      "value": 1,
+      "why": "If all aphids died in a day there would be none left. Deaths only have to match births."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-9",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A spray instead kills 90% of the aphids once and leaves no residue. The birth and death rates then return to normal. What happens next?",
+   "stimulus": "exponential-growth-s2",
+   "options": [
+    "The bush stays nearly clear, since just 200 aphids are left",
+    "The number is back at 2,000 after about 9 days",
+    "The number is back at 2,000 after about 90 days",
+    "The aphids grow more slowly, since there are fewer of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cutting <i>N</i> once buys time. Cutting <i>r</i> changes the outcome.",
+    "options": [
+     "They grow at the same <i>r</i> as before.",
+     "Right: $\\frac{\\ln 10}{0.25} = 9.2$ days.",
+     "Growing 10 times takes ln 10/<i>r</i>, which is far shorter.",
+     "Fewer are added per day, but <i>r</i> is the same, so the time to grow 10 times is too."
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-10",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>r</i> for species S, per day?",
+   "stimulus": "exponential-growth-s3",
+   "why": {
+    "correct": "On a plot of ln <i>N</i> against time, the slope is <i>r</i>: $\\frac{6.5 - 2.0}{15} = 0.30$ per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.5,
+        2.0
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "per day",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.5,
+        15
+       ]
+      },
+      "why": "Use the rise from day 0, 6.5 − 2.0, not the last value alone."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            6.5,
+            2
+           ]
+          }
+         ]
+        },
+        15
+       ]
+      },
+      "why": "These values are logs already. Do not take the log again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-11",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After how many days do the two jars hold the same number?",
+   "stimulus": "exponential-growth-s3",
+   "why": {
+    "correct": "The lines meet when $2.0 + 0.30t = 3.6 + 0.10t$, so $0.20t = 1.6$ and $t = 8$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.6,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.6,
+        0.3
+       ]
+      },
+      "why": "Species L grows too. Divide the gap by the difference in slopes, 0.30 − 0.10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-12",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does it mean that both lines are straight?",
+   "stimulus": "exponential-growth-s3",
+   "options": [
+    "Both species add the same number each day",
+    "Both species have the same growth rate",
+    "Each species keeps a steady <i>r</i> for the 15 days",
+    "Both jars are running short of algae"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plot ln <i>N</i> first. If it is straight, the exponential model fits, and the slope is <i>r</i>.",
+    "options": [
+     "A straight line on a log scale means equal ratios, not equal amounts.",
+     "The slopes differ, 0.30 and 0.10.",
+     "Right: a steady slope of ln <i>N</i> is a steady per capita growth rate.",
+     "A shortage would bend the lines downward."
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-13",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gray seal pups on Sable Island, Canada, rose by 12.8% a year for decades (Bowen and colleagues, 2003). That is λ = 1.128. What is <i>r</i>, per year? Give three decimals.",
+   "why": {
+    "correct": "$r = \\ln \\lambda = \\ln 1.128 = 0.120$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rFromLambda",
+     "args": [
+      1.128
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.128,
+      "why": "That is the yearly percent as a decimal, λ − 1. Take the log of λ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-14",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a population with <i>r</i> = −0.05 per year.",
+   "why": {
+    "correct": "<i>r</i> below 0 matches λ below 1. Both describe decline by a steady share."
+   },
+   "specific": {
+    "frame": "Deaths are ___ births. λ is ___, and the population will ___.",
+    "slots": {
+     "a": {
+      "label": "Deaths compared with births",
+      "options": [
+       "more frequent than",
+       "less frequent than",
+       "as frequent as"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then <i>r</i> = <i>b</i> − <i>d</i> would be positive.",
+       "2": "Then <i>r</i> would be 0."
+      }
+     },
+     "b": {
+      "label": "λ",
+      "options": [
+       "0.95",
+       "−0.05",
+       "1.05"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "λ = e<sup><i>r</i></sup>, and a power of e is above 0.",
+       "2": "That goes with <i>r</i> = +0.05."
+      }
+     },
+     "c": {
+      "label": "Outcome",
+      "options": [
+       "shrink by a steady share",
+       "shrink by a steady number",
+       "be gone in 20 years"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The loss gets smaller as fewer are left.",
+       "2": "1/0.05 is 20, but the population loses a share of what is left each year."
+      }
+     }
+    },
+    "model": "Deaths are more frequent than births. λ is 0.95, and the population will shrink by a steady share."
+   }
+  },
+  {
+   "id": "eco-exponential-growth-15",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cases are likely to show exponential growth for a while? Select all that apply.",
+   "options": [
+    "Seals returning to an island after hunting ends",
+    "Oaks in a forest that has been closed for 300 years",
+    "Trout in a small pond, ten years after it was stocked",
+    "A plant that has just reached a volcanic island"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for a small population with resources to spare: new arrivals, or recovery from a loss.",
+    "options": [
+     "Right: there is plenty of room and food for the few that return.",
+     "Not likely: there is no free space, so few seedlings live.",
+     "Not likely: ten years is long enough for food to run short.",
+     "Right: empty ground and few enemies let numbers multiply."
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-16",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Species M has <i>r</i> = 0.02 per day and species E has <i>r</i> = 0.02 per year. Which statement is right?",
+   "options": [
+    "They grow at the same speed, since <i>r</i> is the same",
+    "M grows about 365 times as fast as E",
+    "E grows about 365 times as fast as M",
+    "There is no way to compare them without <i>N</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>r</i> is meaningless without its unit of time. Convert before you compare.",
+    "options": [
+     "The number is the same, but the units are not.",
+     "Right: 0.02 per day is 7.3 per year.",
+     "A year holds 365 days, so a rate per day adds up to more.",
+     "<i>r</i> is per individual, so <i>N</i> is not needed."
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-17",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "setup",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lake has 40 individuals of a new shrimp per square meter, and <i>r</i> is 0.35 per month. Fish begin to go short of other food once there are 5,000 per square meter. Write the setup for the number of months until then. Then give the number.",
+   "why": {
+    "correct": "From $N_t = N_0e^{rt}$, $t = \\frac{\\ln(5000/40)}{0.35} = \\frac{4.83}{0.35} = 13.8$ months, if the growth stays exponential."
+   },
+   "setup": {
+    "answer": "ln(5000/40)/0.35",
+    "mistakes": [
+     {
+      "expr": "(5000-40)/0.35",
+      "why": "You divided the number added by <i>r</i>. Use the log of the ratio."
+     },
+     {
+      "expr": "ln(5000/40)*0.35",
+      "why": "Divide by <i>r</i>. A faster rate gets there sooner."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "ln",
+        "args": [
+         125
+        ]
+       },
+       0.35
+      ]
+     },
+     "prob": false,
+     "unit": "months",
+     "askUnit": false,
+     "tol": 0.15
+    },
+    "units": [
+     "months"
+    ]
+   }
+  },
+  {
+   "id": "eco-exponential-growth-18",
+   "unit": "population-growth",
+   "topic": "exponential-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student wants to know whether 12 weekly counts of a mite fit exponential growth. Which check is best?",
+   "options": [
+    "See whether the last count is much larger than the first",
+    "See whether the number added rises from week to week",
+    "Plot ln <i>N</i> against time and see whether the points form a line",
+    "Plot <i>N</i> against time and see whether the points form a line"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The model claims a steady per capita rate, so test the rate itself.",
+    "options": [
+     "Many kinds of growth give a much larger last count.",
+     "Other curves also steepen at first. This does not test for a steady rate.",
+     "Right: a steady <i>r</i> gives a straight line, and a falling <i>r</i> gives a bend.",
+     "A straight line there means that a fixed number is added each week."
+    ]
+   }
+  }
+ ]
+}
