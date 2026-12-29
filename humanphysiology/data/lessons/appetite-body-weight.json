@@ -1,0 +1,72 @@
+{
+ "topic": "appetite-body-weight",
+ "hook": "Around 1950, a mouse in a laboratory in Maine was so round that the staff first thought it was pregnant. It took over 40 years to find what it lacked: a hormone that no one had known fat could make.",
+ "prereq": [
+  {
+   "q": "What does the thermic effect of food mean?",
+   "options": [
+    "The rise in metabolic rate after a meal",
+    "The heat of the food itself",
+    "The fall in body temperature after a meal"
+   ],
+   "correct": 0,
+   "why": "Digesting and storing a meal costs energy.",
+   "review": "metabolic-rate"
+  },
+  {
+   "q": "In a steady state, how do inflow and outflow compare?",
+   "options": [
+    "They are equal",
+    "Inflow is larger",
+    "Outflow is larger"
+   ],
+   "correct": 0,
+   "why": "Fat stores are steady when energy in equals energy used.",
+   "review": "mass-balance"
+  }
+ ],
+ "figure": {
+  "figure": "appetite-body-weight-circuit",
+  "caption": "Which neuron would you expect to be busy before breakfast?"
+ },
+ "chain": [
+  {
+   "cause": "Hours pass without food",
+   "effect": "ghrelin rises, and AgRP neurons fire faster"
+  },
+  {
+   "cause": "Food arrives in the stomach and gut",
+   "effect": "stretch and gut hormones tell the brainstem to end the meal"
+  },
+  {
+   "cause": "Fat stores grow or shrink over weeks",
+   "effect": "leptin rises or falls with them"
+  },
+  {
+   "cause": "Leptin falls",
+   "effect": "hunger grows and energy use drops, which pushes the stores back up"
+  }
+ ],
+ "ideas": [
+  "<b>AgRP neurons</b> drive eating. <b>POMC neurons</b> hold it back. Both act on MC4R.",
+  "<b>Leptin</b> reports fat stores over days and weeks.",
+  "<b>Ghrelin</b> rises before meals. CCK, PYY and GLP-1 help to end them.",
+  "The body answers a loss of weight more strongly than a gain.",
+  "Body weight comes from genes, brain, food supply and surroundings together."
+ ],
+ "misconception": {
+  "wrong": "Body weight is a simple matter of willpower.",
+  "right": "Hunger and energy use are controlled by hormones and brain circuits that work below awareness. Genes explain a large part of the differences between people, and surroundings act on those genes."
+ },
+ "check": [
+  "hph-appetite-body-weight-1",
+  "hph-appetite-body-weight-2",
+  "hph-appetite-body-weight-3",
+  "hph-appetite-body-weight-5",
+  "hph-appetite-body-weight-8",
+  "hph-appetite-body-weight-11",
+  "hph-appetite-body-weight-15",
+  "hph-appetite-body-weight-17"
+ ],
+ "summary": "The hypothalamus compares signals about the last meal with signals about stores. Ghrelin calls for food, and gut hormones and stretch end the meal. Leptin from fat cells reports the stores. When leptin falls, AgRP neurons fire more, hunger grows and the body uses less energy. So weight is defended, above all against loss."
+}
