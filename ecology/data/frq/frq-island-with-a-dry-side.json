@@ -1,0 +1,237 @@
+{
+ "id": "frq-island-with-a-dry-side",
+ "type": "problem",
+ "points": 9,
+ "title": "An island with a dry side",
+ "units": [
+  "climate-soils"
+ ],
+ "topics": [
+  "mountain-climates",
+  "global-winds",
+  "sunlight-seasons",
+  "soil-ecology",
+  "ocean-currents-el-nino"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A mountain island at 20° N",
+  "invented": true,
+  "text": "An island in the Pacific lies at 20° N. A mountain ridge 2.0 km high runs across it from north to south. Air at the shore on the windward side is at 26 °C. It cools by 10 °C per km until cloud forms at 0.8 km, and by 6 °C per km above that. On the far side the cloud is gone.",
+  "table": {
+   "caption": "The island (invented data for practice)",
+   "cols": [
+    "",
+    "Windward shore",
+    "Leeward shore"
+   ],
+   "rows": [
+    [
+     "Rain in a year (mm)",
+     "3,100",
+     "420"
+    ],
+    [
+     "Soil",
+     "Clay loam",
+     "Sandy loam"
+    ],
+    [
+     "Available water (% of soil volume)",
+     "18",
+     "12"
+    ],
+    [
+     "Depth of roots (cm)",
+     "40",
+     "40"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which shore, east or west, is the wet one? Explain with the global winds and with what happens to the air.",
+   "rubric": [
+    {
+     "point": "The east shore, because the trade winds blow from the northeast at 20° N.",
+     "accept": [
+      "trade winds come from the east"
+     ]
+    },
+    {
+     "point": "The air is forced up on that side, cools, and its water vapor condenses into rain.",
+     "accept": [
+      "rising air expands and cools until its relative humidity reaches 100%"
+     ]
+    }
+   ],
+   "sample": "The trade winds reach 20° N from the northeast, so the east shore faces the wind. There the air must rise over the ridge. It expands and cools, its vapor condenses, and rain falls. The west shore lies in the rain shadow."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the temperature of the air at the ridge and then at sea level on the leeward side.",
+   "rubric": [
+    {
+     "point": "Ridge: $26 - 8 - 7.2 = 10.8$ °C.",
+     "accept": [
+      "about 11 °C"
+     ]
+    },
+    {
+     "point": "Leeward shore: $10.8 + 20 = 30.8$ °C.",
+     "accept": [
+      "about 31 °C",
+      "20 °C added to the ridge temperature found"
+     ]
+    }
+   ],
+   "sample": "Up to the cloud base: $26 - 10 \\times 0.8 = 18$ °C. From there to the ridge: $18 - 6 \\times 1.2 = 10.8$ °C. Down 2.0 km without cloud: $10.8 + 10 \\times 2.0 = 30.8$ °C.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         26,
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             10,
+             0.8
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             6,
+             1.2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 26,
+       "why": "You used one rate for the whole trip. In cloud the air cools by 6 °C per km, so it ends warmer than it began."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Plants on the leeward side use 4.0 mm of water a day. How many days can a fully wetted soil supply them without rain?",
+   "rubric": [
+    {
+     "point": "Available water: $0.12 \\times 400 = 48$ mm.",
+     "accept": [
+      "4.8 cm"
+     ]
+    },
+    {
+     "point": "$\\frac{48}{4.0} = 12$ days.",
+     "accept": [
+      "the stored water found, divided by 4.0"
+     ]
+    }
+   ],
+   "sample": "The roots reach 40 cm, or 400 mm. The soil stores $0.12 \\times 400 = 48$ mm for plants. At 4.0 mm a day that lasts 12 days.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.12,
+         400
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.18,
+           400
+          ]
+         },
+         4
+        ]
+       },
+       "why": "That is the soil of the windward side. The leeward soil stores 12%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the noon sun angle on the island on 21 December. Then explain why the island has a dry and a wet side but hardly any winter.",
+   "rubric": [
+    {
+     "point": "$90 - (20 + 23.4) = 46.6°$.",
+     "accept": [
+      "about 47°"
+     ]
+    },
+    {
+     "point": "The noon sun is fairly high and the days are close to 12 hours long all year, and the sea steadies the temperature.",
+     "accept": [
+      "day length changes little at 20°",
+      "maritime climate"
+     ]
+    }
+   ],
+   "sample": "On 21 December the sun is overhead at 23.4° S, which is 43.4° of latitude away, so the noon angle is 46.6°. Even then the sun is fairly high and the day lasts almost 11 hours. The ocean around the island also changes temperature slowly. So temperature varies little over the year."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "In some years the trade winds over this part of the Pacific weaken for months. Predict what happens to rain on the windward shore, and give the reason.",
+   "rubric": [
+    {
+     "point": "Rain decreases there, because less moist air is pushed up the ridge.",
+     "accept": [
+      "less rain since less air is lifted"
+     ]
+    }
+   ],
+   "sample": "The windward shore should get less rain. Its rain comes from moist air that the trades push up the ridge, and weaker trades push less air."
+  }
+ ]
+}

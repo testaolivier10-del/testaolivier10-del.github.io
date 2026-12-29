@@ -8,14 +8,14 @@ what-ecology-is 18 items, experiments-ecology 18, sampling-field-data 17, ecolog
 - Ants on stilts: Wittlinger, Wehner and Wolf 2006, Science 312, medians and n read from the paper through a page summarizer.
 - Sparrows and traffic: Derryberry and others 2020, Science 370, abstract; the comparison with earlier recordings from a news article.
 - Breeding Bird Survey method: USGS page (24.5 miles, 50 stops, 3 minutes, 0.25 mile radius, since 1966).
-- From memory, please check: Shreve 1911 on saguaros and long frost (paper found, not read); Haeckel 1866; Sturm and others 2005 on shrubs and snow; Box's
-  line on models; bats, nurse trees and nest holes of saguaros.
+- Saguaros and long frost: Shreve 1911, text online. Shrubs and snow: Sturm and others 2005, BioScience (title and search result only).
+- From memory, please check: Haeckel 1866; Box's line on models; bats, nurse trees and nest holes of saguaros.
 - Everything else is invented and marked so.
 
 ## How it was checked
 - Content check ok for each topic; each figure looked at. Keys printed from the recipes and compared with the arithmetic in the explanations.
 - The shuffle figure in Statistics is exact: all 12,870 splits of the 16 invented heights, 182 with a difference of 6 cm or more (1.4%).
-- No web search for lookalikes of the invented sets was made. A reviewer may want to do the lark, tadpole and frog pond sets.
+- Web search for lookalikes (titles only): the lark set and the goat problem, no match seen. The tadpole and frog pond sets were not searched.
 
 ## Open points
 - "Density" is written as "number per square meter" on purpose: population density belongs to 6.3.
