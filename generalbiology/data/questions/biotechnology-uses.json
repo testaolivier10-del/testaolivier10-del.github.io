@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "biotechnology-uses-s1": {
+   "kind": "quantitative",
+   "title": "Four places in a genome",
+   "text": "A lab compares DNA from a crime scene with DNA from two people. At each of four places it counts the repeats of a short sequence. A person has two values, one per chromosome. (Invented data for practice.)",
+   "invented": true,
+   "table": {
+    "caption": "Repeat counts at four places (invented data for practice)",
+    "cols": [
+     "Place",
+     "Crime scene",
+     "Person 1",
+     "Person 2"
+    ],
+    "rows": [
+     [
+      "D3",
+      "15, 17",
+      "15, 17",
+      "14, 17"
+     ],
+     [
+      "D8",
+      "12, 12",
+      "12, 12",
+      "12, 13"
+     ],
+     [
+      "D18",
+      "16, 20",
+      "16, 20",
+      "11, 20"
+     ],
+     [
+      "D21",
+      "29, 31",
+      "29, 31",
+      "28, 31"
+     ]
+    ]
+   }
+  },
+  "biotechnology-uses-s2": {
+   "kind": "quantitative",
+   "title": "Papaya in Hawaii",
+   "text": "A virus spread through the papaya fields of the Puna district. In 1998 growers were given a variety carrying a gene for one virus protein, which makes the plant resistant. The table gives papaya production in Puna.",
+   "source": "Gonsalves and others, APSnet Features, 2004",
+   "table": {
+    "caption": "Papaya from Puna, Hawaii",
+    "cols": [
+     "Year",
+     "Production (million pounds)"
+    ],
+    "rows": [
+     [
+      "1992",
+      "53.0"
+     ],
+     [
+      "1995",
+      "39.2"
+     ],
+     [
+      "1997",
+      "27.8"
+     ],
+     [
+      "1999",
+      "25.6"
+     ],
+     [
+      "2001",
+      "40.3"
+     ]
+    ]
+   }
+  },
+  "biotechnology-uses-s3": {
+   "kind": "quantitative",
+   "title": "Four fields of corn",
+   "text": "An invented trial compares four kinds of corn in one region for one season: ordinary corn, corn with a bacterial gene against a caterpillar, corn sprayed with insecticide, and both together.",
+   "invented": true,
+   "table": {
+    "caption": "One season, one region (invented data for practice)",
+    "cols": [
+     "Field",
+     "Ears damaged by the caterpillar (%)",
+     "Yield (tonnes per hectare)"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "31",
+      "8.1"
+     ],
+     [
+      "Bt corn",
+      "4",
+      "11.0"
+     ],
+     [
+      "Ordinary, sprayed",
+      "7",
+      "10.4"
+     ],
+     [
+      "Bt corn, sprayed",
+      "3",
+      "11.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-biotechnology-uses-1",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an organism transgenic?",
+   "options": [
+    "Its DNA has been read by a sequencing machine",
+    "People put in a gene from another species",
+    "It was bred from two different varieties",
+    "It has more chromosomes than usual"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Breeders have moved genes within a species for millennia. Here the gene crosses a species line.",
+    "options": [
+     "Reading DNA changes nothing in the organism.",
+     "Right: a cow gene in a yeast, or a bacterial gene in a corn plant.",
+     "That is ordinary breeding, within a species.",
+     "That happens in many wild and farmed plants without any gene transfer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-2",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the data support?",
+   "stimulus": "biotechnology-uses-s1",
+   "options": [
+    "Person 2 left the sample, and person 1 did not",
+    "Both people could have left it",
+    "Person 1 could have left it, person 2 not",
+    "Neither person could have left it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One clear difference rules a person out. Matching makes them a candidate.",
+    "options": [
+     "Person 2 differs from the sample at all four places.",
+     "Person 2 differs at every place.",
+     "Right: person 1 matches at all four places, and person 2 differs at each one.",
+     "Person 1 matches at every place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-3",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does D8 say less about identity than the other three places?",
+   "stimulus": "biotechnology-uses-s1",
+   "options": [
+    "Its single value is a common one",
+    "Twelve repeats is too short to measure",
+    "That place lies in a gene",
+    "A match at one place is enough on its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A place where repeat numbers vary a lot tells you more. Labs in the United States use 20 of them.",
+    "options": [
+     "Right: 12 and 12 means both chromosomes carry 12 repeats, a common result.",
+     "Labs measure far shorter stretches than this.",
+     "These places are chosen outside genes.",
+     "One place is never enough, which is why labs use many."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-4",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose 1 person in 12 matches at D3, 1 in 5 at D8, 1 in 16 at D18 and 1 in 10 at D21, and the four places are inherited independently. What share of people match at all four?",
+   "stimulus": "biotechnology-uses-s1",
+   "why": {
+    "correct": "Multiply: $\\frac{1}{12} \\times \\frac{1}{5} \\times \\frac{1}{16} \\times \\frac{1}{10} = \\frac{1}{9{,}600}$, about 0.0001."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        12
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        5
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          12
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          5
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          16
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "Adding gives the chance of matching at one place or another. For all four, multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-5",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A city of 600,000 people is searched in a database, and one profile of four places matches. Why do investigators not treat that as proof?",
+   "stimulus": "biotechnology-uses-s1",
+   "options": [
+    "A database holds DNA from people who agreed to give it",
+    "About 60 others in such a city would match by chance",
+    "Repeat numbers change from year to year in a person",
+    "A small sample gives no readable profile"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adding places makes a profile far rarer, which is why 20 are used, not 4.",
+    "options": [
+     "Whether people agreed does not change how rare a profile is.",
+     "Right: 600,000 divided by 9,600 is about 60.",
+     "They stay the same for life.",
+     "PCR copies enough from a small sample."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-6",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did production fall from 1992 to 1999?",
+   "stimulus": "biotechnology-uses-s2",
+   "why": {
+    "correct": "$\\frac{53.0 - 25.6}{53.0} \\times 100 = 51.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        53.0,
+        25.6
+       ]
+      },
+      53.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25.6,
+        53.0
+       ]
+      },
+      "why": "That is what was left, not the fall. Subtract first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-7",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the rise from 1999 to 2001 show on its own?",
+   "stimulus": "biotechnology-uses-s2",
+   "options": [
+    "The new variety caused the rise",
+    "The virus had died out",
+    "Papaya prices had risen",
+    "Production rose after 1998"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Say what the data show, then what they do not.",
+    "options": [
+     "The timing fits, but these numbers alone cannot separate it from other causes.",
+     "Then the old variety would have recovered too, which the table does not report.",
+     "The table has no prices in it.",
+     "Right: the data show the change in time, and other evidence is needed for the cause."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-8",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which extra evidence would best test whether the new variety was the cause?",
+   "stimulus": "biotechnology-uses-s2",
+   "options": [
+    "The old variety in the same years",
+    "The sequence of the inserted gene",
+    "The number of growers in the district",
+    "Papaya production in another country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good comparison changes one thing: here, the variety.",
+    "options": [
+     "Right: that is the comparison the table is missing.",
+     "It tells you what was inserted, not what happened in the fields.",
+     "Useful background, but it does not separate the varieties.",
+     "Different virus, weather and markets."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-9",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more tonnes per hectare did Bt corn give than ordinary corn?",
+   "stimulus": "biotechnology-uses-s3",
+   "why": {
+    "correct": "$11.0 - 8.1 = 2.9$ tonnes per hectare."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11.0,
+      8.1
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes per hectare",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11.0,
+        8.1
+       ]
+      },
+      "why": "That is the ratio. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-10",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add to the trial?",
+   "stimulus": "biotechnology-uses-s3",
+   "options": [
+    "It shows that the spray harms the plants",
+    "It shows that Bt corn needs spraying",
+    "Spraying adds little to Bt corn",
+    "It shows that the caterpillar is resistant to the spray"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fourth field tests whether the two treatments add up.",
+    "options": [
+     "Its yield is the highest of the four.",
+     "Spraying it added 0.1 tonnes, within what one season can show by chance.",
+     "Right: 11.0 against 11.1.",
+     "The sprayed ordinary field had far less damage than the unsprayed one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-11",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the strongest reason not to tell farmers everywhere to plant this corn?",
+   "stimulus": "biotechnology-uses-s3",
+   "options": [
+    "The gene could move into the caterpillars",
+    "The protein would make the corn unsafe to eat",
+    "A bacterial gene fades out of a plant line",
+    "One season in one region proves little"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One trial answers one question in one place. Farmers also weigh seed costs and the rules where they live.",
+    "options": [
+     "Insects do not take up plant genes this way.",
+     "This protein has been tested and acts on the gut of certain insects.",
+     "The gene is in the chromosome and is passed to the seeds.",
+     "Right: pests, soils, weather and prices differ, and caterpillars can become resistant over years."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-12",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Human insulin for people with diabetes used to come from pigs and cattle. Today it is made by bacteria or yeast carrying the human gene. What is the main advantage?",
+   "options": [
+    "The microbes make it without any gene from a human",
+    "The protein needs no purification",
+    "The protein is human, in any amount",
+    "Bacteria add the sugars that this protein needs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This was one of the first products of recombinant DNA, approved in the early 1980s.",
+    "options": [
+     "They make it because they carry the human gene.",
+     "It is purified from the culture, as before.",
+     "Right: supply no longer depends on slaughterhouses, and the protein matches the human form exactly.",
+     "This protein needs none. Proteins that do are made in other kinds of cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-13",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field is 180 hectares. The seed for a transgenic variety costs 85 dollars more per hectare, and the variety gives 1.2 tonnes more per hectare. The grain sells for 190 dollars per tonne. How much more does the farmer earn, in dollars, over the whole field?",
+   "why": {
+    "correct": "Per hectare: $1.2 \\times 190 = 228$ dollars of grain, minus 85 dollars of seed, is 143. Over 180 hectares: $180 \\times 143 = 25{,}740$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          190
+         ]
+        },
+        85
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          190
+         ]
+        }
+       ]
+      },
+      "why": "You left out the extra seed cost."
+     },
+     {
+      "value": 143,
+      "why": "That is per hectare. The field is 180 hectares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-14",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about Dolly the sheep, born in 1996.",
+   "why": {
+    "correct": "A body cell nucleus can be made to start again."
+   },
+   "specific": {
+    "frame": "The nucleus of an ordinary ___ cell was put into an egg whose nucleus had been ___. The lamb had the nuclear DNA of ___.",
+    "slots": {
+     "a": {
+      "label": "Cell",
+      "options": [
+       "body",
+       "sperm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sperm nucleus would give ordinary fertilization."
+      }
+     },
+     "b": {
+      "label": "The egg",
+      "options": [
+       "removed",
+       "copied"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The egg had to contribute no nuclear DNA of its own."
+      }
+     },
+     "c": {
+      "label": "Whose DNA",
+      "options": [
+       "the sheep the body cell came from",
+       "the sheep that gave the egg"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The egg gave the cytoplasm, including its mitochondria, but not the nuclear DNA."
+      }
+     }
+    },
+    "model": "The nucleus of an ordinary body cell was put into an egg whose nucleus had been removed. The lamb had the nuclear DNA of the sheep the body cell came from."
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-15",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a cloned animal such as Dolly are right? Select all that apply.",
+   "options": [
+    "Its nuclear genes are the same as the donor’s",
+    "It is the same age as the donor",
+    "Its mitochondria come from the egg",
+    "It is identical to the donor in look and behavior"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A clone is a later identical twin with a different mother and a different upbringing.",
+    "options": [
+     "Right: that is what the method transfers.",
+     "Not right: it starts life as an embryo, whatever the donor’s age.",
+     "Right: the egg supplies the cytoplasm and its mitochondria.",
+     "Not right: coat patterns and other traits depend on development and surroundings too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-16",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which questions are useful to ask about any new use of biotechnology? Select all that apply.",
+   "options": [
+    "Who gains, and who carries the costs and the risks",
+    "How was it tested, and over how long",
+    "Was the DNA changed in a laboratory",
+    "Does the product contain DNA"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The useful questions are about effects and evidence, not about the method alone.",
+    "options": [
+     "Right: the gains and the risks often fall on different people.",
+     "Right: short trials cannot show slow effects.",
+     "Not useful on its own: it says nothing about what the change does.",
+     "Not useful: all food from living things contains DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-biotechnology-uses-17",
+   "unit": "biotechnology-genomes",
+   "topic": "biotechnology-uses",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A pond is tested for an invasive fish with primers that match its DNA, and the test is positive. Which conclusions are supported? Select all that apply.",
+   "options": [
+    "The fish is breeding in the pond",
+    "DNA of that species was in the water sample",
+    "The fish has been in the pond for years",
+    "No other fish species live in the pond"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Traces can also arrive on a bird’s feet or in water from elsewhere, which is why a positive result usually leads to a search.",
+    "options": [
+     "Not shown: DNA alone says nothing about breeding.",
+     "Right: that is what the test detects.",
+     "Not shown: the test gives no date.",
+     "Not shown: the primers match only the one species, so others are not tested for."
+    ]
+   }
+  }
+ ]
+}
