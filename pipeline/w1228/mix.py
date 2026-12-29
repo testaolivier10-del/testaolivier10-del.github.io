@@ -8,7 +8,7 @@ from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 v=sys.argv[1]; O=f'/home/claude/w1228/{v}/out'; S='/tmp/m/sfx/'; SR=44100
 VO=sys.argv[2] if len(sys.argv)>2 else O+'/voice.mp3'; TEST=len(sys.argv)>2
-DUR={'gecko':43.95,'frog':47.1}[v]; N=int(DUR*SR)
+DUR={'gecko':43.95,'frog':47.5}[v]; N=int(DUR*SR)
 def load(p):
     subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-ac','1','-ar',str(SR),'/tmp/_l.wav'],check=True); return wavfile.read('/tmp/_l.wav')[1].astype(np.float32)/32768
 rms=lambda x:float(np.sqrt(np.mean(x**2))+1e-9)
