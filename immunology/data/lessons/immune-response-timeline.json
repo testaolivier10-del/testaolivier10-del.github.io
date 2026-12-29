@@ -1,0 +1,71 @@
+{
+ "topic": "immune-response-timeline",
+ "hook": "On Monday you catch a virus. On Wednesday you feel awful. The next Tuesday you are nearly well. You did not get used to it. Behind those days lies a fixed order of events in at least two places in your body, and most of them have a day in the calendar.",
+ "prereq": [
+  {
+   "q": "What do dendritic cells do after they take up a microbe?",
+   "options": [
+    "They move to a lymph node",
+    "They turn into B cells",
+    "They stay and make antibody"
+   ],
+   "correct": 0,
+   "why": "They carry antigen to the place where naive T cells pass by.",
+   "review": "dendritic-cells-cross-presentation"
+  },
+  {
+   "q": "How do effector T cells find an infected place?",
+   "options": [
+    "They leave the blood where vessels are inflamed",
+    "They follow the nerves of the skin",
+    "They grow there from stem cells"
+   ],
+   "correct": 0,
+   "why": "Selectins, chemokines and integrins on inflamed vessels guide them out.",
+   "review": "leukocyte-extravasation"
+  }
+ ],
+ "figure": {
+  "figure": "immune-response-timeline-curves",
+  "caption": "Four curves of one first infection. Each has its own scale."
+ },
+ "chain": [
+  {
+   "cause": "A microbe crosses a barrier",
+   "effect": "sensors on resident cells start inflammation within minutes to hours"
+  },
+  {
+   "cause": "Dendritic cells carry antigen to the draining lymph node",
+   "effect": "rare T and B cells that fit meet it"
+  },
+  {
+   "cause": "The chosen cells divide for several days",
+   "effect": "effector T cells and antibody reach the infected place"
+  },
+  {
+   "cause": "The microbe is gone, and survival signals run out",
+   "effect": "most effector cells die, and memory cells stay"
+  }
+ ],
+ "ideas": [
+  "Hours: innate defenses. Days 1 to 4: priming in the lymph node. Days 5 to 10: effector cells and antibody clear the microbe.",
+  "A first adaptive response is slow because fitting cells are rare and must divide many times.",
+  "T cells peak at about one week. Then 90 to 95% die.",
+  "The time at which a mouse or a patient gets into trouble points to the missing part."
+ ],
+ "misconception": {
+  "wrong": "The adaptive response starts when the innate response has given up.",
+  "right": "Both overlap. Innate cells start the adaptive response, and later T cells and antibody make innate cells work better."
+ },
+ "check": [
+  "imm-immune-response-timeline-1",
+  "imm-immune-response-timeline-3",
+  "imm-immune-response-timeline-4",
+  "imm-immune-response-timeline-6",
+  "imm-immune-response-timeline-10",
+  "imm-immune-response-timeline-14",
+  "imm-immune-response-timeline-15",
+  "imm-immune-response-timeline-16"
+ ],
+ "summary": "A first infection follows a calendar. Barriers and innate cells act within minutes to hours. Dendritic cells reach the draining lymph node after about a day. Matching T and B cells expand for about a week, and effector cells and antibody clear the microbe. Then most effector cells die in the contraction phase. The memory phase leaves more cells that fit than there were before."
+}

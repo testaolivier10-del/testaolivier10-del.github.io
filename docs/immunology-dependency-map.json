@@ -6634,6 +6634,49 @@
    "dependsOn": [
     "somatic-hypermutation-term"
    ]
+  },
+  {
+   "id": "expansion-phase",
+   "term": "expansion phase",
+   "aliases": [
+    "phase of expansion"
+   ],
+   "taughtIn": "immune-response-timeline",
+   "dependsOn": [
+    "clonal-expansion"
+   ]
+  },
+  {
+   "id": "contraction-phase",
+   "term": "contraction phase",
+   "aliases": [
+    "phase of contraction"
+   ],
+   "taughtIn": "immune-response-timeline",
+   "dependsOn": [
+    "expansion-phase"
+   ]
+  },
+  {
+   "id": "memory-phase",
+   "term": "memory phase",
+   "aliases": [],
+   "taughtIn": "immune-response-timeline",
+   "dependsOn": [
+    "contraction-phase",
+    "memory-cell"
+   ]
+  },
+  {
+   "id": "draining-lymph-node",
+   "term": "draining lymph node",
+   "aliases": [
+    "draining node"
+   ],
+   "taughtIn": "immune-response-timeline",
+   "dependsOn": [
+    "lymph-node"
+   ]
   }
  ],
  "circularDependencies": []
