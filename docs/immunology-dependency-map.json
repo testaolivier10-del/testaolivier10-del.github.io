@@ -8105,6 +8105,87 @@
    ]
   },
   {
+   "id": "jawless-vertebrate",
+   "term": "jawless vertebrate",
+   "aliases": [
+    "lamprey",
+    "lampreys",
+    "hagfish",
+    "jawless fish"
+   ],
+   "taughtIn": "origin-adaptive-immunity",
+   "dependsOn": [
+    "adaptive-immunity"
+   ]
+  },
+  {
+   "id": "variable-lymphocyte-receptor",
+   "term": "variable lymphocyte receptor",
+   "aliases": [
+    "VLR",
+    "VLRs",
+    "VLRA",
+    "VLRB",
+    "VLRC"
+   ],
+   "taughtIn": "origin-adaptive-immunity",
+   "dependsOn": [
+    "jawless-vertebrate",
+    "antigen"
+   ]
+  },
+  {
+   "id": "leucine-rich-repeat",
+   "term": "leucine-rich repeat",
+   "aliases": [
+    "LRR",
+    "LRR module",
+    "LRR modules"
+   ],
+   "taughtIn": "origin-adaptive-immunity",
+   "dependsOn": [
+    "variable-lymphocyte-receptor"
+   ]
+  },
+  {
+   "id": "rag-transposon-origin",
+   "term": "transposon origin of RAG",
+   "aliases": [
+    "RAG transposon",
+    "transposon hypothesis"
+   ],
+   "taughtIn": "origin-adaptive-immunity",
+   "dependsOn": [
+    "rag-recombinase",
+    "recombination-signal-sequence"
+   ]
+  },
+  {
+   "id": "whole-genome-duplication",
+   "term": "whole-genome duplication",
+   "aliases": [
+    "genome duplication",
+    "two rounds of duplication"
+   ],
+   "taughtIn": "origin-adaptive-immunity",
+   "dependsOn": [
+    "mhc-class-i",
+    "adaptive-immunity"
+   ]
+  },
+  {
+   "id": "sudden-appearance",
+   "term": "the sudden appearance of adaptive immunity",
+   "aliases": [
+    "immunological big bang"
+   ],
+   "taughtIn": "origin-adaptive-immunity",
+   "dependsOn": [
+    "rag-transposon-origin",
+    "whole-genome-duplication"
+   ]
+  },
+  {
    "id": "active-immunity",
    "term": "active immunity",
    "aliases": [
@@ -8848,6 +8929,82 @@
    "dependsOn": [
     "neonatal-fc-receptor",
     "autoantibody"
+   ]
+  },
+  {
+   "id": "systemic-autoimmune-disease",
+   "term": "systemic autoimmune disease",
+   "aliases": [
+    "systemic disease"
+   ],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "organ-specific-disease",
+    "autoantibody"
+   ]
+  },
+  {
+   "id": "systemic-lupus-erythematosus",
+   "term": "systemic lupus erythematosus",
+   "aliases": [
+    "SLE"
+   ],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "systemic-autoimmune-disease",
+    "immune-complex-deposition"
+   ]
+  },
+  {
+   "id": "antinuclear-antibody",
+   "term": "antinuclear antibody",
+   "aliases": [
+    "ANA"
+   ],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "autoantibody"
+   ]
+  },
+  {
+   "id": "anti-dsdna-antibody",
+   "term": "anti-dsDNA antibody",
+   "aliases": [
+    "anti-dsDNA"
+   ],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "antinuclear-antibody",
+    "systemic-lupus-erythematosus"
+   ]
+  },
+  {
+   "id": "interferon-signature",
+   "term": "interferon signature",
+   "aliases": [],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "type-i-interferon",
+    "systemic-lupus-erythematosus"
+   ]
+  },
+  {
+   "id": "sjogren-syndrome",
+   "term": "Sjögren syndrome",
+   "aliases": [],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "systemic-autoimmune-disease"
+   ]
+  },
+  {
+   "id": "systemic-sclerosis",
+   "term": "systemic sclerosis",
+   "aliases": [],
+   "taughtIn": "lupus-autoantibodies",
+   "dependsOn": [
+    "systemic-autoimmune-disease",
+    "chronic-inflammation"
    ]
   },
   {

@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "origin-adaptive-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Who has what?",
+   "text": "Five animals are examined for the parts of an immune system. A dash means that no gene or cell of that kind has been found.",
+   "invented": true,
+   "table": {
+    "caption": "Parts of the immune system in five animals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "RAG genes",
+     "Antibody and T cell receptor genes",
+     "MHC class I and II",
+     "Variable lymphocyte receptors",
+     "Lymphocyte-like cells"
+    ],
+    "rows": [
+     [
+      "sea urchin",
+      "-",
+      "-",
+      "-",
+      "-",
+      "few, simple"
+     ],
+     [
+      "lancelet",
+      "a RAG-like pair",
+      "-",
+      "-",
+      "-",
+      "yes"
+     ],
+     [
+      "lamprey",
+      "-",
+      "-",
+      "-",
+      "yes",
+      "yes, two kinds"
+     ],
+     [
+      "shark",
+      "yes",
+      "yes",
+      "yes",
+      "-",
+      "yes, two kinds"
+     ],
+     [
+      "mouse",
+      "yes",
+      "yes",
+      "yes",
+      "-",
+      "yes, two kinds"
+     ]
+    ]
+   }
+  },
+  "origin-adaptive-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Counting the possible receptors",
+   "text": "A jawless vertebrate builds its receptor by copying short modules into a growing gene. In an invented model, a receptor is built from one of each kind of module in order.",
+   "invented": true,
+   "table": {
+    "caption": "Modules available at each position (invented data for practice)",
+    "cols": [
+     "Position",
+     "Kinds of module available"
+    ],
+    "rows": [
+     [
+      "first module",
+      "9"
+     ],
+     [
+      "second module",
+      "11"
+     ],
+     [
+      "third module",
+      "13"
+     ],
+     [
+      "fourth module",
+      "13"
+     ],
+     [
+      "fifth module",
+      "8"
+     ],
+     [
+      "last module",
+      "7"
+     ]
+    ]
+   }
+  },
+  "origin-adaptive-immunity-s3": {
+   "kind": "quantitative",
+   "title": "Can RAG move DNA?",
+   "text": "RAG proteins are tested in cells with a piece of DNA flanked by the signal sequences they normally cut beside. The lab asks how often that piece is cut out and how often it is put into a new place in the genome.",
+   "invented": true,
+   "table": {
+    "caption": "Cutting and insertion in a laboratory test (invented data for practice)",
+    "cols": [
+     "Proteins in the cell",
+     "Piece cut out (events per million cells)",
+     "Piece inserted somewhere new (per million cells)"
+    ],
+    "rows": [
+     [
+      "none",
+      "under 1",
+      "under 1"
+     ],
+     [
+      "RAG1 and RAG2 together",
+      "4,100",
+      "3"
+     ],
+     [
+      "RAG1 alone",
+      "under 1",
+      "under 1"
+     ],
+     [
+      "RAG1 and RAG2, with the cutting site of RAG1 changed",
+      "under 1",
+      "under 1"
+     ],
+     [
+      "a RAG-like pair from a lancelet",
+      "1,900",
+      "290"
+     ]
+    ]
+   }
+  },
+  "origin-adaptive-immunity-s4": {
+   "kind": "quantitative",
+   "title": "Building material",
+   "text": "Early in vertebrate history the whole genome is thought to have doubled twice. The table counts genes of four families in three animals.",
+   "invented": true,
+   "table": {
+    "caption": "Gene family sizes in three animals (invented data for practice)",
+    "cols": [
+     "Gene family",
+     "Lancelet",
+     "Lamprey",
+     "Mouse"
+    ],
+    "rows": [
+     [
+      "the family that includes MHC molecules",
+      "1 cluster",
+      "1 cluster",
+      "4 related regions"
+     ],
+     [
+      "Notch receptors",
+      "1",
+      "2",
+      "4"
+     ],
+     [
+      "Hox gene clusters",
+      "1",
+      "varies",
+      "4"
+     ],
+     [
+      "a housekeeping family with no link to immunity",
+      "1",
+      "1",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-origin-adaptive-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the shark row tell you about when our kind of adaptive immunity appeared?",
+   "stimulus": "origin-adaptive-immunity-s1",
+   "options": [
+    "It appeared in mammals and spread backward",
+    "It appeared in one later lineage, after the lamprey line split",
+    "It was in place in the earliest jawed vertebrates",
+    "It was lost in sharks and regained in mice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The whole set appears together in the earliest jawed vertebrates, and the parts are not found one at a time in their relatives.",
+    "options": [
+     "Genes do not move backward along a tree to earlier branches.",
+     "Sharks and mice both have it, so it was present in their common ancestor.",
+     "Right: sharks sit near the base of the jawed vertebrates and have the whole set.",
+     "Both rows carry every part, so nothing was lost here."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The lamprey has two kinds of lymphocyte-like cell and its own receptors. What is the best reading?",
+   "stimulus": "origin-adaptive-immunity-s1",
+   "options": [
+    "The lamprey has lost the antibody genes that it once carried",
+    "Lamprey receptors are an early form of our own antibodies",
+    "Two lymphocyte lineages were a good solution found twice",
+    "Lampreys took the system over from the jawed fish around them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two lineages of lymphocyte, each with its own kind of receptor, in both groups. The parts differ; the plan does not.",
+    "options": [
+     "No jawless vertebrate has them, and its receptors are built differently.",
+     "They are built from repeated modules rather than immunoglobulin domains.",
+     "Right: the cells divide the work as our B and T cells do.",
+     "Genes are not handed between animals that do not interbreed."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the point of the lancelet row?",
+   "stimulus": "origin-adaptive-immunity-s1",
+   "options": [
+    "Lancelets are the ancestors of the sharks in the next row",
+    "A RAG-like pair exists with no receptor genes to cut",
+    "RAG genes are found first in the jawed vertebrates",
+    "Lancelets make antibody with the help of a RAG-like pair"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A part that is already there can be put to a new use. That is how most new things in biology start.",
+    "options": [
+     "They are a living relative of vertebrates, not an ancestor.",
+     "Right: the machinery is older than the job it does in us.",
+     "The lancelet is not a jawed vertebrate and has a RAG-like pair.",
+     "The column for antibody genes is empty in the lancelet row."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are supported by this table? Select all that apply.",
+   "stimulus": "origin-adaptive-immunity-s1",
+   "options": [
+    "Lymphocyte-like cells are older than antibodies",
+    "Sea urchins have a weaker innate defense than sharks",
+    "Jawless and jawed vertebrates solve the problem with different receptors",
+    "MHC molecules appear before RAG in this set of animals"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A table of presence and absence supports claims about where parts are, not about how well they work.",
+    "options": [
+     "The sea urchin and lancelet have such cells and no antibody genes.",
+     "The table says nothing about how well any innate defense works.",
+     "Variable lymphocyte receptors against antibodies and T cell receptors.",
+     "They appear in the same rows as RAG, not earlier."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many different receptors can this model build?",
+   "stimulus": "origin-adaptive-immunity-s2",
+   "why": {
+    "correct": "$9 \\times 11 \\times 13 \\times 13 \\times 8 \\times 7 = 936{,}936$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      11,
+      13,
+      13,
+      8,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That is the sum of the counts. For a choice at each position, multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the number fall if the third and fourth positions are each cut to 2 kinds of module?",
+   "stimulus": "origin-adaptive-immunity-s2",
+   "why": {
+    "correct": "The two positions give $13 \\times 13 = 169$ now and $2 \\times 2 = 4$ after the cut, so the number falls to $\\frac{4}{169} \\approx 0.024$ of what it was, about 42 times fewer."
+   },
+   "setup": {
+    "answer": "(2*2)/(13*13)",
+    "mistakes": [
+     {
+      "expr": "(13*13)/(2*2)",
+      "why": "That is the factor the other way round. The question asks for the fall."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4,
+       169
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Our own receptors are built by joining a few gene segments and then adding and losing nucleotides at the joins. What do the two systems share?",
+   "stimulus": "origin-adaptive-immunity-s2",
+   "options": [
+    "Both make many receptors from little genome",
+    "Both build their receptors out of immunoglobulin domains",
+    "Both finish building the receptor before the animal is born",
+    "Both cut and join their segments with the RAG recombinase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A genome that held one gene per receptor would have no room for anything else.",
+    "options": [
+     "Right: a modest set of parts, combined in each cell.",
+     "The modules of a jawless vertebrate receptor are a different shape.",
+     "Each lymphocyte builds its own receptor as it matures, lifelong.",
+     "Jawless vertebrates have no RAG and use enzymes that change cytosines."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lamprey is injected with one protein twice, four weeks apart. Its blood is tested for receptors released into plasma that bind the protein.",
+   "stimulus": "origin-adaptive-immunity-s2",
+   "options": [
+    "The same binding both times",
+    "Binding to each protein tested, not just this one",
+    "More binding after the second injection than the first",
+    "No binding, since jawed vertebrates alone respond this way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clonal selection and a better second response are found on both sides of the split.",
+    "options": [
+     "A response that did not improve would be odd in a system of this kind.",
+     "The response is specific for what was injected.",
+     "Right: these animals show a stronger second response, as we do.",
+     "Lampreys respond to antigens with their own receptors."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows that both RAG proteins are needed for cutting?",
+   "stimulus": "origin-adaptive-immunity-s3",
+   "options": [
+    "The changed cutting site against the lancelet pair",
+    "The lancelet pair against no proteins",
+    "RAG1 and RAG2 against no proteins",
+    "RAG1 alone against RAG1 with RAG2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good comparison changes one thing.",
+    "options": [
+     "Those differ in two ways at once.",
+     "That is about the lancelet proteins rather than about ours.",
+     "That shows the proteins do the cutting, not which ones are needed.",
+     "Right: under 1 against 4,100 events per million cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more often does the lancelet pair insert the piece somewhere new than our RAG pair does?",
+   "stimulus": "origin-adaptive-immunity-s3",
+   "why": {
+    "correct": "$\\frac{290}{3} \\approx 97$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      290,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 287,
+      "why": "That is the difference in events per million cells, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row suggest about where RAG came from?",
+   "stimulus": "origin-adaptive-immunity-s3",
+   "options": [
+    "A relative of RAG can still cut and paste DNA",
+    "Lancelets use their pair to build antibodies",
+    "Insertion is the normal job of RAG in our cells",
+    "Our RAG pair was built from scratch in jawed vertebrates"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Our RAG almost never puts the cut piece back into the genome, which is just as well.",
+    "options": [
+     "Right: that is what a jumping piece of DNA does, and ours has mostly lost it.",
+     "Lancelets have no antibody genes.",
+     "In our cells insertion is rare, and the cut ends are rejoined in place.",
+     "A close relative of it sits in an animal without jaws."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why would a version of RAG that inserts DNA often be dangerous in us?",
+   "stimulus": "origin-adaptive-immunity-s3",
+   "options": [
+    "It would raise the number of receptors beyond use",
+    "It would drop pieces of DNA into genes at random",
+    "It would make the cut ends impossible to rejoin",
+    "It would stop lymphocytes from maturing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mistakes of this kind are part of why some leukemias carry breaks at receptor gene sites.",
+    "options": [
+     "Insertion elsewhere does not add receptor diversity.",
+     "Right: this is one reason the insertion step is held down.",
+     "Rejoining is handled by the repair machinery either way.",
+     "Cutting is what maturing lymphocytes need, and that still works."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What pattern do the first three rows share, and what does the last row add?",
+   "stimulus": "origin-adaptive-immunity-s4",
+   "options": [
+    "Four copies where the lancelet has one, but not always",
+    "The lamprey carries four copies of each family in the table",
+    "The duplications touched immune genes and no others",
+    "The mouse carries four copies of each family in the table"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two rounds of doubling leave up to four copies, and many are lost again over time.",
+    "options": [
+     "Right: duplication affected much of the genome, and copies were then lost.",
+     "Its counts in the first three rows are 1, 2 and varies.",
+     "Notch and Hox genes have nothing to do with immunity.",
+     "The housekeeping family in the last row has one."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "If a genome with 18,000 genes doubled twice and nothing was lost, how many genes would it have?",
+   "stimulus": "origin-adaptive-immunity-s4",
+   "why": {
+    "correct": "Two doublings multiply by $2 \\times 2 = 4$, so $18{,}000 \\times 4 = 72{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      18000,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 36000,
+      "why": "That is one doubling."
+     },
+     {
+      "value": 324000000,
+      "why": "You multiplied the gene count by itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does a spare copy of a gene help a new system to appear?",
+   "stimulus": "origin-adaptive-immunity-s4",
+   "options": [
+    "A doubled genome protects an animal from infection directly",
+    "One copy can keep its old job while the other changes",
+    "Spare copies are cut out by RAG and reused",
+    "Two copies make twice as much of the same protein, which is enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most of the proteins of our adaptive system belong to families with several members.",
+    "options": [
+     "A gene count is not a defense.",
+     "Right: this is the usual route to a new protein family.",
+     "RAG cuts beside its own signal sequences, not at random genes.",
+     "Making more of the same protein does not create a new function."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which animals carry variable lymphocyte receptors?",
+   "options": [
+    "Vertebrate groups in general, beside their antibodies",
+    "Insects and the other invertebrate groups",
+    "Sharks and the other cartilaginous fish",
+    "Jawless vertebrates: lampreys and hagfish"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two groups of vertebrates, two different answers to the same problem.",
+    "options": [
+     "No animal has been found with both systems at once.",
+     "Invertebrates have no antigen receptors of this kind.",
+     "Sharks have antibodies and T cell receptors, as we do.",
+     "Right: these receptors are their alternative to antibodies."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which belong to the jawed vertebrate system rather than the jawless one? Select all that apply.",
+   "options": [
+    "Gene segments cut and joined by RAG",
+    "A better response on a second meeting",
+    "Antigen receptors released into the blood",
+    "Receptors built from immunoglobulin domains",
+    "Lymphocytes that each build one receptor"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "What differs is the parts and the mechanism, not the plan.",
+    "options": [
+     "Jawless vertebrates have no RAG genes.",
+     "Both show it.",
+     "Both release a receptor; ours is antibody.",
+     "Jawless receptors are built from curved repeat modules.",
+     "Both systems work this way."
+    ]
+   }
+  },
+  {
+   "id": "imm-origin-adaptive-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "origin-adaptive-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Give the main pieces of the story.",
+   "why": {
+    "correct": "Old parts, a doubling of the genome, and a new use for a cut-and-paste enzyme."
+   },
+   "specific": {
+    "frame": "The genes that cut and join our receptor segments, RAG1 and RAG2, are thought to come from ___. Early vertebrates also went through ___, which left spare copies of many genes. Jawless vertebrates build their receptors instead from ___.",
+    "slots": {
+     "a": {
+      "label": "Where RAG came from",
+      "options": [
+       "a jumping piece of DNA that settled in the genome",
+       "a virus that infects lymphocytes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The evidence points to a transposon rather than a virus."
+      }
+     },
+     "b": {
+      "label": "What else happened early on",
+      "options": [
+       "two rounds of whole-genome duplication",
+       "the loss of most innate receptors"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Innate receptors were kept and are still central."
+      }
+     },
+     "c": {
+      "label": "What jawless receptors are built from",
+      "options": [
+       "stacks of curved repeat modules",
+       "immunoglobulin domains"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the building blocks of our receptors, not theirs."
+      }
+     }
+    },
+    "model": "A jumping piece of DNA; two rounds of whole-genome duplication; stacks of curved repeat modules."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "origin-adaptive-immunity",
+ "hook": "Take a shark, a mouse and a human, and the immune systems match part for part: antibodies, T cell receptors, MHC molecules, RAG, a thymus. Go one branch further back, to a lamprey, and every one of those parts is missing. In their place is a system that does the same work with different proteins. Something happened on the branch in between.",
+ "prereq": [
+  {
+   "q": "What does the RAG recombinase do?",
+   "options": [
+    "Cuts beside signal sequences so gene segments can be joined",
+    "Adds a phosphate to a receptor tail",
+    "Carries peptides to the cell surface"
+   ],
+   "correct": 0,
+   "why": "It cuts, and the repair machinery joins.",
+   "review": "rag-recombination"
+  },
+  {
+   "q": "What is clonal selection?",
+   "options": [
+    "Each lymphocyte carries one receptor, and the ones that fit are selected to divide",
+    "Every lymphocyte answers every antigen",
+    "Receptors are made to order after the antigen arrives"
+   ],
+   "correct": 0,
+   "why": "One cell, one receptor, then selection.",
+   "review": "clonal-selection"
+  }
+ ],
+ "figure": {
+  "figure": "origin-adaptive-immunity-tree",
+  "caption": "Where each kind of system sits on the tree of animals."
+ },
+ "chain": [
+  {
+   "cause": "A jumping piece of DNA with a pair of genes settles in an early vertebrate",
+   "effect": "its cut-and-paste enzymes are put to work on receptor genes"
+  },
+  {
+   "cause": "Two rounds of whole-genome duplication leave spare copies of many genes",
+   "effect": "families such as MHC, CD3 and the immunoglobulin domains can grow"
+  },
+  {
+   "cause": "The first jawed vertebrates carry antibodies, T cell receptors, MHC and RAG together",
+   "effect": "sharks have the same set as we do"
+  },
+  {
+   "cause": "Jawless vertebrates build receptors from repeat modules instead",
+   "effect": "they reach clonal selection and a better second response with different parts"
+  }
+ ],
+ "ideas": [
+  "Sharks and mammals share the whole set, and no relative without jaws has it.",
+  "RAG almost certainly came from a transposon: a related pair in a lancelet still cuts and pastes.",
+  "Two rounds of genome duplication left the spare copies that the new families grew from.",
+  "Jawless vertebrates have their own adaptive system, built from curved repeat modules.",
+  "The parts differ and the plan is the same: one cell, one receptor, selection by what it binds."
+ ],
+ "misconception": {
+  "wrong": "Adaptive immunity is the top of a ladder that invertebrates are partway up.",
+  "right": "It appears all at once in jawed vertebrates, and jawless vertebrates built a different one. It is one solution, not a summit."
+ },
+ "check": [
+  "imm-origin-adaptive-immunity-1",
+  "imm-origin-adaptive-immunity-2",
+  "imm-origin-adaptive-immunity-5",
+  "imm-origin-adaptive-immunity-8",
+  "imm-origin-adaptive-immunity-9",
+  "imm-origin-adaptive-immunity-13",
+  "imm-origin-adaptive-immunity-16",
+  "imm-origin-adaptive-immunity-17"
+ ],
+ "summary": "Antibodies, T cell receptors, MHC molecules and RAG are found together in the earliest jawed vertebrates and in none of their jawless relatives. The best-supported account is that a transposon brought the RAG genes, which were put to work cutting receptor genes, while two rounds of whole-genome duplication supplied spare copies for the new protein families. Jawless vertebrates solved the same problem independently with variable lymphocyte receptors built from stacks of repeat modules, reaching clonal selection and a stronger second response with entirely different parts."
+}
