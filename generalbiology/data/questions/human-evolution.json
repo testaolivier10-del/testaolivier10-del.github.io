@@ -2,35 +2,59 @@
  "stimuli": {
   "human-evolution-s1": {
    "kind": "quantitative",
-   "title": "One stretch of DNA in four apes",
-   "text": "The same stretch of 10,000 bases is read in four species. The table counts the bases that differ.",
+   "title": "Copies that stay",
+   "text": "Now and then a piece of DNA copies itself into a new place in the genome of an egg or sperm cell. The copy then stays there and is passed on. The table shows in which apes five such copies sit at exactly the same place. A plus means that the copy is there.",
    "invented": true,
    "table": {
-    "caption": "Bases that differ (invented data for practice)",
+    "caption": "Five copies in five kinds of ape (invented data for practice)",
     "cols": [
-     "",
+     "Copy",
      "Human",
      "Chimpanzee",
-     "Gorilla"
+     "Gorilla",
+     "Orangutan",
+     "Gibbon"
     ],
     "rows": [
      [
-      "Chimpanzee",
-      "130",
-      "",
-      ""
+      "K",
+      "+",
+      "+",
+      "+",
+      "+",
+      "+"
      ],
      [
-      "Gorilla",
-      "170",
-      "170",
-      ""
+      "L",
+      "+",
+      "+",
+      "+",
+      "+",
+      "−"
      ],
      [
-      "Orangutan",
-      "330",
-      "330",
-      "330"
+      "M",
+      "+",
+      "+",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "N",
+      "+",
+      "+",
+      "−",
+      "−",
+      "−"
+     ],
+     [
+      "P",
+      "−",
+      "−",
+      "+",
+      "−",
+      "−"
      ]
     ]
    }
@@ -152,31 +176,25 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the bases differ between human and chimpanzee here?",
+   "q": "How many of these copies do humans and gorillas share?",
    "stimulus": "human-evolution-s1",
    "why": {
-    "correct": "$\\frac{130}{10{,}000} = 0.013$, or 1.3%."
+    "correct": "Humans have K, L, M and N. Gorillas lack N, so three are shared: K, L and M. Gorillas alone have P."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "sub",
      "args": [
-      130,
-      10000
+      4,
+      1
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.02,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 13,
-      "why": "Divide by 10,000 and then multiply by 100: 1.3."
-     },
-     {
-      "value": 98.7,
-      "why": "That is the share that is the same."
+      "value": 4,
+      "why": "That is how many each of them has. N is found in humans and not in gorillas, and P is the reverse."
      }
     ]
    }
@@ -199,12 +217,12 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "Looks suggest the gorilla. DNA from whole genomes says the same as this table.",
+    "correct": "Looks suggest the gorilla. Comparisons of whole genomes agree with this table.",
     "options": [
-     "Right: 130 differences, against 170 and 330.",
-     "It differs from the chimpanzee at 170 bases, more than we do.",
-     "It is the most distant one of the four.",
-     "The numbers are 170 and 130."
+     "Right: only these two share copy N, so it arose in an ancestor of theirs alone.",
+     "It shares K, L and M, but it lacks N.",
+     "It shares just K and L.",
+     "The gorilla lacks a copy that the other two share."
     ]
    }
   },
@@ -216,22 +234,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The orangutan differs by 330 from each of the other three. What does this pattern show?",
+   "q": "Copy L is missing in the gibbon and present in all the others. What does this pattern show?",
    "stimulus": "human-evolution-s1",
    "options": [
-    "The other three evolved from the orangutan",
-    "Its DNA has stopped changing",
-    "It is more primitive than the three others",
-    "Its line split off before theirs did"
+    "The other four evolved from the gibbon",
+    "The DNA of the gibbon has stopped changing",
+    "The gibbon is more primitive than the others",
+    "The gibbon’s line split off before L arose"
    ],
    "correct": 3,
    "why": {
-    "correct": "An equal distance to a group is the mark of an outgroup.",
+    "correct": "The same copy at exactly the same place hardly ever arises twice, so it marks a common ancestor.",
     "options": [
-     "All four are alive today. None is the ancestor of the others.",
-     "Then the distances would be smaller, not larger.",
-     "Equal distances say nothing of this kind.",
-     "Right: the other three share the whole time since then, so each is equally far from it."
+     "All five are alive today. None is the ancestor of the others.",
+     "Its DNA goes on changing. The table shows five places only.",
+     "A missing copy says when a line split off, not how advanced an animal is.",
+     "Right: L arose in an ancestor that the other four share and the gibbon does not."
     ]
    }
   },

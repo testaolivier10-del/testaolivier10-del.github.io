@@ -6,6 +6,8 @@ Nothing here was checked against a source tonight.
 ## Changed
 - human-evolution notes: the worked problem with three partial skeletons had the same design as a set in our Evolution course (hole of the skull, pelvis, brain size,
   who walked upright). New worked problem: a pelvis, a thigh bone and a foot without a skull, and what they can and cannot tell.
+- human-evolution 1 to 3: a table of DNA differences among four apes had the same design and nearly ten times the same numbers as an AP® Biology set. New: five DNA copies
+  that sit at the same place in some apes and not in others.
 - fishes-vertebrate-traits tree: mark 3 said "skeleton of bone", while the lesson says that the ancestors of sharks probably had some bone. Now "inner skeleton of bone",
   also in the alt text. One line of explanation in item 3 had the same conflict.
 - human-evolution glossary (foramen magnum) and two lesson ideas were almost word for word those of Evolution. Rewritten.
