@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "sensitivity-specificity-s1": {
+   "kind": "quantitative",
+   "title": "A quick test for heartworm",
+   "text": "A quick blood test is tried on 1,000 dogs. An ultrasound scan of the heart is taken as the truth.",
+   "invented": true,
+   "table": {
+    "caption": "Quick test against ultrasound (invented data for practice)",
+    "cols": [
+     "Quick test",
+     "Has heartworm",
+     "No heartworm"
+    ],
+    "rows": [
+     [
+      "Positive",
+      "180",
+      "40"
+     ],
+     [
+      "Negative",
+      "20",
+      "760"
+     ],
+     [
+      "Total",
+      "200",
+      "800"
+     ]
+    ]
+   }
+  },
+  "sensitivity-specificity-s2": {
+   "kind": "quantitative",
+   "title": "Where to draw the line",
+   "text": "A blood marker is measured in 100 people with a bowel disease and 200 people without it.",
+   "invented": true,
+   "table": {
+    "caption": "Marker levels in two groups (invented data for practice)",
+    "cols": [
+     "Marker level",
+     "With the disease",
+     "Without the disease"
+    ],
+    "rows": [
+     [
+      "0 to 9",
+      "2",
+      "90"
+     ],
+     [
+      "10 to 19",
+      "8",
+      "60"
+     ],
+     [
+      "20 to 29",
+      "20",
+      "30"
+     ],
+     [
+      "30 to 39",
+      "30",
+      "14"
+     ],
+     [
+      "40 or more",
+      "40",
+      "6"
+     ]
+    ]
+   }
+  },
+  "sensitivity-specificity-s3": {
+   "kind": "quantitative",
+   "title": "Two tests in a row",
+   "text": "A lab screens 1,000 blood samples, 100 of them truly infected. Test 1 is cheap. Samples that are positive on test 1 go on to test 2. A sample is called positive if both tests are positive. Mistakes on the two tests are independent of each other.",
+   "invented": true,
+   "table": {
+    "caption": "Two tests (invented data for practice)",
+    "cols": [
+     "Test",
+     "Sensitivity",
+     "Specificity"
+    ],
+    "rows": [
+     [
+      "Test 1",
+      "0.95",
+      "0.80"
+     ],
+     [
+      "Test 2",
+      "0.90",
+      "0.98"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-sensitivity-specificity-1",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question does the sensitivity of a test answer?",
+   "options": [
+    "Of the people who have the condition, how many test positive?",
+    "Of the people who test positive, how many have the condition?",
+    "Of the people without the condition, how many test negative?",
+    "Of the people tested, how many get a correct result?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The group after \"of\" is the bottom of the fraction.",
+    "options": [
+     "Right: it looks at people with the condition and nobody else.",
+     "That starts from the test result. It is the subject of the next topic.",
+     "That is specificity.",
+     "That is the overall accuracy, which mixes both groups."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-2",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the sensitivity of the quick test?",
+   "stimulus": "sensitivity-specificity-s1",
+   "why": {
+    "correct": "$\\frac{180}{200} = 0.90$. The test finds 90% of the dogs with heartworm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sensitivity",
+     "args": [
+      180,
+      20
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        180,
+        220
+       ]
+      },
+      "why": "You divided by all the positive tests. Sensitivity divides by the dogs that have heartworm, 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-3",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the specificity of the quick test?",
+   "stimulus": "sensitivity-specificity-s1",
+   "why": {
+    "correct": "$\\frac{760}{800} = 0.95$. The test clears 95% of the dogs without heartworm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "specificity",
+     "args": [
+      760,
+      40
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        760,
+        780
+       ]
+      },
+      "why": "You divided by all the negative tests. Specificity divides by the dogs without heartworm, 800."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-4",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the false positive rate?",
+   "stimulus": "sensitivity-specificity-s1",
+   "why": {
+    "correct": "$\\frac{40}{800} = 0.05$, which is 1 minus the specificity."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      800
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        220
+       ]
+      },
+      "why": "That is the share of positive tests that are wrong. The false positive rate divides by the dogs without heartworm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-5",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second clinic uses the same quick test on a group of 1,000 dogs, 20 of them with heartworm. Which table entry should come out about the same as a proportion?",
+   "stimulus": "sensitivity-specificity-s1",
+   "options": [
+    "The share of the tests that are positive",
+    "The share of positive tests that are right",
+    "The share of healthy dogs that test negative",
+    "The share of negative tests that are wrong"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sensitivity and specificity describe the test. They stay about the same when the condition is rarer, as long as the dogs are similar.",
+    "options": [
+     "With fewer ill dogs, there will be fewer positive tests.",
+     "That depends on how many dogs are ill, as the next topic shows.",
+     "Right: this is the specificity. It is worked out within healthy dogs, so their number does not matter.",
+     "That also depends on how many dogs are ill."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-6",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If a level of 20 or more counts as positive, what is the sensitivity?",
+   "stimulus": "sensitivity-specificity-s2",
+   "why": {
+    "correct": "Add the people with the disease at 20 or more: $20 + 30 + 40 = 90$ of 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      100
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "That starts at 30. A level of 20 to 29 also counts as positive here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-7",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If a level of 30 or more counts as positive, what is the specificity?",
+   "stimulus": "sensitivity-specificity-s2",
+   "why": {
+    "correct": "Add the people without the disease below 30: $90 + 60 + 30 = 180$ of 200, or 0.90."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      200
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        200
+       ]
+      },
+      "why": "That is the false positive rate. Specificity counts the negative tests among people without the disease."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        200
+       ]
+      },
+      "why": "That is the specificity for a line at 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-8",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The line moves from 20 up to 30. What changes?",
+   "stimulus": "sensitivity-specificity-s2",
+   "options": [
+    "Sensitivity and specificity both rise",
+    "Sensitivity falls and specificity rises",
+    "Sensitivity rises and specificity falls",
+    "Neither changes, because the people are the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With one marker, moving the line trades one kind of mistake for the other.",
+    "options": [
+     "A stricter line misses more ill people, so sensitivity cannot rise.",
+     "Right: from 90% to 70%, and from 75% to 90%.",
+     "That happens when the line moves down.",
+     "The people are the same, but some of them now get a different result."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-9",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The marker will be used to decide who can safely skip an unpleasant examination. A missed case would be harmful, and an extra examination is a nuisance. Which line fits best?",
+   "stimulus": "sensitivity-specificity-s2",
+   "options": [
+    "10 or more, because it misses 2 people in 100",
+    "20 or more, because both numbers are fairly high",
+    "30 or more, because it is right for most healthy people",
+    "40 or more, because nearly everyone positive is ill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best line depends on which mistake costs more. That is a judgment about people, not a calculation.",
+    "options": [
+     "Right: the sensitivity is 98%. The price is a specificity of 45%, so many people are examined for nothing.",
+     "It misses 10 in 100. The question says that missing a case is the worse mistake.",
+     "It misses 30 in 100 people with the disease.",
+     "It misses 60 in 100 people with the disease."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-10",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many uninfected samples are positive on test 1?",
+   "stimulus": "sensitivity-specificity-s3",
+   "why": {
+    "correct": "There are 900 uninfected samples, and $1 - 0.80 = 0.20$ of them test positive: 180."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      900,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.2
+       ]
+      },
+      "why": "The false positive rate applies to the 900 uninfected samples, not to all 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-11",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the sensitivity of the two steps together?",
+   "stimulus": "sensitivity-specificity-s3",
+   "why": {
+    "correct": "An infected sample has to be positive twice: $0.95 \\times 0.90 = 0.855$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.95,
+      0.9
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.05,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance of being positive on at least one test. Here both are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-12",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second step do to the whole procedure?",
+   "stimulus": "sensitivity-specificity-s3",
+   "options": [
+    "It raises sensitivity and lowers specificity",
+    "It raises both, because two tests are better than one",
+    "It lowers both, because mistakes add up",
+    "It lowers sensitivity and raises specificity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why a sensitive first test is often followed by a specific second one. If a positive on <i>either</i> test were enough, the effect would be the reverse.",
+    "options": [
+     "An extra hurdle can lose infected samples. It cannot find more.",
+     "Sensitivity falls from 0.95 to 0.855.",
+     "False positives drop from 180 to about 4, so specificity rises.",
+     "Right: specificity rises to 1 − 0.20 × 0.02 = 0.996."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-13",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A skin test has a sensitivity of 0.88. In a school, 50 children have the allergy. How many of them would you expect the test to miss?",
+   "why": {
+    "correct": "The false negative rate is $1 - 0.88 = 0.12$, and $50 \\times 0.12 = 6$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.88
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.88
+       ]
+      },
+      "why": "That is how many it finds. The question asks for the missed ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-14",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lazy lab assistant writes \"positive\" on each sample without testing it. What are the sensitivity and specificity of this \"test\"?",
+   "options": [
+    "Both are 0%",
+    "100% and 0%",
+    "0% and 100%",
+    "50% and 50%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high sensitivity means little until you see the specificity next to it.",
+    "options": [
+     "Each infected sample is called positive, so the sensitivity is not 0.",
+     "Right: no infected sample is missed, and no uninfected one is cleared.",
+     "That would be a person who writes \"negative\" each time.",
+     "That would come from tossing a coin."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-15",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A test has a sensitivity of 99% and a specificity of 60%. What follows? Select all that apply.",
+   "options": [
+    "It misses about 1 in 100 people who have the condition",
+    "A positive result makes the condition nearly certain",
+    "A negative result speaks strongly against the condition",
+    "It gives a correct result to 99% of people"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A handy memory aid: with a highly <b>s</b>e<b>n</b>sitive test, a <b>n</b>egative result helps rule <b>out</b> (SnNout). With a highly <b>sp</b>ecific test, a <b>p</b>ositive result helps rule <b>in</b> (SpPin).",
+    "options": [
+     "Right: the false negative rate is 1%.",
+     "Of the people without the condition, 40% also test positive.",
+     "Right: almost everyone with the condition would have tested positive.",
+     "99% is for people who have the condition. For the others it is 60%."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-16",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new test for a lung disease is tried on 60 patients in intensive care and on 60 healthy medical students. It gets 98% right in both groups. Why might it do worse in ordinary clinics?",
+   "options": [
+    "The groups were too small to give a percentage",
+    "The students and the patients were not the same age, so no result is valid",
+    "Mild disease and people with other lung problems are harder to sort",
+    "Tests wear out when they are used on more people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judge a test on the kind of people it will be used on.",
+    "options": [
+     "Small groups give uncertain numbers, but they need not be too high.",
+     "Age may play a part, but the main trouble is how easy the two groups were to tell apart.",
+     "Right: very ill against very healthy is the easiest case. This is sometimes called spectrum bias.",
+     "The test does not change. The people do."
+    ]
+   }
+  },
+  {
+   "id": "bst-sensitivity-specificity-17",
+   "unit": "rates-risk-screening",
+   "topic": "sensitivity-specificity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 40 people with a broken wrist, 36 have a positive first X-ray. Of 60 people with just a sprain, 3 have one. Complete the statement.",
+   "why": {
+    "correct": "Fill in the four boxes first, then divide within the true groups."
+   },
+   "specific": {
+    "frame": "There are ___ false negatives and ___ false positives. The sensitivity is ___ and the specificity is ___.",
+    "slots": {
+     "a": {
+      "label": "False negatives",
+      "options": [
+       "4",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are positive tests in people without a break."
+      }
+     },
+     "b": {
+      "label": "False positives",
+      "options": [
+       "3",
+       "4",
+       "57"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the missed breaks.",
+       "2": "Those are true negatives."
+      }
+     },
+     "c": {
+      "label": "Sensitivity",
+      "options": [
+       "90%",
+       "92%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "36 of 39 positive tests is a different question. Divide by the 40 people with a break."
+      }
+     },
+     "d": {
+      "label": "Specificity",
+      "options": [
+       "95%",
+       "5%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the false positive rate."
+      }
+     }
+    },
+    "model": "There are 4 false negatives and 3 false positives. The sensitivity is 90% and the specificity is 95%."
+   }
+  }
+ ]
+}
