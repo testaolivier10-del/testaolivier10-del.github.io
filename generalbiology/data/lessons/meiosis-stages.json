@@ -1,0 +1,71 @@
+{
+ "topic": "meiosis-stages",
+ "hook": "Every cell in your skin has 46 chromosomes. If an egg and a sperm had 46 each, a child would have 92, a grandchild 184. Something has to cut the number in half, exactly once per generation, without losing a single gene.",
+ "prereq": [
+  {
+   "q": "What does mitosis make from one cell?",
+   "options": [
+    "Two cells with the same chromosomes",
+    "Two cells with half the chromosomes",
+    "Four cells that all differ"
+   ],
+   "correct": 0,
+   "why": "Mitosis keeps the chromosome number and the genes the same.",
+   "review": "mitosis-stages"
+  },
+  {
+   "q": "What are the two sister chromatids of a chromosome?",
+   "options": [
+    "Copies of each other, made when the DNA was copied",
+    "One from the mother and one from the father",
+    "Two chromosomes that carry different genes"
+   ],
+   "correct": 0,
+   "why": "They are two copies of one chromosome, joined at the centromere.",
+   "review": "chromosomes-cell-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "meiosis-stages-compared",
+  "caption": "Teal chromosomes came from one parent, gold from the other. Compare the second row: single file on the left, pairs on the right."
+ },
+ "chain": [
+  {
+   "cause": "The DNA is copied once",
+   "effect": "every chromosome has two sister chromatids"
+  },
+  {
+   "cause": "Homologs pair and swap pieces",
+   "effect": "they are linked as tetrads and sit side by side on the plate"
+  },
+  {
+   "cause": "Meiosis I pulls the homologs apart",
+   "effect": "each cell has one chromosome of every pair: haploid"
+  },
+  {
+   "cause": "Meiosis II pulls the sister chromatids apart",
+   "effect": "four haploid cells, each chromosome a single chromatid"
+  }
+ ],
+ "ideas": [
+  "Diploid (2<i>n</i>) means two sets. Haploid (<i>n</i>) means one set, with one chromosome of each kind.",
+  "Homologs carry the same genes. They may carry different alleles.",
+  "Meiosis I separates homologs. Meiosis II separates sister chromatids.",
+  "To name a stage, ask: how many chromosomes, paired or single, one chromatid or two?"
+ ],
+ "misconception": {
+  "wrong": "The chromosome number is halved in meiosis II, because that is when the DNA splits for the second time.",
+  "right": "The number is halved in meiosis I, when homologs go to different cells. Meiosis II only separates the two copies of each chromosome."
+ },
+ "check": [
+  "gbi-meiosis-stages-1",
+  "gbi-meiosis-stages-2",
+  "gbi-meiosis-stages-3",
+  "gbi-meiosis-stages-4",
+  "gbi-meiosis-stages-12",
+  "gbi-meiosis-stages-13",
+  "gbi-meiosis-stages-14",
+  "gbi-meiosis-stages-17"
+ ],
+ "summary": "Meiosis copies the DNA once and divides twice. In meiosis I homologous chromosomes pair, trade pieces by crossing over and then separate, which halves the number of chromosomes. In meiosis II sister chromatids separate, as in mitosis. One diploid cell gives four haploid cells that differ from one another."
+}

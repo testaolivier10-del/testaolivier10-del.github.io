@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "meiosis-stages-s1": {
+   "kind": "quantitative",
+   "title": "A frog cell, counted at four moments",
+   "text": "A leopard frog has 26 chromosomes in a body cell (2<i>n</i> = 26). One cell in a male’s testis goes through meiosis. The table follows it. Question marks are for you to fill in.",
+   "invented": true,
+   "table": {
+    "caption": "One frog cell through meiosis (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Chromosomes per cell",
+     "Chromatids per cell"
+    ],
+    "rows": [
+     [
+      "Before the DNA is copied",
+      "26",
+      "26 (one each)"
+     ],
+     [
+      "Metaphase I",
+      "26",
+      "?"
+     ],
+     [
+      "Just after meiosis I",
+      "?",
+      "?"
+     ],
+     [
+      "Just after meiosis II",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "meiosis-stages-s2": {
+   "kind": "quantitative",
+   "title": "Three plants that make unusual pollen",
+   "text": "A grass has 14 chromosomes in its body cells (2<i>n</i> = 14). Its pollen carries haploid sperm. A lab found three mutant lines. In each line one step of meiosis goes wrong, and everything else works.",
+   "invented": true,
+   "table": {
+    "caption": "Products of meiosis in four lines (invented data for practice)",
+    "cols": [
+     "Line",
+     "Cells made from one starting cell",
+     "Chromosomes in each cell"
+    ],
+    "rows": [
+     [
+      "Usual plants",
+      "4",
+      "7, each a single chromatid"
+     ],
+     [
+      "Line K",
+      "4",
+      "anywhere from 3 to 11"
+     ],
+     [
+      "Line M",
+      "2",
+      "7, each of two chromatids"
+     ],
+     [
+      "Line R",
+      "2",
+      "14, each a single chromatid"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-meiosis-stages-1",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pair of chromosomes is homologous?",
+   "options": [
+    "The two copies of one chromosome made when a cell copies its DNA",
+    "Chromosome 5 from the mother and chromosome 5 from the father",
+    "Chromosome 5 and chromosome 6 that both came from the mother",
+    "Two chromosomes that lie next to each other in the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Homologs match in the genes they carry. They can still differ in the versions of those genes.",
+    "options": [
+     "Those are sister chromatids. They are copies of one chromosome, not a pair from two parents.",
+     "Right: same length, same genes in the same order, one from each parent.",
+     "They carry different genes, so they do not match.",
+     "Neighbors in the nucleus can be any two chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-2",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromatids does the cell have in metaphase I?",
+   "stimulus": "meiosis-stages-s1",
+   "why": {
+    "correct": "The DNA was copied before meiosis began, so each of the 26 chromosomes has two sister chromatids: $26 \\times 2 = 52$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      26,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the number of chromosomes. Each one has two chromatids now."
+     },
+     {
+      "value": 104,
+      "why": "The DNA is copied once, not twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-3",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many tetrads are lined up in metaphase I?",
+   "stimulus": "meiosis-stages-s1",
+   "why": {
+    "correct": "A tetrad is one pair of homologs. Twenty-six chromosomes make 13 pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "Each tetrad uses up two chromosomes."
+     },
+     {
+      "value": 4,
+      "why": "Four is the number of chromatids in one tetrad."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-4",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromatids does each cell have just after meiosis I?",
+   "stimulus": "meiosis-stages-s1",
+   "why": {
+    "correct": "Each cell got one homolog of every pair, so 13 chromosomes. The sister chromatids are still together: $13 \\times 2 = 26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      13,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the number of chromosomes. Sister chromatids have not separated yet."
+     },
+     {
+      "value": 52,
+      "why": "That was before the homologs went to two different cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-5",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before the DNA was copied, the cell had 26 chromatids. A cell just after meiosis I also has 26. Are the two cells alike?",
+   "stimulus": "meiosis-stages-s1",
+   "options": [
+    "Yes, because equal amounts of DNA mean equal sets of genes",
+    "Yes, because meiosis I makes a copy of the first cell",
+    "No: the first is diploid, and the second is haploid",
+    "No: the first is haploid, and the second is diploid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count sets of chromosomes to tell diploid from haploid. The amount of DNA can fool you.",
+    "options": [
+     "The amounts match, but one cell has both homologs of each pair and the other has one.",
+     "The first cell was diploid. After meiosis I the cells are haploid.",
+     "Right: 26 different chromosomes in 13 pairs, against 13 chromosomes with two copies each.",
+     "It is the other way round. Pairs are present before meiosis, not after meiosis I."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-6",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What most likely goes wrong in line M?",
+   "stimulus": "meiosis-stages-s2",
+   "options": [
+    "The DNA is not copied before meiosis",
+    "Homologs do not separate from each other",
+    "The cells go through mitosis after meiosis",
+    "The second division is missing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Seven chromosomes show that meiosis I worked. Two chromatids each show that meiosis II did not happen.",
+    "options": [
+     "Then the products could not have chromosomes of two chromatids.",
+     "Then each cell would keep 14 chromosomes, not 7.",
+     "An extra division would give more cells, not fewer.",
+     "Right: homologs separated, but sister chromatids are still joined and there are 2 cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-7",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Line R makes two cells that match an ordinary body cell in chromosome number. Which description fits it?",
+   "stimulus": "meiosis-stages-s2",
+   "options": [
+    "Its one division acts like mitosis: sister chromatids separate and homologs do not",
+    "Its homologs separate and then the cell stops",
+    "Its homologs swap pieces twice as often",
+    "Its cells copy the DNA a second time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the result with what each kind of division gives.",
+    "options": [
+     "Right: 14 single chromatids in each of two cells is what mitosis gives.",
+     "That would leave 7 chromosomes of two chromatids, as in line M.",
+     "Exchange does not change how many chromosomes a cell gets.",
+     "A second copying would not give two cells with 14 single chromatids each."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-8",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In line R the egg cells form the same way as the sperm. If an egg and a sperm of line R join, how many chromosomes will the young plant have in each cell?",
+   "stimulus": "meiosis-stages-s2",
+   "why": {
+    "correct": "Each brings 14, so the total is $14 + 14 = 28$. Without the halving, the number doubles in one generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      14,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That would need 7 from each parent. Line R does not halve its chromosomes."
+     },
+     {
+      "value": 7,
+      "why": "That is the number in ordinary pollen. Here both cells bring 14."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-9",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In line K, chromosomes move to the poles at random in meiosis I. Which step before that has most likely failed?",
+   "stimulus": "meiosis-stages-s2",
+   "options": [
+    "The copying of the DNA",
+    "The breakdown of the nuclear envelope",
+    "The pairing of homologs",
+    "The splitting of the sister chromatids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pairing is what lets the spindle send one member of each pair each way.",
+    "options": [
+     "Uncopied chromosomes would change the chromatids, and the spread of 3 to 11 would not be explained.",
+     "Then no chromosome could reach the spindle, and no division would follow.",
+     "Right: paired homologs face opposite poles. Without a partner, a chromosome can go either way.",
+     "That is a step of meiosis II. The trouble here starts in meiosis I."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-10",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison of the two divisions.",
+   "why": {
+    "correct": "Homologs first, sisters second."
+   },
+   "specific": {
+    "frame": "In anaphase I, ___ separate. In anaphase II, ___ separate. One diploid cell ends as ___.",
+    "slots": {
+     "a": {
+      "label": "Anaphase I",
+      "options": [
+       "homologous chromosomes",
+       "sister chromatids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They stay joined through meiosis I and separate in the second division."
+      }
+     },
+     "b": {
+      "label": "Anaphase II",
+      "options": [
+       "sister chromatids",
+       "homologous chromosomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The homologs are already in different cells by then."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "four haploid cells",
+       "two diploid cells",
+       "four diploid cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the result of mitosis.",
+       "2": "The number of sets was halved in meiosis I."
+      }
+     }
+    },
+    "model": "In anaphase I, homologous chromosomes separate. In anaphase II, sister chromatids separate. One diploid cell ends as four haploid cells."
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-11",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish has 2<i>n</i> = 48. In one of its cells, 24 chromosomes sit in single file across the middle, and each has two chromatids. Which stage is this?",
+   "options": [
+    "Metaphase I of meiosis",
+    "Metaphase II of meiosis",
+    "Metaphase of mitosis",
+    "Anaphase II of meiosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two questions settle it: how many chromosomes are there, and are they paired?",
+    "options": [
+     "There the homologs would sit side by side as 24 tetrads.",
+     "Right: 24 is the haploid number, and the chromosomes are in single file with two chromatids each.",
+     "A body cell of this fish would line up 48 chromosomes.",
+     "In anaphase the chromatids are already moving apart."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-12",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true of both mitosis and meiosis II? Select all that apply.",
+   "options": [
+    "Sister chromatids separate",
+    "The cell that divides is diploid",
+    "Homologs lie side by side in pairs",
+    "Chromosomes line up in single file"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Meiosis II works like mitosis. The difference is what goes in: a haploid cell.",
+    "options": [
+     "Right: that happens in anaphase of both.",
+     "Not right: a cell that enters meiosis II is haploid.",
+     "Not right: that happens in meiosis I only.",
+     "Right: in both, chromosomes sit one by one on the plate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-13",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Crossing over happened normally in a cell. What did it do? Select all that apply.",
+   "options": [
+    "It doubled the DNA in the cell",
+    "It turned a diploid cell into a haploid one",
+    "It put alleles from both parents on one chromatid",
+    "It moved genes to a chromosome of a different pair"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "An exchange between matching chromatids changes which alleles travel together. It does not change numbers.",
+    "options": [
+     "Not right: copying in S phase did that, before crossing over.",
+     "Not right: the separation of homologs does that.",
+     "Right: pieces from the mother’s and the father’s chromosome are now joined.",
+     "Not right: matching pieces trade places between homologs, so each gene keeps its position."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-14",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A red fox has 2<i>n</i> = 34. Write the setup for the number of chromatids in one cell in metaphase II. Then give the number.",
+   "why": {
+    "correct": "Meiosis I leaves $\\frac{34}{2} = 17$ chromosomes in the cell, and each has 2 chromatids: $\\frac{34}{2} \\times 2 = 34$."
+   },
+   "setup": {
+    "answer": "34 / 2 * 2",
+    "mistakes": [
+     {
+      "expr": "34 * 2",
+      "why": "That is metaphase I, before the homologs separated. Halve the number of chromosomes first."
+     },
+     {
+      "expr": "34 / 2 / 2",
+      "why": "You halved twice. Homologs separate once, and sister chromatids are still joined in metaphase II."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         34,
+         2
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-15",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do two sisters from the same parents get different sets of chromosomes, although both parents’ body cells stay the same all their lives?",
+   "options": [
+    "Body cells lose some genes each time they divide",
+    "Each child receives both full sets from one of the parents",
+    "The parents’ chromosomes are copied differently for each child",
+    "Each gamete gets one homolog of each pair, and which one varies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One member of every pair goes into a gamete. The next topic counts how many mixes are possible.",
+    "options": [
+     "Mitosis passes on a full copy, so nothing is lost.",
+     "A child gets one set from each parent.",
+     "Copying gives matching sister chromatids. The difference comes from which ones go into a gamete.",
+     "Right: the two homologs carry different alleles, and a gamete gets one or the other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-16",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug stops the spindle from forming in cells that have just started meiosis. What happens to them?",
+   "options": [
+    "Tetrads form, but the homologs are not pulled apart",
+    "Homologs separate, but sister chromatids stay joined",
+    "The DNA is copied again and again until the drug is gone",
+    "Four haploid cells form, but they are very small"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The spindle moves chromosomes in both divisions.",
+    "options": [
+     "Right: pairing does not need the spindle. Movement to the poles does.",
+     "Both separations need spindle fibers, and the first one is blocked already.",
+     "A blocked spindle does not make a cell in meiosis start over.",
+     "No haploid cells can form if the homologs never separate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-meiosis-stages-17",
+   "unit": "meiosis-mendel",
+   "topic": "meiosis-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which human cell is haploid?",
+   "options": [
+    "A skin cell",
+    "A nerve cell",
+    "A sperm cell",
+    "A fertilized egg"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gametes are the haploid cells of an animal.",
+    "options": [
+     "It is made by mitosis and has 46 chromosomes.",
+     "It is a body cell with both sets.",
+     "Right: it has 23 chromosomes, one of each pair.",
+     "It has one set from each gamete, so two sets."
+    ]
+   }
+  }
+ ]
+}
