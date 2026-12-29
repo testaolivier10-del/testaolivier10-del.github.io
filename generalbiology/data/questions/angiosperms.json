@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "angiosperms-s1": {
+   "kind": "quantitative",
+   "title": "Five plants on a table",
+   "text": "A class lays out five flowering plants and writes down four features of each. One box is left empty on purpose.",
+   "invented": true,
+   "table": {
+    "caption": "Class notes (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Cotyledons",
+     "Leaf veins",
+     "Petals",
+     "Roots"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "Parallel",
+      "6",
+      "Many, all thin"
+     ],
+     [
+      "2",
+      "2",
+      "A net",
+      "5",
+      "One thick main root"
+     ],
+     [
+      "3",
+      "1",
+      "Parallel",
+      "3",
+      "Many, all thin"
+     ],
+     [
+      "4",
+      "2",
+      "A net",
+      "4",
+      "One thick main root"
+     ],
+     [
+      "5",
+      "?",
+      "A net",
+      "10",
+      "One thick main root"
+     ]
+    ]
+   }
+  },
+  "angiosperms-s2": {
+   "kind": "quantitative",
+   "title": "How many kinds?",
+   "text": "The Digital Atlas of Ancient Life, a teaching site of the Paleontological Research Institution, gives these rounded counts of living flowering plants.",
+   "source": "Digital Atlas of Ancient Life, Angiosperm phylogeny (read December 2026)",
+   "table": {
+    "caption": "Living species",
+    "cols": [
+     "Group",
+     "Species, at least"
+    ],
+    "rows": [
+     [
+      "All flowering plants",
+      "295,000"
+     ],
+     [
+      "Eudicots",
+      "210,000"
+     ],
+     [
+      "Monocots",
+      "70,000"
+     ],
+     [
+      "Magnoliids",
+      "10,000"
+     ]
+    ]
+   }
+  },
+  "angiosperms-s3": {
+   "kind": "quantitative",
+   "title": "What a fruit is for",
+   "text": "A bush has red berries. In a net-free plot, birds eat the berries. In a second plot a fine net keeps birds out. Researchers map where the seedlings come up a year later.",
+   "invented": true,
+   "table": {
+    "caption": "Seedlings from 100 seeds that sprouted in each plot (invented data for practice)",
+    "cols": [
+     "Plot",
+     "Seedlings under the parent",
+     "Seedlings over 10 m away",
+     "Seedlings that lived to age 2"
+    ],
+    "rows": [
+     [
+      "Birds can feed",
+      "40",
+      "60",
+      "33 of 100"
+     ],
+     [
+      "Net over the bush",
+      "97",
+      "3",
+      "12 of 100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-angiosperms-1",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do angiosperms have that gymnosperms do not?",
+   "options": [
+    "Seeds with a coat around the embryo",
+    "Flowers, and fruits around the seeds",
+    "Pollen that carries sperm to the ovule",
+    "Xylem and phloem in roots and stems"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seeds and pollen are older than flowers. The flower and the fruit are what is new.",
+    "options": [
+     "Pine seeds have a coat too.",
+     "Right: “angiosperm” means a seed in a vessel, and the vessel is the fruit.",
+     "Pines have pollen as well.",
+     "All vascular plants have both."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-2",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of a flower becomes the fruit?",
+   "options": [
+    "The petals",
+    "The ovule",
+    "The pollen",
+    "The ovary"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ovule to seed, ovary to fruit. The names go in pairs.",
+    "options": [
+     "They mostly wither and fall after fertilization.",
+     "Each ovule becomes a seed.",
+     "It brings the sperm and then its work is done.",
+     "Right: its wall grows into the wall of the fruit."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-3",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plants are monocots?",
+   "stimulus": "angiosperms-s1",
+   "options": [
+    "1 and 3",
+    "2 and 4",
+    "2 and 5",
+    "1 and 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Use several features together. A single one can mislead.",
+    "options": [
+     "Right: one cotyledon, parallel veins, petals in threes and many thin roots all fit.",
+     "Two cotyledons, veins in a net and one main root point to eudicots.",
+     "Both have veins in a net and petals in fives.",
+     "Plant 1 fits, but plant 4 has two cotyledons and a net of veins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-4",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cotyledons would you expect in a seed of plant 5?",
+   "stimulus": "angiosperms-s1",
+   "options": [
+    "One, as it has a net of veins",
+    "Ten, one for each petal",
+    "Two, as in most eudicots",
+    "Four, as it has one main root"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a prediction from three traits. Cutting open a seed would test it.",
+    "options": [
+     "A net of veins goes with two cotyledons in most plants.",
+     "Petals and cotyledons are different parts with different numbers.",
+     "Right: ten petals is a multiple of five, and the veins and root fit as well.",
+     "The root does not add seed leaves. Seeds with four are rare exceptions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-5",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An avocado seed splits into two cotyledons, and its leaves have a net of veins. Yet DNA shows that it is a magnoliid and not a eudicot. What does this tell you?",
+   "stimulus": "angiosperms-s1",
+   "options": [
+    "The class of an avocado changes with the place where it grows",
+    "Two cotyledons is an older trait that several branches kept",
+    "DNA is less reliable than counting seed leaves",
+    "Avocados are monocots that gained a cotyledon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A trait shared by several branches because their common ancestor had it does not mark any one of them.",
+    "options": [
+     "A plant’s ancestry does not depend on the place.",
+     "Right: that is why the old group “dicots” is not a single branch.",
+     "DNA draws on thousands of characters. A count of cotyledons is one.",
+     "They are on a branch of their own, beside monocots and eudicots."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-6",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of flowering plant species are monocots?",
+   "stimulus": "angiosperms-s2",
+   "why": {
+    "correct": "$\\frac{70000}{295000} \\approx 24\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        70000,
+        295000
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          70000,
+          210000
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide by all flowering plants, not by the eudicots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-7",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many species belong to none of the three named groups?",
+   "stimulus": "angiosperms-s2",
+   "why": {
+    "correct": "$295000 - 210000 - 70000 - 10000 = 5000$. They include the water lilies and <i>Amborella</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      295000,
+      {
+       "fn": "add",
+       "args": [
+        210000,
+        {
+         "fn": "add",
+         "args": [
+          70000,
+          10000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": 15000,
+      "why": "Take away the magnoliids as well."
+     },
+     {
+      "value": 85000,
+      "why": "That is everything but the eudicots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-8",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1,100 species of gymnosperms are alive. How many flowering plant species are there for each one?",
+   "stimulus": "angiosperms-s2",
+   "why": {
+    "correct": "$\\frac{295000}{1100} \\approx 268$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      295000,
+      1100
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "unit": "",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1100,
+        295000
+       ]
+      },
+      "why": "Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-9",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you conclude from the large number of flowering plant species?",
+   "stimulus": "angiosperms-s2",
+   "options": [
+    "Flowering plants are the oldest group of land plants",
+    "Each flowering plant leaves more seeds than a pine does",
+    "Gymnosperms have been driven out wherever flowering plants grow now",
+    "Many more living lines came from their common ancestor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flowers, fruits, fast growth and close ties with animals are all proposed causes.",
+    "options": [
+     "They are the youngest of the main groups. Number does not show age.",
+     "Counts of species say nothing about seeds for each plant.",
+     "They share many forests, and conifers rule the cold north.",
+     "Right: the data show the result. Why it happened needs other evidence."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-10",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With birds, how many times as many seedlings came up over 10 m away as under the net?",
+   "stimulus": "angiosperms-s3",
+   "why": {
+    "correct": "$\\frac{60}{3} = 20$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 57,
+      "why": "That is the difference. \"Times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-11",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the plant gain when a bird eats its berry?",
+   "stimulus": "angiosperms-s3",
+   "options": [
+    "The bird brings sperm to the ovules inside the berry",
+    "The bird’s stomach gives the embryo two sets of chromosomes",
+    "Its seeds are dropped far from the parent’s shade",
+    "Its berries grow back larger after they are bitten"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The flesh is a payment. The seeds pass through the bird unharmed.",
+    "options": [
+     "The seeds in a ripe berry are already fertilized.",
+     "The embryo is diploid from the zygote on.",
+     "Right: more came up far away, and more of them lived.",
+     "The data show nothing of the kind."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-12",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The researchers say: “Distance from the parent raised survival.” Why is that not yet proven?",
+   "stimulus": "angiosperms-s3",
+   "options": [
+    "Passing through a bird may have changed the seeds",
+    "The two plots had different numbers of sprouted seeds",
+    "Survival was the same in the two plots",
+    "Seedlings were counted after a year and not before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To separate the two causes, plant uneaten seeds by hand at both distances.",
+    "options": [
+     "Right: with birds, seeds were both moved and eaten. The two effects are mixed.",
+     "Both rows start from 100.",
+     "It was 33 against 12 of 100.",
+     "Both plots were counted in the same way at the same times."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-13",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are fruits, in the way a biologist uses the word? Select all that apply.",
+   "options": [
+    "A pea pod",
+    "A pine cone",
+    "A tomato",
+    "A carrot"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Sweet or not makes no difference. Ask whether it grew from an ovary.",
+    "options": [
+     "Right: it is a ripe ovary, and the peas are seeds.",
+     "Not a fruit. Pines have no ovaries. The seeds lie bare on the scales.",
+     "Right: it grew from an ovary and holds the seeds.",
+     "Not a fruit. It is a root."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-14",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about monocots and eudicots is right? Select all that apply.",
+   "options": [
+    "Monocots came first and eudicots came from them",
+    "Both are branches of the flowering plants",
+    "Together they include the pines and cycads"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Living groups are cousins. Read them from shared ancestors, not as steps.",
+    "options": [
+     "Not so. Both came from earlier flowering plants, and neither is the ancestor of the other.",
+     "Right: they are the two largest branches.",
+     "Not so. Pines and cycads are gymnosperms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-15",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cherry tree grows from a cherry stone. Which part of the ripe cherry was once the wall of the ovary?",
+   "options": [
+    "The embryo inside the stone",
+    "The food store inside the stone",
+    "The stalk that held the cherry",
+    "The skin and the sweet flesh"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Work from the outside in: fruit wall from the ovary, seed from the ovule, embryo from the zygote.",
+    "options": [
+     "The embryo grew from the zygote in the ovule.",
+     "That is part of the seed, and the seed was an ovule.",
+     "The stalk held the whole flower. It is a small stem.",
+     "Right: and the hard shell of the stone too. The seed lies inside that shell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-angiosperms-16",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "“Mono” means one. “Di” means two. The cotyledons give the names."
+   },
+   "specific": {
+    "frame": "A corn grain has ___ cotyledon, and corn leaves have ___ veins. A sunflower seed has ___ cotyledons.",
+    "slots": {
+     "a": {
+      "label": "Corn grain",
+      "options": [
+       "one",
+       "two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Corn is a grass, and grasses are monocots."
+      }
+     },
+     "b": {
+      "label": "Corn leaf",
+      "options": [
+       "parallel",
+       "netlike"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A net of veins is typical of eudicots."
+      }
+     },
+     "c": {
+      "label": "Sunflower seed",
+      "options": [
+       "two",
+       "one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sunflower is a eudicot. Its two seed leaves are the first to open."
+      }
+     }
+    },
+    "model": "A corn grain has one cotyledon, and corn leaves have parallel veins. A sunflower seed has two cotyledons."
+   }
+  },
+  {
+   "id": "gbi-angiosperms-17",
+   "unit": "plant-diversity",
+   "topic": "angiosperms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best reason that closing the ovules inside a carpel could help a plant?",
+   "options": [
+    "It keeps pollen from ever reaching the ovules inside it",
+    "It shields the ovules, and its wall can become a fruit",
+    "It lets the sperm swim to the egg in rain water",
+    "It turns the ovules into spores that the wind can carry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One new part, two gains at different times of the plant’s year.",
+    "options": [
+     "Then there would be no seeds. A pollen tube grows through the carpel.",
+     "Right: protection first, and later a way to spread the seeds.",
+     "In flowering plants the pollen tube brings the sperm.",
+     "Ovules become seeds."
+    ]
+   }
+  }
+ ]
+}
