@@ -1,0 +1,703 @@
+{
+ "stimuli": {
+  "dendritic-cells-cross-presentation-s1": {
+   "kind": "quantitative",
+   "title": "Growing up in a day",
+   "text": "Dendritic cells from mouse bone marrow are given lipopolysaccharide (LPS). The lab follows how much labeled fluid they drink and what they carry on the surface. Each column is scaled to its highest value.",
+   "invented": true,
+   "table": {
+    "caption": "Dendritic cells after a danger signal (invented data for practice)",
+    "cols": [
+     "Hours after LPS",
+     "Fluid taken in (%)",
+     "MHC class II on surface (%)",
+     "CCR7 on surface (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "25",
+      "3"
+     ],
+     [
+      "6",
+      "52",
+      "60",
+      "41"
+     ],
+     [
+      "24",
+      "9",
+      "100",
+      "100"
+     ]
+    ]
+   }
+  },
+  "dendritic-cells-cross-presentation-s2": {
+   "kind": "quantitative",
+   "title": "From skin to lymph node",
+   "text": "A green dye and an irritant are painted on the skin of mice. Green dendritic cells are then counted in the nearest lymph node.",
+   "invented": true,
+   "table": {
+    "caption": "Dendritic cells that arrived from the skin (invented data for practice)",
+    "cols": [
+     "Hours",
+     "Green cells, complete mice",
+     "Green cells, mice without CCR7"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "8",
+      "700",
+      "30"
+     ],
+     [
+      "24",
+      "12,500",
+      "500"
+     ],
+     [
+      "48",
+      "8,000",
+      "450"
+     ]
+    ]
+   }
+  },
+  "dendritic-cells-cross-presentation-s3": {
+   "kind": "quantitative",
+   "title": "When the virus avoids dendritic cells",
+   "text": "Mice that lack one kind of dendritic cell, cDC1, are compared with complete mice. The size of the T cell response is given as a percentage of that in complete mice.",
+   "invented": true,
+   "table": {
+    "caption": "T cell responses with and without cDC1 (invented data for practice)",
+    "cols": [
+     "Given to the mice",
+     "T cells counted",
+     "Complete mice (%)",
+     "Mice without cDC1 (%)"
+    ],
+    "rows": [
+     [
+      "A virus that infects dendritic cells",
+      "CD8",
+      "100",
+      "74"
+     ],
+     [
+      "A virus that infects muscle cells alone",
+      "CD8",
+      "100",
+      "8"
+     ],
+     [
+      "Killed tumor cells",
+      "CD8",
+      "100",
+      "5"
+     ],
+     [
+      "Killed tumor cells",
+      "CD4",
+      "100",
+      "90"
+     ]
+    ]
+   }
+  },
+  "dendritic-cells-cross-presentation-s4": {
+   "kind": "quantitative",
+   "title": "Which way to class I?",
+   "text": "cDC1 swallow beads coated with a protein. The lab blocks one step at a time and measures the response of CD8 T cells to the beads.",
+   "invented": true,
+   "table": {
+    "caption": "Cross-presentation of beads by cDC1 (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "CD8 T cell response (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "100"
+     ],
+     [
+      "proteasome blocked",
+      "11"
+     ],
+     [
+      "TAP missing",
+      "14"
+     ],
+     [
+      "cathepsins blocked",
+      "92"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-dendritic-cells-cross-presentation-1",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is cross-presentation?",
+   "options": [
+    "Showing one peptide on class I and class II of two cells",
+    "Handing a loaded MHC molecule from one cell to another",
+    "Showing peptides from the cell's own proteins on class I",
+    "Showing peptides from outside material on MHC class I"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The peptide crosses over from the \"outside\" route to class I.",
+    "options": [
+     "The word is about the source of the peptide and the class, within one cell.",
+     "That can happen too, but it has other names, such as cross-dressing.",
+     "That is the ordinary class I route.",
+     "Right: the material was swallowed, yet it ends up in front of CD8 T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-2",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence sums up the change?",
+   "stimulus": "dendritic-cells-cross-presentation-s1",
+   "options": [
+    "The cells slowly shut down and die",
+    "The cells sample less and show more",
+    "The cells sample more and show more",
+    "The cells sample more and stop moving"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First gather, then travel and tell.",
+    "options": [
+     "Two of the three measures rise strongly.",
+     "Right: uptake falls while class II and CCR7 rise.",
+     "Uptake falls from 100% to 9%.",
+     "Uptake falls, and CCR7, which guides movement, rises."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-3",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does class II on the surface rise in 24 hours?",
+   "stimulus": "dendritic-cells-cross-presentation-s1",
+   "why": {
+    "correct": "$\\frac{100}{25} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      100,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the difference in percentage points. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-4",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The dendritic cells lack the receptor for LPS, TLR4, and are given LPS. After 24 hours the lab adds labeled fluid. What do you expect?",
+   "stimulus": "dendritic-cells-cross-presentation-s1",
+   "options": [
+    "They still drink fluid and carry little CCR7",
+    "They drink little fluid and carry little CCR7",
+    "They still drink fluid and carry much CCR7",
+    "They drink little fluid and carry much CCR7"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The microbe must be <i>sensed</i> as well as swallowed.",
+    "options": [
+     "Right: without the receptor there is no danger signal, so the cells stay immature.",
+     "Uptake falls because of the signal. Without a signal it goes on.",
+     "CCR7 rises in answer to the signal, and here the signal is missing.",
+     "That is what cells with TLR4 do."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-5",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 24 hours, what percentage of the normal number arrives in mice without CCR7?",
+   "stimulus": "dendritic-cells-cross-presentation-s2",
+   "why": {
+    "correct": "$\\frac{500}{12500} = 4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      500,
+      12500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        450,
+        8000
+       ]
+      },
+      "why": "That is the 48 hour row."
+     },
+     {
+      "value": 96,
+      "why": "That is how much is missing. The question asks what arrives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-6",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it matter that dendritic cells travel to the lymph node?",
+   "stimulus": "dendritic-cells-cross-presentation-s2",
+   "options": [
+    "The T cells of the skin are too old to respond",
+    "The microbe grows best inside the lymph node",
+    "The lymph node is where dendritic cells get class II",
+    "The rare T cell that fits is easiest to find there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Perhaps one naive T cell in 100,000 or fewer fits a given peptide. A meeting place is needed.",
+    "options": [
+     "What is missing in the skin are naive T cells of the right specificity.",
+     "The cells bring samples of the microbe to be read, not to help it grow.",
+     "They carry class II already, and raise it as they mature.",
+     "Right: naive T cells pass through lymph nodes, not through the skin."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-7",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A vaccine is injected into the arm of the mice without CCR7. What is the most likely effect on the first T cell response?",
+   "stimulus": "dendritic-cells-cross-presentation-s2",
+   "options": [
+    "It starts early and is strong",
+    "It takes place in the arm muscle",
+    "It starts late and is weak",
+    "It is the same as in other mice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Delivery to the lymph node is a goal of vaccine design.",
+    "options": [
+     "Fewer messengers do not make a faster response.",
+     "Naive T cells do not collect in muscle.",
+     "Right: few dendritic cells bring the antigen to the T cells. Some antigen still drifts there in lymph.",
+     "The arrival of dendritic cells falls to a few percent, so a change is expected."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-8",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the loss of cDC1 matter so much more for the second virus than for the first?",
+   "stimulus": "dendritic-cells-cross-presentation-s3",
+   "options": [
+    "The second virus is shown on class II, and the first on class I",
+    "Dendritic cells fail to take up proteins of the second virus",
+    "Dendritic cells show the second virus by cross-presentation",
+    "The second virus kills the cDC1 that are left in the mice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An infected dendritic cell can use the ordinary class I route. An uninfected one cannot.",
+    "options": [
+     "Both rows count CD8 T cells, which read class I.",
+     "In complete mice the response is full, so the proteins are taken up and shown.",
+     "Right: they are not infected by it, so they must take up its proteins from muscle cells.",
+     "These mice have no cDC1, and complete mice respond well to this virus."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-9",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two rows for killed tumor cells show together?",
+   "stimulus": "dendritic-cells-cross-presentation-s3",
+   "options": [
+    "Tumor cells have to be alive to start a CD8 response",
+    "cDC1 are needed for CD4 responses more than for CD8",
+    "Killed tumor cells hold no peptides for class II",
+    "cDC1 are needed for CD8 responses more than for CD4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other dendritic cells, cDC2 above all, do well with class II.",
+    "options": [
+     "Both responses are full in complete mice, and the tumor cells were dead.",
+     "The CD4 response hardly changed.",
+     "The CD4 response shows that they do.",
+     "Right: the CD8 response falls to 5% and the CD4 response stays at 90%."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-10",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Muscle cells infected with the second virus show viral peptides on class I. Why do they not start the CD8 response themselves?",
+   "stimulus": "dendritic-cells-cross-presentation-s3",
+   "options": [
+    "They do not meet naive T cells or give extra signals",
+    "They show the peptides to CD4 T cells instead of CD8",
+    "They are invisible to cytotoxic T cells that are activated",
+    "They lack the proteasome and TAP that class I requires"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being a target and starting a response are two different roles.",
+    "options": [
+     "Right: a first activation needs a mature dendritic cell in a lymph node.",
+     "Muscle cells normally lack class II.",
+     "Once activated, cytotoxic T cells do recognize and kill them.",
+     "Nearly all cells with a nucleus have both."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-11",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which path fits these results?",
+   "stimulus": "dendritic-cells-cross-presentation-s4",
+   "options": [
+    "Endosome, cathepsins, class I in the endosome",
+    "Endosome, cathepsins, class II, then class I",
+    "Endosome, cytosol, proteasome, TAP, class I",
+    "Cytosol, proteasome, TAP, endosome, class II"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is called the cytosolic route. A second, vacuolar route stays in the endosome and uses cathepsins.",
+    "options": [
+     "Then blocking cathepsins would matter, and TAP and the proteasome would not.",
+     "Peptides do not move from class II to class I, and cathepsins hardly matter here.",
+     "Right: the swallowed protein must reach the cytosol, since the proteasome and TAP are both needed.",
+     "The T cells counted are CD8 T cells, which read class I."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-12",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does the lack of TAP lower the response?",
+   "stimulus": "dendritic-cells-cross-presentation-s4",
+   "why": {
+    "correct": "$100 - 14 = 86$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is what remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-13",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another experiment, blocking cathepsins lowers the response to 15%, and lack of TAP leaves it at 90%. What would you conclude there?",
+   "stimulus": "dendritic-cells-cross-presentation-s4",
+   "options": [
+    "The peptides were cut in the cytosol as before",
+    "The peptides were cut and loaded in the endosome",
+    "The cells were infected and made the protein",
+    "The T cells had switched from class I to class II"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both routes exist. Which one matters more depends on the cell and the antigen, and researchers still debate it.",
+    "options": [
+     "Then TAP would be needed.",
+     "Right: this is the pattern of the vacuolar route.",
+     "That would need the proteasome and TAP as well.",
+     "A CD8 T cell keeps reading class I."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-14",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mouse lymph node holds 4.0 million cells. Dendritic cells make up 1.5% of them, and 20% of the dendritic cells are cDC1. How many cDC1 are there?",
+   "why": {
+    "correct": "$4.0 \\times 10^6 \\times 0.015 = 60{,}000$ dendritic cells, and 20% of these is 12,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      4000000.0,
+      [
+       1.5,
+       20
+      ]
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4000000.0,
+        0.215
+       ]
+      },
+      "why": "You added the percentages. The second one is a share of the dendritic cells, so multiply."
+     },
+     {
+      "value": 60000,
+      "why": "That is all dendritic cells. Take 20% of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-15",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the cell to the job. Which statements are right? Select all that apply.",
+   "options": [
+    "Plasmacytoid dendritic cells release much type I interferon",
+    "cDC1 are the best at cross-presentation",
+    "Follicular dendritic cells present peptides on class II",
+    "Macrophages are the main starters of new T cell responses"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Names can mislead. Ask where a cell comes from and what it does.",
+    "options": [
+     "They sense viral DNA or RNA with TLR7 and TLR9.",
+     "Mice without them make weak CD8 responses to dead cells.",
+     "In spite of the name they do not come from the bone marrow, and they hold whole antigens for B cells.",
+     "Most of them stay in the tissue. Dendritic cells carry antigen to naive T cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-16",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks CCR7 on all cells. Which of these goes on as before? Select all that apply.",
+   "options": [
+    "Dendritic cells in the skin swallow microbes",
+    "First T cell responses to a skin infection start on time",
+    "Naive T cells gather in the T cell area of lymph nodes",
+    "Dendritic cells from the skin reach the lymph node in full numbers"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "One receptor brings both partners to the same place.",
+    "options": [
+     "Sampling does not need CCR7.",
+     "The two partners meet less often, so the response is late.",
+     "They use CCR7 as well.",
+     "They need CCR7 for the trip."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-17",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want to show that a CD8 response to a protein can start by cross-presentation. Which cells would you inject into a mouse?",
+   "options": [
+    "Dead cells that contain the protein but lack class I",
+    "Dead cells that carry class I but lack the protein",
+    "Living cells that contain the protein and carry class I",
+    "Dendritic cells coated with a peptide of the protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Close the ordinary route, and see what is left.",
+    "options": [
+     "Right: they cannot show it themselves, so the mouse's own dendritic cells must do it on class I.",
+     "Without the protein there is nothing to respond to.",
+     "They could show the protein themselves, so a response would prove little.",
+     "This skips both uptake and processing."
+    ]
+   }
+  },
+  {
+   "id": "imm-dendritic-cells-cross-presentation-18",
+   "unit": "mhc-antigen-presentation",
+   "topic": "dendritic-cells-cross-presentation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell the story of one dendritic cell.",
+   "why": {
+    "correct": "Sample, sense, travel."
+   },
+   "specific": {
+    "frame": "In the tissue it samples by phagocytosis and ___. When its ___ detect a microbe, it matures. It raises ___ and follows chemokines to the lymph node.",
+    "slots": {
+     "a": {
+      "label": "Sampling",
+      "options": [
+       "macropinocytosis",
+       "V(D)J recombination"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That builds receptors in lymphocytes."
+      }
+     },
+     "b": {
+      "label": "Sensors",
+      "options": [
+       "pattern recognition receptors",
+       "T cell receptors"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dendritic cells have none. They sense microbes with innate receptors."
+      }
+     },
+     "c": {
+      "label": "Travel receptor",
+      "options": [
+       "CCR7",
+       "CD8",
+       "TAP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD8 on T cells binds class I. It does not guide movement.",
+       "2": "TAP pumps peptides into the ER."
+      }
+     }
+    },
+    "model": "It samples by macropinocytosis, senses with pattern recognition receptors, and raises CCR7 to travel."
+   }
+  }
+ ]
+}
