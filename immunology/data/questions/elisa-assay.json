@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "elisa-assay-s1": {
+   "kind": "quantitative",
+   "title": "Reading a cytokine",
+   "text": "A sandwich ELISA for IL-6 is run with known amounts and two samples from an inflamed knee. The absorbance rises in a straight line up to 400 pg/mL: absorbance = 0.0040 × concentration + 0.05.",
+   "invented": true,
+   "table": {
+    "caption": "ELISA for IL-6 (invented data for practice)",
+    "cols": [
+     "Well",
+     "Absorbance"
+    ],
+    "rows": [
+     [
+      "0 pg/mL",
+      "0.05"
+     ],
+     [
+      "100 pg/mL",
+      "0.45"
+     ],
+     [
+      "200 pg/mL",
+      "0.85"
+     ],
+     [
+      "400 pg/mL",
+      "1.65"
+     ],
+     [
+      "Sample 1, diluted 1:20",
+      "0.61"
+     ],
+     [
+      "Sample 2, not diluted",
+      "2.90"
+     ]
+    ]
+   }
+  },
+  "elisa-assay-s2": {
+   "kind": "quantitative",
+   "title": "Everything turns blue",
+   "text": "A student tests patients' serum for antibodies against a virus. Wells are coated with viral protein. Then come serum, a goat antibody against human IgG that carries an enzyme, and a substrate. Most of the control wells come out strongly colored.",
+   "invented": true,
+   "table": {
+    "caption": "A plate with a problem (invented data for practice)",
+    "cols": [
+     "Well",
+     "Absorbance"
+    ],
+    "rows": [
+     [
+      "serum of a person who had the infection",
+      "1.92"
+     ],
+     [
+      "serum of a person who never met the virus",
+      "1.84"
+     ],
+     [
+      "buffer in place of serum",
+      "1.80"
+     ],
+     [
+      "serum, but buffer in place of the goat antibody",
+      "0.06"
+     ]
+    ]
+   }
+  },
+  "elisa-assay-s3": {
+   "kind": "quantitative",
+   "title": "A small molecule",
+   "text": "Cortisol, a stress hormone, is too small to be held by two antibodies at once. In this test a fixed small amount of antibody against cortisol is in each well. The sample and a fixed amount of cortisol linked to an enzyme are added together.",
+   "invented": true,
+   "table": {
+    "caption": "ELISA for cortisol (invented data for practice)",
+    "cols": [
+     "Cortisol in the sample (ng/mL)",
+     "Absorbance"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.00"
+     ],
+     [
+      "5",
+      "1.50"
+     ],
+     [
+      "20",
+      "0.90"
+     ],
+     [
+      "80",
+      "0.36"
+     ],
+     [
+      "Saliva of a volunteer",
+      "0.90"
+     ]
+    ]
+   }
+  },
+  "elisa-assay-s4": {
+   "kind": "quantitative",
+   "title": "A test on ten thousand people",
+   "text": "A lab screens 10,000 people for an infection that 1% of them have. The table compares the ELISA with the truth, found later by slower methods.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the screening (invented data for practice)",
+    "cols": [
+     "",
+     "Infected",
+     "Not infected"
+    ],
+    "rows": [
+     [
+      "ELISA positive",
+      "98",
+      "198"
+     ],
+     [
+      "ELISA negative",
+      "2",
+      "9,702"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-elisa-assay-1",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "order",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the steps of a sandwich ELISA in order.",
+   "options": [
+    "Coat the well with the capture antibody",
+    "Block the bare plastic with a harmless protein",
+    "Add the sample and wash",
+    "Add the antibody that carries the enzyme and wash",
+    "Add the substrate and read the color"
+   ],
+   "why": {
+    "correct": "Bread, filling, bread, and then the color. Wash after each layer."
+   }
+  },
+  {
+   "id": "imm-elisa-assay-2",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the IL-6 concentration in the diluted well of sample 1, in pg/mL?",
+   "stimulus": "elisa-assay-s1",
+   "why": {
+    "correct": "$\\frac{0.61 - 0.05}{0.0040} = 140$ pg/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linear",
+     "args": [
+      0.61,
+      0.004,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.61,
+        0.004
+       ]
+      },
+      "why": "Take away the 0.05 of the empty standard first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-3",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the concentration in the knee fluid of sample 1, in pg/mL?",
+   "stimulus": "elisa-assay-s1",
+   "why": {
+    "correct": "The well held a 1:20 dilution, so $140 \\times 20 = 2{,}800$ pg/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "linear",
+       "args": [
+        0.61,
+        0.004,
+        0.05
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        20
+       ]
+      },
+      "why": "You divided by the dilution. The fluid was stronger than what is in the well."
+     },
+     {
+      "value": 140,
+      "why": "That is the well. Undo the dilution."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-4",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should be done with sample 2?",
+   "stimulus": "elisa-assay-s1",
+   "options": [
+    "Report it as 400 pg/mL, the highest standard",
+    "Dilute it and measure it again",
+    "Use the line: (2.90 − 0.05)/0.0040",
+    "Report that it holds no IL-6"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read samples inside the range of the standards.",
+    "options": [
+     "It is above 400 pg/mL, by an unknown amount.",
+     "Right: 2.90 lies above the standards, where the line no longer holds.",
+     "The line was tested up to 400 pg/mL. Beyond that the color levels off and the result comes out too low.",
+     "The color is the strongest on the plate."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-5",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The well with 0 pg/mL reads 0.05. What does this value stand for?",
+   "stimulus": "elisa-assay-s1",
+   "options": [
+    "IL-6 that was left over from the last run",
+    "The smallest amount of IL-6 that the test can see",
+    "A mistake that makes the plate useless",
+    "Color that appears without any IL-6"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each standard and sample carries this background.",
+    "options": [
+     "Plates are used once. A background is normal in clean plates.",
+     "This well holds none. The smallest visible amount lies a little above it.",
+     "A low background is expected, and it is subtracted.",
+     "Right: a little label sticks to the plastic, and the plate itself absorbs some light."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-6",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is the problem?",
+   "stimulus": "elisa-assay-s2",
+   "options": [
+    "The second person was infected without knowing it",
+    "The substrate turns blue without any enzyme",
+    "The goat antibody sticks to the well itself",
+    "The viral protein is not on the plate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The control without serum separates \"the serum has antibody\" from \"the label sticks to anything\".",
+    "options": [
+     "The well with buffer in place of serum is just as dark.",
+     "The last well has substrate and no enzyme, and it is pale.",
+     "Right: color appears with no serum at all, as long as the goat antibody is there.",
+     "Without it, a clean plate would stay pale. Here there is too much color, not too little."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-7",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step was most likely left out?",
+   "stimulus": "elisa-assay-s2",
+   "options": [
+    "Blocking the plastic with a harmless protein",
+    "Coating the well with viral protein",
+    "Adding serum to the first two wells",
+    "Adding substrate to the last well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Poor washing gives the same picture. Repeat with care for both.",
+    "options": [
+     "Right: bare plastic holds the next protein that comes along.",
+     "That would lower the color of the first well. It would not darken the third.",
+     "The first two wells do not differ from the third, but the third had none by design.",
+     "It would be pale without substrate, but that does not explain the dark ones."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-8",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the mistake is corrected, the four wells read 1.75, 0.09, 0.07 and 0.06. Which comparison now shows antibodies against the virus?",
+   "stimulus": "elisa-assay-s2",
+   "options": [
+    "The first well with the fourth",
+    "The second well with the third",
+    "The first well with the second",
+    "The third well with the fourth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A positive result means something once the negative controls are pale.",
+    "options": [
+     "These differ in the goat antibody, so this tests the label.",
+     "Both are negative controls. They show that ordinary serum adds no color.",
+     "Right: both had serum, coat and label, and they differ in whether the person met the virus.",
+     "Neither tells you about antibodies in serum."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-9",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the color fall when the sample holds more cortisol?",
+   "stimulus": "elisa-assay-s3",
+   "options": [
+    "Free cortisol takes the places of the labeled kind",
+    "Cortisol dissolves the antibody off the plastic",
+    "Cortisol destroys the enzyme in the well",
+    "More cortisol makes the substrate run out sooner"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a competitive test, pale means plenty.",
+    "options": [
+     "Right: few antibodies, two competitors. The more free cortisol, the less enzyme stays in the well.",
+     "The antibodies stay. What changes is what they hold.",
+     "The enzyme is not harmed. It is washed away because it found no place.",
+     "Less enzyme is in the well, so less substrate is used."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-10",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the full color is left at 80 ng/mL?",
+   "stimulus": "elisa-assay-s3",
+   "why": {
+    "correct": "$\\frac{0.36}{2.00} = 0.18$, or 18%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.36,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2,
+          0.36
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is how much was lost. The question asks what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-11",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much cortisol is in the saliva sample?",
+   "stimulus": "elisa-assay-s3",
+   "options": [
+    "20 ng/mL",
+    "0.90 ng/mL",
+    "5 ng/mL",
+    "80 ng/mL"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the signal among the standards, and then read the concentration.",
+    "options": [
+     "Right: its absorbance of 0.90 matches that standard.",
+     "That is the absorbance, not a concentration.",
+     "That standard reads 1.50.",
+     "That standard reads 0.36."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-12",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a sandwich ELISA not work for cortisol?",
+   "stimulus": "elisa-assay-s3",
+   "options": [
+    "Two antibodies do not fit on it at once",
+    "It has too many epitopes for two antibodies",
+    "It passes through the plastic of the well",
+    "No antibody is able to bind to it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sandwich needs an antigen with room for two slices of bread.",
+    "options": [
+     "Right: it is a hapten, about as large as one binding site.",
+     "It is too small for more than one.",
+     "It stays in the liquid.",
+     "The competitive test uses one that does."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-13",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the sensitivity of the ELISA, as a percentage?",
+   "stimulus": "elisa-assay-s4",
+   "why": {
+    "correct": "Of 100 infected people, 98 test positive: 98%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      98,
+      {
+       "fn": "add",
+       "args": [
+        98,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        98,
+        {
+         "fn": "add",
+         "args": [
+          98,
+          198
+         ]
+        }
+       ]
+      },
+      "why": "You divided by all positive tests. Sensitivity is about the infected people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-14",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person tests positive. What is the chance, as a percentage, that this person is infected?",
+   "stimulus": "elisa-assay-s4",
+   "why": {
+    "correct": "There are 98 + 198 = 296 positive tests, and 98 are right: $\\frac{98}{296} = 33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      98,
+      {
+       "fn": "add",
+       "args": [
+        98,
+        198
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 98,
+      "why": "That is the sensitivity. Here the question starts from the positive tests."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-15",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same test, 98% sensitive and 98% specific, is used in a clinic where 20% of the people are infected. Now what percentage of the positive tests is right?",
+   "stimulus": "elisa-assay-s4",
+   "why": {
+    "correct": "Of 1,000 people, 200 are infected and 196 test positive. Of the 800 others, 16 test positive. $\\frac{196}{212} = 92\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        0.98
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          0.98
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          0.02
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 98,
+      "why": "The share of right positives depends on how common the infection is, not on the test alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-16",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is a good plan for the 296 people with a positive screening test?",
+   "stimulus": "elisa-assay-s4",
+   "options": [
+    "Give the same test to the 9,704 negative people",
+    "Test them again with a different method",
+    "Tell them that they are infected",
+    "Tell them that the test is worthless"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Screen with a sensitive test, and confirm with a specific one.",
+    "options": [
+     "Two infected people are among them. The larger problem is among the positives.",
+     "Right: a second test that makes other mistakes sorts out most of the 198 false positives.",
+     "Two out of three are not.",
+     "The test found 98 of the 100 infected people and cleared 9,702 others."
+    ]
+   }
+  },
+  {
+   "id": "imm-elisa-assay-17",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about what to coat on the plate.",
+   "why": {
+    "correct": "Coat with the partner of what you are looking for."
+   },
+   "specific": {
+    "frame": "To find antibodies in a patient's serum, coat the wells with ___. To measure a hormone made of protein, coat them with ___.",
+    "slots": {
+     "a": {
+      "label": "Looking for antibody",
+      "options": [
+       "the antigen",
+       "the patient's serum",
+       "an enzyme"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the many other proteins in serum would fill the plastic.",
+       "2": "The enzyme is the label and comes last."
+      }
+     },
+     "b": {
+      "label": "Looking for antigen",
+      "options": [
+       "an antibody against the hormone",
+       "the hormone itself",
+       "the substrate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That well would light up whatever the sample holds.",
+       "2": "The substrate is added at the end and must stay dissolved."
+      }
+     }
+    },
+    "model": "To find antibodies, coat the wells with the antigen. To measure a protein hormone, coat them with an antibody against it."
+   }
+  },
+  {
+   "id": "imm-elisa-assay-18",
+   "unit": "antibody-methods",
+   "topic": "elisa-assay",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A home pregnancy strip shows a line at C (control) and none at T (test). What can you conclude? Select all that apply.",
+   "options": [
+    "The hormone hCG is present",
+    "Pregnancy is ruled out from now on",
+    "The sample flowed along the strip",
+    "The strip is spoiled"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The control line answers one question: did the test work?",
+    "options": [
+     "Then color would be held at T as well.",
+     "Very early on the hormone is too low to be seen. A later test can turn positive.",
+     "The control line catches the colored antibodies themselves, so it appears if they have arrived.",
+     "A spoiled strip shows no control line."
+    ]
+   }
+  }
+ ]
+}
