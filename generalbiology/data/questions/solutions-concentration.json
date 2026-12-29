@@ -1,0 +1,773 @@
+{
+ "stimuli": {
+  "solutions-concentration-s1": {
+   "kind": "quantitative",
+   "title": "Rinsing solution for contact lenses",
+   "text": "To make a rinsing solution, 9.0 g of table salt (NaCl) is dissolved in water and the volume is brought up to 1.00 L.",
+   "source": "Usual recipe for 0.9% saline",
+   "table": {
+    "caption": "A salt solution",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of NaCl",
+      "9.0 g"
+     ],
+     [
+      "Molar mass of NaCl",
+      "58.4 g per mole"
+     ],
+     [
+      "Final volume",
+      "1.00 L"
+     ]
+    ]
+   }
+  },
+  "solutions-concentration-s2": {
+   "kind": "quantitative",
+   "title": "Three tubes from one stock",
+   "text": "A student has a stock solution of 2.0 M sugar. Some of it goes into each tube, and water is added up to the final volume.",
+   "invented": true,
+   "table": {
+    "caption": "Diluting a 2.0 M stock (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Stock added (mL)",
+     "Final volume (mL)"
+    ],
+    "rows": [
+     [
+      "1",
+      "5.0",
+      "100"
+     ],
+     [
+      "2",
+      "10.0",
+      "50"
+     ],
+     [
+      "3",
+      "25.0",
+      "250"
+     ]
+    ]
+   }
+  },
+  "solutions-concentration-s3": {
+   "kind": "quantitative",
+   "title": "Vitamins between water and oil",
+   "text": "A chemist shakes each vitamin with equal amounts of water and oil, waits until the layers separate, and measures where it went.",
+   "invented": true,
+   "table": {
+    "caption": "Four vitamins (invented data for practice)",
+    "cols": [
+     "Vitamin",
+     "Found in the water (%)",
+     "Found in the oil (%)"
+    ],
+    "rows": [
+     [
+      "Vitamin C",
+      "99.9",
+      "0.1"
+     ],
+     [
+      "Vitamin B6",
+      "99.0",
+      "1.0"
+     ],
+     [
+      "Vitamin E",
+      "0.1",
+      "99.9"
+     ],
+     [
+      "Vitamin K",
+      "0.2",
+      "99.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-solutions-concentration-1",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In seawater, what is the salt?",
+   "options": [
+    "The solvent",
+    "A solute",
+    "The solution",
+    "A hydration shell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Solute + solvent = solution.",
+    "options": [
+     "That is the water, which does the dissolving.",
+     "Right: it is the substance that is dissolved.",
+     "That is the whole mixture, water and salt together.",
+     "That is the layer of water molecules around each ion."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-2",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moles of NaCl are in it?",
+   "stimulus": "solutions-concentration-s1",
+   "why": {
+    "correct": "Moles = mass ÷ molar mass = 9.0 ÷ 58.4 = 0.154 mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      58.4
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        58.4
+       ]
+      },
+      "why": "Multiplying gives grams from moles. To go from grams to moles, divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        58.4,
+        9
+       ]
+      },
+      "why": "That is upside down. The mass goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-3",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drop of 0.050 mL falls into an eye. How many moles of NaCl does the drop hold? Give the answer in micromoles (1 mol is 1,000,000 micromoles).",
+   "stimulus": "solutions-concentration-s1",
+   "why": {
+    "correct": "0.050 mL is 0.000050 L. 0.154 mol/L × 0.000050 L = 7.7 × 10<sup>−6</sup> mol, which is 7.7 micromoles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        58.4
+       ]
+      },
+      5e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "unit": "micromoles",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7700,
+      "why": "That uses 0.050 as if it were liters. Change mL to L first: divide by 1,000."
+     },
+     {
+      "value": 0.154,
+      "why": "That is the number of moles in the full liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-4",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the concentration of all ions together (Na<sup>+</sup> and Cl<sup>−</sup>), in M?",
+   "stimulus": "solutions-concentration-s1",
+   "why": {
+    "correct": "Each NaCl gives two ions, one Na<sup>+</sup> and one Cl<sup>−</sup>: 2 × 0.154 = 0.31 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        58.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        58.4
+       ]
+      },
+      "why": "That is the concentration of Na+ alone. Cl− adds the same amount again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-5",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do water molecules line up around a sodium ion in this solution?",
+   "stimulus": "solutions-concentration-s1",
+   "options": [
+    "With their oxygen side turned toward the ion",
+    "With their hydrogen side turned toward the ion",
+    "In no special direction, since water is neutral",
+    "With a covalent bond between oxygen and the ion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Opposites attract. Around a chloride ion the water molecules turn the other way.",
+    "options": [
+     "Right: oxygen is slightly negative and the sodium ion is positive.",
+     "The hydrogens are slightly positive, and so is the ion. They would push each other away.",
+     "Water has no overall charge, but it does have charged sides.",
+     "They are attracted, but they share no electrons as in a covalent bond."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-6",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the concentration of sugar in tube 2?",
+   "stimulus": "solutions-concentration-s2",
+   "why": {
+    "correct": "The amount of sugar stays the same: 2.0 M × 10.0 mL = <i>C</i> × 50 mL. <i>C</i> = 20 ÷ 50 = 0.40 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        10
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That divides 50 by 10 and then multiplies by 2. Diluting makes the number smaller than 2.0."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          10
+         ]
+        },
+        60
+       ]
+      },
+      "why": "The final volume is 50 mL, and the 10 mL of stock is already part of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-7",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which tube has the lowest concentration?",
+   "stimulus": "solutions-concentration-s2",
+   "options": [
+    "Tube 3, since it has the largest final volume",
+    "Tube 2, since it has the smallest final volume",
+    "Tube 1, since it was diluted 20 times",
+    "They are equal, since they come from one stock"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Divide the final volume by the volume of stock. That number tells you how many times it was diluted.",
+    "options": [
+     "It also got the most stock: 25 in 250 is 1 part in 10, or 0.20 M.",
+     "A small volume makes it more concentrated: 1 part in 5, or 0.40 M.",
+     "Right: 5 in 100 is 1 part in 20, so it is 2.0 ÷ 20 = 0.10 M.",
+     "The stock is the same, but the dilutions are 20, 5 and 10 times."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-8",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mL of the 2.0 M stock are needed to make 250 mL of a 0.30 M solution?",
+   "stimulus": "solutions-concentration-s2",
+   "why": {
+    "correct": "<i>V</i> = 0.30 × 250 ÷ 2.0 = 37.5 mL. Add water up to 250 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        250
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          250
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "The two concentrations are swapped. The stock is stronger, so you need less than 250 mL of it."
+     },
+     {
+      "value": 75,
+      "why": "That is 0.30 × 250. Divide it by the 2.0 M of the stock."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-9",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two vitamins are hydrophobic?",
+   "stimulus": "solutions-concentration-s3",
+   "options": [
+    "Vitamin C and vitamin B6",
+    "Vitamin C and vitamin K",
+    "Vitamin B6 and vitamin E",
+    "Vitamin E and vitamin K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hydrophobic substances leave the water. Hydrophilic ones stay in it.",
+    "options": [
+     "Nearly all of each went into the water, so they are hydrophilic.",
+     "Vitamin C went into the water.",
+     "Vitamin B6 went into the water.",
+     "Right: nearly all of each went into the oil."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-10",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result suggest about the molecules of vitamin C?",
+   "stimulus": "solutions-concentration-s3",
+   "options": [
+    "They have a long chain with C–H bonds and little else",
+    "They have many polar bonds, such as O–H",
+    "They are too small to get into the oil layer",
+    "They are heavier than the molecules of the oil"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Like dissolves like: polar with polar, nonpolar with nonpolar.",
+    "options": [
+     "That describes a nonpolar molecule, which would go into the oil.",
+     "Right: polar groups form hydrogen bonds with water.",
+     "Size is not the reason. Tiny nonpolar molecules enter oil easily.",
+     "Weight does not decide which layer a dissolved substance prefers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-11",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One group of vitamins is stored in body fat for months. Extra amounts of the other group leave in the urine within days. Which vitamins would you expect in the urine?",
+   "stimulus": "solutions-concentration-s3",
+   "options": [
+    "Vitamins E and K",
+    "Vitamins E and C",
+    "Vitamins C and B6",
+    "The four of them in equal amounts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same rule works in a test tube and in a body. Hydrophilic substances travel in water, and hydrophobic ones gather in fat.",
+    "options": [
+     "They are hydrophobic, so they settle in fat and hardly enter urine.",
+     "Vitamin C fits, but vitamin E prefers oil and is stored in fat.",
+     "Right: both stay in water, and urine is mostly water.",
+     "The table shows that they split into two very different groups."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-12",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, has a molar mass of 180 g per mole. How many moles are in 45 g?",
+   "why": {
+    "correct": "45 ÷ 180 = 0.25 mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is upside down. Divide the mass by the molar mass."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        180
+       ]
+      },
+      "why": "Grams to moles is a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-13",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molar mass of ethanol, C<sub>2</sub>H<sub>6</sub>O? Use C 12, H 1 and O 16.",
+   "why": {
+    "correct": "2 × 12 + 6 × 1 + 1 × 16 = 46 g per mole."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        12
+       ]
+      },
+      6,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "That counts one of each atom. Multiply by the small numbers in the formula."
+     },
+     {
+      "value": 34,
+      "why": "That leaves out one of the carbons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-14",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A blood test shows 90 mg of glucose in 100 mL of blood. The molar mass is 180 g per mole. Write the setup for the concentration in M, using 0.090 g and 0.100 L. Then give the number.",
+   "why": {
+    "correct": "0.090 g ÷ 180 g/mol = 0.00050 mol. 0.00050 mol ÷ 0.100 L = 0.0050 M, or 5.0 millimolar. This is a typical value before breakfast."
+   },
+   "setup": {
+    "answer": "(0.090/180) / 0.100",
+    "mistakes": [
+     {
+      "expr": "(0.090*180) / 0.100",
+      "why": "Divide the grams by the molar mass to get moles."
+     },
+     {
+      "expr": "(0.090/180) * 0.100",
+      "why": "Molarity is moles divided by liters."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.09,
+         180
+        ]
+       },
+       0.1
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "units": [
+     "g",
+     "L",
+     "mol"
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-15",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drops of oil in water join into larger drops. Which statement explains it best?",
+   "options": [
+    "Water molecules hold on to one another and leave the oil out",
+    "Oil molecules form hydrogen bonds with one another",
+    "Water molecules push oil away because both are negative",
+    "Oil is less dense than water, so its drops are pulled together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The main actor is water. Biologists call this the hydrophobic effect, and it shapes the outer layer of every cell.",
+    "options": [
+     "Right: when drops join, less oil surface touches water, and more water molecules are free to bond with one another.",
+     "Oil is nonpolar, so it does not form hydrogen bonds.",
+     "Neither has an overall charge.",
+     "Low density makes the drops rise. It does not make them join."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-16",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these dissolve well in water? Select all that apply.",
+   "options": [
+    "Potassium chloride, made of K<sup>+</sup> and Cl<sup>−</sup>",
+    "Candle wax, a long chain of C–H and C–C bonds",
+    "Olive oil, which is mostly long chains with C–H bonds",
+    "Ribose, a small sugar with four O–H groups"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for charges and for O–H or N–H groups.",
+    "options": [
+     "Right: water surrounds both ions.",
+     "Not right: it is nonpolar.",
+     "Not right: it forms its own layer.",
+     "Right: its polar groups form hydrogen bonds with water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-17",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does \"0.5 M sugar solution\" mean? Select all that apply.",
+   "options": [
+    "Half a gram of sugar in each liter of solution",
+    "Half a mole of sugar in each liter of solution",
+    "Half a mole of sugar added to one liter of water",
+    "Half of the solution is sugar and half is water"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Put the solute in the flask first, then add water <i>up to</i> the mark.",
+    "options": [
+     "Not right: M counts moles, not grams.",
+     "Right: molarity is moles per liter of solution.",
+     "Not right: the sugar takes up room too, so the final volume would be more than a liter.",
+     "Not right: that would be 50%. For table sugar, 0.5 M is about 171 g per liter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-solutions-concentration-18",
+   "unit": "atoms-water",
+   "topic": "solutions-concentration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A salt crystal drops into water. Complete the statement.",
+   "why": {
+    "correct": "Many small attractions to water together replace the ionic bonds of the crystal."
+   },
+   "specific": {
+    "frame": "The oxygen side of water is drawn to the ___. The hydrogen side is drawn to the ___. Each ion ends up inside a ___.",
+    "slots": {
+     "a": {
+      "label": "Oxygen side",
+      "options": [
+       "sodium ions",
+       "chloride ions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The oxygen side is slightly negative, and so is chloride."
+      }
+     },
+     "b": {
+      "label": "Hydrogen side",
+      "options": [
+       "chloride ions",
+       "sodium ions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hydrogen side is slightly positive, and so is sodium."
+      }
+     },
+     "c": {
+      "label": "Around each ion",
+      "options": [
+       "hydration shell",
+       "new crystal",
+       "water molecule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The crystal comes apart. New crystals form when the water dries up.",
+       "2": "Each ion is surrounded by several water molecules. It does not go inside one."
+      }
+     }
+    },
+    "model": "The oxygen side of water is drawn to the sodium ions. The hydrogen side is drawn to the chloride ions. Each ion ends up inside a hydration shell."
+   }
+  }
+ ]
+}
