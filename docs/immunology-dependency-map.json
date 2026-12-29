@@ -6917,6 +6917,58 @@
    ]
   },
   {
+   "id": "trained-immunity",
+   "term": "trained immunity",
+   "aliases": [
+    "innate immune memory",
+    "trained"
+   ],
+   "taughtIn": "trained-immunity",
+   "dependsOn": [
+    "memory-cell",
+    "pattern-recognition-receptor"
+   ]
+  },
+  {
+   "id": "histone-mark",
+   "term": "histone mark",
+   "aliases": [
+    "histone modification",
+    "H3K4me3",
+    "H3K27ac",
+    "epigenetic mark",
+    "epigenetic change"
+   ],
+   "taughtIn": "trained-immunity",
+   "dependsOn": [
+    "trained-immunity"
+   ]
+  },
+  {
+   "id": "metabolic-rewiring",
+   "term": "metabolic rewiring",
+   "aliases": [
+    "metabolic switch",
+    "aerobic glycolysis"
+   ],
+   "taughtIn": "trained-immunity",
+   "dependsOn": [
+    "trained-immunity"
+   ]
+  },
+  {
+   "id": "innate-tolerance",
+   "term": "innate tolerance",
+   "aliases": [
+    "endotoxin tolerance",
+    "LPS tolerance"
+   ],
+   "taughtIn": "trained-immunity",
+   "dependsOn": [
+    "trained-immunity"
+   ]
+  },
+  {
    "id": "gut-associated-lymphoid-tissue",
    "term": "gut-associated lymphoid tissue",
    "aliases": [
@@ -7085,6 +7137,74 @@
    ]
   },
   {
+   "id": "germ-free-mouse",
+   "term": "germ-free mouse",
+   "aliases": [
+    "germ-free",
+    "germ-free mice"
+   ],
+   "taughtIn": "gut-microbiota-immunity",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "colonization-resistance",
+   "term": "colonization resistance",
+   "aliases": [],
+   "taughtIn": "gut-microbiota-immunity",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "segmented-filamentous-bacteria",
+   "term": "segmented filamentous bacteria",
+   "aliases": [
+    "SFB"
+   ],
+   "taughtIn": "gut-microbiota-immunity",
+   "dependsOn": [
+    "germ-free-mouse",
+    "th17-cell"
+   ]
+  },
+  {
+   "id": "short-chain-fatty-acid",
+   "term": "short-chain fatty acid",
+   "aliases": [
+    "short-chain fatty acids",
+    "butyrate"
+   ],
+   "taughtIn": "gut-microbiota-immunity",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "dysbiosis",
+   "term": "dysbiosis",
+   "aliases": [],
+   "taughtIn": "gut-microbiota-immunity",
+   "dependsOn": [
+    "microbiota"
+   ]
+  },
+  {
+   "id": "fecal-microbiota-transplant",
+   "term": "fecal microbiota transplant",
+   "aliases": [
+    "fecal microbiota transplantation",
+    "fecal transplant",
+    "FMT"
+   ],
+   "taughtIn": "gut-microbiota-immunity",
+   "dependsOn": [
+    "colonization-resistance",
+    "dysbiosis"
+   ]
+  },
+  {
    "id": "extracellular-bacterium",
    "term": "extracellular bacterium",
    "aliases": [
@@ -7243,6 +7363,93 @@
    "taughtIn": "type-i-hypersensitivity",
    "dependsOn": [
     "degranulation"
+   ]
+  },
+  {
+   "id": "allergic-rhinitis",
+   "term": "allergic rhinitis",
+   "aliases": [
+    "hay fever"
+   ],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "allergen",
+    "degranulation"
+   ]
+  },
+  {
+   "id": "allergic-asthma",
+   "term": "allergic asthma",
+   "aliases": [],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "allergen",
+    "late-phase-reaction"
+   ]
+  },
+  {
+   "id": "airway-hyperresponsiveness",
+   "term": "airway hyperresponsiveness",
+   "aliases": [],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "allergic-asthma"
+   ]
+  },
+  {
+   "id": "airway-remodeling",
+   "term": "airway remodeling",
+   "aliases": [],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "allergic-asthma",
+    "chronic-inflammation"
+   ]
+  },
+  {
+   "id": "food-allergy",
+   "term": "food allergy",
+   "aliases": [],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "allergen",
+    "ige"
+   ]
+  },
+  {
+   "id": "anaphylaxis",
+   "term": "anaphylaxis",
+   "aliases": [
+    "anaphylactic"
+   ],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "degranulation",
+    "allergen"
+   ]
+  },
+  {
+   "id": "oral-food-challenge",
+   "term": "oral food challenge",
+   "aliases": [
+    "food challenge"
+   ],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "food-allergy"
+   ]
+  },
+  {
+   "id": "allergen-immunotherapy",
+   "term": "allergen immunotherapy",
+   "aliases": [
+    "allergy shots",
+    "oral immunotherapy"
+   ],
+   "taughtIn": "allergic-diseases",
+   "dependsOn": [
+    "allergen",
+    "sensitization"
    ]
   }
  ],

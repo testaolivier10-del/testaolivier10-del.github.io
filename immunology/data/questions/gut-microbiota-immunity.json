@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "gut-microbiota-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Life without microbes",
+   "text": "The lab compares ordinary mice with germ-free mice of the same strain. A third group is born germ-free and gets the microbes of ordinary mice at the age of 6 weeks. All are studied at 10 weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Three groups of mice (invented data for practice)",
+    "cols": [
+     "Measured in the small intestine",
+     "Ordinary",
+     "Germ-free",
+     "Germ-free, then given microbes"
+    ],
+    "rows": [
+     [
+      "Size of Peyer's patches (mm²)",
+      "6.2",
+      "1.9",
+      "5.6"
+     ],
+     [
+      "IgA plasma cells per villus",
+      "48",
+      "4",
+      "41"
+     ],
+     [
+      "Th17 cells (% of helper T cells)",
+      "10",
+      "0.8",
+      "9"
+     ],
+     [
+      "B cells in the bone marrow (millions)",
+      "11",
+      "10",
+      "11"
+     ]
+    ]
+   }
+  },
+  "gut-microbiota-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Which microbe does what?",
+   "text": "Germ-free mice get a single kind of bacteria, a mixture, or none. After three weeks helper T cells of the gut wall are sorted.",
+   "invented": true,
+   "table": {
+    "caption": "Helper T cells of the gut wall after three weeks (invented data for practice)",
+    "cols": [
+     "Bacteria given",
+     "Th17 cells (%)",
+     "Regulatory T cells (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "1",
+      "10"
+     ],
+     [
+      "segmented filamentous bacteria",
+      "12",
+      "11"
+     ],
+     [
+      "a common mouse gut bacterium",
+      "1",
+      "10"
+     ],
+     [
+      "a mixture of clostridia that digest fiber",
+      "2",
+      "28"
+     ]
+    ]
+   }
+  },
+  "gut-microbiota-immunity-s3": {
+   "kind": "quantitative",
+   "title": "A trial with donor microbes",
+   "text": "People with repeated infection by <i>Clostridioides difficile</i> were given one of three treatments by lot. The table gives how many had no return of the illness after the first treatment.",
+   "source": "van Nood and colleagues, New England Journal of Medicine, 2013",
+   "table": {
+    "caption": "Results of the trial",
+    "cols": [
+     "Treatment",
+     "People",
+     "Cured without a relapse"
+    ],
+    "rows": [
+     [
+      "donor microbes (after a short course of vancomycin and a bowel wash)",
+      "16",
+      "13"
+     ],
+     [
+      "vancomycin, an antibiotic",
+      "13",
+      "4"
+     ],
+     [
+      "vancomycin and a bowel wash",
+      "13",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-gut-microbiota-immunity-1",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more IgA plasma cells do ordinary mice have than germ-free mice?",
+   "stimulus": "gut-microbiota-immunity-s1",
+   "why": {
+    "correct": "$\\frac{48}{4} = 12$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      48,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        48,
+        41
+       ]
+      },
+      "why": "You compared with the mice that got microbes later."
+     },
+     {
+      "value": 44,
+      "why": "That is the difference. A ratio is asked for."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-2",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the third group important?",
+   "stimulus": "gut-microbiota-immunity-s1",
+   "options": [
+    "It shows that mice need microbes from birth to have a gut immune system",
+    "It shows that ordinary mice lose their microbes with age",
+    "It shows that germ-free mice have damaged genes for lymphoid tissue",
+    "It shows that microbes cause the change, even when they come late"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Taking something away and putting it back is stronger evidence than either alone.",
+    "options": [
+     "They got them at 6 weeks and nearly caught up.",
+     "Ordinary mice were not followed over time.",
+     "Then microbes would not bring the tissue back.",
+     "Right: the same mice gain what was missing once microbes arrive."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-3",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row about the bone marrow add?",
+   "stimulus": "gut-microbiota-immunity-s1",
+   "options": [
+    "The gap is mostly in the marrow, and the gut is normal",
+    "Microbes turn marrow B cells into T cells",
+    "Microbes live in the marrow of ordinary mice",
+    "The gap is mostly in the gut, not in making B cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A value that does not change tells you where the effect is not.",
+    "options": [
+     "The marrow values are 10 to 11 million in each group.",
+     "No T cells were counted in the marrow.",
+     "A healthy marrow holds no gut microbes. The numbers say nothing of the kind.",
+     "Right: the marrow makes B cells at the usual rate. What is missing is their activation in the gut."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-4",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Germ-free mice get an oral dose of a harmful gut bacterium that ordinary mice shake off. What do you expect?",
+   "stimulus": "gut-microbiota-immunity-s1",
+   "options": [
+    "They fall ill more easily",
+    "They kill it with IgA that was made in advance",
+    "They fall ill less easily, since they have no other bacteria",
+    "They do not react, since they have no lymphocytes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Clean is not the same as protected.",
+    "options": [
+     "Right: they lack both the crowd of friendly microbes and a trained gut defense.",
+     "They have few IgA plasma cells.",
+     "No rivals means free space and food for the harmful one.",
+     "They have lymphocytes, though fewer in the gut wall."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-5",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show?",
+   "stimulus": "gut-microbiota-immunity-s2",
+   "options": [
+    "Bacteria that raise T cells are harmful",
+    "Different bacteria do the same as long as there are some",
+    "Different bacteria favor different T cells",
+    "Bacteria raise Th17 cells and lower regulatory T cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What counts is who is there, more than how many there are.",
+    "options": [
+     "Harm was not measured. These bacteria live in healthy mice.",
+     "The common bacterium gives the same values as none.",
+     "Right: one kind raises Th17 cells, the clostridia raise regulatory T cells, and one kind does neither.",
+     "Regulatory T cells do not fall in any row."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-6",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The filamentous bacteria hold on tightly to the lining. The common bacterium stays in the mucus. How could this explain the first column?",
+   "stimulus": "gut-microbiota-immunity-s2",
+   "options": [
+    "Contact with the lining lets these bacteria turn into Th17 cells of the host",
+    "Mucus holds Th17 cells back from the gut wall",
+    "Contact with the lining starts the signals that lead to Th17 cells",
+    "Mucus kills the common bacterium at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Th17 cells then raise antimicrobial peptides through IL-22, which keeps such guests in check.",
+    "options": [
+     "Bacteria do not become T cells of the host.",
+     "T cells come from the blood side, not through the mucus.",
+     "Right: lining cells react to the contact, and cytokines such as IL-6 and IL-23 rise nearby.",
+     "It lives in the mucus."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-7",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mixture of clostridia is given together with food that has no fiber. The bacteria make much less butyrate. What would you predict?",
+   "stimulus": "gut-microbiota-immunity-s2",
+   "options": [
+    "No change, since T cells do not eat fiber",
+    "More regulatory T cells than 28%",
+    "More Th17 cells than with filamentous bacteria",
+    "Fewer regulatory T cells than 28%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Food feeds the bacteria, and the bacteria talk to the immune system.",
+    "options": [
+     "T cells do not need to. Bacteria eat it and release the signal.",
+     "That would mean butyrate holds them back.",
+     "Nothing in the table links clostridia with many Th17 cells.",
+     "Right: butyrate from fiber is one of the signals that favor these cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-8",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage was cured by the first treatment with donor microbes?",
+   "stimulus": "gut-microbiota-immunity-s3",
+   "why": {
+    "correct": "$\\frac{13}{16} = 0.81$, so 81%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That is the share with a relapse."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        42
+       ]
+      },
+      "why": "You divided by all people in the trial."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-9",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does an antibiotic that kills <i>C. difficile</i> cure so few of these people for good?",
+   "stimulus": "gut-microbiota-immunity-s3",
+   "options": [
+    "It turns friendly bacteria into <i>C. difficile</i>",
+    "It blocks the IgA that would remove <i>C. difficile</i>",
+    "It is broken down by <i>C. difficile</i> as it reaches the gut",
+    "It also harms the friendly bacteria that keep it out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kill the weed and leave bare ground, and the weed comes back.",
+    "options": [
+     "One species does not turn into another.",
+     "Vancomycin acts on bacterial cell walls. It does not act on antibodies.",
+     "Then it would not help at first either. The trouble is the return of the illness.",
+     "Right: spores survive the drug, and an empty gut lets them grow again."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-10",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the third group there for?",
+   "stimulus": "gut-microbiota-immunity-s3",
+   "options": [
+    "To check that donor microbes are alive",
+    "To check that the bowel wash alone is not the cure",
+    "To check that vancomycin alone is not harmful",
+    "To check whether the illness goes away by itself in some people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first group got two things. This group gets one of them.",
+    "options": [
+     "That needs a laboratory test, not a group of patients.",
+     "Right: with a wash and no donor microbes, 3 of 13 were cured.",
+     "The second group would serve for that.",
+     "For that a group without treatment would be needed."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-11",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion goes too far?",
+   "stimulus": "gut-microbiota-immunity-s3",
+   "options": [
+    "Donor microbes would cure other gut illnesses too",
+    "A bowel wash adds little to vancomycin here",
+    "The groups were small",
+    "Donor microbes did better than vancomycin in this illness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For inflammatory bowel disease, results have been mixed.",
+    "options": [
+     "Right, this goes too far: the trial tested one illness.",
+     "3 of 13 and 4 of 13 are close.",
+     "They had 13 to 16 people. The difference was still large enough to stop the trial early.",
+     "The trial shows this: 81% against 31%."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-12",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "By which of these do friendly bacteria hold back a harmful newcomer? Select all that apply.",
+   "options": [
+    "They use up the food it needs",
+    "They cut their DNA into the host genome",
+    "They occupy places on the mucus",
+    "They release substances that slow it",
+    "They swallow it",
+    "They turn into plasma cells"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Together this is called colonization resistance.",
+    "options": [
+     "Sugars and iron are scarce in a crowded gut.",
+     "They remain cells of their own in the gut.",
+     "Fewer free places are left.",
+     "Acids and small proteins of bacteria do this.",
+     "Bacteria do not swallow other bacteria the way phagocytes do.",
+     "Plasma cells come from B cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-13",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which experiment best tests whether a bacterium by itself brings Th17 cells to the gut of mice? Select all that apply.",
+   "options": [
+    "Mix the bacterium with T cells in a dish and count the bacteria",
+    "Give ordinary mice an antibiotic and count Th17 cells",
+    "Count Th17 cells in ordinary mice that carry the bacterium",
+    "Give this one bacterium to germ-free mice and count Th17 cells before and after"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Germ-free animals let you add one guest at a time.",
+    "options": [
+     "This leaves out the gut and counts the wrong thing.",
+     "That removes many species at once.",
+     "They carry hundreds of other species as well.",
+     "One factor is added to a gut that had none, so the change can be put down to it."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-14",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After an antibiotic, 200 <i>C. difficile</i> cells find an empty gut and double every 2 hours for 20 hours. In a full gut they double every 10 hours. How many times more are there in the empty gut after 20 hours?",
+   "why": {
+    "correct": "Empty: 10 doublings, $200 \\times 2^{10} = 204{,}800$. Full: 2 doublings, $200 \\times 2^2 = 800$. The ratio is $\\frac{204{,}800}{800} = 256$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "divide",
+       "args": [
+        200,
+        10
+       ]
+      },
+      {
+       "fn": "divide",
+       "args": [
+        200,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You compared the doubling times. The numbers of cells grow by powers of 2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "divide",
+         "args": [
+          200,
+          10
+         ]
+        },
+        200
+       ]
+      },
+      "why": "You compared with the start and not with the full gut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-15",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By a 2016 estimate, a person of 70 kg has about 38 trillion bacteria and 30 trillion human cells. How many bacteria are there for each human cell?",
+   "why": {
+    "correct": "$\\frac{38}{30} = 1.27$, so roughly 1.3 to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        38
+       ]
+      },
+      "why": "You turned the ratio around."
+     },
+     {
+      "value": 10,
+      "why": "That is the old textbook ratio. The 2016 estimate is far lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-16",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study finds that people with a certain bowel illness have fewer clostridia in their gut than healthy people. What can be concluded?",
+   "options": [
+    "The illness causes the loss of clostridia",
+    "Clostridia and the illness have nothing to do with each other",
+    "The two go together, and the cause is still open",
+    "The loss of clostridia causes the illness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To test for cause, change the bacteria and watch, first in germ-free mice and then in trials.",
+    "options": [
+     "It might. The same limit applies.",
+     "There is a link, so this cannot be concluded.",
+     "Right: the illness, its treatment or the diet might have changed the bacteria.",
+     "It might. A comparison at one moment cannot show it."
+    ]
+   }
+  },
+  {
+   "id": "imm-gut-microbiota-immunity-17",
+   "unit": "mucosal-immunity",
+   "topic": "gut-microbiota-immunity",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe how fiber can calm the gut.",
+   "why": {
+    "correct": "Fiber to acid, acid to T cell, T cell to calm."
+   },
+   "specific": {
+    "frame": "Bacteria in the colon turn fiber into ___. This feeds the lining cells and favors ___, which release ___.",
+    "slots": {
+     "a": {
+      "label": "Product",
+      "options": [
+       "short-chain fatty acids",
+       "lipopolysaccharide",
+       "peptides for MHC class II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "LPS is part of the bacterial wall. It is not made from fiber.",
+       "2": "Fiber is a sugar chain and gives no peptides."
+      }
+     },
+     "b": {
+      "label": "Cells",
+      "options": [
+       "regulatory T cells",
+       "mast cells",
+       "Th1 cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These release histamine and do not calm the gut.",
+       "2": "Th1 cells activate macrophages."
+      }
+     },
+     "c": {
+      "label": "Cytokine",
+      "options": [
+       "IL-10",
+       "interferon gamma",
+       "TNF"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That activates macrophages.",
+       "2": "TNF promotes inflammation."
+      }
+     }
+    },
+    "model": "Short-chain fatty acids, regulatory T cells, IL-10."
+   }
+  }
+ ]
+}
