@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "natural-selection-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Swapping seedlings",
+   "text": "A yellow daisy grows on coastal dunes and in wet meadows 30 km inland. Researchers raise seedlings from both populations and plant 100 of each in both places. They count the seeds that each planted seedling leaves, with a zero for those that die.",
+   "invented": true,
+   "table": {
+    "caption": "Mean number of seeds (invented data for practice)",
+    "cols": [
+     "Planting site",
+     "Seeds per seedling, dune parents",
+     "Seeds per seedling, meadow parents"
+    ],
+    "rows": [
+     [
+      "Dune",
+      "42",
+      "15"
+     ],
+     [
+      "Meadow",
+      "30",
+      "60"
+     ]
+    ]
+   }
+  },
+  "natural-selection-ecology-s2": {
+   "kind": "quantitative",
+   "title": "A shrub up the mountain",
+   "text": "A shrub grows shorter toward the top of a mountain. Researchers measure it in the wild. Then they grow seeds from each height in one garden at the foot of the mountain.",
+   "invented": true,
+   "table": {
+    "caption": "Height of adult shrubs (invented data for practice)",
+    "cols": [
+     "Where the seeds came from",
+     "Mean height in the wild (cm)",
+     "Mean height in the garden (cm)"
+    ],
+    "rows": [
+     [
+      "1,200 m",
+      "90",
+      "90"
+     ],
+     [
+      "2,000 m",
+      "60",
+      "78"
+     ],
+     [
+      "2,800 m",
+      "30",
+      "66"
+     ]
+    ]
+   }
+  },
+  "natural-selection-ecology-s3": {
+   "kind": "quantitative",
+   "title": "A meadow that is mown in June",
+   "text": "Each year a meadow is mown in the last week of June. Seeds that are ripe by then survive. The table shows bellflowers of three kinds.",
+   "invented": true,
+   "table": {
+    "caption": "Bellflowers in the mown meadow (invented data for practice)",
+    "cols": [
+     "Flowering time",
+     "Plants",
+     "Seeds per plant"
+    ],
+    "rows": [
+     [
+      "Early June",
+      "40",
+      "50"
+     ],
+     [
+      "Mid June",
+      "80",
+      "35"
+     ],
+     [
+      "Late June",
+      "80",
+      "5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-natural-selection-ecology-1",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which set of conditions is enough for natural selection to change a trait from one generation to the next?",
+   "options": [
+    "Individuals differ, and the environment stays the same for many years",
+    "The population is large, and each individual can change when it needs to",
+    "Individuals differ, the difference is inherited, and it affects breeding",
+    "The habitat becomes harsher, and the weakest individuals of each group die"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Variation, inheritance and unequal reproduction: take one away and the trait does not evolve by selection.",
+    "options": [
+     "A steady environment is not needed, and variation alone is not enough.",
+     "Selection sorts differences that exist. Individuals do not change to order.",
+     "Right: with these three, the types that leave more offspring make up more of the next generation.",
+     "If the survivors do not differ in an inherited trait, the next generation looks the same."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-2",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On the dune, what is the fitness of the meadow plants relative to the dune plants?",
+   "stimulus": "natural-selection-ecology-s1",
+   "why": {
+    "correct": "$\\frac{15}{42} = 0.36$. The incoming plants leave about a third as many seeds as the local ones."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15,
+      42
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        42,
+        15
+       ]
+      },
+      "why": "That is the dune type relative to the meadow type. Turn the fraction over."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        60
+       ]
+      },
+      "why": "That compares the meadow plants in two places. Stay in the dune row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-3",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do the local plants beat the incoming plants in the meadow? Write the setup, then give the number.",
+   "stimulus": "natural-selection-ecology-s1",
+   "why": {
+    "correct": "In the meadow the local plants come from the meadow: $\\frac{60 - 30}{30} \\times 100 = 100\\%$. They leave twice as many seeds."
+   },
+   "setup": {
+    "answer": "(60 - 30)/30*100",
+    "mistakes": [
+     {
+      "expr": "(60 - 15)/15*100",
+      "why": "15 is the seed number of meadow plants on the dune. Compare two kinds of plant in one place."
+     },
+     {
+      "expr": "(60 - 30)/60*100",
+      "why": "The incoming plants are the reference here, so divide by 30."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         60,
+         30
+        ]
+       },
+       30
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-4",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four numbers show?",
+   "stimulus": "natural-selection-ecology-s1",
+   "options": [
+    "Local adaptation in the meadow population and not in the dune one",
+    "Local adaptation in both populations",
+    "No local adaptation, since the meadow is better for daisies overall",
+    "Meadow plants are the fitter type, since 60 is the highest number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read across each row. Fitness belongs to a type in a place, not to a type alone.",
+    "options": [
+     "The dune plants also win at home: 42 against 15.",
+     "Right: in each place the local plants leave the most seeds.",
+     "It does not matter which place is richer. Compare the two kinds inside each place.",
+     "They are fitter in the meadow. On the dune they do worst of all."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-5",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The seedlings came from seeds collected in the wild. A reviewer says that dune mothers may give their seeds different supplies than meadow mothers do. How could the team remove this effect?",
+   "stimulus": "natural-selection-ecology-s1",
+   "options": [
+    "Plant 500 seedlings of each kind instead of 100",
+    "Leave out the seedlings that died in the first month",
+    "Collect the seeds from larger dune plants",
+    "Raise one generation indoors first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Effects of the mother's environment can look like inheritance. One generation under equal conditions removes most of them.",
+    "options": [
+     "A larger sample would measure the same mixture of causes more precisely.",
+     "Early death is part of fitness, and the mothers' effect would still be there.",
+     "The mothers would still have lived in different places.",
+     "Right: then all mothers lived under the same conditions, and what still differs is inherited."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-6",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the difference between the 1,200 m and 2,800 m shrubs in the wild is still there in the garden?",
+   "stimulus": "natural-selection-ecology-s2",
+   "why": {
+    "correct": "In the wild the difference is $90 - 30 = 60$ cm. In the garden it is $90 - 66 = 24$ cm. $\\frac{24}{60} = 40\\%$ remains."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        66
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the share that disappeared. The question asks for the share that remains."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        66,
+        90
+       ]
+      },
+      "why": "Compare the differences between the two groups, not their heights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-7",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the garden tell you about the short shrubs of the mountain top?",
+   "stimulus": "natural-selection-ecology-s2",
+   "options": [
+    "Both their genes and their surroundings keep them short",
+    "Their genes alone keep them short",
+    "The cold and wind alone keep them short",
+    "Nothing, since the garden is not on the mountain top"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What vanishes in the garden was caused by the surroundings. What stays is inherited.",
+    "options": [
+     "Right: in good conditions they grow taller, but not as tall as shrubs from below.",
+     "Then they would stay at 30 cm in the garden. They reached 66 cm.",
+     "Then they would reach 90 cm in the garden, like the others.",
+     "The shared garden is what makes the comparison fair."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-8",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is this enough to say that the short shrubs are locally adapted?",
+   "stimulus": "natural-selection-ecology-s2",
+   "options": [
+    "Yes, because they differ in an inherited way from the shrubs below",
+    "No, because success on the top was not compared",
+    "Yes, because height changes steadily with elevation",
+    "No, because they grew taller in the garden than at home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A common garden shows that a difference is inherited. A reciprocal transplant shows whether it pays.",
+    "options": [
+     "Populations can differ by chance. A difference is not yet an advantage.",
+     "Right: plant both kinds on the mountain top and see which leaves more offspring.",
+     "A steady trend makes adaptation likely. It does not show that being short helps there.",
+     "Plastic growth and local adaptation can occur together."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-9",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean number of seeds per plant for the whole meadow?",
+   "stimulus": "natural-selection-ecology-s3",
+   "why": {
+    "correct": "$\\frac{40 \\times 50 + 80 \\times 35 + 80 \\times 5}{200} = \\frac{5200}{200} = 26$ seeds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          50
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          35
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          5
+         ]
+        }
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the plain mean of 50, 35 and 5. The groups differ in size, so weight each by its number of plants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-10",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Early plants are 20% of the parents. What percent of the seeds do they supply?",
+   "stimulus": "natural-selection-ecology-s3",
+   "why": {
+    "correct": "They make $40 \\times 50 = 2{,}000$ of the 5,200 seeds, which is 38%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2000,
+      5200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is their share of the plants. Now find their share of the seeds."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        90
+       ]
+      },
+      "why": "Use the total number of seeds, not the seeds per plant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-11",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose flowering time is inherited and mowing goes on. What do you expect after ten years?",
+   "stimulus": "natural-selection-ecology-s3",
+   "options": [
+    "Late plants flower earlier, because they learn from being cut",
+    "The three kinds stay as common as they are now",
+    "Early plants become a larger part of the population",
+    "The meadow loses its bellflowers, since late plants fail"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection changes the share of each type in the population.",
+    "options": [
+     "A plant does not learn a new date. The mix of types changes.",
+     "Early plants supply 38% of the seeds from 20% of the plants, so the mix shifts.",
+     "Right: they leave the most seeds, and their young inherit early flowering.",
+     "Early and mid June plants still set plenty of seed."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-12",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose instead that early plants are simply those that stand on sunny ground, and the seeds land at random. What then?",
+   "stimulus": "natural-selection-ecology-s3",
+   "options": [
+    "The mix of flowering times stays about the same",
+    "Early flowering spreads, since early plants still leave more seeds",
+    "Late flowering spreads, since shady ground is left free",
+    "Selection acts faster, since sunlight helps the plants"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Unequal reproduction alone is not enough. The trait must be inherited.",
+    "options": [
+     "Right: the young do not inherit the date. It depends on where the seed lands.",
+     "They do, but their young flower early only if they too land in the sun.",
+     "Nothing about late plants is passed on either.",
+     "Without inheritance, unequal seed numbers change nothing."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-13",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of phenotypic plasticity? Select all that apply.",
+   "options": [
+    "A water flea grows a spine when it smells a predatory fish",
+    "Island mice are born larger than mainland mice in the same laboratory",
+    "A beetle population becomes resistant to a spray over 20 generations",
+    "A cutting from one willow grows small leaves in sun and large ones in shade"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether the same genotype would look different elsewhere.",
+    "options": [
+     "Right: one genotype, two forms, set by the surroundings.",
+     "The difference stays under equal conditions, so it is inherited.",
+     "That is a change in the inherited makeup of a population.",
+     "Right: both cuttings have the same genes."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-14",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a lake, middle-sized fish survive best. Small ones are eaten by perch and large ones by herons. What does this do to body size?",
+   "options": [
+    "It pushes the mean size up a little each generation",
+    "It splits the fish into a small and a large type",
+    "It keeps the mean and trims the extremes",
+    "It has no effect, because the two predators cancel out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Directional: one end does best. Stabilizing: the middle does best. Disruptive: both ends do best.",
+    "options": [
+     "Large fish die as well, so there is no steady push one way.",
+     "That needs the middle sizes to do worst.",
+     "Right: this is called stabilizing selection.",
+     "The mean may stay, but the spread of sizes shrinks."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-15",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2009 Joe Hereford combined 74 studies. On average, local organisms had 45% higher fitness than those moved in. If moved plants leave 20 seeds each, how many would the local ones leave at that average?",
+   "why": {
+    "correct": "$20 \\times 1.45 = 29$ seeds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      1.45
+     ]
+    },
+    "prob": false,
+    "unit": "seeds",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the extra. Add it to the 20 seeds."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.55
+       ]
+      },
+      "why": "The local organisms do better, so their number is above 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-16",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Seeds of a grass from site 1 and site 2 are planted at both sites. At site 1, local plants leave 12 seeds and incoming plants leave 7. At site 2, local plants leave 31 seeds and incoming plants leave 33 (no significant difference). Which conclusions fit? Select all that apply.",
+   "options": [
+    "Site 2 plants are locally adapted, since 31 is more than 12",
+    "Site 1 plants are locally adapted, and there is no sign of it at site 2",
+    "Site 1 plants are not adapted, since they leave more seeds at site 2",
+    "Local adaptation is absent in this grass"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Judge each site on its own: local against incoming.",
+    "options": [
+     "That compares two sites. At site 2 the local plants do not beat the others.",
+     "Right: only at site 1 do the local plants leave more seeds.",
+     "They leave 33 there and 12 at home, but at home they still beat the others.",
+     "One site shows it clearly."
+    ]
+   }
+  },
+  {
+   "id": "eco-natural-selection-ecology-17",
+   "unit": "evolution-behavior",
+   "topic": "natural-selection-ecology",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Snails on a wave-beaten shore have thinner shells than snails in a calm bay. Complete the plan.",
+   "why": {
+    "correct": "The first step is a common garden experiment. The second is a reciprocal transplant."
+   },
+   "specific": {
+    "frame": "To see whether the difference is inherited, raise young of both kinds ___. To see whether each kind does best at home, place ___ and record ___.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "in the same tank",
+       "each in water from its home"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the water could cause the difference."
+      }
+     },
+     "b": {
+      "label": "Second step",
+      "options": [
+       "both kinds at both sites",
+       "each kind at its own site",
+       "each kind at the other site"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then you cannot compare local and incoming snails.",
+       "2": "You also need the local snails as a reference."
+      }
+     },
+     "c": {
+      "label": "What to record",
+      "options": [
+       "survival and eggs",
+       "shell color"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That does not tell you who leaves more offspring."
+      }
+     }
+    },
+    "model": "Raise young of both kinds in the same tank. Then place both kinds at both sites and record survival and eggs."
+   }
+  }
+ ]
+}
