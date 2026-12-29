@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "invasive-species-ecology-s1": {
+   "kind": "quantitative",
+   "title": "How many were released?",
+   "text": "In the 1800s settlers released many kinds of songbirds on islands. The records show how many birds were set free in all and whether the species took hold.",
+   "invented": true,
+   "table": {
+    "caption": "Releases of songbirds (invented data for practice)",
+    "cols": [
+     "Birds released",
+     "Attempts",
+     "Attempts that took hold"
+    ],
+    "rows": [
+     [
+      "2 to 10",
+      "20",
+      "2"
+     ],
+     [
+      "11 to 100",
+      "25",
+      "10"
+     ],
+     [
+      "More than 100",
+      "15",
+      "12"
+     ]
+    ]
+   }
+  },
+  "invasive-species-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Counting the invaders",
+   "text": "The table shows how many introduced species are known to be invasive, and what share they make up of all introduced species in their group.",
+   "source": "IPBES, assessment of invasive alien species (2023)",
+   "table": {
+    "caption": "Invasive species of the world",
+    "cols": [
+     "Group",
+     "Invasive species",
+     "Share of introduced species (%)"
+    ],
+    "rows": [
+     [
+      "Plants",
+      "1,061",
+      "6"
+     ],
+     [
+      "Invertebrates",
+      "1,852",
+      "22"
+     ],
+     [
+      "Vertebrates",
+      "461",
+      "14"
+     ],
+     [
+      "Microbes",
+      "141",
+      "11"
+     ]
+    ]
+   }
+  },
+  "invasive-species-ecology-s3": {
+   "kind": "quantitative",
+   "title": "A water plant on the move",
+   "text": "A water plant is found on 2.0 hectares of a large lake. Its area grows exponentially at 0.50 per year. Removal costs 900 dollars per hectare and works if all of it is removed.",
+   "invented": true,
+   "table": {
+    "caption": "Area of a water plant (invented data for practice)",
+    "cols": [
+     "Year",
+     "Area (hectares)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0"
+     ],
+     [
+      "2",
+      "5.4"
+     ],
+     [
+      "4",
+      "14.8"
+     ],
+     [
+      "6",
+      "40.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-invasive-species-ecology-1",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an introduced species \"invasive\" in the usual sense?",
+   "options": [
+    "It comes from another continent",
+    "It spreads and does harm",
+    "It is larger than the native species",
+    "It was brought in by accident"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wheat and honey bees are introduced in North America. Hardly anyone calls wheat invasive.",
+    "options": [
+     "Most species from other continents do little harm.",
+     "Right: many definitions ask for both spread and harm. Some ecologists use the word for spread alone.",
+     "Size does not matter. Some of the worst are microbes and ants.",
+     "Many were brought on purpose, as garden plants or pets."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-2",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the attempts with more than 100 birds took hold?",
+   "stimulus": "invasive-species-ecology-s1",
+   "why": {
+    "correct": "$\\frac{12}{15} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        24
+       ]
+      },
+      "why": "Divide by the attempts of the same row, not by all successes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-3",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is this success rate as that of the smallest releases?",
+   "stimulus": "invasive-species-ecology-s1",
+   "why": {
+    "correct": "Smallest releases: $\\frac{2}{20} = 10\\%$. $\\frac{80}{10} = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.8,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You compared the counts 12 and 2. The number of attempts differs, so compare rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-4",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do small releases fail so often?",
+   "stimulus": "invasive-species-ecology-s1",
+   "options": [
+    "Small groups eat up their food faster",
+    "Small groups attract more diseases",
+    "Chance and trouble finding mates can wipe them out",
+    "Small groups adapt too fast to the new place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met both in the topic on small populations. Here they work in favor of the native species.",
+    "options": [
+     "A small group needs less food.",
+     "Disease spreads more easily in large groups.",
+     "Right: demographic chance and Allee effects hit small populations hardest.",
+     "Selection works more slowly in small groups, and chance has more weight."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-5",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Settlers released more birds of the species that they thought would do well. Why is this a problem for the conclusion?",
+   "stimulus": "invasive-species-ecology-s1",
+   "options": [
+    "The records become too short to use",
+    "The percentages can no longer be calculated",
+    "It proves that the number released has no effect",
+    "Suitable species got larger releases, two causes in one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In studies that allow for this, the number released still matters.",
+    "options": [
+     "Their length is not affected.",
+     "They can, but their meaning is less clear.",
+     "It proves nothing of the kind.",
+     "Right: suitability is a confounding variable. Studies that compare releases of the same species help."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-6",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many species of vertebrates have been introduced somewhere, going by the table?",
+   "stimulus": "invasive-species-ecology-s2",
+   "why": {
+    "correct": "461 is 14% of the total: $\\frac{461}{0.14} = 3{,}293$, or about 3,300."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      461,
+      0.14
+     ]
+    },
+    "prob": false,
+    "tol": 60,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        461,
+        0.14
+       ]
+      },
+      "why": "461 is the part. Divide by the share to get the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-7",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A rule of thumb says that about one in ten species passes each step of an invasion. How do the shares compare with one in ten?",
+   "stimulus": "invasive-species-ecology-s2",
+   "options": [
+    "Some lie well above it, plants below",
+    "Each group lies exactly at ten percent",
+    "Each group lies below ten percent",
+    "Plants lie highest, since so many kinds have been brought in"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The shares depend on how well each group is known and on what counts as harm.",
+    "options": [
+     "Right: 22% and 14% against 6%. The rule gives a rough size, not a law.",
+     "The shares run from 6% to 22%.",
+     "Three of the four are above.",
+     "Plants have the lowest share, though many species."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-8",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a share of 6% mean for a country that wants to import garden plants?",
+   "stimulus": "invasive-species-ecology-s2",
+   "options": [
+    "Plants are safe, so no check is needed",
+    "Most would do no harm, but a check can catch the few that would",
+    "94% of garden plants die in the first winter",
+    "Plants should be let in now, and removed later on if they start to spread"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Is it invasive elsewhere?\" predicts trouble better than most traits of the species.",
+    "options": [
+     "6% of many thousands is over a thousand harmful species.",
+     "Right: species that are invasive in a similar climate elsewhere are the best warning sign.",
+     "The rest are established but not harmful.",
+     "Removal gets much harder once they have spread."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-9",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the area in year 8, in hectares. Then give the number.",
+   "stimulus": "invasive-species-ecology-s3",
+   "why": {
+    "correct": "$2.0 \\times e^{0.50 \\times 8} = 2.0 \\times 54.6 = 109$ hectares."
+   },
+   "setup": {
+    "answer": "2.0 * e^(0.50 * 8)",
+    "mistakes": [
+     {
+      "expr": "2.0 + 0.50 * 8",
+      "why": "That is growth by a fixed amount. Here each year adds a share of what is there."
+     },
+     {
+      "expr": "2.0 * 0.50 * 8",
+      "why": "The rate and the time belong in the exponent."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "expGrow",
+      "args": [
+       2,
+       0.5,
+       8
+      ]
+     },
+     "prob": false,
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-10",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much more does removal cost in year 6 than in year 0, in dollars?",
+   "stimulus": "invasive-species-ecology-s3",
+   "why": {
+    "correct": "$(40.2 - 2.0) \\times 900 = 34{,}380$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40.2,
+        2
+       ]
+      },
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 300,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40.2,
+        900
+       ]
+      },
+      "why": "That is the full cost in year 6. Subtract the 1,800 of year 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-11",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For its first 15 years the plant covered less than a hectare and nobody worried. What is the best lesson?",
+   "stimulus": "invasive-species-ecology-s3",
+   "options": [
+    "A species that is quiet now can still take off later",
+    "A species that is quiet for 15 years has become native",
+    "A species that is quiet for 15 years has died out",
+    "A species that is quiet should be spread to other lakes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Part of a lag is no mystery at all: exponential growth from a small start looks flat at first.",
+    "options": [
+     "Right: the lag may end when it adapts, when the climate shifts, or just when exponential growth becomes visible.",
+     "Time alone does not make it native.",
+     "It was there all the time, in small numbers.",
+     "That would start the same story elsewhere."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-12",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Boats carry pieces of the plant to other lakes. Which measure is likely to give the most protection for the money?",
+   "stimulus": "invasive-species-ecology-s3",
+   "options": [
+    "Remove the plant from each lake once it covers the shore",
+    "Release a fish that eats any water plant",
+    "Forbid swimming in the lakes that are still free",
+    "Wash boats when they leave the lake"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Prevention, then early removal, then control: each later step costs more.",
+    "options": [
+     "By then the cost is highest.",
+     "It would eat the native plants too.",
+     "Swimmers carry far less than boats and trailers.",
+     "Right: it lowers the propagule pressure on the other lakes."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-13",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cane toads were brought to Queensland in 1935. In the first decades their front moved about 10 km a year, and by the early 2000s about 50 km a year (Phillips and colleagues, 2006). How many years does the front need for 600 km at the later speed?",
+   "why": {
+    "correct": "$\\frac{600}{50} = 12$ years. At the early speed it would have been 60."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the time at the early speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-14",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Toads at the front have longer legs than toads where the species has lived for long. Which explanation fits best?",
+   "options": [
+    "Long hops stretch the legs of each toad while it travels",
+    "The front runs through a region with better food",
+    "The fastest toads get there first and breed together",
+    "Toads with short legs are eaten by crocodiles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So an invasion can evolve while it is going on.",
+    "options": [
+     "Use does not change what is passed on to the young.",
+     "That could raise size, but it does not explain longer legs for their size.",
+     "Right: at the front, fast mates with fast in each generation. This speeds up the spread.",
+     "Nothing suggests such a choice, and toads are toxic."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-15",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Naturalized European plants in the US carry on average 84% fewer kinds of fungi than at home (Mitchell and Power, 2003). Which findings would support the idea that this release from enemies helps them? Select all that apply.",
+   "options": [
+    "The plants came mostly by ship",
+    "Species that lost more of their diseases are also the more harmful weeds",
+    "The plants also grow well in gardens in Europe",
+    "Native plants of the US carry fungi as well"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A field test would be stronger: keep enemies off plants in both regions and compare the gain.",
+    "options": [
+     "Not right: the way of travel says nothing about enemies.",
+     "Right: the study found such a link.",
+     "Not right: there they still have their enemies, so this does not test the idea.",
+     "Not right: this is true, but it does not show that the newcomers gain."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-16",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In small sown plots, more native species mean fewer invaders. Across whole regions, places with many native species also have many introduced ones. How can both be true?",
+   "options": [
+    "One of the two results comes from a mistake in counting the species in the field",
+    "Plots show competition, regions show that good conditions help both",
+    "Native species invite the introduced ones by feeding them",
+    "Plots are too small to contain any competition"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is called the invasion paradox. The answer depends on the scale of the study.",
+    "options": [
+     "Both have been found many times.",
+     "Right: rich soil, water and varied habitat favor natives and newcomers alike.",
+     "This is not needed to explain it.",
+     "Plants compete with their nearest neighbors, so a plot is enough."
+    ]
+   }
+  },
+  {
+   "id": "eco-invasive-species-ecology-17",
+   "unit": "global-change",
+   "topic": "invasive-species-ecology",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about biological control.",
+   "why": {
+    "correct": "The cane toad is the warning. It was released against beetles in sugar cane, without careful tests, and it became the pest."
+   },
+   "specific": {
+    "frame": "A beetle from the home region of a weed is tested on ___ plants before release. A good agent feeds on ___. After a successful release the weed is usually ___.",
+    "slots": {
+     "a": {
+      "label": "Tested on",
+      "options": [
+       "native and crop",
+       "no other"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Without tests nobody knows what else it eats."
+      }
+     },
+     "b": {
+      "label": "Feeds on",
+      "options": [
+       "the weed and little else",
+       "as many plants as possible"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Such an agent would become a pest itself."
+      }
+     },
+     "c": {
+      "label": "Afterwards the weed is",
+      "options": [
+       "rarer, but still there",
+       "gone for good"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If the weed vanished, the beetle would starve. A few plants usually remain."
+      }
+     }
+    },
+    "model": "It is tested on native and crop plants and should feed on the weed and little else. Afterwards the weed is rarer, but still there."
+   }
+  }
+ ]
+}
