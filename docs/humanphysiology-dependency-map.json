@@ -2174,7 +2174,10 @@
    "histamine",
    "hemoglobin",
    "antibody",
-   "antibodies"
+   "antibodies",
+   "growth hormone",
+   "steroid hormone",
+   "glucagon"
   ]
  },
  "concepts": [
@@ -6614,6 +6617,107 @@
    ]
   },
   {
+   "id": "peptide-hormone",
+   "term": "peptide hormone",
+   "aliases": [
+    "prohormone",
+    "preprohormone",
+    "polypeptide hormone"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "endocrine-signaling",
+    "exocytosis",
+    "translation"
+   ]
+  },
+  {
+   "id": "steroid-hormone",
+   "term": "steroid hormone",
+   "aliases": [],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "endocrine-signaling",
+    "nuclear-receptor"
+   ]
+  },
+  {
+   "id": "amine-hormone",
+   "term": "amine hormone",
+   "aliases": [
+    "amine hormones",
+    "tyrosine-derived hormone"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "endocrine-signaling",
+    "monoamine"
+   ]
+  },
+  {
+   "id": "hormone-binding-globulin",
+   "term": "binding globulin",
+   "aliases": [
+    "hormone-binding protein",
+    "hormone-binding globulin"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "steroid-hormone",
+    "affinity"
+   ]
+  },
+  {
+   "id": "hormone-half-life",
+   "term": "hormone half-life",
+   "aliases": [
+    "half-life of a hormone",
+    "plasma half-life"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "steady-state",
+    "turnover-time"
+   ]
+  },
+  {
+   "id": "pulsatile-secretion",
+   "term": "pulsatile secretion",
+   "aliases": [
+    "hormone pulse",
+    "pulsatile"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "endocrine-signaling"
+   ]
+  },
+  {
+   "id": "permissive-effect",
+   "term": "permissive effect",
+   "aliases": [
+    "permissiveness",
+    "hormone synergy",
+    "synergistic",
+    "synergism"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "receptor-regulation"
+   ]
+  },
+  {
+   "id": "hormone-immunoassay",
+   "term": "immunoassay",
+   "aliases": [
+    "ELISA"
+   ],
+   "taughtIn": "hormone-classes-levels",
+   "dependsOn": [
+    "affinity"
+   ]
+  },
+  {
    "id": "hematocrit",
    "term": "hematocrit",
    "aliases": [
@@ -7207,6 +7311,154 @@
    "taughtIn": "t-cells-antigens",
    "dependsOn": [
     "t-cell-receptor"
+   ]
+  },
+  {
+   "id": "plasma-cell",
+   "term": "plasma cell",
+   "aliases": [
+    "plasma cells"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "b-cell",
+    "clonal-selection"
+   ]
+  },
+  {
+   "id": "immunoglobulin",
+   "term": "immunoglobulin",
+   "aliases": [
+    "immunoglobulins",
+    "IgG",
+    "IgM",
+    "IgA",
+    "IgE",
+    "IgD"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "b-cell",
+    "antigen"
+   ]
+  },
+  {
+   "id": "variable-region",
+   "term": "variable region",
+   "aliases": [
+    "variable regions",
+    "constant region",
+    "Fc region"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "immunoglobulin"
+   ]
+  },
+  {
+   "id": "neutralization",
+   "term": "neutralizing antibody",
+   "aliases": [
+    "neutralizing antibodies",
+    "neutralization by antibody"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "immunoglobulin"
+   ]
+  },
+  {
+   "id": "class-switching",
+   "term": "class switching",
+   "aliases": [
+    "class switch"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "immunoglobulin",
+    "helper-t-cell"
+   ]
+  },
+  {
+   "id": "affinity-maturation",
+   "term": "affinity maturation",
+   "aliases": [
+    "germinal center",
+    "germinal centers"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "immunoglobulin",
+    "affinity"
+   ]
+  },
+  {
+   "id": "primary-secondary-response",
+   "term": "primary and secondary response",
+   "aliases": [
+    "primary response",
+    "secondary response",
+    "memory B cell",
+    "memory B cells"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "plasma-cell",
+    "class-switching"
+   ]
+  },
+  {
+   "id": "active-immunity",
+   "term": "active immunity",
+   "aliases": [],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "primary-secondary-response"
+   ]
+  },
+  {
+   "id": "passive-immunity",
+   "term": "passive immunity",
+   "aliases": [
+    "antivenom"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "immunoglobulin"
+   ]
+  },
+  {
+   "id": "vaccine",
+   "term": "vaccine",
+   "aliases": [
+    "vaccines",
+    "vaccination",
+    "vaccinated",
+    "toxoid"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "active-immunity"
+   ]
+  },
+  {
+   "id": "vaccine-efficacy",
+   "term": "vaccine efficacy",
+   "aliases": [],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "vaccine"
+   ]
+  },
+  {
+   "id": "herd-immunity",
+   "term": "herd immunity",
+   "aliases": [
+    "community immunity"
+   ],
+   "taughtIn": "antibodies-vaccines",
+   "dependsOn": [
+    "vaccine"
    ]
   },
   {
@@ -9014,6 +9266,69 @@
    ]
   },
   {
+   "id": "bicarbonate-reaction",
+   "term": "bicarbonate reaction",
+   "aliases": [
+    "carbonic acid",
+    "carbon dioxide hydration"
+   ],
+   "taughtIn": "carbon-dioxide-transport",
+   "dependsOn": []
+  },
+  {
+   "id": "carbonic-anhydrase",
+   "term": "carbonic anhydrase",
+   "aliases": [],
+   "taughtIn": "carbon-dioxide-transport",
+   "dependsOn": [
+    "bicarbonate-reaction"
+   ]
+  },
+  {
+   "id": "carbamino-compound",
+   "term": "carbamino compound",
+   "aliases": [
+    "carbaminohemoglobin",
+    "carbamino compounds",
+    "carbamino"
+   ],
+   "taughtIn": "carbon-dioxide-transport",
+   "dependsOn": []
+  },
+  {
+   "id": "chloride-shift",
+   "term": "chloride shift",
+   "aliases": [
+    "Hamburger shift"
+   ],
+   "taughtIn": "carbon-dioxide-transport",
+   "dependsOn": [
+    "antiporter",
+    "bicarbonate-reaction"
+   ]
+  },
+  {
+   "id": "haldane-effect",
+   "term": "Haldane effect",
+   "aliases": [],
+   "taughtIn": "carbon-dioxide-transport",
+   "dependsOn": [
+    "carbamino-compound",
+    "bicarbonate-reaction"
+   ]
+  },
+  {
+   "id": "co2-dissociation-curve",
+   "term": "carbon dioxide dissociation curve",
+   "aliases": [
+    "CO2 dissociation curve"
+   ],
+   "taughtIn": "carbon-dioxide-transport",
+   "dependsOn": [
+    "partial-pressure"
+   ]
+  },
+  {
    "id": "nephron",
    "term": "nephron",
    "aliases": [
@@ -9732,6 +10047,95 @@
    ]
   },
   {
+   "id": "sodium-balance",
+   "term": "sodium balance",
+   "aliases": [],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "mass-balance",
+    "extracellular-fluid"
+   ]
+  },
+  {
+   "id": "renin",
+   "term": "renin",
+   "aliases": [],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "afferent-arteriole"
+   ]
+  },
+  {
+   "id": "juxtaglomerular-cell",
+   "term": "juxtaglomerular cell",
+   "aliases": [
+    "juxtaglomerular cells",
+    "granular cells"
+   ],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "renin"
+   ]
+  },
+  {
+   "id": "angiotensin-converting-enzyme",
+   "term": "angiotensin-converting enzyme",
+   "aliases": [
+    "ACE"
+   ],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "renin"
+   ]
+  },
+  {
+   "id": "angiotensin-ii",
+   "term": "angiotensin II",
+   "aliases": [
+    "angiotensin"
+   ],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "renin",
+    "angiotensin-converting-enzyme"
+   ]
+  },
+  {
+   "id": "raas",
+   "term": "renin-angiotensin-aldosterone system",
+   "aliases": [
+    "RAAS",
+    "renin-angiotensin system",
+    "renin system"
+   ],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "angiotensin-ii"
+   ]
+  },
+  {
+   "id": "epithelial-sodium-channel",
+   "term": "epithelial sodium channel",
+   "aliases": [],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "principal-cell"
+   ]
+  },
+  {
+   "id": "atrial-natriuretic-peptide",
+   "term": "atrial natriuretic peptide",
+   "aliases": [
+    "ANP",
+    "natriuretic peptide",
+    "natriuretic"
+   ],
+   "taughtIn": "sodium-raas",
+   "dependsOn": [
+    "sodium-balance"
+   ]
+  },
+  {
    "id": "pancreatic-islet",
    "term": "pancreatic islet",
    "aliases": [
@@ -9888,7 +10292,7 @@
   },
   {
    "id": "diabetes-mellitus",
-   "term": "diabetes mellitus",
+   "term": "diabetes mellitus (disease)",
    "aliases": [
     "type 1 diabetes",
     "type 2 diabetes",
@@ -10202,23 +10606,10 @@
    ]
   },
   {
-   "id": "epidermis-dermis",
-   "term": "epidermis and dermis",
-   "aliases": [
-    "epidermis",
-    "dermis"
-   ],
-   "taughtIn": "temperature-regulation",
-   "dependsOn": [
-    "epithelial-tissue",
-    "connective-tissue"
-   ]
-  },
-  {
    "id": "dry-heat-exchange",
    "term": "dry heat exchange",
    "aliases": [
-    "radiation",
+    "heat radiation",
     "heat conduction",
     "heat convection"
    ],
@@ -10273,7 +10664,6 @@
    "id": "brown-adipose-tissue",
    "term": "brown adipose tissue",
    "aliases": [
-    "brown fat",
     "UCP1",
     "nonshivering thermogenesis"
    ],

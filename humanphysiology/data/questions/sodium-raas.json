@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "sodium-raas-s1": {
+   "kind": "quantitative",
+   "title": "Starting on salty food",
+   "text": "A volunteer eats 60 mmol of sodium a day for a week. On day 1 the diet changes to 210 mmol a day and stays there. Take all sodium that leaves the body as urine sodium.",
+   "invented": true,
+   "table": {
+    "caption": "A step up in salt (invented data for practice)",
+    "cols": [
+     "Day",
+     "Sodium eaten (mmol)",
+     "Sodium in urine (mmol)"
+    ],
+    "rows": [
+     [
+      "0",
+      "60",
+      "60"
+     ],
+     [
+      "1",
+      "210",
+      "95"
+     ],
+     [
+      "2",
+      "210",
+      "150"
+     ],
+     [
+      "3",
+      "210",
+      "185"
+     ],
+     [
+      "4",
+      "210",
+      "202"
+     ],
+     [
+      "5",
+      "210",
+      "210"
+     ]
+    ]
+   }
+  },
+  "sodium-raas-s2": {
+   "kind": "quantitative",
+   "title": "What makes a kidney release renin?",
+   "text": "A dog kidney is supplied by a pump, so that its pressure, its nerves and the fluid at the macula densa can be changed one at a time.",
+   "invented": true,
+   "table": {
+    "caption": "Renin release (invented data for practice)",
+    "cols": [
+     "Test",
+     "Renin release (times the start)"
+    ],
+    "rows": [
+     [
+      "Start, pressure 100 mmHg",
+      "1.0"
+     ],
+     [
+      "Pressure 70 mmHg",
+      "3.6"
+     ],
+     [
+      "Renal nerves stimulated",
+      "2.9"
+     ],
+     [
+      "Nerves stimulated, beta blocker given",
+      "1.1"
+     ],
+     [
+      "NaCl at the macula densa lowered",
+      "2.7"
+     ],
+     [
+      "NaCl lowered, beta blocker given",
+      "2.6"
+     ]
+    ]
+   }
+  },
+  "sodium-raas-s3": {
+   "kind": "quantitative",
+   "title": "Hormones in four people",
+   "text": "Values are compared with those of a healthy adult on the same diet. All cases are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "Renin",
+     "Angiotensin II",
+     "Aldosterone"
+    ],
+    "rows": [
+     [
+      "P1",
+      "High",
+      "High",
+      "High"
+     ],
+     [
+      "P2",
+      "Low",
+      "Low",
+      "High"
+     ],
+     [
+      "P3",
+      "High",
+      "Low",
+      "Low"
+     ],
+     [
+      "P4",
+      "High",
+      "High",
+      "Low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-sodium-raas-1",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the job of renin?",
+   "options": [
+    "It narrows arterioles throughout the body",
+    "It opens sodium channels in the collecting duct",
+    "It turns angiotensin I into angiotensin II",
+    "It cuts angiotensin I from a plasma protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Renin is an enzyme. Its release is the controlled step of the whole chain.",
+    "options": [
+     "That is an effect of angiotensin II.",
+     "Aldosterone does that.",
+     "That enzyme is ACE.",
+     "Right: the protein is angiotensinogen, made by the liver."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-2",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person has lost salt and water. Put the steps of the answer in order.",
+   "options": [
+    "The afferent arteriole is stretched less",
+    "Granular cells release renin",
+    "Angiotensin I is made in the blood",
+    "ACE turns it into angiotensin II",
+    "The adrenal cortex releases aldosterone",
+    "Principal cells take back more sodium"
+   ],
+   "why": {
+    "correct": "The first steps take minutes. The last needs an hour or more, because aldosterone works through genes."
+   }
+  },
+  {
+   "id": "hph-sodium-raas-3",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much sodium has the body gained by the end of day 5, in mmol?",
+   "stimulus": "sodium-raas-s1",
+   "why": {
+    "correct": "Each day adds what was eaten minus what left: 115 + 60 + 25 + 8 + 0 = 208 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        210
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        95,
+        150,
+        185,
+        202,
+        210
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        150
+       ]
+      },
+      "why": "The kidneys raised their output step by step. Subtract the urine of each day."
+     },
+     {
+      "value": 115,
+      "why": "That is day 1 alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-4",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Plasma sodium stays at 140 mmol/L. By how many liters did the extracellular fluid grow?",
+   "stimulus": "sodium-raas-s1",
+   "why": {
+    "correct": "208/140 = 1.5 L. The extra sodium stays outside the cells, and thirst and ADH bring the water that keeps the concentration at 140."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      208,
+      140
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        208
+       ]
+      },
+      "why": "Volume is amount divided by concentration, so 208 goes on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        208,
+        42
+       ]
+      },
+      "why": "Sodium is kept out of cells. It does not spread over the whole body water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-5",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On day 5 the volunteer is in a steady state again. What is different from day 0?",
+   "stimulus": "sodium-raas-s1",
+   "options": [
+    "Plasma sodium is higher, and body weight is the same",
+    "Intake, output and body weight are all higher",
+    "Output is higher, and body weight is the same",
+    "Nothing is different, since balance is zero on both days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The kidneys need the extra volume as a signal to go on excreting more.",
+    "options": [
+     "Osmoreceptors hold the concentration. The weight rose with the water.",
+     "Right: balance is back, but at a volume that is 1.5 L larger.",
+     "The sodium held back in the first four days brought water with it.",
+     "Balance is zero on both days, but the store of sodium has grown."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-6",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happened to renin between day 0 and day 5?",
+   "stimulus": "sodium-raas-s1",
+   "options": [
+    "It rose, because more sodium had to be excreted",
+    "It did not change, because plasma sodium did not change",
+    "It fell, because volume and tubular salt rose",
+    "It rose at first and then fell below the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low renin on a salty diet, high renin on a low salt diet. A single renin value has to be read together with salt intake.",
+    "options": [
+     "Renin leads to saving sodium. More of it would hinder the task.",
+     "Renin release does not follow the plasma concentration of sodium. It follows volume, pressure and tubular salt.",
+     "Right: all signals for its release got weaker. Less angiotensin II and aldosterone let more sodium pass.",
+     "Nothing in the first days asks for more renin."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-7",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which receptor carries the message from the nerves?",
+   "stimulus": "sodium-raas-s2",
+   "options": [
+    "A β receptor on the granular cells",
+    "An α1 receptor on the afferent arteriole",
+    "A baroreceptor in the carotid sinus",
+    "A muscarinic receptor on the macula densa"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the β1 type. This is one reason why beta blockers lower blood pressure.",
+    "options": [
+     "Right: a beta blocker removes almost the whole effect.",
+     "A beta blocker does not act on it, so the effect would have stayed.",
+     "The pump sets the pressure, and the sinus is not in this kidney.",
+     "A beta blocker would leave it alone."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-8",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows show?",
+   "stimulus": "sodium-raas-s2",
+   "options": [
+    "Low NaCl makes the renal nerves fire faster",
+    "The macula densa works while the pressure is low",
+    "Beta blockers make the macula densa blind to salt",
+    "The macula densa signal does not need the nerves"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three separate inputs: stretch, nerves and tubular salt.",
+    "options": [
+     "Then the beta blocker would have stopped the effect.",
+     "The pressure was not lowered in these tests.",
+     "The rise is nearly as large with the drug.",
+     "Right: the effect stays when the β receptors are blocked."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-9",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a person, a loss of blood changes all three inputs. In which direction?",
+   "stimulus": "sodium-raas-s2",
+   "options": [
+    "Less stretch, fewer nerve signals and less NaCl at the macula densa",
+    "Less stretch, more nerve signals and less NaCl at the macula densa",
+    "More stretch, more nerve signals and more NaCl at the macula densa",
+    "Less stretch, more nerve signals and more NaCl at the macula densa"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Several weak signals pointing the same way give a strong, safe answer.",
+    "options": [
+     "The baroreceptor reflex raises sympathetic firing.",
+     "Right: each of them raises renin.",
+     "With less blood the arteriole is stretched less, and less salt is filtered.",
+     "GFR drops and more salt is taken back upstream, so less is left at the macula densa."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-10",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has an adrenal gland that makes aldosterone on its own, without being told to?",
+   "stimulus": "sodium-raas-s3",
+   "options": [
+    "P1",
+    "P3",
+    "P2",
+    "P4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A low signal with a high product means the gland acts alone. This is primary aldosteronism.",
+    "options": [
+     "Here aldosterone is high because renin and angiotensin II are high.",
+     "Aldosterone is low in this person.",
+     "Right: the extra sodium and volume have turned renin off, and aldosterone stays high.",
+     "The gland does not answer although angiotensin II is high."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-11",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who takes a drug that blocks ACE?",
+   "stimulus": "sodium-raas-s3",
+   "options": [
+    "P1",
+    "P3",
+    "P2",
+    "P4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the step where high turns into low.",
+    "options": [
+     "Angiotensin II is high, so ACE works.",
+     "Right: the chain is cut between angiotensin I and II. Renin climbs because less angiotensin II holds it back.",
+     "Low angiotensin II goes with low renin here. There is no block between them.",
+     "Angiotensin II is high, so ACE works."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-12",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The adrenal cortex of P4 has been destroyed. What do you expect?",
+   "stimulus": "sodium-raas-s3",
+   "options": [
+    "Sodium loss, low blood pressure and high plasma potassium",
+    "Sodium gain, high blood pressure and low plasma potassium",
+    "Sodium loss, high blood pressure and low plasma potassium",
+    "Sodium gain, low blood pressure and normal plasma potassium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Angiotensin II is high and still narrows vessels, but it cannot replace the lost volume.",
+    "options": [
+     "Right: without aldosterone, sodium escapes and potassium is held back.",
+     "That is the picture in P2, where aldosterone is high.",
+     "Lost sodium means lost volume, and pressure falls.",
+     "Nothing here makes the kidney hold sodium."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-13",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A packet of instant noodles holds 1840 mg of sodium. How many mmol is that? (Na is 23.0 g/mol.)",
+   "why": {
+    "correct": "1840 mg / 23.0 mg per mmol = 80.0 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1840,
+      23
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.84,
+        23
+       ]
+      },
+      "why": "Divide the mass by the molar mass."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1840,
+        58.4
+       ]
+      },
+      "why": "58.4 g/mol is NaCl. The label gives sodium alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-14",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The kidneys filter 24,000 mmol of sodium a day. Without aldosterone, an extra 1.5% of it is not taken back. How many liters of extracellular fluid would be lost in a day, if the loss had the sodium concentration of plasma, 140 mmol/L?",
+   "why": {
+    "correct": "0.015 × 24,000 = 360 mmol, and 360/140 = 2.6 L. A small share of a large amount is a lot."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.015,
+        24000
+       ]
+      },
+      140
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "That is the sodium in mmol. Divide by 140 mmol/L."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.15,
+          24000
+         ]
+        },
+        140
+       ]
+      },
+      "why": "1.5% is 0.015 as a fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-15",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which actions of angiotensin II help to hold blood pressure up? Select all that apply.",
+   "options": [
+    "It narrows arterioles, so resistance rises",
+    "It opens the efferent arteriole of the kidney",
+    "It makes the proximal tubule take back more sodium",
+    "It tells the granular cells to release more renin"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It also releases aldosterone and ADH and causes thirst.",
+    "options": [
+     "Right: this works within seconds.",
+     "Not right: it narrows that arteriole, which protects GFR when pressure is low.",
+     "Right: it does so directly, before aldosterone acts further on.",
+     "Not right: it holds renin back. That is negative feedback."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-16",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person drinks salty broth and the atria are stretched. What does ANP do? Select all that apply.",
+   "options": [
+    "It releases aldosterone from the adrenal cortex",
+    "It opens more sodium channels in principal cells",
+    "It raises the release of renin",
+    "It widens the afferent arteriole, so GFR rises"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "In each of these it pulls against the renin system.",
+    "options": [
+     "Not right: it holds aldosterone back.",
+     "Not right: it closes them, by way of cGMP.",
+     "Not right: renin falls.",
+     "Right: more sodium is filtered and less is taken back."
+    ]
+   }
+  },
+  {
+   "id": "hph-sodium-raas-17",
+   "unit": "fluid-acid-base",
+   "topic": "sodium-raas",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person in a steady state eats 9.0 g of salt a day. NaCl is 58.4 g/mol. Sweat and feces take 14 mmol of sodium a day. Write the setup for the sodium in the urine of one day, in mmol. Then give the number.",
+   "why": {
+    "correct": "9.0 g is 154 mmol of NaCl and so 154 mmol of sodium. In a steady state all of it leaves, 14 mmol by other ways and 140 mmol in the urine."
+   },
+   "setup": {
+    "answer": "9.0/58.4*1000 - 14",
+    "mistakes": [
+     {
+      "expr": "9.0/58.4*1000 + 14",
+      "why": "In a steady state the two ways out add up to the intake. Subtract the 14 mmol."
+     },
+     {
+      "expr": "9.0/23.0*1000 - 14",
+      "why": "The 9.0 g are NaCl, so divide by 58.4 g/mol."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           9,
+           58.4
+          ]
+         },
+         1000
+        ]
+       },
+       14
+      ]
+     },
+     "prob": false,
+     "unit": "mmol",
+     "tol": 1
+    }
+   }
+  }
+ ]
+}
