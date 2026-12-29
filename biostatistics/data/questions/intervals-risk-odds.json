@@ -1,0 +1,788 @@
+{
+ "stimuli": {
+  "intervals-risk-odds-s1": {
+   "kind": "quantitative",
+   "title": "Lambs and pneumonia",
+   "text": "A farm vet follows 420 lambs through their first two months. Some are fed from a bottle and others by the ewe. The vet counts the lambs that get pneumonia.",
+   "invented": true,
+   "table": {
+    "caption": "Pneumonia in 420 lambs (invented data for practice)",
+    "cols": [
+     "Feeding",
+     "Pneumonia",
+     "No pneumonia",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Bottle",
+      "36",
+      "84",
+      "120"
+     ],
+     [
+      "Ewe",
+      "45",
+      "255",
+      "300"
+     ]
+    ]
+   }
+  },
+  "intervals-risk-odds-s2": {
+   "kind": "quantitative",
+   "title": "Cutting boards and a gut infection",
+   "text": "In a case-control study, 90 people with a gut infection and 180 healthy people say whether they cut raw meat on a wooden board.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a case-control analysis (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Cases: wooden board yes, no",
+      "54, 36"
+     ],
+     [
+      "Controls: wooden board yes, no",
+      "90, 90"
+     ],
+     [
+      "Odds ratio",
+      "1.50"
+     ],
+     [
+      "Log odds ratio",
+      "0.405"
+     ],
+     [
+      "Standard error of the log",
+      "0.262"
+     ],
+     [
+      "95% CI for the odds ratio",
+      "0.90 to 2.51"
+     ]
+    ]
+   }
+  },
+  "intervals-risk-odds-s3": {
+   "kind": "quantitative",
+   "title": "Four studies, four intervals",
+   "text": "Four cohort studies report a risk ratio for some exposure, with a 95% confidence interval.",
+   "invented": true,
+   "table": {
+    "caption": "Risk ratios from four studies (invented data for practice)",
+    "cols": [
+     "Study",
+     "People",
+     "Risk ratio",
+     "95% interval"
+    ],
+    "rows": [
+     [
+      "Ash",
+      "4,000",
+      "0.70",
+      "0.55 to 0.89"
+     ],
+     [
+      "Birch",
+      "1,500",
+      "1.30",
+      "0.90 to 1.88"
+     ],
+     [
+      "Cedar",
+      "90",
+      "3.00",
+      "0.80 to 11.3"
+     ],
+     [
+      "Dogwood",
+      "600,000",
+      "1.05",
+      "1.02 to 1.08"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-intervals-risk-odds-1",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the risk ratio, bottle against ewe.",
+   "stimulus": "intervals-risk-odds-s1",
+   "why": {
+    "correct": "The risks are $\\frac{36}{120} = 0.30$ and $\\frac{45}{300} = 0.15$, so the ratio is 2.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      36,
+      84,
+      45,
+      255
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        45
+       ]
+      },
+      "why": "Divide the risks, not the counts. The groups differ in size."
+     },
+     {
+      "from": {
+       "fn": "oddsRatio",
+       "args": [
+        36,
+        84,
+        45,
+        255
+       ]
+      },
+      "why": "That is the odds ratio. For a risk, divide by the row total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-2",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the standard error of the log risk ratio. Then give its value.",
+   "stimulus": "intervals-risk-odds-s1",
+   "why": {
+    "correct": "$\\sqrt{\\frac{1}{36} - \\frac{1}{120} + \\frac{1}{45} - \\frac{1}{300}} = \\sqrt{0.0383} = 0.196$."
+   },
+   "setup": {
+    "answer": "sqrt(1/36 - 1/120 + 1/45 - 1/300)",
+    "mistakes": [
+     {
+      "expr": "sqrt(1/36 + 1/84 + 1/45 + 1/255)",
+      "why": "That is the formula for the odds ratio. For risks, use cases and row totals, with minus signs."
+     },
+     {
+      "expr": "sqrt(1/36 + 1/120 + 1/45 + 1/300)",
+      "why": "Subtract 1 over the row total in each group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ciRR",
+      "args": [
+       36,
+       84,
+       45,
+       255,
+       0.95
+      ],
+      "pick": "se"
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-3",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The log of 2.0 is 0.693. Find the lower limit of the 95% interval for the risk ratio.",
+   "stimulus": "intervals-risk-odds-s1",
+   "why": {
+    "correct": "$0.693 - 1.96 \\times 0.196 = 0.309$, and $e^{0.309} = 1.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ciRR",
+     "args": [
+      36,
+      84,
+      45,
+      255,
+      0.95
+     ],
+     "pick": "lo"
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.19579
+         ]
+        }
+       ]
+      },
+      "why": "That is the limit on the log scale. Turn it back with e to that power."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          1.96,
+          0.19579
+         ]
+        }
+       ]
+      },
+      "why": "The standard error belongs to the log. Work on the log scale first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-4",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The upper limit is 2.94. What is the best summary?",
+   "stimulus": "intervals-risk-odds-s1",
+   "options": [
+    "A bottle doubles the risk of pneumonia in lambs, and at worst it triples it",
+    "Bottle-fed lambs had twice the risk, and 1.4 to 2.9 times fits the data",
+    "Between 1.4 and 2.9 lambs get pneumonia for each one that stays well",
+    "95% of bottle-fed lambs have 1.4 to 2.9 times the risk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It leaves out 1, so the difference is significant at the 0.05 level.",
+    "options": [
+     "The study did not assign the feeding. Weak lambs may be the ones that get a bottle.",
+     "Right: the estimate, the interval and no claim about a cause.",
+     "The interval holds plausible ratios of two risks. It does not count lambs.",
+     "The interval is about one value, the true risk ratio, and not about single lambs."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-5",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Check the output: write the setup for the standard error of the log odds ratio.",
+   "stimulus": "intervals-risk-odds-s2",
+   "why": {
+    "correct": "One over each of the four cells: $\\sqrt{0.0185 + 0.0278 + 0.0111 + 0.0111} = \\sqrt{0.0685} = 0.262$."
+   },
+   "setup": {
+    "answer": "sqrt(1/54 + 1/36 + 1/90 + 1/90)",
+    "mistakes": [
+     {
+      "expr": "1/54 + 1/36 + 1/90 + 1/90",
+      "why": "That is the variance of the log. Take the square root."
+     },
+     {
+      "expr": "sqrt(1/90 + 1/180)",
+      "why": "Use the four cells of the table, not the group totals."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ciOR",
+      "args": [
+       54,
+       36,
+       90,
+       90,
+       0.95
+      ],
+      "pick": "se"
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-6",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the interval say?",
+   "stimulus": "intervals-risk-odds-s2",
+   "options": [
+    "The odds of infection are 1.5 times as high because of wooden boards",
+    "Wooden boards are as safe as other boards, since 1 is in the interval",
+    "The result is significant, since most of the interval lies above 1",
+    "The data fit no link, and they also fit odds 2.5 times as high"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An interval around 1 means \"not settled\", not \"no effect\".",
+    "options": [
+     "The interval contains 1, and the design cannot name a cause by itself.",
+     "Values up to 2.5 are in the interval too.",
+     "What counts is whether 1 is inside. It is.",
+     "Right: both 1 and 2.5 are plausible, so the study is not conclusive."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-7",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the interval reach 1.01 above the estimate of 1.50, but just 0.60 below it?",
+   "stimulus": "intervals-risk-odds-s2",
+   "options": [
+    "It is symmetric on the log scale, not on the scale of ratios",
+    "There were more controls than cases in this study",
+    "An error was made, since an interval has to be symmetric",
+    "The odds ratio was rounded before the interval was made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A ratio can fall from 1 to 0 but rise from 1 without a limit. The log evens this out.",
+    "options": [
+     "Right: 1.50 ÷ 0.90 and 2.51 ÷ 1.50 are both 1.67.",
+     "The number of controls changes the width, not the lopsided shape.",
+     "Intervals for means are symmetric. Those for ratios are not.",
+     "Rounding is far too small to explain this."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-8",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The authors turn the table around and give the odds ratio for \"no wooden board\" against \"wooden board\". What do they get?",
+   "stimulus": "intervals-risk-odds-s2",
+   "options": [
+    "−1.50, with an interval from −2.51 to −0.90",
+    "0.50, with an interval from −0.51 to 1.10",
+    "0.67, with an interval from 0.40 to 1.11",
+    "1.50 again, since the data have not changed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On the log scale, turning around just changes the sign.",
+    "options": [
+     "A ratio has no negative values. Turning it around means dividing 1 by it.",
+     "Subtracting from 2 is not how a ratio turns around.",
+     "Right: 1/1.50, 1/2.51 and 1/0.90.",
+     "The data are the same, but the ratio now compares the other way round."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-9",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which results are significant at the 0.05 level? Select all that apply.",
+   "stimulus": "intervals-risk-odds-s3",
+   "options": [
+    "Ash",
+    "Birch",
+    "Cedar",
+    "Dogwood"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for 1, the value of no difference. 0 is not the null value of a ratio.",
+    "options": [
+     "Right: the whole interval lies below 1.",
+     "1 lies inside, near the lower end.",
+     "The estimate is large, but the interval contains 1.",
+     "Right: the interval leaves out 1, if only just."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-10",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about Cedar and Dogwood is right?",
+   "stimulus": "intervals-risk-odds-s3",
+   "options": [
+    "Cedar shows no link, and Dogwood shows a strong one",
+    "Cedar may hide a large effect, and Dogwood shows a tiny one",
+    "Cedar has the stronger evidence, since 3.00 is the larger ratio",
+    "Both have the same precision, since both report 95%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The estimate gives the size, and the interval gives the precision. The p-value mixes both.",
+    "options": [
+     "Cedar is compatible with a large effect. The effect in Dogwood is tiny.",
+     "Right: 90 people cannot settle much, and 600,000 can detect a 5% change.",
+     "Its interval runs from 0.8 to 11.3. That is little evidence.",
+     "95% is the confidence level. The widths differ a lot."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-11",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The margin on the log scale shows the precision. For Cedar, find the standard error of the log risk ratio from the interval.",
+   "stimulus": "intervals-risk-odds-s3",
+   "why": {
+    "correct": "The interval covers $2 \\times 1.96$ standard errors of the log. $\\frac{\\ln(11.3) - \\ln(0.80)}{3.92} = \\frac{2.648}{3.92} = 0.68$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          11.3,
+          0.8
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          11.3,
+          0.8
+         ]
+        },
+        3.92
+       ]
+      },
+      "why": "Take logs of the two limits first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            11.3,
+            0.8
+           ]
+          }
+         ]
+        },
+        1.96
+       ]
+      },
+      "why": "The distance between the limits is two margins, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-12",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A news story gives just the 95% interval of an odds ratio, 0.50 to 3.20. What was the odds ratio? (It lies in the middle on the log scale.)",
+   "why": {
+    "correct": "The middle on the log scale is the square root of the product: $\\sqrt{0.50 \\times 3.20} = \\sqrt{1.6} = 1.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        3.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.85,
+      "why": "That is the middle on the plain scale. A ratio sits in the middle on the log scale."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-13",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a trial, 0 of 20 people with a cream and 6 of 19 without it get a blister. Add 0.5 to each cell and find the odds ratio, cream against no cream.",
+   "why": {
+    "correct": "The cells become 0.5, 20.5, 6.5 and 13.5. $\\frac{0.5 \\times 13.5}{20.5 \\times 6.5} = \\frac{6.75}{133.25} = 0.051$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "oddsRatio",
+     "args": [
+      0.5,
+      20.5,
+      6.5,
+      13.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Without the 0.5 the odds ratio is 0, and its standard error cannot be worked out."
+     },
+     {
+      "from": {
+       "fn": "oddsRatio",
+       "args": [
+        0.5,
+        20,
+        6,
+        13
+       ]
+      },
+      "why": "Add 0.5 to all four cells, not just to the empty one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-14",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A case-control study has cells of 8, 192, 300 and 500. Which change would shorten the interval for the odds ratio the most?",
+   "options": [
+    "Doubling the 500",
+    "Doubling the 300",
+    "Doubling the 8",
+    "Doubling the 192"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The smallest cell rules the standard error. Many controls cannot make up for few exposed cases.",
+    "options": [
+     "1/500 is 0.002. Halving it changes almost nothing.",
+     "1/300 is 0.0033, a tiny part of the sum.",
+     "Right: 1/8 = 0.125 makes up most of the sum under the root.",
+     "1/192 is 0.0052, still small next to 0.125."
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-15",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small trial finds a risk ratio of 2.0 with a 95% interval from 1.0 to 4.0. A new trial is 4 times as large and gives the same risks. What is its lower limit?",
+   "why": {
+    "correct": "With 4 times as many people the standard error of the log is cut in half. The old lower arm was \"divide by 2\", so the new one is \"divide by $\\sqrt{2}$\": $\\frac{2.0}{1.414} = 1.41$. The upper limit is 2.83."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      {
+       "fn": "sqrt",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "Cutting the distance 2.0 − 1.0 in half works on the plain scale. Halve it on the log scale."
+     },
+     {
+      "value": 1,
+      "why": "The limit does move, because a larger trial has a smaller standard error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-16",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial, the risk ratio for a relapse is 0.80, new drug against old, with a 95% interval from 0.66 to 0.97. Complete the report.",
+   "why": {
+    "correct": "1 − 0.97 = 0.03 and 1 − 0.66 = 0.34."
+   },
+   "specific": {
+    "frame": "The risk of a relapse was ___ with the new drug. The true reduction may be ___. At α = 0.05 the difference is ___.",
+    "slots": {
+     "a": {
+      "label": "Estimate",
+      "options": [
+       "20% lower",
+       "80% lower",
+       "0.8 percentage points lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A ratio of 0.80 means 0.80 times the risk, so 20% less.",
+       "2": "A ratio says nothing about points without the risks."
+      }
+     },
+     "b": {
+      "label": "Interval",
+      "options": [
+       "as small as 3% or as large as 34%",
+       "between 66% and 97%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the ratios. The reduction is 1 minus the ratio."
+      }
+     },
+     "c": {
+      "label": "Decision",
+      "options": [
+       "significant",
+       "not significant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval leaves out 1."
+      }
+     }
+    },
+    "model": "The risk of a relapse was 20% lower with the new drug. The true reduction may be as small as 3% or as large as 34%. At α = 0.05 the difference is significant."
+   }
+  },
+  {
+   "id": "bst-intervals-risk-odds-17",
+   "unit": "categorical-tests",
+   "topic": "intervals-risk-odds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Why is the interval for a risk ratio built with logarithms?",
+   "options": [
+    "Logs make the numbers small enough to work out by hand",
+    "Logs turn a risk ratio into an odds ratio",
+    "Logs remove confounding from the comparison",
+    "Sample ratios are skewed, and their logs are close to normal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Build the interval where the distribution is symmetric, then turn the limits back.",
+    "options": [
+     "Computers do the work today. The reason is the shape of the distribution.",
+     "They do not. Both are logged in the same way.",
+     "No change of scale can do that.",
+     "Right: then an estimate plus or minus 1.96 standard errors works."
+    ]
+   }
+  }
+ ]
+}

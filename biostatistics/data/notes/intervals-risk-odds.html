@@ -1,0 +1,61 @@
+<p>People who type all day often get sore wrists. In a trial, 400 of them are randomly assigned to wear a soft splint at night or not. After six months 24 of 200 with a splint and 40 of 200 without one have wrist pain (invented data). The risks are 12% and 20%, so the risk ratio is 0.60.</p>
+<p>That is the estimate. How far off could it be? You know how to make an interval for the <i>difference</i>. Medical papers more often give one for the <i>ratio</i>.</p>
+
+<h2>Ratios are lopsided</h2>
+<p>A ratio cannot go below 0, but it can go as high as you like. "Half the risk" is 0.5 and "twice the risk" is 2, equally strong effects at unequal distances from 1. So sample ratios have a long tail to the right, and "estimate ± 1.96 standard errors" does not fit.</p>
+<figure id="fig-log" data-fig="intervals-log-makes-symmetric"><figcaption>Many imagined studies with a true ratio of 1. The log makes the distribution symmetric.</figcaption></figure>
+<p>The way out is the natural logarithm, ln. The log of 0.5 is −0.69 and the log of 2 is +0.69. Now they are mirror images, and no difference is $\ln(1) = 0$. So build the interval on the log scale, and then turn the limits back with $e^x$.</p>
+
+<h2>An interval for a risk ratio</h2>
+<p>Let <i>a</i> of $n_1$ and <i>c</i> of $n_2$ people have the outcome. The <b>standard error of the log risk ratio</b> is</p>
+<p>$$SE = \sqrt{\frac{1}{a} - \frac{1}{n_1} + \frac{1}{c} - \frac{1}{n_2}}$$</p>
+<div class="worked">
+<p><b>Worked problem: splints.</b> Find the 95% confidence interval for the risk ratio.</p>
+<p><b>1. Log of the ratio.</b> $\ln(0.60) = -0.511$.</p>
+<p><b>2. Standard error.</b> $\sqrt{\frac{1}{24} - \frac{1}{200} + \frac{1}{40} - \frac{1}{200}} = \sqrt{0.0567} = 0.238$.</p>
+<p><b>3. Limits on the log scale.</b> $-0.511 \pm 1.96 \times 0.238$ gives −0.977 and −0.044.</p>
+<p><b>4. Turn back.</b> $e^{-0.977} = 0.38$ and $e^{-0.044} = 0.96$.</p>
+<p><b>5. In words.</b> With a splint, the risk of wrist pain was 0.60 times as high. The data fit anything from 0.38 to 0.96 times. The interval leaves out 1, so the difference is significant at the 0.05 level.</p>
+<p><b>6. What it does not show.</b> The benefit may be large (a 62% lower risk) or hardly there (4% lower). And these are people who type all day, not all people.</p>
+</div>
+<figure id="fig-scales" data-fig="intervals-risk-ratio-scales"><figcaption>The right arm is longer on the plain scale. On the log scale both arms are equal.</figcaption></figure>
+<p>A quick check of any interval for a ratio: the estimate divided by the lower limit should equal the upper limit divided by the estimate. Here both are 1.6.</p>
+
+<h2>An interval for an odds ratio</h2>
+<p>The method is the same. Just the standard error changes, and it is easier to remember: one over each cell.</p>
+<p>$$SE = \sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}$$</p>
+<div class="worked">
+<p><b>Worked problem: ladders and back pain.</b> In a case-control study, 45 of 150 house painters with back pain and 36 of 200 without it carry their ladder on one shoulder. Find the odds ratio and its 95% interval.</p>
+<p><b>1. Cells.</b> Cases: 45 yes, 105 no. Controls: 36 yes, 164 no.</p>
+<p><b>2. Odds ratio.</b> $\frac{45 \times 164}{105 \times 36} = 1.95$, and $\ln(1.95) = 0.669$.</p>
+<p><b>3. Standard error.</b> $\sqrt{\frac{1}{45} + \frac{1}{105} + \frac{1}{36} + \frac{1}{164}} = 0.256$.</p>
+<p><b>4. Limits.</b> $0.669 \pm 1.96 \times 0.256$ gives 0.167 and 1.171. Turned back: 1.18 and 3.23.</p>
+<p><b>5. In words.</b> The odds of one-shoulder carrying are about twice as high in painters with back pain, with a 95% interval from 1.2 to 3.2. This is an association. Painters with pain may also have changed how they carry things.</p>
+</div>
+
+<h2>What makes the interval short?</h2>
+<p>Look under the root. The largest term comes from the <i>smallest</i> cell. With 8 exposed cases, 1/8 = 0.125 swamps everything else, even if there are thousands of controls. That is why studies of rare exposures give wide intervals.</p>
+<p>What if a cell is 0? Then the odds ratio is 0 or has no value, and 1/0 has no value either. A common way out is the <b>half-count correction</b>: add 0.5 to all four cells. It gives a rough answer. Exact methods on a computer do better.</p>
+
+<h2>Reading intervals in papers</h2>
+<table class="compare">
+<thead><tr><th>95% interval for a ratio</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>0.55 to 0.89</td><td>lower risk, clearly</td></tr>
+<tr><td>0.90 to 1.88</td><td>not settled, and a real increase is possible</td></tr>
+<tr><td>0.80 to 11.3</td><td>almost no information, because the study is too small</td></tr>
+<tr><td>1.02 to 1.08</td><td>higher risk, clearly, but by very little</td></tr>
+<tr><td>0.97 to 1.04</td><td>any effect is small, in either direction</td></tr>
+</tbody>
+</table>
+<p>Compare the second row with the last. Both contain 1, yet they say different things. "Not significant" alone would hide that.</p>
+<p>The match with a test is close but not perfect. A chi-square test and this interval use slightly different standard errors, so near the edge they can disagree.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Looking for 0 in the interval.</b> For a ratio, no difference is 1.</li>
+<li><b>Forgetting to turn the limits back.</b> A ratio cannot be negative. If you see −0.98, you are still on the log scale.</li>
+<li><b>Using log base 10.</b> Use ln, and turn back with <i>e</i>.</li>
+<li><b>Mixing the two formulas.</b> Risks use row totals with minus signs. Odds use the four cells with plus signs.</li>
+<li><b>Quoting just the estimate.</b> "Triples the risk" and "somewhere between 0.8 and 11 times" are the same study.</li>
+</ul>

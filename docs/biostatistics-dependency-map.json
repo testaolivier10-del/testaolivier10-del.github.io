@@ -5215,6 +5215,67 @@
    ]
   },
   {
+   "id": "data-transformation",
+   "term": "data transformation",
+   "aliases": [
+    "transformation of the data",
+    "transform the data",
+    "data transformations"
+   ],
+   "taughtIn": "data-transformations",
+   "dependsOn": [
+    "skewed-distribution"
+   ]
+  },
+  {
+   "id": "log-transformation",
+   "term": "log transformation",
+   "aliases": [
+    "log transform",
+    "log-transformed"
+   ],
+   "taughtIn": "data-transformations",
+   "dependsOn": [
+    "data-transformation",
+    "geometric-mean"
+   ]
+  },
+  {
+   "id": "square-root-transformation",
+   "term": "square root transformation",
+   "aliases": [
+    "square-root transformation"
+   ],
+   "taughtIn": "data-transformations",
+   "dependsOn": [
+    "data-transformation"
+   ]
+  },
+  {
+   "id": "arcsine-transformation",
+   "term": "arcsine transformation",
+   "aliases": [
+    "arcsine square root",
+    "angular transformation"
+   ],
+   "taughtIn": "data-transformations",
+   "dependsOn": [
+    "data-transformation"
+   ]
+  },
+  {
+   "id": "back-transformation",
+   "term": "back-transformation",
+   "aliases": [
+    "back-transform",
+    "back-transformed"
+   ],
+   "taughtIn": "data-transformations",
+   "dependsOn": [
+    "log-transformation"
+   ]
+  },
+  {
    "id": "goodness-of-fit-test",
    "term": "goodness-of-fit test",
    "aliases": [
@@ -5423,6 +5484,55 @@
    "taughtIn": "fisher-small-counts",
    "dependsOn": [
     "chi-square-independence"
+   ]
+  },
+  {
+   "id": "se-log-ratio",
+   "term": "standard error of a log ratio",
+   "aliases": [
+    "standard error of the log risk ratio",
+    "standard error of the log odds ratio"
+   ],
+   "taughtIn": "intervals-risk-odds",
+   "dependsOn": [
+    "standard-error",
+    "risk-ratio",
+    "odds-ratio"
+   ]
+  },
+  {
+   "id": "interval-risk-ratio",
+   "term": "confidence interval for a risk ratio",
+   "aliases": [
+    "interval for a risk ratio"
+   ],
+   "taughtIn": "intervals-risk-odds",
+   "dependsOn": [
+    "confidence-interval",
+    "se-log-ratio"
+   ]
+  },
+  {
+   "id": "interval-odds-ratio",
+   "term": "confidence interval for an odds ratio",
+   "aliases": [
+    "interval for an odds ratio"
+   ],
+   "taughtIn": "intervals-risk-odds",
+   "dependsOn": [
+    "confidence-interval",
+    "se-log-ratio"
+   ]
+  },
+  {
+   "id": "half-count-correction",
+   "term": "half-count correction",
+   "aliases": [
+    "Haldane-Anscombe correction"
+   ],
+   "taughtIn": "intervals-risk-odds",
+   "dependsOn": [
+    "interval-odds-ratio"
    ]
   },
   {
@@ -5695,6 +5805,95 @@
    "dependsOn": [
     "p-value",
     "multiple-testing-problem"
+   ]
+  },
+  {
+   "id": "post-hoc-test",
+   "term": "post hoc test",
+   "aliases": [
+    "post hoc comparison",
+    "post hoc",
+    "post-hoc test"
+   ],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "anova-f-test",
+    "multiple-testing-problem"
+   ]
+  },
+  {
+   "id": "tukey-hsd",
+   "term": "Tukey HSD",
+   "aliases": [
+    "Tukey's HSD",
+    "Tukey test",
+    "Tukey's test",
+    "Tukey-Kramer",
+    "Tukey method",
+    "honestly significant difference",
+    "Tukey"
+   ],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "post-hoc-test",
+    "family-wise-error-rate",
+    "mean-square"
+   ]
+  },
+  {
+   "id": "studentized-range",
+   "term": "studentized range",
+   "aliases": [],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "mean-square",
+    "standard-error"
+   ]
+  },
+  {
+   "id": "letter-display",
+   "term": "compact letter display",
+   "aliases": [
+    "letter display"
+   ],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "tukey-hsd"
+   ]
+  },
+  {
+   "id": "dunnett-test",
+   "term": "Dunnett's test",
+   "aliases": [
+    "Dunnett test",
+    "Dunnett"
+   ],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "post-hoc-test",
+    "control-group"
+   ]
+  },
+  {
+   "id": "planned-comparison",
+   "term": "planned comparison",
+   "aliases": [
+    "planned contrast",
+    "a priori comparison"
+   ],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "anova-f-test"
+   ]
+  },
+  {
+   "id": "contrast-means",
+   "term": "contrast (of means)",
+   "aliases": [],
+   "taughtIn": "post-hoc-planned",
+   "dependsOn": [
+    "planned-comparison",
+    "standard-error"
    ]
   }
  ],

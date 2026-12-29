@@ -1,0 +1,71 @@
+{
+ "topic": "intervals-risk-odds",
+ "hook": "\"Eating this triples your risk\", says the headline. In the paper the risk ratio is 3.0, with a 95% interval from 0.8 to 11.3. What would you tell a worried friend?",
+ "prereq": [
+  {
+   "q": "Which value of a risk ratio means \"no difference\"?",
+   "options": [
+    "1",
+    "0",
+    "0.5"
+   ],
+   "correct": 0,
+   "why": "Equal risks divide to 1.",
+   "review": "risk-ratio-difference"
+  },
+  {
+   "q": "How do you read a 95% confidence interval that contains the null value?",
+   "options": [
+    "The data do not rule out no difference",
+    "There is no difference",
+    "The study has an error"
+   ],
+   "correct": 0,
+   "why": "The null value is one of many plausible values.",
+   "review": "tests-match-intervals"
+  }
+ ],
+ "figure": {
+  "figure": "intervals-risk-ratio-scales",
+  "caption": "Lopsided on the plain scale, even on the log scale."
+ },
+ "chain": [
+  {
+   "cause": "A ratio cannot fall below 0 but can rise without a limit",
+   "effect": "sample ratios have a long right tail"
+  },
+  {
+   "cause": "You take the natural log",
+   "effect": "the distribution becomes nearly normal"
+  },
+  {
+   "cause": "You add and subtract 1.96 standard errors of the log",
+   "effect": "you have an interval on the log scale"
+  },
+  {
+   "cause": "You turn both limits back with e to the power",
+   "effect": "you have the interval for the ratio itself"
+  }
+ ],
+ "ideas": [
+  "Risk ratio: $SE = \\sqrt{\\frac{1}{a} - \\frac{1}{n_1} + \\frac{1}{c} - \\frac{1}{n_2}}$, where <i>a</i> and <i>c</i> are the cases.",
+  "Odds ratio: $SE = \\sqrt{\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} + \\frac{1}{d}}$ over the four cells.",
+  "Limits: $e^{\\ln(\\text{ratio}) \\pm 1.96 \\times SE}$.",
+  "Compare the interval with 1, not with 0."
+ ],
+ "misconception": {
+  "wrong": "The interval has to have the ratio in its exact middle.",
+  "right": "That holds for means and differences. A ratio is in the middle on the log scale, so the upper arm looks longer."
+ },
+ "check": [
+  "bst-intervals-risk-odds-1",
+  "bst-intervals-risk-odds-2",
+  "bst-intervals-risk-odds-3",
+  "bst-intervals-risk-odds-4",
+  "bst-intervals-risk-odds-6",
+  "bst-intervals-risk-odds-9",
+  "bst-intervals-risk-odds-12",
+  "bst-intervals-risk-odds-15"
+ ],
+ "summary": "A risk ratio or an odds ratio needs an interval. Take the log, go 1.96 standard errors both ways, and turn the limits back. The interval looks lopsided, and that is right. If it leaves out 1, the result is significant at the 0.05 level. The smallest cell of the table decides how wide it is."
+}
