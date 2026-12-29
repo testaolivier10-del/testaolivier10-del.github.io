@@ -111,21 +111,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "What is the difference between bioaccumulation and biomagnification?",
+   "q": "A substance has a trophic magnification factor of 0.4 in a lake. What does this mean?",
    "options": [
-    "The first is about plants, the second about animals",
-    "The first is about metals such as mercury, the second about pesticides",
-    "The first is in one body, the second from level to level",
-    "The first is harmless, the second is deadly"
+    "It is harmless to all animals of the lake",
+    "It kills 40% of the animals at each level",
+    "Its concentration falls from level to level",
+    "Its concentration rises by 40% with each level"
    ],
    "correct": 2,
    "why": {
-    "correct": "The second builds on the first.",
+    "correct": "A factor above 1 means biomagnification. A factor below 1 means that animals break the substance down or get rid of it.",
     "options": [
-     "Both can happen in either.",
-     "Mercury and DDT can do both.",
-     "Right: a fish collects a poison over its life, and its eater gets the load of many fish.",
-     "Harm depends on the substance and the amount."
+     "It can still harm the animals low in the web, or those that meet a lot of it.",
+     "The factor is about concentrations, not about deaths.",
+     "Right: each level holds about 0.4 times as much as the one below.",
+     "That would be a factor of 1.4."
     ]
    }
   },
@@ -214,22 +214,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "A trout eats many times its own mass in smelt. Why does the poison build up, though the food does not?",
+   "q": "Seals eat such fish too. Old female seals often hold much less PCB per gram of fat than old males with the same diet. What explains this best?",
    "stimulus": "toxins-ozone-s1",
    "options": [
-    "The food is respired, the poison stays",
-    "The trout makes new PCBs out of the fat of the smelt",
-    "The trout picks out the smelt with the most poison",
-    "The poison makes the smelt heavier than other food"
+    "Mothers pass much of it to their pups in fatty milk",
+    "Females can break PCBs down, and males are unable to",
+    "Females take PCBs up from the water, males from food",
+    "Mothers dilute it, since a pregnant seal drinks more water"
    ],
    "correct": 0,
    "why": {
-    "correct": "About a tenth of the energy goes up a level, but most of the poison does.",
+    "correct": "So the first pup of a young mother may start its life with a heavy load.",
     "options": [
-     "Right: energy and carbon leave the body, PCBs hardly do.",
-     "Animals cannot make PCBs.",
-     "It cannot tell, and the average already explains it.",
-     "A few nanograms per gram add no weight."
+     "Right: seal milk is very rich in fat, and the PCBs go along with it.",
+     "Neither can break most of them down.",
+     "Both get most of it from their food.",
+     "PCBs hardly dissolve in water, so drinking does not remove them."
     ]
    }
   },
@@ -396,29 +396,39 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the usual 300 units was missing on October 17?",
+   "q": "By what percent was the lowest value of 2026 below the 220 units that mark the edge of the hole?",
    "stimulus": "toxins-ozone-s3",
    "why": {
-    "correct": "$\\frac{300 - 105}{300} = 65\\%$."
+    "correct": "$\\frac{220 - 105}{220} = 52\\%$. Compared with the usual 300, about two thirds of the ozone was missing."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      195,
-      300
+      115,
+      220
      ]
     },
-    "prob": false,
     "unit": "%",
     "askUnit": false,
     "tol": 0.6,
     "mistakes": [
      {
-      "value": 35,
+      "from": {
+       "fn": "pct",
+       "args": [
+        105,
+        220
+       ]
+      },
       "why": "That is the share that was left."
+     },
+     {
+      "value": 65,
+      "why": "You compared with 300, the usual value. The question asks about 220."
      }
-    ]
+    ],
+    "prob": false
    }
   },
   {
@@ -456,22 +466,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Which effect on ecosystems follows directly from a thinner ozone layer?",
+   "q": "Some algae of the Antarctic sea make a sunscreen pigment when ultraviolet light is strong. What would you expect of them if the ozone layer were whole again?",
    "stimulus": "toxins-ozone-s3",
    "options": [
-    "More ultraviolet light harms DNA in algae and skin",
-    "More heat reaches the ground and melts the ice",
-    "More acid rain falls on the polar sea",
-    "More oxygen escapes from the air into space"
+    "Less pigment, and more energy left for growth",
+    "More pigment, as more ultraviolet light comes through",
+    "No growth, since algae need ultraviolet light to live",
+    "No change, since ozone has no effect on light"
    ],
    "correct": 0,
    "why": {
-    "correct": "Many organisms have sunscreens or repair their DNA, at a cost in energy.",
+    "correct": "Without a sunscreen, ultraviolet light damages DNA. With one, the algae pay in energy.",
     "options": [
-     "Right: plankton near the surface, eggs and larvae in shallow water are exposed.",
-     "The effect on temperature is small. Greenhouse gases cause the warming.",
-     "Acid rain comes from sulfur and nitrogen oxides.",
-     "Ozone loss does not drain oxygen."
+     "Right: the shield would be above them again, and the pigment costs energy to make.",
+     "A whole ozone layer lets less of it through.",
+     "Photosynthesis runs on visible light.",
+     "Ozone absorbs much of the ultraviolet light."
     ]
    }
   },
@@ -564,21 +574,21 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "A health office advises pregnant women to eat sardines rather than swordfish. Which reason fits this topic?",
+   "q": "A small shrimp is set free in a lake. It eats plankton, and small fish now eat the shrimp instead of the plankton. Lake trout eat the small fish as before. What do you expect for the mercury in the trout?",
    "options": [
-    "Sardines contain less fat, so they hold more mercury",
-    "Sardines feed lower in the web and live short lives",
-    "Sardines live in fresh water, where there is no mercury",
-    "Sardines are cooked, which destroys the mercury"
+    "It falls, since the trout have more kinds of food in the lake",
+    "It rises, since the food chain has one more step",
+    "It stays the same, since the water holds the same mercury",
+    "It falls to zero, since shrimp do not take up mercury"
    ],
    "correct": 1,
    "why": {
-    "correct": "Trophic position and age are the two things to ask about a fish.",
+    "correct": "Lakes with longer food chains tend to have more mercury in their top fish.",
     "options": [
-     "Less mercury is the reason for the advice.",
-     "Right: both keep their methylmercury low. Swordfish are large, old predators.",
-     "They live in the sea, and fresh water has mercury too.",
-     "Mercury is an element. Heat does not destroy it."
+     "The trout eat what they ate before.",
+     "Right: the small fish now feed one level higher, and so do the trout.",
+     "The same water can lead to very different top predators.",
+     "Shrimp get methylmercury from the plankton that they eat."
     ]
    }
   },
@@ -590,24 +600,24 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which facts help to explain why seals and polar bears in the Arctic carry industrial chemicals that were never used there? Select all that apply.",
+   "q": "Killer whales that hunt seals carry far more PCBs than those that eat salmon, though both swim along the same coast. Which facts help to explain this? Select all that apply.",
    "options": [
-    "Winds and currents carry the substances north",
-    "Cold makes the animals produce the substances",
-    "The animals stand high in the food web and have much fat",
-    "Snow breaks the substances down into stronger poisons"
+    "Seals feed at a higher trophic position than salmon do, on average",
+    "Seals make PCBs in their skin when the water is cold",
+    "Seal blubber is rich in the fat in which PCBs collect",
+    "Salmon break PCBs down before a whale can eat them"
    ],
    "correct": [
     0,
     2
    ],
    "why": {
-    "correct": "So a rule in one country is not enough. An international treaty, the Stockholm Convention, has listed such chemicals since 2004.",
+    "correct": "Such whales belong to the most polluted mammals in the sea.",
     "options": [
-     "Right: they evaporate in warm places and settle in cold ones.",
-     "Not right: they are made in factories.",
-     "Right: that is where such substances collect.",
-     "Not right: they last long in the cold and mostly stay as they are."
+     "Right: one more step multiplies the concentration once more.",
+     "Not right: people made PCBs in factories.",
+     "Right: PCBs dissolve in fat, and the whales eat the blubber.",
+     "Not right: PCBs hardly break down in any animal."
     ]
    }
   },
@@ -619,21 +629,21 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Below a sewage plant, many male fish carry egg yolk protein, which normally females make. Which study would best show that a hormone in the water is the cause?",
+   "q": "For three years a trace of a synthetic estrogen was added to a whole lake in Canada, and its minnows nearly died out (Kidd and colleagues, 2007). What do you need most before you blame the estrogen?",
    "options": [
-    "Count the fish above and below the plant for one day",
-    "Ask how many people take hormones in the town",
-    "Catch more males below the plant and measure the protein again",
-    "Keep males in tanks with and without the hormone"
+    "The depth and the area of the lake",
+    "The amount of estrogen that a town uses per year",
+    "The number of minnows ten years after the study",
+    "The minnows of similar lakes without added estrogen"
    ],
    "correct": 3,
    "why": {
-    "correct": "A whole lake test in Canada did this with a trace of synthetic estrogen. The minnow population collapsed within a few years and came back after the additions ended (Kidd and colleagues, 2007).",
+    "correct": "The team had such lakes, and counts from the years before. The minnows came back after the additions ended.",
     "options": [
-     "Numbers of fish do not show the effect on males.",
-     "It hints at a source but does not test an effect on fish.",
-     "This repeats the pattern without testing a cause.",
-     "Right: it changes one factor and has a control."
+     "They do not show what the minnows would have done without the estrogen.",
+     "That tells how likely such pollution is, not what it does.",
+     "A recovery supports the case, but a control is needed first.",
+     "Right: if minnows there did well in the same years, weather or disease in the region is not the cause."
     ]
    }
   }

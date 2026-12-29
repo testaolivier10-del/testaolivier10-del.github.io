@@ -60,29 +60,36 @@
   },
   "eutrophication-acid-rain-s3": {
    "kind": "quantitative",
-   "title": "Two lakes under the same rain",
-   "text": "Acid rain brings the same amount of acid to two lakes. The acid neutralizing capacity (ANC) is given in microequivalents per liter (µeq/L). When it falls below zero the lake turns acid.",
+   "title": "Calcium under a spruce forest",
+   "text": "A spruce forest stands on thin soil over granite. Acid rain was at its worst there around 1980. The table shows what enters and leaves the calcium that clay and humus hold in the soil.",
    "invented": true,
    "table": {
-    "caption": "Acid and two lakes (invented data for practice)",
+    "caption": "Calcium budget of a forest soil, in kg per hectare per year (invented data for practice)",
     "cols": [
-     "Lake",
-     "Rock below",
-     "ANC before (µeq/L)",
-     "Acid added over the years (µeq/L)"
+     "Flux",
+     "1980",
+     "2020"
     ],
     "rows": [
      [
-      "North Tarn",
-      "Granite",
-      "55",
-      "80"
+      "In: weathering of rock",
+      "3",
+      "3"
      ],
      [
-      "Marl Pond",
-      "Limestone",
-      "2,100",
-      "80"
+      "In: rain and dust",
+      "4",
+      "2"
+     ],
+     [
+      "Out: stored in new wood",
+      "4",
+      "2"
+     ],
+     [
+      "Out: washed out by rain",
+      "16",
+      "4"
      ]
     ]
    }
@@ -97,21 +104,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "What finally kills most fish in a lake that has been overfed with nutrients?",
+   "q": "What is the nutrient loading of a lake?",
    "options": [
-    "The nutrients, which poison their blood",
-    "The algae, which eat fish eggs",
-    "Lack of oxygen, when dead algae rot",
-    "The heat that algae give off as they grow"
+    "The amount of nutrients dissolved in its water today",
+    "The amount of algae that its nutrients can feed",
+    "The amount of nutrients that comes in per year",
+    "The highest input that the lake can bear without harm"
    ],
    "correct": 2,
    "why": {
-    "correct": "So the chain has several links: nutrients, bloom, death of the bloom, decay, lack of oxygen.",
+    "correct": "A load is a flux. It is often divided by the area of the lake.",
     "options": [
-     "At these levels phosphate and nitrate are not the main danger to fish.",
-     "Algae make their own food.",
-     "Right: decomposers use the oxygen up, above all near the bottom.",
-     "Algae do not warm a lake to a deadly level."
+     "That is a pool, or a concentration if you divide by the volume.",
+     "That is a result of the loading.",
+     "Right: it comes from pipes, streams, rain and the ground.",
+     "That is the critical load."
     ]
    }
   },
@@ -216,7 +223,7 @@
    "q": "The town can remove 90% of the phosphorus from the sewage. Is that enough?",
    "stimulus": "eutrophication-acid-rain-s1",
    "options": [
-    "Nearly: the load falls to 0.57, just below 0.60",
+    "Yes, but just barely: the load falls to 0.57, a little below 0.60",
     "No: the load stays above 1.0, since farmland is the largest source",
     "Yes: the load falls to 0.12, far below 0.60",
     "It depends on the number of fish, which is not given"
@@ -397,27 +404,33 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What is the ANC of North Tarn afterwards, in µeq/L?",
+   "q": "By how much did the calcium held in the soil change per year in 1980, in kg per hectare? Give a loss as a negative number.",
    "stimulus": "eutrophication-acid-rain-s3",
    "why": {
-    "correct": "$55 - 80 = -25$. The buffer is used up and the lake turns acid."
+    "correct": "In: $3 + 4 = 7$. Out: $4 + 16 = 20$. $7 - 20 = -13$ kg per hectare per year."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      55,
-      80
+      7,
+      20
      ]
     },
-    "prob": false,
-    "tol": 0.5,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 135,
-      "why": "Acid uses the capacity up. Subtract it."
+      "value": 13,
+      "why": "More goes out than comes in, so the change is negative."
+     },
+     {
+      "value": -9,
+      "why": "You left out the calcium that goes into new wood."
      }
-    ]
+    ],
+    "prob": false
    }
   },
   {
@@ -428,22 +441,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does Marl Pond hardly react?",
+   "q": "Why did so much more calcium wash out in 1980?",
    "stimulus": "eutrophication-acid-rain-s3",
    "options": [
-    "Limestone dissolves and uses up acid",
-    "Limestone keeps rain from reaching the pond",
-    "Limestone contains bacteria that eat sulfate",
-    "Limestone makes the pond deeper than the tarn"
+    "Hydrogen ions took its place on the clay",
+    "Trees gave calcium off through their roots",
+    "Sulfate turned the calcium back into granite",
+    "Granite gave off more calcium as it broke down"
    ],
    "correct": 0,
    "why": {
-    "correct": "This is why acid rain harmed lakes in Scandinavia, eastern Canada and the Adirondacks, on hard rock with thin soil, more than lakes on limestone.",
+    "correct": "This is cation exchange. Sulfate and nitrate in the water then carried the calcium along.",
     "options": [
-     "Right: carbonate takes up hydrogen ions. $2{,}100 - 80 = 2{,}020$, a loss of 4%.",
-     "The rain is the same.",
-     "The rock itself neutralizes the acid.",
-     "ANC is given per liter, so depth plays no part."
+     "Right: acid rain brought them, and the calcium that they pushed off went with the water.",
+     "Growing trees take calcium up, as the table shows.",
+     "Granite does not form in soil.",
+     "Weathering was the same in both years."
     ]
    }
   },
@@ -455,22 +468,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Rain has become much cleaner, but North Tarn recovers slowly. Why?",
+   "q": "Rain is much cleaner in 2020. Why does the soil still not recover?",
    "stimulus": "eutrophication-acid-rain-s3",
    "options": [
-    "Its fish give off acid as they breathe",
-    "Its water is too cold for chemistry",
-    "Clean rain adds more acid than acid rain",
-    "Its soils lost much of their calcium"
+    "Clean rain washes out more calcium than acid rain did",
+    "Spruce trees of today need no calcium",
+    "Weathering came to a stop when the rain got cleaner",
+    "Still no more calcium comes in than goes out"
    ],
    "correct": 3,
    "why": {
-    "correct": "At Hubbard Brook, calcium was added to a watershed as an experiment. Trees grew better there in the years after.",
+    "correct": "At Hubbard Brook, calcium was added to a whole watershed as an experiment. Trees grew better there in the years after.",
     "options": [
-     "CO₂ from fish is of no weight here.",
-     "Reactions with acid run in cold water too.",
-     "Clean rain is only slightly acid.",
-     "Right: weathering of granite replaces calcium and magnesium very slowly."
+     "It washes out 4 kg instead of 16.",
+     "They still store 2 kg per hectare in new wood each year.",
+     "It goes on at 3 kg a year.",
+     "Right: $3 + 2 - 2 - 4 = -1$. The loss has nearly stopped, but the lost store is not refilled."
     ]
    }
   },
@@ -482,28 +495,36 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Rain in clean air has a pH of about 5.6. How many times as much H⁺ does rain of pH 4.2 contain?",
+   "q": "A lake on granite has an acid neutralizing capacity of 42 microequivalents per liter. Acid rain uses up 5.0 of these a year, and weathering brings back 2.0. After how many years is the capacity used up?",
    "why": {
-    "correct": "$10^{5.6 - 4.2} = 10^{1.4} = 25$ times."
+    "correct": "The net loss is $5.0 - 2.0 = 3.0$ a year. $\\frac{42}{3.0} = 14$ years. A lake on limestone may start with 2,000 and hardly react."
    },
    "numeric": {
     "from": {
-     "fn": "pow",
+     "fn": "div",
      "args": [
-      10,
-      1.4
+      42,
+      3
      ]
     },
-    "prob": false,
-    "unit": "times",
+    "unit": "years",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.2,
     "mistakes": [
      {
-      "value": 1.4,
-      "why": "pH is a logarithm. Raise 10 to the difference."
+      "value": 8.4,
+      "why": "You left out what weathering brings back."
+     },
+     {
+      "value": 21,
+      "why": "You divided by what weathering brings back. Use the net loss."
+     },
+     {
+      "value": 6,
+      "why": "You added the two. Weathering works against the acid."
      }
-    ]
+    ],
+    "prob": false
    }
   },
   {
@@ -540,23 +561,23 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which gases lead to acid rain? Select all that apply.",
+   "q": "Which of these would lower the amount of acid that falls on a whole region? Select all that apply.",
    "options": [
-    "Methane from cattle",
-    "Sulfur dioxide from burning coal",
-    "Oxygen from forests",
-    "Water vapor from cooling towers"
+    "Taller chimneys on the coal power plants",
+    "Filters that take sulfur dioxide out of the smoke",
+    "Lime spread on the lakes that have turned acid",
+    "Filters that take soot out of the smoke, but no gases"
    ],
    "correct": [
     1
    ],
    "why": {
-    "correct": "Nitrogen oxides from engines and power plants are the other main cause.",
+    "correct": "Cutting nitrogen oxides from engines and power plants is the other main step.",
     "options": [
-     "Not right: it warms the climate but forms no strong acid.",
-     "Right: it becomes sulfuric acid in clouds.",
-     "Not right: oxygen alone makes no acid.",
-     "Not right: that is just water."
+     "Not right: the same acid comes down farther away.",
+     "Right: less sulfuric acid forms in the air.",
+     "Not right: this treats single lakes, and the acid keeps falling.",
+     "Not right: the acids form from the gases."
     ]
    }
   },

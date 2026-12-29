@@ -79,8 +79,8 @@
     ],
     "rows": [
      [
-      "Beech tree",
-      "0.3"
+      "Hickory tree",
+      "0.2"
      ],
      [
       "Meadow butterfly",
@@ -371,7 +371,7 @@
    "why": {
     "correct": "Many birds use both cues. Species that travel far from the tropics have even less information about spring in the north.",
     "options": [
-     "Right: day length is the same each year, so it does not follow the warming.",
+     "Right: the length of the day on April 15 is what it was in 1985, however warm the spring. So this cue does not follow the warming.",
      "A few more eggs add a few days at most, and nothing here points to it.",
      "Then the date would not matter to them, but tits feed their chicks mostly on them.",
      "Caterpillars do not fly."
@@ -442,35 +442,35 @@
    "topic": "species-climate-responses",
    "type": "setup",
    "practice": "2",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "How far does the range edge of the beech lag behind its climate on the plain after 60 years? Write the setup, then give the number in km.",
+   "q": "A nature reserve lies on the plain, 120 km north of the last hickories. How far north will the hickory have spread by the time its climate reaches the reserve? Write the setup, then give the number in km.",
    "stimulus": "species-climate-responses-s3",
    "why": {
-    "correct": "Each year the gap grows by $4.0 - 0.3 = 3.7$ km. $3.7 \\times 60 = 222$ km."
+    "correct": "The climate takes $\\frac{120}{4.0} = 30$ years to get there. In that time the hickory spreads $30 \\times 0.2 = 6$ km, so 114 km are missing."
    },
    "setup": {
-    "answer": "(4.0 - 0.3) * 60",
+    "answer": "120/(0.030/0.0075) * 0.2",
     "mistakes": [
      {
-      "expr": "4.0 * 60",
-      "why": "That is how far the climate moves. The beech spreads a little too."
+      "expr": "120 - 120/(0.030/0.0075) * 0.2",
+      "why": "That is the distance that is still missing. The question asks how far the hickory has come."
      },
      {
-      "expr": "0.3 * 60",
-      "why": "That is how far the beech gets."
+      "expr": "120/(0.030/0.0075)",
+      "why": "That is the time in years until the climate gets there. Multiply it by the speed of the hickory."
      }
     ],
     "then": {
      "from": {
       "fn": "mul",
       "args": [
-       3.7,
-       60
+       30,
+       0.2
       ]
      },
      "prob": false,
-     "tol": 2
+     "tol": 0.1
     }
    }
   },
@@ -509,7 +509,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 3,
-   "q": "Some foresters want to plant beech from the south farther north. Which statement is a fair summary of the debate about assisted migration?",
+   "q": "Some foresters want to plant hickory from the south farther north. Which statement is a fair summary of the debate about assisted migration?",
    "stimulus": "species-climate-responses-s3",
    "options": [
     "It is safe, since trees from the same continent do no harm anywhere on it",
@@ -596,7 +596,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "The tropics warm by 2.5 °C. The upper limit of the forest lizard rises by 0.1 °C for each degree of warming, through acclimatization. What margin is left, in °C?",
+   "q": "The tropics warm by 2.5 °C, and the forest lizard in the shade gets warmer by the same amount. Its upper limit rises by 0.1 °C for each degree of warming, through acclimatization. What margin is left, in °C?",
    "stimulus": "species-climate-responses-s4",
    "why": {
     "correct": "Body temperature rises by 2.5, the limit by $2.5 \\times 0.1 = 0.25$. $4.0 - 2.5 + 0.25 = 1.75$ °C."

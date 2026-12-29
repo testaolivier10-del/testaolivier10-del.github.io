@@ -268,37 +268,51 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "By what factor did the concentration of H⁺ rise from 1985 to 2024?",
+   "q": "What was the concentration of H⁺ in 2024, in nanomol per liter? (1 mol is 10<sup>9</sup> nanomol.)",
    "stimulus": "ocean-warming-acidification-s2",
    "why": {
-    "correct": "$10^{8.11 - 8.04} = 10^{0.07} = 1.17$, so 17% more."
+    "correct": "$10^{-8.04} = 9.1 \\times 10^{-9}$ mol per liter, which is 9.1 nanomol. In 1985 it was $10^{-8.11}$, or 7.8 nanomol. So H⁺ rose by 17%."
    },
    "numeric": {
     "from": {
-     "fn": "pow",
+     "fn": "mul",
      "args": [
-      10,
-      0.07
+      1000000000,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        -8.04
+       ]
+      }
      ]
     },
-    "prob": false,
-    "tol": 0.01,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.1,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        8.11,
-        8.04
+        1000000000,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -8.11
+         ]
+        }
        ]
       },
-      "why": "pH is a logarithm. Raise 10 to the difference."
+      "why": "That is the value for 1985."
      },
      {
-      "value": 0.07,
-      "why": "That is the change in pH. The factor is 10 to this power."
+      "value": 8.04,
+      "why": "That is the pH. The concentration is 10 to the power of minus pH."
      }
-    ]
+    ],
+    "prob": false
    }
   },
   {
@@ -359,22 +373,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "A headline says: \"The sea is now acid.\" Is this right?",
+   "q": "A sensor on a pier among seaweed shows a pH between 7.9 and 8.3 within a single day. Someone says that a change of 0.07 in 39 years therefore means nothing. Is this right?",
    "stimulus": "ocean-warming-acidification-s2",
    "options": [
-    "No: at pH 8.04 it is still slightly basic",
-    "No: the pH has gone up since 1985",
-    "Yes: each fall in pH below 8.2 makes water an acid",
-    "Yes: sea water has had a pH below 7 since the ocean formed"
+    "No: the average that the daily swing goes around has moved",
+    "No: the pH of the sea is steady over a day, so the sensor is broken",
+    "Yes: a trend smaller than the daily swing cannot be measured",
+    "Yes: living things set the pH of the sea, not CO₂ from the air"
    ],
    "correct": 0,
    "why": {
-    "correct": "What matters for shells is less the pH itself than the carbonate ions that disappear along with it.",
+    "correct": "Compare the tide and sea level: the tide is far larger, and the slow rise still floods new ground.",
     "options": [
-     "Right: neutral is about 7. \"Acidification\" names the direction.",
-     "It has gone down from 8.11 to 8.04.",
-     "Water is acid when it is below about 7.",
-     "It has been near 8 for a very long time."
+     "Right: the highs and the lows of the day both shift. Animals meet a pH that was rare before.",
+     "Photosynthesis by day and respiration at night move the pH near a shore.",
+     "With many measurements the swings average out, and the trend shows.",
+     "They cause the daily swing near the shore. The trend is seen in the open ocean and follows CO₂ in the air."
     ]
    }
   },
@@ -640,21 +654,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 2,
-   "q": "About what share of the extra heat from greenhouse gases has gone into the ocean?",
+   "q": "For three weeks in July a bay is at 19 °C. For that time of the year 15 °C is usual there. What is this called?",
    "options": [
-    "About 1%",
-    "About 25%",
-    "About 50%",
-    "More than 90%"
+    "Deoxygenation",
+    "Upwelling",
+    "Coral bleaching",
+    "A marine heatwave"
    ],
    "correct": 3,
    "why": {
-    "correct": "Heat that is stored in the deep will be felt for centuries.",
+    "correct": "The word is used when the sea is unusually warm for the place and the season for at least five days.",
     "options": [
-     "That is roughly the share of the air.",
-     "That is close to its share of the CO₂.",
-     "It is far more.",
-     "Right: water holds much heat, and there is a lot of it."
+     "That is a loss of oxygen. It can come along with the heat.",
+     "That brings cold water up from below.",
+     "That is what heat can do to corals. It is not a name for the heat.",
+     "Right: 19 °C would be nothing special in the tropics, but it is here."
     ]
    }
   },
