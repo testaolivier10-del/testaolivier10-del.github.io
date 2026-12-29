@@ -7,7 +7,7 @@ needed. Nothing here was checked against a source tonight. The rewritten items w
 - vaccines-immune-disorders notes, "When it goes wrong": a passage on blood that does not match, with the **Rh factor** (what it is, why contact comes first, pregnancy,
   prevention). It is plain text, not a concept in the map: Incomplete dominance already names Rh in one line and would then break the order check.
 
-## Overlap: ten sets rewritten, because another of our courses had nearly the same one
+## Overlap: nine sets and one item rewritten, because another of our courses had nearly the same one
 | Topic | Was | Too close to | Now |
 |---|---|---|---|
 | 29.1 set 1 | mucus speed in clean and smoky air | Microbiology barriers, "Smoke and clearance" | the slime on a carp |
