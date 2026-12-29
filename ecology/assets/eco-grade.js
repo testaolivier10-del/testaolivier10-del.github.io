@@ -196,7 +196,8 @@
        key with the unit "%" is in percent; any other is a decimal. */
     var pctKey = normUnit(N.unit) === '%', pctTyped = normUnit(unitTyped) === '%', v0 = p.value;
     if(pctTyped && !pctKey){
-      if(prob) p.value = v0 / 100;
+      /* 16% and 0.16 are the same number: a key with no unit takes the percent even with prob: false. */
+      if(prob || (!N.unit && near(v0 / 100, A, tol))) p.value = v0 / 100;
       else return { valid: true, correct: false, score: 0, value: v0, parts: { value: false, unit: null }, notes: ['This answer is a number' + (N.unit ? ' of ' + N.unit : '') + ', not a percent.'], mistake: null, right: 0, total: 1 };
     } else if(pctKey && prob && !pctTyped && (p.frac || Math.abs(v0) <= 1) && !near(v0, A, tol)){ p.value = v0 * 100; unitTyped = '%'; }
     var accepted = [N.unit].concat(N.units || []).filter(function(u){ return u != null && u !== ''; });

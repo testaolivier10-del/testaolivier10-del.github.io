@@ -57,5 +57,4 @@ Outlines (2026-12-28), from public syllabi of 14 to 18 colleges each: General Bi
 ## Progress (2026-12-29, 00:35)
 Written: Biostatistics complete; the other four within a few topics of complete (count `<key>/data/questions/`). Second read: Biostatistics complete, no wrong keys; the others under way (a chapter is
 read when `docs/college-courses-3-reviews/<key>-<chapter>-accuracy.md` exists).
-Next, in order: 1. finish writing and reading. 2. Percent answers: `college_author.py` set `prob: false` on every number, so 16% for 0.16 is refused; set it true where the answer is a chance or a
-share of a whole. 3. Course wide order check. 4. Covers, tools, trial build of every page. 5. The searches listed above. 6. Olivier looks, then decides about going live.
+Next, in order: 1. finish writing and reading. 2. Percent answers: fixed in the five graders (`<px>-grade.js`): a key with no unit takes 16% for 0.16. The six live college courses still refuse it; not touched, ask Olivier. 3. Course wide order check. 4. Covers, tools, trial build of every page. 5. The searches listed above. 6. Olivier looks, then decides about going live.
