@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "gradients-flow-resistance-s1": {
+   "kind": "quantitative",
+   "title": "Three organs side by side",
+   "text": "Blood leaves the large arteries at a mean pressure of 92 mmHg and reaches the large veins at 4 mmHg. The three organs lie side by side, so each has the same pressure difference. The flows are typical values for a resting adult, rounded.",
+   "invented": true,
+   "table": {
+    "caption": "Blood flow at rest (invented data for practice)",
+    "cols": [
+     "Organ",
+     "Blood flow (L/min)"
+    ],
+    "rows": [
+     [
+      "Both kidneys",
+      "1.10"
+     ],
+     [
+      "Brain",
+      "0.75"
+     ],
+     [
+      "Skin, in a cool room",
+      "0.30"
+     ]
+    ]
+   }
+  },
+  "gradients-flow-resistance-s2": {
+   "kind": "quantitative",
+   "title": "Pressure along a path",
+   "text": "Blood flows at 5.0 L/min through three segments in a row, one after the other. The graph gives the pressure at each point.",
+   "invented": true,
+   "figure": "gradients-pressure-profile"
+  },
+  "gradients-flow-resistance-s3": {
+   "kind": "quantitative",
+   "title": "A swimmer in cold water",
+   "text": "A swimmer with a skin temperature of 33 °C rests in water at 15 °C. Heat flows from the skin to the water. It follows the same rule: heat flow = temperature difference / resistance to heat.",
+   "invented": true,
+   "table": {
+    "caption": "Heat loss at rest (invented data for practice)",
+    "cols": [
+     "Clothing",
+     "Heat loss (watts)"
+    ],
+    "rows": [
+     [
+      "Swimsuit",
+      "600"
+     ],
+     [
+      "Thin wetsuit",
+      "240"
+     ],
+     [
+      "Thick wetsuit",
+      "120"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-gradients-flow-resistance-1",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets how much blood flows through a vessel?",
+   "options": [
+    "The pressure at its start, whatever the pressure at its end",
+    "The volume of blood that the vessel contains",
+    "The pressure difference between its ends and its resistance",
+    "The average of the pressures at its two ends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a difference that drives flow, not a level.",
+    "options": [
+     "If the pressure at the end were just as high, nothing would flow.",
+     "A full vessel with equal pressure at both ends has no flow.",
+     "Right: flow = pressure difference / resistance.",
+     "Two vessels can have the same average and very different flows."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-2",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is an example of bulk flow?",
+   "options": [
+    "Air streaming down the windpipe",
+    "Oxygen spreading from the lung into the blood",
+    "Sodium ions passing through a gate in a membrane",
+    "Heat passing from the core of the body to the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In bulk flow everything moves along together, like a river with whatever floats in it.",
+    "options": [
+     "Right: the whole mixture of gases moves together, pushed by a pressure difference.",
+     "Only oxygen goes that way, down its own concentration gradient.",
+     "Single ions move, driven by concentration and voltage.",
+     "That is a flow of energy, driven by a temperature difference."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-3",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the resistance of the two kidneys together, in mmHg per L/min?",
+   "stimulus": "gradients-flow-resistance-s1",
+   "why": {
+    "correct": "$R = \\frac{\\Delta P}{\\text{flow}} = \\frac{92 - 4}{1.10} = \\frac{88}{1.10} = 80$ mmHg per L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        92,
+        4
+       ]
+      },
+      1.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        92,
+        1.1
+       ]
+      },
+      "why": "You used the arterial pressure alone. Subtract the pressure in the veins first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        88,
+        1.1
+       ]
+      },
+      "why": "You multiplied. Flow = difference / resistance, so resistance = difference / flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-4",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large as the resistance of the kidneys is the resistance of the skin?",
+   "stimulus": "gradients-flow-resistance-s1",
+   "why": {
+    "correct": "The pressure difference is the same, so resistance goes as 1/flow: $\\frac{1.10}{0.30} = 3.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.1,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        1.1
+       ]
+      },
+      "why": "That is upside down. Less flow under the same pressure difference means more resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-5",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a hot room, vessels in the skin widen, and the skin's resistance falls to one tenth. The pressures stay the same. What is the blood flow in the skin now, in L/min?",
+   "stimulus": "gradients-flow-resistance-s1",
+   "why": {
+    "correct": "Flow is inversely proportional to resistance. One tenth of the resistance gives ten times the flow: $0.30 \\times 10 = 3.0$ L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.1
+       ]
+      },
+      "why": "Less resistance means more flow, so multiply by 10 and do not divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-6",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The vessels in the skin have widened. The pressures stay the same. What happens to the flow through the brain?",
+   "stimulus": "gradients-flow-resistance-s1",
+   "options": [
+    "It rises, because the resistance of the whole body has fallen",
+    "It stays the same",
+    "It falls, because the skin takes blood away from the brain",
+    "It falls to one tenth, like the resistance of the skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why steady arterial pressure matters: each organ can then set its own flow by its own resistance. The heart has to pump more to keep the pressure up.",
+    "options": [
+     "More blood flows in total, but the brain's own difference and resistance are unchanged.",
+     "Right: the brain still has 88 mmHg across it and the same resistance.",
+     "This would happen if the arterial pressure fell. Here it is held steady.",
+     "The resistance of the skin sets the flow through the skin."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-7",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pressure difference across segment 2, in mmHg?",
+   "stimulus": "gradients-flow-resistance-s2",
+   "why": {
+    "correct": "The pressure falls from 90 to 35 mmHg: $90 - 35 = 55$ mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        25
+       ]
+      },
+      "why": "That is the difference across the whole path. Read the two ends of segment 2."
+     },
+     {
+      "value": 35,
+      "why": "That is the pressure at the end of the segment. Subtract it from the pressure at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-8",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of the whole path, in mmHg per L/min?",
+   "stimulus": "gradients-flow-resistance-s2",
+   "why": {
+    "correct": "$\\frac{100 - 25}{5.0} = 15$ mmHg per L/min. The parts agree: $\\frac{10}{5} + \\frac{55}{5} + \\frac{10}{5} = 2 + 11 + 2 = 15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        25
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        55,
+        5
+       ]
+      },
+      "why": "That is segment 2 alone. Take the difference from the start to the end of the path."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        5
+       ]
+      },
+      "why": "Use the difference between the two ends, not the first pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-9",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can you see from the graph alone which segment has the most resistance?",
+   "stimulus": "gradients-flow-resistance-s2",
+   "options": [
+    "It is the segment with the highest pressure",
+    "It is the longest segment on the axis",
+    "It is the segment through which the blood flows most slowly",
+    "It is the segment where the pressure falls most"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For segments in a row the flow is the same, so the drop in pressure shows the resistance.",
+    "options": [
+     "A level of pressure says nothing about what is lost along the way.",
+     "All three have the same length here, and yet they differ.",
+     "All of the blood passes through each segment in turn, so the flow is the same.",
+     "Right: at the same flow, a larger drop means a larger resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-10",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The resistance of segment 2 falls to half, and the pressures at the two ends of the path stay at 100 and 25 mmHg. What is the new flow, in L/min?",
+   "stimulus": "gradients-flow-resistance-s2",
+   "why": {
+    "correct": "The new resistance is $2 + 5.5 + 2 = 9.5$, so the flow is $\\frac{75}{9.5} = 7.9$ L/min. It does not double, because two segments have not changed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      75,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        5.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Only segment 2 has half the resistance. The other two still add 2 each."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        55,
+        9.5
+       ]
+      },
+      "why": "Use the difference across the whole path, 75 mmHg, with the resistance of the whole path."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-11",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the resistance to heat with the thin wetsuit, in °C per watt. Then give the number.",
+   "stimulus": "gradients-flow-resistance-s3",
+   "why": {
+    "correct": "The difference is $33 - 15 = 18$ °C, and $\\frac{18}{240} = 0.075$ °C per watt."
+   },
+   "setup": {
+    "answer": "(33 - 15) / 240",
+    "mistakes": [
+     {
+      "expr": "240 / (33 - 15)",
+      "why": "That is upside down. It gives the watts for each degree."
+     },
+     {
+      "expr": "(33 + 15) / 240",
+      "why": "The gradient is a difference, so subtract the two temperatures."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       18,
+       240
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-12",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which water temperature would the swimmer in a swimsuit lose as little as 120 watts? Give °C.",
+   "stimulus": "gradients-flow-resistance-s3",
+   "why": {
+    "correct": "The resistance in a swimsuit is $\\frac{18}{600} = 0.03$ °C per watt. For 120 watts the difference must be $120 \\times 0.03 = 3.6$ °C, so the water is at $33 - 3.6 = 29.4$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      33,
+      {
+       "fn": "mul",
+       "args": [
+        120,
+        {
+         "fn": "div",
+         "args": [
+          18,
+          600
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is the temperature difference. Subtract it from the skin temperature."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        5
+       ]
+      },
+      "why": "A fifth of the heat loss needs a fifth of the difference, not a fifth of the water temperature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-13",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wetsuit cuts the heat loss. Which part of the rule does it change?",
+   "stimulus": "gradients-flow-resistance-s3",
+   "options": [
+    "The gradient, because the water in the suit is warm",
+    "The resistance, because it adds a slow layer to cross",
+    "Neither, because the suit makes heat of its own",
+    "Both, because cold water stays away from the skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You can cut a flow in two ways: make the difference smaller, or make the path harder.",
+    "options": [
+     "The skin and the sea are still at 33 °C and 15 °C, so the difference between them is the same.",
+     "Right: the difference is the same, but the path is harder to cross.",
+     "A suit makes no heat. It slows the loss.",
+     "The two ends of the path, skin and sea, are unchanged."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-14",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vessel J has 120 mmHg at its start and 110 mmHg at its end. Vessel K has 60 and 20 mmHg. Their resistances are the same. What is true?",
+   "options": [
+    "J has more flow, because its pressures are higher",
+    "Both have the same flow, because their resistances are the same",
+    "K has 4 times the flow of J",
+    "K has a third of the flow of J"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always subtract first.",
+    "options": [
+     "The levels do not count. The difference in J is only 10 mmHg.",
+     "Equal resistance gives equal flow only with equal differences.",
+     "Right: the differences are 40 and 10 mmHg.",
+     "This compares the average pressures, 40 and 115 mmHg."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-15",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about how the body keeps blood flowing.",
+   "why": {
+    "correct": "A flow evens out the gradient that drives it. Something has to rebuild the gradient all the time."
+   },
+   "specific": {
+    "frame": "Blood runs from ___ pressure. As it flows, the pressure difference would ___ unless energy is spent. The energy comes from ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "high to low",
+       "low to high",
+       "the center outward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be uphill. Fluid moves toward the lower pressure.",
+       "2": "Half of the blood is on its way back to the center at any time."
+      }
+     },
+     "b": {
+      "label": "Without energy",
+      "options": [
+       "fade away",
+       "grow",
+       "reverse"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Flow moves fluid from the high side to the low side, which evens them out.",
+       "2": "It would reach zero, and then flow would stop."
+      }
+     },
+     "c": {
+      "label": "Source of the energy",
+      "options": [
+       "the heart muscle",
+       "the resistance of the vessels",
+       "gravity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Resistance uses up energy. It does not supply any.",
+       "2": "Gravity helps in one direction and hinders in the other. It cannot drive a circle."
+      }
+     }
+    },
+    "model": "Blood runs from high to low pressure. The pressure difference would fade away unless energy is spent. The energy comes from the heart muscle."
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-16",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A path has a pressure difference and a resistance. Which changes would double the flow? Select all that apply.",
+   "options": [
+    "Doubling both the difference and the resistance",
+    "Doubling the difference at the same resistance",
+    "Adding the same pressure to both ends",
+    "Halving the resistance at the same difference"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Write flow = difference / resistance and put in simple numbers, such as 10/5.",
+    "options": [
+     "Not right: the two cancel, and the flow stays the same.",
+     "Right: flow is proportional to the difference.",
+     "Not right: the difference does not change.",
+     "Right: flow is inversely proportional to resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-gradients-flow-resistance-17",
+   "unit": "physiology-foundations",
+   "topic": "gradients-flow-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells use up oxygen all the time. How does this keep oxygen flowing into them?",
+   "options": [
+    "It keeps the concentration inside low, so the gradient stays",
+    "It lowers the resistance of the cell membrane to the oxygen outside",
+    "It pulls oxygen in by using ATP",
+    "It raises the concentration inside, which draws in more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A flow lasts as long as its gradient. Here the gradient is kept up by use at the far end and by breathing at the near end.",
+    "options": [
+     "Right: oxygen moves toward the place where it is used up.",
+     "Use of oxygen does not change the membrane.",
+     "No pump is needed. The gradient does the work.",
+     "A higher level inside would shrink the gradient."
+    ]
+   }
+  }
+ ]
+}
