@@ -1,0 +1,166 @@
+{
+ "id": "frq-muscle-cyclist-hill",
+ "type": "problem",
+ "points": 9,
+ "title": "A cyclist on a hill",
+ "units": [
+  "muscle-physiology"
+ ],
+ "topics": [
+  "length-tension-force-velocity",
+  "muscle-energy-fiber-types",
+  "twitch-tetanus-motor-units"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The same hill in three gears",
+  "invented": true,
+  "text": "A cyclist rides up a short, steep hill at full effort in three gears, on three different days. The table gives the average push of the leg muscles and how fast they shorten. The largest isometric force of these muscles is 1500 N.",
+  "table": {
+   "caption": "Force and speed of shortening (invented data for practice)",
+   "cols": [
+    "Gear",
+    "Force (N)",
+    "Speed of shortening (m/s)"
+   ],
+   "rows": [
+    [
+     "High",
+     "1200",
+     "0.05"
+    ],
+    [
+     "Middle",
+     "500",
+     "0.28"
+    ],
+    [
+     "Low",
+     "150",
+     "0.62"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the power in each gear. In which gear is the hill climbed fastest?",
+   "rubric": [
+    {
+     "point": "High: 1200 × 0.05 = 60 W.",
+     "accept": [
+      "60 W"
+     ]
+    },
+    {
+     "point": "Middle: 500 × 0.28 = 140 W. Low: 150 × 0.62 = 93 W.",
+     "accept": [
+      "140 and 93"
+     ]
+    },
+    {
+     "point": "The middle gear, since it gives the most power.",
+     "accept": [
+      "middle"
+     ]
+    }
+   ],
+   "sample": "Power is force times speed. High gear: 1200 × 0.05 = 60 W. Middle gear: 500 × 0.28 = 140 W. Low gear: 150 × 0.62 = 93 W. Lifting the same weight up the same hill takes the same work, so the most power gives the shortest time: the middle gear.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       500,
+       0.28
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1200,
+         0.05
+        ]
+       },
+       "why": "That is the high gear. Enter the largest of the three."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain with cross-bridges why the muscles shorten so slowly in the high gear.",
+   "rubric": [
+    {
+     "point": "A heavy load means that more force is needed, so more heads must be attached at any moment.",
+     "accept": [
+      "heads stay attached longer"
+     ]
+    },
+    {
+     "point": "Heads finish their stroke slowly under the load, and shortening is slow. At the isometric force the speed would be zero.",
+     "accept": [
+      "force-velocity relationship"
+     ]
+    }
+   ],
+   "sample": "In the high gear the load is 1200 N, 80% of the largest force. Many heads have to be attached at the same time, and under this load each takes longer to finish its stroke and let go. So the filaments slide slowly. At 1500 N they would not slide at all."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The climb lasts 40 s. Name the two largest sources of ATP over this time, and say which source was largest in the first 5 s.",
+   "rubric": [
+    {
+     "point": "Glycolysis to lactate and aerobic metabolism.",
+     "accept": [
+      "glycolysis and oxidative phosphorylation"
+     ]
+    },
+    {
+     "point": "First 5 s: phosphocreatine (with the ATP store).",
+     "accept": [
+      "phosphocreatine"
+     ]
+    }
+   ],
+   "sample": "Over 40 s glycolysis gives the largest share, about half, and aerobic metabolism comes next as it speeds up. In the first 5 s phosphocreatine supplies the most, because it remakes ATP in a single step."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Near the top the cyclist’s power drops, although ATP in the muscle is still at 70% of its resting value. Give one cause of the fatigue, and say which motor units have lost the most force.",
+   "rubric": [
+    {
+     "point": "One cause: phosphate has built up, less calcium is released, potassium has gathered outside the fibers, or the drive from the brain has fallen.",
+     "accept": [
+      "any one named cause with its effect"
+     ]
+    },
+    {
+     "point": "The large, fast units with type IIx fibers.",
+     "accept": [
+      "fast glycolytic units"
+     ]
+    }
+   ],
+   "sample": "Phosphate from phosphocreatine has built up. It weakens the pull of the cross-bridges and disturbs the release of Ca<sup>2+</sup>. The units that lose most force are the large, fast ones with type IIx fibers, which rely on glycolysis. The slow units keep nearly all of theirs."
+  }
+ ]
+}
