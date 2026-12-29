@@ -1,0 +1,739 @@
+{
+ "stimuli": {
+  "blocking-factorial-designs-s1": {
+   "kind": "quantitative",
+   "title": "Lettuce on four benches",
+   "text": "A greenhouse has four benches. Bench 1 stands by the cool wall and bench 4 on the sunny side. Each bench holds three trays of lettuce: no fertilizer, fertilizer A and fertilizer B, placed by lot.",
+   "invented": true,
+   "table": {
+    "caption": "Harvest in grams per plant (invented data for practice)",
+    "cols": [
+     "Bench",
+     "No fertilizer",
+     "Fertilizer A",
+     "Fertilizer B"
+    ],
+    "rows": [
+     [
+      "1",
+      "82",
+      "90",
+      "97"
+     ],
+     [
+      "2",
+      "94",
+      "103",
+      "108"
+     ],
+     [
+      "3",
+      "110",
+      "117",
+      "125"
+     ],
+     [
+      "4",
+      "122",
+      "131",
+      "138"
+     ]
+    ]
+   }
+  },
+  "blocking-factorial-designs-s2": {
+   "kind": "quantitative",
+   "title": "One sock per nurse",
+   "text": "Do compression socks reduce swelling? Six nurses each wear a sock on one leg for a long shift, and a coin decides which leg. The table shows how much each lower leg swelled, in mL.",
+   "invented": true,
+   "table": {
+    "caption": "Swelling after the shift (mL) (invented data for practice)",
+    "cols": [
+     "Nurse",
+     "Leg with sock",
+     "Leg without sock"
+    ],
+    "rows": [
+     [
+      "1",
+      "40",
+      "62"
+     ],
+     [
+      "2",
+      "85",
+      "110"
+     ],
+     [
+      "3",
+      "22",
+      "41"
+     ],
+     [
+      "4",
+      "130",
+      "148"
+     ],
+     [
+      "5",
+      "64",
+      "90"
+     ],
+     [
+      "6",
+      "55",
+      "79"
+     ]
+    ]
+   }
+  },
+  "blocking-factorial-designs-s3": {
+   "kind": "quantitative",
+   "title": "Tadpoles, warmth and food",
+   "text": "A team raises tadpoles in tanks at two temperatures and with three amounts of food. Each combination gets 4 tanks, by lot. The table shows the mean mass at 5 weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Mean mass in mg (invented data for practice)",
+    "cols": [
+     "Water",
+     "Low food",
+     "Medium food",
+     "High food"
+    ],
+    "rows": [
+     [
+      "18 °C",
+      "210",
+      "260",
+      "300"
+     ],
+     [
+      "24 °C",
+      "190",
+      "300",
+      "390"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-blocking-factorial-designs-1",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a block?",
+   "options": [
+    "A group of units that are alike in something that affects the response",
+    "A group of units that get the same treatment in the experiment",
+    "A group of units that was left out of the experiment for a good reason",
+    "A group of units that refused the treatment they had been given"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Benches, litters, fields, hospitals and days often serve as blocks.",
+    "options": [
+     "Right: treatments are then compared within the group.",
+     "That is a treatment group. A block holds units with different treatments.",
+     "Units in blocks are part of the experiment.",
+     "That is about following the plan, and not about blocks."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-2",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much more, on average, does fertilizer B give than no fertilizer, in grams?",
+   "stimulus": "blocking-factorial-designs-s1",
+   "why": {
+    "correct": "Means: $\\frac{97 + 108 + 125 + 138}{4} = 117$ and $\\frac{82 + 94 + 110 + 122}{4} = 102$. The difference is 15 g, and it is 14 to 16 g on each bench."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         97,
+         108,
+         125,
+         138
+        ]
+       ]
+      },
+      {
+       "fn": "mean",
+       "args": [
+        [
+         82,
+         94,
+         110,
+         122
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mean",
+         "args": [
+          [
+           90,
+           103,
+           117,
+           131
+          ]
+         ]
+        },
+        102
+       ]
+      },
+      "why": "That is fertilizer A compared with none."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-3",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much more does the mean tray on bench 4 yield than the mean tray on bench 1, in grams?",
+   "stimulus": "blocking-factorial-designs-s1",
+   "why": {
+    "correct": "Bench 4: $\\frac{122 + 131 + 138}{3} = 130.3$. Bench 1: $\\frac{82 + 90 + 97}{3} = 89.7$. The difference is 40.7 g, far more than any fertilizer gives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         122,
+         131,
+         138
+        ]
+       ]
+      },
+      {
+       "fn": "mean",
+       "args": [
+        [
+         82,
+         90,
+         97
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That compares just the trays without fertilizer. Take the mean of all three trays on each bench."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-4",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the 12 trays had been placed by lot over the whole greenhouse, with no thought for benches. What would be the likely result?",
+   "stimulus": "blocking-factorial-designs-s1",
+   "options": [
+    "Fertilizer B would give less lettuce",
+    "The benches would no longer matter",
+    "The comparison would be confounded for sure",
+    "Trays of one kind would vary more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blocking removes the bench differences from the comparison. An effect of 15 g is easy to see against 1 or 2 g of scatter and hard to see against 40.",
+    "options": [
+     "The fertilizer works the same. It would just be harder to see.",
+     "Sun and warmth would still act on each tray.",
+     "Chance would still spread the trays, more or less evenly. Confounding is not certain.",
+     "Right: the gap of 40 g between benches would be mixed into each group."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-5",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each bench has a left, a middle and a right place. How should the fertilizers be given to the places?",
+   "stimulus": "blocking-factorial-designs-s1",
+   "options": [
+    "No fertilizer on the left on each bench",
+    "One draw, then the same order on each bench",
+    "A new draw of lots for each bench",
+    "B in the best place, since it costs the most"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block what you know, and randomize the rest.",
+    "options": [
+     "A draft from the left would hit the same treatment four times.",
+     "One unlucky order would be repeated four times.",
+     "Right: chance is used within each block, separately.",
+     "Then the place would be mixed up with the treatment."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-6",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much did a sock reduce the swelling, on average, in mL?",
+   "stimulus": "blocking-factorial-designs-s2",
+   "why": {
+    "correct": "The differences are 22, 25, 19, 18, 26 and 24 mL. Their mean is $\\frac{134}{6} = 22.3$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       22,
+       25,
+       19,
+       18,
+       26,
+       24
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 134,
+      "why": "That is the sum of the differences. Divide by the number of nurses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-7",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Look at the legs without a sock. How far apart are the largest and the smallest value, in mL?",
+   "stimulus": "blocking-factorial-designs-s2",
+   "why": {
+    "correct": "$148 - 41 = 107$ mL. Nurses differ from each other far more than the sock changes anything."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      148,
+      41
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        130,
+        22
+       ]
+      },
+      "why": "Those are the legs with a sock."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-8",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it wise to compare the two legs of one nurse?",
+   "stimulus": "blocking-factorial-designs-s2",
+   "options": [
+    "It doubles the number of nurses in the study",
+    "Age, weight and work are the same for both legs",
+    "The two legs of a nurse swell by the same amount",
+    "It makes blinding of the nurses possible"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The differences run from 18 to 26 mL, although the legs themselves run from 22 to 148.",
+    "options": [
+     "There are still six nurses. Each of them gives one difference.",
+     "Right: whatever makes one nurse swell more acts on both legs, and it drops out of the difference.",
+     "They may differ a little. That is why a coin picks the leg.",
+     "A nurse can feel which leg has the sock."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-9",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The team now plans to test the socks on whole days: socks on one day, none on another. What should a coin decide?",
+   "stimulus": "blocking-factorial-designs-s2",
+   "options": [
+    "Which of the two days comes first",
+    "Which nurses get to wear the socks",
+    "Which leg is measured on which day",
+    "Whether the second day is needed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a crossover design. If socks came first for each nurse, order and socks could not be told apart.",
+    "options": [
+     "Right: then a hard second day hits both conditions equally often.",
+     "In this plan each nurse wears them on one of the days.",
+     "Both legs have the same treatment on a given day.",
+     "Without it there is nothing to compare."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-10",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many tanks does the experiment need?",
+   "stimulus": "blocking-factorial-designs-s3",
+   "why": {
+    "correct": "$2 \\times 3 = 6$ treatment combinations with 4 tanks each: 24 tanks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "tanks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number of treatment combinations. Each needs 4 tanks."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2,
+          3
+         ]
+        },
+        4
+       ]
+      },
+      "why": "You added the levels. Each temperature is combined with each amount of food, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-11",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With high food, how much heavier are tadpoles at 24 °C than at 18 °C, in mg?",
+   "stimulus": "blocking-factorial-designs-s3",
+   "why": {
+    "correct": "$390 - 300 = 90$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      390,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        390,
+        190
+       ]
+      },
+      "why": "That compares high with low food at 24 °C. Stay in the column for high food."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-12",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do we learn here that two separate experiments, one on warmth and one on food, could have missed?",
+   "stimulus": "blocking-factorial-designs-s3",
+   "options": [
+    "That more food makes tadpoles heavier",
+    "That tanks vary even with the same treatment",
+    "That warmth helps just when food is plentiful",
+    "That tadpoles gain a lot of mass during the five weeks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Warm tadpoles burn more. With enough food they turn it into growth. Without it they lose. One factor changes what the other one does.",
+    "options": [
+     "An experiment on food alone would show that.",
+     "Replication shows that in any design.",
+     "Right: 40 and 90 mg more with medium and high food, but 20 mg less with low food.",
+     "No start values are given, and no factorial design is needed for that."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-13",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the factorial design also thrifty?",
+   "stimulus": "blocking-factorial-designs-s3",
+   "options": [
+    "It needs no replication, since it has six combinations",
+    "Each tank tells you about warmth and about food",
+    "It uses fewer tanks than an experiment on food alone",
+    "It makes random assignment unnecessary"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two separate experiments of the same quality would need more tanks and would tell you less.",
+    "options": [
+     "Each combination has 4 tanks. Without them you could not see how tanks vary.",
+     "Right: all 24 tanks serve both questions, 12 against 12 for warmth.",
+     "Food alone, with 4 tanks for each amount, would need 12.",
+     "Tanks still have to be given to the combinations by lot."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-14",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which question would a crossover design be a poor choice?",
+   "options": [
+    "Which of two eye drops relieves dry eyes for longer",
+    "Whether earplugs help people fall asleep",
+    "Which of two inhalers opens the airways more",
+    "Which of two operations better repairs a torn tendon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A crossover needs a steady condition and a treatment whose effect wears off.",
+    "options": [
+     "Dry eyes come back, so each person can try both.",
+     "Nights can be compared, with and without earplugs.",
+     "The effect fades in hours, so a second day works.",
+     "Right: once it is repaired, the patient cannot go back to the start for the other one."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-15",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which would be sensible blocks? Select all that apply.",
+   "options": [
+    "Litters, in a study of diets for young rats",
+    "The diets themselves, in a study of diets",
+    "Days, when just a few samples can be run each day",
+    "Last digits of the ID numbers of the patients"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Choose something that you expect to matter for the response and that is known before the treatment starts.",
+    "options": [
+     "Right: rats from one litter share genes and early care. Each diet goes to one rat of each litter.",
+     "Diets are the treatments. A block holds all of them.",
+     "Right: each day should hold all the treatments, so that a bad day hits them all.",
+     "They have nothing to do with the response, so sorting by them gains nothing."
+    ]
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-16",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial of a knee brace runs in 5 clinics that differ in their patients. Complete the plan.",
+   "why": {
+    "correct": "Block what you know about, randomize what you do not."
+   },
+   "specific": {
+    "frame": "Use each clinic as ___. Within each clinic, ___ decides who gets the brace. The brace is then compared ___.",
+    "slots": {
+     "a": {
+      "label": "Role of a clinic",
+      "options": [
+       "a block",
+       "a treatment",
+       "an outcome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The brace is the treatment. Clinics are where the patients come from.",
+       "2": "The outcome is what is measured on the knee."
+      }
+     },
+     "b": {
+      "label": "Who gets the brace",
+      "options": [
+       "chance",
+       "the doctor",
+       "the patient"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The doctor might choose the worst knees, or the best.",
+       "2": "Those who want a brace may differ from the rest."
+      }
+     },
+     "c": {
+      "label": "Comparison",
+      "options": [
+       "within clinics",
+       "between clinics"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Clinics differ in their patients. That is why they are blocks."
+      }
+     }
+    },
+    "model": "Use each clinic as a block. Within each clinic, chance decides who gets the brace. The brace is then compared within clinics."
+   }
+  },
+  {
+   "id": "bst-blocking-factorial-designs-17",
+   "unit": "study-design",
+   "topic": "blocking-factorial-designs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an observational study, each person with asthma is paired with a person of the same age and sex without it. What can the study no longer tell you?",
+   "options": [
+    "Whether age is linked to asthma",
+    "Whether pets are linked to asthma",
+    "Whether the two groups differ in income",
+    "How old the people in the study are"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Matching removes a confounder and also removes the chance to study it. It does not make up for random assignment either, since the pairs may differ in things nobody matched.",
+    "options": [
+     "Right: the pairing made age equal in both groups on purpose.",
+     "Pets were not used for the pairing, so they can still be compared.",
+     "Income was left free, so it can be compared.",
+     "Ages were recorded, or no one could have been paired."
+    ]
+   }
+  }
+ ]
+}

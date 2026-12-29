@@ -2842,6 +2842,77 @@
    ]
   },
   {
+   "id": "blocking",
+   "term": "blocking",
+   "aliases": [
+    "randomized block design",
+    "randomized blocks"
+   ],
+   "taughtIn": "blocking-factorial-designs",
+   "dependsOn": [
+    "random-assignment"
+   ]
+  },
+  {
+   "id": "matched-pairs",
+   "term": "matched pairs",
+   "aliases": [
+    "matched-pairs design",
+    "matched pair"
+   ],
+   "taughtIn": "blocking-factorial-designs",
+   "dependsOn": [
+    "blocking"
+   ]
+  },
+  {
+   "id": "crossover-design",
+   "term": "crossover design",
+   "aliases": [
+    "crossover study",
+    "crossover trial"
+   ],
+   "taughtIn": "blocking-factorial-designs",
+   "dependsOn": [
+    "matched-pairs"
+   ]
+  },
+  {
+   "id": "carryover-effect",
+   "term": "carryover effect",
+   "aliases": [
+    "washout",
+    "washout period"
+   ],
+   "taughtIn": "blocking-factorial-designs",
+   "dependsOn": [
+    "crossover-design"
+   ]
+  },
+  {
+   "id": "factorial-design",
+   "term": "factorial design",
+   "aliases": [
+    "factorial experiment",
+    "factorial designs"
+   ],
+   "taughtIn": "blocking-factorial-designs",
+   "dependsOn": [
+    "experimental-factor"
+   ]
+  },
+  {
+   "id": "treatment-combination",
+   "term": "treatment combination",
+   "aliases": [
+    "treatment combinations"
+   ],
+   "taughtIn": "blocking-factorial-designs",
+   "dependsOn": [
+    "factorial-design"
+   ]
+  },
+  {
    "id": "prevalence",
    "term": "prevalence",
    "aliases": [
@@ -3127,6 +3198,88 @@
    "dependsOn": [
     "odds-ratio",
     "risk-ratio"
+   ]
+  },
+  {
+   "id": "screening-test",
+   "term": "screening test",
+   "aliases": [
+    "screening tests"
+   ],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "reference-standard",
+   "term": "reference standard",
+   "aliases": [
+    "gold standard"
+   ],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "screening-test"
+   ]
+  },
+  {
+   "id": "test-result-kinds",
+   "term": "true positive (test result)",
+   "aliases": [],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "reference-standard",
+    "two-by-two-table"
+   ]
+  },
+  {
+   "id": "sensitivity",
+   "term": "sensitivity",
+   "aliases": [
+    "true positive rate"
+   ],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "test-result-kinds"
+   ]
+  },
+  {
+   "id": "specificity",
+   "term": "specificity",
+   "aliases": [
+    "true negative rate"
+   ],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "test-result-kinds"
+   ]
+  },
+  {
+   "id": "false-positive-rate",
+   "term": "false positive rate",
+   "aliases": [],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "specificity"
+   ]
+  },
+  {
+   "id": "false-negative-rate",
+   "term": "false negative rate",
+   "aliases": [],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "sensitivity"
+   ]
+  },
+  {
+   "id": "test-cutoff",
+   "term": "test cutoff",
+   "aliases": [],
+   "taughtIn": "sensitivity-specificity",
+   "dependsOn": [
+    "sensitivity",
+    "specificity"
    ]
   },
   {

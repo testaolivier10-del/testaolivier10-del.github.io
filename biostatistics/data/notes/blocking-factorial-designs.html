@@ -1,0 +1,52 @@
+<p>A greenhouse has four benches. On the sunny one, lettuce grows 40 grams heavier than by the cool wall. You want to test a fertilizer that adds perhaps 15 grams. If you spread the trays by lot over the whole house, the comparison is fair, but each group is a jumble of sunny and cool trays. The effect may well get lost. There is a better plan, and it costs nothing.</p>
+
+<h2>Blocking: compare within groups that are alike</h2>
+<p>A block is a group of units that are alike in something that affects the response. With <b>blocking</b>, each block gets all the treatments, and lots decide which unit in the block gets which one. The result is a randomized block design.</p>
+<figure id="fig-benches" data-fig="benches-as-blocks"><figcaption>Do not compare trays across benches. Look inside each bench, and the same gap appears four times.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: what blocking removes.</b> Two mowing plans are tested on three meadows, half of each meadow for each plan, by lot. Flowering species found: meadow 1, 12 and 17; meadow 2, 25 and 29; meadow 3, 31 and 37 (plan A first). How large is the effect of plan B?</p>
+<p><b>1. Differences within each block:</b> $17 - 12 = 5$, $29 - 25 = 4$, $37 - 31 = 6$.</p>
+<p><b>2. Mean difference:</b> $\frac{5 + 4 + 6}{3} = 5$ species.</p>
+<p><b>3. Without blocks</b> you would set 12, 25, 31 against 17, 29, 37. The two lists overlap almost completely, and the 5 species would look like luck.</p>
+<p><b>4. Nothing was measured twice.</b> The gain comes from comparing like with like.</p>
+</div>
+<p>Good blocks are things that you expect to matter and that are known before the start: litters, fields, hospitals, age groups, days in the lab. A saying sums it up: <i>block what you can, randomize what you cannot.</i> Blocking does not take the place of random assignment. Chance still works inside each block.</p>
+<p>Blocks look like the strata of a stratified sample, and the idea is the same. Strata are used to choose units. Blocks are used to assign treatments.</p>
+
+<h2>Matched pairs and crossover designs</h2>
+<p><b>Matched pairs</b> are blocks of two. The pair can be two similar units, such as twins or two plants from one cutting. Or it can be one unit measured under both conditions: two legs, two eyes, two days. You then work with one difference for each pair.</p>
+<p>In a <b>crossover design</b> each person gets both treatments, one after the other. Chance decides which comes first, because people may be fresher or more practiced the second time. The first treatment also has to be gone before the second starts. What lingers is a <b>carryover effect</b>, and the break that is meant to prevent it is the washout period. So a crossover suits conditions that are steady and treatments that wear off. It does not suit surgery, vaccines or an illness that clears up by itself.</p>
+<p>Matching is also used in observational studies, to make two groups equal in age or sex. There it removes the confounders that you matched on, and no others.</p>
+
+<h2>Factorial designs: two questions at once</h2>
+<p>A <b>factorial design</b> combines each level of one factor with each level of another. Each cell of the grid is one <b>treatment combination</b>. A 2 × 3 design has 6 of them.</p>
+<figure id="fig-tadpoles" data-fig="tadpole-factorial-grid"><figcaption>Read down each column to see what warmth does. The answer depends on the food.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: plan and read a factorial design.</b> Yeast is grown at 2 pH values and 4 sugar levels, with 3 cultures for each combination. How many cultures are needed? And at low sugar the lower pH changes growth from 40 to 34, at the highest sugar from 90 to 60. What does that show?</p>
+<p><b>1. Combinations:</b> $2 \times 4 = 8$.</p>
+<p><b>2. Cultures:</b> $8 \times 3 = 24$.</p>
+<p><b>3. Effect of pH at low sugar:</b> $34 - 40 = -6$.</p>
+<p><b>4. Effect of pH at high sugar:</b> $60 - 90 = -30$.</p>
+<p><b>5. Reading:</b> a lower pH costs growth, and it costs much more when sugar is plentiful. "The effect of pH" is not one number here.</p>
+</div>
+<p>Two separate experiments would each hold the other factor at one level, and would miss this. The factorial design is thrifty as well, since each unit serves both questions. Its price is that the number of combinations grows fast. Three factors with 3 levels each already make 27.</p>
+
+<h2>Which design when?</h2>
+<table class="compare">
+<thead><tr><th>Design</th><th>Use it when</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><th>Completely randomized</th><td>units are much alike</td><td>scatter if they are not</td></tr>
+<tr><th>Randomized blocks</th><td>you know what makes units differ</td><td>each block must hold all treatments</td></tr>
+<tr><th>Matched pairs, crossover</th><td>there are two treatments and a close match exists</td><td>order and carryover</td></tr>
+<tr><th>Factorial</th><td>two or more factors may work together</td><td>the number of combinations</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up blocks and treatments.</b> You want to learn about treatments. You just want blocks out of the way.</li>
+<li><b>Forgetting the blocks in the analysis.</b> If you paired the units, analyze the differences. The chapters on tests show how.</li>
+<li><b>Adding levels.</b> Two temperatures and three foods make six combinations, not five.</li>
+<li><b>Giving the treatments in the same order to all.</b> Then order and treatment are confounded.</li>
+<li><b>Matching on the thing you want to study.</b> What you made equal can no longer differ.</li>
+</ul>
