@@ -358,36 +358,30 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the heart rate in strip 1, in beats per minute? Measure from one R spike to the next.",
+   "q": "The atria in strip 2 keep a steady rhythm of their own. What is their rate, in beats per minute? Measure across the five P waves.",
    "stimulus": "ecg-s2",
    "why": {
-    "correct": "Neighboring R spikes are 4 large squares apart: 4 × 0.20 = 0.80 s. Then 60/0.80 = 75 beats/min."
+    "correct": "The first and the last P wave are 15 large squares apart: 15 × 0.20 = 3.0 s. Five waves have four gaps, so one gap is 3.0/4 = 0.75 s, and 60/0.75 = 80 beats/min."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       60,
-      0.8
+      0.75
      ]
     },
     "prob": false,
     "unit": "beats/min",
-    "tol": 2,
+    "tol": 4,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        60,
-        4
-       ]
-      },
-      "why": "Turn squares into seconds first: 4 squares are 0.80 s."
+      "value": 100,
+      "why": "Five P waves have only four gaps between them. Divide the 3.0 s by 4, not by 5."
      },
      {
-      "value": 300,
-      "why": "That is the rate for spikes one square apart. Here they are 4 apart, so divide 300 by 4."
+      "value": 60,
+      "why": "That counts the QRS complexes in the strip. One P wave has none, so count the P waves."
      }
     ]
    }
@@ -545,7 +539,7 @@
     "No ventricular beats, because the ventricles need the SA node",
     "Ventricular beats at 75 per minute, but with wide QRS complexes",
     "Ventricular beats faster than 75, because the brake is gone",
-    "Ventricular beats near 30 to 40, with no link to the P waves"
+    "Slow ventricular beats that have no link to the P waves"
    ],
    "correct": 3,
    "why": {
@@ -554,7 +548,7 @@
      "Cells below the block can act as pacemakers of their own.",
      "Nothing gets through, so the SA node no longer sets the ventricular rate.",
      "The backup pacemakers drift more slowly than the SA node.",
-     "Right: a slower pacemaker below the block takes over, and the atria run on their own."
+     "Right: a slower pacemaker below the block takes over, near 40 to 60 or 20 to 40 depending on where it lies. The atria run on their own."
     ]
    }
   },
