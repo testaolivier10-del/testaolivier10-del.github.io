@@ -2,7 +2,7 @@
  "id": "frq-autonomic-two-blockers",
  "type": "problem",
  "points": 10,
- "title": "Two blockers and a beating heart",
+ "title": "Three drugs and a dry patch of skin",
  "units": [
   "motor-autonomic-control"
  ],
@@ -17,35 +17,41 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "A heart with its nerve",
+  "title": "Sweat glands with their nerve",
   "invented": true,
-  "text": "A heart is kept beating in a bath with its vagus nerve still attached. The nerve can be stimulated far from the heart, before the ganglion. Acetylcholine can also be dripped straight onto the heart. The test is repeated with drug Q and with drug R in the bath. Neither drug alone changes the rate.",
+  "text": "A patch of skin from an animal’s paw is kept alive in a bath together with its sympathetic nerve and the ganglion. The first neuron can be stimulated before the ganglion, or the second neuron beyond it. Acetylcholine can also be dripped straight onto the skin. The sweat is collected for one minute. The test is repeated with three drugs, one at a time.",
   "table": {
-   "caption": "Heart rate in beats per minute (invented data for practice)",
+   "caption": "Sweat in one minute, in nanoliters (invented data for practice)",
    "cols": [
     "Drug in the bath",
-    "Nothing else",
-    "Vagus stimulated",
-    "Acetylcholine on the heart"
+    "First neuron stimulated",
+    "Second neuron stimulated",
+    "Acetylcholine on the skin"
    ],
    "rows": [
     [
      "None",
-     "124",
-     "70",
-     "73"
+     "48",
+     "50",
+     "45"
     ],
     [
      "Q",
-     "124",
-     "123",
-     "72"
+     "1",
+     "49",
+     "44"
     ],
     [
      "R",
-     "124",
-     "122",
-     "123"
+     "0",
+     "1",
+     "1"
+    ],
+    [
+     "T",
+     "1",
+     "1",
+     "46"
     ]
    ]
   }
@@ -63,71 +69,67 @@
      ]
     },
     {
-     "point": "Stimulating the vagus no longer slows the heart, so the path is interrupted.",
+     "point": "Stimulating the first neuron no longer makes sweat, so the path is interrupted.",
      "accept": [
-      "123 against 70"
+      "1 against 48"
      ]
     },
     {
-     "point": "Acetylcholine on the heart still works, so the receptors of the heart are free.",
+     "point": "Stimulating the second neuron still works, so everything beyond the ganglion is intact.",
      "accept": [
-      "72 against 73"
+      "49 against 50"
      ]
     }
    ],
-   "sample": "With Q, stimulating the vagus has no effect (123 against 70 beats per minute), so the signal is stopped on its way. Acetylcholine dripped onto the heart still slows it to 72, so the receptors of the heart are not blocked. The remaining place is the ganglion, where acetylcholine from the first neuron acts on nicotinic receptors."
+   "sample": "With Q, stimulating the first neuron makes almost no sweat (1 against 48 nL). Stimulating the second neuron works as before (49 against 50 nL), so the nerve ending and the gland are fine. The place that is left is the ganglion, where acetylcholine from the first neuron acts on nicotinic receptors."
   },
   {
    "label": "b",
    "points": 2,
-   "prompt": "Which receptor does drug R block? Give the evidence.",
+   "prompt": "Drug T blocks no receptor. Which step does it stop? Give the evidence.",
    "rubric": [
     {
-     "point": "The muscarinic (M2) receptor of the heart.",
+     "point": "The release of transmitter from the second neuron.",
      "accept": [
-      "muscarinic"
+      "fusion of vesicles in the nerve ending",
+      "the nerve ending no longer releases acetylcholine"
      ]
     },
     {
-     "point": "Even acetylcholine placed on the heart itself has no effect.",
+     "point": "Stimulating the second neuron has no effect, but acetylcholine on the skin still works.",
      "accept": [
-      "123 in the last column"
+      "1 with the second neuron stimulated, 46 with acetylcholine"
      ]
     }
    ],
-   "sample": "R blocks the muscarinic receptors of the heart, of the M2 type. With R in the bath, acetylcholine that reaches the heart directly has no effect, so the receptors at the end of the path are occupied."
+   "sample": "T stops the second neuron from releasing its transmitter. Stimulating this neuron makes almost no sweat (1 nL), although the gland still answers to acetylcholine from outside (46 nL). So the gland and its receptors work, and the signal is lost at the nerve ending. Botulinum toxin acts in this way."
   },
   {
    "label": "c",
    "points": 2,
-   "prompt": "Now the axons of the second neuron, beyond the ganglion, are stimulated. Predict the effect on heart rate with Q and with R.",
+   "prompt": "Which receptor does drug R block? A classmate expects a blocker of α receptors to give the same row of results, because the nerve is sympathetic. Explain why this is wrong.",
    "rubric": [
     {
-     "point": "With Q the heart slows down, because the blocked place lies before the stimulated one.",
+     "point": "The muscarinic receptor of the gland, since even acetylcholine placed on the skin has no effect.",
      "accept": [
-      "Q: works"
+      "muscarinic",
+      "M3"
      ]
     },
     {
-     "point": "With R nothing changes, because the released acetylcholine finds its receptors blocked.",
+     "point": "Sympathetic nerves to sweat glands release acetylcholine and not norepinephrine, so α receptors play no part here.",
      "accept": [
-      "R: no effect"
+      "sweat glands are the exception among sympathetic targets"
      ]
     }
    ],
-   "sample": "With Q the heart slows down. The signal starts beyond the ganglion, and the rest of the path is intact. With R the rate stays near 124. The axons release acetylcholine, but the muscarinic receptors are blocked."
+   "sample": "R blocks the muscarinic receptors of the gland, because acetylcholine no longer works even when it is placed on the skin. Most sympathetic second neurons release norepinephrine, but those to sweat glands release acetylcholine. A blocker of α receptors would leave this path alone."
   },
   {
    "label": "d",
    "points": 3,
-   "prompt": "A drug like Q and a drug like R are each given to a healthy person. Both raise the heart rate at rest. When the person stands up, just one of them lets the blood pressure drop badly. Which one, and why? Explain also why both raise the resting rate.",
+   "prompt": "A drug like Q and a drug like R are each given to a healthy person. Both make the skin dry. When the person stands up, just one of them lets the blood pressure drop badly. Which one, and why?",
    "rubric": [
-    {
-     "point": "Both remove the effect of the vagus, which dominates in the heart at rest.",
-     "accept": [
-      "loss of vagal tone"
-     ]
-    },
     {
      "point": "The drug like Q lets the pressure drop.",
      "accept": [
@@ -135,13 +137,19 @@
      ]
     },
     {
-     "point": "It blocks the sympathetic ganglia too, so the small arteries and veins no longer tighten. The drug like R leaves this path alone, since norepinephrine acts on α1 receptors there.",
+     "point": "It blocks all sympathetic ganglia, so the small arteries and veins no longer tighten.",
      "accept": [
-      "sympathetic path is blocked by Q alone"
+      "the sympathetic path to the vessels is cut"
+     ]
+    },
+    {
+     "point": "The drug like R leaves this path alone, since norepinephrine acts on α1 receptors in the vessels.",
+     "accept": [
+      "vessels do not depend on muscarinic receptors to tighten"
      ]
     }
    ],
-   "sample": "At rest the vagus holds the heart back. Both drugs take this brake away, so the rate rises. The drug like Q causes the fall in pressure on standing. All autonomic ganglia use nicotinic receptors, so it stops the sympathetic path as well, and the vessels of the legs do not tighten. The drug like R blocks muscarinic receptors. The sympathetic nerves can still tighten the vessels through norepinephrine and α1 receptors."
+   "sample": "The drug like Q causes the fall in pressure. All autonomic ganglia use nicotinic receptors, so it stops the sympathetic path to the vessels as well, and the vessels of the legs do not tighten on standing. The drug like R blocks muscarinic receptors. The sympathetic nerves can still tighten the vessels through norepinephrine and α1 receptors."
   }
  ]
 }
