@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "frank-starling-s1": {
+   "kind": "quantitative",
+   "title": "Two strips of muscle at different lengths",
+   "text": "A lab stretched a strip of skeletal muscle and a strip of ventricular muscle, then stimulated each at every length. In the ventricular strip the calcium released was the same at every length. Force is a percent of the best value of each strip.",
+   "invented": true,
+   "table": {
+    "caption": "Force at five sarcomere lengths (invented data for practice)",
+    "cols": [
+     "Sarcomere length (µm)",
+     "Strip 1: force (%)",
+     "Strip 2: force (%)"
+    ],
+    "rows": [
+     [
+      "1.8",
+      "84",
+      "34"
+     ],
+     [
+      "1.9",
+      "93",
+      "50"
+     ],
+     [
+      "2.0",
+      "100",
+      "67"
+     ],
+     [
+      "2.1",
+      "100",
+      "84"
+     ],
+     [
+      "2.2",
+      "100",
+      "100"
+     ]
+    ]
+   }
+  },
+  "frank-starling-s2": {
+   "kind": "quantitative",
+   "title": "Filling a heart step by step",
+   "text": "In an invented study, saline was run into a vein of a resting volunteer. The heart rate stayed at 70 beats per minute, and the pressure in the aorta was held steady.",
+   "invented": true,
+   "table": {
+    "caption": "Stroke volume as the ventricle fills (invented data for practice)",
+    "cols": [
+     "Step",
+     "End-diastolic volume (mL)",
+     "Stroke volume (mL)"
+    ],
+    "rows": [
+     [
+      "Low",
+      "90",
+      "55"
+     ],
+     [
+      "Usual",
+      "120",
+      "70"
+     ],
+     [
+      "High",
+      "150",
+      "80"
+     ],
+     [
+      "Very high",
+      "180",
+      "86"
+     ]
+    ]
+   }
+  },
+  "frank-starling-s3": {
+   "kind": "quantitative",
+   "title": "Keeping two pumps in step",
+   "text": "A volunteer lying flat has both legs lifted. More blood reaches the right heart at once. The table follows both ventricles for the next beats.",
+   "invented": true,
+   "table": {
+    "caption": "Stroke volume beat by beat (invented data for practice)",
+    "cols": [
+     "Beat",
+     "Right ventricle: stroke volume (mL)",
+     "Left ventricle: stroke volume (mL)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "70",
+      "70"
+     ],
+     [
+      "1",
+      "78",
+      "70"
+     ],
+     [
+      "2",
+      "78",
+      "73"
+     ],
+     [
+      "3",
+      "78",
+      "76"
+     ],
+     [
+      "4",
+      "78",
+      "78"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-frank-starling-1",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the preload of the left ventricle?",
+   "options": [
+    "The stretch on its muscle just before it contracts",
+    "The pressure in the aorta that it has to push against",
+    "The amount of calcium released inside its cells",
+    "The volume of blood that is left in it after a beat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pre means before: the load is there before the squeeze. It is usually judged by end-diastolic volume or pressure.",
+    "options": [
+     "Right: it is set by how full the ventricle is at the end of diastole.",
+     "That is a load the ventricle meets after it starts to contract.",
+     "Calcium sets how strongly the muscle contracts at a given stretch.",
+     "That is the end-systolic volume."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-2",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which strip is the ventricular muscle, and how can you tell?",
+   "stimulus": "frank-starling-s1",
+   "options": [
+    "Strip 1, because its force is high at each of the lengths",
+    "Strip 2, because its force climbs steeply over this range",
+    "Strip 1, because its force levels off at 2.0 µm and beyond",
+    "Strip 2, because its force is weak even at full stretch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The heart normally works at about 1.8 to 2.2 µm, on the rising part of its curve.",
+    "options": [
+     "That is skeletal muscle: near its best over the whole range.",
+     "Right: heart muscle works on a steep slope, so a little stretch adds a lot of force.",
+     "The flat top is the plateau of skeletal muscle.",
+     "Values are percents of its own best, so 100% at 2.2 µm says nothing about weakness."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-3",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the force of strip 2 rise when its sarcomeres go from 1.9 to 2.1 µm?",
+   "stimulus": "frank-starling-s1",
+   "why": {
+    "correct": "(84 − 50)/50 = 68%. The length rose by only 0.2/1.9, about 11%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          84,
+          50
+         ]
+        },
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "That is the rise in percentage points. Divide it by the starting value, 50."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          34,
+          84
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting value, 50, not by the final one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-4",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The calcium released is the same at each length. What best explains the steep rise in strip 2?",
+   "stimulus": "frank-starling-s1",
+   "options": [
+    "More myosin heads are made as the strip is being stretched",
+    "The overlap of the filaments grows from very little to complete",
+    "Stretched filaments respond more strongly to the same calcium",
+    "The stretched strip lets its calcium store empty out more fully"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If calcium is the same and force is higher, the filaments must respond more strongly to it.",
+    "options": [
+     "New proteins take hours. This happens from one beat to the next.",
+     "Overlap changes only slightly over this range, as strip 1 shows.",
+     "Right: stretch raises the calcium sensitivity of the filaments, called length-dependent activation.",
+     "The data say that the calcium released did not change."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-5",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cardiac output at the \"High\" step, in L/min?",
+   "stimulus": "frank-starling-s2",
+   "why": {
+    "correct": "70 × 80 = 5600 mL/min = 5.6 L/min. At the usual step it was 4.9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cardiacOutput",
+     "args": [
+      70,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cardiacOutput",
+       "args": [
+        70,
+        150
+       ]
+      },
+      "why": "Use the stroke volume. The whole end-diastolic volume does not leave."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-6",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many mL of extra stroke volume does each extra mL of filling give, going from the \"Usual\" step to the \"High\" step?",
+   "stimulus": "frank-starling-s2",
+   "why": {
+    "correct": "Stroke volume rises by 10 mL for 30 mL of filling: 10/30 = 0.33. From \"Low\" to \"Usual\" it was 15/30 = 0.50, so the curve is getting flatter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        70
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        150,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        80,
+        150
+       ]
+      },
+      "why": "That is the ejection fraction at one step. Use the changes: 10 mL and 30 mL."
+     },
+     {
+      "value": 3,
+      "why": "Upside down. The extra stroke volume goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-7",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the ejection fraction across the four steps?",
+   "stimulus": "frank-starling-s2",
+   "options": [
+    "It rises, since the ventricle squeezes harder when it is fuller",
+    "It stays the same, since the muscle itself has not changed",
+    "It falls at first and then climbs back to where it had started",
+    "It falls slowly, since stroke volume grows less than the volume held"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More filling gives more stroke volume, but a smaller share of a larger volume.",
+    "options": [
+     "The squeeze is stronger, but the volume it starts from grows faster still.",
+     "55/90 is 61% and 86/180 is 48%, so it does change.",
+     "61, 58, 53, 48%: it falls at every step.",
+     "Right: 61%, 58%, 53% and 48%."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-8",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between \"High\" and \"Very high\" the pressure in the ventricle at the end of diastole doubled, although the volume rose only 20%. Why?",
+   "stimulus": "frank-starling-s2",
+   "options": [
+    "The wall is near its limit of stretch, so it resists much more",
+    "The muscle begins its contraction before filling is complete",
+    "The aortic valve lets some of the blood leak back at high volume",
+    "The blood gets thicker as the saline is added to the veins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Collagen and the spring protein titin tighten at long lengths. This is why extra filling at the far end brings high pressure and little extra output.",
+    "options": [
+     "Right: the relaxed ventricle is easy to fill at first and stiff when it is very full.",
+     "Contraction starts after the QRS complex, whatever the volume.",
+     "Nothing in the data points to a leak, and stroke volume went on rising.",
+     "Saline thins the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-9",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much extra blood has collected in the lungs by the end of beat 4, in mL?",
+   "stimulus": "frank-starling-s3",
+   "why": {
+    "correct": "Each beat adds the difference: 8 + 5 + 2 + 0 = 15 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      5,
+      2,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the first beat alone. Add the difference for each of the four beats."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-10",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the left ventricle catch up within a few beats?",
+   "stimulus": "frank-starling-s3",
+   "options": [
+    "Nerves carry a signal from the right ventricle to the left one",
+    "Extra blood in the lungs fills it more, so it ejects more",
+    "The right ventricle drops its output to match the left ventricle",
+    "The left ventricle beats a few extra times to clear the excess"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The output of one ventricle is the filling of the other. This link keeps the two sides matched.",
+    "options": [
+     "This also happens in a heart with its nerves cut.",
+     "Right: more blood in the lung veins raises left filling, and the stretch does the rest.",
+     "The table shows the right side holding at 78 mL.",
+     "Both ventricles beat together at the rate of the SA node."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-11",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the left ventricle stayed at 70 mL and the right at 78 mL, at 75 beats per minute. How much blood would move into the lungs in one minute, in mL?",
+   "stimulus": "frank-starling-s3",
+   "why": {
+    "correct": "8 mL a beat × 75 beats = 600 mL. More than 10% of all the blood in the body would be shifted in a single minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        78,
+        70
+       ]
+      },
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        78,
+        75
+       ]
+      },
+      "why": "That is the whole output of the right ventricle. Use the difference, 8 mL per beat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-12",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people have the same end-diastolic pressure, 12 mmHg. Person A has a stiff, thickened left ventricle. How do they compare?",
+   "options": [
+    "Person A has more preload, because a thick wall is stretched more",
+    "They have the same preload, because the pressures are the same",
+    "Person A has a smaller end-diastolic volume and so ejects less",
+    "Person A has a larger end-diastolic volume and so ejects more"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What the muscle feels is stretch. Pressure is a stand-in that misleads when the wall is unusually stiff.",
+    "options": [
+     "A stiff wall is stretched less by the same pressure.",
+     "Pressure stands for stretch only when the walls are equally easy to stretch.",
+     "Right: 12 mmHg pushes less blood into a stiff ventricle.",
+     "It takes a higher pressure, not the same one, to fill a stiff ventricle that far."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-13",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fluid quickly fills the sac around the heart and presses on it. Filling pressures rise to 20 mmHg, yet stroke volume falls. Why?",
+   "options": [
+    "The fluid holds the ventricles small, so the muscle is hardly stretched",
+    "The ventricles are overfilled, so the filaments no longer overlap",
+    "The high pressure forces the valves open so that the blood flows back",
+    "The muscle runs out of calcium because the fluid takes it from the cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What stretches the wall is the pressure inside minus the pressure outside.",
+    "options": [
+     "Right: pressure inside is high because the pressure outside is, and the end-diastolic volume is low.",
+     "They are underfilled. Overfilling this far does not happen in a living heart.",
+     "The valves still work. There is just little blood to eject.",
+     "Fluid outside the heart does not drain calcium from cells in a few minutes."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-14",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a day in the heat a person's end-diastolic volume drops from 125 to 100 mL and the end-systolic volume from 50 to 45 mL. Write the setup for the percent change in stroke volume. Then give the number (a fall is negative).",
+   "why": {
+    "correct": "Stroke volume falls from 75 to 55 mL. −20/75 = −27%."
+   },
+   "setup": {
+    "answer": "((100 - 45) - (125 - 50)) / (125 - 50) * 100",
+    "mistakes": [
+     {
+      "expr": "((100 - 45) - (125 - 50)) / (100 - 45) * 100",
+      "why": "Divide by the starting stroke volume, 75, not the new one."
+     },
+     {
+      "expr": "(100 - 125) / 125 * 100",
+      "why": "That is the change in end-diastolic volume. Stroke volume is EDV minus ESV."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           55,
+           75
+          ]
+         },
+         75
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6
+    },
+    "units": [
+     "mL"
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-15",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the preload of the left ventricle in a healthy person? Select all that apply.",
+   "options": [
+    "Lying down after standing",
+    "Losing half a liter of blood",
+    "A very fast rhythm at rest",
+    "Squeezing the calf muscles while walking"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask one question each time: is there more blood in the ventricle at the end of diastole?",
+    "options": [
+     "Right: blood that had pooled in the legs moves toward the chest.",
+     "Not right: less blood comes back, so the ventricle fills less.",
+     "Not right: diastole shortens and filling suffers.",
+     "Right: the muscles press on veins and push blood toward the heart."
+    ]
+   }
+  },
+  {
+   "id": "hph-frank-starling-16",
+   "unit": "heart-physiology",
+   "topic": "frank-starling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the Frank-Starling relationship is right? Select all that apply.",
+   "options": [
+    "It needs the vagus nerve to sense the stretch",
+    "It works by raising the heart rate",
+    "It lets the heart pump out the extra blood it is given",
+    "It gives more force the further the muscle is stretched, with no limit"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It is built into the muscle, it acts beat by beat, and it has a ceiling.",
+    "options": [
+     "Not right: it works in a heart taken out of the body.",
+     "Not right: it changes the force of each beat, and so the stroke volume.",
+     "Right: more in, more out, within limits.",
+     "Not right: the curve flattens as the wall reaches the end of its stretch."
+    ]
+   }
+  }
+ ]
+}
