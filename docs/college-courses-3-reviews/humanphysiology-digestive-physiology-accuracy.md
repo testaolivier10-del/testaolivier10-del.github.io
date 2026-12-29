@@ -1,7 +1,7 @@
 # Human Physiology, digestive-physiology: accuracy review (2026-12-29)
 
-Read: 7 topics, 118 questions, 14 figures, 2 written problems, notes, lessons and glossary. All questions were solved before the keys were opened; numbers
-that were changed were recomputed in plain Python, the others by hand. **Wrong keys: none. Two questions had a second right answer** (first two changes). No web tool was used, so no fact below was looked up.
+Read: 7 topics, 118 questions, 14 figures, 2 written problems, notes, lessons and glossary. All questions were solved before the keys were opened,
+and every numeric key (80 in chapters 17 and 18) was recomputed from the stems in plain Python. **Wrong keys: none. Two questions had a second right answer** (first two changes). No web tool was used, so no fact below was looked up.
 
 ## Second right answers and other errors
 - Stomach 9: a stomach infection also raises gastrin, which then raises acid, so Dia fitted "the high gastrin is the cause" as well as Ana. The stem now asks about very high gastrin.

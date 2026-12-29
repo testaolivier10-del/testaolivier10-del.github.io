@@ -1,7 +1,7 @@
 # Human Physiology, fluid-acid-base: accuracy review (2026-12-29)
 
-Read: 8 topics, 137 questions, 16 figures, 2 written problems, notes, lessons and glossary. All questions were solved before the keys were opened; numbers
-that were changed were recomputed in plain Python, the others by hand. **Wrong keys: none.** No web tool was used, so no fact below was looked up.
+Read: 8 topics, 136 questions, 16 figures, 2 written problems, notes, lessons and glossary. All questions were solved before the keys were opened,
+and every numeric key (80 in chapters 17 and 18) was recomputed from the stems in plain Python. **Wrong keys: none.** No web tool was used, so no fact below was looked up.
 
 ## Same data as another of our courses (rewritten)
 - Acid-base set 1, Gus: pH 7.50, P_CO2 48, bicarbonate 36 after three days of vomiting is an A&P question to the digit. Now 7.52, 51 and 40, and a stomach drain.
