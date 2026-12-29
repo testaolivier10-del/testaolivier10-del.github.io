@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "thyroid-hormones-s1": {
+   "kind": "quantitative",
+   "title": "Two numbers from each person",
+   "text": "Four people have their TSH and free T4 measured. None takes medicine.",
+   "invented": true,
+   "table": {
+    "caption": "Thyroid values (invented data for practice)",
+    "cols": [
+     "Person",
+     "TSH (mU/L)",
+     "Free T4 (pM)"
+    ],
+    "rows": [
+     [
+      "Usual range",
+      "0.4 to 4.0",
+      "10 to 23"
+     ],
+     [
+      "Ines",
+      "48",
+      "3"
+     ],
+     [
+      "Jamal",
+      "Below 0.01",
+      "52"
+     ],
+     [
+      "Kim",
+      "1.1",
+      "5"
+     ],
+     [
+      "Lea",
+      "7.5",
+      "11"
+     ]
+    ]
+   }
+  },
+  "thyroid-hormones-s2": {
+   "kind": "quantitative",
+   "title": "Following a trace of iodine",
+   "text": "Four people swallow a tiny, harmless dose of radioactive iodide. A detector at the neck shows how much of it is in the thyroid.",
+   "invented": true,
+   "table": {
+    "caption": "Share of the dose in the thyroid (invented data for practice)",
+    "cols": [
+     "Person",
+     "After 2 hours (%)",
+     "After 24 hours (%)",
+     "Free T4"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "7",
+      "22",
+      "Usual"
+     ],
+     [
+      "Mara",
+      "44",
+      "71",
+      "High"
+     ],
+     [
+      "Nils",
+      "1",
+      "1",
+      "High"
+     ],
+     [
+      "Ola",
+      "42",
+      "9",
+      "Low"
+     ]
+    ]
+   }
+  },
+  "thyroid-hormones-s3": {
+   "kind": "quantitative",
+   "title": "Two hormones, two clocks",
+   "text": "Two volunteers without a thyroid gland have taken tablets for months, one with T4 and one with T3. Both stop on day 0.",
+   "source": "Typical adult values, rounded",
+   "table": {
+    "caption": "Half-lives",
+    "cols": [
+     "Hormone",
+     "Half-life"
+    ],
+    "rows": [
+     [
+      "T4",
+      "7 days"
+     ],
+     [
+      "T3",
+      "1 day"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-thyroid-hormones-1",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose thyroid gland itself is failing badly?",
+   "stimulus": "thyroid-hormones-s1",
+   "options": [
+    "Jamal",
+    "Ines",
+    "Kim",
+    "Lea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low T4 with very high TSH: the order is loud, and the gland does not deliver.",
+    "options": [
+     "His T4 is far too high.",
+     "Right: her TSH of 48 mU/L drives a gland that still makes too little.",
+     "Kim’s T4 is low, but TSH does not rise, so the fault is higher up.",
+     "Her free T4 is still within the usual range."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-2",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Jamal’s immune system makes a protein that fits the TSH receptor and turns it on. How does this explain his values?",
+   "stimulus": "thyroid-hormones-s1",
+   "options": [
+    "The protein blocks the receptor, so TSH piles up in the blood",
+    "The protein drives the pituitary, which makes more TSH",
+    "The protein destroys T4, and the gland works harder",
+    "The gland is driven without TSH, and the high T4 shuts TSH off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is Graves disease, the most common cause of an overactive thyroid.",
+    "options": [
+     "Then TSH would be high and T4 low.",
+     "His TSH is almost zero.",
+     "His T4 is high, not low.",
+     "Right: feedback works on the pituitary, but the protein from the immune system does not obey it."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-3",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lea’s free T4 is within the range, but her TSH is raised. What is the best reading?",
+   "stimulus": "thyroid-hormones-s1",
+   "options": [
+    "Her gland is weakening, so TSH has to push harder",
+    "Her pituitary is making too much TSH by itself",
+    "Her gland is overactive at an early stage",
+    "The TSH value is a mistake, because T4 is in its range"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A twofold change in free T4 can change TSH many times, so TSH moves first.",
+    "options": [
+     "Right: the pituitary reacts to a small fall that is still inside the wide range for T4.",
+     "Then T4 would be high.",
+     "Then TSH would be low.",
+     "The pattern is common and makes sense."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-4",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two people are likely to have an enlarged gland?",
+   "stimulus": "thyroid-hormones-s1",
+   "options": [
+    "Ines and Kim",
+    "Kim and Lea",
+    "Ines and Jamal",
+    "Jamal and Kim"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gland grows when its TSH receptors are driven, by TSH or by something that imitates it.",
+    "options": [
+     "Kim’s gland gets little drive, so it tends to shrink.",
+     "Kim’s gland gets too little drive to grow.",
+     "Right: high TSH drives growth in one, and the protein on the TSH receptor does it in the other.",
+     "Kim’s TSH is not raised, although T4 is low."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-5",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is going on in Mara?",
+   "stimulus": "thyroid-hormones-s2",
+   "options": [
+    "Her thyroid is inflamed and leaks hormone that was stored",
+    "She lacks iodine in her food",
+    "Her thyroid is working too hard",
+    "Her pituitary has failed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fast uptake plus high T4: the gland itself is making too much.",
+    "options": [
+     "A damaged gland takes up little iodide.",
+     "A hungry gland takes up a lot, but T4 would not be high.",
+     "Right: it grabs iodide quickly and builds a lot of hormone with it.",
+     "Without TSH the uptake would be low."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-6",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nils has a lot of T4 and hardly any uptake. Which story fits?",
+   "stimulus": "thyroid-hormones-s2",
+   "options": [
+    "He swallows tablets with thyroid hormone",
+    "He has a tumor that makes TSH",
+    "His thyroid makes hormone without needing iodide",
+    "His thyroid makes too much of the sodium-iodide symporter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The hormone does not come from new production in his thyroid.",
+    "options": [
+     "Right: the T4 comes from outside, TSH falls, and his own gland rests.",
+     "That would drive the uptake up.",
+     "Thyroid hormone cannot be built without iodine.",
+     "Then the uptake would be high."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-7",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ola’s thyroid takes up iodide quickly but does not hold it. Which step is most likely broken?",
+   "stimulus": "thyroid-hormones-s2",
+   "options": [
+    "Carrying iodide into the cell",
+    "Releasing hormone from the gland",
+    "Changing T4 into T3 in other tissues",
+    "Attaching iodine to thyroglobulin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Iodide that is not tied to protein can leak out again.",
+    "options": [
+     "42% after 2 hours shows that this step works very well.",
+     "Then the iodine would stay in the gland.",
+     "That step happens after the hormone has left the gland.",
+     "Right: the trap works, but free iodide diffuses back into the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-8",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The healthy person repeats the test after eating iodine-rich seaweed for weeks. The uptake is now 5% after 24 hours, and T4 is unchanged. Why?",
+   "stimulus": "thyroid-hormones-s2",
+   "options": [
+    "The gland has stopped making hormone",
+    "The tracer is diluted by ordinary iodide",
+    "Seaweed takes the radioactivity away",
+    "The gland now makes hormone from tyrosine alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tracer shows the share of iodide that is taken up, not the amount.",
+    "options": [
+     "T4 has not changed.",
+     "Right: the gland takes up about the amount it needs, which is now a smaller share of all the iodide.",
+     "The radioactivity does not depend on food.",
+     "Without iodine there is no thyroid hormone."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-9",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the T4 is left after 21 days?",
+   "stimulus": "thyroid-hormones-s3",
+   "why": {
+    "correct": "21 days are three half-lives: 100 → 50 → 25 → 12.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          21,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "Halve the level three times. Do not divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-10",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the time in days until T4 has fallen to 10% of the start. Then give the number.",
+   "stimulus": "thyroid-hormones-s3",
+   "why": {
+    "correct": "0.5<sup><i>n</i></sup> = 0.10 gives <i>n</i> = ln 0.10/ln 0.5 = 3.32 half-lives. 3.32 × 7 days = 23 days."
+   },
+   "setup": {
+    "answer": "7 * ln(0.10) / ln(0.5)",
+    "mistakes": [
+     {
+      "expr": "7 * 0.10 / 0.5",
+      "why": "The level falls by halves, so the number of half-lives comes from a logarithm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       7,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "ln",
+          "args": [
+           0.1
+          ]
+         },
+         {
+          "fn": "ln",
+          "args": [
+           0.5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-11",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a change in the dose of T4, doctors wait about 6 weeks before they measure again. What is the reason?",
+   "stimulus": "thyroid-hormones-s3",
+   "options": [
+    "T4 begins to act on cells after 6 weeks",
+    "The level needs several half-lives to settle",
+    "The test would use up too much hormone before that",
+    "The liver needs 6 weeks to learn to break T4 down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After five to six half-lives a new steady state is reached.",
+    "options": [
+     "Its effects begin within a day or two.",
+     "Right: 6 weeks are 6 half-lives, after which about 98% of the change is complete.",
+     "A blood sample holds a tiny share of the hormone.",
+     "Removal goes on from the first day."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-12",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do T4 and T3 differ?",
+   "options": [
+    "T4 acts in the nucleus, and T3 acts on the surface",
+    "T4 has three iodine atoms, and T3 has four",
+    "T4 comes from the pituitary gland, and T3 comes from the thyroid",
+    "T4 is the larger supply, and T3 binds the receptor better"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "T4 is the supply, T3 is the message.",
+    "options": [
+     "Both act mainly through the receptor in the nucleus.",
+     "The number in the name counts the iodine atoms.",
+     "The pituitary makes TSH.",
+     "Right: about four fifths of the T3 comes from T4 that has lost one iodine in other tissues."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-13",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The thyroid releases about 80 μg of T4 per day. How much iodine does this contain, in μg? (T4: 777 g/mol, with four iodine atoms of 127 g/mol each)",
+   "why": {
+    "correct": "4 × 127 = 508 of the 777 g/mol is iodine, which is 65%. 80 μg × 0.654 = 52 μg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          127
+         ]
+        },
+        777
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μg",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "div",
+         "args": [
+          127,
+          777
+         ]
+        }
+       ]
+      },
+      "why": "T4 has four iodine atoms, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-14",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the making of thyroid hormone in order.",
+   "options": [
+    "Iodide enters the cell with sodium",
+    "Iodide passes into the colloid",
+    "Iodine is attached to tyrosines of thyroglobulin",
+    "Two of these tyrosines are joined together",
+    "The cell takes back a piece of colloid and digests it",
+    "T4 and T3 leave the cell for the blood"
+   ],
+   "why": {
+    "correct": "Trap, attach, join, store, take back, release."
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-15",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes fit a lack of thyroid hormone in an adult? Select all that apply.",
+   "options": [
+    "The person feels cold in a warm room",
+    "The heart beats faster at rest",
+    "Weight goes up a little although appetite is not larger",
+    "The hands tremble, and the person sleeps badly"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Less heat, less drive, slower nerves and gut.",
+    "options": [
+     "Right: the cells use less energy, so they make less heat.",
+     "Not so: thyroid hormone speeds the heart up, so a lack slows it.",
+     "Right: less energy is used at rest.",
+     "Not so: these are signs of too much."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-16",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a region with little iodine in the soil, many people have a goiter. Which statement explains it? Select all that apply.",
+   "options": [
+    "Too little hormone is made, TSH rises, and TSH makes the gland grow",
+    "Too much hormone is made, and the gland stores it",
+    "Iodine is a poison, and the gland swells when it is removed",
+    "The gland fills up with iodide that it has no use for"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The gland is built up in the attempt to catch more iodide.",
+    "options": [
+     "Right: this is a trophic effect.",
+     "Not so: hormone needs iodine, which is missing.",
+     "Not so: iodine is a nutrient that the gland needs.",
+     "Not so: the problem is too little iodide."
+    ]
+   }
+  },
+  {
+   "id": "hph-thyroid-hormones-17",
+   "unit": "endocrine-control",
+   "topic": "thyroid-hormones",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes T4 tablets because the thyroid was removed. Complete the statement.",
+   "why": {
+    "correct": "This is why one hormone in a tablet is enough for most people."
+   },
+   "specific": {
+    "frame": "T3 in the blood is ___, because ___ in other tissues change T4. If the dose is too high, TSH is ___.",
+    "slots": {
+     "a": {
+      "label": "T3 in the blood",
+      "options": [
+       "present in useful amounts",
+       "missing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most T3 is made outside the thyroid even in healthy people."
+      }
+     },
+     "b": {
+      "label": "What changes T4",
+      "options": [
+       "deiodinases",
+       "sodium-iodide symporters",
+       "TSH receptors"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These carry iodide into the thyroid.",
+       "2": "These sit on thyroid cells and pass on the order from the pituitary."
+      }
+     },
+     "c": {
+      "label": "TSH",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Too much hormone holds the pituitary back."
+      }
+     }
+    },
+    "model": "T3 in the blood is present in useful amounts, because deiodinases in other tissues change T4. If the dose is too high, TSH is low."
+   }
+  }
+ ]
+}
