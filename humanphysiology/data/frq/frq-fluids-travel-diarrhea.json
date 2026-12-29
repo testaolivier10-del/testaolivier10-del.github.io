@@ -1,0 +1,236 @@
+{
+ "id": "frq-fluids-travel-diarrhea",
+ "type": "problem",
+ "points": 9,
+ "title": "Four days of diarrhea on a trip",
+ "units": [
+  "fluid-acid-base"
+ ],
+ "topics": [
+  "acid-base-disorders",
+  "renal-acid-excretion",
+  "sodium-raas",
+  "potassium-balance"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Blood and urine after four days",
+  "invented": true,
+  "text": "An invented traveler has had watery diarrhea for four days. The fluid lost is rich in bicarbonate and potassium. The breathing is deep and fast. The kidneys are healthy.",
+  "table": {
+   "caption": "Blood and urine (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value",
+    "Usual"
+   ],
+   "rows": [
+    [
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "28",
+     "40"
+    ],
+    [
+     "HCO<sub>3</sub><sup>−</sup> (mmol/L)",
+     "12",
+     "24"
+    ],
+    [
+     "Na<sup>+</sup> (mmol/L)",
+     "137",
+     "140"
+    ],
+    [
+     "Cl<sup>−</sup> (mmol/L)",
+     "115",
+     "104"
+    ],
+    [
+     "K<sup>+</sup> (mmol/L)",
+     "2.9",
+     "4.2"
+    ],
+    [
+     "Urine Na<sup>+</sup> (mmol/L)",
+     "7",
+     "20 to 200"
+    ],
+    [
+     "Urine ammonium (mmol/day)",
+     "150",
+     "40"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the arterial pH. Name the primary disorder and say which value shows it.",
+   "rubric": [
+    {
+     "point": "pH = 6.1 + log(12/(0.03 × 28)) = 7.26.",
+     "accept": [
+      "7.25 to 7.26"
+     ]
+    },
+    {
+     "point": "Metabolic acidosis: the low bicarbonate explains the low pH, and the low P<sub>CO2</sub> does not.",
+     "accept": [
+      "metabolic acidosis because bicarbonate is low"
+     ]
+    }
+   ],
+   "sample": "Dissolved CO<sub>2</sub> is 0.03 × 28 = 0.84 mmol/L. 12/0.84 = 14.3 and log 14.3 = 1.155, so pH = 7.26. It is a metabolic acidosis. The low bicarbonate lowers the pH. The low P<sub>CO2</sub> alone would raise it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "bicarbonatePh",
+      "args": [
+       12,
+       28
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "hh",
+        "args": [
+         6.1,
+         12,
+         28
+        ]
+       },
+       "why": "Multiply the pressure by 0.03 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Is the breathing an answer to the acid, or a second problem? Show a calculation.",
+   "rubric": [
+    {
+     "point": "Expected P<sub>CO2</sub> is 1.5 × 12 + 8 = 26, give or take 2.",
+     "accept": [
+      "24 to 28 mmHg"
+     ]
+    },
+    {
+     "point": "28 mmHg fits, so the fast breathing is the expected compensation.",
+     "accept": [
+      "no second disorder"
+     ]
+    }
+   ],
+   "sample": "The Winters formula predicts 1.5 × 12 + 8 = 26 mmHg, give or take 2. The measured 28 is inside this range. The deep, fast breathing is the answer of the lungs and not a second disorder.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "winters",
+      "args": [
+       12
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 18,
+       "why": "That is 1.5 × 12. The formula also adds 8."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the anion gap. What does it say about how the disorder came about?",
+   "rubric": [
+    {
+     "point": "137 − 115 − 12 = 10 mmol/L, which is normal.",
+     "accept": [
+      "10"
+     ]
+    },
+    {
+     "point": "Bicarbonate was lost and chloride took its place. No new acid with its own anion was added.",
+     "accept": [
+      "loss of base in the gut"
+     ]
+    }
+   ],
+   "sample": "The gap is 137 − 115 − 12 = 10 mmol/L, a usual value. So no new acid has piled up. Bicarbonate was lost with the diarrhea, and chloride has risen to fill the space.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "anionGap",
+      "args": [
+       137,
+       115,
+       12
+      ]
+     },
+     "prob": false,
+     "unit": "mmol/L",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         137,
+         115
+        ]
+       },
+       "why": "Subtract the bicarbonate as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Explain the low urine sodium and the low plasma potassium, and say what the high ammonium does for this person.",
+   "rubric": [
+    {
+     "point": "The volume is low, so renin, angiotensin II and aldosterone are high, and the tubules save sodium.",
+     "accept": [
+      "RAAS is active because volume is low"
+     ]
+    },
+    {
+     "point": "Potassium was lost with the diarrhea, and high aldosterone adds some loss in the urine.",
+     "accept": [
+      "potassium lost in stool",
+      "aldosterone raises potassium secretion"
+     ]
+    },
+    {
+     "point": "Each ammonium ion that is excreted puts one new bicarbonate ion into the blood.",
+     "accept": [
+      "it makes new bicarbonate",
+      "it excretes acid"
+     ]
+    }
+   ],
+   "sample": "Losing fluid has lowered the extracellular volume. Renin, angiotensin II and aldosterone are high, so nearly all sodium is taken back. Potassium was lost with the diarrhea, and aldosterone makes principal cells secrete more of it. The kidneys excrete acid as ammonium, almost four times the usual amount. For each ammonium ion one new bicarbonate ion goes to the blood, and that slowly refills the store."
+  }
+ ]
+}
