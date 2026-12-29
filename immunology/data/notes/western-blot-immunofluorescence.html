@@ -1,0 +1,66 @@
+<p>You suspect that a cytokine makes T cells produce protein K. An ELISA could tell you that something in the cells binds an antibody against K. But is it really K? How large is it? And where in the cell does it sit? For these questions you use the same antibody in other ways.</p>
+
+<h2>Western blot: sort first, then look</h2>
+<ol>
+<li><b>Break and unfold.</b> The cells are broken open and heated with the detergent SDS. It unfolds the proteins and covers them with negative charge.</li>
+<li><b>Sort.</b> In <b>SDS-PAGE</b> an electric current pulls the chains through a gel. The gel is a sieve, so small proteins travel farther. Markers of known mass run beside the samples.</li>
+<li><b>Move.</b> A second current moves the proteins out of the gel onto a thin membrane. This is the blot.</li>
+<li><b>Block, bind, wash.</b> As in an ELISA: a harmless protein, the primary antibody, the labeled secondary antibody, with washing in between.</li>
+<li><b>See.</b> The enzyme makes light or color, and a band appears.</li>
+</ol>
+<figure id="fig-blot" data-fig="western-blot-steps"><figcaption>Lane 3 is the control: cells that lack the gene give no band.</figcaption></figure>
+<p>The method has two filters. A protein must have the right epitope and the right size. That is why a <b>western blot</b> has served for a long time to confirm other tests. For Lyme disease the CDC still accepts a blot as the second step after an ELISA, and also a second ELISA-type test instead (page dated November 2026).</p>
+<p>One warning follows from step 1. The proteins are unfolded. An antibody that needs the folded shape will see nothing, even if the protein is there.</p>
+
+<h2>How much? Correct for loading</h2>
+<p>Lanes seldom get the same amount of protein. So the membrane is also stained for a <b>loading control</b>, a protein whose amount per cell stays the same, such as actin (42 kDa).</p>
+<div class="worked">
+<p><b>Worked problem: which cells have more?</b> Band strengths for protein R are 900 in resting cells and 1,800 in activated cells. Actin is 3,000 and 7,500. Did R go up?</p>
+<p><b>1. Resting:</b> 900 / 3,000 = 0.30.</p>
+<p><b>2. Activated:</b> 1,800 / 7,500 = 0.24.</p>
+<p><b>3. Compare:</b> 0.24 / 0.30 = 0.8. Protein R fell by a fifth, although its band is twice as strong.</p>
+<p>The activated lane simply held 2.5 times more cells.</p>
+</div>
+
+<h2>Pull out a protein and its partners</h2>
+<p>In <b>immunoprecipitation</b> an antibody is fixed to small beads and mixed with a cell extract. The beads are washed and take one protein with them, along with anything that holds on to it. A blot of the result then answers questions such as "does this JAK sit on that receptor?" The older method, precipitation of a network, gave it the name. Here the beads do the work, so balance does not matter.</p>
+
+<h2>Immunofluorescence: where in the cell?</h2>
+<p>Now leave the cells whole. They are fixed on glass, opened with a mild detergent if the protein is inside, and stained. The label is a <b>fluorophore</b>, a molecule that takes in light of one color and gives off another. In the microscope the protein shines on a dark field.</p>
+<ul>
+<li><b>Direct:</b> the primary antibody carries the fluorophore. Quick, one step.</li>
+<li><b>Indirect:</b> a secondary antibody carries it. Several can bind each primary antibody, so the signal is stronger.</li>
+</ul>
+<p>With primary antibodies from different species and secondary antibodies in different colors, you can see two or three proteins at once and whether they are in the same place.</p>
+<figure id="fig-place" data-fig="immunofluorescence-and-ihc"><figcaption>The left shows a place inside the cell, the right shows which cells of a tissue.</figcaption></figure>
+
+<h2>Immunohistochemistry: which cells in a tissue?</h2>
+<p>For a thin slice of tissue, pathologists mostly use an enzyme as the label. It leaves a brown deposit where the antibody bound, and the nuclei are stained blue. In <b>immunohistochemistry</b> an ordinary microscope is enough, the slide keeps for years, and the shape of the tissue is easy to see. It helps to decide on treatment. In breast cancer, for example, a strong stain for the receptor HER2 on tumor cells means that drugs against HER2 may help.</p>
+
+<h2>Choose by the question</h2>
+<table class="compare">
+<thead><tr><th>Question</th><th>Method</th><th>Lost on the way</th></tr></thead>
+<tbody>
+<tr><th>How much, in many liquid samples?</th><td>ELISA</td><td>size and place</td></tr>
+<tr><th>Is it there, and how large?</th><td>western blot</td><td>place; the folded shape</td></tr>
+<tr><th>Where in the cell?</th><td>immunofluorescence</td><td>exact amount; the light fades</td></tr>
+<tr><th>Which cells in the tissue?</th><td>immunohistochemistry</td><td>exact amount; few proteins at a time</td></tr>
+<tr><th>What is attached to it?</th><td>immunoprecipitation, then a blot</td><td>place</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: can you believe the band?</b> An antibody against receptor Q (60 kDa) gives bands at 60 and 35 kDa. In cells without the gene for Q, the 60 kDa band is gone and the one at 35 kDa is still there. What are the two bands, and can you use this antibody for immunofluorescence?</p>
+<p><b>1. 60 kDa:</b> right size, and it goes when the gene goes. This is Q.</p>
+<p><b>2. 35 kDa:</b> it does not depend on the gene. It is another protein with a similar epitope, so the antibody cross-reacts.</p>
+<p><b>3. In a blot:</b> you can use it, because size keeps the two apart.</p>
+<p><b>4. In a microscope:</b> there is no size. Both proteins would shine, and you could not tell them apart. Look for another antibody.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting large proteins at the bottom.</b> Small ones run farthest.</li>
+<li><b>Comparing raw bands.</b> Divide by the loading control.</li>
+<li><b>Using two primary antibodies from one species.</b> The secondary antibodies cannot tell them apart.</li>
+<li><b>Concluding "absent" from closed cells.</b> The antibody may simply not get in.</li>
+<li><b>Taking a blot for a test of place.</b> The cells were broken in the first step.</li>
+</ul>

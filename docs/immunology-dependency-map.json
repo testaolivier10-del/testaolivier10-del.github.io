@@ -3597,6 +3597,99 @@
    ]
   },
   {
+   "id": "complement-system",
+   "term": "complement system",
+   "aliases": [
+    "complement cascade",
+    "complement protein",
+    "complement proteins"
+   ],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "innate-immunity",
+    "opsonin"
+   ]
+  },
+  {
+   "id": "classical-pathway",
+   "term": "classical pathway",
+   "aliases": [],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "complement-system",
+    "igm"
+   ]
+  },
+  {
+   "id": "c1q",
+   "term": "C1q",
+   "aliases": [
+    "C1 complex"
+   ],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "classical-pathway",
+    "fc-region"
+   ]
+  },
+  {
+   "id": "lectin-pathway",
+   "term": "lectin pathway",
+   "aliases": [],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "complement-system"
+   ]
+  },
+  {
+   "id": "mannose-binding-lectin",
+   "term": "mannose-binding lectin",
+   "aliases": [
+    "MBL",
+    "mannan-binding lectin",
+    "MASP"
+   ],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "lectin-pathway"
+   ]
+  },
+  {
+   "id": "alternative-pathway",
+   "term": "alternative pathway",
+   "aliases": [
+    "properdin",
+    "factor B",
+    "factor D"
+   ],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "complement-system"
+   ]
+  },
+  {
+   "id": "c3-convertase",
+   "term": "C3 convertase",
+   "aliases": [
+    "C4b2b",
+    "C4b2a",
+    "C3bBb"
+   ],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "complement-system"
+   ]
+  },
+  {
+   "id": "c5-convertase",
+   "term": "C5 convertase",
+   "aliases": [],
+   "taughtIn": "complement-pathways",
+   "dependsOn": [
+    "c3-convertase"
+   ]
+  },
+  {
    "id": "antiserum",
    "term": "antiserum",
    "aliases": [
@@ -3825,6 +3918,68 @@
     "predictive value"
    ],
    "taughtIn": "elisa-assay",
+   "dependsOn": []
+  },
+  {
+   "id": "western-blot",
+   "term": "western blot",
+   "aliases": [
+    "immunoblot",
+    "Western blot"
+   ],
+   "taughtIn": "western-blot-immunofluorescence",
+   "dependsOn": []
+  },
+  {
+   "id": "sds-page",
+   "term": "SDS-PAGE",
+   "aliases": [],
+   "taughtIn": "western-blot-immunofluorescence",
+   "dependsOn": [
+    "western-blot"
+   ]
+  },
+  {
+   "id": "loading-control",
+   "term": "loading control",
+   "aliases": [],
+   "taughtIn": "western-blot-immunofluorescence",
+   "dependsOn": [
+    "western-blot"
+   ]
+  },
+  {
+   "id": "fluorophore",
+   "term": "fluorophore",
+   "aliases": [
+    "fluorophores"
+   ],
+   "taughtIn": "western-blot-immunofluorescence",
+   "dependsOn": []
+  },
+  {
+   "id": "immunofluorescence",
+   "term": "immunofluorescence",
+   "aliases": [],
+   "taughtIn": "western-blot-immunofluorescence",
+   "dependsOn": [
+    "fluorophore"
+   ]
+  },
+  {
+   "id": "immunohistochemistry",
+   "term": "immunohistochemistry",
+   "aliases": [
+    "IHC"
+   ],
+   "taughtIn": "western-blot-immunofluorescence",
+   "dependsOn": []
+  },
+  {
+   "id": "immunoprecipitation",
+   "term": "immunoprecipitation",
+   "aliases": [],
+   "taughtIn": "western-blot-immunofluorescence",
    "dependsOn": []
   },
   {
@@ -4546,6 +4701,175 @@
    "dependsOn": [
     "inbred-strain",
     "h2-complex"
+   ]
+  },
+  {
+   "id": "pro-b-cell",
+   "term": "pro-B cell",
+   "aliases": [
+    "pro-B cells"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": [
+    "gene-rearrangement"
+   ]
+  },
+  {
+   "id": "pre-b-cell",
+   "term": "pre-B cell",
+   "aliases": [
+    "pre-B cells",
+    "large pre-B cell",
+    "small pre-B cell"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": [
+    "pro-b-cell"
+   ]
+  },
+  {
+   "id": "surrogate-light-chain",
+   "term": "surrogate light chain",
+   "aliases": [
+    "VpreB",
+    "lambda 5",
+    "λ5"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": [
+    "light-chain"
+   ]
+  },
+  {
+   "id": "pre-b-cell-receptor",
+   "term": "pre-B cell receptor",
+   "aliases": [
+    "pre-BCR"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": [
+    "surrogate-light-chain",
+    "heavy-chain"
+   ]
+  },
+  {
+   "id": "immature-b-cell",
+   "term": "immature B cell",
+   "aliases": [
+    "immature B cells"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": [
+    "pre-b-cell"
+   ]
+  },
+  {
+   "id": "stromal-cell",
+   "term": "stromal cell",
+   "aliases": [
+    "stromal cells",
+    "bone marrow stroma"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": []
+  },
+  {
+   "id": "bruton-tyrosine-kinase",
+   "term": "Bruton tyrosine kinase",
+   "aliases": [
+    "BTK"
+   ],
+   "taughtIn": "b-cell-development-stages",
+   "dependsOn": [
+    "pre-b-cell-receptor"
+   ]
+  },
+  {
+   "id": "th1-cell",
+   "term": "Th1 cell",
+   "aliases": [
+    "type 1 helper T cell",
+    "T helper 1 cell"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "helper-t-cell",
+    "type-ii-interferon"
+   ]
+  },
+  {
+   "id": "th2-cell",
+   "term": "Th2 cell",
+   "aliases": [
+    "type 2 helper T cell",
+    "T helper 2 cell"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "helper-t-cell"
+   ]
+  },
+  {
+   "id": "th17-cell",
+   "term": "Th17 cell",
+   "aliases": [
+    "T helper 17 cell"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "helper-t-cell"
+   ]
+  },
+  {
+   "id": "follicular-helper-t-cell",
+   "term": "follicular helper T cell",
+   "aliases": [
+    "T follicular helper cell",
+    "Tfh cell",
+    "Tfh"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "helper-t-cell",
+    "lymphoid-follicle"
+   ]
+  },
+  {
+   "id": "polarizing-cytokine",
+   "term": "polarizing cytokine",
+   "aliases": [
+    "polarizing signal"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "master-transcription-factor",
+   "term": "master transcription factor",
+   "aliases": [
+    "master regulator",
+    "lineage-defining transcription factor",
+    "T-bet",
+    "GATA3",
+    "RORγt",
+    "BCL6"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "stat-protein"
+   ]
+  },
+  {
+   "id": "t-helper-plasticity",
+   "term": "T helper plasticity",
+   "aliases": [
+    "T cell plasticity"
+   ],
+   "taughtIn": "t-helper-differentiation",
+   "dependsOn": [
+    "master-transcription-factor"
    ]
   }
  ],

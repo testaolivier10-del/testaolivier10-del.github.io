@@ -1,0 +1,758 @@
+{
+ "stimuli": {
+  "western-blot-immunofluorescence-s1": {
+   "kind": "quantitative",
+   "title": "How large is it?",
+   "text": "Marker proteins of known mass are run next to a sample. In this gel, distance (mm) = 84 − 36 × log<sub>10</sub>(mass in kDa).",
+   "invented": true,
+   "table": {
+    "caption": "Distances in the gel (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Mass (kDa)",
+     "Distance (mm)"
+    ],
+    "rows": [
+     [
+      "Marker 1",
+      "100",
+      "12.0"
+     ],
+     [
+      "Marker 2",
+      "50",
+      "22.8"
+     ],
+     [
+      "Marker 3",
+      "25",
+      "33.7"
+     ],
+     [
+      "Marker 4",
+      "10",
+      "48.0"
+     ],
+     [
+      "Band in the sample",
+      "?",
+      "27.0"
+     ]
+    ]
+   }
+  },
+  "western-blot-immunofluorescence-s2": {
+   "kind": "quantitative",
+   "title": "Is there more, or was more loaded?",
+   "text": "T cells are treated with a cytokine. A blot is stained for protein K and, on the same membrane, for actin, whose amount per cell does not change. A camera measures the bands.",
+   "invented": true,
+   "table": {
+    "caption": "Strength of the bands (invented data for practice)",
+    "cols": [
+     "Lane",
+     "Protein K",
+     "Actin"
+    ],
+    "rows": [
+     [
+      "untreated",
+      "1,500",
+      "7,500"
+     ],
+     [
+      "treated",
+      "5,400",
+      "4,500"
+     ],
+     [
+      "treated, cells without the receptor",
+      "1,300",
+      "6,500"
+     ]
+    ]
+   }
+  },
+  "western-blot-immunofluorescence-s3": {
+   "kind": "quantitative",
+   "title": "An antibody on a gel",
+   "text": "Purified human IgG is itself run on a gel, once as it is and once after a chemical has broken the bonds between its chains. The gel is then stained for all protein.",
+   "invented": true,
+   "table": {
+    "caption": "Human IgG in three lanes (invented data for practice)",
+    "cols": [
+     "Lane",
+     "Bands (kDa)"
+    ],
+    "rows": [
+     [
+      "1: IgG as it is",
+      "150"
+     ],
+     [
+      "2: bonds broken",
+      "50 and 25"
+     ],
+     [
+      "3: bonds broken, blot with antibody against the heavy chain",
+      "50"
+     ]
+    ]
+   }
+  },
+  "western-blot-immunofluorescence-s4": {
+   "kind": "quantitative",
+   "title": "Where in the cell?",
+   "text": "Cultured cells are stained with an antibody against protein Z and a green secondary antibody. \"Opened\" means that the membrane was made leaky with a mild detergent. Brightness is given in arbitrary units.",
+   "invented": true,
+   "table": {
+    "caption": "Immunofluorescence of protein Z (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Primary antibody",
+     "Brightness",
+     "Pattern"
+    ],
+    "rows": [
+     [
+      "closed",
+      "yes",
+      "4",
+      "none"
+     ],
+     [
+      "opened",
+      "yes",
+      "85",
+      "ring around the nucleus"
+     ],
+     [
+      "opened",
+      "no",
+      "5",
+      "none"
+     ],
+     [
+      "opened, gene for Z removed",
+      "yes",
+      "6",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-western-blot-immunofluorescence-1",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a western blot tell you that an ELISA does not?",
+   "options": [
+    "Which cells in a tissue hold the protein",
+    "The exact amount of the protein in blood",
+    "Whether the antibody binds anything",
+    "The size of the protein that the antibody binds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A band at the wrong size warns you that the antibody holds the wrong protein.",
+    "options": [
+     "For a blot the cells are broken open, and their places are lost.",
+     "An ELISA with a standard curve is better at that.",
+     "Both methods show binding.",
+     "Right: the gel sorts by size before the antibody is used."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-2",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Between which two markers does the band lie, and what does that say?",
+   "stimulus": "western-blot-immunofluorescence-s1",
+   "options": [
+    "Between 50 and 25 kDa, so its mass is in between",
+    "Between 25 and 10 kDa, so its mass is in between",
+    "Between 100 and 50 kDa, so its mass is in between",
+    "Beyond 10 kDa, so it is smaller than the markers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A rough reading first protects you from slips in the calculation.",
+    "options": [
+     "Right: 27.0 mm lies between 22.8 and 33.7 mm.",
+     "That would be between 33.7 and 48.0 mm.",
+     "That would be between 12.0 and 22.8 mm.",
+     "That would be more than 48.0 mm."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-3",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Calculate the mass of the protein in the band, in kDa.",
+   "stimulus": "western-blot-immunofluorescence-s1",
+   "why": {
+    "correct": "$\\log_{10}(mass) = \\frac{84 - 27.0}{36} = 1.583$, so the mass is $10^{1.583} = 38$ kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "linear",
+       "args": [
+        27,
+        -36,
+        84
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "linear",
+       "args": [
+        27,
+        -36,
+        84
+       ]
+      },
+      "why": "That is the logarithm. Raise 10 to this power."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "linear",
+         "args": [
+          27,
+          -36,
+          84
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by 10. The step back from a logarithm is 10 to the power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-4",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From its gene the protein should weigh 31 kDa. The band is at 38 kDa and vanishes in cells that lack the gene. What is a likely reason?",
+   "stimulus": "western-blot-immunofluorescence-s1",
+   "options": [
+    "The antibody holds a different protein",
+    "Part of the protein was cut off",
+    "Groups such as sugars were added to it",
+    "The gel sorted by charge and not by size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cells without the gene are the best control there is for an antibody.",
+    "options": [
+     "Then the band would still be there in cells without the gene.",
+     "A shorter protein would run below 31 kDa.",
+     "Right: many proteins are changed after they are made, and added sugars slow them in a gel.",
+     "SDS gives proteins about the same charge for their size, so size decides."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-5",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did protein K rise with treatment, after correcting for loading?",
+   "stimulus": "western-blot-immunofluorescence-s2",
+   "why": {
+    "correct": "Treated: $\\frac{5400}{4500} = 1.20$. Untreated: $\\frac{1500}{7500} = 0.20$. The ratio is 6.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5400,
+        4500
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        7500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5400,
+        1500
+       ]
+      },
+      "why": "You compared the raw bands. The treated lane held less protein, as actin shows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-6",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the actin row show?",
+   "stimulus": "western-blot-immunofluorescence-s2",
+   "options": [
+    "The camera could not measure the actin band well",
+    "The cytokine lowers the amount of actin in T cells",
+    "The treated lane received less protein",
+    "Protein K is larger than actin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without the loading control you would have underestimated the effect.",
+    "options": [
+     "Nothing suggests that. The values differ because the loading does.",
+     "The actin per cell is said not to change.",
+     "Right: its actin is 4,500, against 7,500 and 6,500.",
+     "The strength of a band does not tell you its size."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-7",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the corrected value of protein K in treated cells without the receptor, as a percentage of that in untreated cells?",
+   "stimulus": "western-blot-immunofluorescence-s2",
+   "why": {
+    "correct": "$\\frac{1300}{6500} = 0.20$, the same as in untreated cells: 100%. So the effect needs the receptor."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1300,
+        6500
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        7500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1300,
+        1500
+       ]
+      },
+      "why": "Correct both lanes for actin first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-8",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "An IgG has two heavy and two light chains. Add up their masses from lane 2, in kDa.",
+   "stimulus": "western-blot-immunofluorescence-s3",
+   "why": {
+    "correct": "$2 \\times 50 + 2 \\times 25 = 150$ kDa, which matches lane 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        50
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is one of each. There are two of each chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-9",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there no band at 25 kDa in lane 3?",
+   "stimulus": "western-blot-immunofluorescence-s3",
+   "options": [
+    "That antibody does not bind light chains",
+    "The light chains are too small to carry a color",
+    "The light chains ran out of the gel",
+    "The light chains joined the heavy chains again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A protein stain shows whatever is there. A blot shows what its antibody binds.",
+    "options": [
+     "Right: they are on the membrane, but nothing marks them.",
+     "Lane 2 shows that they can be stained.",
+     "Lane 2 shows that they stay in it.",
+     "Then there would be a band above 50 kDa."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-10",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lab pulls protein M (52 kDa) out of a cell extract with a mouse antibody on beads. It then blots the result with a second mouse antibody and a labeled antibody against mouse IgG. A strong band appears at 50 kDa, even with an extract that has no protein M. What is it?",
+   "stimulus": "western-blot-immunofluorescence-s3",
+   "options": [
+    "The heavy chain of the bead antibody",
+    "A shorter form of protein M",
+    "The enzyme that makes the color",
+    "Actin from the cell extract"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A way out is to use antibodies from two species, such as rabbit for the blot.",
+    "options": [
+     "Right: it came off the beads and is mouse IgG too, so the label binds it.",
+     "It appears with no protein M in the extract.",
+     "The enzyme is linked to the last antibody, which is added after the gel.",
+     "Actin weighs 42 kDa, and nothing here binds it."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-11",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the difference between closed and opened cells show?",
+   "stimulus": "western-blot-immunofluorescence-s4",
+   "options": [
+    "The epitope of Z is inside the cell",
+    "The detergent glows green by itself",
+    "Protein Z is made when the cell is opened",
+    "Protein Z sits on the outside of the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Closed cells show the surface. Opened cells show the inside as well.",
+    "options": [
+     "Right: antibodies are too large to cross an intact membrane.",
+     "Then the third and fourth rows would be bright.",
+     "The cells are fixed and make nothing any more.",
+     "Then closed cells would be bright."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-12",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the third row for?",
+   "stimulus": "western-blot-immunofluorescence-s4",
+   "options": [
+    "To show that the detergent did not open the cells",
+    "To show that the secondary does not stick alone",
+    "To show how bright cells are with twice the antibody",
+    "To show that protein Z is absent from these cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the same control as the ELISA well without a primary antibody.",
+    "options": [
+     "The second row proves that they were open.",
+     "Right: without a primary antibody there is almost no light.",
+     "One of the two antibodies was left out.",
+     "They have protein Z. Nothing was added to find it."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-13",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row gives the best evidence that the green ring is protein Z and not another protein?",
+   "stimulus": "western-blot-immunofluorescence-s4",
+   "options": [
+    "The one without a primary antibody",
+    "The one with closed cells",
+    "The one with opened cells",
+    "The one without the gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An antibody is as good as its controls.",
+    "options": [
+     "It tests the secondary antibody. The primary could still bind a wrong protein.",
+     "It tests where the epitope is, not which protein carries it.",
+     "That is the finding that needs to be tested.",
+     "Right: the same antibodies on cells that differ in one gene. The light goes when the gene goes."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-14",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to see protein Z and actin in the same cell. The antibody against Z is from a rabbit. What do you need for actin?",
+   "stimulus": "western-blot-immunofluorescence-s4",
+   "options": [
+    "A rabbit antibody and a red antibody against rabbit IgG",
+    "A mouse antibody and the same green antibody",
+    "More of the antibody against Z",
+    "A mouse antibody and a red antibody against mouse IgG"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each secondary antibody must recognize one of the primary ones.",
+    "options": [
+     "Then both secondary antibodies would bind both primary ones.",
+     "It is directed against rabbit IgG, so it would not bind. And one color cannot show two proteins.",
+     "That does not bind actin.",
+     "Right: two species and two colors keep the signals apart."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-15",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell extract holds 2.5 µg of protein in each µL. How many µL must go into a lane to load 30 µg?",
+   "why": {
+    "correct": "$\\frac{30}{2.5} = 12$ µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "µL",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        2.5
+       ]
+      },
+      "why": "You multiplied. A stronger extract needs a smaller volume, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-16",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A monoclonal antibody lights up protein Q in fixed cells and pulls it out of an extract with beads. In a western blot it shows nothing, although Q is on the membrane. Why?",
+   "options": [
+    "Q is too large to be bound by an antibody",
+    "Its epitope is on a sugar that most proteins carry",
+    "Q changes its amino acid order in the gel",
+    "Its epitope exists just in the folded protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask before you buy: was this antibody tested in the method that you plan to use?",
+    "options": [
+     "The antibody binds Q well in the other two tests.",
+     "Then many bands would show, not none.",
+     "The order stays the same. The folding is lost.",
+     "Right: SDS and heat unfold Q, and the pieces of the epitope drift apart."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-17",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A pathologist has a thin slice of a breast tumor and wants to know if the tumor cells, rather than the cells around them, carry the receptor HER2. Which methods can answer this? Select all that apply.",
+   "options": [
+    "A western blot of the ground tumor",
+    "An ELISA of the patient's blood",
+    "Immunohistochemistry on the slice",
+    "Immunofluorescence on the slice"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "If the question is \"where\", keep the tissue whole.",
+    "options": [
+     "Grinding mixes the cells. You would learn that HER2 is there, but not where.",
+     "Blood tells you nothing about which cells in the slice carry it.",
+     "The brown color appears in place, so you see which cells carry it.",
+     "It shows the place too, with light in place of a deposit."
+    ]
+   }
+  },
+  {
+   "id": "imm-western-blot-immunofluorescence-18",
+   "unit": "antibody-methods",
+   "topic": "western-blot-immunofluorescence",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the two stages of a western blot.",
+   "why": {
+    "correct": "Two independent checks: right size and right epitope."
+   },
+   "specific": {
+    "frame": "The gel sorts proteins by ___. The antibody then picks out one of them by its ___.",
+    "slots": {
+     "a": {
+      "label": "In the gel",
+      "options": [
+       "size",
+       "natural charge",
+       "color"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "SDS covers the natural charge with its own.",
+       "2": "Most proteins have none."
+      }
+     },
+     "b": {
+      "label": "With the antibody",
+      "options": [
+       "epitope",
+       "mass",
+       "gene"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An antibody does not weigh its target.",
+       "2": "It binds the protein, not the DNA."
+      }
+     }
+    },
+    "model": "The gel sorts proteins by size. The antibody then picks out one of them by its epitope."
+   }
+  }
+ ]
+}

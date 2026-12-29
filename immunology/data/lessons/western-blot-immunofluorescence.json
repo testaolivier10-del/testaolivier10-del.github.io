@@ -1,0 +1,76 @@
+{
+ "topic": "western-blot-immunofluorescence",
+ "hook": "An antibody can tell you that a protein is there. With a gel it can also tell you how big it is. With a microscope it can tell you where in a cell it sits. One reagent, three answers.",
+ "prereq": [
+  {
+   "q": "What does a secondary antibody bind?",
+   "options": [
+    "The primary antibody",
+    "The antigen itself",
+    "The enzyme substrate"
+   ],
+   "correct": 0,
+   "why": "It carries the label and works with many primary antibodies.",
+   "review": "elisa-assay"
+  },
+  {
+   "q": "What happens to a folded epitope when a protein is unfolded?",
+   "options": [
+    "It is lost",
+    "It becomes linear",
+    "It binds more strongly"
+   ],
+   "correct": 0,
+   "why": "Its parts come from different places in the chain and drift apart.",
+   "review": "antigens-epitopes"
+  }
+ ],
+ "figure": {
+  "figure": "western-blot-steps",
+  "caption": "The stripes in steps 1 and 2 are thousands of proteins. The antibody shows one."
+ },
+ "chain": [
+  {
+   "cause": "Cells are broken open, and SDS unfolds the proteins",
+   "effect": "each protein becomes a charged chain"
+  },
+  {
+   "cause": "A current pulls the chains through a gel",
+   "effect": "small ones go farther than large ones"
+  },
+  {
+   "cause": "The proteins are moved to a membrane",
+   "effect": "antibodies can reach them"
+  },
+  {
+   "cause": "A primary and a labeled secondary antibody are added",
+   "effect": "one band shows, at a size that you can read"
+  },
+  {
+   "cause": "If cells or tissue are kept whole instead",
+   "effect": "the label shows where the protein is"
+  }
+ ],
+ "ideas": [
+  "Western blot: is it there, how large, roughly how much.",
+  "Compare bands after dividing by the loading control.",
+  "Immunofluorescence: where in the cell. Light on a dark field.",
+  "Immunohistochemistry: which cells in a tissue. A colored deposit, ordinary microscope.",
+  "Best control for an antibody: cells without the gene."
+ ],
+ "misconception": {
+  "wrong": "A stronger band means more of the protein in the cells.",
+  "right": "It may mean that more was loaded. Divide by the loading control first."
+ },
+ "check": [
+  "imm-western-blot-immunofluorescence-1",
+  "imm-western-blot-immunofluorescence-3",
+  "imm-western-blot-immunofluorescence-5",
+  "imm-western-blot-immunofluorescence-6",
+  "imm-western-blot-immunofluorescence-10",
+  "imm-western-blot-immunofluorescence-11",
+  "imm-western-blot-immunofluorescence-13",
+  "imm-western-blot-immunofluorescence-16"
+ ],
+ "summary": "In a western blot proteins are sorted by size, moved to a membrane and marked with an antibody. The band shows presence, size and, after correction for loading, relative amount. Immunofluorescence and immunohistochemistry keep cells or tissue whole and show where the protein is, by light or by a colored deposit. Controls without the primary antibody or without the gene show whether the signal can be trusted."
+}
