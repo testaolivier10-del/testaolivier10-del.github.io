@@ -1,0 +1,734 @@
+{
+ "stimuli": {
+  "planning-sample-size-s1": {
+   "kind": "quantitative",
+   "title": "Nap breaks for night nurses",
+   "text": "A hospital plans to assign nurses at random to a night shift with a nap break or without one. The outcome is a tiredness score. Earlier records show a standard deviation of 9 points. The nurses say that a change of less than 4 points would not matter.",
+   "invented": true,
+   "table": {
+    "caption": "Plan of the study (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Standard deviation",
+      "9 points"
+     ],
+     [
+      "Smallest difference that matters",
+      "4 points"
+     ],
+     [
+      "α",
+      "0.05, two-sided"
+     ],
+     [
+      "Power",
+      "0.80"
+     ]
+    ]
+   }
+  },
+  "planning-sample-size-s2": {
+   "kind": "quantitative",
+   "title": "A table for the committee",
+   "text": "A statistician prints the power of the nap study for several group sizes and two true differences. The standard deviation is 9 points, and α = 0.05, two-sided.",
+   "invented": true,
+   "table": {
+    "caption": "Power of the nap study (invented data for practice)",
+    "cols": [
+     "Nurses per group",
+     "Power if the true difference is 2",
+     "Power if the true difference is 4"
+    ],
+    "rows": [
+     [
+      "20",
+      "0.11",
+      "0.29"
+     ],
+     [
+      "40",
+      "0.17",
+      "0.51"
+     ],
+     [
+      "80",
+      "0.29",
+      "0.80"
+     ],
+     [
+      "160",
+      "0.51",
+      "0.97"
+     ],
+     [
+      "320",
+      "0.80",
+      "more than 0.99"
+     ]
+    ]
+   }
+  },
+  "planning-sample-size-s3": {
+   "kind": "quantitative",
+   "title": "Planning for people who leave",
+   "text": "A trial of a wrist splint needs 64 people per group with complete data. In earlier trials like it, 20% of the people left before the end. The clinic can enroll 10 people a month.",
+   "invented": true,
+   "table": {
+    "caption": "Plan of the splint trial (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Needed with complete data",
+      "64 per group"
+     ],
+     [
+      "Expected to leave",
+      "20%"
+     ],
+     [
+      "Enrolled a month",
+      "10 people, both groups together"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-planning-sample-size-1",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of nurses per group, using $1.96 + 0.842 = 2.80$. Then give the number of nurses to enroll in each group, as a whole number.",
+   "stimulus": "planning-sample-size-s1",
+   "why": {
+    "correct": "$n = 2 \\left(\\frac{2.80 \\times 9}{4}\\right)^2 = 2 \\times 6.3^2 = 79.4$. Round up: 80 nurses per group, 160 in all."
+   },
+   "setup": {
+    "answer": "2 * (2.80 * 9 / 4)^2",
+    "mistakes": [
+     {
+      "expr": "(2.80 * 9 / 4)^2",
+      "why": "That is the formula for one sample or for pairs. Two groups need the factor 2."
+     },
+     {
+      "expr": "2 * (2.80 * 4 / 9)^2",
+      "why": "The standard deviation goes on top, and the difference below. More scatter needs more nurses."
+     },
+     {
+      "expr": "2 * (1.96 * 9 / 4)^2",
+      "why": "With 1.96 alone the power is about 0.50. Add 0.842 for a power of 0.80."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "nTwoMeans",
+      "args": [
+       9,
+       4,
+       0.05,
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 1.7
+    }
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-2",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that a change of 2 points would already matter. About how many nurses does each group need now?",
+   "stimulus": "planning-sample-size-s1",
+   "why": {
+    "correct": "Half the difference needs 4 times the nurses: $2 \\left(\\frac{2.80 \\times 9}{2}\\right)^2 = 317.5$, so 318."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nTwoMeans",
+     "args": [
+      9,
+      2,
+      0.05,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "Halving the difference does not double n. The difference is squared, so n becomes 4 times as large."
+     },
+     {
+      "value": 40,
+      "why": "A smaller difference is harder to see. It needs more nurses, not fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-3",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hospital keeps 4 points, but wants a power of 0.90. The value 0.842 becomes 1.282. How many nurses per group is that?",
+   "stimulus": "planning-sample-size-s1",
+   "why": {
+    "correct": "$2 \\left(\\frac{(1.96 + 1.282) \\times 9}{4}\\right)^2 = 106.4$, so 107 per group. That is a third more than for 0.80."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nTwoMeans",
+     "args": [
+      9,
+      4,
+      0.05,
+      0.9
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "80 is the plan for a power of 0.80. More power needs more nurses."
+     },
+     {
+      "from": {
+       "fn": "nTwoMeans",
+       "args": [
+        9,
+        4,
+        0.1,
+        0.9
+       ]
+      },
+      "why": "That uses 1.645 in place of 1.96. The test is still two-sided at α = 0.05."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-4",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where should the standard deviation of 9 points come from?",
+   "stimulus": "planning-sample-size-s1",
+   "options": [
+    "From the new study, after the first results are in",
+    "From earlier data or a pilot study on similar nurses",
+    "From the smallest difference that matters, divided by 2",
+    "From a table of critical values for the z-test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If you are unsure, plan with a value on the high side.",
+    "options": [
+     "The plan has to be made before that.",
+     "Right: it is the best guess that you can have in advance.",
+     "The spread of the scores has nothing to do with what matters.",
+     "Tables hold 1.96 and 0.842, not the spread of a score."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-5",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "With 40 nurses per group and a true difference of 4 points, how good is the chance to find it?",
+   "stimulus": "planning-sample-size-s2",
+   "options": [
+    "Even, like a coin toss",
+    "About 4 chances in 5",
+    "About 1 chance in 6",
+    "About 19 chances in 20"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the row for 40 and the column for 4 points.",
+    "options": [
+     "Right: the power is 0.51.",
+     "That takes 80 nurses per group.",
+     "That is the power for a true difference of 2 points.",
+     "That confuses the power with 1 − α."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-6",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements fit the table? Select all that apply.",
+   "stimulus": "planning-sample-size-s2",
+   "options": [
+    "With 80 nurses per group, the nap break has an 80% chance to work",
+    "Half the difference needs 4 times the nurses for the same power",
+    "With 20 nurses per group, a result that is not significant shows that naps do not help",
+    "Twice the nurses does not give twice the power"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Power rises quickly at first and then levels off below 1.",
+    "options": [
+     "Power takes the effect as real. It does not say how likely the effect is.",
+     "Right: 80 for 4 points and 320 for 2 points give 0.80.",
+     "The study would miss a true difference of 4 points 71% of the time.",
+     "Right: from 80 to 160 the power goes from 0.80 to 0.97."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-7",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The hospital can enroll just 40 nurses per group. What is the best advice?",
+   "stimulus": "planning-sample-size-s2",
+   "options": [
+    "Run the study and use α = 0.20 if it is not significant",
+    "Run the study and hope that the true difference is larger than 4",
+    "Join with a second hospital, or use a paired design",
+    "Enroll the 80 nurses and count each of their scores twice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the power is too low, change the design, not the rules.",
+    "options": [
+     "Changing α after seeing the data breaks its promise.",
+     "A plan should not rest on hope. Differences below 4 are just as possible.",
+     "Right: more nurses, or each nurse on both kinds of shift, with less scatter.",
+     "Copies of a score are not new units."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-8",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many people should be enrolled in each group?",
+   "stimulus": "planning-sample-size-s3",
+   "why": {
+    "correct": "80% of those enrolled must be 64, so $\\frac{64}{0.80} = 80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        64,
+        1.2
+       ]
+      },
+      "why": "Adding 20% of 64 gives 76.8, but 20% of 76.8 leave, and 61 remain. Divide by 0.80."
+     },
+     {
+      "value": 64,
+      "why": "Then only about 51 people per group would finish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-9",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many months will it take to enroll both groups?",
+   "stimulus": "planning-sample-size-s3",
+   "why": {
+    "correct": "$2 \\times 80 = 160$ people, and $\\frac{160}{10} = 16$ months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      160,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "months",
+    "units": [
+     "month"
+    ],
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "There are two groups of 80. Enroll 160 people."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        128,
+        10
+       ]
+      },
+      "why": "Count the people you must enroll, not those who finish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-10",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Extra people keep the power up. What problem do they <i>not</i> solve?",
+   "stimulus": "planning-sample-size-s3",
+   "options": [
+    "The wider interval that comes from having fewer people",
+    "The cost of the study",
+    "The time it takes to find enough people",
+    "The bias if people leave because of the treatment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Plan for dropouts, and also work to keep people in the study.",
+    "options": [
+     "Extra people repair just that.",
+     "They raise the cost, but the question is about the results.",
+     "That is a matter of planning, and it is known in advance.",
+     "Right: if the splint hurts and those people leave, the rest look too good."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-11",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A budget allows 50 fish per group. The standard deviation is 12 mm. What is the smallest true difference that a two-sided test at α = 0.05 finds with a power of 0.80? Use 2.80.",
+   "why": {
+    "correct": "Solve the formula for the difference: $2.80 \\times 12 \\times \\sqrt{\\frac{2}{50}} = 2.80 \\times 2.4 = 6.7$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.8,
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2,
+            50
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.96,
+        2.4
+       ]
+      },
+      "why": "That is the difference that just reaches significance. With it the power is about 0.50."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.8,
+        12
+       ]
+      },
+      "why": "Multiply by the standard error of the difference, 12√(2/50) = 2.4 mm, not by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-12",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a paired study the differences have a standard deviation of 12 units, and a mean difference of 6 matters. Use $n = \\left(\\frac{2.80 \\, s_d}{\\delta}\\right)^2$. How many pairs are needed for a power of 0.80 at α = 0.05, two-sided?",
+   "why": {
+    "correct": "$\\left(\\frac{2.80 \\times 12}{6}\\right)^2 = 5.6^2 = 31.4$, so 32 pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nMean",
+     "args": [
+      12,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          1.959964
+         ]
+        },
+        2.8
+       ]
+      },
+      0.95
+     ]
+    },
+    "prob": false,
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That includes the factor 2 for two separate groups. Pairs give one sample of differences."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-13",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The planners guessed a standard deviation of 6, but in the study it turns out to be 9. What does that do?",
+   "options": [
+    "The study has more power than planned",
+    "The study has less power than planned",
+    "The study keeps its power, since the difference is still the same",
+    "The study has more false alarms than planned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sample size grows with the square of the standard deviation.",
+    "options": [
+     "More scatter hides an effect.",
+     "Right: it needed (9/6)² = 2.25 times the people.",
+     "Power depends on the difference compared with the scatter.",
+     "The test uses the standard deviation of the data, so α holds."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-14",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study is over and not significant. The authors work out the power from the difference that they observed, find 0.21, and write, \"The study had too little power, so the effect may be real.\" What is wrong with that?",
+   "options": [
+    "That number just repeats the p-value in another form",
+    "The power has to be below 0.05 for such a claim",
+    "A power of 0.21 is high for a study of this kind",
+    "Power should be worked out from the p-value of a second study"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Use the effect that would matter, chosen before the study. After the study, look at the confidence interval.",
+    "options": [
+     "Right: a result that is not significant always gives a low number here.",
+     "Power is not compared with α.",
+     "It is low.",
+     "Power needs a stated effect, not a p-value."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-15",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two teams plan the same mouse study. Team 1 uses 5 mice per group because \"that is what we always do\". Team 2 works out that 26 are needed. Complete the comment.",
+   "why": {
+    "correct": "Committees that review animal and human studies ask for this calculation because both too few and too many are a problem."
+   },
+   "specific": {
+    "frame": "Team 1 risks ___. That wastes ___. Using 200 mice per group would ___.",
+    "slots": {
+     "a": {
+      "label": "Risk",
+      "options": [
+       "missing a real effect",
+       "a false alarm rate far above α"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "α is set by the test, not by the number of mice."
+      }
+     },
+     "b": {
+      "label": "Waste",
+      "options": [
+       "the mice that it does use",
+       "nothing, since fewer mice are used"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mice used in a study that cannot answer its question are used for nothing."
+      }
+     },
+     "c": {
+      "label": "Too many",
+      "options": [
+       "use more animals than the question needs",
+       "make the test invalid",
+       "lower the power"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A large sample does not break a test.",
+       "2": "Power rises with n."
+      }
+     }
+    },
+    "model": "Team 1 risks missing a real effect. That wastes the mice that it does use. Using 200 mice per group would use more animals than the question needs."
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-16",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which four quantities are tied together in planning, so that three of them give the fourth?",
+   "options": [
+    "Mean, median, standard deviation and n",
+    "p-value, α, power and n",
+    "Sample size, α, power and the effect size",
+    "Confidence level, margin of error, p-value and power"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The effect size here is the difference counted in standard deviations.",
+    "options": [
+     "The first two describe one center. Power and α are missing.",
+     "A p-value comes from data. In planning there are none yet.",
+     "Right: fix three and solve for the last one.",
+     "These mix the planning of intervals with the result of a test."
+    ]
+   }
+  },
+  {
+   "id": "bst-planning-sample-size-17",
+   "unit": "comparing-means",
+   "topic": "planning-sample-size",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A quick rule for two groups, a power of 0.80 and α = 0.05, two-sided, is $n = \\frac{16}{d^2}$ per group. About how many units per group does an effect of Cohen's <i>d</i> = 0.4 need?",
+   "why": {
+    "correct": "$\\frac{16}{0.4^2} = \\frac{16}{0.16} = 100$ per group."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      {
+       "fn": "pow",
+       "args": [
+        0.4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "Square <i>d</i> before you divide."
+     },
+     {
+      "value": 200,
+      "why": "200 is the total for both groups. The rule gives the size of each."
+     }
+    ]
+   }
+  }
+ ]
+}
