@@ -1,0 +1,67 @@
+<p>Two nurses look at photos of the same 100 wounds after surgery. Each one says "infected" or "not infected" (invented data). They agree on 75 photos. Is that good? And if a new phone app measures how far a knee bends, how do you show that it can replace the usual tool? Both are questions about <i>agreement</i>, and correlation is the wrong answer to both.</p>
+
+<h2>Categories: agreement beyond chance</h2>
+<table class="compare">
+<thead><tr><th></th><th>Nurse 2: infected</th><th>Nurse 2: not</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Nurse 1: infected</th><td>30</td><td>10</td><td>40</td></tr>
+<tr><th>Nurse 1: not</th><td>15</td><td>45</td><td>60</td></tr>
+<tr><th>Total</th><td>45</td><td>55</td><td>100</td></tr>
+</tbody>
+</table>
+<p>The <b>percent agreement</b>, $p_o$, is $\frac{30 + 45}{100} = 0.75$. But two nurses who tossed coins would agree now and then too. The <b>chance agreement</b>, $p_e$, is what you would get if each nurse kept their own rate of "infected" but answered without looking. Use the multiplication rule, as for expected counts in a contingency table.</p>
+<p><b>Cohen's kappa</b> takes the chance part away and asks how much of the remaining room was used:</p>
+<p>$$\kappa = \frac{p_o - p_e}{1 - p_e}$$</p>
+<div class="worked">
+<p><b>Worked problem: two nurses.</b> Find kappa.</p>
+<p><b>1. Observed.</b> $p_o = 0.75$.</p>
+<p><b>2. Both "infected" by chance.</b> $0.40 \times 0.45 = 0.18$.</p>
+<p><b>3. Both "not" by chance.</b> $0.60 \times 0.55 = 0.33$.</p>
+<p><b>4. Chance agreement.</b> $p_e = 0.18 + 0.33 = 0.51$.</p>
+<p><b>5. Kappa.</b> $\kappa = \frac{0.75 - 0.51}{1 - 0.51} = \frac{0.24}{0.49} = 0.49$.</p>
+<p><b>6. Say it.</b> The nurses close about half of the gap between chance and full agreement. For a decision about antibiotics, that is not much. They need clearer rules for what counts as infected.</p>
+</div>
+<figure id="fig-kappa" data-fig="agreement-kappa-bar"><figcaption>Chance alone gives more than half of the agreement.</figcaption></figure>
+<p>Kappa is 1 for perfect agreement, 0 for no more than chance, and below 0 for less than chance. Many papers use the labels of Landis and Koch (1977): 0.21 to 0.40 fair, 0.41 to 0.60 moderate, 0.61 to 0.80 substantial, above 0.80 almost perfect. The cutoffs are a habit, not a law, and other authors ask for more in health care.</p>
+<p>Two warnings. First, if a finding is very rare or very common, chance agreement is high, and kappa can be low even though the raters agree on nearly everything. Give the table with it. Second, for ordered grades such as mild, moderate and severe, plain kappa treats a near miss like a big one. <b>Weighted kappa</b> gives part of the credit for near misses.</p>
+
+<h2>Numbers: look at the differences</h2>
+<p>A physical therapist measures eight knees with a goniometer (a large protractor) and with app A. App B is another one, which reads 20 degrees too high every time.</p>
+<figure id="fig-apps" data-fig="agreement-two-apps"><figcaption>Both apps have a correlation near 1. Only one of them agrees with the goniometer.</figcaption></figure>
+<p>Correlation asks if the points lie on <i>some</i> line. Agreement asks if they lie on the line of equal values. A wide range of knees also pushes <i>r</i> up, whatever the errors are. And a small p-value for <i>r</i> just shows that two methods that measure the same thing are related, which no one doubted.</p>
+<p>So work with the paired differences, as in the paired t-test. A <b>Bland-Altman plot</b> shows each difference against the mean of the two values. Then add three lines: the mean difference and the two <b>limits of agreement</b>.</p>
+<p>$$\bar{d} \pm 1.96\, s_d$$</p>
+<div class="worked">
+<p><b>Worked problem: can app A replace the goniometer?</b> App minus goniometer, in degrees: 2, −1, 4, 3, 0, 5, 1, 2. The therapist can live with errors up to 5 degrees.</p>
+<p><b>1. Mean difference.</b> $\frac{16}{8} = 2.0$. The app reads 2 degrees too high on average.</p>
+<p><b>2. Spread.</b> The squared deviations from 2 add up to 28, so $s_d = \sqrt{\frac{28}{7}} = 2.0$.</p>
+<p><b>3. Limits.</b> $2.0 \pm 1.96 \times 2.0$ gives −1.9 and 5.9 degrees.</p>
+<p><b>4. Judge.</b> In most knees the app will be between 1.9 degrees too low and 5.9 degrees too high. The upper limit passes 5, so not yet. Taking 2 degrees off every reading would give limits of −3.9 and 3.9.</p>
+<p><b>5. Caution.</b> Eight knees fix these limits only roughly. Real comparisons use far more, often 50 to 100.</p>
+</div>
+<figure id="fig-ba" data-fig="agreement-bland-altman"><figcaption>Shaded: between the limits of agreement.</figcaption></figure>
+<p>What to look for in the plot:</p>
+<ul>
+<li><b>Mean difference away from 0:</b> one method reads higher. You can correct for it.</li>
+<li><b>Wide limits:</b> single readings scatter. No correction helps.</li>
+<li><b>A funnel or a slope:</b> the disagreement depends on the size of the value. One pair of limits does not fit, and logarithms may help.</li>
+</ul>
+
+<h2>Which tool?</h2>
+<table class="compare">
+<thead><tr><th>Question</th><th>Tool</th></tr></thead>
+<tbody>
+<tr><td>Do two raters give the same category?</td><td>kappa</td></tr>
+<tr><td>Do two methods give the same number?</td><td>Bland-Altman plot, limits of agreement</td></tr>
+<tr><td>Does a test find the truth?</td><td>sensitivity and specificity, against a reference standard</td></tr>
+<tr><td>Do two different variables go together?</td><td>a correlation</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using <i>r</i> for agreement.</b></li>
+<li><b>Mixing up limits of agreement and a confidence interval.</b> The limits hold single differences and use the SD. The interval is about the mean difference and uses the standard error.</li>
+<li><b>Saying that agreement means correct.</b> Two raters can share the same mistake.</li>
+<li><b>Letting p decide.</b> How much error is acceptable is a question for the people who use the method, and best answered before the study.</li>
+</ul>

@@ -1,0 +1,969 @@
+{
+ "stimuli": {
+  "measuring-agreement-s1": {
+   "kind": "quantitative",
+   "title": "Two vets, eighty cats",
+   "text": "Two veterinarians listen to the same 80 cats. Each notes whether there is a heart murmur, without telling the other.",
+   "invented": true,
+   "table": {
+    "caption": "Findings of two vets (invented data for practice)",
+    "cols": [
+     "",
+     "Vet 2: murmur",
+     "Vet 2: none",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Vet 1: murmur",
+      "24",
+      "6",
+      "30"
+     ],
+     [
+      "Vet 1: none",
+      "10",
+      "40",
+      "50"
+     ],
+     [
+      "Total",
+      "34",
+      "46",
+      "80"
+     ]
+    ]
+   }
+  },
+  "measuring-agreement-s2": {
+   "kind": "quantitative",
+   "title": "Ear or rectum?",
+   "text": "A farm vet takes the temperature of 30 sheep in the ear and in the rectum. Ear minus rectum has a mean of −0.20 °C and a standard deviation of 0.25 °C. The correlation between the two is <i>r</i> = 0.91. The vet can accept an error of up to 0.5 °C in one sheep.",
+   "invented": true,
+   "table": {
+    "caption": "Ear against rectal temperature (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mean difference",
+      "−0.20 °C"
+     ],
+     [
+      "Standard deviation of the differences",
+      "0.25 °C"
+     ],
+     [
+      "Correlation",
+      "0.91"
+     ]
+    ]
+   }
+  },
+  "measuring-agreement-s3": {
+   "kind": "quantitative",
+   "title": "Rare spots and common spots",
+   "text": "In each of two clinics, two doctors sort the same 200 photos of skin spots into “suspicious” and “harmless”.",
+   "invented": true,
+   "table": {
+    "caption": "Two clinics, 200 photos each (each doctor calls half of the 12 disputed photos suspicious) (invented data for practice)",
+    "cols": [
+     "Clinic",
+     "Both suspicious",
+     "They disagree",
+     "Both harmless",
+     "Agreement",
+     "Kappa"
+    ],
+    "rows": [
+     [
+      "X",
+      "4",
+      "12",
+      "184",
+      "0.94",
+      "?"
+     ],
+     [
+      "Y",
+      "94",
+      "12",
+      "94",
+      "0.94",
+      "0.88"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-measuring-agreement-1",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On what share of the cats do the vets agree?",
+   "stimulus": "measuring-agreement-s1",
+   "why": {
+    "correct": "They agree on $24 + 40 = 64$ of 80 cats: $\\frac{64}{80} = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      80
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        80
+       ]
+      },
+      "why": "Agreement on “none” counts too. Add the 40 cats."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        80
+       ]
+      },
+      "why": "That is the share on which they disagree."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-2",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the agreement expected by chance, then give its value.",
+   "stimulus": "measuring-agreement-s1",
+   "why": {
+    "correct": "Both say murmur by chance: $0.375 \\times 0.425 = 0.159$. Both say none: $0.625 \\times 0.575 = 0.359$. Together 0.519."
+   },
+   "setup": {
+    "answer": "(30/80) * (34/80) + (50/80) * (46/80)",
+    "mistakes": [
+     {
+      "expr": "(30/80) * (34/80)",
+      "why": "Add the chance that both say “none”."
+     },
+     {
+      "expr": "(30/80) * (50/80) + (34/80) * (46/80)",
+      "why": "Multiply the two vets’ rates for the same finding, not the two rates of one vet."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           30,
+           80
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           34,
+           80
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           50,
+           80
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           46,
+           80
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-3",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find kappa for the two vets.",
+   "stimulus": "measuring-agreement-s1",
+   "why": {
+    "correct": "$\\kappa = \\frac{0.80 - 0.519}{1 - 0.519} = \\frac{0.281}{0.481} = 0.58$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          64,
+          80
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              30,
+              80
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              34,
+              80
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              50,
+              80
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              46,
+              80
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              30,
+              80
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              34,
+              80
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              50,
+              80
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              46,
+              80
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.8,
+        0.519
+       ]
+      },
+      "why": "Divide by the largest possible gain over chance, 1 − 0.519."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.281,
+        0.519
+       ]
+      },
+      "why": "The bottom is 1 − 0.519 = 0.481."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-4",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this kappa say?",
+   "stimulus": "measuring-agreement-s1",
+   "options": [
+    "The vets agree on 58% of the cats",
+    "The vets close 58% of the gap above chance",
+    "58% of the murmurs are real",
+    "There is a 58% chance that both are right"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Kappa compares the raters with each other, not with the truth.",
+    "options": [
+     "They agree on 80%. Kappa takes chance into account.",
+     "Right: 0.28 of a possible 0.48.",
+     "No one knows which cats have a murmur. Two raters can agree and both be wrong.",
+     "Kappa is not a chance, and it does not measure being right."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-5",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the lower limit of agreement, then give its value.",
+   "stimulus": "measuring-agreement-s2",
+   "why": {
+    "correct": "$-0.20 - 1.96 \\times 0.25 = -0.69$ °C. The upper limit is $-0.20 + 0.49 = 0.29$ °C."
+   },
+   "setup": {
+    "answer": "-0.20 - 1.96 * 0.25",
+    "mistakes": [
+     {
+      "expr": "-0.20 - 1.96 * 0.25 / sqrt(30)",
+      "why": "That is the limit of a confidence interval for the <i>mean</i> difference. Here you want the range for single sheep."
+     },
+     {
+      "expr": "-0.20 - 0.25",
+      "why": "Go 1.96 standard deviations down, not 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       -0.2,
+       {
+        "fn": "mul",
+        "args": [
+         1.96,
+         0.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.012
+    }
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-6",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Can the ear reading replace the rectal one for this vet?",
+   "stimulus": "measuring-agreement-s2",
+   "options": [
+    "Yes, since the correlation of 0.91 is very high",
+    "Yes, since the mean difference is just 0.20 °C",
+    "No, since the correlation is not 1",
+    "No, since a reading can be 0.7 °C too low"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the limits of agreement with the error that matters in practice. That is a judgment, not a p-value.",
+    "options": [
+     "A high <i>r</i> shows that the two go together, not that they are equal.",
+     "The average hides how far off single sheep can be.",
+     "No two real methods have an <i>r</i> of 1.",
+     "Right: the limits run from −0.69 to 0.29 °C, past what the vet accepts."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-7",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The vet decides to add 0.20 °C to every ear reading. What is the lower limit of agreement now?",
+   "stimulus": "measuring-agreement-s2",
+   "why": {
+    "correct": "The mean difference becomes 0 and the spread stays: $0 - 0.49 = -0.49$ °C. The limits are now −0.49 and 0.49 °C, just inside the accepted 0.5 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      {
+       "fn": "mul",
+       "args": [
+        1.96,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -0.2,
+        0.49
+       ]
+      },
+      "why": "The shift moves the whole range up by 0.20 °C."
+     },
+     {
+      "value": 0,
+      "why": "The correction removes the mean difference, not the scatter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-8",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In clinic X each doctor calls 10 of the 200 photos suspicious. Find kappa for clinic X.",
+   "stimulus": "measuring-agreement-s3",
+   "why": {
+    "correct": "Chance agreement is $0.05^2 + 0.95^2 = 0.905$, so $\\kappa = \\frac{0.94 - 0.905}{1 - 0.905} = \\frac{0.035}{0.095} = 0.37$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          188,
+          200
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              10,
+              200
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              10,
+              200
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              190,
+              200
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              190,
+              200
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              10,
+              200
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              10,
+              200
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              190,
+              200
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              190,
+              200
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.88,
+      "why": "That is clinic Y, where half of the photos are suspicious. Chance agreement there is just 0.50."
+     },
+     {
+      "value": 0.94,
+      "why": "That is the plain agreement. Take off what chance would give."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-9",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is kappa so much lower in clinic X?",
+   "stimulus": "measuring-agreement-s3",
+   "options": [
+    "Most spots are harmless, so luck gives much agreement",
+    "The doctors in clinic X disagree on more photos",
+    "The doctors in clinic X looked at fewer photos in total",
+    "Kappa stays below 0.5 when a finding is rare"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kappa depends on how common the finding is. So do not compare kappas from very different groups.",
+    "options": [
+     "Right: two doctors who say “harmless” 95% of the time agree on 90.5% without looking.",
+     "Both pairs disagree on 12 photos.",
+     "Both have 200.",
+     "It is 1 if they agree on every photo, however rare the finding is."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-10",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single fact about clinic X would worry a patient most?",
+   "stimulus": "measuring-agreement-s3",
+   "options": [
+    "The doctors agree on 94% of the photos",
+    "The doctors agree on 184 harmless spots",
+    "Of 16 spots called suspicious, they share 4",
+    "The clinic used photos and not the patients themselves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a rare finding, look at the agreement on the positive cases by themselves.",
+    "options": [
+     "That sounds good, but it hides the rare and important cases.",
+     "That is what you would expect for harmless spots.",
+     "Right: for the findings that matter, they mostly disagree.",
+     "It may matter, but the table does not tell."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-11",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two nurses grade the same 90 wounds as clean, inflamed or infected. Which number describes how well they agree?",
+   "options": [
+    "Pearson’s <i>r</i>",
+    "A paired t-test",
+    "Kappa",
+    "Limits of agreement"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Categories: kappa. Numbers: limits of agreement.",
+    "options": [
+     "The grades are categories, not numbers.",
+     "It compares two means. The grades have none.",
+     "Right: two raters, one set of units, categories.",
+     "They need numerical measurements."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-12",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One lab machine always shows exactly twice the value of another. What are the correlation and the agreement?",
+   "options": [
+    "Low correlation and poor agreement",
+    "Perfect correlation and poor agreement",
+    "Perfect correlation and perfect agreement",
+    "Low correlation and perfect agreement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>r</i> asks for any line. Agreement asks for one line: the one with equal values.",
+    "options": [
+     "The points lie exactly on a line.",
+     "Right: <i>r</i> = 1, yet no two values are equal (unless they are 0).",
+     "To agree, the values must be the same.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-13",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For six blood samples, method 1 minus method 2 is 3, −1, 4, 2, 0 and 4 mg/dL. What is the mean difference?",
+   "why": {
+    "correct": "$\\frac{3 - 1 + 4 + 2 + 0 + 4}{6} = \\frac{12}{6} = 2$ mg/dL. Method 1 reads 2 mg/dL higher on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        3,
+        -1,
+        4,
+        2,
+        0,
+        4
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        6
+       ]
+      },
+      "why": "Keep the minus sign of −1. It pulls the mean down."
+     },
+     {
+      "value": 12,
+      "why": "Divide the sum by the 6 samples."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-14",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two readers of heart traces agree on 85% of them. Chance alone would give 60%. Write the setup for kappa, then give its value.",
+   "why": {
+    "correct": "$\\kappa = \\frac{0.85 - 0.60}{1 - 0.60} = \\frac{0.25}{0.40} = 0.63$."
+   },
+   "setup": {
+    "answer": "(0.85 - 0.60) / (1 - 0.60)",
+    "mistakes": [
+     {
+      "expr": "0.85 - 0.60",
+      "why": "Divide by the room above chance, 1 − 0.60."
+     },
+     {
+      "expr": "(0.85 - 0.60) / 0.85",
+      "why": "The bottom is 1 minus the chance agreement."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         0.85,
+         0.6
+        ]
+       },
+       0.4
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-15",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a Bland-Altman plot the differences are small for small values and very large for large values, spread evenly above and below 0. What follows? Select all that apply.",
+   "options": [
+    "One method reads higher than the other on average",
+    "One pair of limits does not fit the whole range",
+    "The two methods agree perfectly on average, so either one is fine",
+    "The correlation between the methods is close to 0"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A common fix is to take logarithms first. The limits then speak about ratios.",
+    "options": [
+     "The differences lie evenly on both sides of 0.",
+     "Right: it is too wide on the left and too narrow on the right.",
+     "For large values single differences are very large.",
+     "The two can go together closely."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-16",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about kappa are correct? Select all that apply.",
+   "options": [
+    "It is 0 when the raters agree just as often as chance would give",
+    "It tells which of the two raters is closer to the truth",
+    "It is the correlation between two numerical measurements",
+    "It can be negative if the raters agree less than by chance"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Kappa measures agreement beyond chance between raters.",
+    "options": [
+     "Right: then the top of the fraction is 0.",
+     "For that you need a reference standard.",
+     "It is for categories.",
+     "Right: that is rare, but possible."
+    ]
+   }
+  },
+  {
+   "id": "bst-measuring-agreement-17",
+   "unit": "correlation",
+   "topic": "measuring-agreement",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two students measure the same 40 leaves with two rulers. The mean difference is 0.1 mm and the limits of agreement are −1.4 and 1.6 mm. Complete the report.",
+   "why": {
+    "correct": "The numbers describe the disagreement. The use decides whether it is small."
+   },
+   "specific": {
+    "frame": "On average the rulers differ by ___. For about 95% of leaves, the difference lies ___. Whether that is good enough depends on ___.",
+    "slots": {
+     "a": {
+      "label": "Average",
+      "options": [
+       "0.1 mm",
+       "1.5 mm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is half the width of the limits. It describes single leaves."
+      }
+     },
+     "b": {
+      "label": "Single leaves",
+      "options": [
+       "between −1.4 and 1.6 mm",
+       "between 0 and 0.1 mm",
+       "below 0.05 mm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Single leaves scatter far more than the mean.",
+       "2": "0.05 is a common α. It has nothing to do with these lengths."
+      }
+     },
+     "c": {
+      "label": "Judgment",
+      "options": [
+       "how exact the leaf lengths have to be",
+       "whether p is below 0.05",
+       "how high the correlation is"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A p-value about the mean difference does not say if single errors are tolerable.",
+       "2": "A high correlation can go with large differences."
+      }
+     }
+    },
+    "model": "On average the rulers differ by 0.1 mm. For about 95% of leaves, the difference lies between −1.4 and 1.6 mm. Whether that is good enough depends on how exact the leaf lengths have to be."
+   }
+  }
+ ]
+}
