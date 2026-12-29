@@ -1,0 +1,631 @@
+{
+ "stimuli": {
+  "fungal-structure-reproduction-s1": {
+   "kind": "quantitative",
+   "title": "One ball or one thread",
+   "text": "Take 20 mm<sup>3</sup> of living material. It can be shaped as a ball, or as a thread 5 µm wide, like a hypha. Then its surface is very different.",
+   "invented": true,
+   "table": {
+    "caption": "The same volume in two shapes (invented data for practice)",
+    "cols": [
+     "Shape",
+     "Volume (mm<sup>3</sup>)",
+     "Surface (mm<sup>2</sup>)",
+     "Length"
+    ],
+    "rows": [
+     [
+      "Ball",
+      "20",
+      "36",
+      "3.4 mm across"
+     ],
+     [
+      "Thread, 5 µm wide",
+      "20",
+      "16,000",
+      "about 1 km"
+     ]
+    ]
+   }
+  },
+  "fungal-structure-reproduction-s2": {
+   "kind": "quantitative",
+   "title": "Food for a mold",
+   "text": "A mold is grown on two kinds of plates. Starch is made of molecules too large to pass into a cell. A mutant of the mold makes its starch enzyme but cannot release it.",
+   "invented": true,
+   "table": {
+    "caption": "Growth on two plates (invented data for practice)",
+    "cols": [
+     "Strain",
+     "On sugar",
+     "On starch",
+     "Starch gone around the colony?"
+    ],
+    "rows": [
+     [
+      "Original",
+      "grows",
+      "grows",
+      "yes, in a ring 4 mm wide"
+     ],
+     [
+      "Mutant",
+      "grows",
+      "does not grow",
+      "no"
+     ],
+     [
+      "Mutant, 2 mm from the original",
+      "grows",
+      "grows",
+      "yes, around the original"
+     ]
+    ]
+   }
+  },
+  "fungal-structure-reproduction-s3": {
+   "kind": "quantitative",
+   "title": "Counting nuclei in an inky cap",
+   "text": "A mushroom has <i>n</i> = 13 chromosomes in a haploid nucleus. A student looks at four stages of its life.",
+   "invented": true,
+   "table": {
+    "caption": "Four stages (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Nuclei per compartment",
+     "Chromosomes per nucleus"
+    ],
+    "rows": [
+     [
+      "Thread grown from one spore",
+      "1",
+      "13"
+     ],
+     [
+      "Mycelium after two threads have fused",
+      "2",
+      "13"
+     ],
+     [
+      "Club-shaped cell under the cap, early",
+      "1",
+      "?"
+     ],
+     [
+      "Spore",
+      "1",
+      "13"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-fungal-structure-reproduction-1",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more surface does the thread have than the ball?",
+   "stimulus": "fungal-structure-reproduction-s1",
+   "why": {
+    "correct": "$\\frac{16{,}000}{36} = 444$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16000,
+      36
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16000,
+        36
+       ]
+      },
+      "why": "That is the difference. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-2",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does this matter to a fungus?",
+   "stimulus": "fungal-structure-reproduction-s1",
+   "options": [
+    "More surface keeps the fungus warm",
+    "Enzymes leave and food enters through the surface",
+    "More surface lets the fungus swallow larger pieces",
+    "More surface makes the fungus heavier"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The price is that thin threads dry out easily, so fungi like damp places.",
+    "options": [
+     "A large surface loses heat faster. That is not the point.",
+     "Right: a fungus lives by what passes through its surface.",
+     "Fungi do not swallow food.",
+     "Both shapes have the same volume."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-3",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a thread, surface divided by volume equals 4 divided by its width. What is this ratio for a hypha 5 µm wide, in square micrometers per cubic micrometer?",
+   "stimulus": "fungal-structure-reproduction-s1",
+   "why": {
+    "correct": "$\\frac{4}{5} = 0.8$. The table agrees: 16,000 mm<sup>2</sup> / 20 mm<sup>3</sup> = 800 per mm, which is 0.8 per µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        4
+       ]
+      },
+      "why": "Turn it over: 4 is divided by the width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-4",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the mutant not grow on starch?",
+   "stimulus": "fungal-structure-reproduction-s2",
+   "options": [
+    "It is unable to live on sugar",
+    "It has no gene for the enzyme",
+    "Its enzyme is inside, the starch outside",
+    "Starch is a poison for molds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fungi digest first and take in afterward.",
+    "options": [
+     "It grows well on the sugar plate.",
+     "It makes the enzyme. The enzyme just stays inside.",
+     "Right: the enzyme and its substrate never meet.",
+     "The original strain lives on it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-5",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mutant grow on starch when it is close to the original strain?",
+   "stimulus": "fungal-structure-reproduction-s2",
+   "options": [
+    "It takes in sugar that the other’s enzyme sets free",
+    "It copies the enzyme it finds in the plate",
+    "It has changed back by mutation",
+    "The original feeds it through shared hyphae"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "External digestion has a weak spot: others can help themselves.",
+    "options": [
+     "Right: outside the body, the sugar is there for anyone nearby.",
+     "A cell cannot build a protein by copying a protein.",
+     "Then it would grow on starch far from the original too.",
+     "The colonies are 2 mm apart, and the ring of free sugar explains it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-6",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bacteria that kill the mold’s rivals would be useful to it. What do some molds do in fact?",
+   "stimulus": "fungal-structure-reproduction-s2",
+   "options": [
+    "They swallow the bacteria nearby",
+    "They move away from them",
+    "They stop releasing enzymes, so that nobody profits",
+    "They release substances that stop bacteria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is where many antibiotics come from.",
+    "options": [
+     "Fungi do not take in whole cells.",
+     "A mold can grow in a new direction, but it cannot leave.",
+     "Then the mold itself would starve.",
+     "Right: penicillin is one. It protects the food outside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-7",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of chromosomes in one compartment of the mycelium after fusion. Then give the number.",
+   "stimulus": "fungal-structure-reproduction-s3",
+   "why": {
+    "correct": "Two nuclei with 13 each: $2 \\times 13 = 26$. The nuclei are still separate, so this is written <i>n</i> + <i>n</i>."
+   },
+   "setup": {
+    "answer": "2*13",
+    "mistakes": [
+     {
+      "expr": "2*13*2",
+      "why": "Each nucleus is haploid. Do not double it again."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       13
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-8",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The early club-shaped cell has one nucleus. How did it get there, and what does it hold?",
+   "stimulus": "fungal-structure-reproduction-s3",
+   "options": [
+    "One of the two nuclei died, so it holds 13",
+    "The two nuclei fused, so it holds 26",
+    "Meiosis took place, so it holds 13",
+    "A new nucleus came from another thread"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the only diploid stage in the life of this fungus.",
+    "options": [
+     "Neither is lost. They join.",
+     "Right: this is karyogamy, and the nucleus is diploid.",
+     "Meiosis comes after this step.",
+     "The two threads fused long before."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-9",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens between the club-shaped cell and the spores?",
+   "stimulus": "fungal-structure-reproduction-s3",
+   "options": [
+    "Mitosis alone",
+    "Plasmogamy",
+    "Meiosis",
+    "Budding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Diploid to haploid: that always means meiosis.",
+    "options": [
+     "That would keep 26 chromosomes.",
+     "That took place when the two threads met.",
+     "Right: it goes from 26 to 13 chromosomes and mixes the genes of the two parents.",
+     "That is a way without sex, seen in yeasts."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-10",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a mycelium?",
+   "options": [
+    "The cap of a mushroom",
+    "A single fungal spore",
+    "A cross wall in a thread",
+    "The network of threads of a fungus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mushroom you see is a small and short-lived part.",
+    "options": [
+     "The cap is part of the fruiting body.",
+     "A spore is one cell that spreads. A mycelium can grow from it.",
+     "That is a septum.",
+     "Right: it is the feeding body, mostly out of sight."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-11",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mushrooms stand in a circle in a meadow, at the edge of a mycelium that grows outward by 15 cm a year in every direction. The circle is 9 m across. How old is the mycelium, in years?",
+   "why": {
+    "correct": "The radius is 4.5 m. $\\frac{4.5}{0.15} = 30$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        9,
+        2
+       ]
+      },
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        0.15
+       ]
+      },
+      "why": "It grows from the center outward, so use the radius and not the whole width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-12",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farmer picks every mushroom from a field and plows nothing. Next fall there are new ones. Why?",
+   "options": [
+    "The mycelium in the soil is still alive",
+    "Mushrooms grow from seeds that were left",
+    "Mushrooms grow from the roots of the grass",
+    "Bacteria in the soil build new mushrooms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is like picking apples: the tree stays.",
+    "options": [
+     "Right: picking takes the fruiting bodies and leaves the body below.",
+     "Fungi have spores and no seeds.",
+     "Some fungi live with roots, but they are not part of them.",
+     "Bacteria do not turn into fungi."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-13",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do fungi share with animals and not with plants? Select all that apply.",
+   "options": [
+    "They are heterotrophs",
+    "They have cell walls",
+    "They digest food outside the body",
+    "They store glycogen"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Chitin, too, is found in fungi and in some animals, such as insects.",
+    "options": [
+     "Right: neither makes its own food.",
+     "Not right: animals have none.",
+     "Not right: most animals digest in a gut, and fungi around their hyphae.",
+     "Right: plants store starch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-14",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A blue-green mold covers an orange. Under the microscope, chains of dry, round cells sit on brush-like threads. All have the same DNA as the mold. What are they?",
+   "options": [
+    "Gametes that wait for a partner",
+    "Conidia, spores made by mitosis",
+    "Spores made by meiosis",
+    "Buds of a yeast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One moldy orange can give off millions of them. They float in most air.",
+    "options": [
+     "Fungi of this kind spread these cells without a partner.",
+     "Right: they spread the mold without sex.",
+     "Then they would differ from each other.",
+     "Yeasts are single cells. This mold grows as threads."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-15",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the sexual cycle in order.",
+   "why": {
+    "correct": "Between the first two steps, days or even centuries can pass."
+   },
+   "specific": {
+    "frame": "Two hyphae meet and their cytoplasm fuses: ___. Later the nuclei fuse: ___. Then ___ makes haploid spores.",
+    "slots": {
+     "a": {
+      "label": "Cytoplasm",
+      "options": [
+       "plasmogamy",
+       "karyogamy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Karyo- means nucleus. That comes later."
+      }
+     },
+     "b": {
+      "label": "Nuclei",
+      "options": [
+       "karyogamy",
+       "plasmogamy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plasmo- stands for the cytoplasm."
+      }
+     },
+     "c": {
+      "label": "Spores",
+      "options": [
+       "meiosis",
+       "mitosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mitosis would keep the nuclei diploid."
+      }
+     }
+    },
+    "model": "Plasmogamy fuses the cytoplasm, karyogamy fuses the nuclei, and meiosis makes haploid spores."
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-16",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "It is harder to find safe drugs against fungi than against bacteria. Why?",
+   "options": [
+    "Fungi have no enzymes that a drug could block",
+    "Fungi are viruses and hide in cells",
+    "Fungal cells are more like human cells",
+    "Fungi grow too fast for a drug to reach them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good targets are what we lack: chitin and other parts of the wall, and ergosterol in the membrane.",
+    "options": [
+     "They have thousands.",
+     "Fungi are eukaryotes with cells of their own.",
+     "Right: both are eukaryotes, so many drugs that hurt one hurt the other.",
+     "Most grow more slowly than bacteria."
+    ]
+   }
+  },
+  {
+   "id": "gbi-fungal-structure-reproduction-17",
+   "unit": "protists-fungi",
+   "topic": "fungal-structure-reproduction",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hypha has no cross walls. What follows? Select all that apply.",
+   "options": [
+    "It is dead",
+    "Many nuclei share one cytoplasm",
+    "It lacks a cell wall",
+    "It is unable to take in food"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Even where there are cross walls, pores let cytoplasm flow through.",
+    "options": [
+     "Not right: such hyphae grow well.",
+     "Right: this is called coenocytic.",
+     "Not right: the outer wall is there. The cross walls are missing.",
+     "Not right: feeding works through the outer wall and membrane."
+    ]
+   }
+  }
+ ]
+}
