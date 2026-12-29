@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "climate-diagrams-s1": {
+   "kind": "visual",
+   "title": "Four weather stations",
+   "text": "The four diagrams show average temperature (red) and rain (blue) for each month. Yellow marks months when the rain line is below the temperature line. All four stations are drawn to the same scales.",
+   "source": "Averages for 1991 to 2020, from climatestotravel.com",
+   "figure": "climate-diagram-four-stations"
+  },
+  "climate-diagrams-s2": {
+   "kind": "quantitative",
+   "title": "Port Elder",
+   "text": "A climate station on the coast at Port Elder reports these averages.",
+   "invented": true,
+   "table": {
+    "caption": "Eight of the twelve months at Port Elder (invented data for practice)",
+    "cols": [
+     "Month",
+     "Temperature (°C)",
+     "Rain (mm)"
+    ],
+    "rows": [
+     [
+      "January",
+      "8",
+      "95"
+     ],
+     [
+      "March",
+      "11",
+      "70"
+     ],
+     [
+      "April",
+      "14",
+      "45"
+     ],
+     [
+      "May",
+      "18",
+      "30"
+     ],
+     [
+      "July",
+      "25",
+      "4"
+     ],
+     [
+      "September",
+      "21",
+      "25"
+     ],
+     [
+      "October",
+      "16",
+      "60"
+     ],
+     [
+      "December",
+      "9",
+      "100"
+     ]
+    ]
+   }
+  },
+  "climate-diagrams-s3": {
+   "kind": "quantitative",
+   "title": "Same rain, different places",
+   "text": "Five places get nearly the same amount of rain and snow in a year.",
+   "invented": true,
+   "table": {
+    "caption": "Climate of five sites (invented data for practice)",
+    "cols": [
+     "Place",
+     "Average temperature (°C)",
+     "Rain and snow (mm a year)"
+    ],
+    "rows": [
+     [
+      "Site 1",
+      "−10",
+      "280"
+     ],
+     [
+      "Site 2",
+      "−3",
+      "300"
+     ],
+     [
+      "Site 3",
+      "6",
+      "310"
+     ],
+     [
+      "Site 4",
+      "26",
+      "290"
+     ],
+     [
+      "Site 5",
+      "12",
+      "300"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-climate-diagrams-1",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a biome named after?",
+   "options": [
+    "Its largest animal species",
+    "The continent on which it lies",
+    "Its main kinds of plants",
+    "The age of its soils"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Climate decides which plant growth forms do well, and those plants shape the place for everything else.",
+    "options": [
+     "Animals follow the plants. A region is not a different biome because it has moose or elephants.",
+     "The same biome occurs on several continents.",
+     "Right: forest, grassland and tundra describe the plants that cover most of the ground.",
+     "Soils differ between biomes, but they do not give them their names."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-2",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which station does a hot, very wet season alternate with a hot season that has almost no rain?",
+   "stimulus": "climate-diagrams-s1",
+   "options": [
+    "Station K",
+    "Station L",
+    "Station M",
+    "Station N"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the climate of many savannas and dry tropical forests. The station is Darwin, in northern Australia.",
+    "options": [
+     "It is hot and wet all year.",
+     "Its summers are mild and its rain is spread over the year.",
+     "Its winters are far below freezing.",
+     "Right: the temperature line is high and flat, while the rain line drops to almost nothing in the middle of the year."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-3",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Station M gets about 295 mm a year, less than many grasslands. Yet its diagram shows little yellow. Why?",
+   "stimulus": "climate-diagrams-s1",
+   "options": [
+    "Its rain falls in winter, when plants need it",
+    "Little water is lost to cold air",
+    "Its rain line is drawn at a larger scale",
+    "Its plants need no water in any season"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The station is Fairbanks, Alaska, in boreal forest. Rain has meaning only next to temperature.",
+    "options": [
+     "The rain line is highest in summer.",
+     "Right: in cool air water evaporates slowly, and 295 mm goes a long way.",
+     "All four stations use the same scales.",
+     "Plants there use water in summer, like plants elsewhere."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-4",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which biome fits Station L best?",
+   "stimulus": "climate-diagrams-s1",
+   "options": [
+    "Temperate forest",
+    "Hot desert",
+    "Tundra",
+    "Tropical rainforest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The station is Hamburg, Germany. Without farms and towns, most of the area would be broadleaf forest.",
+    "options": [
+     "Right: rain in every month, a warm summer and a winter near freezing.",
+     "A desert diagram has a rain line near zero and is mostly yellow.",
+     "Summers here reach 18 °C, warm enough for trees.",
+     "Winter months near 2 °C rule out a tropical biome."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-5",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Stations K and N have nearly the same average temperature, and both get more than 1,800 mm of rain a year. What explains their different plants?",
+   "stimulus": "climate-diagrams-s1",
+   "options": [
+    "Station N has colder winters",
+    "Station K has a longer day in summer",
+    "Station N has a dry season",
+    "Station K gets its rain as snow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Yearly totals hide the seasons. That is the reason to draw twelve months.",
+    "options": [
+     "Its coolest month is about 25 °C.",
+     "Day length is not shown, and both lie in the tropics.",
+     "Right: trees at N must get through several months without rain. At K no month is dry.",
+     "At about 27 °C there is no snow."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-6",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On a climate diagram, how much rain would have to fall in July for the rain line to touch the temperature line?",
+   "stimulus": "climate-diagrams-s2",
+   "why": {
+    "correct": "10 °C is drawn at the height of 20 mm, so 25 °C is at the height of $2 \\times 25 = 50$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        2
+       ]
+      },
+      "why": "You halved the temperature. One degree matches 2 mm, so multiply by 2."
+     },
+     {
+      "value": 25,
+      "why": "The two axes do not have the same numbers. 10 °C sits beside 20 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-7",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the eight months listed are dry months?",
+   "stimulus": "climate-diagrams-s2",
+   "why": {
+    "correct": "Compare rain with twice the temperature. May: 30 is below 36. July: 4 is below 50. September: 25 is below 42. April is not dry, because 45 is above 28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "July is the driest, but May and September also fall short of twice the temperature."
+     },
+     {
+      "value": 8,
+      "why": "In winter there is far more rain than twice the temperature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-8",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plants would you expect on the hills around Port Elder?",
+   "stimulus": "climate-diagrams-s2",
+   "options": [
+    "Tall evergreen trees with broad, thin leaves",
+    "Shrubs with small, tough leaves",
+    "Low mosses and sedges on frozen ground",
+    "Climbing vines and many layers of canopy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Winter rain with summer drought is a Mediterranean climate, found on several continents.",
+    "options": [
+     "Thin leaves lose water fast. The hot season here is nearly without rain.",
+     "Right: mild wet winters and dry summers favor tough leaves that hold water.",
+     "The coldest month listed is 8 °C, so the ground does not stay frozen.",
+     "That belongs to places that are hot and wet all year."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-9",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which site is most likely to be desert?",
+   "stimulus": "climate-diagrams-s3",
+   "options": [
+    "Site 1",
+    "Site 2",
+    "Site 3",
+    "Site 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The hotter the place, the more rain it takes to keep plants supplied.",
+    "options": [
+     "At −10 °C, 280 mm leaves the ground wet in summer. This fits tundra.",
+     "At −3 °C, 300 mm can support boreal forest.",
+     "At 6 °C, 310 mm fits a dry grassland.",
+     "Right: at 26 °C the air could take up far more than 290 mm of water."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-10",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these five sites show?",
+   "stimulus": "climate-diagrams-s3",
+   "options": [
+    "Rain alone does not set the biome",
+    "Temperature alone decides the biome",
+    "Cold places are drier for plants than hot ones",
+    "Five places with equal rain have the same biome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A Whittaker plot uses both axes for this reason.",
+    "options": [
+     "Right: about 300 mm can go with tundra, boreal forest, grassland or desert.",
+     "Rain hardly differs here, so this table cannot test its effect.",
+     "For the same rain, the cold site has more water left over.",
+     "The climates differ in temperature, and so do the plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-11",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Köppen climate system has a rule for dry climates. A place is too dry for closed forest when its yearly rain in cm is below twice its average temperature in °C plus 14, if rain falls evenly over the year. Write the setup for this limit at Site 5, in cm. Then give the number.",
+   "stimulus": "climate-diagrams-s3",
+   "why": {
+    "correct": "$2 \\times 12 + 14 = 38$ cm, or 380 mm. Site 5 gets 30 cm, so it is too dry for closed forest under this rule."
+   },
+   "setup": {
+    "answer": "2 * 12 + 14",
+    "mistakes": [
+     {
+      "expr": "2 * (12 + 14)",
+      "why": "The rule doubles the temperature first and then adds 14."
+     },
+     {
+      "expr": "12 + 14",
+      "why": "The temperature has to be doubled before you add 14."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         12
+        ]
+       },
+       14
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-12",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cacti in the Americas and some spurges in Africa both have thick green stems, spines and no broad leaves, although they are not close relatives. Which statements are right? Select all that apply.",
+   "options": [
+    "They inherited these features from a recent shared ancestor",
+    "Similar dry climates favored similar features",
+    "This is an example of convergent evolution",
+    "Deserts turned one family into the other"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The same growth form can come from very different families. Biomes are named by the form, not by the family.",
+    "options": [
+     "Their families are only distantly related, and their nearest shared ancestors had leaves.",
+     "Right: storing water and losing little of it pays off in both places.",
+     "Right: unrelated groups came to look alike under similar conditions.",
+     "Selection changes populations. It does not turn one existing family into another."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-13",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a climate diagram put 10 °C at the same height as 20 mm of rain?",
+   "options": [
+    "Rain gauges and thermometers have the same scale",
+    "It is a rough guide to when plants run short of water",
+    "It makes the two lines cross twice in a year at any station on Earth",
+    "It shows how fast water freezes in winter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a rule of thumb from comparing many stations with their plants, not a law of physics.",
+    "options": [
+     "They measure different things in different units.",
+     "Right: warm air takes up more water, so the rain that is needed rises with temperature.",
+     "In wet and in very dry climates they do not cross.",
+     "Freezing is read from temperatures below 0 °C, not from the match of the two scales."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-14",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A station has a yearly total of 1,460 mm of rain. In its four wettest months, 340, 390, 310 and 220 mm fall. What percent of the rain comes in those four months?",
+   "why": {
+    "correct": "The four months add to 1,260 mm, and $\\frac{1260}{1460} = 0.863$, or 86%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        340,
+        390,
+        310,
+        220
+       ]
+      },
+      1460
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          1260,
+          1460
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the other eight months."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          4
+         ]
+        },
+        12
+       ]
+      },
+      "why": "Four months are 33% of the year. The question asks for their share of the rain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-15",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A map of climates says that a region should be forest, but it is covered by grass. Which explanation could be right? Select all that apply.",
+   "options": [
+    "Fires burn there often enough to kill young trees",
+    "The map proves that the grass will be replaced next year",
+    "Grass is unable to grow where trees could grow",
+    "The region is on a continent without forest biomes"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Climate sets the range of what is possible. Fire, grazing, soil and people decide what is there now.",
+    "options": [
+     "Right: frequent fire, or many large grazing animals, can hold back trees where the climate would allow them.",
+     "A climate map shows what could grow. It gives no date.",
+     "Grass does well there once light reaches the ground.",
+     "Biomes follow climate, so a suitable climate on any continent can carry forest."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-16",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nursery in southern Chile wants garden shrubs that will do well without watering. Its climate has mild, wet winters and dry summers. Where should it look first?",
+   "options": [
+    "In lowland forests near the equator",
+    "On plains with frozen soil",
+    "In coastal southwestern Australia",
+    "In deserts with rain in summer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Matching climates carry similar growth forms, even on different continents. (A nursery would still have to check that a new plant does not spread into the wild.)",
+    "options": [
+     "Those plants are used to rain in every month.",
+     "Those plants meet long, very cold winters.",
+     "Right: the climate there matches, with dry summers and winter rain.",
+     "Their rain comes at the opposite time of year."
+    ]
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-17",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a climate diagram a place has a temperature line that is flat near 26 °C. Its rain line stays above it from May to October and falls far below it from November to April. Complete the description.",
+   "why": {
+    "correct": "Flat and high temperature says tropics. Then the rain line gives the season."
+   },
+   "specific": {
+    "frame": "The place is ___. It has a dry season of about ___. The most likely biome is ___.",
+    "slots": {
+     "a": {
+      "label": "Where it lies",
+      "options": [
+       "in the tropics",
+       "in the boreal zone",
+       "in the temperate zone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Boreal winters are far below freezing. This place is near 26 °C in every month.",
+       "2": "Temperate places have a clear summer and winter."
+      }
+     },
+     "b": {
+      "label": "Length of the dry season",
+      "options": [
+       "6 months",
+       "12 months",
+       "1 month"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "From May to October there is enough rain.",
+       "2": "November to April is six months."
+      }
+     },
+     "c": {
+      "label": "Biome",
+      "options": [
+       "savanna or dry tropical forest",
+       "tropical rainforest",
+       "tundra"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rainforest has few or no dry months.",
+       "2": "Tundra is cold all year."
+      }
+     }
+    },
+    "model": "The place is in the tropics. It has a dry season of about 6 months. The most likely biome is savanna or dry tropical forest."
+   }
+  },
+  {
+   "id": "eco-climate-diagrams-18",
+   "unit": "biomes-waters",
+   "topic": "climate-diagrams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two stations have the same yearly averages, 12 °C and 700 mm. One gets its rain mainly in summer and the other mainly in winter. A Whittaker plot puts them at the same point. What does that tell you?",
+   "options": [
+    "The two places have the same plants",
+    "One of the stations made an error",
+    "A Whittaker plot shows the seasons",
+    "A Whittaker plot hides the timing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each graph answers its own question. The plot compares many places at once. The diagram shows one place month by month.",
+    "options": [
+     "Summer rain and winter rain favor different growth forms.",
+     "Both can be right. The averages hide the timing.",
+     "It has one value of each kind for a whole year.",
+     "Right: for that you need the monthly climate diagram."
+    ]
+   }
+  }
+ ]
+}
