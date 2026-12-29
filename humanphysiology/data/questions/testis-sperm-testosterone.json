@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "testis-sperm-testosterone-s1": {
+   "kind": "quantitative",
+   "title": "Three semen samples",
+   "text": "Three invented samples are compared. In the 2021 manual of the World Health Organization, 95% of men whose partner became pregnant within a year had at least 39 million sperm in the whole sample.",
+   "invented": true,
+   "table": {
+    "caption": "Semen samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Volume (mL)",
+     "Sperm (million per mL)",
+     "Moving (%)"
+    ],
+    "rows": [
+     [
+      "P",
+      "3.0",
+      "22",
+      "50"
+     ],
+     [
+      "Q",
+      "1.2",
+      "25",
+      "55"
+     ],
+     [
+      "R",
+      "4.0",
+      "8",
+      "40"
+     ]
+    ]
+   }
+  },
+  "testis-sperm-testosterone-s2": {
+   "kind": "quantitative",
+   "title": "Reading the axis",
+   "text": "Four invented men had their hormones measured. Usual ranges here are 10 to 35 nmol/L for testosterone, 1.5 to 9 IU/L for LH and 1.5 to 12 IU/L for FSH.",
+   "invented": true,
+   "table": {
+    "caption": "Hormones and sperm (invented data for practice)",
+    "cols": [
+     "Man",
+     "Testosterone",
+     "LH",
+     "FSH",
+     "Sperm in semen"
+    ],
+    "rows": [
+     [
+      "1",
+      "22",
+      "5",
+      "5",
+      "many"
+     ],
+     [
+      "2",
+      "6",
+      "24",
+      "31",
+      "none"
+     ],
+     [
+      "3",
+      "48",
+      "under 0.1",
+      "under 0.1",
+      "none"
+     ],
+     [
+      "4",
+      "18",
+      "6",
+      "27",
+      "none"
+     ]
+    ]
+   }
+  },
+  "testis-sperm-testosterone-s3": {
+   "kind": "quantitative",
+   "title": "Testosterone in numbers",
+   "text": "In an invented man, plasma testosterone is 20 nmol/L. A tight-binding globulin (SHBG) holds 44% of it, albumin holds 54%, and 2% is free. His plasma is cleared of testosterone at 1,000 L per day. The molar mass is 288 g/mol.",
+   "invented": true,
+   "table": {
+    "caption": "Testosterone in plasma (invented data for practice)",
+    "cols": [
+     "Form",
+     "Share of the total"
+    ],
+    "rows": [
+     [
+      "bound to SHBG",
+      "44%"
+     ],
+     [
+      "bound to albumin",
+      "54%"
+     ],
+     [
+      "free",
+      "2%"
+     ]
+    ]
+   }
+  },
+  "testis-sperm-testosterone-s4": {
+   "kind": "quantitative",
+   "title": "After a fever",
+   "text": "An invented man had a high fever for three days. His sperm count was followed. In him, sperm take 74 days to form in the testis and then 8 days to pass through the epididymis.",
+   "invented": true,
+   "table": {
+    "caption": "Sperm count after a fever (invented data for practice)",
+    "cols": [
+     "Days after the fever",
+     "Sperm (million per sample)"
+    ],
+    "rows": [
+     [
+      "0",
+      "180"
+     ],
+     [
+      "14",
+      "176"
+     ],
+     [
+      "28",
+      "120"
+     ],
+     [
+      "42",
+      "38"
+     ],
+     [
+      "56",
+      "71"
+     ],
+     [
+      "70",
+      "140"
+     ],
+     [
+      "84",
+      "182"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-testis-sperm-testosterone-1",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cells answer LH, and what do they make?",
+   "options": [
+    "Sertoli cells, which make testosterone",
+    "Sertoli cells, which make inhibin",
+    "Leydig cells, which make inhibin",
+    "Leydig cells, which make testosterone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two hormones, two cell types, two products.",
+    "options": [
+     "Sertoli cells answer FSH. They need testosterone but do not make it.",
+     "They do make inhibin, but the hormone that acts on them is FSH.",
+     "Inhibin comes from the Sertoli cells.",
+     "Right: LH and Leydig both begin with L, which helps to keep them together."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-2",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moving sperm does sample P contain, in millions?",
+   "stimulus": "testis-sperm-testosterone-s1",
+   "why": {
+    "correct": "3.0 mL × 22 million/mL = 66 million sperm. Half of them move: 33 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.0,
+      22,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 66,
+      "why": "That is all of the sperm. Only half of them move."
+     },
+     {
+      "value": 11,
+      "why": "That is per mL. Multiply by the volume as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-3",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which samples are below 39 million sperm in total?",
+   "stimulus": "testis-sperm-testosterone-s1",
+   "options": [
+    "Sample R alone",
+    "Sample Q alone",
+    "Samples Q and R",
+    "Samples P and Q"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sample Q has the highest concentration of the three and still the lowest total, because its volume is small.",
+    "options": [
+     "Q holds 1.2 × 25 = 30 million, so it is below too.",
+     "R holds 4.0 × 8 = 32 million, so it is below too.",
+     "Right: 30 million in Q, 32 million in R and 66 million in P.",
+     "P holds 66 million, well above the limit."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-4",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A man’s sample is below the limit. What does this tell him?",
+   "stimulus": "testis-sperm-testosterone-s1",
+   "options": [
+    "Conception may take longer, but it is possible",
+    "He is infertile and will not father a child",
+    "His testes are not making any testosterone",
+    "His result falls outside the values seen in fathers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A reference limit cuts off the lowest 5% of a healthy group. It is not a wall between fertile and infertile.",
+    "options": [
+     "Right: 5% of the men who had recently fathered a pregnancy were below it too.",
+     "The limit comes from fathers. One in twenty of them was below it.",
+     "A sperm count says little about testosterone.",
+     "5% of fathers had values like this."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-5",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Man 3 is healthy and trains with weights. What fits his numbers best?",
+   "stimulus": "testis-sperm-testosterone-s2",
+   "options": [
+    "A pituitary tumor that makes LH",
+    "Testosterone taken as a drug",
+    "Testes that no longer respond to LH",
+    "A lack of releasing hormone in the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high end hormone with a silent pituitary points to a source outside the axis.",
+    "options": [
+     "Then LH would be high.",
+     "Right: the high level shuts off LH and FSH by negative feedback.",
+     "Then testosterone would be low and LH high.",
+     "That would lower LH and FSH, but testosterone would be low as well."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-6",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Man 3 has twice the usual testosterone in his blood. Why does he make no sperm?",
+   "stimulus": "testis-sperm-testosterone-s2",
+   "options": [
+    "High testosterone kills sperm in the epididymis",
+    "His Sertoli cells turn testosterone into inhibin",
+    "Testosterone in the blood blocks its own receptor",
+    "His testes hold far less testosterone than before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Inside the testis the usual level is around 100 times that of blood. Only local production can keep it there.",
+    "options": [
+     "No such effect is known. The fault lies in production.",
+     "Inhibin is a protein. It is not made from a steroid.",
+     "More hormone fills more receptors. It does not block them.",
+     "Right: without LH the Leydig cells stop. The level inside falls, and blood cannot make up for it."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-7",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In man 4 only FSH is high. Which part of the testis has most likely failed?",
+   "stimulus": "testis-sperm-testosterone-s2",
+   "options": [
+    "The Leydig cells",
+    "The epididymis",
+    "The seminiferous tubules",
+    "The whole testis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two feedback signals report on two parts: testosterone on the Leydig cells and inhibin on the tubules.",
+    "options": [
+     "Testosterone and LH are both as usual, so these cells work.",
+     "A block after the tubules would leave FSH as it was.",
+     "Right: with few germ cells the Sertoli cells make less inhibin, so FSH is no longer held back.",
+     "Then testosterone would be low, as in man 2."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-8",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Man 2 is given testosterone. What happens to his LH?",
+   "stimulus": "testis-sperm-testosterone-s2",
+   "options": [
+    "It falls, since feedback is restored",
+    "It rises, since the testes now respond",
+    "It stays high, as the testes are damaged",
+    "It first drops, and then sperm appear"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pituitary reads the hormone. It cannot tell a gland from a drug.",
+    "options": [
+     "Right: the pituitary is healthy. It was high because testosterone was low.",
+     "The testes are damaged. The drug does not repair them.",
+     "LH follows the testosterone level in blood, wherever it comes from.",
+     "The tubules are still damaged, and lower FSH does not help them."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-9",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the free testosterone, in nmol/L?",
+   "stimulus": "testis-sperm-testosterone-s3",
+   "why": {
+    "correct": "20 × 0.02 = 0.40 nmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/L",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10.8,
+      "why": "That is the part bound to albumin."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.44
+       ]
+      },
+      "why": "That is the part bound to SHBG."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-10",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The level is steady. Write the setup for how much testosterone he makes per day, in mg (1 mg is 1,000,000 ng). Then give the number.",
+   "stimulus": "testis-sperm-testosterone-s3",
+   "why": {
+    "correct": "At steady state, production = clearance × level: 1,000 L/day × 20 nmol/L = 20 μmol/day. Times 288 ng per nmol that is 5,760,000 ng, or 5.8 mg/day."
+   },
+   "setup": {
+    "answer": "20 * 1000 * 288 / 1000000",
+    "mistakes": [
+     {
+      "expr": "20 * 1000 / 1000000",
+      "why": "That is in mmol. Multiply by the molar mass to get a mass."
+     },
+     {
+      "expr": "0.4 * 1000 * 288 / 1000000",
+      "why": "The clearance given is for the total level, so use 20 nmol/L."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20,
+         1000,
+         288
+        ]
+       },
+       1000000
+      ]
+     },
+     "prob": false,
+     "unit": "mg/day",
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-11",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug raises SHBG. In the first hours, free testosterone falls. What happens over the next weeks if the axis is healthy?",
+   "stimulus": "testis-sperm-testosterone-s3",
+   "options": [
+    "Free testosterone stays low, and LH falls",
+    "LH rises until the free level is back",
+    "Total testosterone falls, and LH stays the same",
+    "The testes stop, as more hormone is bound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feedback acts on the free hormone. This is the same logic as for thyroid hormone and its globulin.",
+    "options": [
+     "A low free level removes the brake, so LH goes up.",
+     "Right: the total ends up higher, with the free level near where it was.",
+     "More of it is held in plasma, so the total rises.",
+     "They respond to LH, and LH rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-12",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the count still normal on day 14?",
+   "stimulus": "testis-sperm-testosterone-s4",
+   "options": [
+    "The fever needs two weeks to warm the testes",
+    "New sperm were made faster to fill the gap",
+    "Those sperm were nearly finished at the time",
+    "LH rises in a fever and protects the sperm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Semen today shows what happened in the testis weeks ago.",
+    "options": [
+     "The testes warm up within the fever itself.",
+     "Production runs at a fixed pace, so it cannot speed up in this way.",
+     "Right: they were in the last stages or already in the epididymis.",
+     "LH acts on Leydig cells, and it does not protect sperm from heat."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-13",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sperm collected on day 42 were the most affected. On which day of their 74 days in the testis were they when the fever came?",
+   "stimulus": "testis-sperm-testosterone-s4",
+   "why": {
+    "correct": "Of the 42 days, the last 8 were in the epididymis, so they had 42 − 8 = 34 days left in the testis. 74 − 34 = day 40, while meiosis is under way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      74,
+      {
+       "fn": "sub",
+       "args": [
+        42,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That forgets the 8 days in the epididymis."
+     },
+     {
+      "value": 34,
+      "why": "That is the time they still had to spend in the testis. Subtract it from 74."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-14",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which feature of the body guards against this kind of damage every day?",
+   "stimulus": "testis-sperm-testosterone-s4",
+   "options": [
+    "The testes hang outside the warm core",
+    "The testes receive more blood than the liver",
+    "The testes make no heat of their own",
+    "The testes are covered by a layer of fat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blood in the arteries is also cooled on its way in by the veins that wrap around them. This is countercurrent exchange.",
+    "options": [
+     "Right: they are kept about 2 to 4 °C cooler than the core.",
+     "Their blood flow is small.",
+     "They do make some, like any living tissue.",
+     "The scrotum has hardly any fat, so heat can leave."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-15",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the nerves in male sexual function are right? Select all that apply.",
+   "options": [
+    "Parasympathetic nerves start an erection through nitric oxide",
+    "An erection comes from strong contraction of skeletal muscle",
+    "Sympathetic nerves start an erection by narrowing the arteries",
+    "Sympathetic nerves move sperm into the urethra"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Parasympathetic for filling, sympathetic for moving sperm.",
+    "options": [
+     "Right: nitric oxide raises cGMP, the arteries relax and blood fills the tissue.",
+     "Not right: it comes from blood that flows in and is held back in the veins.",
+     "Not right: narrow arteries end an erection.",
+     "Right: smooth muscle of the vas deferens and glands contracts. Then skeletal muscle expels the semen."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-16",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells have finished both divisions of meiosis? Select all that apply.",
+   "options": [
+    "Spermatogonia",
+    "Primary spermatocytes",
+    "Spermatids",
+    "Sertoli cells"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The names follow the order: -gonium, -cyte, -tid, sperm.",
+    "options": [
+     "Not right: these are stem cells that divide by mitosis.",
+     "Not right: they are about to go through the first division.",
+     "Right: they have 23 single chromosomes, and they only have to change shape.",
+     "Not right: these are body cells and do not go through meiosis."
+    ]
+   }
+  },
+  {
+   "id": "hph-testis-sperm-testosterone-17",
+   "unit": "reproductive-physiology",
+   "topic": "testis-sperm-testosterone",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about aromatase.",
+   "why": {
+    "correct": "Some of the effects of testosterone in men are really effects of estradiol."
+   },
+   "specific": {
+    "frame": "Aromatase turns testosterone into ___. A man without this enzyme has ___ bone, because this hormone slows bone loss.",
+    "slots": {
+     "a": {
+      "label": "Product",
+      "options": [
+       "estradiol",
+       "DHT",
+       "inhibin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DHT is made by another enzyme, 5α-reductase.",
+       "2": "Inhibin is a protein, so it is not made from testosterone."
+      }
+     },
+     "b": {
+      "label": "Bone",
+      "options": [
+       "weak",
+       "dense"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Estradiol protects bone in men too. Without it, bone is lost."
+      }
+     }
+    },
+    "model": "Aromatase turns testosterone into estradiol. A man without this enzyme has weak bone, because this hormone slows bone loss."
+   }
+  }
+ ]
+}
