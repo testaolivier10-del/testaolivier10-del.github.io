@@ -96,31 +96,41 @@
   },
   "cell-cycle-control-s3": {
    "kind": "quantitative",
-   "title": "The last chromosome",
-   "text": "In dividing cells, a lab counted the kinetochores that had no microtubules attached. Then it timed how long the cell waited before the sister chromatids separated. In one group it destroyed the last free kinetochore with a laser.",
+   "title": "When does the cell let go?",
+   "text": "A lab filmed four dividing cells of the same kind. Minute 0 is the moment the nuclear envelope breaks up. A chromosome counts as attached when one of its sister chromatids is held from each pole.",
    "invented": true,
    "table": {
-    "caption": "Waiting time in three groups of cells (invented data for practice)",
+    "caption": "Four cells on film (invented data for practice)",
     "cols": [
-     "Group",
-     "Free kinetochores",
-     "Time until the sisters separate (min)"
+     "Cell",
+     "First chromosome attached (min)",
+     "Last chromosome attached (min)",
+     "Sister chromatids separate (min)"
     ],
     "rows": [
      [
-      "1",
-      "0",
-      "21"
+      "A",
+      "9",
+      "14",
+      "34"
      ],
      [
-      "2",
-      "1",
-      "still waiting after 180"
+      "B",
+      "8",
+      "31",
+      "51"
      ],
      [
-      "3",
-      "1, then destroyed by laser",
-      "23"
+      "C",
+      "10",
+      "52",
+      "72"
+     ],
+     [
+      "D",
+      "9",
+      "one still not attached at 120",
+      "not by 120"
      ]
     ]
    }
@@ -379,22 +389,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does group 2 show?",
+   "q": "What do cells A, B and C have in common?",
    "stimulus": "cell-cycle-control-s3",
    "options": [
-    "One free kinetochore is too few to notice",
-    "A single free kinetochore is enough to hold the cell back",
-    "Cells with a free kinetochore separate sooner",
-    "The laser harms the cell and keeps it from finishing mitosis"
+    "The sisters separate 20 minutes after the first chromosome is attached",
+    "The sisters separate 20 minutes after the last chromosome is attached",
+    "The sisters separate as soon as half of the chromosomes are attached",
+    "The sisters of each chromosome separate when that chromosome is attached"
    ],
    "correct": 1,
    "why": {
-    "correct": "The check is strict, because one wrong chromosome can ruin both new cells.",
+    "correct": "The gaps are 34 − 14, 51 − 31 and 72 − 52. Each is 20 minutes.",
     "options": [
-     "The cell did notice: it waited for more than three hours.",
-     "Right: the cell does not go on until each one is attached.",
-     "They had not separated after 180 minutes.",
-     "Group 2 had no laser."
+     "From the first attachment the gaps are 25, 43 and 62 minutes.",
+     "Right: the cell seems to start its countdown when the last one is in place.",
+     "Then the time of the last attachment would not matter. It clearly does.",
+     "The table gives one time for each cell, and it comes after the last attachment."
     ]
    }
   },
@@ -406,22 +416,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "In group 3 one chromosome was still not attached correctly, yet the cells went on. What is the best explanation?",
+   "q": "In cell D the spindle is there, and all chromosomes but one are attached. Which explanation fits all four cells?",
    "stimulus": "cell-cycle-control-s3",
    "options": [
-    "The laser attached the last chromosome to the spindle in the right way",
-    "The laser destroyed the spindle",
-    "A free kinetochore sends out a “wait” signal, and it was gone",
-    "The cells had waited for 180 minutes"
+    "The cell waits a fixed time after its envelope breaks up",
+    "The cell goes on when most of its chromosomes are attached",
+    "A chromosome that is not attached keeps the cell waiting",
+    "The cell goes on as soon as its spindle has formed"
    ],
    "correct": 2,
    "why": {
-    "correct": "Removing the source of the signal removed the stop.",
+    "correct": "The check is strict, because one chromosome in the wrong place can harm both new cells.",
     "options": [
-     "It destroyed a kinetochore. It did not build an attachment.",
-     "Then the sisters could not have moved apart.",
-     "Right: the cell listens for that signal, not for the chromosome itself.",
-     "They went on after 23 minutes."
+     "The sisters separated at 34, 51 and 72 minutes, so the time is not fixed.",
+     "Most are attached in cell D, and it still waits.",
+     "Right: one is enough to hold cell D, and the others went on only after their last one was attached.",
+     "Cell D has a spindle, since its other chromosomes are attached to it."
     ]
    }
   },
@@ -433,26 +443,30 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "About how many times as long as group 1 had the cells of group 2 waited when the count ended?",
+   "q": "In a fifth cell the last chromosome is attached at minute 43. At which minute would you expect its sister chromatids to separate?",
    "stimulus": "cell-cycle-control-s3",
    "why": {
-    "correct": "$\\frac{180}{21} \\approx 8.6$ times, and they were still waiting."
+    "correct": "The other cells took 20 minutes from the last attachment: $43 + 20 = 63$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "add",
      "args": [
-      180,
-      21
+      43,
+      20
      ]
     },
     "prob": false,
-    "unit": "times",
-    "tol": 0.15,
+    "unit": "min",
+    "tol": 0.4,
     "mistakes": [
      {
-      "value": 159,
-      "why": "That is the difference in minutes. “How many times” asks for a ratio."
+      "value": 43,
+      "why": "That is when the last chromosome is attached. The other cells waited 20 minutes more."
+     },
+     {
+      "value": 23,
+      "why": "The sisters separate after the last attachment, so add the 20 minutes."
      }
     ]
    }
