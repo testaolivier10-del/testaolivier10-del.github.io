@@ -1,0 +1,749 @@
+{
+ "stimuli": {
+  "cytoskeleton-movement-s1": {
+   "kind": "quantitative",
+   "title": "Two walking motors",
+   "text": "A lab watches single motor proteins walk along their fibers. Each one takes steps of a fixed length.",
+   "invented": true,
+   "table": {
+    "caption": "Steps of two motor proteins (invented data for practice)",
+    "cols": [
+     "Motor",
+     "Fiber",
+     "Step (nm)",
+     "Steps per second"
+    ],
+    "rows": [
+     [
+      "J",
+      "Microtubule",
+      "8",
+      "95"
+     ],
+     [
+      "K",
+      "Actin filament",
+      "36",
+      "10"
+     ]
+    ]
+   }
+  },
+  "cytoskeleton-movement-s2": {
+   "kind": "quantitative",
+   "title": "Two drugs and a crawling cell",
+   "text": "White blood cells crawl across a dish. One group gets drug M and another gets drug N. Each drug makes one kind of fiber fall apart.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of two drugs on white blood cells (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Crawling speed (µm/h)",
+     "Vesicles that move along straight tracks (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "600",
+      "82"
+     ],
+     [
+      "Drug M",
+      "540",
+      "5"
+     ],
+     [
+      "Drug N",
+      "20",
+      "76"
+     ]
+    ]
+   }
+  },
+  "cytoskeleton-movement-s3": {
+   "kind": "quantitative",
+   "title": "Airways that do not clear",
+   "text": "The airways are lined with cells that carry cilia. The cilia sweep mucus, with trapped dust and germs, up to the throat. A clinic compares samples from two people.",
+   "invented": true,
+   "table": {
+    "caption": "Cilia in airway samples (invented patients) (invented data for practice)",
+    "cols": [
+     "Person",
+     "Cilia beats per second",
+     "Mucus speed (mm/min)",
+     "Side arms seen on the microtubules"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "5.0",
+      "Yes"
+     ],
+     [
+      "2",
+      "0.4",
+      "0.2",
+      "No"
+     ]
+    ]
+   }
+  },
+  "cytoskeleton-movement-s4": {
+   "kind": "quantitative",
+   "title": "Pulling on skin cells",
+   "text": "A lab stretches sheets of skin cells and counts how many cells tear. In the mutant, the keratin filaments do not join up properly.",
+   "invented": true,
+   "table": {
+    "caption": "Cells torn by stretching (invented data for practice)",
+    "cols": [
+     "Stretch (%)",
+     "Unaffected cells torn (%)",
+     "Mutant cells torn (%)"
+    ],
+    "rows": [
+     [
+      "10",
+      "1",
+      "12"
+     ],
+     [
+      "30",
+      "2",
+      "46"
+     ],
+     [
+      "50",
+      "5",
+      "85"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-cytoskeleton-movement-1",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which fiber of the cytoskeleton is a hollow tube that motor proteins use as a track?",
+   "options": [
+    "An intermediate filament",
+    "A cellulose fiber",
+    "A microtubule",
+    "A collagen fiber"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tube is in the name. Vesicles ride along microtubules on motor proteins.",
+    "options": [
+     "It is a solid rope that resists pulling. No motor proteins are known to walk on it.",
+     "Cellulose is in plant cell walls, outside the cell. It is a carbohydrate.",
+     "Right: it is built of tubulin and is about 25 nm across.",
+     "Collagen lies outside cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-2",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does motor J move, in nm per second?",
+   "stimulus": "cytoskeleton-movement-s1",
+   "why": {
+    "correct": "8 nm × 95 per second = 760 nm/s, or 0.76 µm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      95
+     ]
+    },
+    "prob": false,
+    "unit": "nm/s",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 11.875,
+      "why": "Multiply the length of a step by the number of steps in a second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-3",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Motor J carries a vesicle 0.90 mm along a nerve cell. One mm is 10<sup>6</sup> nm. Write the setup for the time in seconds. Then give the number.",
+   "stimulus": "cytoskeleton-movement-s1",
+   "why": {
+    "correct": "The distance is 900,000 nm. $\\frac{900{,}000}{760} = 1184$ s, about 20 minutes."
+   },
+   "setup": {
+    "answer": "0.90*10^6 / (8*95)",
+    "mistakes": [
+     {
+      "expr": "0.90*10^6 * 8*95",
+      "why": "Time is distance divided by speed."
+     },
+     {
+      "expr": "0.90*10^3 / (8*95)",
+      "why": "One mm is a million nm, not a thousand."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       900000,
+       {
+        "fn": "mul",
+        "args": [
+         8,
+         95
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-4",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times faster is motor J than motor K?",
+   "stimulus": "cytoskeleton-movement-s1",
+   "why": {
+    "correct": "K moves 36 × 10 = 360 nm/s. $\\frac{760}{360} = 2.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        95
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        36,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9.5,
+      "why": "That compares steps per second. The steps of K are longer, so compare speeds."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        360,
+        760
+       ]
+      },
+      "why": "That is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-5",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Small molecules reach every part of a round cell by drifting. Why does a nerve cell a meter long still need motor proteins?",
+   "stimulus": "cytoskeleton-movement-s1",
+   "options": [
+    "Drifting stops altogether in cells that are longer than a millimeter",
+    "Drifting takes far too long over such a distance, above all for something as large as a vesicle",
+    "Drifting moves material out of the cell, and motor proteins carry it back in",
+    "Drifting uses up more energy than walking does, so a nerve cell avoids it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the size problem from Cell theory again. Tracks are one answer to it.",
+    "options": [
+     "Molecules drift in any fluid. The trouble is how long it takes.",
+     "Right: drifting works over micrometers. Over a meter it would take many years.",
+     "Vesicles inside the cell do not simply drift out of it.",
+     "Drifting costs the cell nothing. Motor proteins use energy."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-6",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fiber does drug M most likely break up?",
+   "stimulus": "cytoskeleton-movement-s2",
+   "options": [
+    "Microtubules",
+    "Actin filaments",
+    "Intermediate filaments",
+    "Cellulose fibers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the column that changed the most and ask which fiber does that job.",
+    "options": [
+     "Right: they are the tracks for vesicles, and that movement has nearly stopped.",
+     "Losing these would stop the crawling, which hardly changed.",
+     "They neither carry vesicles nor drive crawling.",
+     "White blood cells have none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-7",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does drug N lower the crawling speed?",
+   "stimulus": "cytoskeleton-movement-s2",
+   "why": {
+    "correct": "$\\frac{600 - 20}{600} = \\frac{580}{600} = 97\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        600,
+        20
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        600
+       ]
+      },
+      "why": "That is the share of the speed that is left. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-8",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results for drug N show about how the cell crawls?",
+   "stimulus": "cytoskeleton-movement-s2",
+   "options": [
+    "It is pulled forward by vesicles that ride on tracks",
+    "It beats many cilia on the side that faces the dish",
+    "It rolls along because its microtubules turn like wheels",
+    "It pushes out its front edge with growing actin filaments"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cell stretches an edge forward with actin, grips, and pulls the rest along.",
+    "options": [
+     "Vesicles still moved with drug N, but the cell did not.",
+     "The table says nothing of cilia, and white blood cells do not crawl with them.",
+     "Drug M broke the tracks, and the cell still crawled.",
+     "Right: without actin the cell hardly moves, though its tracks still work."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-9",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An animal cell pinches itself in two with a tightening ring of actin after it has copied its DNA. What would drug N do to a dividing cell?",
+   "stimulus": "cytoskeleton-movement-s2",
+   "options": [
+    "The DNA would not be copied, so the cell would shrink",
+    "The cell would not pinch in two, so it could end up with two nuclei",
+    "The cell would pinch faster, as there is less fiber in the way",
+    "The cell would build a wall across the middle, as a plant does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work out which fiber the job needs, then take it away.",
+    "options": [
+     "The drug acts on a fiber, not on copying.",
+     "Right: the ring cannot form, though other steps can go on.",
+     "The actin ring does the pinching.",
+     "Animal cells do not build cell walls."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-10",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster does mucus move in person 1 than in person 2?",
+   "stimulus": "cytoskeleton-movement-s3",
+   "why": {
+    "correct": "$\\frac{5.0}{0.2} = 25$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is the difference in mm per minute. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        0.4
+       ]
+      },
+      "why": "That compares the beats. The question is about the mucus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-11",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The side arms are motor proteins called dynein. Why do cilia without them hardly beat?",
+   "stimulus": "cytoskeleton-movement-s3",
+   "options": [
+    "The arms hold the cilium to the cell, so without them it falls off",
+    "The arms make the protein tubulin, so without them there are no tubes",
+    "The arms make neighboring microtubules slide, and this bends the cilium",
+    "The arms carry mucus along the cilium from its base to its tip"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Movement comes from motor proteins working against fibers.",
+    "options": [
+     "The cilia are still there. They do not beat.",
+     "The microtubules can be seen in both samples.",
+     "Right: no arms, no sliding, no bending.",
+     "Mucus lies above the cells and is swept by the beating."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-12",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which problem would you expect person 2 to have?",
+   "stimulus": "cytoskeleton-movement-s3",
+   "options": [
+    "Frequent infections of the lungs and sinuses",
+    "Bones that break under light loads",
+    "Skin that blisters when it is rubbed",
+    "Blood that carries too little oxygen in its cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think about what the cilia do in this place, then remove it.",
+    "options": [
+     "Right: germs trapped in mucus are not carried away.",
+     "Bone strength does not depend on moving cilia.",
+     "That comes from faulty intermediate filaments.",
+     "Red blood cells have no cilia."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-13",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person 2 is a man. Which of his other cells would most likely move poorly for the same reason?",
+   "stimulus": "cytoskeleton-movement-s3",
+   "options": [
+    "White blood cells, because they move about in the tissues",
+    "Heart muscle cells, because they shorten with each beat",
+    "Red blood cells, because they travel around the body",
+    "Sperm, because their tails are built like long cilia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cilia and flagella of eukaryotic cells share one design. One missing part can affect both.",
+    "options": [
+     "They crawl with actin, not with a beating tail.",
+     "Muscle works with actin and another motor protein.",
+     "They are carried by the flow of blood.",
+     "Right: a sperm tail is a flagellum with the same side arms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-14",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At a stretch of 30%, how many times more of the mutant cells tear?",
+   "stimulus": "cytoskeleton-movement-s4",
+   "why": {
+    "correct": "$\\frac{46}{2} = 23$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      46,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is the difference in percentage points. Divide for how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-15",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What job of intermediate filaments do these data show?",
+   "stimulus": "cytoskeleton-movement-s4",
+   "options": [
+    "They carry vesicles to the edge of the cell",
+    "They let a cell be pulled without tearing",
+    "They make the cell crawl toward a pull",
+    "They pull the cell back to a round shape"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a rope: weak against a push, and very strong against a pull.",
+    "options": [
+     "No vesicles were measured, and that is a job for microtubules.",
+     "Right: without good keratin, the cells rip.",
+     "Crawling depends on actin.",
+     "The test measured tearing, not shape."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-16",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect in a person whose skin cells are like the mutant?",
+   "stimulus": "cytoskeleton-movement-s4",
+   "options": [
+    "Skin that fails to make the pigment that darkens it in the sun",
+    "Skin that grows a thick layer of wax and stops sweating",
+    "Skin that forms blisters where it is rubbed or pulled",
+    "Skin that heals faster, because its cells crawl more easily"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Inherited disorders with this pattern do exist, and people who have them protect their skin from rubbing.",
+    "options": [
+     "Pigment does not depend on keratin filaments.",
+     "Nothing in the data points to wax or sweat.",
+     "Right: cells tear, and fluid fills the gap.",
+     "Crawling was not measured, and torn cells do not speed healing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-17",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these jobs are done by microtubules? Select all that apply.",
+   "options": [
+    "Serving as tracks for vesicles",
+    "Holding skin cells together against a pull",
+    "Pushing out the front edge of a crawling cell",
+    "Forming the core of a cilium"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Tracks, beams, cilia and flagella: think microtubule.",
+    "options": [
+     "Right: motor proteins walk along them.",
+     "Not theirs. That is the work of intermediate filaments.",
+     "Not theirs. That is the work of actin filaments.",
+     "Right: nine pairs around the edge and two in the center."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-18",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the flagellum of a bacterium differ from the tail of a sperm? Select all that apply.",
+   "options": [
+    "The bacterial one moves the cell, and the sperm tail does not",
+    "The bacterial one turns like a propeller, and the sperm tail bends in waves",
+    "The bacterial one is made of cellulose, and the sperm tail is made of keratin",
+    "The bacterial one is thicker and is wrapped in the plasma membrane"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "One name, two inventions. They do the same job and are built in different ways.",
+    "options": [
+     "Not a difference. Both push a cell through fluid.",
+     "Right: they also differ in size and in the protein they are made of.",
+     "Not true of either. They are made of flagellin and mostly tubulin.",
+     "Not true. It is far thinner, and it sticks out through the membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cytoskeleton-movement-19",
+   "unit": "cell-structure",
+   "topic": "cytoskeleton-movement",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the size to the fiber. Complete the statement.",
+   "why": {
+    "correct": "The name \"intermediate\" comes from the width."
+   },
+   "specific": {
+    "frame": "The thinnest fibers, about 7 nm across, are ___. The thickest, about 25 nm, are ___. In between, about 10 nm, are ___.",
+    "slots": {
+     "a": {
+      "label": "Thinnest",
+      "options": [
+       "actin filaments",
+       "microtubules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Microtubules are the thickest, because they are hollow tubes."
+      }
+     },
+     "b": {
+      "label": "Thickest",
+      "options": [
+       "microtubules",
+       "actin filaments"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are two thin strands twisted together."
+      }
+     },
+     "c": {
+      "label": "In between",
+      "options": [
+       "intermediate filaments",
+       "cilia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cilium is a whole structure, about 250 nm across."
+      }
+     }
+    },
+    "model": "The thinnest fibers, about 7 nm across, are actin filaments. The thickest, about 25 nm, are microtubules. In between, about 10 nm, are intermediate filaments."
+   }
+  }
+ ]
+}

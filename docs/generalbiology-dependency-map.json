@@ -5311,6 +5311,72 @@
    ]
   },
   {
+   "id": "fermentation",
+   "term": "fermentation",
+   "aliases": [],
+   "taughtIn": "fermentation-other-fuels",
+   "dependsOn": [
+    "glycolysis",
+    "electron-carrier"
+   ]
+  },
+  {
+   "id": "lactic-acid-fermentation",
+   "term": "lactic acid fermentation",
+   "aliases": [
+    "lactate fermentation"
+   ],
+   "taughtIn": "fermentation-other-fuels",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "alcohol-fermentation",
+   "term": "alcohol fermentation",
+   "aliases": [
+    "ethanol fermentation",
+    "alcoholic fermentation"
+   ],
+   "taughtIn": "fermentation-other-fuels",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "anaerobic-respiration",
+   "term": "anaerobic respiration",
+   "aliases": [],
+   "taughtIn": "fermentation-other-fuels",
+   "dependsOn": [
+    "electron-transport-chain",
+    "final-electron-acceptor"
+   ]
+  },
+  {
+   "id": "facultative-anaerobe",
+   "term": "facultative anaerobe",
+   "aliases": [
+    "obligate anaerobe"
+   ],
+   "taughtIn": "fermentation-other-fuels",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "beta-oxidation",
+   "term": "beta oxidation",
+   "aliases": [
+    "β-oxidation"
+   ],
+   "taughtIn": "fermentation-other-fuels",
+   "dependsOn": [
+    "acetyl-coa",
+    "fatty-acid"
+   ]
+  },
+  {
    "id": "ligand",
    "term": "ligand",
    "aliases": [
@@ -6286,6 +6352,78 @@
    "taughtIn": "sex-linked-traits",
    "dependsOn": [
     "sex-chromosome"
+   ]
+  },
+  {
+   "id": "linked-genes",
+   "term": "linked genes",
+   "aliases": [
+    "linked gene",
+    "genetic linkage"
+   ],
+   "taughtIn": "linkage-gene-maps",
+   "dependsOn": [
+    "chromosome-theory",
+    "law-of-independent-assortment"
+   ]
+  },
+  {
+   "id": "parental-offspring",
+   "term": "parental offspring",
+   "aliases": [
+    "parental type"
+   ],
+   "taughtIn": "linkage-gene-maps",
+   "dependsOn": [
+    "testcross",
+    "linked-genes"
+   ]
+  },
+  {
+   "id": "recombinant-offspring",
+   "term": "recombinant offspring",
+   "aliases": [
+    "recombinant type"
+   ],
+   "taughtIn": "linkage-gene-maps",
+   "dependsOn": [
+    "testcross",
+    "crossing-over"
+   ]
+  },
+  {
+   "id": "recombination-frequency",
+   "term": "recombination frequency",
+   "aliases": [
+    "recombination frequencies"
+   ],
+   "taughtIn": "linkage-gene-maps",
+   "dependsOn": [
+    "recombinant-offspring"
+   ]
+  },
+  {
+   "id": "genetic-map",
+   "term": "genetic map",
+   "aliases": [
+    "linkage map",
+    "gene map"
+   ],
+   "taughtIn": "linkage-gene-maps",
+   "dependsOn": [
+    "recombination-frequency"
+   ]
+  },
+  {
+   "id": "map-unit",
+   "term": "map unit",
+   "aliases": [
+    "centimorgan",
+    "cM"
+   ],
+   "taughtIn": "linkage-gene-maps",
+   "dependsOn": [
+    "genetic-map"
    ]
   }
  ],
