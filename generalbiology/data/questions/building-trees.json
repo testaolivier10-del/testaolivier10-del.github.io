@@ -1,0 +1,766 @@
+{
+ "stimuli": {
+  "building-trees-s1": {
+   "kind": "quantitative",
+   "title": "Four ants and a cousin",
+   "text": "Four species of ants, R to U, are compared. A fifth species, O, is known to have split off earlier. The table shows which traits they have.",
+   "invented": true,
+   "table": {
+    "caption": "Traits of five ants (invented data for practice)",
+    "cols": [
+     "Species",
+     "Winged queens",
+     "Spines on the back",
+     "Grooved jaws",
+     "Golden hairs",
+     "Red head"
+    ],
+    "rows": [
+     [
+      "O (outgroup)",
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "R",
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "yes"
+     ],
+     [
+      "S",
+      "yes",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "T",
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "U",
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  },
+  "building-trees-s2": {
+   "kind": "quantitative",
+   "title": "Seven positions in a gene",
+   "text": "The table shows the bases at seven positions of one gene in four cacti, H, J, K and L, and in an outgroup.",
+   "invented": true,
+   "table": {
+    "caption": "Bases at seven positions (invented data for practice)",
+    "cols": [
+     "Species",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "rows": [
+     [
+      "Outgroup",
+      "G",
+      "A",
+      "C",
+      "T",
+      "T",
+      "A",
+      "C"
+     ],
+     [
+      "H",
+      "G",
+      "G",
+      "T",
+      "A",
+      "T",
+      "A",
+      "C"
+     ],
+     [
+      "J",
+      "A",
+      "G",
+      "C",
+      "A",
+      "T",
+      "G",
+      "C"
+     ],
+     [
+      "K",
+      "G",
+      "G",
+      "T",
+      "T",
+      "C",
+      "A",
+      "C"
+     ],
+     [
+      "L",
+      "A",
+      "G",
+      "C",
+      "T",
+      "T",
+      "G",
+      "C"
+     ]
+    ]
+   }
+  },
+  "building-trees-s3": {
+   "kind": "quantitative",
+   "title": "A clock for a family of beetles",
+   "text": "A gene was compared in pairs of beetles. For three pairs, fossils or the age of an island tell when they split. The fourth pair has no such date.",
+   "invented": true,
+   "table": {
+    "caption": "Differences in one gene (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Split (million years ago)",
+     "DNA difference (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "6",
+      "0.9"
+     ],
+     [
+      "2",
+      "12",
+      "1.8"
+     ],
+     [
+      "3",
+      "20",
+      "3.0"
+     ],
+     [
+      "4",
+      "unknown",
+      "4.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-building-trees-1",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which trait is a shared ancestral trait of R, S, T and U?",
+   "stimulus": "building-trees-s1",
+   "options": [
+    "Winged queens",
+    "Spines on the back",
+    "Grooved jaws",
+    "Golden hairs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A trait of the outgroup was most likely there before the group began.",
+    "options": [
+     "Right: the outgroup has them too, so they are older than this group.",
+     "The outgroup and species R have none. Spines arose inside the group.",
+     "Just T and U have them. They arose late.",
+     "The outgroup lacks them, so they are new."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-2",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which trait is evidence that T and U form a clade without R and S?",
+   "stimulus": "building-trees-s1",
+   "options": [
+    "Winged queens",
+    "Spines on the back",
+    "Grooved jaws",
+    "Golden hairs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for a new trait that exactly these two share.",
+    "options": [
+     "Every species here has them.",
+     "S has spines as well. They support the larger clade S, T and U.",
+     "Right: both have them, and nobody else does.",
+     "R and T have these. U does not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-3",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which traits tell you nothing about who is closest to whom among R, S, T and U? Select all that apply.",
+   "stimulus": "building-trees-s1",
+   "options": [
+    "Winged queens",
+    "Spines on the back",
+    "Grooved jaws",
+    "Red head"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Useful traits are shared by some of the species, not by all and not by one.",
+    "options": [
+     "Right: all have them, so they separate no one.",
+     "Not right: they join S, T and U.",
+     "Not right: they join T and U.",
+     "Right: R alone has it. It makes R special but joins it to no one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-4",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The best tree puts R first, then S, with T and U as sisters. How many times did golden hairs arise on this tree, if they were never lost?",
+   "stimulus": "building-trees-s1",
+   "why": {
+    "correct": "R and T have golden hairs. S and U, whose lines lie between and beside them, do not. So the hairs arose once on the line of R and once on the line of T: 2 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One origin before all four would give S and U golden hairs as well, unless both lost them."
+     },
+     {
+      "value": 4,
+      "why": "Just two of the four ants have golden hairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-5",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which positions support the pair H and J as sisters? Select all that apply.",
+   "stimulus": "building-trees-s2",
+   "options": [
+    "Position 1",
+    "Position 2",
+    "Position 3",
+    "Position 4"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The outgroup shows the old base. A new base shared by exactly H and J supports them as sisters.",
+    "options": [
+     "Not right: here J and L share the new base A.",
+     "Not right: all four cacti share the new base G.",
+     "Not right: here H and K share the new base T.",
+     "Right: H and J share A, and the outgroup has T."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-6",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take the tree in which J and L are sisters and H and K are sisters. What is the smallest number of base changes it needs for all seven positions?",
+   "stimulus": "building-trees-s2",
+   "why": {
+    "correct": "Positions 1 and 6: one change each, before J and L. Position 2: one before all four. Position 3: one before H and K. Position 4: two, once in H and once in J. Position 5: one in K. Position 7: none. Sum: $1+1+1+2+1+1+0 = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Look at position 4 again. It needs two changes on this tree, since H and J are not sisters."
+     },
+     {
+      "value": 5,
+      "why": "Position 5 also changed, in K. It fits any tree, but it counts. And position 4 needs two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-7",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now take the tree in which H and J are sisters and K and L are sisters. How many changes does it need?",
+   "stimulus": "building-trees-s2",
+   "why": {
+    "correct": "Position 4 now needs one change, but positions 1, 3 and 6 need two each: $2+1+2+1+1+2+0 = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the other tree. Here J and L are not sisters, so positions 1 and 6 need two changes each."
+     },
+     {
+      "value": 10,
+      "why": "Position 4 is cheaper here: one change before H and J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-8",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tree does maximum parsimony prefer, and why?",
+   "stimulus": "building-trees-s2",
+   "options": [
+    "The one with 9 changes, because it uses more of the data",
+    "The one with 7 changes, because it needs fewer",
+    "Neither, because both contain a homoplasy",
+    "Both, because each explains the outgroup"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fewest changes wins. It is a rule for choosing, not a proof.",
+    "options": [
+     "Both trees explain the same seven positions.",
+     "Right: it asks for fewer coincidences.",
+     "Almost every real data set has some. Take the tree with the fewest.",
+     "The outgroup fits both. The number of changes differs."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-9",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the difference grow, in percent per million years?",
+   "stimulus": "building-trees-s3",
+   "why": {
+    "correct": "$\\frac{3.0}{20} = 0.15$. The other two pairs give the same: 0.9/6 and 1.8/12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        3
+       ]
+      },
+      "why": "That is million years per percent. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-10",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the time when pair 4 split, in million years ago. Then give the number.",
+   "stimulus": "building-trees-s3",
+   "why": {
+    "correct": "$\\frac{4.8}{0.15} = 32$ million years ago."
+   },
+   "setup": {
+    "answer": "4.8 / 0.15",
+    "mistakes": [
+     {
+      "expr": "4.8 * 0.15",
+      "why": "A larger difference takes longer. Divide by the rate."
+     },
+     {
+      "expr": "4.8 / 0.075",
+      "why": "The rate of 0.15 is for the difference between two beetles, both lines together. It needs no halving."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4.8,
+       0.15
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-building-trees-11",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A later study finds that the island used to date pair 1 is 12 million years old, not 6, and the beetles split then. The two other dates hold. What follows?",
+   "stimulus": "building-trees-s3",
+   "options": [
+    "Pair 4 split 64 million years ago, twice as long as we thought",
+    "The two fossil dates are wrong as well and have to be doubled",
+    "The DNA of pair 1 has stopped changing",
+    "The clock is less steady than it seemed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clocks run at different speeds in different lines and genes. More dates give a fairer picture.",
+    "options": [
+     "That would need all dates to be doubled. Pairs 2 and 3 still give 0.15% per million years.",
+     "One new date does not overturn two that agree with each other.",
+     "It has 0.9% of difference, so it did change.",
+     "Right: pair 1 now gives 0.9/12 = 0.075% per million years, half of the others. Estimates need a wider margin."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-12",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an outgroup for?",
+   "options": [
+    "It is the ancestor of the species in the tree",
+    "It shows which form of a trait is the older one",
+    "It is left out because it does not fit the tree",
+    "It is the species with the most new traits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Choose a close relative that you know is outside the group.",
+    "options": [
+     "It is a relative that split off early, not an ancestor.",
+     "Right: what the outgroup shares with some of the group was probably there first.",
+     "It is put in on purpose, and it helps to place the root.",
+     "It may have new traits of its own. That is not why it is chosen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-13",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to date splits that happened over 600 million years ago. Which gene is the better clock?",
+   "options": [
+    "One that changes fast, because it gives more differences to count",
+    "One that is found in a few of the species",
+    "One that changes slowly, such as an rRNA gene",
+    "One in which no two species differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fast genes for recent splits, slow genes for old ones.",
+    "options": [
+     "After so long, the same positions have changed again and again, and the count levels off.",
+     "You can compare species just where all of them have the gene.",
+     "Right: slow change still leaves a readable record after a long time.",
+     "Without differences there is nothing to count."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-14",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dolphins and tuna both have a streamlined body and fins. A data table with hundreds of traits and genes puts dolphins among the mammals. How is the shared shape explained?",
+   "options": [
+    "It is a homoplasy: it arose twice",
+    "It is a shared derived trait of a clade of swimmers",
+    "It is a shared ancestral trait of fish and mammals",
+    "It shows that the large data table is wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A tree is built from many traits, so a few misleading ones do little harm.",
+    "options": [
+     "Right: selection for fast swimming favors the same shape in unrelated animals.",
+     "Then dolphins and tuna would have to be each other’s closest relatives.",
+     "The land-living ancestors of dolphins had legs and no such shape.",
+     "One likeness does not outweigh hundreds of other traits."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-15",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a group of moths, three species have no wings. A tree from thousands of DNA positions puts them on three separate branches among winged species. What is the best reading?",
+   "options": [
+    "Wings were lost three times",
+    "The three species form a clade",
+    "Winglessness is the ancestral state",
+    "The DNA was taken from the wrong moths"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A lost trait is a homoplasy too.",
+    "options": [
+     "Right: the wingless moths are not each other’s closest relatives, so each loss was separate.",
+     "A clade would sit on one branch, not on three.",
+     "Then wings would have to arise again and again in all the winged moths around them.",
+     "Losing a trait several times is common. The data need no such excuse."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-16",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings would make you trust a tree more? Select all that apply.",
+   "options": [
+    "Bones and DNA give the same pattern of splits",
+    "The tree was drawn with the largest species at the top",
+    "The tree needs more changes than any other tree",
+    "Ten more genes, tested on their own, give the same splits"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Agreement between separate lines of evidence is the best support.",
+    "options": [
+     "Right: two kinds of evidence are unlikely to be wrong in the same way.",
+     "Not right: the order of tips is a choice of the artist.",
+     "Not right: parsimony prefers the fewest.",
+     "Right: each gene is a fresh test."
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-17",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In two songbirds, a gene has 18 different bases out of 1,200 positions. The clock for this gene is 0.5% difference per million years. How many million years ago did they split?",
+   "why": {
+    "correct": "The difference is $\\frac{18}{1200} = 1.5\\%$. Then $\\frac{1.5}{0.5} = 3$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        18,
+        1200
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        0.5
+       ]
+      },
+      "why": "That uses the count. Turn 18 of 1,200 into a percentage first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        0.5
+       ]
+      },
+      "why": "Divide by the rate. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-building-trees-18",
+   "unit": "species-phylogeny",
+   "topic": "building-trees",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Hair is found in dogs, bats and whales, and not in lizards or frogs. Name the role of the trait.",
+   "why": {
+    "correct": "The same trait can be derived at one level and ancestral at the next."
+   },
+   "specific": {
+    "frame": "For the clade of mammals, hair is a shared ___ trait. Among dogs, bats and whales it is a shared ___ trait. It ___ show which two of these three are closest.",
+    "slots": {
+     "a": {
+      "label": "For mammals as a clade",
+      "options": [
+       "derived",
+       "ancestral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is new in mammals. Lizards and frogs lack it."
+      }
+     },
+     "b": {
+      "label": "Among the three mammals",
+      "options": [
+       "ancestral",
+       "derived"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All three inherited it from an older ancestor."
+      }
+     },
+     "c": {
+      "label": "Can it sort the three?",
+      "options": [
+       "does not",
+       "does"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All three have it, so it separates none of them."
+      }
+     }
+    },
+    "model": "For the clade of mammals, hair is a shared derived trait. Among dogs, bats and whales it is a shared ancestral trait. It does not show which two are closest."
+   }
+  }
+ ]
+}

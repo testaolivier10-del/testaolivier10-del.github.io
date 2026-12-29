@@ -1,0 +1,57 @@
+<p>Someone gives you four snail shells and asks which two are the closest relatives. Two have hairs. Two have small teeth in the opening. Three have dark bands. All four are, well, shells. The traits do not all tell the same story. How do you decide?</p>
+
+<h2>Old traits and new traits</h2>
+<p>All four have a shell. That does not help, because snails in general have one. A trait that is older than the group is a <b>shared ancestral trait</b> for that group.</p>
+<p>A trait that arose inside the group and was passed on is a <b>shared derived trait</b>. It is evidence that its owners form a clade. The technical name is synapomorphy.</p>
+<p>How can you tell old from new? Compare with an <b>outgroup</b>, a relative that you know split off earlier. What the outgroup has as well was most likely there first. What it lacks is probably new.</p>
+<p>The same trait can play both parts. Feathers are derived for birds. Among sparrows, owls and ducks they are ancestral, because all three got them from an earlier bird.</p>
+<figure id="fig-snails" data-fig="building-trees-snails"><figcaption>Five snails, drawn from a small table of traits. O is the outgroup.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from a table to a tree.</b> The outgroup has none of these traits. Species J has a crest. K has a crest and a forked tail. L has a crest, a forked tail and red feet. Draw the tree.</p>
+<p><b>1. Widest trait first.</b> J, K and L all have a crest. It arose before all three, so they form a clade against the outgroup.</p>
+<p><b>2. Next trait.</b> K and L have a forked tail, so they form a clade inside the first.</p>
+<p><b>3. Trait of one species.</b> Red feet occur in L alone. They arose on its own line and do not help to group.</p>
+<p><b>4. Tree.</b> J splits off first. K and L are sisters.</p>
+</div>
+
+<h2>When traits disagree</h2>
+<p>In the snails, hairs join S with P, but teeth and bands join P with Q and R. They cannot all be right. A likeness that was not inherited from a common ancestor is a <b>homoplasy</b>. It can come from convergent evolution, when similar conditions favor the same solution twice, or from the loss of a trait. The hairs arose twice.</p>
+<p>DNA has the same problem. There are just four bases, so two lines may by chance change to the same one. The advantage of DNA is the amount: thousands or millions of positions. To compare them, the sequences are first lined up, so that each column holds positions that come from one position in the ancestor.</p>
+
+<h2>Choosing the best tree</h2>
+<p><b>Maximum parsimony</b> prefers the tree that needs the fewest changes. It is the rule of the simplest explanation.</p>
+<figure id="fig-count" data-fig="building-trees-count"><figcaption>Six positions of a gene in four parakeets, placed on two possible trees.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: count one position on two trees.</b> At one position the outgroup and species M have G. Species N, T and V have A. Tree 1 says that M split off first. Tree 2 says that N split off first and M is the sister of T. How many changes does each need?</p>
+<p><b>1. Old base.</b> The outgroup has G, so G is the old one.</p>
+<p><b>2. Tree 1.</b> M leaves first and keeps G. One change to A before N, T and V. Total: 1.</p>
+<p><b>3. Tree 2.</b> N has A, and so do T and V. One change to A before all four, then M changes back to G. Total: 2.</p>
+<p><b>4. Decide.</b> This position prefers tree 1. Do the same for each position and add up.</p>
+</div>
+<p>Parsimony works well when changes are rare. When they are common, the same position may have changed several times, and a count is too low. Then <b>maximum likelihood</b> is better. It asks under which tree the observed DNA would be most probable, given what is known about how DNA changes. Computers do this work, because even ten species can be joined in over 34 million ways.</p>
+<p>Any tree is a hypothesis. New fossils or genes can change it. It gets strong when different kinds of evidence give the same pattern.</p>
+
+<h2>Molecular clocks</h2>
+<p>Many mutations have little or no effect. They add up at a fairly steady rate, like the ticks of a clock. A <b>molecular clock</b> uses the number of differences to estimate how long ago two lines split.</p>
+<figure id="fig-clock" data-fig="building-trees-clock"><figcaption>Dated splits set the speed. Then an unknown date can be read off.</figcaption></figure>
+<p>The clock has to be set with splits of known date, from fossils or from the age of an island or a strait. Then divide:</p>
+<p>$$\text{time} = \frac{\text{difference}}{\text{difference per million years}}$$</p>
+<p>Watch what the rate describes. Both lines have been changing since the split. If each changes by 0.1% per million years, the difference between them grows by 0.2%.</p>
+<p>Clocks are not perfect. Speeds differ between genes and between lineages, and natural selection can speed a gene up or slow it down. Dates come with wide margins, and the further back, the wider. Still, clocks reach where fossils do not. Using dated virus samples, researchers estimated that the main group of HIV began to spread in people around 1908, with a range from 1884 to 1924 (Worobey and others, 2008).</p>
+<table class="compare">
+<thead><tr><th>Question</th><th>Good evidence</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>Recent splits, or strains of a virus</th><td>DNA that changes fast</td><td>there are enough differences to count</td></tr>
+<tr><th>Splits hundreds of millions of years old</th><td>genes that change slowly, such as those for ribosomal RNA</td><td>fast ones have changed over and over</td></tr>
+<tr><th>Extinct groups without DNA</th><td>bones, shells, leaves</td><td>nothing else is left</td></tr>
+</tbody>
+</table>
+<p>One more complication: genes sometimes pass between species, above all in bacteria and archaea. Then one gene tells a different story than the rest. Near its base, the tree of life looks partly like a web.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Grouping by any shared trait.</b> Ask first if the outgroup has it.</li>
+<li><b>Counting a trait of one species as evidence for a pair.</b> It marks one tip.</li>
+<li><b>Taking the most parsimonious tree as proved.</b> It is the best guess from these data.</li>
+<li><b>Using a clock without a date to set it.</b> Differences alone have no years in them.</li>
+</ul>

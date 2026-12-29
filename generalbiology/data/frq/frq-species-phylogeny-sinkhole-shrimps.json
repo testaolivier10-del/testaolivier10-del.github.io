@@ -1,0 +1,203 @@
+{
+ "id": "frq-species-phylogeny-sinkhole-shrimps",
+ "type": "problem",
+ "points": 10,
+ "title": "Shrimps in two desert sinkholes",
+ "units": [
+  "species-phylogeny"
+ ],
+ "topics": [
+  "species-reproductive-barriers",
+  "speciation-patterns",
+  "taxonomy-reading-trees",
+  "building-trees"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three kinds of shrimp in one region",
+  "text": "Two flooded sinkholes, North and South, lie far apart in a desert. A small shrimp lives in the river that once fed both. Each sinkhole has two forms of its own: a pale one on the deep floor and a dark one near the surface. In the tank tests, pale and dark shrimps of North were placed together, and 3 of 90 pairs mated. The table shows the percent of DNA positions that differ. For this DNA the difference between two groups grows by 0.02% in 1,000 years.",
+  "table": {
+   "caption": "DNA differences between shrimps (%) (invented data for practice)",
+   "cols": [
+    "Pair",
+    "Difference (%)"
+   ],
+   "rows": [
+    [
+     "North pale and North dark",
+     "0.10"
+    ],
+    [
+     "South pale and South dark",
+     "0.14"
+    ],
+    [
+     "North pale and South pale",
+     "0.36"
+    ],
+    [
+     "North dark and South dark",
+     "0.36"
+    ],
+    [
+     "River shrimp and any sinkhole shrimp",
+     "0.50"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which shrimp is the sister of North pale? Describe the tree of all five kinds in words.",
+   "rubric": [
+    {
+     "point": "North dark is its sister, because their difference is the smallest.",
+     "accept": [
+      "North dark, with the smallest difference as the reason"
+     ]
+    },
+    {
+     "point": "The two North forms are sisters, the two South forms are sisters, these two pairs join next, and the river shrimp splits off first.",
+     "accept": [
+      "((North pale, North dark), (South pale, South dark)), river"
+     ]
+    }
+   ],
+   "sample": "North pale and North dark differ least (0.10%), so they are sisters. South pale and South dark are sisters as well. The two pairs join at the next branch point. The river shrimp differs most from all others and splits off first."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Estimate how long ago North pale and North dark split. Show your work.",
+   "rubric": [
+    {
+     "point": "Divides the difference by the rate: 0.10/0.02.",
+     "accept": [
+      "0.10 divided by 0.02"
+     ]
+    },
+    {
+     "point": "5 thousand years, or 5,000 years.",
+     "accept": [
+      "5,000 years"
+     ]
+    }
+   ],
+   "sample": "$\\frac{0.10}{0.02} = 5$, so about 5,000 years ago.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "div",
+        "args": [
+         0.1,
+         0.02
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 5,
+       "why": "The rate is given for 1,000 years, so 5 means 5 thousand years. Write 5,000."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1000,
+         {
+          "fn": "div",
+          "args": [
+           0.1,
+           0.01
+          ]
+         }
+        ]
+       },
+       "why": "The rate already describes the difference between both groups. Do not halve it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Was the split between North pale and North dark most likely allopatric or sympatric? And the split between the North and the South shrimps? Give a reason for each.",
+   "rubric": [
+    {
+     "point": "North pale and North dark: sympatric, because they are sisters and live in the same sinkhole.",
+     "accept": [
+      "sympatric, one body of water"
+     ]
+    },
+    {
+     "point": "North and South: allopatric, because the desert between the sinkholes stops gene flow.",
+     "accept": [
+      "allopatric, separated by land"
+     ]
+    }
+   ],
+   "sample": "The two North forms are each other’s closest relatives and live in one sinkhole, so their split was most likely sympatric. The North and South shrimps are cut off from each other by dry land, so that split was allopatric."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What do the tank tests show about North pale and North dark? Name the type of barrier. What would you still need to know to decide if they are two species by the biological species concept?",
+   "rubric": [
+    {
+     "point": "Few pairs mate (3 of 90, about 3%), which is a prezygotic barrier, such as behavioral isolation.",
+     "accept": [
+      "prezygotic or behavioral isolation"
+     ]
+    },
+    {
+     "point": "Whether they mate in nature and whether the hybrids are healthy and fertile.",
+     "accept": [
+      "mating in nature",
+      "fertility of hybrids"
+     ]
+    }
+   ],
+   "sample": "Just 3 of 90 pairs mated, about 3%. The barrier acts before a zygote forms, so it is prezygotic, most likely behavioral. You would still need to know if they mate in the sinkhole itself, and if the hybrids are healthy and fertile."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A visitor puts all pale shrimps from both sinkholes into one group, “deep shrimps”. What kind of group is this? Explain how the pale color can occur in both places.",
+   "rubric": [
+    {
+     "point": "Polyphyletic: the pale forms are on two branches, and each is closer to the dark form of its own sinkhole.",
+     "accept": [
+      "polyphyletic, with the tree as the reason"
+     ]
+    },
+    {
+     "point": "Pale color arose twice, once in each sinkhole, for example because pigment has no use in the dark. It is a homoplasy.",
+     "accept": [
+      "arose twice",
+      "convergent evolution",
+      "homoplasy"
+     ]
+    }
+   ],
+   "sample": "The group is polyphyletic. Each pale form is the sister of the dark form in its own sinkhole, so the two pale forms are on different branches. The color most likely arose twice under similar conditions on the dark floor. That is a homoplasy."
+  }
+ ]
+}
