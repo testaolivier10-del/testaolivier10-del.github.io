@@ -1,0 +1,71 @@
+{
+ "topic": "blood-red-cells",
+ "hook": "While you read this sentence, your bone marrow makes about ten million red blood cells. Just as many old ones are taken apart. The iron from the old cells will be in new ones within days.",
+ "prereq": [
+  {
+   "q": "What is plasma?",
+   "options": [
+    "The fluid part of blood",
+    "The fluid inside red cells",
+    "The fluid between tissue cells"
+   ],
+   "correct": 0,
+   "why": "Plasma is the part of the extracellular fluid that stays in the vessels.",
+   "review": "body-fluid-compartments"
+  },
+  {
+   "q": "What does negative feedback do?",
+   "options": [
+    "It opposes a change",
+    "It makes a change larger",
+    "It acts before a change"
+   ],
+   "correct": 0,
+   "why": "The response works against the change that started it.",
+   "review": "feedback-loops"
+  }
+ ],
+ "figure": {
+  "figure": "blood-red-cells-iron",
+  "caption": "The thick loop is reuse. Food adds a trickle."
+ },
+ "chain": [
+  {
+   "cause": "Blood carries less oxygen, for example after bleeding",
+   "effect": "the kidneys release more erythropoietin"
+  },
+  {
+   "cause": "Erythropoietin reaches the red bone marrow",
+   "effect": "more young cells survive and become red cells"
+  },
+  {
+   "cause": "New cells need iron for hemoglobin",
+   "effect": "the stores empty and hepcidin falls, so more iron enters the plasma"
+  },
+  {
+   "cause": "Hemoglobin rises over weeks",
+   "effect": "the kidneys get enough oxygen again, and erythropoietin falls"
+  }
+ ],
+ "ideas": [
+  "<b>Hematocrit</b> = red cell volume / blood volume. It is a ratio, so lost plasma raises it too.",
+  "Red cells live about 120 days. Macrophages take up the old ones, save the iron and turn heme into <b>bilirubin</b>.",
+  "<b>Transferrin</b> carries iron. <b>Ferritin</b> stores it. <b>Hepcidin</b> closes the gate into plasma.",
+  "<b>Anemia</b>: small cells suggest too little iron, large cells too little B<sub>12</sub> or folate, many reticulocytes loss or breakdown."
+ ],
+ "misconception": {
+  "wrong": "The body gets the iron for new red cells mostly from the food of that day.",
+  "right": "More than nine tenths of it comes from old red cells. Food replaces the 1 to 2 mg that are lost."
+ },
+ "check": [
+  "hph-blood-red-cells-1",
+  "hph-blood-red-cells-2",
+  "hph-blood-red-cells-4",
+  "hph-blood-red-cells-6",
+  "hph-blood-red-cells-7",
+  "hph-blood-red-cells-9",
+  "hph-blood-red-cells-13",
+  "hph-blood-red-cells-17"
+ ],
+ "summary": "Blood is plasma plus cells, and the hematocrit is the share of red cells. The kidneys sense oxygen and release erythropoietin, which drives the marrow. Iron is reused: macrophages free it, transferrin carries it, ferritin stores it, and hepcidin controls how much enters the plasma. Cell size and reticulocytes tell you where an anemia comes from."
+}
