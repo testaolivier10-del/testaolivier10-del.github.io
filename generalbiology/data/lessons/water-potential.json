@@ -1,0 +1,71 @@
+{
+ "topic": "water-potential",
+ "hook": "You forget your basil for three days, and it hangs over the edge of the pot. You water the soil, not the leaves. Two hours later it stands up straight. Water climbed out of the ground and into the leaves with no pump. Which way water goes, and how hard, comes down to one number.",
+ "prereq": [
+  {
+   "q": "Which way does water move across a membrane by osmosis?",
+   "options": [
+    "Toward the side with more solute",
+    "Toward the side with less solute",
+    "Toward the warmer side"
+   ],
+   "correct": 0,
+   "why": "Now you add the effect of pressure.",
+   "review": "osmosis-tonicity"
+  },
+  {
+   "q": "What pushes back and keeps a plant cell from bursting?",
+   "options": [
+    "Its cell wall",
+    "Its nucleus",
+    "Its chloroplasts"
+   ],
+   "correct": 0,
+   "why": "That push is part of water potential.",
+   "review": "osmosis-tonicity"
+  }
+ ],
+ "figure": {
+  "figure": "water-potential-cells",
+  "caption": "Cell A has more solute, but its high pressure makes its water potential higher. Water goes to B."
+ },
+ "chain": [
+  {
+   "cause": "Root cells hold more solute than the soil water",
+   "effect": "their water potential is lower"
+  },
+  {
+   "cause": "Water potential is lower inside",
+   "effect": "water moves in, mostly through root hairs"
+  },
+  {
+   "cause": "Water in the walls meets the Casparian strip",
+   "effect": "it has to cross a membrane to go on"
+  },
+  {
+   "cause": "Minerals must cross that membrane too",
+   "effect": "proteins choose what reaches the xylem"
+  }
+ ],
+ "ideas": [
+  "<b>Ψ = Ψ<sub>s</sub> + Ψ<sub>p</sub>.</b> Solute makes it lower. Pressure makes it higher. A pull makes it lower.",
+  "Water moves from higher Ψ to lower Ψ: from −0.2 to −0.8 MPa.",
+  "<b>Root hairs</b> give a huge surface. Pumps bring in minerals, and water follows.",
+  "The <b>Casparian strip</b> in the endodermis blocks the walls, so all that enters the xylem has passed a membrane."
+ ],
+ "misconception": {
+  "wrong": "Water always moves to the cell with more solute.",
+  "right": "It moves to the cell with the lower water potential. Pressure can outweigh solute."
+ },
+ "check": [
+  "gbi-water-potential-1",
+  "gbi-water-potential-2",
+  "gbi-water-potential-3",
+  "gbi-water-potential-4",
+  "gbi-water-potential-5",
+  "gbi-water-potential-6",
+  "gbi-water-potential-13",
+  "gbi-water-potential-17"
+ ],
+ "summary": "Water potential joins solute and pressure in one number, and water moves toward the lower value. Roots keep theirs below that of the soil. Water and minerals enter through root hairs and travel through cells or walls to the endodermis, where the Casparian strip makes everything cross a membrane."
+}

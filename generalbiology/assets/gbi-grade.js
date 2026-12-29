@@ -98,7 +98,7 @@
     'kilocalories': 'kcal', 'volt': 'V', 'volts': 'V', 'millivolt': 'mV', 'millivolts': 'mV', 'kilovolt': 'kV',
     'kilovolts': 'kV', 'ampere': 'A', 'amperes': 'A', 'amp': 'A', 'milliampere': 'mA', 'milliamperes': 'mA',
     'milliamp': 'mA', 'milliamps': 'mA', 'coulomb': 'C', 'coulombs': 'C', 'pascal': 'Pa', 'pascals': 'Pa',
-    'kilopascal': 'kPa', 'kilopascals': 'kPa', 'atmosphere': 'atm', 'atmospheres': 'atm', 'torr': 'torr',
+    'kilopascal': 'kPa', 'kilopascals': 'kPa', 'megapascal': 'MPa', 'megapascals': 'MPa', 'atmosphere': 'atm', 'atmospheres': 'atm', 'torr': 'torr',
     'newton': 'N', 'newtons': 'N', 'kilonewton': 'kN', 'kilonewtons': 'kN', 'watt': 'W', 'watts': 'W',
     'kilowatt': 'kW', 'kilowatts': 'kW', 'hertz': 'Hz', 'hz': 'Hz', 'kilohertz': 'kHz', 'kilohertzs': 'kHz',
     'megahertz': 'MHz', 'megahertzs': 'MHz', 'ohm': 'ohm', 'farad': 'F', 'farads': 'F', 'microfarad': 'uF',

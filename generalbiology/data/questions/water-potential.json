@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "water-potential-s1": {
+   "kind": "quantitative",
+   "title": "Two cells side by side",
+   "text": "Two cells in the stem of a bean touch each other. Water can pass between them. The table shows what is measured in each.",
+   "invented": true,
+   "table": {
+    "caption": "Two neighbor cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Solute potential (MPa)",
+     "Pressure potential (MPa)"
+    ],
+    "rows": [
+     [
+      "A",
+      "−0.9",
+      "0.5"
+     ],
+     [
+      "B",
+      "−0.7",
+      "0.1"
+     ]
+    ]
+   }
+  },
+  "water-potential-s2": {
+   "kind": "quantitative",
+   "title": "From the soil into a root",
+   "text": "A young oat plant grows in moist soil. Then a farmer spills fertilizer, and salts dissolve in the soil water. The cell in the table is a cell at the surface of the root.",
+   "invented": true,
+   "table": {
+    "caption": "Soil and root (invented data for practice)",
+    "cols": [
+     "Place",
+     "Ψs (MPa)",
+     "Ψp (MPa)"
+    ],
+    "rows": [
+     [
+      "Soil water, before",
+      "−0.10",
+      "0"
+     ],
+     [
+      "Soil water, after the spill",
+      "−0.65",
+      "0"
+     ],
+     [
+      "Root surface cell",
+      "−0.70",
+      "0.35"
+     ]
+    ]
+   }
+  },
+  "water-potential-s3": {
+   "kind": "quantitative",
+   "title": "A gate in the root",
+   "text": "In wild-type <i>Arabidopsis</i>, a small weed used in labs, the endodermis has a Casparian strip. A mutant has gaps in the strip. Both are given water with a dye that cannot cross membranes. The dye and the sodium that reach the shoot are measured. Numbers are relative to the wild type.",
+   "invented": true,
+   "table": {
+    "caption": "What gets through (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Dye in the shoot",
+     "Sodium in the shoot"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "1",
+      "1"
+     ],
+     [
+      "Mutant",
+      "24",
+      "3.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-water-potential-1",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which direction does water move by itself?",
+   "options": [
+    "From lower to higher water potential",
+    "From higher to lower water potential",
+    "From the smaller to the larger cell",
+    "From the side with more water in liters to the side with less"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water potential puts solute and pressure into one number, so you need to compare just that number.",
+    "options": [
+     "That is uphill for water. It takes energy.",
+     "Right: from less negative to more negative, as from −0.2 to −0.8 MPa.",
+     "Size does not set the direction.",
+     "A lake of salt water can still pull water out of a small cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-2",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the water potential of pure water in an open glass?",
+   "options": [
+    "0 MPa",
+    "1 MPa",
+    "−1 MPa",
+    "7 MPa"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Zero is a chosen starting point, as 0 °C is for temperature.",
+    "options": [
+     "Right: it has no solute, and nothing extra pushes on it. All other values are compared with this.",
+     "That would be water under about ten times the pressure of air.",
+     "A negative value means solute or a pull.",
+     "You may be thinking of pH 7 for pure water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-3",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the water potential of cell A, in MPa?",
+   "stimulus": "water-potential-s1",
+   "why": {
+    "correct": "Ψ = −0.9 + 0.5 = −0.4 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "waterPotential",
+     "args": [
+      -0.9,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1.4,
+      "why": "Add the two numbers with their signs. The pressure is positive."
+     },
+     {
+      "value": 0.4,
+      "why": "Keep the sign: −0.9 + 0.5 is below zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-4",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the water potential of cell B, in MPa?",
+   "stimulus": "water-potential-s1",
+   "why": {
+    "correct": "Ψ = −0.7 + 0.1 = −0.6 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "waterPotential",
+     "args": [
+      -0.7,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -0.8,
+      "why": "The pressure is positive, so it raises the potential."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-5",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does water move?",
+   "stimulus": "water-potential-s1",
+   "options": [
+    "From B to A, since A has more solute",
+    "Into both cells from the wall between them",
+    "Neither way, since both cells are full",
+    "From A to B, since −0.4 is higher than −0.6"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Here is a case in which water leaves the cell with more solute. That is why solute alone is not enough.",
+    "options": [
+     "That would hold if the pressures were equal. A is under more pressure.",
+     "The wall is thin and holds little water. Compare the two cells.",
+     "They differ in water potential, so there is a net flow.",
+     "Right: the pressure in A outweighs its extra solute."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-6",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "As water moves, what changes until the flow stops?",
+   "stimulus": "water-potential-s1",
+   "options": [
+    "The solute potential of both cells rises to zero",
+    "The pressure in A rises and the pressure in B falls",
+    "The pressure falls in A and rises in B until Ψ is equal",
+    "The solutes move from A to B until they are spread evenly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At equilibrium the water potentials are equal. The solute potentials do not need to be.",
+    "options": [
+     "The cells keep their solutes, so both stay below zero.",
+     "A loses water, so its pressure falls. B gains.",
+     "Right: at that point there is no net flow, even though the solutes still differ.",
+     "Water moves here. Most of the solutes stay in the vacuoles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-7",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before the spill, how much higher is the water potential of the soil than that of the root cell, in MPa?",
+   "stimulus": "water-potential-s2",
+   "why": {
+    "correct": "Root cell: −0.70 + 0.35 = −0.35. Soil: −0.10. The difference is −0.10 − (−0.35) = 0.25 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.1,
+      {
+       "fn": "waterPotential",
+       "args": [
+        -0.7,
+        0.35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "You compared solutes. Add the pressure in the root cell first."
+     },
+     {
+      "value": -0.45,
+      "why": "Subtracting a negative number adds it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-8",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the root cell just after the spill?",
+   "stimulus": "water-potential-s2",
+   "options": [
+    "It takes up water faster, since salt draws water in",
+    "It loses water, since the soil is now lower",
+    "It stays the same, since the salt is still outside the cell",
+    "It bursts, since its pressure climbs past that of the wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is how too much fertilizer “burns” a plant. The plant dries out in wet soil.",
+    "options": [
+     "The salt is outside. It draws water out.",
+     "Right: −0.35 in the cell is higher than −0.65 outside.",
+     "Water responds to the solute outside at once.",
+     "It loses water, so its pressure falls."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-9",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some plants of salty shores live in soil at −2.5 MPa. What must be true of their roots?",
+   "stimulus": "water-potential-s2",
+   "options": [
+    "Their cells hold enough solute to be below −2.5 MPa",
+    "Their cells pump water in with ATP, against its potential",
+    "Their cells have a pressure above 2.5 MPa",
+    "Their cells hold pure water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Salt in the vacuole, and harmless small molecules in the cytoplasm, do this job.",
+    "options": [
+     "Right: water comes in just when the root is lower than the soil.",
+     "No pump for water itself is known in cells. Cells move solutes and water follows.",
+     "Positive pressure raises Ψ and would push water out.",
+     "Pure water has a potential of 0, and it would leave at once."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-10",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the dye get into the shoot of the mutant?",
+   "stimulus": "water-potential-s3",
+   "options": [
+    "It crosses the plasma membranes of the endodermis",
+    "It enters the root hairs and passes on through plasmodesmata",
+    "It moves in the walls and through the gaps in the strip",
+    "It is made in the shoot from the water that arrives"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The dye marks the apoplast path, since it can go no other way.",
+    "options": [
+     "The dye cannot cross membranes.",
+     "To reach the symplast it would first have to cross a membrane.",
+     "Right: the whole path is outside the cells, in the apoplast.",
+     "A dye given to the roots is not made by the shoot."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-11",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage is sodium in the shoot higher in the mutant than in the wild type?",
+   "stimulus": "water-potential-s3",
+   "why": {
+    "correct": "$\\frac{3.5 - 1}{1} = 250\\%$ higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.5,
+        1
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 350,
+      "why": "That is the mutant as a percentage of the wild type. Take away the 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-12",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the gate matter to a plant in salty soil?",
+   "stimulus": "water-potential-s3",
+   "options": [
+    "It stops water from entering, so the soil stays wet",
+    "It makes the salt in the soil turn into nutrients",
+    "It keeps root hairs from growing into the salt",
+    "It makes ions pass a membrane that can keep them out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A wall lets nearly anything small through. A membrane can choose.",
+    "options": [
+     "Water crosses the membranes of the endodermis through aquaporins.",
+     "Nothing in the strip changes sodium.",
+     "It lies deep in the root, far from the hairs.",
+     "Right: with no strip, sodium flows along the walls to the xylem with no check."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-13",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sap holds 0.30 M sucrose at 27 °C (300 K). Sucrose stays whole in water. What is its solute potential, in MPa? Use Ψ<sub>s</sub> = −<i>iCRT</i> with <i>R</i> = 0.00831 L·MPa per mol per K.",
+   "why": {
+    "correct": "Ψ<sub>s</sub> = $-(1)(0.30)(0.00831)(300) \\approx -0.75$ MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "solutePotential",
+     "args": [
+      1,
+      0.3,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.748,
+      "why": "Solute lowers water potential, so the sign is negative."
+     },
+     {
+      "value": -0.0673,
+      "why": "Use kelvins: 27 °C is 300 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-14",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water in a salt marsh holds 0.20 M NaCl at 20 °C (293 K). Each NaCl gives two ions. Set up its solute potential in MPa, with <i>R</i> = 0.00831 L·MPa per mol per K.",
+   "why": {
+    "correct": "$-(2)(0.20)(0.00831)(293) \\approx -0.97$ MPa."
+   },
+   "setup": {
+    "answer": "-2*0.20*0.00831*293",
+    "mistakes": [
+     {
+      "expr": "-1*0.20*0.00831*293",
+      "why": "NaCl splits into two ions, so <i>i</i> is 2."
+     },
+     {
+      "expr": "2*0.20*0.00831*293",
+      "why": "A solute lowers the potential. Put a minus sign in front."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "solutePotential",
+      "args": [
+       2,
+       0.2,
+       293
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-water-potential-15",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A limp cell with a solute potential of −0.8 MPa and no pressure is put in pure water. The wall hardly stretches, so its solute potential stays close to −0.8. What is its pressure potential when the flow stops, in MPa?",
+   "why": {
+    "correct": "The flow stops when Ψ inside equals Ψ outside, which is 0: −0.8 + Ψ<sub>p</sub> = 0, so Ψ<sub>p</sub> = 0.8 MPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      -0.8
+     ]
+    },
+    "prob": false,
+    "unit": "MPa",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -0.8,
+      "why": "The wall pushes on the contents, so the pressure is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-16",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes lower the water potential of a cell? Select all that apply.",
+   "options": [
+    "Its wall pushes harder on its contents",
+    "It takes in potassium ions",
+    "It breaks starch down into sugar",
+    "It joins sugars into starch"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Count particles and pressure. Nothing else enters the sum here.",
+    "options": [
+     "That raises Ψ<sub>p</sub> and so raises Ψ.",
+     "Right: more solute makes Ψ<sub>s</sub> more negative.",
+     "Right: one large molecule becomes many small ones, and each counts.",
+     "Fewer particles make Ψ<sub>s</sub> less negative."
+    ]
+   }
+  },
+  {
+   "id": "gbi-water-potential-17",
+   "unit": "plant-form-transport",
+   "topic": "water-potential",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A path runs from the soil to the xylem of a root. Which step has to go through a membrane? Select all that apply.",
+   "options": [
+    "From the soil water into the wall of a root hair",
+    "From one cortex wall to the next",
+    "Past the Casparian strip"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Up to the endodermis a molecule can stay outside the cells. There it has to go in.",
+    "options": [
+     "A wall is open to small molecules.",
+     "Walls touch each other, so water can stay outside the cells.",
+     "Right: the band blocks the walls, so everything must enter a living cell here."
+    ]
+   }
+  }
+ ]
+}
