@@ -1,0 +1,72 @@
+{
+ "topic": "rna-splicing-processing",
+ "hook": "A vampire bat can feel the warmth of an animal from several inches away. The sensor is a channel protein that we have too. Ours opens at painful heat. The bat makes a second version that opens at skin temperature. It did not need a new gene. It cuts one RNA in two ways.",
+ "prereq": [
+  {
+   "q": "Which strand of DNA does RNA polymerase read?",
+   "options": [
+    "The template strand",
+    "The coding strand",
+    "Both strands"
+   ],
+   "correct": 0,
+   "why": "The RNA pairs with the template and looks like the coding strand.",
+   "review": "transcription-basics"
+  },
+  {
+   "q": "How many bases of mRNA stand for one amino acid?",
+   "options": [
+    "3",
+    "1",
+    "4"
+   ],
+   "correct": 0,
+   "why": "A codon is three bases.",
+   "review": "central-dogma-code"
+  }
+ ],
+ "figure": {
+  "figure": "rna-splicing-processing-steps",
+  "caption": "Colored: exons. Gray: introns."
+ },
+ "chain": [
+  {
+   "cause": "RNA polymerase copies the whole gene",
+   "effect": "the pre-mRNA has introns as well as exons"
+  },
+  {
+   "cause": "A cap and a tail are added",
+   "effect": "the RNA is protected and can be exported"
+  },
+  {
+   "cause": "Spliceosomes cut out the introns",
+   "effect": "the exons are joined into one message"
+  },
+  {
+   "cause": "Another set of exons is joined in another cell",
+   "effect": "the same gene gives a different protein"
+  }
+ ],
+ "ideas": [
+  "<b>Cap</b> on the 5′ end, <b>poly-A tail</b> on the 3′ end. Both protect the RNA and help translation.",
+  "<b>Exons</b> stay. <b>Introns</b> are cut out of the RNA, not out of the DNA.",
+  "mRNA length = exons + cap + tail.",
+  "Skip an exon and divide its length by 3. With no remainder the reading frame is kept.",
+  "Bacteria usually translate their RNA as it is. They have no spliceosomes."
+ ],
+ "misconception": {
+  "wrong": "Splicing removes parts of the gene from the DNA.",
+  "right": "Splicing works on RNA. The DNA keeps its introns, so another RNA from the same gene can be spliced in another way."
+ },
+ "check": [
+  "gbi-rna-splicing-processing-1",
+  "gbi-rna-splicing-processing-2",
+  "gbi-rna-splicing-processing-3",
+  "gbi-rna-splicing-processing-5",
+  "gbi-rna-splicing-processing-6",
+  "gbi-rna-splicing-processing-9",
+  "gbi-rna-splicing-processing-12",
+  "gbi-rna-splicing-processing-14"
+ ],
+ "summary": "In eukaryotes the first RNA copy of a gene is processed in the nucleus. It gets a cap and a poly-A tail, and spliceosomes remove the introns and join the exons. By joining different exons, one gene can give several proteins. The finished mRNA then leaves the nucleus to be translated."
+}

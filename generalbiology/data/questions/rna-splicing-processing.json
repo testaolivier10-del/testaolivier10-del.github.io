@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "rna-splicing-processing-s1": {
+   "kind": "quantitative",
+   "title": "Measuring a gene of a sea slug",
+   "text": "A gene of a sea slug has three exons and two introns. The cell adds a cap (count it as one base) and a tail of 199 A.",
+   "invented": true,
+   "table": {
+    "caption": "Parts of the gene (invented data for practice)",
+    "cols": [
+     "Part, in order",
+     "Length (bases)"
+    ],
+    "rows": [
+     [
+      "Exon 1",
+      "140"
+     ],
+     [
+      "Intron 1",
+      "900"
+     ],
+     [
+      "Exon 2",
+      "96"
+     ],
+     [
+      "Intron 2",
+      "2,400"
+     ],
+     [
+      "Exon 3",
+      "164"
+     ]
+    ]
+   }
+  },
+  "rna-splicing-processing-s2": {
+   "kind": "quantitative",
+   "title": "What are the cap and the tail for?",
+   "text": "Four versions of the same mRNA are put into frog eggs, the same amount of each. The next day a lab measures how much of the RNA is left and how much protein was made.",
+   "invented": true,
+   "table": {
+    "caption": "Four versions of one mRNA after a day (invented data for practice)",
+    "cols": [
+     "mRNA",
+     "RNA left (percent)",
+     "Protein made (units)"
+    ],
+    "rows": [
+     [
+      "Cap and tail",
+      "72",
+      "100"
+     ],
+     [
+      "Cap, no tail",
+      "31",
+      "28"
+     ],
+     [
+      "Tail, no cap",
+      "9",
+      "4"
+     ],
+     [
+      "No cap, no tail",
+      "3",
+      "1"
+     ]
+    ]
+   }
+  },
+  "rna-splicing-processing-s3": {
+   "kind": "quantitative",
+   "title": "The heat sensor of vampire bats",
+   "text": "Vampire bats can find a warm spot on an animal’s skin. They have a channel protein that opens when it is hot, as we do. Its gene has a tiny exon of 23 bases. Some RNAs include it and others do not. The tiny exon holds a stop codon in the reading frame. Channels were tested in cells, and RNAs were counted in two groups of nerve cells.",
+   "source": "Gracheva and others, Nature, 2011",
+   "table": {
+    "caption": "Two channels from one gene",
+    "cols": [
+     "",
+     "Tiny exon left out",
+     "Tiny exon included"
+    ],
+    "rows": [
+     [
+      "Protein",
+      "Long channel",
+      "Short channel, 62 amino acids fewer"
+     ],
+     [
+      "Opens above",
+      "about 40 °C",
+      "about 30 °C"
+     ],
+     [
+      "Share of RNA, nerves of the face",
+      "54 to 65%",
+      "35 to 46%"
+     ],
+     [
+      "Share of RNA, nerves of the body",
+      "more than 97%",
+      "less than 3%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-rna-splicing-processing-1",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens to the introns of a gene?",
+   "options": [
+    "They are skipped by RNA polymerase and left uncopied",
+    "They are copied into RNA and then cut out",
+    "They are translated, and the extra amino acids are cut off",
+    "They are cut out of the DNA in cells that do not need them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think: <i>ex</i>ons <i>ex</i>it the nucleus. <i>In</i>trons stay <i>in</i>.",
+    "options": [
+     "RNA polymerase copies straight through exons and introns alike.",
+     "Right: the pre-mRNA contains them, and the finished mRNA does not.",
+     "They are removed before the ribosome sees the RNA.",
+     "The DNA stays as it is. Only the RNA is cut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-2",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the RNA right after transcription, before anything is added or removed?",
+   "stimulus": "rna-splicing-processing-s1",
+   "why": {
+    "correct": "RNA polymerase copies everything: 140 + 900 + 96 + 2,400 + 164 = 3,700 bases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      140,
+      900,
+      96,
+      2400,
+      164
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "bases",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is the exons alone. The introns are copied too and removed later."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-3",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the length of the finished mRNA, with cap and tail. Then give the number.",
+   "stimulus": "rna-splicing-processing-s1",
+   "why": {
+    "correct": "Exons: 140 + 96 + 164 = 400. Add the cap (1) and the tail (199): 600 bases."
+   },
+   "setup": {
+    "answer": "140 + 96 + 164 + 1 + 199",
+    "mistakes": [
+     {
+      "expr": "140 + 96 + 164",
+      "why": "That is the exons. The cap and the tail are part of the finished mRNA too."
+     },
+     {
+      "expr": "140 + 900 + 96 + 2400 + 164 + 1 + 199",
+      "why": "The introns are cut out before the mRNA leaves the nucleus."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       140,
+       96,
+       164,
+       1,
+       199
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-4",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the copied RNA is cut out as introns?",
+   "stimulus": "rna-splicing-processing-s1",
+   "why": {
+    "correct": "Introns: 900 + 2,400 = 3,300. 3,300 ÷ 3,700 = 89%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3300,
+      3700
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        400,
+        3700
+       ]
+      },
+      "why": "That is the share of the exons. The question asks for the introns."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3300,
+        400
+       ]
+      },
+      "why": "Divide by the whole RNA, 3,700 bases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-5",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In some cells exon 2 is left out. All of it is coding sequence. How does the protein change?",
+   "stimulus": "rna-splicing-processing-s1",
+   "options": [
+    "It is 32 amino acids shorter, and the rest is as before",
+    "It is 96 amino acids shorter, and the rest is as before",
+    "It is 32 amino acids shorter, and what follows is garbled",
+    "It does not change, because exon 2 is not needed for reading"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Whenever an exon is skipped, divide its length by 3. No remainder means that the rest of the message is read as before.",
+    "options": [
+     "Right: 96 ÷ 3 = 32 whole codons, so the reading frame does not move.",
+     "96 is the number of bases. Three bases stand for one amino acid.",
+     "The frame moves only if the missing length cannot be divided by 3.",
+     "The mRNA lacks 32 codons, so 32 amino acids are missing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-6",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the results show about the tail?",
+   "stimulus": "rna-splicing-processing-s2",
+   "options": [
+    "Without the tail ribosomes do not read the RNA",
+    "The tail matters more than the cap does",
+    "The tail adds amino acids to the end of the protein",
+    "The tail helps the RNA to last and raises the protein made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To see what the tail does, compare two rows that differ in the tail and in nothing else.",
+    "options": [
+     "28 units of protein were made without it.",
+     "Losing the cap does more harm: 4 units against 28.",
+     "The tail comes after the stop codon. It is not translated.",
+     "Right: with a cap in both cases, the tail raises RNA from 31% to 72% and protein from 28 to 100."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-7",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protein per unit of RNA left is one way to ask how well the RNA is used. Calculate this ratio for “cap and tail” divided by the same ratio for “tail, no cap”.",
+   "stimulus": "rna-splicing-processing-s2",
+   "why": {
+    "correct": "100 ÷ 72 = 1.39. 4 ÷ 9 = 0.444. 1.39 ÷ 0.444 = 3.1. The RNA with a cap is used about 3 times as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        72
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That compares the protein alone. Part of the gap comes from having more RNA left."
+     },
+     {
+      "value": 8,
+      "why": "That compares the RNA alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-8",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does a ratio well above 1 in the last question tell you?",
+   "stimulus": "rna-splicing-processing-s2",
+   "options": [
+    "The cap has one job, which is to protect the RNA",
+    "The cap makes RNA polymerase copy the gene more often",
+    "The cap also helps the RNA to be translated",
+    "The cap is copied into the protein and makes it stable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ribosome attaches at the cap in most eukaryotic mRNAs. Protection and attachment are two separate benefits.",
+    "options": [
+     "Then protein would rise only as much as the RNA that is left, and the ratio would be 1.",
+     "No gene was added here, just finished mRNA.",
+     "Right: even after we allow for the RNA that was lost, the capped RNA gives more protein.",
+     "The cap is not a codon and is not translated."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-9",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Including an extra exon makes this protein <i>shorter</i>. How is that possible?",
+   "stimulus": "rna-splicing-processing-s3",
+   "options": [
+    "The extra exon pushes another exon out of the RNA",
+    "The extra exon has a stop codon, so translation ends early",
+    "The extra exon is cut out again after it is translated",
+    "The extra exon makes RNA polymerase stop sooner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More RNA does not have to mean more protein. What counts is where the first stop codon in the frame lies.",
+    "options": [
+     "The table describes one difference, the tiny exon.",
+     "Right: the ribosome meets it before it reaches the usual stop codon.",
+     "Splicing takes place on RNA, before translation.",
+     "A stop codon ends translation. It has no effect on RNA polymerase."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-10",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the short channel help a vampire bat to find food?",
+   "stimulus": "rna-splicing-processing-s3",
+   "options": [
+    "It opens at about 30 °C, close to the warmth of skin",
+    "It opens at about 40 °C, close to the warmth of a fire",
+    "It is smaller, so more of them fit into a nerve cell",
+    "It is found in the wings, which touch the animal first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The bat’s nose has pits with these nerve endings. A small change in a protein turned a pain sensor into a heat finder.",
+    "options": [
+     "Right: warm skin nearby can set it off, whereas the long one needs painful heat.",
+     "That is the long channel. It warns of harmful heat.",
+     "Size is not the point. The two open at different temperatures.",
+     "The short form is found mostly in nerves of the face."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-11",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nerve cells of the face and the body have the same DNA. What differs between them?",
+   "stimulus": "rna-splicing-processing-s3",
+   "options": [
+    "The gene has been cut in the nerves of the face",
+    "The gene has two copies in the nerves of the face",
+    "The genetic code is read in another way in the face",
+    "The pre-mRNA is spliced in two different ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is alternative splicing. Proteins in the nucleus help to decide which exons are kept, and different cells have different sets of them.",
+    "options": [
+     "The gene is the same in both. The RNA is handled in two ways.",
+     "Two copies of the same gene would not explain two forms of the protein.",
+     "The code is the same in both cells.",
+     "Right: in the face the tiny exon is kept in many RNAs. In the body it is mostly left out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-12",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has four versions of exon 3 and three versions of exon 7. Each mRNA gets one version of each. Exon 9 can be kept or left out. How many different mRNAs are possible?",
+   "why": {
+    "correct": "Multiply the choices: 4 × 3 × 2 = 24."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "mRNAs",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Multiply the choices. Each version of one exon can go with each version of the others."
+     },
+     {
+      "value": 12,
+      "why": "Exon 9 doubles the number, because it can be in or out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-13",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A change in one base destroys the signal at the start of an intron. The spliceosome no longer recognizes it, and this intron stays in the mRNA. What is the most likely effect?",
+   "options": [
+    "No effect, since introns carry no information",
+    "The gene is no longer copied into RNA",
+    "The protein has wrong amino acids and often ends early",
+    "The mRNA loses its cap and its tail"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some forms of the blood disorder beta thalassemia arise in this way. So a change outside the codons can still ruin a protein.",
+    "options": [
+     "The ribosome reads whatever is in the mRNA, and that now includes the intron.",
+     "The promoter is not changed.",
+     "Right: the intron is read as codons, and a stop codon usually turns up soon.",
+     "These are added at the two ends and do not depend on this intron."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-14",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Human DNA for a gene is put into a bacterium. It makes a full RNA copy, but the protein is wrong. Why?",
+   "options": [
+    "Bacteria use a different genetic code from people",
+    "Bacteria cannot remove the introns",
+    "Bacteria lack ribosomes to read the RNA",
+    "Bacteria add a tail that is too long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Labs solve this by giving bacteria a DNA copy of the finished mRNA, which has no introns.",
+    "options": [
+     "The code is shared, with minor exceptions.",
+     "Right: they have no spliceosomes, so the introns are translated along with the exons.",
+     "They have ribosomes, though smaller ones.",
+     "They do not add the long tail that eukaryotes do."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-15",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the list of what happens to a pre-mRNA in the nucleus.",
+   "why": {
+    "correct": "All three steps happen before the mRNA leaves the nucleus, and they begin while the RNA is still being made."
+   },
+   "specific": {
+    "frame": "The 5′ end gets a ___, the 3′ end gets a ___, and the ___ are removed.",
+    "slots": {
+     "a": {
+      "label": "5′ end",
+      "options": [
+       "cap",
+       "start codon",
+       "promoter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The start codon is part of the copied sequence. It is not added.",
+       "2": "The promoter is DNA in front of the gene."
+      }
+     },
+     "b": {
+      "label": "3′ end",
+      "options": [
+       "poly-A tail",
+       "stop codon",
+       "cap"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The stop codon is part of the copied sequence.",
+       "2": "The cap goes on the end that is made first."
+      }
+     },
+     "c": {
+      "label": "Removed",
+      "options": [
+       "introns",
+       "exons",
+       "codons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Exons are joined and kept.",
+       "2": "Codons lie in the exons and are needed."
+      }
+     }
+    },
+    "model": "The 5′ end gets a cap, the 3′ end gets a poly-A tail, and the introns are removed."
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-16",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the finished mRNA of a eukaryote are right? Select all that apply.",
+   "options": [
+    "It has bases before the start codon that are not translated",
+    "It is as long as the gene that it was copied from",
+    "It has bases after the stop codon that are not translated",
+    "It is made of the same nucleotides as the gene"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "An exon is a stretch that stays in the mRNA. It is not the same as a stretch that is translated, because the UTRs are parts of exons.",
+    "options": [
+     "Right: this stretch is called the 5′ untranslated region, or 5′ UTR.",
+     "Not right: the introns are gone, so it is usually much shorter.",
+     "Right: the 3′ UTR and the tail follow the stop codon.",
+     "Not right: RNA has ribose and U."
+    ]
+   }
+  },
+  {
+   "id": "gbi-rna-splicing-processing-17",
+   "unit": "gene-to-protein",
+   "topic": "rna-splicing-processing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Humans have about 20,000 genes for proteins, but they make far more kinds of proteins. Which of these helps to explain it? Select all that apply.",
+   "options": [
+    "RNA polymerase reads the codons of a gene in a new order",
+    "One pre-mRNA can be spliced in more than one way",
+    "Each codon stands for several amino acids at a time",
+    "Introns are translated into extra proteins of their own"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Proteins can also be changed after they are made, which adds still more kinds.",
+    "options": [
+     "Not right: it copies the bases in the order in which they stand.",
+     "Right: more than 90% of human genes give more than one mRNA.",
+     "Not right: a codon has one meaning.",
+     "Not right: introns are removed and mostly broken down."
+    ]
+   }
+  }
+ ]
+}
