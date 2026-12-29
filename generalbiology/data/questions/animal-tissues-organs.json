@@ -33,34 +33,34 @@
   },
   "animal-tissues-organs-s2": {
    "kind": "quantitative",
-   "title": "How long does diffusion take?",
-   "text": "The table gives the average time that a small molecule such as oxygen needs to diffuse over a distance in water.",
-   "source": "Calculated from t = x²/2D with D = 0.00001 cm²/s, a typical value for small molecules in water",
+   "title": "Slices of liver",
+   "text": "A lab cuts fresh liver into slices of different thickness and keeps them in a warm fluid full of oxygen. The fluid reaches both faces of a slice. After a day, a dye shows which cells are alive. Dead cells always lie in the middle.",
    "table": {
-    "caption": "Time for diffusion",
+    "caption": "Living part of the slices (invented data for practice)",
     "cols": [
-     "Distance",
-     "Time"
+     "Thickness of the slice (µm)",
+     "Part that is alive (%)"
     ],
     "rows": [
      [
-      "10 µm",
-      "0.05 s"
+      "200",
+      "100"
      ],
      [
-      "100 µm",
-      "5 s"
+      "400",
+      "100"
      ],
      [
-      "1 mm",
-      "500 s"
+      "800",
+      "50"
      ],
      [
-      "1 cm",
+      "1,600",
       "?"
      ]
     ]
-   }
+   },
+   "invented": true
   },
   "animal-tissues-organs-s3": {
    "kind": "quantitative",
@@ -219,10 +219,10 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Ten times the distance takes 100 times as long. How many hours does diffusion over 1 cm take?",
+   "q": "Use the slice of 800 µm. How many µm deep does the living layer reach from each face?",
    "stimulus": "animal-tissues-organs-s2",
    "why": {
-    "correct": "$500 \\times 100 = 50{,}000$ s, and $\\frac{50{,}000}{3{,}600} = 13.9$ hours."
+    "correct": "Half of 800 µm is alive, which is 400 µm. It is split between two faces: $\\frac{400}{2} = 200$ µm."
    },
    "numeric": {
     "from": {
@@ -231,31 +231,21 @@
       {
        "fn": "mul",
        "args": [
-        500,
-        100
+        800,
+        0.5
        ]
       },
-      3600
+      2
      ]
     },
     "prob": false,
-    "unit": "h",
+    "unit": "µm",
     "askUnit": false,
-    "tol": 0.3,
+    "tol": 2,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        5000,
-        3600
-       ]
-      },
-      "why": "You used 10 times the time. The time grows with the square of the distance: 100 times."
-     },
-     {
-      "value": 50000,
-      "why": "That is in seconds. Divide by 3,600."
+      "value": 400,
+      "why": "That is both living layers together. Oxygen comes in from two faces."
      }
     ]
    }
@@ -268,27 +258,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many seconds does it take over 200 µm?",
+   "q": "Oxygen reaches equally deep into the thickest slice. What percent of it is alive?",
    "stimulus": "animal-tissues-organs-s2",
    "why": {
-    "correct": "Twice the distance of 100 µm takes $2^2 = 4$ times as long: $5 \\times 4 = 20$ s."
+    "correct": "Two layers of 200 µm are alive: $\\frac{400}{1{,}600} = 0.25$, or 25%."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pct",
      "args": [
-      5,
-      4
+      400,
+      1600
      ]
     },
     "prob": false,
-    "unit": "s",
+    "unit": "%",
     "askUnit": false,
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 10,
-      "why": "The time does not double. It grows with the square of the distance."
+      "value": 12.5,
+      "why": "That counts one face. Oxygen comes in from both."
+     },
+     {
+      "value": 75,
+      "why": "That is the dead part."
      }
     ]
    }
@@ -314,7 +308,7 @@
     "correct": "Flat bodies keep each cell close to the outside. Thick bodies need a transport system.",
     "options": [
      "They respire as ours do.",
-     "Right: diffusion covers that in about 20 seconds.",
+     "Right: that is no deeper than the living layer of the slices.",
      "Diffusion in water obeys the same rule everywhere.",
      "There is no such store."
     ]

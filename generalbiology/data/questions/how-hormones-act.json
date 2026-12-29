@@ -2,29 +2,31 @@
  "stimuli": {
   "how-hormones-act-s1": {
    "kind": "quantitative",
-   "title": "Two hormones on a dish of liver cells",
-   "text": "Cells get hormone P or hormone Q. The response is measured in percent of the largest possible one. In a second run, a drug blocks transcription.",
+   "title": "Outside or inside the cell",
+   "text": "Hormone P or hormone Q is given to liver cells in three ways. The response is measured in percent of the largest possible one.",
    "invented": true,
    "table": {
     "caption": "Response of the cells (%) (invented data for practice)",
     "cols": [
-     "Hormone",
-     "After 2 minutes",
-     "After 6 hours",
-     "After 6 hours, transcription blocked"
+     "Treatment",
+     "Hormone P",
+     "Hormone Q"
     ],
     "rows": [
      [
-      "P, added once",
+      "Added to the fluid around the cells",
       "90",
-      "5",
-      "5"
+      "85"
      ],
      [
-      "Q, added once",
-      "0",
-      "85",
-      "2"
+      "Injected into the cells with a fine needle",
+      "3",
+      "82"
+     ],
+     [
+      "Added to the fluid, and a drug stops the making of cyclic AMP",
+      "6",
+      "84"
      ]
     ]
    }
@@ -102,19 +104,19 @@
    "q": "Which hormone is more likely a steroid, and why?",
    "stimulus": "how-hormones-act-s1",
    "options": [
-    "P, because its effect is stronger at first",
-    "P, because its effect fades",
-    "Q, because it acts slowly and needs transcription",
-    "Q, because it does nothing to the cells"
+    "P, because its effect from the outside is the stronger one",
+    "P, because it does nothing once it is inside",
+    "Q, because it also works from inside the cell",
+    "Q, because it needs cyclic AMP to act"
    ],
    "correct": 2,
    "why": {
-    "correct": "New proteins take time. Switching enzymes that are already there does not.",
+    "correct": "A lipid-soluble hormone passes the membrane and finds its receptor inside.",
     "options": [
-     "Strength does not tell the class. Speed and the need for new RNA do.",
-     "Quick fading fits a water-soluble hormone.",
-     "Right: steroids bind receptors inside the cell that switch genes.",
-     "It reaches 85% after 6 hours."
+     "Strength does not tell the class. The place of the receptor does.",
+     "That fits a hormone whose receptor faces outward.",
+     "Right: injected Q acts as well as added Q, so its receptor lies inside.",
+     "Without cyclic AMP it still reaches 84%."
     ]
    }
   },
@@ -138,10 +140,10 @@
    "why": {
     "correct": "P probably cannot cross the membrane at all.",
     "options": [
-     "Then the response would need transcription and more time.",
-     "Right: an effect within 2 minutes fits a receptor on the surface and messengers inside.",
+     "Then P would act when it is injected.",
+     "Right: P works only from the outside, and it needs a second messenger inside.",
      "Carriers move hormones that dissolve poorly. They are not receptors.",
-     "Surface signals of this kind start at the membrane."
+     "Injected P would reach them, and still it does nothing."
     ]
    }
   },
@@ -153,7 +155,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "A mutation removes the receptor for Q. The cells still get Q. What does the table look like for them?",
+   "q": "A mutation removes the receptor for Q. The cells still get both hormones. What do you expect?",
    "stimulus": "how-hormones-act-s1",
    "options": [
     "Q acts faster, since nothing slows it down",
@@ -180,25 +182,29 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By how many percent of the maximum does blocking transcription lower the response to Q after 6 hours?",
+   "q": "By how many percent of the maximum does the drug lower the response to P?",
    "stimulus": "how-hormones-act-s1",
    "why": {
-    "correct": "$85 - 2 = 83$. Nearly the whole response depends on new RNA. For P the drug changes nothing."
+    "correct": "$90 - 6 = 84$. Nearly the whole response depends on cyclic AMP, a second messenger. For Q the drug changes next to nothing."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      85,
-      2
+      90,
+      6
      ]
     },
     "prob": false,
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 0,
-      "why": "That is the result for P. Compare 85 with 2."
+      "value": 1,
+      "why": "That is the result for Q. Compare 90 with 6."
+     },
+     {
+      "value": 87,
+      "why": "You used the injected cells. The drug is in the last row."
      }
     ]
    }

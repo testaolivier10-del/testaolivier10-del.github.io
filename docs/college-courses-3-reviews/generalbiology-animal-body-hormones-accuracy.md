@@ -8,6 +8,10 @@ Nothing here was checked against a source tonight.
   New: pituitary cells in four dishes with extracts and thyroid hormone.
 - pituitary-hypothalamus 1 to 4: TSH and thyroid hormone in four people, as in Human Physiology and A&P. New: the same axis tested with an injection of TRH.
 - glucose-stress-hormones 5 to 7: calcium and PTH in four patients, with nearly the same patients and numbers as in Human Physiology. New: two cows after giving birth.
+- glucose-stress-hormones 1 to 4: three people drink 75 g of glucose, as in AP® Biology and Biochemistry. New: three strains of mice get a dose of insulin.
+  The worked problem used the names of the Biochemistry set; renamed.
+- how-hormones-act 1 to 4: protein and steroid hormone with transcription blocked, as in AP® Biology and Cell Biology. New: the hormones are added outside or injected.
+- animal-tissues-organs 4 and 5: a table of diffusion times with the same title as one in Cell Biology. New: slices of liver of different thickness.
 - Four glossary entries (tropic hormone, glucagon, negative and positive feedback) were close to Human Physiology or A&P. Rewritten.
 
 ## Changed: other
@@ -28,4 +32,4 @@ Receptor or sensor, 0.75 or 0.67, bears as hibernators, ADH or vasopressin, mg/d
 4. Size of the TSH answer to TRH. 5. Leonard Thompson's weight. 6. Bears: about three quarters lower metabolism, 30 to 35 °C.
 
 ## Lookalike search still to do
-1. Voles in a cold room (written problem). 2. A bat in winter, 2.4 g of fat. 3. Test with TRH, four people. 4. A sweet drink, three people. 5. Twice as large (antelope).
+1. Voles in a cold room (written problem). 2. A bat in winter, 2.4 g of fat. 3. Test with TRH, four people. 4. Liver slices, 200 to 1,600 µm. 5. Twice as large (antelope).

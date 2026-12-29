@@ -2,39 +2,35 @@
  "stimuli": {
   "glucose-stress-hormones-s1": {
    "kind": "quantitative",
-   "title": "A sweet drink",
-   "text": "After a night without food, three people drink water with 75 g of glucose. Their blood sugar is measured, and insulin before the drink and at its highest.",
+   "title": "Insulin in three strains of mice",
+   "text": "Three strains of mice have not eaten for six hours. Blood sugar and their own insulin are measured. Then all get the same small dose of insulin, and blood sugar is measured again after 30 minutes.",
    "invented": true,
    "table": {
-    "caption": "Glucose test (invented data for practice)",
+    "caption": "Test with insulin (invented data for practice)",
     "cols": [
-     "Person",
-     "Start (mg/dL)",
-     "1 hour",
-     "2 hours",
-     "Insulin before and highest (units)"
+     "Strain",
+     "Blood sugar at the start (mg/dL)",
+     "Own insulin (units)",
+     "Blood sugar 30 minutes after the injection (mg/dL)"
     ],
     "rows": [
      [
       "1",
-      "86",
-      "128",
-      "96",
-      "6 and 55"
+      "120",
+      "10",
+      "60"
      ],
      [
       "2",
-      "190",
-      "345",
-      "330",
-      "0.5 and 0.5"
+      "400",
+      "0.2",
+      "140"
      ],
      [
       "3",
-      "134",
-      "246",
-      "222",
-      "24 and 95"
+      "260",
+      "70",
+      "240"
      ]
     ]
    }
@@ -136,7 +132,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What fits person 2 best?",
+   "q": "What fits strain 2 best?",
    "stimulus": "glucose-stress-hormones-s1",
    "options": [
     "A healthy pancreas",
@@ -146,11 +142,11 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Look at the insulin column. It tells the two types apart.",
+    "correct": "Look at two things: how much insulin is there, and how well it works.",
     "options": [
-     "Blood sugar is very high, and insulin does not react.",
-     "Right: there is hardly any insulin, not even after sugar.",
-     "In its early years, insulin is mostly normal or high, as in person 3.",
+     "Blood sugar is very high, and there is almost no insulin.",
+     "Right: insulin is missing, and the cells respond well when they get some.",
+     "In its early years, insulin is mostly normal or high, as in strain 3.",
      "This would make blood sugar low, not high."
     ]
    }
@@ -163,11 +159,11 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Person 3 has more insulin than person 1, but also more sugar in the blood. How can that be?",
+   "q": "Strain 3 has seven times as much insulin as strain 1, but also more sugar in the blood. How can that be?",
    "stimulus": "glucose-stress-hormones-s1",
    "options": [
-    "The insulin of person 3 raises blood sugar",
-    "Person 3 drank more glucose",
+    "The insulin of strain 3 raises blood sugar",
+    "Strain 3 got a smaller dose of insulin",
     "Insulin and blood sugar have nothing to do with each other",
     "The cells respond poorly to insulin"
    ],
@@ -175,9 +171,9 @@
    "why": {
     "correct": "A signal is of little use when few receive it.",
     "options": [
-     "Insulin lowers it, in person 3 as well, but weakly.",
-     "All three got 75 g.",
-     "In person 1 the sugar falls as insulin acts.",
+     "The injection lowers blood sugar, but only a little.",
+     "All three got the same dose.",
+     "In strains 1 and 2 the sugar falls sharply after the injection.",
      "Right: this is insulin resistance, the main feature of type 2 diabetes."
     ]
    }
@@ -190,33 +186,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Many countries give blood sugar in mmol/L. Divide mg/dL by 18. What is the starting value of person 2 in mmol/L?",
+   "q": "By what percent does blood sugar fall in strain 2 after the injection?",
    "stimulus": "glucose-stress-hormones-s1",
    "why": {
-    "correct": "$\\frac{190}{18} = 10.6$ mmol/L."
+    "correct": "$\\frac{400 - 140}{400} = 0.65$, or 65%. In strain 3 it falls by just 8%."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pct",
      "args": [
-      190,
-      18
+      {
+       "fn": "sub",
+       "args": [
+        400,
+        140
+       ]
+      },
+      400
      ]
     },
     "prob": false,
-    "unit": "mmol/L",
+    "unit": "%",
     "askUnit": false,
-    "tol": 0.15,
+    "tol": 0.5,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        190,
-        18
-       ]
-      },
-      "why": "You multiplied. The number in mmol/L is the smaller one."
+      "value": 35,
+      "why": "That is what is left."
+     },
+     {
+      "value": 260,
+      "why": "That is the fall in mg/dL. Divide it by 400."
      }
     ]
    }
@@ -229,7 +229,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Person 2 injects too much insulin and skips a meal. What is the danger?",
+   "q": "A person whose pancreas makes no insulin, like strain 2, injects too much of it and skips a meal. What is the danger?",
    "stimulus": "glucose-stress-hormones-s1",
    "options": [
     "Blood sugar falls too low for the brain",
