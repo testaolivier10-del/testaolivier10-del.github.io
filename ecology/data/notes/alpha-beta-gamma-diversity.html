@@ -1,0 +1,58 @@
+<p>Three small lakes each have 10 species of dragonfly. How many species do the three have together? It could be 10, if all the lists are the same. It could be 30, if no species is shared. The richness of each lake does not tell you. You also need to know how much the lakes <b>differ</b>.</p>
+
+<h2>Three levels of diversity</h2>
+<table class="compare">
+<thead><tr><th>Level</th><th>Question</th><th>Often measured as</th></tr></thead>
+<tbody>
+<tr><td><b>Alpha</b> (α)</td><td>How diverse is one site?</td><td>Average number of species per site</td></tr>
+<tr><td><b>Beta</b> (β)</td><td>How much do sites differ?</td><td>γ/α, or an index that compares lists</td></tr>
+<tr><td><b>Gamma</b> (γ)</td><td>How diverse is the whole region?</td><td>Number of species at all sites together</td></tr>
+</tbody>
+</table>
+<p>Robert Whittaker brought in the three terms around 1960. The simplest link between them is</p>
+<p>$$\beta = \frac{\gamma}{\bar{\alpha}}$$</p>
+<p>The bar means the average over the sites. This β has no unit. It says how many completely different sites the region is worth. It is 1 when all lists are the same, and it equals the number of sites when nothing is shared. Some classes use the additive version instead, β = γ − α, which is in species. Both are fine. Say which one you use.</p>
+<figure id="fig-regions" data-fig="beta-two-regions"><figcaption>Each shape and color is a species. Alpha is 3 at all six sites.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: alpha, beta, gamma.</b> Bog 1 has the mosses p, q, r and s. Bog 2 has p, q and t. Bog 3 has p, u, v, w and x. Find all three.</p>
+<p><b>1. Alpha:</b> (4 + 3 + 5)/3 = 4 species per bog.</p>
+<p><b>2. Gamma:</b> list each species once: p, q, r, s, t, u, v, w, x. That is 9.</p>
+<p><b>3. Beta:</b> 9/4 = 2.25 (or 9 − 4 = 5 species in the additive version).</p>
+<p><b>4. Check:</b> 2.25 lies between 1 and 3, the number of bogs.</p>
+</div>
+
+<h2>Comparing two lists</h2>
+<p>With two sites you can ask directly how similar they are. Count the species on list 1 (<i>a</i>), on list 2 (<i>b</i>) and on both (<i>c</i>).</p>
+<p>$$\text{Jaccard} = \frac{c}{a + b - c} \qquad \text{Sørensen} = \frac{2c}{a + b}$$</p>
+<figure id="fig-lists" data-fig="beta-jaccard-sorensen"><figcaption>For Jaccard you divide by all species in the picture, each counted once.</figcaption></figure>
+<p>Both run from 0 (nothing shared) to 1 (same list). Both are <b>similarities</b>: low similarity means high beta diversity. Many papers give 1 minus the index and call it a dissimilarity.</p>
+<p>These two look at presence alone. If a species has 500 individuals at one site and 1 at the other, it counts as shared. The <b>Bray-Curtis dissimilarity</b> uses the counts:</p>
+<p>$$BC = \frac{\text{sum of the differences in each species}}{\text{sum of all individuals at both sites}}$$</p>
+<div class="worked">
+<p><b>Worked problem: Bray-Curtis.</b> Ditch 1 has 12 newts, 6 frogs and no toads. Ditch 2 has 4 newts, 6 frogs and 8 toads.</p>
+<p><b>1. Differences:</b> |12 − 4| = 8, |6 − 6| = 0, |0 − 8| = 8. Sum 16.</p>
+<p><b>2. All animals:</b> 18 + 18 = 36.</p>
+<p><b>3. Divide:</b> 16/36 = 0.44.</p>
+<p><b>4. Compare:</b> the lists share 2 of 3 species, a Jaccard similarity of 0.67. The ditches are more different in numbers than in names.</p>
+</div>
+
+<h2>What makes beta diversity high?</h2>
+<ul>
+<li><b>Different conditions.</b> Up a mountain, one species replaces another.</li>
+<li><b>Limited dispersal.</b> Sites that are cut off keep different species even if conditions are the same.</li>
+<li><b>Chance and history.</b> Who arrived first can matter, as the next topic shows.</li>
+</ul>
+<p>Sites can also differ because the poor ones hold just a part of the species of the rich ones. Then nothing is replaced. The list is only shorter. This pattern is called nestedness.</p>
+<p>High alpha does not mean high beta. In lowland rainforest in Papua New Guinea, Vojtech Novotny and colleagues (2007) studied about 500 species of plant-eating insects over 75,000 km². Each site was rich, but most species were spread widely, so beta diversity was low.</p>
+
+<h2>Why it matters</h2>
+<p>People carry species from place to place and make habitats alike. Then sites come to share the same widespread species. Beta falls, and gamma can fall even while alpha holds steady or rises. In 2014 Maria Dornelas and colleagues examined 100 long records of communities. The number of species at a site showed no overall trend, but the species themselves changed faster than expected. Counting species at single sites would have missed that.</p>
+<p>Beta diversity also helps in choosing places to protect. Two sites with different species often keep more than two rich sites with the same ones.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding up lists to get gamma.</b> Count each species once.</li>
+<li><b>Mixing up similarity and dissimilarity.</b> Jaccard 1 means the same list. Bray-Curtis 1 means nothing in common.</li>
+<li><b>Comparing lists from unequal effort.</b> A short list from a short visit looks different for no good reason.</li>
+<li><b>Judging a region by one site.</b> Alpha can rise while gamma falls.</li>
+</ul>

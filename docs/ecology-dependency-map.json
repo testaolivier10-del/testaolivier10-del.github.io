@@ -6073,6 +6073,72 @@
    ]
   },
   {
+   "id": "zoonosis",
+   "term": "zoonosis",
+   "aliases": [
+    "zoonoses",
+    "zoonotic"
+   ],
+   "taughtIn": "disease-ecology",
+   "dependsOn": [
+    "host-of-parasite"
+   ]
+  },
+  {
+   "id": "reservoir-host",
+   "term": "reservoir host",
+   "aliases": [
+    "reservoir species",
+    "reservoir hosts"
+   ],
+   "taughtIn": "disease-ecology",
+   "dependsOn": [
+    "zoonosis"
+   ]
+  },
+  {
+   "id": "disease-spillover",
+   "term": "spillover",
+   "aliases": [
+    "spillovers"
+   ],
+   "taughtIn": "disease-ecology",
+   "dependsOn": [
+    "reservoir-host"
+   ]
+  },
+  {
+   "id": "emerging-disease",
+   "term": "emerging infectious disease",
+   "aliases": [
+    "emerging disease",
+    "emerging diseases"
+   ],
+   "taughtIn": "disease-ecology",
+   "dependsOn": [
+    "zoonosis"
+   ]
+  },
+  {
+   "id": "dilution-effect-disease",
+   "term": "dilution effect",
+   "aliases": [],
+   "taughtIn": "disease-ecology",
+   "dependsOn": [
+    "reservoir-host",
+    "disease-vector"
+   ]
+  },
+  {
+   "id": "one-health",
+   "term": "One Health",
+   "aliases": [],
+   "taughtIn": "disease-ecology",
+   "dependsOn": [
+    "zoonosis"
+   ]
+  },
+  {
    "id": "species-composition",
    "term": "species composition",
    "aliases": [],
@@ -6352,6 +6418,73 @@
    ]
   },
   {
+   "id": "alpha-diversity",
+   "term": "alpha diversity",
+   "aliases": [
+    "α diversity"
+   ],
+   "taughtIn": "alpha-beta-gamma-diversity",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "beta-diversity",
+   "term": "beta diversity",
+   "aliases": [
+    "β diversity"
+   ],
+   "taughtIn": "alpha-beta-gamma-diversity",
+   "dependsOn": [
+    "alpha-diversity",
+    "gamma-diversity"
+   ]
+  },
+  {
+   "id": "gamma-diversity",
+   "term": "gamma diversity",
+   "aliases": [
+    "γ diversity"
+   ],
+   "taughtIn": "alpha-beta-gamma-diversity",
+   "dependsOn": [
+    "species-richness"
+   ]
+  },
+  {
+   "id": "jaccard-index",
+   "term": "Jaccard index",
+   "aliases": [
+    "Jaccard similarity"
+   ],
+   "taughtIn": "alpha-beta-gamma-diversity",
+   "dependsOn": [
+    "species-composition"
+   ]
+  },
+  {
+   "id": "sorensen-index",
+   "term": "Sørensen index",
+   "aliases": [
+    "Sorensen index"
+   ],
+   "taughtIn": "alpha-beta-gamma-diversity",
+   "dependsOn": [
+    "species-composition"
+   ]
+  },
+  {
+   "id": "bray-curtis",
+   "term": "Bray-Curtis dissimilarity",
+   "aliases": [
+    "Bray-Curtis"
+   ],
+   "taughtIn": "alpha-beta-gamma-diversity",
+   "dependsOn": [
+    "relative-abundance"
+   ]
+  },
+  {
    "id": "ecological-disturbance",
    "term": "ecological disturbance",
    "aliases": [],
@@ -6569,7 +6702,7 @@
    ],
    "taughtIn": "resilience-stable-states",
    "dependsOn": [
-    "equilibrium",
+    "equilibrium-model",
     "ecological-resilience"
    ]
   },
@@ -6821,7 +6954,7 @@
    ],
    "taughtIn": "island-biogeography",
    "dependsOn": [
-    "equilibrium",
+    "equilibrium-model",
     "species-area-relationship"
    ]
   },

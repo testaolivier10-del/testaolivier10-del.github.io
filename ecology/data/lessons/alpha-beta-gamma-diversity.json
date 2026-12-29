@@ -1,0 +1,71 @@
+{
+ "topic": "alpha-beta-gamma-diversity",
+ "hook": "You are proud of your garden: 48 kinds of wild plants, eight more than seventy years ago. Your neighbor says the same. So does everyone in the city. Yet the city as a whole has lost 80 kinds of plants. Nobody has miscounted. How can each part gain while the whole loses?",
+ "prereq": [
+  {
+   "q": "What is species richness?",
+   "options": [
+    "The number of species",
+    "The number of individuals",
+    "The share of the most common species"
+   ],
+   "correct": 0,
+   "why": "It is the simplest measure of diversity.",
+   "review": "species-richness-rarefaction"
+  },
+  {
+   "q": "What is species composition?",
+   "options": [
+    "Which species are there",
+    "How many species are there",
+    "How even the shares are"
+   ],
+   "correct": 0,
+   "why": "Two sites can have equal richness and different composition.",
+   "review": "community-structure"
+  }
+ ],
+ "figure": {
+  "figure": "beta-two-regions",
+  "caption": "Each site has three species in both regions. Count the species of the whole region."
+ },
+ "chain": [
+  {
+   "cause": "Conditions differ from site to site",
+   "effect": "different species live there, and beta diversity is high"
+  },
+  {
+   "cause": "Sites are far apart or cut off",
+   "effect": "species cannot spread, and lists differ even more"
+  },
+  {
+   "cause": "People carry the same species everywhere",
+   "effect": "lists become alike, and beta diversity falls"
+  },
+  {
+   "cause": "Beta falls",
+   "effect": "a region can lose species while single sites gain"
+  }
+ ],
+ "ideas": [
+  "Alpha: one site. Gamma: the whole region. Beta: the difference between sites.",
+  "Beta as a ratio: gamma/alpha, from 1 (all alike) to the number of sites (nothing shared). Some classes use gamma − alpha.",
+  "Jaccard: shared/all. Sørensen: 2 × shared/sum of both lists. Both are similarities.",
+  "Bray-Curtis uses abundances and is a dissimilarity: 0 is alike, 1 is nothing shared."
+ ],
+ "misconception": {
+  "wrong": "Gamma diversity is the sum of the alpha diversities.",
+  "right": "A species found at several sites counts once in gamma. The sum is right just when no species is shared."
+ },
+ "check": [
+  "eco-alpha-beta-gamma-diversity-1",
+  "eco-alpha-beta-gamma-diversity-3",
+  "eco-alpha-beta-gamma-diversity-4",
+  "eco-alpha-beta-gamma-diversity-9",
+  "eco-alpha-beta-gamma-diversity-10",
+  "eco-alpha-beta-gamma-diversity-11",
+  "eco-alpha-beta-gamma-diversity-15",
+  "eco-alpha-beta-gamma-diversity-17"
+ ],
+ "summary": "Alpha diversity is what one site holds, gamma what a region holds, and beta how much the sites differ. Beta is high where conditions vary or species cannot spread. Similarity indices compare two lists. For conservation, sites with different species matter more than several rich sites that are all alike."
+}
