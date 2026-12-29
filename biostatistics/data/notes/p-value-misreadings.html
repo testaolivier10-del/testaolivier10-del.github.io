@@ -17,7 +17,7 @@
 <h2>It is not the size or the importance of the effect</h2>
 <p>A p-value mixes two things: how large the effect is, and how much data there is. With enough data, a trivial effect gives a tiny p-value. With few data, a large one may not.</p>
 <div class="worked">
-<p><b>Worked problem: which drink matters more?</b> Drink 1 lowers blood pressure by a mean of 0.4 mmHg in 40,000 people. Drink 2 lowers it by 6 mmHg in 6 people. The standard deviation of the change is 9 mmHg in both. Compare the p-values and the effects.</p>
+<p><b>Worked problem: which drink matters more?</b> Drink 1 lowers blood pressure by a mean of 0.4 mmHg in 40,000 people. Drink 2 lowers it by 6 mmHg in 6 people. The standard deviation of the change is known to be 9 mmHg in both. Compare the p-values and the effects.</p>
 <p><b>1. Drink 1.</b> Standard error $\frac{9}{\sqrt{40000}} = 0.045$, so $z = \frac{0.4}{0.045} = 8.9$ and p &lt; 0.001.</p>
 <p><b>2. Drink 2.</b> Standard error $\frac{9}{\sqrt{6}} = 3.67$, so $z = \frac{6}{3.67} = 1.63$ and p = 0.10.</p>
 <p><b>3. Read it.</b> The effect of drink 1 is almost surely not chance, and it is too small to matter. Drink 2 might matter a lot, but we cannot tell yet. The smaller p-value belongs to the less useful drink.</p>
@@ -28,7 +28,7 @@
 <figure id="fig-nulls" data-fig="p-value-misreadings-two-nulls"><figcaption>Both intervals contain 0. Study 2 speaks against any effect that would matter. Study 1 tells you almost nothing.</figcaption></figure>
 
 <h2>Significant here, not significant there</h2>
-<p>A program helps nurses (p = 0.003) but "not" drivers (p = 0.13). Does it work differently in the two groups? You cannot say that from two separate p-values. Test the <i>difference</i> between the groups. Often it is not significant at all, because one result fell just inside the cutoff and the other just outside.</p>
+<p>An ointment speeds healing in cats (p = 0.02) but "not" in dogs (p = 0.09). Does it work differently in the two groups? You cannot say that from two separate p-values. Test the <i>difference</i> between the groups. Often it is not significant at all, because one result fell just inside the cutoff and the other just outside.</p>
 
 <h2>The list to keep</h2>
 <table class="compare">

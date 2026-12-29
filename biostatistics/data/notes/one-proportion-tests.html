@@ -21,7 +21,7 @@
 <p><b>1. Hypotheses.</b> $H_0: p = 0.10$ and $H_A: p \ne 0.10$, where <i>p</i> is this hospital's true return rate.</p>
 <p><b>2. Conditions.</b> Treat the 250 patients as independent and as typical of the hospital's patients. Expected counts: $250 \times 0.10 = 25$ and $250 \times 0.90 = 225$. Both are at least 10.</p>
 <p><b>3. Test statistic.</b> $\hat{p} = \frac{37}{250} = 0.148$. The null standard error is $\sqrt{\frac{0.10 \times 0.90}{250}} = 0.0190$. So $z = \frac{0.148 - 0.10}{0.0190} = 2.53$.</p>
-<p><b>4. p-value.</b> The area above 2.53 is 0.0057. Two tails: 0.011. (The exact binomial test gives 0.015.)</p>
+<p><b>4. p-value.</b> The area above 2.53 is 0.0057. Two tails: 0.011. (Many programs print 0.015 for the exact binomial test.)</p>
 <p><b>5. Decide and conclude.</b> 0.011 is below 0.05, so reject the null hypothesis. There is evidence that this hospital's true return rate is above the national 10%.</p>
 <p><b>6. What it does not show.</b> It does not show why. Perhaps this hospital treats older or sicker patients.</p>
 </div>
@@ -46,7 +46,7 @@
 <ul>
 <li><b>Using $\hat{p}$ in the square root of a test.</b> Use $p_0$.</li>
 <li><b>Checking expected counts with the sample.</b> Use $np_0$ and $n(1 - p_0)$.</li>
-<li><b>Judging by <i>n</i> alone.</b> 200 trials are not many when the null value is 0.04.</li>
+<li><b>Judging by <i>n</i> alone.</b> 300 trials are not many when the null value is 0.02.</li>
 <li><b>Counting trials that are not independent.</b> Ten turns by one crayfish are not ten crayfish.</li>
 <li><b>Reading a cause into the result.</b> The test only weighs chance.</li>
 </ul>
