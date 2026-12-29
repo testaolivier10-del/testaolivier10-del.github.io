@@ -1,0 +1,72 @@
+{
+ "topic": "cardiac-cycle",
+ "hook": "Lub, dub. Between those two sounds your left ventricle takes its pressure from under 10 to about 120 mmHg and back, and nothing opens or closes a valve but pressure itself.",
+ "prereq": [
+  {
+   "q": "What opens a heart valve?",
+   "options": [
+    "Higher pressure behind it than in front of it",
+    "A small muscle in each flap",
+    "A signal from the AV node"
+   ],
+   "correct": 0,
+   "why": "Valves are passive. Pressure moves them.",
+   "review": "circulation-design"
+  },
+  {
+   "q": "What does the QRS complex mark?",
+   "options": [
+    "The ventricles depolarizing",
+    "The ventricles repolarizing",
+    "The atria contracting"
+   ],
+   "correct": 0,
+   "why": "The ventricles contract just after it.",
+   "review": "ecg"
+  }
+ ],
+ "figure": {
+  "figure": "cardiac-cycle-wiggers",
+  "caption": "Read straight down from any moment to see pressure, volume, ECG and sounds together."
+ },
+ "chain": [
+  {
+   "cause": "The ventricles contract",
+   "effect": "pressure passes the atria, and the AV valves shut: first sound"
+  },
+  {
+   "cause": "Pressure passes that in the aorta",
+   "effect": "the aortic valve opens and blood leaves"
+  },
+  {
+   "cause": "The ventricles relax",
+   "effect": "pressure drops below the aorta, and the valve shuts: second sound"
+  },
+  {
+   "cause": "Pressure drops below that in the atria",
+   "effect": "the AV valves open and the ventricles fill"
+  }
+ ],
+ "ideas": [
+  "Compare the ventricle with its two neighbors, and you know which valve is open.",
+  "Ventricle between atrium and aorta: both valves shut, volume constant.",
+  "<b>EDV</b> is the most a ventricle holds in a beat and <b>ESV</b> the least. The difference is what it ejects.",
+  "Systole: first sound to second sound. Diastole: second sound to the next first.",
+  "A faster heart takes its time mostly from diastole."
+ ],
+ "misconception": {
+  "wrong": "The atria push most of the blood into the ventricles.",
+  "right": "At rest most of it, roughly 70 to 90%, flows in before the atria contract. They add the last part."
+ },
+ "check": [
+  "hph-cardiac-cycle-1",
+  "hph-cardiac-cycle-2",
+  "hph-cardiac-cycle-3",
+  "hph-cardiac-cycle-4",
+  "hph-cardiac-cycle-8",
+  "hph-cardiac-cycle-10",
+  "hph-cardiac-cycle-13",
+  "hph-cardiac-cycle-14"
+ ],
+ "summary": "Each beat runs through filling, isovolumetric contraction, ejection and isovolumetric relaxation. Pressure differences alone open and close the valves, and closing valves make the two heart sounds. The ventricle holds about 120 mL at the end of diastole and 50 mL at the end of systole. When the heart speeds up, diastole pays for it."
+}

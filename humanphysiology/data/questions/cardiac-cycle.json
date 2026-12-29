@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "cardiac-cycle-s1": {
+   "kind": "quantitative",
+   "title": "Five moments in one heartbeat",
+   "text": "A catheter lab records three pressures on the left side of the heart. The five moments are listed in the order they happened.",
+   "invented": true,
+   "table": {
+    "caption": "Pressures at five moments (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Left atrium (mmHg)",
+     "Left ventricle (mmHg)",
+     "Aorta (mmHg)"
+    ],
+    "rows": [
+     [
+      "1",
+      "9",
+      "7",
+      "84"
+     ],
+     [
+      "2",
+      "8",
+      "45",
+      "81"
+     ],
+     [
+      "3",
+      "5",
+      "118",
+      "116"
+     ],
+     [
+      "4",
+      "11",
+      "60",
+      "97"
+     ],
+     [
+      "5",
+      "12",
+      "9",
+      "93"
+     ]
+    ]
+   }
+  },
+  "cardiac-cycle-s2": {
+   "kind": "visual",
+   "title": "A narrowed valve",
+   "text": "An invented patient has a stiff, narrowed mitral valve. The graph shows pressure in the left atrium and the left ventricle during diastole at a heart rate of 70 beats per minute. The left ventricle leaves the top of the graph during systole.",
+   "invented": true,
+   "figure": "cardiac-cycle-mitral"
+  },
+  "cardiac-cycle-s3": {
+   "kind": "quantitative",
+   "title": "Where the time goes",
+   "text": "Timing of the left ventricle in one person at three heart rates.",
+   "invented": true,
+   "table": {
+    "caption": "Length of systole at three heart rates (invented data for practice)",
+    "cols": [
+     "Heart rate (beats/min)",
+     "Length of one beat (ms)",
+     "Systole (ms)"
+    ],
+    "rows": [
+     [
+      "60",
+      "1000",
+      "350"
+     ],
+     [
+      "120",
+      "500",
+      "260"
+     ],
+     [
+      "180",
+      "333",
+      "200"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cardiac-cycle-1",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these comes right after the QRS complex starts?",
+   "options": [
+    "The semilunar valves close",
+    "The atria contract and top up the ventricles",
+    "Pressure in the ventricles starts to climb",
+    "The ventricles begin to fill quickly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Electrical events come just before mechanical ones: P wave then atrial squeeze, QRS complex then ventricular squeeze.",
+    "options": [
+     "That comes about 0.3 s later, at the end of ejection.",
+     "That follows the P wave, before the QRS complex.",
+     "Right: the ventricles fire first and tighten a few hundredths of a second later.",
+     "Quick filling starts after the T wave, once the ventricles have relaxed."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-2",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which valves are open at moment 3?",
+   "stimulus": "cardiac-cycle-s1",
+   "options": [
+    "The mitral valve",
+    "The aortic valve",
+    "Both of them at once",
+    "Neither of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the ventricle with each neighbor. Higher than the aorta: aortic valve open. Lower than the atrium: mitral valve open.",
+    "options": [
+     "The ventricle is at 118 and the atrium at 5, so the mitral valve is pressed shut.",
+     "Right: pressure in the ventricle is just above pressure in the aorta, so blood is being ejected.",
+     "The ventricle cannot be below the atrium and above the aorta at the same time.",
+     "118 is higher than 116, so the aortic valve has been pushed open."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-3",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which two moments does the volume of the left ventricle stay the same?",
+   "stimulus": "cardiac-cycle-s1",
+   "options": [
+    "Moments 1 and 5",
+    "Moments 1 and 2",
+    "Moments 3 and 4",
+    "Moments 2 and 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pressure between that of the atrium and that of the aorta means both valves are closed. No blood can enter or leave.",
+    "options": [
+     "At both, the ventricle is below the atrium, so it is filling.",
+     "At moment 1 the ventricle (7) is below the atrium (9), so blood is flowing in.",
+     "At moment 3 the ventricle is ejecting into the aorta.",
+     "Right: the ventricle lies between atrium and aorta, so both valves are shut."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-4",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At moment 2, how much more pressure must the left ventricle gain before it can eject?",
+   "stimulus": "cardiac-cycle-s1",
+   "why": {
+    "correct": "The aortic valve opens when the ventricle passes the aorta: 81 − 45 = 36 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      81,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 73,
+      "why": "That compares the aorta with the atrium. Compare the ventricle with the aorta."
+     },
+     {
+      "value": 37,
+      "why": "That is how far the ventricle is above the atrium. The aorta is the pressure it has to beat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-5",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between moments 3 and 4 the aorta drops 19 mmHg and the ventricle drops 58. Why does the aorta fall less?",
+   "stimulus": "cardiac-cycle-s1",
+   "options": [
+    "The valve has shut, and its stretched wall keeps pushing on the blood",
+    "The aorta contracts actively each time that the ventricle relaxes",
+    "Blood from the left atrium passes straight into it during this time",
+    "The ventricle goes on pumping a little blood into it during this time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Once the aortic valve shuts, the two pressures are free to go separate ways.",
+    "options": [
+     "Right: the elastic wall recoils and holds the pressure up while the ventricle relaxes.",
+     "The aorta recoils like a stretched band. It does not beat.",
+     "The atrium has no opening into the aorta.",
+     "At 60 mmHg the ventricle is far below the aorta, so nothing goes out."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-6",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how large is the pressure difference across the mitral valve at 0.4 s, in mmHg?",
+   "stimulus": "cardiac-cycle-s2",
+   "why": {
+    "correct": "Read both lines at 0.4 s: the atrium is near 20 and the ventricle near 6, so the difference is about 14 mmHg. In a healthy valve it is only 1 or 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "Subtract the ventricle from the atrium. Adding them has no meaning here."
+     },
+     {
+      "value": 20,
+      "why": "That is the atrium alone. Take away the pressure in the ventricle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-7",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "When would you hear the murmur of this valve?",
+   "stimulus": "cardiac-cycle-s2",
+   "options": [
+    "Between the first and the second heart sound",
+    "At the same moment as the first heart sound",
+    "Between the second and the next first heart sound",
+    "From one first heart sound to the next, without a break"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask when blood flows through the faulty opening. For a narrow mitral valve, that is during filling.",
+    "options": [
+     "That is systole, when the mitral valve is shut.",
+     "The murmur comes with flow, and flow stops when the valve shuts.",
+     "Right: blood crosses the mitral valve during diastole, and there it is forced through a narrow gap.",
+     "Flow through this valve stops during systole."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-8",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the high pressure in the left atrium do upstream?",
+   "stimulus": "cardiac-cycle-s2",
+   "options": [
+    "It raises pressure in the lung capillaries, and fluid can leak out",
+    "It raises pressure in the aorta, and the brain gets more flow",
+    "It raises pressure in the leg veins first, and the ankles swell",
+    "It lowers pressure in the pulmonary artery, and lung flow rises"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Go against the flow: left atrium, pulmonary veins, lung capillaries. That is why such a patient becomes short of breath.",
+    "options": [
+     "Right: the left atrium is where the lung loop ends, so pressure backs up into it.",
+     "The aorta lies downstream, past a ventricle that is filling poorly.",
+     "Leg veins drain to the right atrium. They are affected later, if the right heart fails.",
+     "The pulmonary artery must rise to keep blood moving through the lungs."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-9",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The patient jogs for a bus and the heart rate rises to 130. Why does this make things worse fast?",
+   "stimulus": "cardiac-cycle-s2",
+   "options": [
+    "The valve narrows further each time that the rate goes up",
+    "Systole takes up less of each minute than it did at rest",
+    "The atrium stops contracting when the rate passes 100",
+    "Diastole shortens, so there is less time to pass the narrow valve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A narrow opening needs time. Raising the rate takes that time out of diastole.",
+    "options": [
+     "The size of the opening does not depend on the heart rate.",
+     "At a high rate systole takes up more of each minute, not less.",
+     "The atria follow the SA node at 130 without trouble.",
+     "Right: to push the same blood through in less time, the atrial pressure has to climb."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-10",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is diastole at 60 beats per minute, in ms?",
+   "stimulus": "cardiac-cycle-s3",
+   "why": {
+    "correct": "A beat is systole plus diastole: 1000 − 350 = 650 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1000,
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1350,
+      "why": "Subtract. Systole and diastole together make up the 1000 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-11",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When the rate goes from 60 to 180, by what percent does diastole shorten?",
+   "stimulus": "cardiac-cycle-s3",
+   "why": {
+    "correct": "Diastole falls from 650 ms to 333 − 200 = 133 ms. The loss is 517/650 = 80%. Systole loses only 150/350 = 43%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          650,
+          133
+         ]
+        },
+        650
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          150,
+          350
+         ]
+        }
+       ]
+      },
+      "why": "That is the change in systole. Find diastole first: length of the beat minus systole."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          133,
+          650
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the share that is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-12",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 60 beats per minute 70 mL enters the ventricle in each diastole. At 180, what average filling rate would bring in the same 70 mL, in mL per second?",
+   "stimulus": "cardiac-cycle-s3",
+   "why": {
+    "correct": "Diastole lasts 133 ms, or 0.133 s. 70/0.133 = 526 mL per second, about five times the 108 mL per second at rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      70,
+      0.133
+     ]
+    },
+    "prob": false,
+    "unit": "mL/s",
+    "tol": 8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        0.65
+       ]
+      },
+      "why": "That is the rate at 60 beats per minute, with 0.65 s to fill."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        0.333
+       ]
+      },
+      "why": "That uses the whole beat. Filling happens only in diastole, 0.133 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-13",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ultrasound shows that a ventricle holds 50 mL at the end of systole, 106 mL just before the atria contract and 120 mL at the end of diastole. Write the setup for the percent of the filling that atrial contraction provides. Then give the number.",
+   "why": {
+    "correct": "Atrial contraction adds 120 − 106 = 14 mL. All of filling adds 120 − 50 = 70 mL. 14/70 = 20%."
+   },
+   "setup": {
+    "answer": "(120 - 106) / (120 - 50) * 100",
+    "mistakes": [
+     {
+      "expr": "(120 - 106) / 120 * 100",
+      "why": "The whole filling is the volume added, 70 mL, not the total in the ventricle."
+     },
+     {
+      "expr": "(106 - 50) / (120 - 50) * 100",
+      "why": "That is the part that flowed in before the atria contracted."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           120,
+           106
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           120,
+           50
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    },
+    "units": [
+     "mL"
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-14",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person in atrial fibrillation loses the squeeze of the atria. Why can many such people still sit and talk comfortably?",
+   "options": [
+    "The ventricles pull harder on the veins to make up for it",
+    "Most filling happens before the atria would contract",
+    "Other chambers take over the job of the atria at rest",
+    "The mitral valve opens for longer to let more blood in"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Atrial contraction tops up a ventricle that is mostly full. It matters more when the heart is fast or the ventricle is stiff.",
+    "options": [
+     "The ventricles do fill quickly early on, but they do not pull harder because the atria stopped.",
+     "Right: roughly 70 to 90% of the blood flows in on its own at rest.",
+     "No other chamber squeezes blood into the ventricles.",
+     "The valve opens for the same reason and about the same time as before."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-15",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the right ventricle compared with the left are true? Select all that apply.",
+   "options": [
+    "It goes through the same phases",
+    "It ejects about a fifth of the volume",
+    "It ejects against a much lower pressure",
+    "Its valve to the artery closes before the aortic valve"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Same volumes and timing, lower pressures. The small lag at the end can split the second heart sound in two.",
+    "options": [
+     "Right: filling, isovolumetric contraction, ejection, isovolumetric relaxation.",
+     "Not right: the volumes match. The peak pressure is about a fifth.",
+     "Right: the pulmonary artery is near 10 mmHg when its valve opens, and the aorta near 80.",
+     "Not right: the pulmonary valve usually closes slightly later, most of all when you breathe in."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-16",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A leaking aortic valve lets blood fall back into the left ventricle. Which finding fits? Select all that apply.",
+   "options": [
+    "A murmur between the first and the second heart sound",
+    "A lower end-diastolic volume than usual",
+    "A longer isovolumetric relaxation with a constant volume",
+    "A low aortic pressure at the end of diastole"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A leaking valve lets blood through when it should be shut. For the aortic valve, that is diastole.",
+    "options": [
+     "Not right: that is systole, when blood leaves through this valve in the usual direction.",
+     "Not right: the ventricle fills from two sides, the atrium and the aorta, so it holds more.",
+     "Not right: the volume rises during this time, because blood leaks in.",
+     "Right: blood leaves the aorta backward as well as forward, so its pressure falls further."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-cycle-17",
+   "unit": "heart-physiology",
+   "topic": "cardiac-cycle",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentence about the heart sounds.",
+   "why": {
+    "correct": "Systole lies between the first and the second sound. Diastole lies between the second and the next first."
+   },
+   "specific": {
+    "frame": "The first sound comes from the ___ valves closing at the start of ___. The second comes from the ___ valves closing at the start of diastole.",
+    "slots": {
+     "a": {
+      "label": "First valves",
+      "options": [
+       "atrioventricular",
+       "semilunar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those close later, when ejection ends."
+      }
+     },
+     "b": {
+      "label": "Phase",
+      "options": [
+       "systole",
+       "diastole"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The AV valves open in diastole. They close as the ventricles start to contract."
+      }
+     },
+     "c": {
+      "label": "Second valves",
+      "options": [
+       "semilunar",
+       "atrioventricular"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those close first, when the ventricles start to contract."
+      }
+     }
+    },
+    "model": "The first sound comes from the atrioventricular valves closing at the start of systole. The second comes from the semilunar valves closing at the start of diastole."
+   }
+  }
+ ]
+}
