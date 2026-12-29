@@ -1,0 +1,925 @@
+{
+ "stimuli": {
+  "blood-flow-resistance-s1": {
+   "kind": "quantitative",
+   "title": "Plastic tubes in the lab",
+   "text": "Students push saline or a thicker test fluid through four straight tubes and collect what comes out. Viscosity is given relative to saline. The flow is smooth in every tube.",
+   "invented": true,
+   "table": {
+    "caption": "Four tubes, two flows still to be measured (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Radius (mm)",
+     "Length (cm)",
+     "Viscosity",
+     "Pressure difference (mmHg)",
+     "Flow (mL/min)"
+    ],
+    "rows": [
+     [
+      "K",
+      "1.0",
+      "10",
+      "1",
+      "20",
+      "48"
+     ],
+     [
+      "L",
+      "1.0",
+      "25",
+      "1",
+      "20",
+      "?"
+     ],
+     [
+      "M",
+      "2.0",
+      "10",
+      "3",
+      "20",
+      "?"
+     ],
+     [
+      "N",
+      "1.0",
+      "10",
+      "3",
+      "60",
+      "48"
+     ]
+    ]
+   }
+  },
+  "blood-flow-resistance-s2": {
+   "kind": "quantitative",
+   "title": "Where the pressure is lost",
+   "text": "Average pressures along the systemic circulation of an adult at rest. The cardiac output is 5.0 L/min.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure at the two ends of each segment (invented data for practice)",
+    "cols": [
+     "Segment",
+     "Pressure at its start (mmHg)",
+     "Pressure at its end (mmHg)"
+    ],
+    "rows": [
+     [
+      "Large arteries",
+      "94",
+      "90"
+     ],
+     [
+      "Small arteries",
+      "90",
+      "76"
+     ],
+     [
+      "Arterioles",
+      "76",
+      "34"
+     ],
+     [
+      "Capillaries",
+      "34",
+      "16"
+     ],
+     [
+      "Venules and veins",
+      "16",
+      "4"
+     ]
+    ]
+   }
+  },
+  "blood-flow-resistance-s3": {
+   "kind": "quantitative",
+   "title": "Thin blood and thick blood",
+   "text": "Three invented adults have the same vessel widths and the same perfusion pressure. Viscosity is relative to water. The hematocrit is the share of blood volume taken up by red cells, and the oxygen a liter of blood can carry goes with it.",
+   "invented": true,
+   "table": {
+    "caption": "Red cells and viscosity (invented data for practice)",
+    "cols": [
+     "Person",
+     "Hematocrit (%)",
+     "Viscosity"
+    ],
+    "rows": [
+     [
+      "Few red cells",
+      "25",
+      "2.6"
+     ],
+     [
+      "Usual",
+      "45",
+      "4.0"
+     ],
+     [
+      "Too many red cells",
+      "60",
+      "6.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-blood-flow-resistance-1",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A vessel can change in four ways. Which 10% change lowers its resistance the most?",
+   "options": [
+    "It becomes 10% shorter",
+    "It carries blood that is 10% thinner",
+    "It becomes 10% wider",
+    "It carries blood at a 10% lower pressure"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Length and viscosity count once. The radius counts four times over.",
+    "options": [
+     "That lowers the resistance by 10%, because length counts once.",
+     "That lowers the resistance by 10%, because viscosity counts once.",
+     "Right: 1/1.1 to the fourth power is 0.68, so the resistance drops by about a third.",
+     "Pressure is what drives the flow. It is not part of the resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-2",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What flow do you expect in tube L, in mL/min?",
+   "stimulus": "blood-flow-resistance-s1",
+   "why": {
+    "correct": "Tube L is 2.5 times as long as tube K, so it has 2.5 times the resistance: 48/2.5 = 19.2 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        2.5
+       ]
+      },
+      "why": "A longer tube resists more, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        {
+         "fn": "pow",
+         "args": [
+          2.5,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "The fourth power belongs to the radius. Length counts once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-3",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What flow do you expect in tube M, in mL/min?",
+   "stimulus": "blood-flow-resistance-s1",
+   "why": {
+    "correct": "Twice the radius gives 2⁴ = 16 times the flow, and three times the viscosity divides it by 3: 48 × 16/3 = 256 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "radiusFlow",
+         "args": [
+          2
+         ]
+        },
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "The radius counts to the fourth power, so doubling it gives 16 times and not 2 times."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        16
+       ]
+      },
+      "why": "The fluid in tube M is also three times as thick. Divide by 3."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That uses the square of the radius. Use the fourth power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-4",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tubes K and N carry the same flow. What does that show?",
+   "stimulus": "blood-flow-resistance-s1",
+   "options": [
+    "Viscosity has no effect on the flow in a smooth tube",
+    "Three times the resistance was met by three times the pressure",
+    "Pressure has no effect once the radius of a tube is fixed",
+    "The two tubes have the same resistance to the fluid inside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Flow is the pressure difference divided by the resistance. Here both went up three times.",
+    "options": [
+     "It has an effect. The higher pressure made up for it.",
+     "Right: 20/1 and 60/3 give the same quotient.",
+     "With the fluid of tube K, 60 mmHg would give 144 mL/min.",
+     "20/48 and 60/48 differ by a factor of 3."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-5",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fifth tube is like tube K but lets through three times the flow, 144 mL/min, at the same pressure difference. Write the setup for its radius in mm. Then give the number.",
+   "stimulus": "blood-flow-resistance-s1",
+   "why": {
+    "correct": "Flow goes with the fourth power of the radius, so the radius goes with the fourth root of the flow: 3 to the power 1/4 is 1.32 mm. A tube one third wider carries three times as much."
+   },
+   "setup": {
+    "answer": "1.0 * (144/48)^(1/4)",
+    "mistakes": [
+     {
+      "expr": "1.0 * (144/48)",
+      "why": "That makes the tube three times as wide, which would give 81 times the flow."
+     },
+     {
+      "expr": "1.0 * (144/48)^4",
+      "why": "Go backward from flow to radius: take the fourth root, not the fourth power."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       3,
+       0.25
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "tol": 0.02
+    },
+    "units": [
+     "mm"
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-6",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total peripheral resistance, in mmHg per L/min?",
+   "stimulus": "blood-flow-resistance-s2",
+   "why": {
+    "correct": "(94 − 4)/5.0 = 90/5.0 = 18 mmHg per L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "tpr",
+     "args": [
+      94,
+      4,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        94,
+        5
+       ]
+      },
+      "why": "Subtract the pressure at the end of the veins first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        90
+       ]
+      },
+      "why": "That is upside down. Resistance is pressure difference over flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-7",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the total peripheral resistance lies in the arterioles?",
+   "stimulus": "blood-flow-resistance-s2",
+   "why": {
+    "correct": "The flow is the same through each segment, so the share of the pressure drop is the share of the resistance: 42/90 = 47%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        76,
+        34
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        94,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        42,
+        94
+       ]
+      },
+      "why": "The whole drop is 94 − 4 = 90 mmHg."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        76,
+        94
+       ]
+      },
+      "why": "That compares two pressures. Use the drop across the segment, 76 − 34."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-8",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The arterioles narrow until their resistance has doubled. The heart keeps pumping 5.0 L/min, and the pressure at the end of the veins stays at 4 mmHg. What is the new pressure at the start of the large arteries?",
+   "stimulus": "blood-flow-resistance-s2",
+   "why": {
+    "correct": "The same flow through twice the resistance needs twice the drop: 84 mmHg across the arterioles in place of 42. So the pressure at the start rises by 42, to 136 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      94,
+      42
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 188,
+      "why": "Only the arterioles changed. The other segments keep their drops."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        94,
+        42
+       ]
+      },
+      "why": "More resistance at the same flow needs more pressure, not less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-9",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One capillary is far narrower than one arteriole. Why do all the capillaries together resist less than all the arterioles?",
+   "stimulus": "blood-flow-resistance-s2",
+   "options": [
+    "There are so many more of them side by side",
+    "They have thinner walls that let the blood pass",
+    "They carry blood that has lost its oxygen",
+    "They are fed at a lower pressure than arterioles are"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parallel paths add up as 1/R. A few million arterioles feed billions of capillaries.",
+    "options": [
+     "Right: billions of parallel paths bring the total far down.",
+     "The wall affects exchange. Resistance to flow depends on the inside of the tube.",
+     "Oxygen has no real effect on viscosity.",
+     "Pressure is not part of the resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-10",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times the usual blood flow does the person with few red cells have?",
+   "stimulus": "blood-flow-resistance-s3",
+   "why": {
+    "correct": "At the same pressure and the same widths, flow goes as 1/viscosity: 4.0/2.6 = 1.54 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      2.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.6,
+        4
+       ]
+      },
+      "why": "Thinner blood flows more easily, so the answer has to be above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-11",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Oxygen delivery is blood flow times the oxygen in each liter. What percent of the usual delivery does the person with few red cells get?",
+   "stimulus": "blood-flow-resistance-s3",
+   "why": {
+    "correct": "The flow is 1.54 times the usual one, and each liter carries 25/45 = 0.56 of the usual oxygen: 1.54 × 0.56 = 0.85, or 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4,
+          2.6
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          25,
+          45
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        45
+       ]
+      },
+      "why": "The faster flow makes up for part of the loss. Multiply by the flow as well."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        2.6
+       ]
+      },
+      "why": "That is the flow alone. Each liter also carries less oxygen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-12",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what factor would the vessels of the person with too many red cells have to widen to bring the flow back to the usual value?",
+   "stimulus": "blood-flow-resistance-s3",
+   "why": {
+    "correct": "The resistance is 6.4/4.0 = 1.6 times too high. The radius has to rise by the fourth root of 1.6, which is 1.12. Vessels 12% wider are enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6.4,
+        4
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "Take the fourth root: the radius works with the fourth power."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        1.6
+       ]
+      },
+      "why": "That is the square root. The law uses the fourth power of the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-13",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor hears a soft whoosh over the heart of the person with few red cells. The valves are healthy. What best explains it?",
+   "stimulus": "blood-flow-resistance-s3",
+   "options": [
+    "Thin blood leaks back through valves that are closed",
+    "Thin blood moves in smoother layers, which make more noise",
+    "Fewer red cells hit the walls, so the walls shake more",
+    "Thin blood flowing fast breaks up into swirls more easily"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Swirls make the wall vibrate, and you can hear it. Fast flow and thin blood both make swirls more likely.",
+    "options": [
+     "The valves are healthy, and they seal just as well against thin blood.",
+     "Smooth layers are silent.",
+     "Fewer cells do not make a wall shake.",
+     "Right: high speed and low viscosity both favor turbulent flow."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-14",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fatty plaque cuts the inner radius of a short stretch of artery by 30%. By what percent does the flow through that stretch fall if the pressure difference across it stays the same?",
+   "why": {
+    "correct": "0.70⁴ = 0.24, so 24% of the flow is left and 76% is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "radiusFlow",
+         "args": [
+          0.7
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "The radius counts to the fourth power, so a 30% loss of radius costs far more than 30% of the flow."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "radiusFlow",
+         "args": [
+          0.7
+         ]
+        }
+       ]
+      },
+      "why": "That is what is left. The question asks how much is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-15",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three vascular beds lie side by side. Their resistances are 40, 60 and 120 mmHg per L/min. What is the resistance of the three together?",
+   "why": {
+    "correct": "1/R = 1/40 + 1/60 + 1/120 = 3/120 + 2/120 + 1/120 = 6/120. So R = 20 mmHg per L/min, less than the smallest of the three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "parallel",
+     "args": [
+      40,
+      60,
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 220,
+      "why": "That is the rule for a row. Side by side, add 1/R."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        120
+       ]
+      },
+      "why": "That is 1/R. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-16",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make turbulent flow more likely? Select all that apply.",
+   "options": [
+    "Blood speeds up in a narrowed stretch",
+    "The viscosity of the blood rises",
+    "The blood enters a wide vessel at the same high speed",
+    "The heart pumps less, and the blood slows down"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The tendency goes with speed × diameter × density / viscosity.",
+    "options": [
+     "Right: high speed is the main cause of swirls.",
+     "Not right: thick fluid damps swirls.",
+     "Right: a larger diameter at the same speed favors swirls.",
+     "Not right: slow flow stays smooth."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-17",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the resistance of the body is right? Select all that apply.",
+   "options": [
+    "Losing a leg lowers the total peripheral resistance",
+    "Opening the vessels of one organ lowers the total",
+    "The capillaries hold most of it, being the narrowest",
+    "It is found by adding up the resistances of the organs"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Organs are parallel paths. Open one and the total falls. Close or remove one and the total rises.",
+    "options": [
+     "Not right: one of the parallel paths is gone, so the total rises.",
+     "Right: any parallel path that opens up lets more blood through at the same pressure.",
+     "Not right: the arterioles hold the most. The capillaries are too numerous.",
+     "Not right: organs lie side by side, so you add 1/R."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-flow-resistance-18",
+   "unit": "blood-vessels",
+   "topic": "blood-flow-resistance",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for a cold hand.",
+   "why": {
+    "correct": "Muscle shorter, vessel narrower, resistance higher, flow lower."
+   },
+   "specific": {
+    "frame": "In the cold the smooth muscle of the skin arterioles ___. Their radius falls, so their resistance ___. At the same perfusion pressure, blood flow to the skin ___.",
+    "slots": {
+     "a": {
+      "label": "Muscle",
+      "options": [
+       "contracts",
+       "relaxes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Relaxed muscle lets the vessel widen, which happens in the heat."
+      }
+     },
+     "b": {
+      "label": "Resistance",
+      "options": [
+       "rises steeply",
+       "falls steeply",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A narrower tube resists more.",
+       "2": "Resistance depends on the fourth power of the radius."
+      }
+     },
+     "c": {
+      "label": "Flow",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Flow is pressure over resistance, and the resistance went up."
+      }
+     }
+    },
+    "model": "In the cold the smooth muscle of the skin arterioles contracts. Their radius falls, so their resistance rises steeply. At the same perfusion pressure, blood flow to the skin falls."
+   }
+  }
+ ]
+}

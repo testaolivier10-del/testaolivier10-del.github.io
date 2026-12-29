@@ -1,0 +1,72 @@
+{
+ "topic": "blood-flow-resistance",
+ "hook": "A vessel that opens from a radius of 1 to a radius of 2 does not carry twice the blood. It carries sixteen times as much. This one fact lets tiny muscles steer five liters a minute.",
+ "prereq": [
+  {
+   "q": "What is the rule for flow down a gradient?",
+   "options": [
+    "Flow = pressure difference / resistance",
+    "Flow = pressure difference × resistance",
+    "Flow = resistance / pressure difference"
+   ],
+   "correct": 0,
+   "why": "More push means more flow. More resistance means less.",
+   "review": "gradients-flow-resistance"
+  },
+  {
+   "q": "How do the organs of the systemic circulation lie?",
+   "options": [
+    "Side by side, in parallel",
+    "One after the other, in series",
+    "Half before the lungs and half after"
+   ],
+   "correct": 0,
+   "why": "Each organ has its own branch from the arteries.",
+   "review": "circulation-design"
+  }
+ ],
+ "figure": {
+  "figure": "blood-flow-resistance-radius",
+  "caption": "The dots are the three tubes. A small change in radius moves the flow a lot."
+ },
+ "chain": [
+  {
+   "cause": "Smooth muscle in an arteriole shortens",
+   "effect": "the radius falls"
+  },
+  {
+   "cause": "The radius counts to the fourth power",
+   "effect": "the resistance rises steeply"
+  },
+  {
+   "cause": "The perfusion pressure is the same",
+   "effect": "less blood flows through that organ"
+  },
+  {
+   "cause": "Many arterioles narrow at once",
+   "effect": "total peripheral resistance and arterial pressure rise"
+  }
+ ],
+ "ideas": [
+  "<b>Poiseuille's law:</b> resistance goes with length × viscosity / radius⁴.",
+  "<b>Perfusion pressure</b> is the artery minus the vein, not the artery alone.",
+  "<b>Total peripheral resistance</b> = (aortic pressure − right atrial pressure) / cardiac output.",
+  "Arterioles hold the largest share of the resistance, so the largest pressure drop is there.",
+  "Fast flow, wide vessels and thin blood favor turbulence, which you can hear."
+ ],
+ "misconception": {
+  "wrong": "The capillaries are the narrowest vessels, so they hold most of the resistance.",
+  "right": "One capillary does have a high resistance. Billions of them side by side do not. The arterioles hold the largest share."
+ },
+ "check": [
+  "hph-blood-flow-resistance-1",
+  "hph-blood-flow-resistance-2",
+  "hph-blood-flow-resistance-3",
+  "hph-blood-flow-resistance-6",
+  "hph-blood-flow-resistance-7",
+  "hph-blood-flow-resistance-9",
+  "hph-blood-flow-resistance-10",
+  "hph-blood-flow-resistance-14"
+ ],
+ "summary": "Blood flow is perfusion pressure divided by resistance. Resistance rises with length and viscosity and falls with the fourth power of the radius, so small changes in width have large effects. The arterioles hold the most resistance and take the largest pressure drop. Flow is smooth and silent in most vessels and turbulent where blood moves fast."
+}
