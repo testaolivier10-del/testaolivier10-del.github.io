@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "immune-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Skin tests",
+   "text": "A volunteer is tested on the arm. Pollen, histamine and salt water are pricked into the skin and read after 15 minutes. A patch with nickel stays on the skin and is read after 48 hours. The tests are repeated on a day when the volunteer has taken an antihistamine.",
+   "invented": true,
+   "table": {
+    "caption": "Size of the skin reaction (invented data for practice)",
+    "cols": [
+     "Test",
+     "Read after",
+     "Swelling (mm)",
+     "Swelling with antihistamine (mm)"
+    ],
+    "rows": [
+     [
+      "Salt water",
+      "15 min",
+      "0",
+      "0"
+     ],
+     [
+      "Histamine",
+      "15 min",
+      "6",
+      "1"
+     ],
+     [
+      "Pollen",
+      "15 min",
+      "9",
+      "2"
+     ],
+     [
+      "Nickel patch",
+      "48 h",
+      "14",
+      "14"
+     ]
+    ]
+   }
+  },
+  "immune-disorders-s2": {
+   "kind": "quantitative",
+   "title": "A muscle that tires",
+   "text": "A nerve to a hand muscle is stimulated five times at a steady rate. The size of the muscle response is recorded. Mara has antibodies against the acetylcholine receptors of her muscles. The third row is Mara again, after a drug that slows the breakdown of acetylcholine.",
+   "invented": true,
+   "table": {
+    "caption": "Muscle responses (invented data for practice)",
+    "cols": [
+     "Person",
+     "Response 1 (mV)",
+     "Response 5 (mV)"
+    ],
+    "rows": [
+     [
+      "Without the disease",
+      "10.0",
+      "9.9"
+     ],
+     [
+      "Mara",
+      "8.0",
+      "5.2"
+     ],
+     [
+      "Mara, with the drug",
+      "9.4",
+      "8.9"
+     ]
+    ]
+   }
+  },
+  "immune-disorders-s3": {
+   "kind": "quantitative",
+   "title": "An infection with HIV",
+   "text": "A person is infected with HIV at time 0 and starts treatment at year 8. The usual CD4 count is about 500 to 1,500 cells per µL.",
+   "invented": true,
+   "table": {
+    "caption": "CD4 cells and virus (invented data for practice)",
+    "cols": [
+     "Time",
+     "CD4 cells per µL",
+     "Virus copies per mL of plasma"
+    ],
+    "rows": [
+     [
+      "Before",
+      "950",
+      "0"
+     ],
+     [
+      "4 weeks",
+      "480",
+      "2,500,000"
+     ],
+     [
+      "1 year",
+      "680",
+      "15,000"
+     ],
+     [
+      "5 years",
+      "390",
+      "40,000"
+     ],
+     [
+      "8 years",
+      "180",
+      "260,000"
+     ],
+     [
+      "9 years, treated",
+      "310",
+      "below 50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-immune-disorders-1",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which antibody class sits on mast cells and starts most allergies?",
+   "options": [
+    "IgG",
+    "IgA",
+    "IgE",
+    "IgM"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "IgE is rare in serum, because most of it is bound to mast cells and basophils.",
+    "options": [
+     "IgG protects blood and tissue. It is not the usual trigger of hay fever.",
+     "IgA guards mucus and milk.",
+     "Right: mast cells hold IgE by its stem and release histamine when an allergen links two of them.",
+     "IgM is the first class in a response and works with complement."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-2",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cells cause the reaction to the nickel patch?",
+   "stimulus": "immune-disorders-s1",
+   "options": [
+    "Mast cells that carry IgE",
+    "T cells that call in macrophages",
+    "Plasma cells that release IgM",
+    "Platelets that stick to collagen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Memory T cells have to arrive, recognize the antigen and release cytokines. That takes one to three days.",
+    "options": [
+     "That reaction shows within minutes and is weakened by an antihistamine.",
+     "Right: the two day delay and the failure of the antihistamine both point to T cells.",
+     "Antibodies play no large part in a nickel rash.",
+     "A patch causes no injury to a vessel."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-3",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is pure histamine part of the test?",
+   "stimulus": "immune-disorders-s1",
+   "options": [
+    "It makes the skin more sensitive to pollen",
+    "It stops a reaction that gets too strong",
+    "It shows how a person without allergy reacts to pollen",
+    "It shows that the skin can react at all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Salt water is the opposite control. It shows that the prick alone gives no bump.",
+    "options": [
+     "Each prick is on its own spot of skin.",
+     "Histamine causes a reaction. It does not stop one.",
+     "It does not contain pollen.",
+     "Right: if it gives no bump, a flat pollen test proves nothing."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-4",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the antihistamine lower the pollen reaction?",
+   "stimulus": "immune-disorders-s1",
+   "why": {
+    "correct": "(9 − 2)/9 = 78%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        2
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        9
+       ]
+      },
+      "why": "That is what is left. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-5",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Even with an antihistamine the pollen still gave 2 mm. What is a good explanation?",
+   "stimulus": "immune-disorders-s1",
+   "options": [
+    "Mast cells release other signals besides histamine",
+    "The drug removed the IgE from half of the mast cells",
+    "The pollen turned into histamine when it reached the skin",
+    "T cells had already moved into the skin after 15 minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One mast cell, many messages. Blocking one of them helps but does not stop the rest.",
+    "options": [
+     "Right: leukotrienes and prostaglandins also open vessels, and the drug does not block their receptors.",
+     "The drug blocks a histamine receptor. It leaves IgE in place.",
+     "Pollen is an antigen. The histamine comes from the mast cells.",
+     "They need a day or more."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-6",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the response of Mara fall from the first to the fifth stimulus?",
+   "stimulus": "immune-disorders-s2",
+   "why": {
+    "correct": "(8.0 − 5.2)/8.0 = 2.8/8.0 = 35%. In a healthy muscle it falls by about 1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        5.2
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is what remains. The question asks for the fall."
+     },
+     {
+      "value": 48,
+      "why": "That compares the fifth response with a healthy first one. Use her own first response."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-7",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nerve releases a little less transmitter with each quick stimulus, in healthy people too. Why does it matter for Mara and not for others?",
+   "stimulus": "immune-disorders-s2",
+   "options": [
+    "Her nerve holds far fewer vesicles than a healthy one",
+    "Her muscle fibers have lost the protein that contracts",
+    "With few receptors, more and more fibers miss threshold",
+    "Her acetylcholine is broken down faster than usual"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The disease is called myasthenia gravis. Weakness that grows with use is its mark.",
+    "options": [
+     "The antibodies are against receptors on the muscle, not against the nerve.",
+     "Her first response is nearly normal in size.",
+     "Right: healthy fibers get far more transmitter effect than they need. She has no such reserve.",
+     "The enzyme works as usual. That is why slowing it helps."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-8",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mara has a baby. The baby is weak for some weeks and then gets well without treatment. Why?",
+   "stimulus": "immune-disorders-s2",
+   "options": [
+    "Her IgG crossed the placenta and was then broken down",
+    "Her T cells crossed the placenta and then died off",
+    "The baby inherited the disease and then outgrew it",
+    "The baby was infected and built up its own defense"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same thing shows that the antibody alone is enough to cause the weakness. It is passive immunity with a wrong target.",
+    "options": [
+     "Right: with a half-life of about three weeks, it fades, and the baby makes none of its own.",
+     "T cells do not cross in numbers that matter. Antibodies do.",
+     "A lasting disease would need B cells of the baby that make the antibody.",
+     "Nothing points to an infection."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-9",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A machine takes out her plasma and returns the cells with fresh fluid. Each session removes 60% of the harmful antibody that is there. What percent is left after 3 sessions? Ignore new production.",
+   "stimulus": "immune-disorders-s2",
+   "why": {
+    "correct": "Each session leaves 40%: 0.40<sup>3</sup> = 0.064, or 6.4%. The effect is short, because her plasma cells keep working."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.4,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.6,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "0.60 is the share removed. Use the share that stays, 0.40."
+     },
+     {
+      "value": 40,
+      "why": "That is after a single session."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-10",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the mean loss of CD4 cells per µL in each year, from year 1 to year 8?",
+   "stimulus": "immune-disorders-s3",
+   "why": {
+    "correct": "(680 − 180)/7 years = 500/7 = 71 cells per µL each year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        680,
+        180
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500,
+        8
+       ]
+      },
+      "why": "From year 1 to year 8 is 7 years."
+     },
+     {
+      "value": 500,
+      "why": "That is the loss over all 7 years. Divide by 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-11",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the amount of virus fall between week 4 and year 1, although there is no treatment?",
+   "stimulus": "immune-disorders-s3",
+   "options": [
+    "The virus has used up the cells that it can infect",
+    "Cytotoxic T cells and antibodies have developed",
+    "Interferon has removed the virus from the body",
+    "The virus has lost its genes through mutation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The virus also copies itself into the DNA of long-lived cells, where no immune cell can see it.",
+    "options": [
+     "There are still hundreds of CD4 cells per µL.",
+     "Right: adaptive immunity takes a few weeks and then holds the virus down, but does not remove it.",
+     "Then the count would not stay at 15,000 and rise again.",
+     "It mutates often, which helps it to escape."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-12",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At year 8 the person gets a lung infection from a fungus that rarely harms others. Why?",
+   "stimulus": "immune-disorders-s3",
+   "options": [
+    "HIV has destroyed the neutrophils and the skin",
+    "The fungus has become more dangerous over the years",
+    "HIV makes toxins that feed the fungus in the lung",
+    "Macrophages get too little help from CD4 T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An infection that needs a weak host is called opportunistic. Below 200 cells per µL, or with certain infections of this kind, the condition is called AIDS.",
+    "options": [
+     "HIV infects cells with CD4. Neutrophils are not its main target.",
+     "The fungus is the same one that most people breathe in without harm.",
+     "The virus makes no such toxin.",
+     "Right: with fewer than 200 CD4 cells per µL, defense against such microbes fails."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-13",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "In anaphylaxis blood pressure can collapse within minutes, with no bleeding. What is the chain?",
+   "options": [
+    "Histamine widens vessels and opens gaps, so resistance and plasma volume fall",
+    "IgE blocks the heart muscle, so that less blood is pumped with each beat",
+    "Airways narrow, so blood is stopped in the lungs on its way to the left heart",
+    "Antibodies use up the plasma proteins, so that water leaves the vessels and does not return"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Epinephrine works against each step: it narrows vessels, opens airways and quiets mast cells. Anaphylaxis is an emergency.",
+    "options": [
+     "Right: both changes lower the pressure, and both come from the same signals all over the body.",
+     "IgE sits on mast cells. The heart gets less blood back, but not through a block by IgE.",
+     "Airways do narrow, and this is dangerous for breathing. Blood still flows.",
+     "Protein leaks out with plasma through the gaps. It is not used up."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-14",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among 240 people with an autoimmune disease who have an identical twin, the twin is also ill in 84 pairs. In what percent of pairs does the twin share the disease?",
+   "why": {
+    "correct": "84/240 = 35%. Identical twins have the same genes. If genes alone decided, the number would be near 100%. If genes did not matter, it would be as low as in everyone else."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      84,
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the share of pairs with one ill twin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-15",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are autoimmune diseases? Select all that apply.",
+   "options": [
+    "Hay fever from birch pollen",
+    "Type 1 diabetes",
+    "Multiple sclerosis",
+    "AIDS after an infection with HIV"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask what is attacked. Own tissue: autoimmune. Harmless outside antigen: allergy. Too little attack: deficiency.",
+    "options": [
+     "Not right: the target is pollen, not the own body.",
+     "Right: T cells destroy the cells that make insulin.",
+     "Right: the target is myelin in the central nervous system.",
+     "Not right: this is an acquired immunodeficiency."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-16",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A boy cannot make mature B cells. He was well for the first half year of life. What fits? Select all that apply.",
+   "options": [
+    "He was protected at first by IgG from his mother",
+    "He has no cytotoxic T cells against viruses",
+    "A vaccine will give him a normal level of antibodies",
+    "His neutrophils are stuck in the blood"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Regular infusions of IgG from donors replace what is missing. That is passive immunity as a treatment.",
+    "options": [
+     "Right: it lasts for some months, and then infections with bacteria begin.",
+     "Not right: T cells mature in the thymus and are not affected.",
+     "Not right: he has no B cells to respond.",
+     "Not right: they can. They lack the help of antibodies that mark bacteria."
+    ]
+   }
+  },
+  {
+   "id": "hph-immune-disorders-17",
+   "unit": "blood-immunity",
+   "topic": "immune-disorders",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Type III is the one left: immune complexes that settle in small vessels, for example in the kidneys."
+   },
+   "specific": {
+    "frame": "A reaction to peanut within minutes is type ___. Antibodies that destroy own platelets are type ___. A rash two days after touching poison ivy is type ___.",
+    "slots": {
+     "a": {
+      "label": "Minutes, IgE",
+      "options": [
+       "I",
+       "III",
+       "IV"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type III needs clumps of antigen and antibody in vessels.",
+       "2": "Type IV takes one to three days."
+      }
+     },
+     "b": {
+      "label": "Antibody on a cell",
+      "options": [
+       "II",
+       "I",
+       "IV"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type I uses IgE on mast cells.",
+       "2": "Type IV is the work of T cells, without antibodies."
+      }
+     },
+     "c": {
+      "label": "Two days, T cells",
+      "options": [
+       "IV",
+       "I",
+       "II"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type I starts within minutes.",
+       "2": "Type II needs antibodies bound to cells."
+      }
+     }
+    },
+    "model": "A reaction to peanut within minutes is type I. Antibodies that destroy own platelets are type II. A rash two days after touching poison ivy is type IV."
+   }
+  }
+ ]
+}
