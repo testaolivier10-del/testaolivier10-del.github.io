@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "hygiene-hypothesis-s1": {
+   "kind": "quantitative",
+   "title": "Two farming communities",
+   "text": "Two communities in the United States farm in different ways. The Amish in one study worked single-family farms with horses, and children were in the barns from an early age. The Hutterites farmed communally with large machines, and children were rarely in the barns. Both have large families, drink unprocessed milk, vaccinate at similar rates, and share much of their ancestry.",
+   "source": "Stein et al., New England Journal of Medicine, 2016 (percentages rounded here)",
+   "table": {
+    "caption": "Asthma, sensitization and house dust in two communities",
+    "cols": [
+     "Measure",
+     "Amish children (n = 30)",
+     "Hutterite children (n = 30)"
+    ],
+    "rows": [
+     [
+      "Asthma",
+      "5%",
+      "21%"
+     ],
+     [
+      "Allergic sensitization",
+      "7%",
+      "33%"
+     ],
+     [
+      "Endotoxin in house dust (median, relative)",
+      "6.8",
+      "1.0"
+     ],
+     [
+      "Neutrophils in blood (relative)",
+      "higher",
+      "lower"
+     ],
+     [
+      "Eosinophils in blood (relative)",
+      "lower",
+      "higher"
+     ]
+    ]
+   }
+  },
+  "hygiene-hypothesis-s2": {
+   "kind": "quantitative",
+   "title": "A city birth cohort",
+   "text": "A made-up study follows 3,200 children in one city from birth. At age 7 the parents report doctor-diagnosed hay fever. The children are grouped by when they first attended day care with other infants.",
+   "invented": true,
+   "table": {
+    "caption": "Hay fever by age at first day care (invented data for practice)",
+    "cols": [
+     "First day care",
+     "Children",
+     "Hay fever at 7"
+    ],
+    "rows": [
+     [
+      "before 6 months",
+      "640",
+      "9%"
+     ],
+     [
+      "6 to 12 months",
+      "900",
+      "12%"
+     ],
+     [
+      "1 to 2 years",
+      "1,010",
+      "17%"
+     ],
+     [
+      "after 2 years or never",
+      "650",
+      "22%"
+     ]
+    ]
+   }
+  },
+  "hygiene-hypothesis-s3": {
+   "kind": "quantitative",
+   "title": "Three places, one question",
+   "text": "Three studies ask whether early contact with farm animals or with worms goes with less allergy. All numbers here are invented for practice.",
+   "invented": true,
+   "table": {
+    "caption": "Three comparisons (invented data for practice)",
+    "cols": [
+     "Study",
+     "Group",
+     "Allergic sensitization"
+    ],
+    "rows": [
+     [
+      "A: farm children",
+      "in the barn before age 1",
+      "11%"
+     ],
+     [
+      "A: farm children",
+      "village, no barn",
+      "26%"
+     ],
+     [
+      "B: school children",
+      "infected with gut worms",
+      "9%"
+     ],
+     [
+      "B: school children",
+      "treated and worm-free for 2 years",
+      "19%"
+     ],
+     [
+      "C: infants",
+      "antibiotics in the first year",
+      "24%"
+     ],
+     [
+      "C: infants",
+      "no antibiotics in the first year",
+      "16%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-hygiene-hypothesis-1",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this pair of communities more useful than comparing a city with a farming village?",
+   "stimulus": "hygiene-hypothesis-s1",
+   "options": [
+    "Both groups were assigned their farming method by the researchers",
+    "The two groups live in the same houses",
+    "The children were the same age on the day of testing",
+    "They share ancestry and many habits, so fewer things differ"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fewer the differences between the groups, the stronger the one that is left.",
+    "options": [
+     "Neither group was assigned anything. This is an observational comparison.",
+     "They live in separate communities, which is why the dust could be compared at all.",
+     "Matching ages alone would leave diet, housing and ancestry free to differ.",
+     "Right: diet, family size, milk, vaccination and much of the genetic background are similar."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-2",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is sensitization more common in the Hutterite children than in the Amish children?",
+   "stimulus": "hygiene-hypothesis-s1",
+   "why": {
+    "correct": "$\\frac{33}{7} = 4.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      7,
+      33
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the difference in percentage points. A factor is one value divided by the other."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        33,
+        7
+       ]
+      },
+      "why": "You divided the other way round, which gives the Amish share of the Hutterite rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-3",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "House dust from each community was blown into the airways of mice that were then exposed to an allergen. Amish dust reduced the allergic airway response; Hutterite dust did not. Mice lacking MyD88 and TRIF were not protected by Amish dust. What does this add?",
+   "stimulus": "hygiene-hypothesis-s1",
+   "options": [
+    "It proves that endotoxin alone causes the difference in the children",
+    "It shows that the Amish children have a different set of Toll-like receptors",
+    "It shows that mice and children have the same asthma",
+    "It points to innate sensing of microbial molecules as the protective route"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An observation in people plus a mechanism in animals is far stronger than either alone.",
+    "options": [
+     "Dust holds many microbial molecules, and the mouse work does not single one out.",
+     "The experiment changed the mice, not the receptors of the children.",
+     "Mouse airway models resemble parts of human asthma and are not the same disease.",
+     "Right: those two adaptors carry signals from Toll-like receptors, so the protection runs through them."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-4",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would most weaken the claim that barn exposure protects these children?",
+   "stimulus": "hygiene-hypothesis-s1",
+   "options": [
+    "Finding the same pattern in farming communities in Europe",
+    "Finding that Hutterite children spend more time outdoors in summer",
+    "Finding that the two communities differ in a known asthma gene",
+    "Finding that Amish homes also have more dust mites"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The question to ask of any such comparison is what else might differ.",
+    "options": [
+     "Repeating the finding elsewhere strengthens it.",
+     "Outdoor time in summer is not the barn exposure being tested.",
+     "Right: then the groups differ in something else that could explain the result on its own.",
+     "More allergen with less allergy would fit the claim rather than weaken it."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-5",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many children in the group that started before 6 months had hay fever at 7?",
+   "stimulus": "hygiene-hypothesis-s2",
+   "why": {
+    "correct": "$0.09 \\times 640 = 58$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      640,
+      0.09
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 640,
+      "why": "That is the size of the group, not the number affected."
+     },
+     {
+      "value": 9,
+      "why": "That is the percentage. The question asks for a count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-6",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the pattern across the four rows show?",
+   "stimulus": "hygiene-hypothesis-s2",
+   "options": [
+    "A steady association between later day care and more hay fever",
+    "That day care before 6 months prevents hay fever outright",
+    "That hay fever is caused by staying at home with a parent",
+    "That the four groups differ in their genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A dose-like trend across groups is one of the things that makes an association interesting.",
+    "options": [
+     "Right: the share rises from 9% to 22% as the starting age rises.",
+     "9% of that group still had hay fever, so prevention is partial at best.",
+     "An association in a study like this cannot pick out the cause.",
+     "Nothing here was measured about genes."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-7",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Families who send infants to day care early differ from other families in many ways. Which finding would best support exposure rather than family background?",
+   "stimulus": "hygiene-hypothesis-s2",
+   "options": [
+    "A survey showing parents believe day care is healthy",
+    "A larger study of the same kind with the same trend",
+    "A finding that hay fever is more common in this city than elsewhere",
+    "The same trend within families of one income and education level"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The weakness of this design is a confounded comparison, and the answer is to hold the suspected confounders steady.",
+    "options": [
+     "What parents believe does not bear on the biology.",
+     "More of the same design brings the same weakness with it.",
+     "That says nothing about which children inside the city are affected.",
+     "Right: holding background steady and still seeing the trend makes exposure the better explanation."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-8",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newspaper headline reads: keeping a child clean causes hay fever. What is wrong with it?",
+   "stimulus": "hygiene-hypothesis-s2",
+   "options": [
+    "Nothing: the hypothesis is named for hygiene, so the headline fits",
+    "Hay fever has no link to anything in early life",
+    "Washing and tidiness are not the exposures these studies measure",
+    "The headline should say that hay fever causes poor hygiene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The name has done real harm. Handwashing and food hygiene prevent infections and have no part in this.",
+    "options": [
+     "The name is a historical accident, and the researchers who coined it have said so.",
+     "Several exposures in early life are linked to it.",
+     "Right: the measurements are barns, siblings, day care, pets, farm milk and gut microbes.",
+     "Reversing the arrow makes no sense for a condition that starts in childhood."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-9",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do all three studies have in common in what they suggest?",
+   "stimulus": "hygiene-hypothesis-s3",
+   "options": [
+    "Allergy is caused by antibiotics in infancy",
+    "Worms protect against allergy by eating allergens",
+    "Sensitization is decided by the dose of allergen met",
+    "Less early microbial exposure goes with more sensitization"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Different exposures, one direction. That is part of why the idea is taken seriously.",
+    "options": [
+     "That is one row of one study, and it is an association.",
+     "Gut worms do not meet pollen, and the suggested route is through the response.",
+     "None of the three studies measured allergen dose.",
+     "Right: barn, worms and an intact gut flora line up on the same side."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-10",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In study C, by what percentage is sensitization higher in the children who had antibiotics?",
+   "stimulus": "hygiene-hypothesis-s3",
+   "why": {
+    "correct": "$24\\% - 16\\% = 8$ percentage points, and $\\frac{8}{16} = 50\\%$ higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the difference in percentage points. The question asks by what percentage."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        24
+       ]
+      },
+      "why": "Compare the difference with the group without antibiotics, the 16%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-11",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Study C is criticized because children who get antibiotics in the first year have often had more infections. Why does that matter here?",
+   "stimulus": "hygiene-hypothesis-s3",
+   "options": [
+    "It means the antibiotic dose was probably too low",
+    "It means sensitization was measured at the wrong age",
+    "The infections, or their cause, may explain the figure",
+    "It means worms were probably present as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A randomized trial would settle it, and nobody can assign antibiotics for a question like this.",
+    "options": [
+     "Nothing in the criticism concerns the dose given.",
+     "The criticism is about which children got the drug, not about the measurement.",
+     "Right: the drug and the illness travel together, so the comparison is confounded.",
+     "Worms are not part of this study at all."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-12",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial gives people with hay fever a controlled dose of a gut worm and measures symptoms. What makes such a trial worth doing?",
+   "stimulus": "hygiene-hypothesis-s3",
+   "options": [
+    "It removes the need to measure symptoms",
+    "It proves the hypothesis whatever the result turns out to be",
+    "It assigns the exposure, so background differences even out",
+    "Worms are a practical treatment for a common condition"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several such trials have been run. Results have been mixed, which is itself informative.",
+    "options": [
+     "Symptoms are the outcome being measured.",
+     "A result against the hypothesis would count against it.",
+     "Right: that is what the observational studies cannot do.",
+     "That is the question being tested, and the trials so far have been mixed."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-13",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the old friends version add to the original hygiene hypothesis?",
+   "options": [
+    "The missing exposures are long-standing companions",
+    "The missing exposure is contact with other children in the first year",
+    "Childhood infections are the exposures it points to",
+    "Allergy is caused by cleaning products rather than by microbes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Measles and mumps came late in human history. Gut bacteria and worms did not.",
+    "options": [
+     "Right: gut and skin microbes, environmental bacteria and worms, met from birth, not childhood infections.",
+     "Early contact with other children is part of the older version.",
+     "This version moves attention away from infections, not toward them.",
+     "Chemical irritants are a separate question from this hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-14",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An early explanation said that without infections, Th1 responses are too few and Th2 responses take over. Which observation does this explanation handle badly?",
+   "options": [
+    "Infections became less common in the same period",
+    "Diseases driven by Th1 and Th17 cells rose as well",
+    "Farm children have less hay fever than village children",
+    "Allergy became more common during the twentieth century"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why attention moved to the cells and signals that hold responses back.",
+    "options": [
+     "This is the other half of the trend it was built on.",
+     "Right: a simple seesaw predicts that these would fall as allergy rose, and they did the opposite.",
+     "A seesaw can be stretched to fit this observation.",
+     "The explanation was built to fit this trend."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-15",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which exposures in early life have been linked in several studies to less allergic disease? Select all that apply.",
+   "options": [
+    "Being born by cesarean section",
+    "Drinking unprocessed farm milk in the first year",
+    "Growing up in an animal barn",
+    "Taking repeated courses of antibiotics as an infant",
+    "Having older siblings"
+   ],
+   "correct": [
+    1,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Note that these are associations in observational studies, with the usual limits.",
+    "options": [
+     "This has been linked to more allergy, not less.",
+     "Reported in several European farm studies.",
+     "This is the strongest and most repeated of the farm findings.",
+     "This too has been linked to more allergy.",
+     "One of the first observations behind the hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-16",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the evidence for this hypothesis is fair? Select all that apply.",
+   "options": [
+    "The findings have been repeated in many countries",
+    "Most of it is observational, so cause is hard to establish",
+    "It rests on a single study in one country",
+    "The hypothesis explains the whole rise in allergy",
+    "Mouse work supports a route through innate sensing"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "A strong idea with real support, and not the whole story.",
+    "options": [
+     "Farm and sibling findings are among the most reproducible in the field.",
+     "Assignment is not possible for most of these exposures.",
+     "Farm, sibling and day care findings come from many separate cohorts.",
+     "Diet, pollution, vitamin D, obesity and barrier genes are also under study.",
+     "Dust from protected communities acts through Toll-like receptor adaptors in mice."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-17",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion should a student avoid drawing from this topic? Select all that apply.",
+   "options": [
+    "That trials are needed to settle cause",
+    "That families should give up handwashing and food hygiene",
+    "That early-life exposures can shape later allergic disease",
+    "That the groups compared may differ in other ways"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The one dangerous reading of this topic is the one the name invites.",
+    "options": [
+     "This is the usual next step for an observational finding.",
+     "Food and hand hygiene prevent infections and are unrelated to these exposures.",
+     "This is the claim the evidence supports.",
+     "Keeping this in mind is part of reading the evidence."
+    ]
+   }
+  },
+  {
+   "id": "imm-hygiene-hypothesis-18",
+   "unit": "allergy-hypersensitivity",
+   "topic": "hygiene-hypothesis",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the Amish and Hutterite comparison in the words of study design.",
+   "why": {
+    "correct": "Name the exposure, the outcome and the design before arguing about the result."
+   },
+   "specific": {
+    "frame": "The exposure of interest is ___. The outcome is ___. Because families were not assigned to the two ways of farming, the comparison is ___.",
+    "slots": {
+     "a": {
+      "label": "Exposure",
+      "options": [
+       "early contact with barn animals",
+       "the number of siblings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both communities have large families, so that does not separate them."
+      }
+     },
+     "b": {
+      "label": "Outcome",
+      "options": [
+       "asthma and allergic sensitization",
+       "endotoxin in house dust"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a measure of the exposure, not of the children’s health."
+      }
+     },
+     "c": {
+      "label": "Design",
+      "options": [
+       "observational, and open to confounding",
+       "a randomized trial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody assigned a way of farming to a family."
+      }
+     }
+    },
+    "model": "The exposure is early barn contact, the outcome is asthma and sensitization, and the design is observational."
+   }
+  }
+ ]
+}

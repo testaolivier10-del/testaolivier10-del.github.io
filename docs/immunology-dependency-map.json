@@ -7961,6 +7961,94 @@
     "tumor-antigen",
     "cytotoxic-t-cell"
    ]
+  },
+  {
+   "id": "immunoediting",
+   "term": "immunoediting",
+   "aliases": [
+    "cancer immunoediting",
+    "immune editing"
+   ],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "immune-surveillance"
+   ]
+  },
+  {
+   "id": "elimination-phase",
+   "term": "elimination phase",
+   "aliases": [],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "immunoediting"
+   ]
+  },
+  {
+   "id": "equilibrium-phase",
+   "term": "equilibrium phase",
+   "aliases": [],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "immunoediting"
+   ]
+  },
+  {
+   "id": "escape-phase",
+   "term": "escape phase",
+   "aliases": [
+    "tumor escape"
+   ],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "immunoediting"
+   ]
+  },
+  {
+   "id": "tumor-microenvironment",
+   "term": "tumor microenvironment",
+   "aliases": [],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "tumor-antigen"
+   ]
+  },
+  {
+   "id": "myeloid-derived-suppressor-cell",
+   "term": "myeloid-derived suppressor cell",
+   "aliases": [
+    "myeloid-derived suppressor cells",
+    "MDSC",
+    "MDSCs"
+   ],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "tumor-microenvironment"
+   ]
+  },
+  {
+   "id": "tumor-associated-macrophage",
+   "term": "tumor-associated macrophage",
+   "aliases": [
+    "tumor-associated macrophages"
+   ],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "tumor-microenvironment"
+   ]
+  },
+  {
+   "id": "t-cell-inflamed-tumor",
+   "term": "T cell-inflamed tumor",
+   "aliases": [
+    "hot tumor",
+    "cold tumor",
+    "hot tumors",
+    "cold tumors"
+   ],
+   "taughtIn": "tumor-immune-evasion",
+   "dependsOn": [
+    "tumor-infiltrating-lymphocyte"
+   ]
   }
  ],
  "circularDependencies": []
