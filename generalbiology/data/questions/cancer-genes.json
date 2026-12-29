@@ -43,23 +43,36 @@
   },
   "cancer-genes-s2": {
    "kind": "quantitative",
-   "title": "One good copy or two?",
-   "text": "Tumor suppressor gene T has two copies in each cell. In a certain tissue the chance that a given copy is lost by mutation during a lifetime is 1 in 1,000,000 per cell. The tissue has 20 million cells. Person M was born with two good copies. Person N inherited one lost copy, so each cell has a single good one.",
+   "title": "Early and often, or late and seldom",
+   "text": "Some families pass on one lost copy of tumor suppressor gene T. Doctors compare the members who inherited it with people who were born with two good copies. They look for one kind of kidney tumor up to age 70.",
    "invented": true,
    "table": {
-    "caption": "Two people (invented data for practice)",
+    "caption": "Kidney tumors in two groups (invented data for practice)",
     "cols": [
-     "Person",
-     "Good copies of gene T in each cell at birth"
+     "",
+     "One lost copy at birth",
+     "Two good copies at birth"
     ],
     "rows": [
      [
-      "M",
-      "2"
+      "People",
+      "60",
+      "1,500,000"
      ],
      [
-      "N",
-      "1"
+      "People with a tumor",
+      "48",
+      "30"
+     ],
+     [
+      "Average age at the first tumor",
+      "31",
+      "64"
+     ],
+     [
+      "More than one tumor",
+      "36 of 48",
+      "0 of 30"
      ]
     ]
    }
@@ -212,33 +225,39 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In how many cells of this tissue would you expect person N to have no good copy left at the end?",
+   "q": "How many times higher is the risk of such a tumor for people who were born with one lost copy?",
    "stimulus": "cancer-genes-s2",
    "why": {
-    "correct": "Each cell needs one more loss: 20,000,000 × 1/1,000,000 = 20 cells."
+    "correct": "48 ÷ 60 = 0.8, and 30 ÷ 1,500,000 = 0.00002. 0.8 ÷ 0.00002 = 40,000 times."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      20000000,
       {
        "fn": "div",
        "args": [
-        1,
-        1000000
+        48,
+        60
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        30,
+        1500000
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 0.3,
-    "unit": "cells",
+    "rel": 0.01,
+    "unit": "times",
     "askUnit": false,
     "mistakes": [
      {
-      "value": 2e-05,
-      "why": "That is the number for person M, who needs two losses in one cell."
+      "value": 1.6,
+      "why": "That compares the counts. The groups differ in size, so work out the risk in each group first."
      }
     ]
    }
@@ -251,20 +270,20 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Write the setup for the number of cells with no good copy that you would expect in person M. The two losses are independent. Then give the number.",
+   "q": "Suppose that a given copy of gene T is lost by mutation in 1 of 400,000 kidney cells, and that a kidney tissue has 20 million cells. The two losses in a cell are independent. Write the setup for the number of cells that you would expect to lose both copies in a person born with two good ones. Then give the number.",
    "stimulus": "cancer-genes-s2",
    "why": {
-    "correct": "Both copies must be lost in the same cell: 1/1,000,000 × 1/1,000,000. Times 20 million cells this is 0.00002, or 1 person in 50,000."
+    "correct": "20,000,000 × 1/400,000 × 1/400,000 = 0.000125, or one such cell in 8,000 people. With one copy lost at birth, a single loss is enough: 20,000,000 ÷ 400,000 = 50 cells in each person. (Such a cell needs further changes before it forms a tumor.)"
    },
    "setup": {
-    "answer": "20000000 * (1/1000000) * (1/1000000)",
+    "answer": "20000000 * (1/400000) * (1/400000)",
     "mistakes": [
      {
-      "expr": "20000000 * (1/1000000)",
-      "why": "That is enough for person N. Person M needs two losses, so multiply by the chance twice."
+      "expr": "20000000 * (1/400000)",
+      "why": "That is the number for a person who was born with one lost copy. Two losses are needed here, so multiply by the chance twice."
      },
      {
-      "expr": "20000000 * (1/1000000 + 1/1000000)",
+      "expr": "20000000 * (1/400000 + 1/400000)",
       "why": "For “this and also that”, multiply the chances. Do not add them."
      }
     ],
@@ -277,14 +296,14 @@
         "fn": "div",
         "args": [
          1,
-         1000000
+         400000
         ]
        },
        {
         "fn": "div",
         "args": [
          1,
-         1000000
+         400000
         ]
        }
       ]
@@ -302,7 +321,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "In families like that of person N, the risk is passed on like a dominant trait. Yet the lost allele is recessive in the cell. How do these two facts fit together?",
+   "q": "In these families the risk is passed on like a dominant trait. Yet the lost allele is recessive in the cell. How do these two facts fit together?",
    "stimulus": "cancer-genes-s2",
    "options": [
     "The lost allele becomes dominant when the person grows up",
@@ -316,7 +335,7 @@
     "options": [
      "Dominance does not change with age.",
      "Each child gets it with a chance of 1 in 2.",
-     "Right: a cell needs both losses, but with 20 million cells one of them will very probably get the second.",
+     "Right: a cell needs both losses, but with millions of cells some will very probably get the second. That also explains the early age and the several tumors.",
      "It is enough. That is why the cells are fine until the second loss."
     ]
    }

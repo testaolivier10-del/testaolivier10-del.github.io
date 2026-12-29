@@ -2,26 +2,26 @@
  "stimuli": {
   "operons-bacteria-s1": {
    "kind": "quantitative",
-   "title": "Eating seaweed",
-   "text": "A sea bacterium breaks down a sugar from kelp with enzymes that come from one operon. A repressor controls it. The amount of enzyme is measured in the wild type and in three mutants, with and without the sugar.",
+   "title": "A vitamin made at home",
+   "text": "A sea bacterium can make a certain vitamin with enzymes that come from one operon. A repressor controls it. Four strains are moved for some hours into water without the vitamin or with plenty of it. Then the amount of enzyme is measured.",
    "invented": true,
    "table": {
     "caption": "Enzyme per cell (units) (invented data for practice)",
     "cols": [
      "Strain",
-     "No kelp sugar",
-     "With kelp sugar"
+     "No vitamin in the water",
+     "Plenty of vitamin"
     ],
     "rows": [
      [
       "Wild type",
-      "3",
-      "240"
+      "160",
+      "4"
      ],
      [
       "Mutant A",
-      "236",
-      "241"
+      "158",
+      "161"
      ],
      [
       "Mutant B",
@@ -30,8 +30,8 @@
      ],
      [
       "Mutant C",
-      "3",
-      "3"
+      "4",
+      "4"
      ]
     ]
    }
@@ -138,18 +138,18 @@
    "q": "What kind of control does the wild type show?",
    "stimulus": "operons-bacteria-s1",
    "options": [
-    "Inducible: the sugar turns the operon on",
-    "Repressible: the sugar turns the operon off",
+    "Repressible: the vitamin turns the operon off",
+    "Inducible: the vitamin turns the operon on",
     "Constant: the operon is on in both cases",
     "Absent: the enzyme is made without a gene"
    ],
    "correct": 0,
    "why": {
-    "correct": "Pathways that break something down are usually inducible. There is no use for the enzymes before the food arrives.",
+    "correct": "Pathways that build something are usually repressible. There is no use for the enzymes when the product comes for free.",
     "options": [
-     "Right: there is little enzyme until the sugar is there.",
-     "With the sugar the enzyme rises from 3 to 240.",
-     "The amounts differ 80 times.",
+     "Right: the enzyme is there until the cell gets the vitamin from outside.",
+     "With the vitamin the enzyme falls from 160 to 4.",
+     "The amounts differ 40 times.",
      "Each enzyme needs a gene."
     ]
    }
@@ -162,17 +162,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many times more enzyme does the wild type have with the sugar than without it?",
+   "q": "How many times more enzyme does the wild type have without the vitamin than with it?",
    "stimulus": "operons-bacteria-s1",
    "why": {
-    "correct": "240 ÷ 3 = 80 times."
+    "correct": "160 ÷ 4 = 40 times."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      240,
-      3
+      160,
+      4
      ]
     },
     "prob": false,
@@ -181,7 +181,7 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 237,
+      "value": 156,
       "why": "That is the difference. Divide to get “how many times”."
      }
     ]
@@ -210,7 +210,7 @@
      "Then there would be no enzyme, as in mutant B.",
      "Then the enzyme would stay low in both cases.",
      "Then no working enzyme would be made.",
-     "Right: nothing holds the operon back, so it is on with or without the sugar."
+     "Right: nothing can hold the operon back, so it is on with or without the vitamin."
     ]
    }
   },
@@ -226,17 +226,17 @@
    "stimulus": "operons-bacteria-s1",
    "options": [
     "The repressor is no longer made",
-    "The operator has been lost from the DNA",
-    "The repressor can no longer bind the sugar",
+    "The cell can no longer take up the vitamin",
+    "The repressor holds on to the DNA even without the vitamin",
     "RNA polymerase copies the operon too fast"
    ],
    "correct": 2,
    "why": {
-    "correct": "A repressor has two places that matter: one for DNA and one for the small molecule. Damage to each has the opposite effect.",
+    "correct": "The normal repressor fits the operator only with the vitamin attached. A change in its shape can make it fit all the time.",
     "options": [
      "Then the operon would be on all the time, as in mutant A.",
-     "Then the repressor could not attach, and the operon would be on.",
-     "Right: it stays on the operator even when the sugar is there.",
+     "Then the cell would keep making the enzyme, whatever is in the water.",
+     "Right: the operon is held back in both cases, as if there were always plenty of the vitamin.",
      "Then there would be more enzyme, not less."
     ]
    }

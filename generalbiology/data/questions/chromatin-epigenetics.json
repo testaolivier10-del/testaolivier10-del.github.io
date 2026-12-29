@@ -3,7 +3,7 @@
   "chromatin-epigenetics-s1": {
    "kind": "quantitative",
    "title": "Packing a fern chromosome",
-   "text": "One chromosome of a fern has 90 million base pairs. Use these typical values.",
+   "text": "One chromosome of a fern has 140 million base pairs. Use these typical values.",
    "invented": true,
    "table": {
     "caption": "Values for the packing problem (invented data for practice)",
@@ -22,7 +22,7 @@
      ],
      [
       "Length of the chromosome in metaphase",
-      "6 µm"
+      "8.5 µm"
      ]
     ]
    }
@@ -70,36 +70,31 @@
   },
   "chromatin-epigenetics-s3": {
    "kind": "quantitative",
-   "title": "Two treatments on a quiet gene",
-   "text": "Cells in a dish have a gene that is silent, with many methyl groups on its DNA and few acetyl groups on its histones. Substance D blocks the enzyme that adds methyl groups to new DNA. Substance H blocks the enzymes that remove acetyl groups from histones.",
+   "title": "Twins drift apart",
+   "text": "Identical twins come from one fertilized egg. A lab looks at the same 8,000 places in the DNA of white blood cells from pairs of twins. At each place it asks whether one twin has a methyl group and the other does not.",
    "invented": true,
    "table": {
-    "caption": "mRNA of the gene (units) (invented data for practice)",
+    "caption": "Places where the two twins differ (average per pair) (invented data for practice)",
     "cols": [
-     "Treatment",
-     "mRNA after 1 day",
-     "mRNA after 6 days"
+     "Pairs of twins",
+     "Places that differ, of 8,000"
     ],
     "rows": [
      [
-      "None",
-      "1",
-      "1"
+      "Age 3",
+      "40"
      ],
      [
-      "D",
-      "2",
-      "30"
+      "Age 28",
+      "180"
      ],
      [
-      "H",
-      "4",
-      "5"
+      "Age 50, similar lives",
+      "400"
      ],
      [
-      "D and H",
-      "9",
-      "85"
+      "Age 50, very different lives",
+      "680"
      ]
     ]
    }
@@ -143,13 +138,13 @@
    "q": "How many nucleosomes does the chromosome have before it is copied?",
    "stimulus": "chromatin-epigenetics-s1",
    "why": {
-    "correct": "90,000,000 ÷ 200 = 450,000."
+    "correct": "140,000,000 ÷ 200 = 700,000."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      90000000,
+      140000000,
       200
      ]
     },
@@ -162,7 +157,7 @@
       "from": {
        "fn": "div",
        "args": [
-        90000000,
+        140000000,
         147
        ]
       },
@@ -182,7 +177,7 @@
    "q": "How long is its DNA when it is stretched out, in millimeters? (1 mm = 1,000,000 nm)",
    "stimulus": "chromatin-epigenetics-s1",
    "why": {
-    "correct": "90,000,000 × 0.34 nm = 30,600,000 nm = 30.6 mm. That is longer than a thumbnail, from a single chromosome."
+    "correct": "140,000,000 × 0.34 nm = 47,600,000 nm = 47.6 mm. That is almost 5 centimeters, from a single chromosome."
    },
    "numeric": {
     "from": {
@@ -191,7 +186,7 @@
       {
        "fn": "mul",
        "args": [
-        90000000,
+        140000000,
         0.34
        ]
       },
@@ -204,14 +199,14 @@
     "rel": 0.015,
     "mistakes": [
      {
-      "value": 30600000,
+      "value": 47600000,
       "why": "That is in nanometers. Divide by 1,000,000."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        90,
+        140,
         0.34
        ]
       },
@@ -228,20 +223,20 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Write the setup for how many times shorter the chromosome is in metaphase than its stretched DNA (30.6 mm). Put both lengths in micrometers. Then give the number.",
+   "q": "Write the setup for how many times shorter the chromosome is in metaphase than its stretched DNA (47.6 mm). Put both lengths in micrometers. Then give the number.",
    "stimulus": "chromatin-epigenetics-s1",
    "why": {
-    "correct": "30.6 mm = 30,600 µm. 30,600 ÷ 6 = 5,100 times."
+    "correct": "47.6 mm = 47,600 µm. 47,600 ÷ 8.5 = 5,600 times."
    },
    "setup": {
-    "answer": "(30.6 * 1000) / 6",
+    "answer": "(47.6 * 1000) / 8.5",
     "mistakes": [
      {
-      "expr": "30.6 / (6 * 1)",
-      "why": "The units differ. Turn 30.6 mm into micrometers first."
+      "expr": "47.6 / (8.5 * 1)",
+      "why": "The units differ. Turn 47.6 mm into micrometers first."
      },
      {
-      "expr": "6 / (30.6 * 1000)",
+      "expr": "8.5 / (47.6 * 1000)",
       "why": "That is upside down. Divide the long one by the short one."
      }
     ],
@@ -252,11 +247,11 @@
        {
         "fn": "mul",
         "args": [
-         30.6,
+         47.6,
          1000
         ]
        },
-       6
+       8.5
       ]
      },
      "prob": false,
@@ -353,22 +348,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Cells divide about once a day here. Why does D need days to work?",
+   "q": "Why are identical twins a good choice for this study, better than two sisters born years apart?",
    "stimulus": "chromatin-epigenetics-s3",
    "options": [
-    "It is a large molecule that takes days to enter the nucleus of a cell",
-    "It removes one gene at a time from the chromosome",
-    "It keeps new strands from being marked, round after round",
-    "It breaks down old mRNA, which is made very slowly"
+    "They keep the same methyl groups for their whole lives",
+    "They have no methyl groups on their DNA at birth",
+    "They began with the same bases in their DNA",
+    "They have more places in their DNA that can carry a methyl group"
    ],
    "correct": 2,
    "why": {
-    "correct": "After DNA is copied, an enzyme reads the marks on the old strand and puts matching ones on the new strand. That is how methylation is inherited by daughter cells.",
+    "correct": "A good comparison keeps everything else as equal as possible. Here the order of bases is equal from the start.",
     "options": [
-     "Then an effect would start late but would not depend on cell division.",
-     "It does not touch the gene itself.",
-     "Right: the old strand keeps its marks. After several rounds of copying few helices still have them.",
-     "It blocks an enzyme that works on DNA."
+     "The table shows that they do not.",
+     "Newborns have methyl groups on their DNA, and twins at age 3 differ in few places.",
+     "Right: so genes do not explain why their marks differ. Two sisters differ in many bases, and some of those would change the marks as well.",
+     "Their DNA is of the usual kind."
     ]
    }
   },
@@ -380,43 +375,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Alone, D adds 29 units by day 6 and H adds 4. How many units above the untreated level would you expect with both, if their effects simply added up?",
+   "q": "In 50-year-old twins with very different lives, what percent of the 8,000 places differ?",
    "stimulus": "chromatin-epigenetics-s3",
    "why": {
-    "correct": "29 + 4 = 33 above the untreated level. The cells show 85 − 1 = 84, far more."
+    "correct": "680 ÷ 8,000 = 0.085 = 8.5%. At age 3 it was 0.5%."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "pct",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        30,
-        1
-       ]
-      },
-      {
-       "fn": "sub",
-       "args": [
-        5,
-        1
-       ]
-      }
+      680,
+      8000
      ]
     },
     "prob": false,
-    "tol": 0.3,
-    "unit": "units",
+    "unit": "%",
     "askUnit": false,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 35,
-      "why": "That adds the two totals. Subtract the untreated level from each first."
+      "value": 5,
+      "why": "That is for the twins with similar lives."
      },
      {
-      "value": 84,
-      "why": "That is what was measured. The question asks for the sum of the single effects."
+      "from": {
+       "fn": "div",
+       "args": [
+        8000,
+        680
+       ]
+      },
+      "why": "That is upside down. Divide the places that differ by all places."
      }
     ]
    }
@@ -429,22 +418,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "What do the results with both substances suggest?",
+   "q": "What do the two rows for age 50 suggest?",
    "stimulus": "chromatin-epigenetics-s3",
    "options": [
-    "DNA methylation and histones act on different genes in these cells",
-    "The two kinds of marks work together to keep it silent",
-    "DNA methylation matters, and histones play no part",
-    "DNA methylation turns the gene on, and histones turn it off"
+    "The marks are set before birth and stay as they are",
+    "The way people live may affect the marks on their DNA",
+    "The twins with different lives have different genes",
+    "The marks change the order of bases as people age"
    ],
    "correct": 1,
    "why": {
-    "correct": "Proteins that recognize methyl groups on DNA bring in enzymes that take acetyl groups off histones. The two kinds of marks support each other.",
+    "correct": "“May” is the right word. Nobody assigned these lives by chance, so other differences between the pairs could play a part.",
     "options": [
-     "Both affect this one gene.",
-     "Right: removing one lock helps a little, and removing both helps much more than the sum.",
-     "H raises the mRNA by itself, and much more so with D.",
-     "Losing methyl groups raised the mRNA. So they go with silence."
+     "Then the number would be the same at each age.",
+     "Right: the ages are the same, but pairs with different lives differ at more places.",
+     "All of the pairs came from one egg each.",
+     "A methyl group sits on a base. It does not change the order."
     ]
    }
   },
