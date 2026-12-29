@@ -43,31 +43,26 @@
   },
   "coevolution-ecology-s2": {
    "kind": "quantitative",
-   "title": "Three strains of a virus",
-   "text": "A rabbit virus is carried from host to host by mosquitoes. Three strains differ in how sick they make the rabbits.",
+   "title": "Rabbits and a virus, ten years later",
+   "text": "A new virus reaches the wild rabbits of a region. The first strain is kept frozen. Ten years later researchers collect the virus again. They test both strains in two kinds of rabbits: farm rabbits whose ancestors never met the virus, and rabbits born to wild parents from the region.",
    "invented": true,
    "table": {
-    "caption": "Strains of a virus (invented data for practice)",
+    "caption": "Rabbits that die of the infection (invented data for practice)",
     "cols": [
-     "Strain",
-     "Days until the rabbit dies or recovers",
-     "Mosquitoes infected per day"
+     "Strain of virus",
+     "Farm rabbits",
+     "Rabbits from the region"
     ],
     "rows": [
      [
-      "Severe",
-      "10",
-      "3.0"
+      "First strain, frozen",
+      "96%",
+      "60%"
      ],
      [
-      "Medium",
-      "25",
-      "2.4"
-     ],
-     [
-      "Mild",
-      "50",
-      "0.8"
+      "Strain of year ten",
+      "80%",
+      "45%"
      ]
     ]
    }
@@ -307,27 +302,31 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "How many mosquitoes does one rabbit with the medium strain infect in all?",
+   "q": "With the frozen strain, by what percent is the share that dies lower in rabbits from the region than in farm rabbits?",
    "stimulus": "coevolution-ecology-s2",
    "why": {
-    "correct": "$25 \\times 2.4 = 60$. The severe strain reaches 30 and the mild one 40."
+    "correct": "$\\frac{96 - 60}{96} = 0.375$, or 37.5%. The strain is the same, so the rabbits must differ: those of the region have evolved resistance."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pct",
      "args": [
-      25,
-      2.4
+      36,
+      96
      ]
     },
     "prob": false,
-    "unit": "mosquitoes",
+    "unit": "%",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.6,
     "mistakes": [
      {
-      "value": 2.4,
-      "why": "That is per day. The rabbit can infect mosquitoes for 25 days."
+      "value": 36,
+      "why": "That is the difference in percentage points. Divide it by 96."
+     },
+     {
+      "value": 62.5,
+      "why": "That is what is left, 60 out of 96."
      }
     ]
    }
@@ -340,22 +339,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the table predict for the mixture of strains in the rabbit population over time?",
+   "q": "Which comparison shows that the <i>virus</i> has changed?",
    "stimulus": "coevolution-ecology-s2",
    "options": [
-    "The mild strain takes over, since it spares its host",
-    "The severe strain takes over, since it multiplies fastest",
-    "The strains stay equally common",
-    "The medium strain becomes the most common"
+    "The frozen strain in the two kinds of rabbits",
+    "The strain of year ten in the two kinds of rabbits",
+    "The frozen strain in farm rabbits and the new one in rabbits from the region",
+    "The two strains in farm rabbits"
    ],
    "correct": 3,
    "why": {
-    "correct": "Selection on a parasite favors what gets into new hosts. That need not be the mildest strain.",
+    "correct": "To see a change in one partner, hold the other one constant.",
     "options": [
-     "It keeps the host alive but spreads slowly, 40 in all.",
-     "It loses its host after 10 days, with 30 in all.",
-     "They differ in how many new hosts they reach.",
-     "Right: it reaches 60, more than the others."
+     "That holds the virus constant and shows a change in the rabbits.",
+     "Here too the virus is the same, and the rabbits differ.",
+     "Both partners differ, so you cannot tell which of them caused the drop from 96% to 45%.",
+     "Right: the rabbits are the same, and deaths fall from 96% to 80%."
     ]
    }
   },
@@ -367,31 +366,31 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The rabbits evolve resistance, so that each strain now lasts twice as long but infects 40% fewer mosquitoes per day. How many mosquitoes does a rabbit with the severe strain infect now?",
+   "q": "Deaths went from 96% (frozen strain, farm rabbits) to 45% (new strain, rabbits from the region). How many percentage points of this drop come from the change in the virus, as measured in farm rabbits?",
    "stimulus": "coevolution-ecology-s2",
    "why": {
-    "correct": "$20 \\times (3.0 \\times 0.60) = 20 \\times 1.8 = 36$ mosquitoes, up from 30. In resistant rabbits, a severe strain is held back less by early death."
+    "correct": "In farm rabbits the change of strain lowers deaths by $96 - 80 = 16$ points. The whole drop is 51 points, so the larger part comes from the rabbits."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      20,
-      1.8
+      96,
+      80
      ]
     },
     "prob": false,
-    "unit": "mosquitoes",
+    "unit": "points",
     "askUnit": false,
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 60,
-      "why": "You doubled the days but did not lower the rate."
+      "value": 36,
+      "why": "That is the change in the rabbits, measured with the frozen strain."
      },
      {
-      "value": 18,
-      "why": "You lowered the rate but kept 10 days."
+      "value": 51,
+      "why": "That is the whole drop. Take the part that shows in farm rabbits."
      }
     ]
    }
@@ -404,22 +403,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "In Australia, rabbits evolved resistance to the myxoma virus after 1950, and the virus changed as well. Why is this a case of coevolution?",
+   "q": "Mosquitoes carry the virus and bite only living rabbits. Why could a strain that kills less often and more slowly have spread at the cost of the first one?",
    "stimulus": "coevolution-ecology-s2",
    "options": [
-    "Because people had released the virus on purpose",
-    "Because each changed the other",
-    "Because the virus became harmless in the end",
-    "Because both species live in the same country"
+    "It spares the rabbits, so that their species can survive",
+    "Its hosts live longer, so more mosquitoes pick it up",
+    "It multiplies faster in each rabbit than the first strain",
+    "It makes rabbits immune to mosquito bites"
    ],
    "correct": 1,
    "why": {
-    "correct": "It is one of the few cases in which both sides were followed from the first day.",
+    "correct": "The strain that gets into the most new hosts becomes common. Something like this happened with the myxoma virus in Australia after 1950.",
     "options": [
-     "How it began does not decide what happened later.",
-     "Right: selection ran both ways. Deadly strains favored resistant rabbits, and resistant rabbits changed which strains spread best.",
-     "It did not. Most strains stayed dangerous for rabbits without resistance.",
-     "Living together is not enough."
+     "Selection does not look ahead. A strain gains from its own spread.",
+     "Right: a rabbit that lives longer feeds more mosquitoes while it carries the virus.",
+     "Faster growth usually does more harm, not less.",
+     "Then it could not spread at all."
     ]
    }
   },

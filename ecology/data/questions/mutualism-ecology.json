@@ -33,26 +33,31 @@
   },
   "mutualism-ecology-s2": {
    "kind": "quantitative",
-   "title": "Leeks with and without fungi",
-   "text": "Leeks grow in pots with sterilized soil. Half of the pots get mycorrhizal fungi. The soil has little or much phosphorus. After ten weeks the plants are dried and weighed.",
+   "title": "Phosphorus out of reach",
+   "text": "Leeks grow in the middle of wide pots. A fine mesh around the roots holds the roots in, but the threads of a fungus can pass. Phosphorus with a marker is placed at some distance from the mesh. Ten weeks later the team measures how much of the marked phosphorus is in the leeks.",
    "invented": true,
    "table": {
-    "caption": "Dry mass per plant (invented data for practice)",
+    "caption": "Marked phosphorus found in the plant (invented data for practice)",
     "cols": [
-     "Soil",
-     "No fungi (g)",
-     "With fungi (g)"
+     "Distance from the mesh (cm)",
+     "No fungus",
+     "With fungus"
     ],
     "rows": [
      [
-      "Little phosphorus",
-      "4.0",
-      "10.0"
+      "1",
+      "12%",
+      "21%"
      ],
      [
-      "Much phosphorus",
-      "12.0",
-      "11.0"
+      "4",
+      "3%",
+      "15%"
+     ],
+     [
+      "8",
+      "0%",
+      "9%"
      ]
     ]
    }
@@ -249,27 +254,27 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "In poor soil, how many times as heavy are plants with fungi?",
+   "q": "At 4 cm, how many times as much marked phosphorus do plants with the fungus get?",
    "stimulus": "mutualism-ecology-s2",
    "why": {
-    "correct": "$\\frac{10.0}{4.0} = 2.5$ times."
+    "correct": "$\\frac{15}{3} = 5$ times. At 1 cm it is $\\frac{21}{12} = 1.75$ times. The farther away the phosphorus is, the more the fungus matters."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      10,
-      4
+      15,
+      3
      ]
     },
     "prob": false,
     "unit": "times",
     "askUnit": false,
-    "tol": 0.03,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 6,
-      "why": "That is the difference in grams."
+      "value": 12,
+      "why": "That is the difference in percentage points. The question asks how many times."
      }
     ]
    }
@@ -282,22 +287,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Why do the fungi bring no gain in rich soil?",
+   "q": "What does the result at 8 cm show best?",
    "stimulus": "mutualism-ecology-s2",
    "options": [
-    "The fungi die when there is much phosphorus",
-    "Plants in rich soil make no sugar for the fungi",
-    "Phosphorus is a poison for leeks",
-    "The fungi still cost sugar but add little"
+    "Phosphorus moves through the soil to the roots by itself",
+    "Roots with a fungus grow longer and pass the mesh",
+    "The fungus makes phosphorus out of other elements",
+    "The fungus brings phosphorus from where no root is"
    ],
    "correct": 3,
    "why": {
-    "correct": "Whether a partner is worth its price depends on the conditions.",
+    "correct": "The mesh keeps the roots in place, so just the threads of the fungus differ between the two kinds of pots.",
     "options": [
-     "The table does not show it, and a dead fungus would not make plants lighter.",
-     "They are large and make much sugar.",
-     "Without fungi the plants in rich soil are the heaviest.",
-     "Right: roots find enough phosphorus by themselves. The benefit shrinks and the price stays."
+     "Then plants without the fungus would have some of it. They had none.",
+     "The mesh is too fine for roots.",
+     "The marker shows that this phosphorus came from the spot 8 cm away.",
+     "Right: 9% arrived with the fungus and none without it."
     ]
    }
   },
@@ -309,22 +314,22 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "How do the fungi get phosphorus that roots miss?",
+   "q": "In other pots with the fungus, the team slides a blade through the soil just outside the mesh every day. What do you expect for marked phosphorus at 8 cm?",
    "stimulus": "mutualism-ecology-s2",
    "options": [
-    "They make phosphorus out of nitrogen",
-    "Their fine threads reach soil that roots do not",
-    "They take it from the leaves of the plant",
-    "They turn phosphorus gas from the air into minerals"
+    "About 9%, since the fungus is still in the pot",
+    "Close to 0%, since the threads are cut",
+    "About 21%, since a cut makes the threads grow",
+    "Close to 0%, since the roots are cut"
    ],
    "correct": 1,
    "why": {
-    "correct": "Phosphorus moves very slowly in soil. It has to be fetched.",
+    "correct": "If the threads carry the phosphorus, breaking them must stop the flow. This checks the explanation in a second way.",
     "options": [
-     "One element is not turned into another by living things.",
-     "Right: the threads are far thinner than roots and explore a much larger volume.",
-     "It has to come from outside to be a gain.",
-     "Phosphorus is hardly present in the air."
+     "It is there, but its threads no longer connect the soil with the roots.",
+     "Right: the path from the soil to the plant is broken each day.",
+     "That is the value at 1 cm. Broken threads cannot carry more.",
+     "The blade passes outside the mesh, and the roots are inside."
     ]
    }
   },
@@ -667,7 +672,7 @@
     "A thrush eats berries and drops the seeds far from the shrub",
     "A tapeworm absorbs food in the gut of a cat",
     "Two kinds of finches eat the same seeds",
-    "Microbes in the gut of a cow break down grass and get food and a warm home"
+    "Microbes in the gut of a termite break down wood and get food and a safe home"
    ],
    "correct": [
     0,
@@ -679,7 +684,7 @@
      "Right: food for the bird, transport for the seeds.",
      "The cat loses. This is parasitism.",
      "Both lose. This is competition.",
-     "Right: cows cannot digest the tough fiber by themselves."
+     "Right: the termite gets food out of wood that it could hardly use without them."
     ]
    }
   }

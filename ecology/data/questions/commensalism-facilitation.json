@@ -64,11 +64,11 @@
   },
   "commensalism-facilitation-s3": {
    "kind": "quantitative",
-   "title": "Egrets and cattle",
-   "text": "White egrets often walk beside grazing cattle, which scare up insects. Observers watch egrets with and without cattle, and weigh cattle on pastures with and without egrets.",
+   "title": "Robins and wild boar",
+   "text": "Wild boar dig up the forest floor for roots. Robins often follow them and pick worms and grubs out of the loose soil. Observers watch robins with and without boar, and weigh boar in fenced woods with and without robins.",
    "invented": true,
    "table": {
-    "caption": "Egrets and cattle (invented data for practice)",
+    "caption": "Robins and boar (invented data for practice)",
     "cols": [
      "Measure",
      "Together",
@@ -76,19 +76,19 @@
     ],
     "rows": [
      [
-      "Insects caught per egret per minute",
-      "2.8",
-      "2.0"
+      "Prey caught per robin per minute",
+      "1.8",
+      "1.2"
      ],
      [
-      "Steps an egret takes per insect",
-      "9",
-      "14"
+      "Hops a robin makes per catch",
+      "6",
+      "11"
      ],
      [
-      "Weight gain of cattle (kg per day)",
-      "0.71",
-      "0.70"
+      "Weight gain of boar (kg per day)",
+      "0.41",
+      "0.40"
      ]
     ]
    }
@@ -103,7 +103,7 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "A vine-like orchid sits on a high branch and gets more light there. The tree neither gains nor loses. What is this interaction?",
+   "q": "An owl raises its young in a tree hole that a woodpecker dug and left years ago. The woodpecker neither gains nor loses. What is this interaction?",
    "options": [
     "Obligate mutualism",
     "Parasitism",
@@ -114,9 +114,9 @@
    "why": {
     "correct": "Write a sign for each side. Plus and zero is commensalism.",
     "options": [
-     "The tree gains nothing.",
-     "The orchid takes nothing from the tree. It uses it as a place to sit.",
-     "Right: a plus for the orchid and a zero for the tree.",
+     "The woodpecker gains nothing.",
+     "The owl takes nothing that the woodpecker still uses.",
+     "Right: a plus for the owl and a zero for the woodpecker.",
      "In that case one side would be harmed."
     ]
    }
@@ -415,10 +415,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "How many percent more insects does an egret catch beside cattle?",
+   "q": "How many percent more prey does a robin catch beside boar?",
    "stimulus": "commensalism-facilitation-s3",
    "why": {
-    "correct": "$\\frac{2.8 - 2.0}{2.0} = 0.40$, or 40% more."
+    "correct": "$\\frac{1.8 - 1.2}{1.2} = 0.50$, or 50% more."
    },
    "numeric": {
     "from": {
@@ -427,11 +427,11 @@
       {
        "fn": "sub",
        "args": [
-        2.8,
-        2
+        1.8,
+        1.2
        ]
       },
-      2
+      1.2
      ]
     },
     "prob": false,
@@ -443,15 +443,15 @@
       "from": {
        "fn": "pct",
        "args": [
-        0.8,
-        2.8
+        0.6,
+        1.8
        ]
       },
-      "why": "Compare with egrets without cattle, 2.0."
+      "why": "Compare with robins without boar, 1.2."
      },
      {
-      "value": 140,
-      "why": "That is the new value as a percent of the old one."
+      "value": 150,
+      "why": "That is the new value as a percent of the old one. Subtract the 100% you began with."
      }
     ]
    }
@@ -474,11 +474,11 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "Egrets sometimes pick ticks from cattle as well. If that mattered, it would be a mutualism.",
+    "correct": "Robins may also eat a few pests of the boar. If that mattered, it would be a mutualism.",
     "options": [
-     "Right: the egrets gain, and the cattle grow about the same with and without them.",
+     "Right: the robins gain, and the boar grow about the same with and without them.",
      "A gain of 0.01 kg is too small to count as a benefit without more data.",
-     "They eat different food, and the egrets gain.",
+     "The boar lose nothing that shows in the data, and the robins gain.",
      "Neither eats the other."
     ]
    }
@@ -491,13 +491,13 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "The difference in weight gain, 0.71 against 0.70, has a 95% confidence interval from −0.06 to +0.08 kg per day. What follows?",
+   "q": "The difference in weight gain, 0.41 against 0.40, has a 95% confidence interval from −0.05 to +0.07 kg per day. What follows?",
    "stimulus": "commensalism-facilitation-s3",
    "options": [
-    "The effect of egrets on cattle is exactly zero",
+    "The effect of robins on boar is exactly zero",
     "A small effect is still possible",
-    "Egrets are shown to help cattle",
-    "The study has no result that concerns cattle"
+    "Robins are shown to help boar",
+    "The study has no result that concerns boar"
    ],
    "correct": 1,
    "why": {

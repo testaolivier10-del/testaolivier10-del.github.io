@@ -96,27 +96,36 @@
   },
   "sir-model-s3": {
    "kind": "quantitative",
-   "title": "Three diseases and a vaccine",
-   "text": "The table gives <i>R</i><sub>0</sub> for three diseases of farm animals (invented values).",
+   "title": "A disease of wild boar",
+   "text": "A disease spreads among 100 wild boar in a forest. An infected boar stays infectious for 25 days on average, so <i>γ</i> = 0.04 per day. The table shows what two measures would do. Vaccine baits make half of the boar immune. Closing the sites where people feed boar keeps the animals from crowding.",
    "invented": true,
    "table": {
-    "caption": "Three diseases (invented data for practice)",
+    "caption": "Two measures against the disease (invented data for practice)",
     "cols": [
-     "Disease",
-     "<i>R</i><sub>0</sub>"
+     "Measure",
+     "<i>β</i> (per infected boar per day)",
+     "Susceptible boar"
     ],
     "rows": [
      [
-      "A",
-      "1.5"
+      "None",
+      "0.0010",
+      "100"
      ],
      [
-      "B",
-      "4"
+      "Baits",
+      "0.0010",
+      "50"
      ],
      [
-      "C",
-      "15"
+      "Feeding sites closed",
+      "0.0006",
+      "100"
+     ],
+     [
+      "Both",
+      "0.0006",
+      "50"
      ]
     ]
    }
@@ -475,32 +484,30 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the animals must be immune to stop disease B from spreading?",
+   "q": "What is <i>R</i><sub>0</sub> with the feeding sites closed and no baits?",
    "stimulus": "sir-model-s3",
    "why": {
-    "correct": "$1 - \\frac{1}{R_0} = 1 - \\frac{1}{4} = 0.75$, or 75%."
+    "correct": "$\\frac{0.0006 \\times 100}{0.04} = 1.5$. Without any measure it is $\\frac{0.0010 \\times 100}{0.04} = 2.5$. The disease still spreads, but more slowly."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "epiR0",
      "args": [
+      0.0006,
       100,
-      {
-       "fn": "herd",
-       "args": [
-        4
-       ]
-      }
+      0.04
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.02,
     "mistakes": [
      {
-      "value": 25,
-      "why": "That is the share that may stay susceptible."
+      "value": 2.5,
+      "why": "That is with the feeding sites open. Use the lower <i>β</i>."
+     },
+     {
+      "value": 0.06,
+      "why": "That is the number infected per day. An infection lasts 25 days."
      }
     ]
    }
@@ -513,10 +520,10 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "A vaccine against disease C protects 97% of the animals that get it. What percent of the herd must be vaccinated?",
+   "q": "The feeding sites are closed. What percent of the boar must now be immune to stop the spread?",
    "stimulus": "sir-model-s3",
    "why": {
-    "correct": "Immune share needed: $1 - \\frac{1}{15} = 0.933$. Since the vaccine works in 97%, vaccinate $\\frac{0.933}{0.97} = 0.962$, or 96%."
+    "correct": "$1 - \\frac{1}{1.5} = 0.333$, or 33%. With open feeding sites it would be $1 - \\frac{1}{2.5} = 60\\%$. Fewer contacts make the work of a vaccine easier."
    },
    "numeric": {
     "from": {
@@ -524,15 +531,9 @@
      "args": [
       100,
       {
-       "fn": "div",
+       "fn": "herd",
        "args": [
-        {
-         "fn": "herd",
-         "args": [
-          15
-         ]
-        },
-        0.97
+        1.5
        ]
       }
      ]
@@ -543,12 +544,12 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 93.3,
-      "why": "That is the share that must be immune. Some vaccinated animals are not."
+      "value": 60,
+      "why": "That is for an <i>R</i><sub>0</sub> of 2.5, with the feeding sites open."
      },
      {
-      "value": 90.5,
-      "why": "You multiplied by 0.97. More animals are needed, so divide."
+      "value": 66.7,
+      "why": "That is the share that may stay susceptible, 1/1.5."
      }
     ]
    }
@@ -561,22 +562,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "In a herd, 40% are immune to disease A. An infected animal arrives. What happens?",
+   "q": "Which of the measures would end the spread, according to the model?",
    "stimulus": "sir-model-s3",
    "options": [
-    "A large outbreak, since 60% are susceptible",
-    "The susceptible 60% of the herd fall ill, one by one",
-    "The disease dies out after a few cases",
-    "The disease stays in the herd for good"
+    "Baits alone, since half of the boar are then immune",
+    "Closing the feeding sites alone, since contacts fall by 40%",
+    "Both together, but neither one by itself",
+    "No combination, since each infection still lasts 25 days"
    ],
    "correct": 2,
    "why": {
-    "correct": "The 60% are protected by the immune 40%. This is herd immunity.",
+    "correct": "Work out <i>βS</i>/<i>γ</i> for each row and compare it with 1.",
     "options": [
-     "Each case causes fewer than one new case.",
-     "That would need a spread to all susceptible animals.",
-     "Right: 1.5 × 0.60 = 0.9 new cases per case.",
-     "For that the number of cases must not shrink."
+     "0.0010 × 50/0.04 = 1.25. Each case still leads to more than one.",
+     "0.0006 × 100/0.04 = 1.5. The disease goes on spreading.",
+     "Right: 0.0006 × 50/0.04 = 0.75, which is below 1.",
+     "The duration is just one part. Contacts and susceptible hosts count as well."
     ]
    }
   },
