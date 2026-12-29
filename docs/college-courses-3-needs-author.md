@@ -8,3 +8,8 @@
 - Chapter 15 quotes no real vaccine figures (measles 93% and 97%, R₀ 12 to 18) because the web limit was reached. If the owner wants them in the text, add them with their CDC or WHO date.
 - Not mine, found while checking the map: the alias "blocking antibody" (organ-specific-autoimmunity) and "drift"/"shift" (immune-evasion) match ordinary uses in several earlier topics, which fails `check-immunology-map.mjs`.
 - General Biology 34.6: the Thailand birth and death rates (table and figure) were read through Wikipedia. Confirm at UN World Population Prospects 2024 before they are credited to the United Nations.
+
+## Immunology chapter 14 (reviewer, 2026-12-29)
+- 14.2 quoted WHO as "about 12 times more likely" for tuberculosis with HIV; recent WHO sheets I remember say a higher figure (around 16). The reviewer replaced it with "many times more likely": put the number back with its date once a page can be opened.
+- 14.2 and 14.5 keep WHO counts that could not be checked tonight (10.6 million ill and 1.13 million deaths; 287 million malaria cases and 634,000 deaths, both cited to 2026 fact sheets). Confirm them or restate with the year they belong to.
+- 14.4 claims about 3.8 million deaths a year with fungal disease (Lancet Infectious Diseases, 2024, through a university news page). Confirm against the paper itself.
