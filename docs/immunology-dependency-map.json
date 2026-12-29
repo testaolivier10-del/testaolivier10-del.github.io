@@ -5950,6 +5950,97 @@
    ]
   },
   {
+   "id": "chromium-release-assay",
+   "term": "chromium release assay",
+   "aliases": [
+    "chromium release"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "cytotoxic-t-cell"
+   ]
+  },
+  {
+   "id": "specific-lysis",
+   "term": "specific lysis",
+   "aliases": [
+    "spontaneous release",
+    "maximum release"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "chromium-release-assay"
+   ]
+  },
+  {
+   "id": "effector-to-target-ratio",
+   "term": "effector-to-target ratio",
+   "aliases": [
+    "effector to target ratio",
+    "E:T ratio"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "chromium-release-assay"
+   ]
+  },
+  {
+   "id": "mhc-tetramer",
+   "term": "MHC tetramer",
+   "aliases": [
+    "tetramer",
+    "peptide-MHC tetramer",
+    "peptide-MHC multimer"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "peptide-mhc-complex",
+    "avidity"
+   ]
+  },
+  {
+   "id": "elispot",
+   "term": "ELISPOT",
+   "aliases": [
+    "ELISpot"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "intracellular-cytokine-staining",
+   "term": "intracellular cytokine staining",
+   "aliases": [
+    "ICS"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "flow-cytometry"
+   ]
+  },
+  {
+   "id": "dye-dilution",
+   "term": "dye dilution",
+   "aliases": [
+    "CFSE"
+   ],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "flow-cytometry"
+   ]
+  },
+  {
+   "id": "precursor-frequency",
+   "term": "precursor frequency",
+   "aliases": [],
+   "taughtIn": "t-cell-assays",
+   "dependsOn": [
+    "dye-dilution"
+   ]
+  },
+  {
    "id": "ig-alpha-beta",
    "term": "Igα/Igβ",
    "aliases": [
@@ -6095,6 +6186,67 @@
    "taughtIn": "t-cell-help-b-cells",
    "dependsOn": [
     "plasmablast"
+   ]
+  },
+  {
+   "id": "t-independent-antigen",
+   "term": "T-independent antigen",
+   "aliases": [
+    "T-independent",
+    "thymus-independent",
+    "thymus-independent antigen"
+   ],
+   "taughtIn": "t-independent-antigens",
+   "dependsOn": [
+    "t-dependent-antigen"
+   ]
+  },
+  {
+   "id": "ti-1-antigen",
+   "term": "TI-1 antigen",
+   "aliases": [
+    "TI-1",
+    "type 1 T-independent antigen"
+   ],
+   "taughtIn": "t-independent-antigens",
+   "dependsOn": [
+    "t-independent-antigen",
+    "toll-like-receptor"
+   ]
+  },
+  {
+   "id": "ti-2-antigen",
+   "term": "TI-2 antigen",
+   "aliases": [
+    "TI-2",
+    "type 2 T-independent antigen"
+   ],
+   "taughtIn": "t-independent-antigens",
+   "dependsOn": [
+    "t-independent-antigen",
+    "receptor-cross-linking"
+   ]
+  },
+  {
+   "id": "polyclonal-b-cell-activation",
+   "term": "polyclonal B cell activation",
+   "aliases": [
+    "polyclonal activation"
+   ],
+   "taughtIn": "t-independent-antigens",
+   "dependsOn": [
+    "ti-1-antigen"
+   ]
+  },
+  {
+   "id": "capsular-polysaccharide",
+   "term": "capsular polysaccharide",
+   "aliases": [
+    "capsular polysaccharides"
+   ],
+   "taughtIn": "t-independent-antigens",
+   "dependsOn": [
+    "ti-2-antigen"
    ]
   }
  ],

@@ -1,0 +1,72 @@
+{
+ "topic": "t-independent-antigens",
+ "hook": "A one-year-old and a 30-year-old get the same vaccine, the bare sugar coat of a bacterium. The adult makes plenty of antibody. The baby makes almost none. Add a protein to the sugar, and both respond.",
+ "prereq": [
+  {
+   "q": "What must a B cell show to get help from a T cell?",
+   "options": [
+    "A peptide on MHC class II",
+    "A sugar on MHC class I",
+    "C3d on CD21"
+   ],
+   "correct": 0,
+   "why": "Helper T cells read peptides on class II.",
+   "review": "t-cell-help-b-cells"
+  },
+  {
+   "q": "Where do marginal zone B cells live, best known from mice?",
+   "options": [
+    "At the rim of the white pulp of the spleen",
+    "In the thymic medulla",
+    "In the middle of a lymph node follicle"
+   ],
+   "correct": 0,
+   "why": "They meet microbes in the blood first.",
+   "review": "b-cell-selection-subsets"
+  }
+ ],
+ "figure": {
+  "figure": "t-independent-antigens-two-kinds",
+  "caption": "Left: two different receptors. Right: many copies of one receptor."
+ },
+ "chain": [
+  {
+   "cause": "A bacterium with a sugar coat enters the blood",
+   "effect": "marginal zone B cells of the spleen meet it"
+  },
+  {
+   "cause": "One long chain holds many B cell receptors",
+   "effect": "the signal is strong enough without a T cell"
+  },
+  {
+   "cause": "B cells become plasmablasts",
+   "effect": "IgM appears within a few days"
+  },
+  {
+   "cause": "No T cell took part",
+   "effect": "there is little change of class and little memory"
+  }
+ ],
+ "ideas": [
+  "Sugars and lipids give no peptides, so the usual T cell help is missing.",
+  "TI-1: the antigen also triggers a pattern recognition receptor.",
+  "TI-2: the same epitope is repeated many times on one object.",
+  "The answer is fast and mostly IgM, with little memory.",
+  "Children under about two years answer TI-2 antigens poorly. A sugar joined to a protein works."
+ ],
+ "misconception": {
+  "wrong": "Without T cells, B cells can do nothing.",
+  "right": "They can answer LPS and repeated sugars. What they lack without T cells is mostly change of class, improvement and memory."
+ },
+ "check": [
+  "imm-t-independent-antigens-1",
+  "imm-t-independent-antigens-2",
+  "imm-t-independent-antigens-3",
+  "imm-t-independent-antigens-5",
+  "imm-t-independent-antigens-6",
+  "imm-t-independent-antigens-9",
+  "imm-t-independent-antigens-10",
+  "imm-t-independent-antigens-11"
+ ],
+ "summary": "Some antigens wake B cells without T cells. TI-1 antigens such as LPS trigger the B cell receptor and a Toll-like receptor. TI-2 antigens such as bacterial sugar coats repeat one epitope so often that they pull many receptors together. The antibody comes fast, is mostly IgM, and leaves little memory. Small children respond poorly to TI-2 antigens unless the sugar is joined to a protein."
+}

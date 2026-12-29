@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "t-independent-antigens-s1": {
+   "kind": "quantitative",
+   "title": "Three antigens, three kinds of mice",
+   "text": "Mice get one of three antigens. Some mice have no thymus. Others have a damaged BTK gene. Antibody is measured after ten days.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody after ten days (invented data for practice)",
+    "cols": [
+     "Antigen",
+     "Ordinary mice (units)",
+     "No thymus (units)",
+     "Damaged BTK (units)"
+    ],
+    "rows": [
+     [
+      "J",
+      "760",
+      "15",
+      "510"
+     ],
+     [
+      "K",
+      "520",
+      "490",
+      "470"
+     ],
+     [
+      "L",
+      "410",
+      "390",
+      "8"
+     ]
+    ]
+   }
+  },
+  "t-independent-antigens-s2": {
+   "kind": "quantitative",
+   "title": "A little LPS and a lot of LPS",
+   "text": "Mouse B cells are kept with different doses of LPS from one bacterium. After four days the lab measures antibody to this LPS and to an unrelated toxin that was never added.",
+   "invented": true,
+   "table": {
+    "caption": "B cells after four days with LPS (invented data for practice)",
+    "cols": [
+     "LPS (ng/mL)",
+     "B cells that divided (%)",
+     "Antibody to LPS (units)",
+     "Antibody to the toxin (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.2",
+      "1",
+      "1"
+     ],
+     [
+      "0.5",
+      "0.6",
+      "60",
+      "1"
+     ],
+     [
+      "5,000",
+      "55",
+      "70",
+      "48"
+     ]
+    ]
+   }
+  },
+  "t-independent-antigens-s3": {
+   "kind": "quantitative",
+   "title": "One sugar, two vaccines",
+   "text": "People of different ages get the sugar coat of a bacterium, either plain or joined to a protein. The second dose comes a year later. The numbers give protective antibody.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody to a bacterial sugar (invented data for practice)",
+    "cols": [
+     "Age and vaccine",
+     "Before (units)",
+     "After dose 1 (units)",
+     "After dose 2 (units)"
+    ],
+    "rows": [
+     [
+      "8 months, plain sugar",
+      "0.1",
+      "0.2",
+      "0.2"
+     ],
+     [
+      "8 months, sugar on protein",
+      "0.1",
+      "2.4",
+      "31"
+     ],
+     [
+      "30 years, plain sugar",
+      "0.5",
+      "14",
+      "13"
+     ],
+     [
+      "30 years, sugar on protein",
+      "0.5",
+      "16",
+      "75"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-t-independent-antigens-1",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which antigen is T-dependent?",
+   "stimulus": "t-independent-antigens-s1",
+   "options": [
+    "L",
+    "J",
+    "K",
+    "K, and L as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No thymus means hardly any T cells. An antigen that still works does not need them.",
+    "options": [
+     "Mice without a thymus answer L almost as well as ordinary mice.",
+     "Right: without a thymus the answer falls from 760 to 15.",
+     "Mice without a thymus answer K almost as well as ordinary mice.",
+     "Neither needs T cells here. Compare the first two columns."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-2",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Antigen L is probably a long sugar with repeating units. What in the table supports this?",
+   "stimulus": "t-independent-antigens-s1",
+   "options": [
+    "It needs neither T cells nor BTK",
+    "It gives the lowest answer in ordinary mice",
+    "It needs T cells and does without BTK",
+    "It needs BTK and does without T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mice with this BTK defect are a classic test. They answer TI-1 antigens and fail with TI-2 antigens.",
+    "options": [
+     "That is antigen K, which has a second way into the cell.",
+     "A lower level does not tell what kind of antigen it is.",
+     "That is antigen J.",
+     "Right: a TI-2 antigen works through strong pulling on the receptor, and BTK carries that signal."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-3",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the ordinary response to L is left in mice with damaged BTK?",
+   "stimulus": "t-independent-antigens-s1",
+   "why": {
+    "correct": "$\\frac{8}{410} = 0.0195$, or about 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      410
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        402,
+        410
+       ]
+      },
+      "why": "That is the share that is lost."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        390
+       ]
+      },
+      "why": "You divided by the value of mice without a thymus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-4",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect if antigen K were given to mice without Toll-like receptor 4, and K is LPS?",
+   "stimulus": "t-independent-antigens-s1",
+   "options": [
+    "The same answer, because T cells take over",
+    "The same answer, because BTK is intact",
+    "A much weaker answer",
+    "A stronger answer, because a brake is gone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "LPS has two ways to touch a B cell: the B cell receptor of a few cells, and TLR4 on all of them.",
+    "options": [
+     "T cells are not needed for K, and they do not recognize LPS.",
+     "BTK is not what K depends on. Mice with damaged BTK respond well.",
+     "Right: LPS wakes mouse B cells mainly through this receptor.",
+     "The receptor passes on a go signal here."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-5",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can LPS lead to antibody against a toxin that is not there?",
+   "stimulus": "t-independent-antigens-s2",
+   "options": [
+    "It looks so much like the toxin that receptors confuse the two",
+    "It wakes B cells through TLR4, whatever they bind",
+    "It carries the toxin on its surface",
+    "It changes the V regions of B cells toward the toxin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is polyclonal activation: many clones at once.",
+    "options": [
+     "Then the low dose would give antibody to the toxin as well.",
+     "Right: at a high dose the B cell receptor is not needed, and cells for the toxin are among those that wake.",
+     "The toxin was never added.",
+     "The cells already had these receptors. LPS just woke them."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-6",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a low dose wake just the B cells that bind LPS?",
+   "stimulus": "t-independent-antigens-s2",
+   "options": [
+    "Their receptors gather LPS at their surface",
+    "Other B cells break LPS down before it can bind",
+    "Other B cells lack TLR4",
+    "Their TLR4 is of another kind than in other B cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A receptor that fits works like a net for a scarce antigen.",
+    "options": [
+     "Right: gathered LPS reaches TLR4 on these cells in useful amounts. Others get too little.",
+     "Nothing in the table points to this. At a high dose they respond.",
+     "Then a high dose would not wake 55% of the cells.",
+     "All these cells have the same TLR4."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-7",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many cells divide at the high dose as at the low dose?",
+   "stimulus": "t-independent-antigens-s2",
+   "why": {
+    "correct": "$\\frac{55}{0.6} = 91.7$, so about 92 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      55,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        55,
+        0.2
+       ]
+      },
+      "why": "You compared with cells that got no LPS."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        55,
+        0.6
+       ]
+      },
+      "why": "That is a difference in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-8",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which dose is closer to the start of a real infection, and what follows from it?",
+   "stimulus": "t-independent-antigens-s2",
+   "options": [
+    "The low dose, so antibody of each kind appears",
+    "The high dose, so the antibody mostly fits the bacterium",
+    "The low dose, so the antibody mostly fits the bacterium",
+    "The high dose, so B cells stay asleep"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Polyclonal activation is mostly an effect of large amounts.",
+    "options": [
+     "At the low dose antibody to the toxin stays at 1.",
+     "At the high dose much of the antibody fits other things.",
+     "Right: early on bacteria are few, and the response is specific.",
+     "At the high dose more than half of them divide."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-9",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows with plain sugar have in common?",
+   "stimulus": "t-independent-antigens-s3",
+   "options": [
+    "The first dose leads to memory that shows with dose 2",
+    "The second dose removes the antibody",
+    "The first dose works about as well in babies as it does in adults",
+    "The second dose adds no more than the first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without T cell help there is little memory.",
+    "options": [
+     "Memory would show as a higher level after dose 2.",
+     "The levels stay almost as they were.",
+     "Babies reach 0.2 and adults 14.",
+     "Right: 0.2 stays 0.2, and 14 becomes 13. There is no booster effect."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-10",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In babies who got sugar on protein, by what factor did antibody rise from the first response to the second?",
+   "stimulus": "t-independent-antigens-s3",
+   "why": {
+    "correct": "$\\frac{31}{2.4} = 12.9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      31,
+      2.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        31,
+        0.1
+       ]
+      },
+      "why": "You compared with the level before any vaccine."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        75,
+        16
+       ]
+      },
+      "why": "That is the row for adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-11",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the protein help so much?",
+   "stimulus": "t-independent-antigens-s3",
+   "options": [
+    "The protein keeps the sugar in the blood for a year",
+    "B cells for the sugar can now show peptides to T cells",
+    "The protein makes the sugar bind to MHC class II",
+    "T cells for the sugar can now release the antibody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is linked recognition again: the B cell knows the sugar and the T cell knows the protein.",
+    "options": [
+     "Antibody levels rise within weeks. Storage does not explain a booster.",
+     "Right: they take in sugar and protein together, and the peptides come from the protein.",
+     "Class II holds peptides. The sugar still does not fit.",
+     "T cells release no antibody, and these T cells know the protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-12",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can a helper T cell of the usual kind not recognize a bacterial sugar coat?",
+   "options": [
+    "MHC class II holds peptides, and the sugar gives none",
+    "The sugar is one of the body's own molecules",
+    "T cells are found in the gut, and the sugar in the blood",
+    "The sugar is destroyed in the blood before it reaches a T cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No peptide, no linked help. (A few bacterial sugars that carry charges in a special pattern are exceptions.)",
+    "options": [
+     "Right: without a peptide there is nothing for the T cell receptor to read.",
+     "Most of these sugars are foreign to the body.",
+     "T cells circulate through blood and lymphoid organs.",
+     "It is a stable molecule and reaches lymphoid organs."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-13",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features are typical of an answer to a TI-2 antigen? Select all that apply.",
+   "options": [
+    "A need for CD40 ligand",
+    "Antibodies that improve greatly over months",
+    "Little memory",
+    "A strong answer at the age of three months",
+    "Mostly IgM"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Fast and useful, but without the polish that T cells bring.",
+    "options": [
+     "That message comes from T cells.",
+     "That needs follicles with T cell help.",
+     "The response to a second dose looks much like the first.",
+     "Babies and toddlers answer these antigens poorly.",
+     "Without T cell help few cells change class. In people some IgG2 appears too."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-14",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four molecules are tested in mice without T cells. Which one should work best as a TI-2 antigen? Select all that apply.",
+   "options": [
+    "A folded protein with 40 different epitopes, one copy of each",
+    "A single sugar unit",
+    "A chain of 400 identical sugar units",
+    "A mixture of 400 free sugar units"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "What counts is many copies of the same epitope on one object.",
+    "options": [
+     "For any one B cell it has one copy of the right epitope.",
+     "One copy holds one receptor. Nothing is pulled together.",
+     "It has many copies of one epitope in a row, so it pulls many receptors together.",
+     "They are not joined, so each holds one receptor at a time."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-15",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has lost the spleen. Which part of the defense against bacteria with sugar coats is weakest now?",
+   "options": [
+    "The fast IgM of marginal zone B cells",
+    "The complement proteins from the liver",
+    "The recognition of bacterial peptides by T cells",
+    "The making of B cells from stem cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The spleen also filters coated bacteria out of the blood, so the loss counts twice.",
+    "options": [
+     "Right: these B cells sit in the spleen and answer sugars in the blood within days.",
+     "The liver makes these as before.",
+     "T cells work in lymph nodes as well.",
+     "That takes place in the bone marrow."
+    ]
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-16",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the two kinds of T-independent antigen.",
+   "why": {
+    "correct": "Type 1 has a second receptor. Type 2 has repetition."
+   },
+   "specific": {
+    "frame": "LPS is a ___ antigen for mouse B cells, because it also triggers ___. A bacterial sugar coat is a TI-2 antigen, because it has ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "TI-1",
+       "TI-2",
+       "T-dependent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "TI-2 antigens work by repeated epitopes alone.",
+       "2": "LPS works in mice without T cells."
+      }
+     },
+     "b": {
+      "label": "Receptor",
+      "options": [
+       "a Toll-like receptor",
+       "the T cell receptor",
+       "CD40"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "B cells do not have it.",
+       "2": "CD40 binds a protein on T cells."
+      }
+     },
+     "c": {
+      "label": "Feature",
+      "options": [
+       "many copies of one epitope",
+       "many peptides for MHC class II",
+       "a toxin in its core"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sugar gives no peptides.",
+       "2": "The sugar coat is not a toxin."
+      }
+     }
+    },
+    "model": "TI-1, a Toll-like receptor, many copies of one epitope."
+   }
+  },
+  {
+   "id": "imm-t-independent-antigens-17",
+   "unit": "b-cell-responses",
+   "topic": "t-independent-antigens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A TI-2 antigen works if it can hold at least 12 receptors at once. A receptor covers a stretch of 6 sugar units, and the receptors sit side by side. How many units must the chain have at least?",
+   "why": {
+    "correct": "$12 \\times 6 = 72$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "You added the two numbers. Each receptor needs its own 6 units."
+     },
+     {
+      "value": 2,
+      "why": "You divided. Longer chains hold more receptors, so multiply."
+     }
+    ]
+   }
+  }
+ ]
+}
