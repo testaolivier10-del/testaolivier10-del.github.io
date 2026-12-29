@@ -1,0 +1,157 @@
+{
+ "id": "frq-meiosis-mendel-orange-peppers",
+ "type": "problem",
+ "points": 8,
+ "title": "Orange peppers that will not breed true",
+ "units": [
+  "meiosis-mendel"
+ ],
+ "topics": [
+  "mendel-segregation",
+  "dihybrid-independent-assortment",
+  "incomplete-codominance"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Red, orange and yellow peppers",
+  "text": "A gardener crosses a pepper line with red, hot fruit and a line with yellow, mild fruit. Both lines breed true. All the F<sub>1</sub> plants have orange, hot fruit. The F<sub>1</sub> plants are crossed with each other. Two genes on different chromosomes are involved, one for color and one for heat.",
+  "table": {
+   "caption": "F2 plants (invented data for practice)",
+   "cols": [
+    "Fruit",
+    "Hot",
+    "Mild"
+   ],
+   "rows": [
+    [
+     "Red",
+     "58",
+     "20"
+    ],
+    [
+     "Orange",
+     "122",
+     "39"
+    ],
+    [
+     "Yellow",
+     "61",
+     "20"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For each of the two genes, name the kind of dominance and give the evidence from the F<sub>1</sub>.",
+   "rubric": [
+    {
+     "point": "Color: incomplete dominance, because the F<sub>1</sub> is orange, in between red and yellow.",
+     "accept": [
+      "in-between color"
+     ]
+    },
+    {
+     "point": "Heat: full dominance of hot over mild, because the F<sub>1</sub> is hot.",
+     "accept": [
+      "hot hides mild"
+     ]
+    }
+   ],
+   "sample": "Color shows incomplete dominance: the heterozygotes are orange, between red and yellow. For heat, hot is dominant over mild, because all F<sub>1</sub> plants are hot although they carry an allele for mild."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Add up the F<sub>2</sub> data for each gene alone. Which ratios do they fit?",
+   "rubric": [
+    {
+     "point": "Color: 78 red, 161 orange, 81 yellow, close to 1:2:1.",
+     "accept": [
+      "1:2:1 with the right sums"
+     ]
+    },
+    {
+     "point": "Heat: 241 hot, 79 mild, close to 3:1.",
+     "accept": [
+      "3:1 with the right sums"
+     ]
+    }
+   ],
+   "sample": "By color there are 78 red, 161 orange and 81 yellow plants, close to 1:2:1. By heat there are 241 hot and 79 mild plants, close to 3:1. These are the ratios of one gene each."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What share of the F<sub>2</sub> do you expect to be orange and mild? How many plants is that out of 320?",
+   "rubric": [
+    {
+     "point": "1/2 × 1/4 = 1/8.",
+     "accept": [
+      "2/16"
+     ]
+    },
+    {
+     "point": "320 × 1/8 = 40 plants.",
+     "accept": [
+      "40"
+     ]
+    }
+   ],
+   "sample": "Orange has a chance of 1/2 and mild a chance of 1/4. Together that is 1/8, and 320/8 = 40 plants. The gardener counted 39.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       320,
+       0.5,
+       0.25
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 60,
+       "why": "That is 3/16. The chance of orange is 2/4, not 3/4."
+      },
+      {
+       "value": 20,
+       "why": "That is 1/16, the share for red, mild plants or yellow, mild plants."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The gardener wants a line that always gives orange, mild peppers from its own seed. Explain why this will not work, and suggest a way to get only orange, mild plants every year.",
+   "rubric": [
+    {
+     "point": "Orange plants are heterozygous, so their offspring are 1/4 red, 1/2 orange and 1/4 yellow.",
+     "accept": [
+      "heterozygotes do not breed true"
+     ]
+    },
+    {
+     "point": "Cross a red, mild line with a yellow, mild line each year. All offspring are orange and mild.",
+     "accept": [
+      "red mild × yellow mild"
+     ]
+    }
+   ],
+   "sample": "Orange plants have one allele for red and one for yellow. These separate into different gametes, so the offspring include red and yellow plants. Instead, keep a true-breeding red, mild line and a true-breeding yellow, mild line and cross them each year. Every seed then gets one allele of each color and two for mild."
+  }
+ ]
+}

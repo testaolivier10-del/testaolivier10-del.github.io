@@ -1,0 +1,232 @@
+{
+ "id": "frq-meiosis-mendel-rabbit-testcross",
+ "type": "problem",
+ "points": 10,
+ "title": "Rabbits, two genes and a testcross",
+ "units": [
+  "meiosis-mendel"
+ ],
+ "topics": [
+  "meiosis-stages",
+  "dihybrid-independent-assortment",
+  "probability-chi-square"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Eighty young rabbits",
+  "text": "A rabbit has 2<i>n</i> = 44. In one line, short fur (<i>R</i>) is dominant over long (<i>r</i>), and solid color (<i>D</i>) over spotted (<i>d</i>). The genes are thought to be on different chromosomes. A male with the genotype <i>RrDd</i> was mated with several long-furred, spotted females. The null hypothesis is a 1:1:1:1 ratio. (Critical values at the 5% level: 3.84 for 1 degree of freedom, 5.99 for 2, 7.81 for 3.)",
+  "table": {
+   "caption": "Young of RrDd × rrdd (invented data for practice)",
+   "cols": [
+    "Phenotype",
+    "Number"
+   ],
+   "rows": [
+    [
+     "Short, solid",
+     "25"
+    ],
+    [
+     "Short, spotted",
+     "16"
+    ],
+    [
+     "Long, solid",
+     "18"
+    ],
+    [
+     "Long, spotted",
+     "21"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "One of the male’s cells is in metaphase I. How many tetrads and how many chromatids does it have?",
+   "rubric": [
+    {
+     "point": "22 tetrads.",
+     "accept": [
+      "22 pairs of homologs"
+     ]
+    },
+    {
+     "point": "88 chromatids.",
+     "accept": [
+      "44 chromosomes with 2 chromatids each"
+     ]
+    }
+   ],
+   "sample": "The 44 chromosomes form 44/2 = 22 tetrads. The DNA has been copied, so each chromosome has two chromatids: 44 × 2 = 88."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "List the kinds of gametes the male can make for these two genes and their expected shares. Explain in terms of metaphase I why the shares are equal.",
+   "rubric": [
+    {
+     "point": "<i>RD</i>, <i>Rd</i>, <i>rD</i> and <i>rd</i>, 1/4 each.",
+     "accept": [
+      "four kinds in equal shares"
+     ]
+    },
+    {
+     "point": "The two chromosome pairs line up separately, and each can face either way, so all four mixes are equally likely.",
+     "accept": [
+      "independent assortment of the two tetrads, explained by how they face"
+     ]
+    }
+   ],
+   "sample": "He makes <i>RD</i>, <i>Rd</i>, <i>rD</i> and <i>rd</i>, 1/4 each. The tetrad with the <i>R</i> gene faces either pole, whatever the tetrad with the <i>D</i> gene does. The two ways of lining up are equally common, and together they give the four kinds in equal shares."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate chi-square for the 1:1:1:1 ratio. Show the expected counts.",
+   "rubric": [
+    {
+     "point": "Expected count: 80/4 = 20 in each class.",
+     "accept": [
+      "20, 20, 20, 20"
+     ]
+    },
+    {
+     "point": "Chi-square = (25 + 16 + 4 + 1)/20 = 2.3.",
+     "accept": [
+      "2.3"
+     ]
+    }
+   ],
+   "sample": "Each class expects 80/4 = 20. The gaps are 5, −4, −2 and 1. Chi-square is $\\frac{25 + 16 + 4 + 1}{20} = \\frac{46}{20} = 2.3$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "chiSquare",
+      "args": [
+       [
+        25,
+        16,
+        18,
+        21
+       ],
+       [
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 46,
+       "why": "You added the squared gaps but did not divide by the expected count, 20."
+      },
+      {
+       "from": {
+        "fn": "chiSquare",
+        "args": [
+         [
+          25,
+          16,
+          18,
+          21
+         ],
+         [
+          9,
+          3,
+          3,
+          1
+         ]
+        ]
+       },
+       "why": "That uses 9:3:3:1. A testcross gives 1:1:1:1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What do you conclude about the null hypothesis? Give the degrees of freedom and say what the result does not show.",
+   "rubric": [
+    {
+     "point": "3 degrees of freedom, and 2.3 is below 7.81, so fail to reject.",
+     "accept": [
+      "df = 3 with the right comparison"
+     ]
+    },
+    {
+     "point": "It does not prove that the genes are on different chromosomes. The data are just consistent with it.",
+     "accept": [
+      "a fit is not proof"
+     ]
+    }
+   ],
+   "sample": "There are 4 − 1 = 3 degrees of freedom, so the critical value is 7.81. Since 2.3 is smaller, we fail to reject 1:1:1:1. The data are consistent with independent assortment. They do not prove it."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The next litter has 4 young. What is the chance that at least one of them has long fur and spots?",
+   "rubric": [
+    {
+     "point": "The chance for one is 1/4, so the chance of none in four is (3/4)<sup>4</sup> = 0.32.",
+     "accept": [
+      "uses 3/4 four times"
+     ]
+    },
+    {
+     "point": "At least one: 1 − 0.32 = 0.68.",
+     "accept": [
+      "175/256"
+     ]
+    }
+   ],
+   "sample": "Each young rabbit is <i>rrdd</i> with a chance of 1/4. None of four: $\\left(\\frac{3}{4}\\right)^4 = 0.316$. At least one: $1 - 0.316 = 0.68$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "atLeastOne",
+      "args": [
+       0.25,
+       4
+      ]
+     },
+     "prob": true,
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "value": 1,
+       "why": "You added 1/4 four times. Find the chance of none and subtract it from 1."
+      },
+      {
+       "from": {
+        "fn": "pow",
+        "args": [
+         0.75,
+         4
+        ]
+       },
+       "why": "That is the chance of none. Subtract it from 1."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
