@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "trophic-cascades-s1": {
+   "kind": "quantitative",
+   "title": "Three ponds, three food chains",
+   "text": "Small ponds were set up in the same way, apart from the fish. In late summer the water flea <i>Daphnia</i>, which eats algae, and chlorophyll, a measure of algae, were counted.",
+   "invented": true,
+   "table": {
+    "caption": "Fish, water fleas and algae (invented data for practice)",
+    "cols": [
+     "Fish in the pond",
+     "<i>Daphnia</i> per liter",
+     "Chlorophyll (µg/L)"
+    ],
+    "rows": [
+     [
+      "None",
+      "60",
+      "4"
+     ],
+     [
+      "Minnows, which eat <i>Daphnia</i>",
+      "8",
+      "24"
+     ],
+     [
+      "Minnows and pike, which eat minnows",
+      "44",
+      "6"
+     ]
+    ]
+   }
+  },
+  "trophic-cascades-s2": {
+   "kind": "quantitative",
+   "title": "More nutrients, longer chains",
+   "text": "Tanks have either two levels (algae and snails) or three (algae, snails and crayfish that eat snails). Half of them get extra nutrients. Values are g of dry mass per tank.",
+   "invented": true,
+   "table": {
+    "caption": "Nutrients and number of levels (invented data for practice)",
+    "cols": [
+     "Levels",
+     "Nutrients",
+     "Algae",
+     "Snails",
+     "Crayfish"
+    ],
+    "rows": [
+     [
+      "Two",
+      "low",
+      "10",
+      "20",
+      "none"
+     ],
+     [
+      "Two",
+      "high",
+      "11",
+      "47",
+      "none"
+     ],
+     [
+      "Three",
+      "low",
+      "26",
+      "6",
+      "9"
+     ],
+     [
+      "Three",
+      "high",
+      "58",
+      "7",
+      "21"
+     ]
+    ]
+   }
+  },
+  "trophic-cascades-s3": {
+   "kind": "quantitative",
+   "title": "Islands without predators",
+   "text": "In 1986 a new reservoir in Venezuela turned hilltops into islands. The smallest ones had no jaguars, large snakes or eagles. Some years later animals were counted there and on the mainland.",
+   "source": "Terborgh and colleagues, Science 294 (2001), numbers as reported by Duke University",
+   "table": {
+    "caption": "Plant eaters on islands of Lago Guri",
+    "cols": [
+     "Group",
+     "Small islands compared with the mainland"
+    ],
+    "rows": [
+     [
+      "Howler monkeys",
+      "about 1,000 per km², against 20 to 40"
+     ],
+     [
+      "Rodents",
+      "35 times as many caught"
+     ],
+     [
+      "Iguanas",
+      "10 times as many"
+     ],
+     [
+      "Leaf-cutter ants",
+      "100 times as many colonies"
+     ]
+    ]
+   }
+  },
+  "trophic-cascades-s4": {
+   "kind": "quantitative",
+   "title": "Canyons with and without coyotes",
+   "text": "Patches of shrubland are left between houses in a coastal city. Some still have coyotes. Coyotes chase and kill house cats.",
+   "invented": true,
+   "table": {
+    "caption": "Coyotes, cats and birds (invented data for practice)",
+    "cols": [
+     "Patches",
+     "Cats per km²",
+     "Shrub bird species"
+    ],
+    "rows": [
+     [
+      "With coyotes (10 patches)",
+      "3",
+      "8.1"
+     ],
+     [
+      "Without coyotes (10 patches)",
+      "12",
+      "4.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-trophic-cascades-1",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a trophic cascade?",
+   "options": [
+    "The loss of energy from each trophic level to the next",
+    "The flow of dead matter down to the sea floor",
+    "An effect of a predator that is passed on to levels below its prey",
+    "The spread of a species into a new region"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cascade takes at least three levels: predator, prey and the food of the prey.",
+    "options": [
+     "That is about trophic efficiency.",
+     "Matter sinks there. No interactions are passed on.",
+     "Right: fewer prey, and so more of what the prey eat.",
+     "That is an invasion."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-2",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor do minnows raise the chlorophyll, compared with no fish?",
+   "stimulus": "trophic-cascades-s1",
+   "why": {
+    "correct": "$\\frac{24}{4} = 6$ times, though minnows do not feed the algae. They eat the animals that eat algae."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the difference in µg/L. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-3",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The strength of a cascade is often given as ln(algae with predators/algae without predators). What is it for adding pike to ponds with minnows?",
+   "stimulus": "trophic-cascades-s1",
+   "why": {
+    "correct": "$\\ln\\frac{6}{24} = \\ln 0.25 = -1.39$. The minus sign means that pike lower the algae."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ln",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        4
+       ]
+      },
+      "why": "You turned the ratio over. Algae with pike, 6, go on top."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the ratio. Take its natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-4",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the water with pike clear?",
+   "stimulus": "trophic-cascades-s1",
+   "options": [
+    "Pike eat algae",
+    "Pike eat minnows, so more <i>Daphnia</i> live and graze",
+    "Pike use up the nutrients of the algae",
+    "Pike eat <i>Daphnia</i>, so these cannot stir up mud"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Down the chain the signs alternate: pike up, minnows down, <i>Daphnia</i> up, algae down.",
+    "options": [
+     "Pike eat fish.",
+     "Right: this chain has four levels, and the effect skips from level to level.",
+     "Fish give off nutrients in their waste.",
+     "Grown pike eat fish, and <i>Daphnia</i> rise from 8 to 44."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-5",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town wants clearer water in its lake without lowering nutrients. Which step follows from these ponds?",
+   "stimulus": "trophic-cascades-s1",
+   "options": [
+    "Add more minnows, so that they eat the algae",
+    "Take out the pike, so that more small fish survive",
+    "Remove <i>Daphnia</i>, since they make the water cloudy",
+    "Take out small fish or add pike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It often has to be repeated, since small fish come back quickly.",
+    "options": [
+     "Minnows made the water greener.",
+     "More small fish mean fewer <i>Daphnia</i>.",
+     "They graze the algae.",
+     "Right: this is biomanipulation. It works best when nutrients are lowered as well."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-6",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do extra nutrients raise the snails in tanks with two levels?",
+   "stimulus": "trophic-cascades-s2",
+   "why": {
+    "correct": "$\\frac{47 - 20}{20} = 135\\%$. The algae hardly change: the snails eat what is added."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      27,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        27,
+        47
+       ]
+      },
+      "why": "Divide by the starting value, 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-7",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where does the extra production go in tanks with three levels?",
+   "stimulus": "trophic-cascades-s2",
+   "options": [
+    "Into algae and crayfish, but not snails",
+    "Into snails, since they eat the algae",
+    "Into all three levels to the same degree",
+    "Into algae alone, since they take up the nutrients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The top level and each second level below it respond. This is what the exploitation ecosystem hypothesis predicts.",
+    "options": [
+     "Right: crayfish keep the snails low, so the algae can grow, and the crayfish grow on the extra snails.",
+     "Snails stay at 6 to 7 g.",
+     "Algae and crayfish more than double, and snails do not.",
+     "Crayfish rise from 9 to 21 g."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-8",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fish that eats crayfish is added to rich tanks with three levels. What does the hypothesis predict?",
+   "stimulus": "trophic-cascades-s2",
+   "options": [
+    "More algae, since one more level needs more food",
+    "More crayfish, since the fish leave them more snails",
+    "Fewer algae, since snails are set free from crayfish",
+    "No change below the crayfish"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With an odd number of levels the plants do well, with an even number they are grazed down.",
+    "options": [
+     "Demand at the top does not make algae grow.",
+     "Fish eat crayfish, so these decline.",
+     "Right: with four levels the snails increase, and they graze the algae down.",
+     "Effects are passed on as far as the algae."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-9",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Take 30 howler monkeys per km² for the mainland. How many times as dense are they on the small islands?",
+   "stimulus": "trophic-cascades-s3",
+   "why": {
+    "correct": "$\\frac{1000}{30} = 33$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 970,
+      "why": "That is the difference. Divide to get a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-10",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was found among the young trees on these islands?",
+   "stimulus": "trophic-cascades-s3",
+   "options": [
+    "Far more seedlings, since monkeys spread seeds",
+    "Far fewer seedlings and saplings of most canopy trees",
+    "The same number, since trees do not depend on jaguars",
+    "More seedlings of each species, since islands get more light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three levels: predators, plant eaters, trees. Take away the first, and the third suffers.",
+    "options": [
+     "Plant eaters at such densities eat most seedlings.",
+     "Right: the plant eaters had no enemies and ate the next generation of the forest.",
+     "They do, through the plant eaters.",
+     "Light helps little if the plants are eaten."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-11",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says that the animals did not multiply but were crowded together by the rising water. What would test this best?",
+   "stimulus": "trophic-cascades-s3",
+   "options": [
+    "Count the trees on the islands once more",
+    "Look for jaguars on the mainland",
+    "Compare the islands with each other in the first weeks",
+    "See if the densities stay high for many years and new young are born"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It also helps to compare with islands large enough to have kept some predators.",
+    "options": [
+     "This does not tell where the animals came from.",
+     "Their presence there is not in doubt.",
+     "Crowding would show then, but so would nothing else.",
+     "Right: crowding by the flood would fade as the extra animals starve. Lasting high numbers need another cause."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-12",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many cats are there where coyotes are missing?",
+   "stimulus": "trophic-cascades-s4",
+   "why": {
+    "correct": "$\\frac{12}{3} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-13",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rise in cats an example of?",
+   "stimulus": "trophic-cascades-s4",
+   "options": [
+    "Mesopredator release",
+    "Bottom-up control",
+    "Competitive exclusion",
+    "Prey switching"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kevin Crooks and Michael Soulé (1999) described such a case for real canyons in San Diego.",
+    "options": [
+     "Right: the top predator is gone, and a middle-sized one increases.",
+     "That would mean more cats because of more food.",
+     "Coyotes chase and kill cats. They do not outcompete them for one resource.",
+     "That is a change in what one predator eats."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-14",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The patches without coyotes are also smaller. Why does this matter?",
+   "stimulus": "trophic-cascades-s4",
+   "options": [
+    "It does not, since each group has 10 patches",
+    "Small patches are easier to survey, so more birds are found",
+    "Small patches lose bird species even without cats",
+    "Small patches have fewer cats per km²"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare patches of the same size, or include size in the analysis.",
+    "options": [
+     "Equal numbers do not make the groups alike.",
+     "They had fewer bird species, not more.",
+     "Right: size and coyotes go together here, so their effects are mixed up.",
+     "The table shows more."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-15",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Wolves came back to Yellowstone in 1995. Later there were fewer elk, and in some valleys willows grew taller. A study of more than 20 years by Tom Hobbs and colleagues (2024) fenced out elk and built small dams like those of beavers. Willows grew tall just where there were both. What does this suggest?",
+   "options": [
+    "Wolves had no effect on elk or plants",
+    "Bringing back a predator does not always undo the changes its loss caused",
+    "Elk do not eat willows",
+    "Beavers are the top predators of the park"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How strong this cascade is remains debated. Elk hunting outside the park, bears, cougars and weather changed as well.",
+    "options": [
+     "The study says that less browsing is needed, but is not enough.",
+     "Right: while wolves were gone, beavers left and the streams cut down. The ground is drier now.",
+     "Fences helped, so they do.",
+     "Beavers eat plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-16",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations point to bottom-up control of the voles in a meadow? Select all that apply.",
+   "options": [
+    "Voles triple when owls and weasels are kept out",
+    "Voles double when the meadow is fertilized and grows more grass",
+    "Voles are scarce in years with many weasels",
+    "Voles increase when they are given extra seeds"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Both kinds of control can act in one place. The question is which is stronger now.",
+    "options": [
+     "That points to control from above.",
+     "Right: more food, more voles.",
+     "This fits control from above, or it may be chance.",
+     "Right: food was holding them back."
+    ]
+   }
+  },
+  {
+   "id": "eco-trophic-cascades-17",
+   "unit": "food-webs-energy",
+   "topic": "trophic-cascades",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the green world.",
+   "why": {
+    "correct": "Green does not mean edible. Both ideas have support."
+   },
+   "specific": {
+    "frame": "In 1960 Nelson Hairston, Frederick Smith and Lawrence Slobodkin asked why the land is green. Plant eaters are mostly not short of food, they said, because ___ keep them scarce. So plants are limited by ___. Critics add that much of the green is ___.",
+    "slots": {
+     "a": {
+      "label": "Who keeps them scarce",
+      "options": [
+       "predators",
+       "plants"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plants are their food here."
+      }
+     },
+     "b": {
+      "label": "Plants limited by",
+      "options": [
+       "resources such as light and water",
+       "plant eaters"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The argument is that there are too few of these to matter."
+      }
+     },
+     "c": {
+      "label": "The green is",
+      "options": [
+       "poor food, full of toxins and fiber",
+       "eaten by animals in the end"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most of it is not eaten alive."
+      }
+     }
+    },
+    "model": "Predators keep them scarce. So plants are limited by resources. Critics add that much of the green is poor food."
+   }
+  }
+ ]
+}
