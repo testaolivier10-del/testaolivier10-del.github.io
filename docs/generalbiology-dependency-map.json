@@ -6304,15 +6304,6 @@
    ]
   },
   {
-   "id": "animal-spindle-pole",
-   "term": "centrosome (pole of the spindle)",
-   "aliases": [],
-   "taughtIn": "mitosis-stages",
-   "dependsOn": [
-    "mitotic-spindle"
-   ]
-  },
-  {
    "id": "cell-cycle-checkpoint",
    "term": "checkpoint",
    "aliases": [
@@ -7497,6 +7488,106 @@
    "taughtIn": "dna-repair-telomeres",
    "dependsOn": [
     "telomere"
+   ]
+  },
+  {
+   "id": "central-dogma",
+   "term": "central dogma",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "dna",
+    "rna"
+   ]
+  },
+  {
+   "id": "gene-expression",
+   "term": "gene expression",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "central-dogma"
+   ]
+  },
+  {
+   "id": "transcription",
+   "term": "transcription",
+   "aliases": [
+    "transcribed",
+    "transcribe"
+   ],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "dna",
+    "rna"
+   ]
+  },
+  {
+   "id": "translation",
+   "term": "translation",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "rna",
+    "polypeptide"
+   ]
+  },
+  {
+   "id": "messenger-rna",
+   "term": "messenger RNA",
+   "aliases": [
+    "mRNA"
+   ],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "rna"
+   ]
+  },
+  {
+   "id": "codon",
+   "term": "codon",
+   "aliases": [
+    "base triplet"
+   ],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "messenger-rna"
+   ]
+  },
+  {
+   "id": "genetic-code",
+   "term": "genetic code",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "codon"
+   ]
+  },
+  {
+   "id": "start-codon",
+   "term": "start codon",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "codon"
+   ]
+  },
+  {
+   "id": "stop-codon",
+   "term": "stop codon",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "codon"
+   ]
+  },
+  {
+   "id": "reading-frame",
+   "term": "reading frame",
+   "aliases": [],
+   "taughtIn": "central-dogma-code",
+   "dependsOn": [
+    "codon"
    ]
   }
  ],

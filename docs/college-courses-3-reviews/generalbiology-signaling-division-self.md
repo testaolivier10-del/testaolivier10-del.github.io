@@ -23,8 +23,8 @@ Titles and settings of the sets in AP Biology, Genetics and Cell Biology on the 
 only. The other sets were not searched.
 
 ## Open points
-- Chromosome is a concept here, labeled "chromosome (of a eukaryote)", so that chapter 4 may use the plain word. "Centrosome" is labeled the same way.
-  If chapter 4 teaches either, drop the entry here.
+- Chromosome is a concept here, labeled "chromosome (of a eukaryote)", so that chapter 4 may use the plain word.
+  If chapter 4 comes to teach it, drop the entry here. "Centrosome" belongs to 4.5, and 9.4 refers back to it.
 - "Hormone" and "receptor" are not concept terms, because chapters 2 to 5 use the words. The concepts are "endocrine signaling" and "cell receptor".
 - Prometaphase is taught as the late part of prophase, with a line that many classes count it that way.
 - Cancer is one paragraph without the word tumor or named genes, since 14.5 owns them.
