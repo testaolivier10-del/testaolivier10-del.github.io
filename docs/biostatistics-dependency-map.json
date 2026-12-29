@@ -6497,8 +6497,7 @@
    "id": "fixed-effect",
    "term": "fixed effect",
    "aliases": [
-    "fixed effects",
-    "fixed factor"
+    "fixed effects"
    ],
    "taughtIn": "nested-random-effects",
    "dependsOn": [
@@ -7322,6 +7321,79 @@
    "taughtIn": "logistic-regression-idea",
    "dependsOn": [
     "logistic-curve"
+   ]
+  },
+  {
+   "id": "adjusted-odds-ratio",
+   "term": "adjusted odds ratio",
+   "aliases": [
+    "adjusted odds ratios",
+    "aOR"
+   ],
+   "taughtIn": "logistic-odds-ratios",
+   "dependsOn": [
+    "odds-ratio",
+    "logistic-regression"
+   ]
+  },
+  {
+   "id": "wald-test",
+   "term": "Wald test",
+   "aliases": [
+    "Wald chi-square"
+   ],
+   "taughtIn": "logistic-odds-ratios",
+   "dependsOn": [
+    "logistic-regression",
+    "standard-error"
+   ]
+  },
+  {
+   "id": "events-per-variable",
+   "term": "events per variable",
+   "aliases": [],
+   "taughtIn": "logistic-odds-ratios",
+   "dependsOn": [
+    "logistic-regression",
+    "overfitting"
+   ]
+  },
+  {
+   "id": "calibration-of-model",
+   "term": "calibration",
+   "aliases": [
+    "calibration plot",
+    "well calibrated",
+    "Hosmer-Lemeshow test"
+   ],
+   "taughtIn": "logistic-odds-ratios",
+   "dependsOn": [
+    "logistic-regression"
+   ]
+  },
+  {
+   "id": "poisson-regression",
+   "term": "Poisson regression",
+   "aliases": [
+    "log-linear regression for counts"
+   ],
+   "taughtIn": "logistic-odds-ratios",
+   "dependsOn": [
+    "poisson-distribution",
+    "maximum-likelihood-estimate"
+   ]
+  },
+  {
+   "id": "rate-ratio",
+   "term": "rate ratio",
+   "aliases": [
+    "rate ratios",
+    "incidence rate ratio"
+   ],
+   "taughtIn": "logistic-odds-ratios",
+   "dependsOn": [
+    "incidence-rate",
+    "poisson-regression"
    ]
   },
   {
