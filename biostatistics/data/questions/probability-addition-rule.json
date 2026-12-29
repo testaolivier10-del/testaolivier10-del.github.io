@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "probability-addition-rule-s1": {
+   "kind": "quantitative",
+   "title": "What barn owls eat",
+   "text": "An owl swallows its prey whole and coughs up the bones in a pellet. A class takes apart 200 pellets from one barn and writes down the main prey in each.",
+   "invented": true,
+   "table": {
+    "caption": "Main prey in 200 pellets (invented data for practice)",
+    "cols": [
+     "Main prey",
+     "Pellets"
+    ],
+    "rows": [
+     [
+      "Vole",
+      "96"
+     ],
+     [
+      "Shrew",
+      "44"
+     ],
+     [
+      "Mouse",
+      "36"
+     ],
+     [
+      "Bird",
+      "16"
+     ],
+     [
+      "Other",
+      "8"
+     ]
+    ]
+   }
+  },
+  "probability-addition-rule-s2": {
+   "kind": "quantitative",
+   "title": "Frogs with a fungus and mites",
+   "text": "A biologist checks 250 frogs from one lake for a skin fungus and for mites.",
+   "invented": true,
+   "table": {
+    "caption": "What was found on 250 frogs (invented data for practice)",
+    "cols": [
+     "",
+     "Mites",
+     "No mites",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Fungus",
+      "20",
+      "40",
+      "60"
+     ],
+     [
+      "No fungus",
+      "25",
+      "165",
+      "190"
+     ],
+     [
+      "Total",
+      "45",
+      "205",
+      "250"
+     ]
+    ]
+   }
+  },
+  "probability-addition-rule-s3": {
+   "kind": "quantitative",
+   "title": "Three owlets",
+   "text": "A pair of owls raises three owlets. Suppose each is female or male with equal chance. The table lists the sample space, in order of hatching: F for female, M for male. All 8 outcomes are equally likely.",
+   "invented": true,
+   "table": {
+    "caption": "The sample space (invented data for practice)",
+    "cols": [
+     "Females",
+     "Outcomes"
+    ],
+    "rows": [
+     [
+      "3",
+      "FFF"
+     ],
+     [
+      "2",
+      "FFM, FMF, MFF"
+     ],
+     [
+      "1",
+      "FMM, MFM, MMF"
+     ],
+     [
+      "0",
+      "MMM"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-probability-addition-rule-1",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a probability of 0.3 mean?",
+   "options": [
+    "The event will happen 3 times in the next 10 trials",
+    "In the long run it happens in about 30% of trials",
+    "The event is unlikely, so it will not happen next time",
+    "We are 30% sure that the calculation is right"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a very long series of trials and ask for the proportion.",
+    "options": [
+     "It may happen 1 or 5 times in 10. The figure is about the long run.",
+     "Right: that is what a probability describes.",
+     "Events with probability 0.3 happen quite often.",
+     "It describes the event and not the calculation."
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-2",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A pellet is picked at random from the 200. What is the probability that its main prey is a vole?",
+   "stimulus": "probability-addition-rule-s1",
+   "why": {
+    "correct": "$\\frac{96}{200} = 0.48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      96,
+      200
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        104
+       ]
+      },
+      "why": "You divided by the other pellets. Divide by all 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-3",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that the main prey is a shrew or a mouse?",
+   "stimulus": "probability-addition-rule-s1",
+   "why": {
+    "correct": "A pellet has one main prey, so the two cannot both be true. Add: $\\frac{44}{200} + \\frac{36}{200} = 0.22 + 0.18 = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        44,
+        36
+       ]
+      },
+      200
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          44,
+          200
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          36,
+          200
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied. For \"or\" with events that exclude each other, add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-4",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability that the main prey is not a bird?",
+   "stimulus": "probability-addition-rule-s1",
+   "why": {
+    "correct": "$1 - \\frac{16}{200} = 1 - 0.08 = 0.92$. That is faster than adding the other four rows."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        16,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        200
+       ]
+      },
+      "why": "That is the probability that it is a bird. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-5",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The class uses 0.48 as the probability of a vole for all pellets of this owl. When is that reasonable?",
+   "stimulus": "probability-addition-rule-s1",
+   "options": [
+    "If the 200 pellets are like a random sample of its pellets",
+    "If the owl eats exactly 48 voles in each 100 meals",
+    "If 0.48 is close enough to one half to be a coin toss",
+    "If a second class gets the same count of 96"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pellets from one winter could mislead about the summer. A relative frequency estimates a probability when the trials are alike.",
+    "options": [
+     "Right: then 0.48 is an estimate of the long-run proportion.",
+     "A probability does not promise exact counts.",
+     "No reason is needed for it to be near one half.",
+     "Another set would give a slightly different count, and that is no problem."
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-6",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One of these frogs is picked at random. What is the probability that it has the fungus or mites (or both)? Write the setup, then give the number.",
+   "stimulus": "probability-addition-rule-s2",
+   "why": {
+    "correct": "$\\frac{60}{250} + \\frac{45}{250} - \\frac{20}{250} = \\frac{85}{250} = 0.34$. The 20 frogs with both were in each of the two counts, so take them out once."
+   },
+   "setup": {
+    "answer": "60/250 + 45/250 - 20/250",
+    "mistakes": [
+     {
+      "expr": "60/250 + 45/250",
+      "why": "The 20 frogs with both were counted twice. Subtract them once."
+     },
+     {
+      "expr": "60/250 + 45/250 - 2*20/250",
+      "why": "You removed the frogs with both completely. They do have the fungus or mites."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           60,
+           45
+          ]
+         },
+         20
+        ]
+       },
+       250
+      ]
+     },
+     "prob": true,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-7",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that the frog has neither?",
+   "stimulus": "probability-addition-rule-s2",
+   "why": {
+    "correct": "The table shows 165 of 250, which is 0.66. The complement gives the same: $1 - 0.34 = 0.66$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      165,
+      250
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          105,
+          250
+         ]
+        }
+       ]
+      },
+      "why": "You used 105 frogs with something. The 20 frogs with both were counted twice in that number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-8",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the probability that the frog has exactly one of the two?",
+   "stimulus": "probability-addition-rule-s2",
+   "why": {
+    "correct": "Fungus alone: 40. Mites alone: 25. $\\frac{65}{250} = 0.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        40,
+        25
+       ]
+      },
+      250
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        85,
+        250
+       ]
+      },
+      "why": "That includes the 20 frogs with both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-9",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Are \"has the fungus\" and \"has mites\" mutually exclusive in these frogs?",
+   "stimulus": "probability-addition-rule-s2",
+   "options": [
+    "Yes, because they are two different illnesses",
+    "Yes, because most frogs have neither of them",
+    "No, because more frogs have fungus than mites",
+    "No, because 20 frogs have both"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the \"both\" cell. If it holds anyone, you have to subtract.",
+    "options": [
+     "Different illnesses can strike the same frog.",
+     "The number with neither does not matter here.",
+     "Unequal numbers do not decide it.",
+     "Right: events are mutually exclusive when they cannot both happen."
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-10",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the probability of exactly two females?",
+   "stimulus": "probability-addition-rule-s3",
+   "why": {
+    "correct": "3 of the 8 outcomes have two females: $\\frac{3}{8} = 0.375$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      8
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "The four rows are not equally likely. Count outcomes, and there are 8."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "Two of three is what you hope for, not how often it happens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-11",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that at least one of the three is male?",
+   "stimulus": "probability-addition-rule-s3",
+   "why": {
+    "correct": "The complement is \"no male\", which is FFF alone: $1 - \\frac{1}{8} = \\frac{7}{8} = 0.875$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7,
+      8
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        8
+       ]
+      },
+      "why": "That is exactly one male. \"At least one\" also covers two and three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-12",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the probability that all three have the same sex?",
+   "stimulus": "probability-addition-rule-s3",
+   "why": {
+    "correct": "FFF or MMM. They exclude each other, so add: $\\frac{1}{8} + \\frac{1}{8} = \\frac{2}{8} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That covers just one sex. Add the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-13",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these cannot be a set of probabilities for the four genotypes in a certain cross?",
+   "options": [
+    "0.25, 0.25, 0.25, 0.25",
+    "0.70, 0.10, 0.10, 0.10",
+    "0.40, 0.30, 0.20, 0.20",
+    "0.50, 0.50, 0.00, 0.00"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two checks: each number lies from 0 to 1, and together they make 1.",
+    "options": [
+     "They add to 1 and none is negative.",
+     "They add to 1. Outcomes do not have to be equally likely.",
+     "Right: they add to 1.10. The probabilities of all outcomes have to add to 1.",
+     "They add to 1. An outcome may have probability 0."
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-14",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A seed company says that 80% of its seeds sprout. You sow 10 and 6 sprout. What does the law of large numbers say?",
+   "options": [
+    "The next 10 seeds will do better, to make up for these",
+    "Over thousands of seeds the proportion should settle near 80%",
+    "The company is wrong, because 60% is not 80%",
+    "With 10 seeds the proportion should be 80%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early luck is not paid back. It is swamped by the many trials that follow.",
+    "options": [
+     "Seeds do not know what the first ten did.",
+     "Right, if the claim is true. Ten seeds can easily give 60%.",
+     "A gap like this is common with 10 seeds.",
+     "Small sets of trials jump around a lot."
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-15",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student has blood type O with probability 0.45, A with 0.40, B with 0.11 and AB with 0.04. (Rounded figures of the kind given for the United States.) Which statements are right? Select all that apply.",
+   "options": [
+    "P(A or B) = 0.40 × 0.11",
+    "P(not O) = 0.55",
+    "The four types are mutually exclusive",
+    "P(A or AB) = 0.40 + 0.04 − 0.40 × 0.04"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Check whether the events can happen together before you add.",
+    "options": [
+     "Not right: \"or\" calls for adding here, which gives 0.51.",
+     "Right: $1 - 0.45 = 0.55$.",
+     "Right: each person has one of them, and that is why they add to 1.",
+     "Not right: nobody has both types, so there is nothing to subtract. It is 0.44."
+    ]
+   }
+  },
+  {
+   "id": "bst-probability-addition-rule-16",
+   "unit": "probability-rules",
+   "topic": "probability-addition-rule",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a park, 30% of the trees are oaks and 25% are over 100 years old. 12% are both. Complete the statement.",
+   "why": {
+    "correct": "0.30 + 0.25 − 0.12 = 0.43, and 1 − 0.43 = 0.57."
+   },
+   "specific": {
+    "frame": "P(oak or over 100 years) is ___. The two events are ___. The probability of neither is ___.",
+    "slots": {
+     "a": {
+      "label": "Or",
+      "options": [
+       "0.43",
+       "0.55",
+       "0.075"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You counted the old oaks twice. Subtract 0.12.",
+       "2": "You multiplied. \"Or\" starts with adding."
+      }
+     },
+     "b": {
+      "label": "Kind of events",
+      "options": [
+       "not mutually exclusive",
+       "mutually exclusive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "12% of the trees are both."
+      }
+     },
+     "c": {
+      "label": "Neither",
+      "options": [
+       "0.57",
+       "0.45"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1 − 0.55, which counts the old oaks twice."
+      }
+     }
+    },
+    "model": "P(oak or over 100 years) is 0.43. The two events are not mutually exclusive. The probability of neither is 0.57."
+   }
+  }
+ ]
+}
