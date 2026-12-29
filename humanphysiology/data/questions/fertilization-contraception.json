@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "fertilization-contraception-s1": {
+   "kind": "quantitative",
+   "title": "Methods compared",
+   "text": "The table shows how many of 100 women become pregnant within the first year of using a method. Typical use counts everyone who says they use it, with all mistakes. Perfect use means correct use each time.",
+   "source": "Guttmacher Institute, Contraceptive Effectiveness in the United States, fact sheet of April 2020",
+   "table": {
+    "caption": "Pregnancies in the first year",
+    "cols": [
+     "Method",
+     "Typical use (%)",
+     "Perfect use (%)"
+    ],
+    "rows": [
+     [
+      "Implant or IUD",
+      "under 1",
+      "under 1"
+     ],
+     [
+      "Injection every 3 months",
+      "4",
+      "under 1"
+     ],
+     [
+      "Pill, patch or ring",
+      "7",
+      "under 1"
+     ],
+     [
+      "Male condom",
+      "13",
+      "2"
+     ],
+     [
+      "Internal condom",
+      "21",
+      "5"
+     ]
+    ]
+   }
+  },
+  "fertilization-contraception-s2": {
+   "kind": "quantitative",
+   "title": "Which days count?",
+   "text": "In an invented study, couples who hoped for a pregnancy had sex on a single day in the fertile part of the cycle. Ovulation was dated with daily hormone tests. Real studies have found a similar pattern.",
+   "invented": true,
+   "table": {
+    "caption": "Day of sex and pregnancy (invented data for practice)",
+    "cols": [
+     "Day (0 is the day of ovulation)",
+     "Pregnancies per 100 cycles"
+    ],
+    "rows": [
+     [
+      "−6",
+      "0"
+     ],
+     [
+      "−5",
+      "8"
+     ],
+     [
+      "−4",
+      "13"
+     ],
+     [
+      "−3",
+      "15"
+     ],
+     [
+      "−2",
+      "26"
+     ],
+     [
+      "−1",
+      "30"
+     ],
+     [
+      "0",
+      "27"
+     ],
+     [
+      "+1",
+      "0"
+     ]
+    ]
+   }
+  },
+  "fertilization-contraception-s3": {
+   "kind": "quantitative",
+   "title": "Sperm and eggs in a dish",
+   "text": "Eggs from an invented animal study were mixed with sperm. An egg counts as fertilized when a sperm nucleus is inside it.",
+   "invented": true,
+   "table": {
+    "caption": "What fertilization needs (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Treatment",
+     "Fertilized",
+     "More than one sperm inside"
+    ],
+    "rows": [
+     [
+      "1",
+      "sperm fresh from semen, 1 hour with the eggs",
+      "3%",
+      "0%"
+     ],
+     [
+      "2",
+      "sperm kept in fluid like that of the tube for 5 hours, then 1 hour with the eggs",
+      "74%",
+      "2%"
+     ],
+     [
+      "3",
+      "as dish 2, without Ca<sup>2+</sup>",
+      "0%",
+      "0%"
+     ],
+     [
+      "4",
+      "as dish 2, egg vesicles kept from fusing",
+      "71%",
+      "38%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-fertilization-contraception-1",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does a sperm usually meet the egg?",
+   "options": [
+    "In the wide outer part of the uterine tube",
+    "In the hollow space of the uterus",
+    "On the surface of the ovary",
+    "In the canal of the cervix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The embryo then travels toward the uterus while it divides.",
+    "options": [
+     "Right: the egg is still near the ovary when it is fertilized.",
+     "The embryo arrives there about 4 days later.",
+     "The egg is swept into the tube within minutes.",
+     "Sperm pass through it on the way up."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-2",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of 2,000 women whose partners use male condoms in the typical way, how many become pregnant in the first year?",
+   "stimulus": "fertilization-contraception-s1",
+   "why": {
+    "correct": "2,000 × 0.13 = 260."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      0.13
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is for perfect use, 2%."
+     },
+     {
+      "value": 140,
+      "why": "That is the pill, 7%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-3",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the 7% for typical use of the pill stayed the same each year. Write the setup for the chance, in percent, of at least one pregnancy in 3 years. Then give the number.",
+   "stimulus": "fertilization-contraception-s1",
+   "why": {
+    "correct": "The chance of none in 3 years is 0.93 × 0.93 × 0.93 = 0.804. The chance of at least one is 1 − 0.804 = 0.196, about 20%."
+   },
+   "setup": {
+    "answer": "(1 - 0.93^3) * 100",
+    "mistakes": [
+     {
+      "expr": "0.07 * 3 * 100",
+      "why": "Adding counts some women twice. Multiply the chances of no pregnancy, then subtract from 1."
+     },
+     {
+      "expr": "0.93^3 * 100",
+      "why": "That is the chance of no pregnancy in 3 years."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "pow",
+          "args": [
+           0.93,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-4",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are typical use and perfect use so close for the implant and the IUD?",
+   "stimulus": "fertilization-contraception-s1",
+   "options": [
+    "They contain much more hormone than a pill",
+    "They were tested in women who seldom ovulate",
+    "Once in place, there is nothing to remember",
+    "They work after a pregnancy has begun"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Typical use tells you about people and method together. Perfect use tells you about the method.",
+    "options": [
+     "An implant releases very little, and one type of IUD has no hormone.",
+     "The figures come from women who could become pregnant.",
+     "Right: the gap between the columns is made of missed pills and misused condoms.",
+     "They act before a pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-5",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple switches from a daily pill to an injection every three months. What does the table suggest, for people with typical use?",
+   "stimulus": "fertilization-contraception-s1",
+   "options": [
+    "Their risk of pregnancy rises, as the drug is given less often",
+    "Their risk falls, because fewer steps depend on them",
+    "Their risk stays the same, as both contain a progestin",
+    "Their risk falls to zero as long as they are on time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fewer chances for a mistake, the closer typical use comes to perfect use.",
+    "options": [
+     "The table shows 4% against 7%.",
+     "Right: four visits a year replace 365 pills, and the rate goes from 7% to 4%.",
+     "The perfect-use figures are alike. The typical ones are not.",
+     "Even with perfect use the figure is under 1%, which is not zero."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-6",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "On how many days of the cycle can sex lead to a pregnancy in these data?",
+   "stimulus": "fertilization-contraception-s2",
+   "why": {
+    "correct": "Days −5 to 0: six days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Count the day of ovulation too."
+     },
+     {
+      "value": 8,
+      "why": "Two of the eight rows show zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-7",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the five days before ovulation count, but not the day after?",
+   "stimulus": "fertilization-contraception-s2",
+   "options": [
+    "Eggs wait for five days, and sperm die within hours",
+    "Eggs are released several times in the five days before",
+    "Sperm need five days until they can fertilize an egg",
+    "Sperm can wait up to five days, and the egg lives one day at most"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sperm stay alive in the thin mucus that estradiol brings about before ovulation.",
+    "options": [
+     "It is the other way round.",
+     "One egg is released, on day 0.",
+     "They need some hours. Sex on day 0 also led to pregnancies.",
+     "Right: sperm can be there early, but an egg cannot wait for them."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-8",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A woman has regular 31-day cycles with a luteal phase of 14 days. On which cycle day does her fertile time begin, by these data?",
+   "stimulus": "fertilization-contraception-s2",
+   "why": {
+    "correct": "Ovulation: 31 − 14 = day 17. Five days earlier: day 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        14
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the day of ovulation. The fertile time starts 5 days before."
+     },
+     {
+      "value": 9,
+      "why": "That takes day 14 as the day of ovulation, but her cycle is longer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-9",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the 5 hours in dish 2 give the sperm?",
+   "stimulus": "fertilization-contraception-s3",
+   "options": [
+    "Time to finish the second division of meiosis",
+    "Capacitation, so they can respond to the egg",
+    "Time to grow an acrosome at the tip of the head",
+    "A larger number, because they divide in the fluid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This was a key discovery. Without it, fertilization in a dish did not work.",
+    "options": [
+     "Sperm finished meiosis weeks ago, in the testis.",
+     "Right: their membrane changes and their strokes get stronger.",
+     "It formed in the testis.",
+     "Sperm do not divide."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-10",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Name the most likely reason why nothing happens in dish 3.",
+   "stimulus": "fertilization-contraception-s3",
+   "options": [
+    "The acrosome is not released",
+    "The egg has too many chromosomes",
+    "The zona pellucida has dissolved",
+    "The sperm run out of ATP at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Exocytosis needs Ca<sup>2+</sup>, in a neuron, in a beta cell and in a sperm.",
+    "options": [
+     "Right: like other vesicles, it needs Ca<sup>2+</sup> to flow in before it can fuse.",
+     "The eggs are the same as in the other dishes.",
+     "That would make it easier to get in.",
+     "They can still make ATP without Ca<sup>2+</sup> outside."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-11",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does dish 4 show about the egg’s vesicles?",
+   "stimulus": "fertilization-contraception-s3",
+   "options": [
+    "They draw the first sperm toward the egg",
+    "They supply the energy for the first divisions",
+    "They keep further sperm out after the first",
+    "They break down sperm that have fused"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Their enzymes cut the zona proteins that sperm bind to.",
+    "options": [
+     "Fertilization was about as common as in dish 2.",
+     "The data say nothing about later divisions.",
+     "Right: without them, 38% of the eggs had more than one.",
+     "More than one sperm got in because the zona pellucida stayed open."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-12",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An egg takes in two ordinary sperm. How many chromosomes does the result have?",
+   "stimulus": "fertilization-contraception-s3",
+   "why": {
+    "correct": "Three sets of 23: 69. Such an embryo does not develop normally, which is why the block matters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      23
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is one egg and one sperm."
+     },
+     {
+      "value": 92,
+      "why": "That would be four sets. Here there are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-13",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dish 2 held 50 eggs. How many of them had just one sperm inside?",
+   "stimulus": "fertilization-contraception-s3",
+   "why": {
+    "correct": "74% − 2% = 72% had one sperm. 72% of 50 is 36."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "sub",
+       "args": [
+        0.74,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 37,
+      "why": "That is 74% of 50, all fertilized eggs. Take away the 2% with more than one sperm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-14",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the first ten days together.",
+   "why": {
+    "correct": "Embryo and lining have to be ready at the same time."
+   },
+   "specific": {
+    "frame": "The zygote divides on its way down the tube. By about day 5 it is a ___. It then attaches to the ___, which has been prepared by ___.",
+    "slots": {
+     "a": {
+      "label": "Stage",
+      "options": [
+       "blastocyst",
+       "follicle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A follicle holds an oocyte in the ovary."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "endometrium",
+       "ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The embryo travels away from the ovary."
+      }
+     },
+     "c": {
+      "label": "Hormone",
+      "options": [
+       "progesterone",
+       "FSH"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "FSH acts on follicles. The lining needs the hormone of the corpus luteum."
+      }
+     }
+    },
+    "model": "The zygote divides on its way down the tube. By about day 5 it is a blastocyst. It then attaches to the endometrium, which has been prepared by progesterone."
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-15",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which contraceptives work mainly by preventing ovulation? Select all that apply.",
+   "options": [
+    "A combined pill with estrogen and progestin",
+    "An implant under the skin that releases progestin",
+    "An IUD made of copper",
+    "A cut or blocked uterine tube"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Ask where each method breaks the chain: ovary, mucus, meeting place or sperm.",
+    "options": [
+     "Right: steady hormone levels hold back FSH and LH.",
+     "Right: it blocks the surge in most cycles and also thickens the mucus.",
+     "Not right: ovulation goes on. Copper ions harm sperm.",
+     "Not right: eggs are released but cannot meet sperm."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-16",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Levonorgestrel, an emergency contraceptive, is a progestin taken as a single dose. In which situations could it prevent a pregnancy? Select all that apply.",
+   "options": [
+    "The LH surge has just reached its peak",
+    "An egg was fertilized the day before",
+    "The LH surge is still two days away",
+    "A blastocyst has attached to the endometrium"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A progestin blocks the surge, as progesterone does. After the surge has begun, there is nothing left to block.",
+    "options": [
+     "Not right: ovulation will go ahead within hours.",
+     "Not right: studies find no effect at this stage.",
+     "Right: the dose delays the surge, and sperm die before an egg is released.",
+     "Not right: it does not end a pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-17",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A uterine tube is narrowed by an old infection. Which problem can follow, apart from infertility?",
+   "options": [
+    "The egg is fertilized by several sperm at once",
+    "The ovary on that side stops making eggs",
+    "The endometrium on that side is not shed",
+    "The embryo gets stuck and implants in the tube"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sperm are much smaller than an embryo. They can pass where it cannot.",
+    "options": [
+     "The zona pellucida changes as usual.",
+     "The ovary is not affected by the tube.",
+     "It responds to hormones from the blood.",
+     "Right: this is an ectopic pregnancy. The tube cannot stretch and may tear."
+    ]
+   }
+  },
+  {
+   "id": "hph-fertilization-contraception-18",
+   "unit": "reproductive-physiology",
+   "topic": "fertilization-contraception",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What changes in a man after a vasectomy, in which the vas deferens is cut on both sides?",
+   "options": [
+    "Semen holds no sperm, but its volume hardly changes",
+    "Testosterone falls, because it can no longer leave the testis",
+    "Sperm production stops at once, because FSH is shut off",
+    "Semen is no longer made, because its source is cut off"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Clearing the last stored sperm takes weeks, so semen is tested before the method is relied on.",
+    "options": [
+     "Right: most of the fluid comes from glands beyond the cut.",
+     "Hormones leave by the blood, not by the duct.",
+     "FSH stays as it was. Sperm are still made and are broken down.",
+     "The seminal vesicles and prostate still make it."
+    ]
+   }
+  }
+ ]
+}
