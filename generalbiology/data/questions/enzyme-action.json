@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "enzyme-action-s1": {
+   "kind": "quantitative",
+   "title": "One reaction, two hills",
+   "text": "A cell splits a sugar. The table gives the free energy at three points on the way, with and without the enzyme.",
+   "invented": true,
+   "table": {
+    "caption": "Free energy along the way (invented data for practice)",
+    "cols": [
+     "Point",
+     "Without enzyme (kJ/mol)",
+     "With enzyme (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Reactants",
+      "60",
+      "60"
+     ],
+     [
+      "Top of the hill",
+      "142",
+      "97"
+     ],
+     [
+      "Products",
+      "35",
+      "35"
+     ]
+    ]
+   }
+  },
+  "enzyme-action-s2": {
+   "kind": "quantitative",
+   "title": "Waiting for a reaction",
+   "text": "One of the steps by which your cells break down sugar has been timed. Without its enzyme, a molecule reacts at a rate of 0.0000043 per second. One molecule of the enzyme turns over 4,300 substrate molecules per second.",
+   "source": "Radzicka and Wolfenden, Science 267 (1995), rounded",
+   "table": {
+    "caption": "The enzyme is triose phosphate isomerase",
+    "cols": [
+     "Condition",
+     "Rate (per second, 25 °C)"
+    ],
+    "rows": [
+     [
+      "No enzyme",
+      "4.3 × 10<sup>−6</sup>"
+     ],
+     [
+      "With enzyme",
+      "4.3 × 10<sup>3</sup>"
+     ]
+    ]
+   }
+  },
+  "enzyme-action-s3": {
+   "kind": "quantitative",
+   "title": "Which molecules fit?",
+   "text": "A digestive enzyme from a snail cuts a bond in the sugar substrate S. A chemist offers it four molecules at the same concentration.",
+   "invented": true,
+   "table": {
+    "caption": "Four molecules and one enzyme (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "How it differs from S",
+     "Bound by the enzyme?",
+     "Cut (units per minute)"
+    ],
+    "rows": [
+     [
+      "S",
+      "(none)",
+      "Yes",
+      "90"
+     ],
+     [
+      "S2",
+      "The mirror image of S",
+      "No",
+      "0"
+     ],
+     [
+      "S3",
+      "Lacks one –OH group",
+      "Weakly",
+      "4"
+     ],
+     [
+      "S4",
+      "The bond to be cut is replaced by one that is much stronger",
+      "Yes",
+      "0"
+     ]
+    ]
+   }
+  },
+  "enzyme-action-s4": {
+   "kind": "quantitative",
+   "title": "Why cut pears turn brown",
+   "text": "When a pear is cut, an enzyme in its cells turns pale compounds into brown ones. A student purifies the enzyme and tests it after different treatments.",
+   "invented": true,
+   "table": {
+    "caption": "Browning by a pear enzyme (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Rate of browning (units)"
+    ],
+    "rows": [
+     [
+      "None",
+      "100"
+     ],
+     [
+      "A chemical that grips copper ions",
+      "4"
+     ],
+     [
+      "The same chemical, then extra copper ions",
+      "93"
+     ],
+     [
+      "The same chemical, then extra zinc ions",
+      "5"
+     ],
+     [
+      "Boiled, then cooled",
+      "0"
+     ],
+     [
+      "Boiled, cooled, then extra copper ions",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-enzyme-action-1",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does an enzyme speed up a reaction?",
+   "options": [
+    "It heats the reactants so that they move faster",
+    "It lowers the activation energy",
+    "It adds free energy to the reactants",
+    "It makes the free energy of the products lower"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same start, same end, lower hill.",
+    "options": [
+     "The temperature of the cell does not change. The enzyme works at body heat.",
+     "Right: a lower hill means that more molecules get over it each second.",
+     "The free energy of the reactants is the same with or without it.",
+     "The start and the end stay where they were. The path between them changes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-2",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the activation energy without the enzyme, in kJ/mol?",
+   "stimulus": "enzyme-action-s1",
+   "why": {
+    "correct": "Measure from the reactants to the top: 142 − 60 = 82 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      142,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 142,
+      "why": "That is the height above zero. Start the climb from the reactants, at 60."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        142,
+        35
+       ]
+      },
+      "why": "That is the climb from the products, which is the hill for the reverse reaction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-3",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the enzyme lower the activation energy, in kJ/mol?",
+   "stimulus": "enzyme-action-s1",
+   "why": {
+    "correct": "Without: 82. With: 97 − 60 = 37. The hill is 82 − 37 = 45 kJ/mol lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      142,
+      97
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        97,
+        60
+       ]
+      },
+      "why": "That is the activation energy with the enzyme. Compare it with the one without."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-4",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is ΔG for the reaction with the enzyme, in kJ/mol?",
+   "stimulus": "enzyme-action-s1",
+   "why": {
+    "correct": "ΔG = products − reactants = 35 − 60 = −25 kJ/mol. The enzyme does not change it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      35,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        35,
+        97
+       ]
+      },
+      "why": "That is the drop from the top of the hill. ΔG compares the end with the start."
+     },
+     {
+      "value": 25,
+      "why": "The size is right. The free energy falls, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-5",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the enzyme do to the reverse reaction, from products back to reactants?",
+   "stimulus": "enzyme-action-s1",
+   "options": [
+    "It blocks it, so that the sugar no longer forms again",
+    "It leaves it as slow as it was, since enzymes work forward",
+    "It gives it a negative ΔG, so both directions now run downhill",
+    "It speeds it up too, since the same hill is lower from that side"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Forward and back both get faster. So an enzyme gets a reaction to equilibrium sooner but does not move the equilibrium.",
+    "options": [
+     "An enzyme does not work as a one way gate. ΔG favors the forward direction.",
+     "The top of the hill is lower from both sides.",
+     "The reverse still climbs from 35 to 60, so its ΔG is +25 kJ/mol.",
+     "Right: from the products the climb falls from 107 to 62 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-6",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster is the reaction with the enzyme?",
+   "stimulus": "enzyme-action-s2",
+   "why": {
+    "correct": "$\\frac{4.3 \\times 10^{3}}{4.3 \\times 10^{-6}} = 1.0 \\times 10^{9}$, a billion times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4300,
+      4.3e-06
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "Subtract the exponents: 3 − (−6) = 9, so the answer is 10<sup>9</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-7",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With no enzyme, a molecule waits on average 1 ÷ (rate) seconds. How many days is that? (A day has 86,400 s.)",
+   "stimulus": "enzyme-action-s2",
+   "why": {
+    "correct": "$\\frac{1}{4.3 \\times 10^{-6}} = 232{,}600$ s. Divided by 86,400 that is 2.7 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4.3e-06
+       ]
+      },
+      86400
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4.3e-06
+         ]
+        },
+        3600
+       ]
+      },
+      "why": "That is in hours. Divide by 24 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-8",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many substrate molecules can one enzyme molecule turn over in one minute?",
+   "stimulus": "enzyme-action-s2",
+   "why": {
+    "correct": "4,300 per second × 60 s = 258,000. The same enzyme molecule is used again and again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4300,
+      60
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 4300,
+      "why": "That is for one second. A minute has 60."
+     },
+     {
+      "value": 1,
+      "why": "An enzyme is not used up, so one molecule handles a great many substrates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-9",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mirror image of S fail to bind?",
+   "stimulus": "enzyme-action-s3",
+   "options": [
+    "Its groups point the wrong way to meet those in the active site",
+    "Its atoms are different from those in the substrate S",
+    "It is too heavy to be held by the weak bonds of the pocket",
+    "It has more free energy than S, so the enzyme pushes it away"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Enantiomers come from Carbon, isomers and functional groups. An active site is a shape in three dimensions, so it can tell them apart.",
+    "options": [
+     "Right: like a left hand in a right glove.",
+     "Mirror images have the same atoms joined in the same order.",
+     "A mirror image has the same mass.",
+     "Mirror images have the same free energy."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-10",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does S4 show?",
+   "stimulus": "enzyme-action-s3",
+   "options": [
+    "A molecule that binds is sure to react",
+    "A molecule that is not cut did not bind",
+    "Binding and reacting are separate steps",
+    "Binding uses up the enzyme, so nothing can be cut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "First the substrate binds, then the reaction happens. A molecule can pass the first test and fail the second. Such molecules can block an enzyme.",
+    "options": [
+     "S4 binds and is not cut.",
+     "S4 is not cut, yet the table says that it binds.",
+     "Right: S4 fits the pocket, but the reaction itself fails.",
+     "An enzyme is not used up. S4 can leave again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-11",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A mutation changes one amino acid of this enzyme. S now binds as well as before but is cut 200 times more slowly. Which side chain was most likely changed?",
+   "stimulus": "enzyme-action-s3",
+   "options": [
+    "One on the outer surface, far from the active site, that faces the water",
+    "One in the active site that helps to break the bond",
+    "One in the active site that holds S in place",
+    "One that keeps the whole protein folded"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some side chains in the pocket hold the substrate. Others do the chemistry.",
+    "options": [
+     "A change far away often does little. This one hit the reaction itself.",
+     "Right: binding is intact, so the loss is in the chemistry.",
+     "Then S would bind more weakly.",
+     "An unfolded enzyme would not bind S either."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-12",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is copper to this enzyme?",
+   "stimulus": "enzyme-action-s4",
+   "options": [
+    "A substrate, which is turned into the brown product",
+    "A poison, which the chemical takes away",
+    "An amino acid, which is part of its chain",
+    "A cofactor, which it needs to work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Metal ions such as Cu<sup>2+</sup>, Zn<sup>2+</sup>, Fe<sup>2+</sup> and Mg<sup>2+</sup> are common cofactors. This is one reason you need small amounts of them in food.",
+    "options": [
+     "The brown compounds come from the pale ones in the pear.",
+     "Taking copper away stopped the enzyme. It did not help it.",
+     "Copper is a metal ion. It is not one of the twenty amino acids.",
+     "Right: without copper the rate falls to 4, and copper brings it back."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-13",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does extra copper fail to restart the boiled enzyme?",
+   "stimulus": "enzyme-action-s4",
+   "options": [
+    "Boiling drove the copper out of the water as a gas",
+    "Boiling unfolded the protein, so the active site lost its shape",
+    "Boiling cut the protein into single amino acids",
+    "Boiling used up the enzyme, as heat does to any catalyst"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missing part can be replaced. A lost fold often cannot.",
+    "options": [
+     "Copper ions do not boil off. Extra copper was added in any case.",
+     "Right: this is denaturation. There is no pocket left for copper to help.",
+     "Boiling unfolds a protein. Its peptide bonds mostly stay whole.",
+     "Catalysts are not used up. This one was damaged."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-14",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Copper is held by the enzyme less well in acid. Which kitchen tip does this explain?",
+   "stimulus": "enzyme-action-s4",
+   "options": [
+    "Lemon juice on cut pears slows the browning",
+    "Warm water on cut pears speeds up the browning",
+    "Whole pears keep longer in a cool room",
+    "Cut pears brown faster when they are dusted with copper salts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The acid also changes charges in the active site. The next topic, on enzyme activity, looks at pH in detail.",
+    "options": [
+     "Right: acid slows the enzyme, in part because copper is lost.",
+     "That is about temperature, not acid.",
+     "That is about temperature, and the pear has not been cut.",
+     "That could happen, but it has nothing to do with acid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-15",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow one round of an enzyme at work. Complete the statement.",
+   "why": {
+    "correct": "The closing is called induced fit."
+   },
+   "specific": {
+    "frame": "The substrate binds in the ___. The enzyme then ___, which strains the substrate. After the reaction the products leave, and the enzyme is ___.",
+    "slots": {
+     "a": {
+      "label": "Where",
+      "options": [
+       "active site",
+       "transition state"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a moment at the top of the energy hill, not a place on the enzyme."
+      }
+     },
+     "b": {
+      "label": "Shape",
+      "options": [
+       "closes around it",
+       "unfolds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An unfolded enzyme has no active site."
+      }
+     },
+     "c": {
+      "label": "Afterward",
+      "options": [
+       "ready to work again",
+       "used up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A catalyst comes out unchanged."
+      }
+     }
+    },
+    "model": "The substrate binds in the active site. The enzyme then closes around it, which strains the substrate. After the reaction the products leave, and the enzyme is ready to work again."
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-16",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about enzymes are true? Select all that apply.",
+   "options": [
+    "They make an endergonic reaction go by itself",
+    "Each kind works on one substrate or a few similar ones",
+    "A small amount can turn over a large amount of substrate",
+    "They are made of carbohydrate"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Speed: yes. Direction: no.",
+    "options": [
+     "Not true. They do not change ΔG. Uphill reactions need energy, for example from ATP.",
+     "Right: the shape of the active site decides.",
+     "Right: each molecule is used many times.",
+     "Not true. Most are proteins, and a few are RNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-enzyme-action-17",
+   "unit": "energy-enzymes",
+   "topic": "enzyme-action",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is the most direct way for an active site to lower a hill? Select all that apply.",
+   "options": [
+    "Making the reactants hotter",
+    "Adding more substrate",
+    "Holding two substrates in just the right position to react",
+    "Keeping the products tightly bound"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Active sites also bend bonds, bring in acidic or basic side chains, and shut out water.",
+    "options": [
+     "Not this one. The enzyme is at the same temperature as its surroundings.",
+     "Not this one. That gives more collisions, but the hill has the same height.",
+     "Right: they no longer have to meet that way by chance.",
+     "Not this one. That would slow the next round."
+    ]
+   }
+  }
+ ]
+}
