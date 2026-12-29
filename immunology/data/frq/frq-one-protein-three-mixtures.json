@@ -1,0 +1,194 @@
+{
+ "id": "frq-one-protein-three-mixtures",
+ "type": "problem",
+ "points": 9,
+ "title": "One protein, three vaccine mixtures",
+ "units": [
+  "effector-t-nk-cells"
+ ],
+ "topics": [
+  "t-helper-differentiation",
+  "th1-macrophage-activation",
+  "th2-th17-cells"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Same antigen, different helpers",
+  "invented": true,
+  "text": "Mice are vaccinated with one bacterial protein in three mixtures. The mixtures differ in a second substance that wakes up innate cells. Three weeks later the lab counts helper T cells that recognize the protein and make a given cytokine. Other mice from each group are then infected with a bacterium that lives inside macrophages and contains this protein.",
+  "table": {
+   "caption": "T cells after vaccination and bacteria after infection (invented data for practice)",
+   "cols": [
+    "Mixture",
+    "Cytokine from innate cells",
+    "Interferon gamma makers per million",
+    "IL-5 makers per million",
+    "IL-17 makers per million",
+    "Bacteria per spleen"
+   ],
+   "rows": [
+    [
+     "no vaccine",
+     "none",
+     "2",
+     "1",
+     "3",
+     "800,000"
+    ],
+    [
+     "P",
+     "IL-12",
+     "410",
+     "12",
+     "20",
+     "4,000"
+    ],
+    [
+     "Q",
+     "IL-4",
+     "15",
+     "430",
+     "8",
+     "760,000"
+    ],
+    [
+     "R",
+     "IL-6 and IL-23",
+     "30",
+     "10",
+     "390",
+     "500,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the main kind of helper T cell after mixture P and after mixture R, with the master transcription factor of each.",
+   "rubric": [
+    {
+     "point": "P: Th1 cells, T-bet.",
+     "accept": [
+      "Th1 with T-bet"
+     ]
+    },
+    {
+     "point": "R: Th17 cells, RORγt.",
+     "accept": [
+      "Th17 with ROR gamma t"
+     ]
+    }
+   ],
+   "sample": "After mixture P most of the T cells make interferon gamma, so they are Th1 cells with T-bet. After mixture R most make IL-17, so they are Th17 cells with RORγt."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Trace how the IL-12 in mixture P leads to T cells that make interferon gamma. Start at the IL-12 receptor of a naive helper T cell.",
+   "rubric": [
+    {
+     "point": "IL-12 activates STAT4 (through JAKs) in the T cell.",
+     "accept": [
+      "JAK2 and TYK2, then STAT4"
+     ]
+    },
+    {
+     "point": "T-bet rises and switches on interferon gamma, while GATA3 is held down.",
+     "accept": [
+      "T-bet turns on the interferon gamma gene"
+     ]
+    }
+   ],
+   "sample": "IL-12 binds its receptor while the T cell is being activated. JAKs add a phosphate to STAT4, which enters the nucleus and helps to raise T-bet. T-bet switches on the gene for interferon gamma and holds GATA3 down, so the daughter cells stay Th1."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "By what factor does mixture P lower the number of bacteria compared with no vaccine?",
+   "rubric": [
+    {
+     "point": "800,000 / 4,000 = 200 times.",
+     "accept": [
+      "200-fold"
+     ]
+    }
+   ],
+   "sample": "800,000 divided by 4,000 is 200, so there are 200 times fewer bacteria.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       800000,
+       4000
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 796000,
+       "why": "That is the difference. A factor is one number divided by the other."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Mixtures P and Q lead to about the same number of T cells that recognize the protein, and yet Q hardly protects. Explain.",
+   "rubric": [
+    {
+     "point": "These bacteria must be killed by the macrophages that hold them, and macrophages need interferon gamma (with CD40 ligand).",
+     "accept": [
+      "Th1 cells activate macrophages"
+     ]
+    },
+    {
+     "point": "The T cells after Q are Th2 cells. Their cytokines bring eosinophils and IgE, or turn macrophages toward repair, and do not activate killing.",
+     "accept": [
+      "IL-4 and IL-13 lead to arginase instead of iNOS"
+     ]
+    }
+   ],
+   "sample": "The bacteria live inside macrophages. To kill them, a macrophage needs interferon gamma and CD40 ligand from a Th1 cell. Mixture Q gives Th2 cells. They release IL-4, IL-5 and IL-13, which help against worms and turn macrophages toward repair. The right antigen is recognized, but the wrong order is given."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Mice without iNOS are given mixture P and then infected. Predict the number of bacteria compared with 4,000, and give the reason.",
+   "rubric": [
+    {
+     "point": "More than 4,000, because activated macrophages cannot make nitric oxide.",
+     "accept": [
+      "higher, since a main weapon is missing"
+     ]
+    }
+   ],
+   "sample": "There will be more than 4,000 bacteria. The Th1 cells still form and activate the macrophages, but these cannot make nitric oxide, a main weapon in mice."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Which mixture would you try first with a protein from a yeast that grows on the lining of the mouth? Give the reason.",
+   "rubric": [
+    {
+     "point": "Mixture R, because Th17 cells bring neutrophils and strengthen the lining.",
+     "accept": [
+      "R: IL-17 and IL-22 protect linings against yeast"
+     ]
+    }
+   ],
+   "sample": "Mixture R. It leads to Th17 cells. Their IL-17 makes the lining call neutrophils, and IL-22 raises antimicrobial peptides. This is the defense that holds yeast in check on linings."
+  }
+ ]
+}
