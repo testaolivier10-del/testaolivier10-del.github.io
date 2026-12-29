@@ -3192,6 +3192,74 @@
    ]
   },
   {
+   "id": "pyrogen",
+   "term": "pyrogen",
+   "aliases": [
+    "pyrogenic"
+   ],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": []
+  },
+  {
+   "id": "acute-phase-response",
+   "term": "acute phase response",
+   "aliases": [
+    "acute phase protein",
+    "acute phase"
+   ],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": []
+  },
+  {
+   "id": "c-reactive-protein",
+   "term": "C-reactive protein",
+   "aliases": [
+    "CRP"
+   ],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": [
+    "acute-phase-response"
+   ]
+  },
+  {
+   "id": "sepsis-term",
+   "term": "sepsis",
+   "aliases": [
+    "septic"
+   ],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": []
+  },
+  {
+   "id": "septic-shock",
+   "term": "septic shock",
+   "aliases": [],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": [
+    "sepsis-term"
+   ]
+  },
+  {
+   "id": "disseminated-intravascular-coagulation",
+   "term": "disseminated intravascular coagulation",
+   "aliases": [
+    "DIC"
+   ],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": [
+    "sepsis-term"
+   ]
+  },
+  {
+   "id": "cytokine-storm",
+   "term": "cytokine storm",
+   "aliases": [
+    "cytokine release syndrome"
+   ],
+   "taughtIn": "acute-phase-sepsis",
+   "dependsOn": []
+  },
+  {
    "id": "gene-segment",
    "term": "gene segment",
    "aliases": [
@@ -3793,6 +3861,76 @@
    "dependsOn": [
     "ciita"
    ]
+  },
+  {
+   "id": "dendritic-cell-maturation",
+   "term": "dendritic cell maturation",
+   "aliases": [
+    "mature dendritic cell",
+    "immature dendritic cell"
+   ],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": [
+    "antigen-presenting-cell"
+   ]
+  },
+  {
+   "id": "macropinocytosis",
+   "term": "macropinocytosis",
+   "aliases": [],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": []
+  },
+  {
+   "id": "ccr7",
+   "term": "CCR7",
+   "aliases": [],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": [
+    "dendritic-cell-maturation"
+   ]
+  },
+  {
+   "id": "cross-presentation",
+   "term": "cross-presentation",
+   "aliases": [
+    "cross-present",
+    "cross-presenting",
+    "cross-presents"
+   ],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": [
+    "mhc-class-i"
+   ]
+  },
+  {
+   "id": "cross-priming",
+   "term": "cross-priming",
+   "aliases": [],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": [
+    "cross-presentation"
+   ]
+  },
+  {
+   "id": "conventional-dendritic-cell",
+   "term": "conventional dendritic cell",
+   "aliases": [
+    "cDC1",
+    "cDC2",
+    "classical dendritic cell"
+   ],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": [
+    "cross-presentation"
+   ]
+  },
+  {
+   "id": "plasmacytoid-dendritic-cell",
+   "term": "plasmacytoid dendritic cell",
+   "aliases": [],
+   "taughtIn": "dendritic-cells-cross-presentation",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

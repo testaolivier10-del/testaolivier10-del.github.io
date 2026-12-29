@@ -1,0 +1,740 @@
+{
+ "stimuli": {
+  "acute-phase-sepsis-s1": {
+   "kind": "quantitative",
+   "title": "Where does the fever start?",
+   "text": "Mice are injected with lipopolysaccharide (LPS) or with IL-1β, and the highest rise in body temperature is noted. Some mice lack TLR4. Others lack the receptor for prostaglandin E2 in the brain. A COX inhibitor blocks the making of prostaglandins.",
+   "invented": true,
+   "table": {
+    "caption": "Fever in mice (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Injected",
+     "Rise (°C)"
+    ],
+    "rows": [
+     [
+      "usual",
+      "LPS",
+      "1.8"
+     ],
+     [
+      "usual, with a COX inhibitor",
+      "LPS",
+      "0.2"
+     ],
+     [
+      "no TLR4",
+      "LPS",
+      "0.1"
+     ],
+     [
+      "no TLR4",
+      "IL-1β",
+      "1.6"
+     ],
+     [
+      "no prostaglandin receptor in the brain",
+      "IL-1β",
+      "0.1"
+     ]
+    ]
+   }
+  },
+  "acute-phase-sepsis-s2": {
+   "kind": "quantitative",
+   "title": "A protein that tells the time",
+   "text": "C-reactive protein (CRP) is measured in a patient with a bacterial infection. Working antibiotics start at 48 hours. CRP is lost from the blood with a half-life of 19 hours, in health and in disease.",
+   "invented": true,
+   "table": {
+    "caption": "CRP over time (invented data for practice)",
+    "cols": [
+     "Hours since the infection began",
+     "CRP (mg/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1"
+     ],
+     [
+      "5",
+      "2"
+     ],
+     [
+      "24",
+      "95"
+     ],
+     [
+      "48",
+      "240"
+     ],
+     [
+      "86",
+      "70"
+     ]
+    ]
+   }
+  },
+  "acute-phase-sepsis-s3": {
+   "kind": "quantitative",
+   "title": "Three people in an emergency department",
+   "text": "Mean arterial pressure (MAP) is about (systolic + 2 × diastolic) / 3 and is normally 70 to 100 mmHg. High creatinine shows that the kidneys are failing. High lactate shows that cells are short of oxygen or cannot use it. A usual lactate is below 2 mmol/L.",
+   "invented": true,
+   "table": {
+    "caption": "Findings on arrival (invented data for practice)",
+    "cols": [
+     "Finding",
+     "Person A",
+     "Person B",
+     "Person C"
+    ],
+    "rows": [
+     [
+      "Infection",
+      "skin of the leg",
+      "lungs",
+      "lungs"
+     ],
+     [
+      "Blood pressure (mmHg)",
+      "122/80",
+      "84/45",
+      "113/70"
+     ],
+     [
+      "Creatinine (mg/dL)",
+      "0.9",
+      "3.1",
+      "2.7 (was 0.9)"
+     ],
+     [
+      "Lactate (mmol/L)",
+      "1.1",
+      "5.2",
+      "1.7"
+     ],
+     [
+      "CRP (mg/L)",
+      "90",
+      "260",
+      "230"
+     ]
+    ]
+   }
+  },
+  "acute-phase-sepsis-s4": {
+   "kind": "quantitative",
+   "title": "How common is sepsis?",
+   "text": "A study published in 2025 estimated sepsis for the whole world. It counted people with an infection and failing organs even when no doctor had written the word sepsis.",
+   "source": "Gray and others, Lancet Global Health 13, e2013 (2025)",
+   "table": {
+    "caption": "Estimates for all ages",
+    "cols": [
+     "Year",
+     "Cases (millions)",
+     "Deaths (millions)"
+    ],
+    "rows": [
+     [
+      "1990",
+      "136",
+      "16.5"
+     ],
+     [
+      "2019",
+      "128",
+      "14.1"
+     ],
+     [
+      "2021",
+      "166",
+      "21.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-acute-phase-sepsis-1",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a fever?",
+   "options": [
+    "A higher body temperature that the brain has set",
+    "Heat given off by bacteria as they multiply",
+    "Heat given off by neutrophils as they kill",
+    "A body that has lost control of its temperature"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The thermostat works. Someone has turned it up.",
+    "options": [
+     "Right: cytokines lead the brain to raise its target, and the body warms up to it.",
+     "Their heat is tiny. The body makes the heat.",
+     "That is local and small. Fever is set in the brain.",
+     "That is heat stroke. In fever the control works, with a new target."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-2",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mice without TLR4 get a fever from IL-1β but not from LPS. What does this show?",
+   "stimulus": "acute-phase-sepsis-s1",
+   "options": [
+    "TLR4 acts before IL-1β in the chain",
+    "TLR4 is the receptor for IL-1β",
+    "IL-1β is needed to make TLR4",
+    "LPS acts on the brain without a receptor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If you can skip a missing step by adding what comes after it, you have found the order.",
+    "options": [
+     "Right: IL-1β steps in after the point where TLR4 is needed.",
+     "Then IL-1β would do nothing in these mice.",
+     "These mice lack the TLR4 gene, and IL-1β works all the same.",
+     "Without TLR4 it has almost no effect."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-3",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "order",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use the table to put the steps from LPS to fever in order.",
+   "stimulus": "acute-phase-sepsis-s1",
+   "options": [
+    "LPS binds to TLR4 on macrophages",
+    "Macrophages release IL-1β and other cytokines",
+    "COX makes prostaglandin E2 near the brain",
+    "Prostaglandin E2 binds to its receptor in the brain",
+    "The target temperature rises"
+   ],
+   "why": {
+    "correct": "TLR4 comes before IL-1β, IL-1β before prostaglandin E2, and the prostaglandin receptor comes last."
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-4",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage did the COX inhibitor reduce the fever from LPS?",
+   "stimulus": "acute-phase-sepsis-s1",
+   "why": {
+    "correct": "$\\frac{1.8 - 0.2}{1.8} = 0.89$, or 89%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.8,
+        0.2
+       ]
+      },
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.2,
+        1.8
+       ]
+      },
+      "why": "That is the part of the fever that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-5",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A runner collapses with heat stroke at 41 °C after a race in the sun. Why would a COX inhibitor not bring the temperature down?",
+   "stimulus": "acute-phase-sepsis-s1",
+   "options": [
+    "The runner lacks TLR4 because of the heat",
+    "The drug works on bacteria, and there are none here",
+    "The drug needs a temperature below 40 °C to work",
+    "The target in the brain has not been raised"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heat stroke is an emergency and is treated by cooling the body.",
+    "options": [
+     "Heat does not remove TLR4.",
+     "The drug blocks an enzyme of the body, not of bacteria.",
+     "The enzyme and the drug work at this temperature too.",
+     "Right: the body is too hot because it could not lose heat. There is no prostaglandin signal to block."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-6",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the liver had stopped making CRP at 48 hours, what would the level be at 86 hours, in mg/L?",
+   "stimulus": "acute-phase-sepsis-s2",
+   "why": {
+    "correct": "86 − 48 = 38 hours, which is two half-lives: $\\frac{240}{2 \\times 2} = 60$ mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      240,
+      38,
+      19
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "halfLife",
+       "args": [
+        240,
+        86,
+        19
+       ]
+      },
+      "why": "You counted from the start of the infection. Count from 48 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-7",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The measured level at 86 hours is 70 mg/L. What does this mean?",
+   "stimulus": "acute-phase-sepsis-s2",
+   "options": [
+    "The half-life became shorter with treatment",
+    "The liver still made some CRP after 48 hours",
+    "The antibiotic did not work",
+    "The bacteria made the extra CRP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The half-life is fixed, so the level in the blood reports how much the liver makes.",
+    "options": [
+     "A shorter half-life would give less than 60.",
+     "Right: with no more production it would be 60.",
+     "The level fell close to the fastest rate possible.",
+     "CRP is made by the liver."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-8",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 240 mg/L, how many hours would it take to fall to 15 mg/L with no more production?",
+   "stimulus": "acute-phase-sepsis-s2",
+   "why": {
+    "correct": "240, 120, 60, 30, 15: four half-lives. $4 \\times 19 = 76$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "timeToLevel",
+     "args": [
+      240,
+      15,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16,
+        19
+       ]
+      },
+      "why": "240/15 = 16 is how many times smaller it gets. That is four halvings, not sixteen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-9",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has felt ill for 4 hours, and the CRP is normal. What can you conclude?",
+   "stimulus": "acute-phase-sepsis-s2",
+   "options": [
+    "It is too early for CRP to tell",
+    "There is no infection",
+    "The liver has failed",
+    "The infection is caused by a virus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Know the timing of a test before you trust a normal result.",
+    "options": [
+     "Right: in the table it has hardly moved after 5 hours. The liver needs time to make it.",
+     "CRP would be this low early in an infection as well.",
+     "A healthy liver has not had time to respond.",
+     "A normal value this early says nothing about the cause."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-10",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the MAP of person B, in mmHg?",
+   "stimulus": "acute-phase-sepsis-s3",
+   "why": {
+    "correct": "$\\frac{84 + 2 \\times 45}{3} = 58$ mmHg. That is too low to supply organs well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        84,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          45
+         ]
+        }
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          84,
+          45
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the plain average. The heart spends more time at the lower pressure, so it counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-11",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who has an infection with fever signals but no sign of sepsis?",
+   "stimulus": "acute-phase-sepsis-s3",
+   "options": [
+    "Person B",
+    "Person A",
+    "The three of them",
+    "Person C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high CRP shows inflammation. Sepsis means that organs are failing.",
+    "options": [
+     "Low pressure, failing kidneys and high lactate point to septic shock.",
+     "Right: the infection is in one place, and the organs work.",
+     "Two of them have failing kidneys, so an organ is affected.",
+     "The kidneys have begun to fail, so an organ is affected."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-12",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why has the blood pressure of person B fallen?",
+   "stimulus": "acute-phase-sepsis-s3",
+   "options": [
+    "Vessels all over the body have widened and leak",
+    "The fever has thickened the blood",
+    "The infected lung has soaked up most of the blood",
+    "The bacteria have eaten the red blood cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "TNF and other signals make vessel walls release nitric oxide, which relaxes them.",
+    "options": [
+     "Right: what helps in one spot drops the pressure when it happens everywhere.",
+     "Fever does not do that, and thick blood would not widen vessels.",
+     "The lung fills with some fluid, but not with most of the blood.",
+     "Nothing here points to a loss of blood cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-13",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person B also bleeds from needle marks, although clots are found in small vessels. How do these fit together?",
+   "stimulus": "acute-phase-sepsis-s3",
+   "options": [
+    "The clots are made of bacteria, not of clotting proteins",
+    "The two signs show that one of the tests is wrong",
+    "The antibodies of the patient attack the platelets",
+    "Clotting everywhere has used up the clotting factors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Too much in the small vessels leaves too little for a wound.",
+    "options": [
+     "They are ordinary clots, formed on activated vessel walls.",
+     "Clots and bleeding do occur together in DIC.",
+     "That is another disease. Here the vessels and clotting system were set off by the infection.",
+     "Right: this is disseminated intravascular coagulation, or DIC."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-14",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many deaths were there for every 100 cases in 2021?",
+   "stimulus": "acute-phase-sepsis-s4",
+   "why": {
+    "correct": "$\\frac{21.4}{166} = 0.129$, or about 13 for every 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      21.4,
+      166
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14.1,
+        128
+       ]
+      },
+      "why": "That is 2019. Use the row for 2021."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-15",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which event best explains the jump from 2019 to 2021?",
+   "stimulus": "acute-phase-sepsis-s4",
+   "options": [
+    "A new bacterium in hospitals",
+    "The growth of the population",
+    "The COVID-19 pandemic",
+    "The discovery of sepsis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sepsis is about the response of the body, not about one kind of microbe.",
+    "options": [
+     "No such event is known for these years.",
+     "The world grows by about 1% a year, far less than this jump of 30% in cases.",
+     "Right: a severe infection that makes organs fail counts as sepsis, whether it is caused by a virus or a bacterium.",
+     "The table starts in 1990, and the disease was known long before."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-16",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An earlier study gave 48.9 million cases for 2017. Why can you not say that cases more than tripled by 2021?",
+   "stimulus": "acute-phase-sepsis-s4",
+   "options": [
+    "The earlier study left out children",
+    "The two studies counted in different ways",
+    "The two studies looked at different countries",
+    "The two studies looked at different diseases"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare years inside one study, not across two with different rules.",
+    "options": [
+     "It included them, and many cases were in young children.",
+     "Right: the newer one also counts cases that were never labeled sepsis. Its own figure for 2019 is 128 million.",
+     "Both are estimates for the whole world.",
+     "Both are about sepsis. The rules for counting differ."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-17",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "A quick, general stand-in while antibodies are still days away."
+   },
+   "specific": {
+    "frame": "IL-6 acts on ___, which then makes more C-reactive protein. The protein sticks to bacteria and works as ___.",
+    "slots": {
+     "a": {
+      "label": "Organ",
+      "options": [
+       "the liver",
+       "the brain",
+       "the thymus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The brain sets the temperature. It does not make this protein.",
+       "2": "T cells mature there."
+      }
+     },
+     "b": {
+      "label": "Job",
+      "options": [
+       "an opsonin",
+       "a pyrogen",
+       "an antibody"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CRP does not cause fever. IL-1β, TNF and IL-6 do.",
+       "2": "It binds to patterns on many bacteria and is not made by B cells."
+      }
+     }
+    },
+    "model": "IL-6 acts on the liver, which then makes more C-reactive protein. The protein sticks to bacteria and works as an opsonin."
+   }
+  },
+  {
+   "id": "imm-acute-phase-sepsis-18",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-phase-sepsis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are parts of the acute phase response? Select all that apply.",
+   "options": [
+    "New antibodies appear within hours",
+    "T cells leave the thymus in large numbers",
+    "The level of albumin in the blood falls",
+    "Iron in the blood falls"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Some proteins go up and some go down. Both are measured in hospitals.",
+    "options": [
+     "A first antibody response takes about a week.",
+     "This response comes from the liver.",
+     "The liver makes less of it while it makes other proteins.",
+     "A liver hormone, hepcidin, keeps iron inside cells, where many bacteria cannot reach it."
+    ]
+   }
+  }
+ ]
+}

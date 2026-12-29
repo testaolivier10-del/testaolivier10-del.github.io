@@ -1,0 +1,76 @@
+{
+ "topic": "acute-phase-sepsis",
+ "hook": "A stiff neck, shivers under two blankets, no appetite, aching legs. None of it is done by the microbe. It is your own body, following orders from a few cytokines.",
+ "prereq": [
+  {
+   "q": "Which cytokines from macrophages act on the whole body?",
+   "options": [
+    "TNF, IL-1β and IL-6",
+    "IL-2 and IL-7",
+    "Interferon lambda alone"
+   ],
+   "correct": 0,
+   "why": "If enough is made, they reach the blood and act as hormones do.",
+   "review": "cytokines-receptors"
+  },
+  {
+   "q": "What do prostaglandins need to be made?",
+   "options": [
+    "Cyclooxygenase",
+    "Lipoxygenase",
+    "NADPH oxidase"
+   ],
+   "correct": 0,
+   "why": "Aspirin and ibuprofen block cyclooxygenase.",
+   "review": "acute-inflammation"
+  }
+ ],
+ "figure": {
+  "figure": "fever-set-point",
+  "caption": "While the red line is below the dashed one, you feel cold, even with a high temperature."
+ },
+ "chain": [
+  {
+   "cause": "Macrophages release TNF, IL-1β and IL-6",
+   "effect": "some reaches the blood"
+  },
+  {
+   "cause": "In the brain, prostaglandin E2 raises the target",
+   "effect": "the body makes and saves heat: fever"
+  },
+  {
+   "cause": "In the liver, IL-6 changes which proteins are made",
+   "effect": "CRP rises and albumin falls"
+  },
+  {
+   "cause": "If the signals flood the whole body",
+   "effect": "vessels everywhere widen, leak and form clots"
+  },
+  {
+   "cause": "Blood pressure falls and organs run short",
+   "effect": "sepsis, and at worst septic shock"
+  }
+ ],
+ "ideas": [
+  "Fever: cytokines, then prostaglandin E2, then a higher target in the brain.",
+  "CRP: made by the liver on orders from IL-6. Rises after about 6 hours, peaks at about 2 days, half-life 19 hours.",
+  "Sepsis: organs fail because the response to an infection is out of control.",
+  "Septic shock adds low blood pressure that needs drugs, and high lactate.",
+  "Blood culture finds the microbe. CRP shows inflammation, not its cause."
+ ],
+ "misconception": {
+  "wrong": "Sepsis means bacteria in the blood.",
+  "right": "Bacteria can be in the blood without sepsis, and sepsis can occur when none are found there. It is defined by failing organs."
+ },
+ "check": [
+  "imm-acute-phase-sepsis-1",
+  "imm-acute-phase-sepsis-2",
+  "imm-acute-phase-sepsis-3",
+  "imm-acute-phase-sepsis-6",
+  "imm-acute-phase-sepsis-9",
+  "imm-acute-phase-sepsis-11",
+  "imm-acute-phase-sepsis-13",
+  "imm-acute-phase-sepsis-18"
+ ],
+ "summary": "When TNF, IL-1β and IL-6 reach the blood, the whole body responds. The brain raises its target temperature through prostaglandin E2, the marrow sends out neutrophils, and the liver makes C-reactive protein and other acute phase proteins. If the response gets out of control, vessels everywhere widen, leak and clot, and organs fail. That is sepsis, and it needs treatment at once."
+}
