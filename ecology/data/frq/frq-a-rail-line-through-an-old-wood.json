@@ -18,31 +18,41 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Before and after the line",
+  "title": "Two routes for a line",
   "invented": true,
-  "text": "A rectangular wood of 3,000 m by 1,000 m is surrounded by fields. A rail line will cross it from one long side to the other and cut it into two equal pieces. The cleared strip is 100 m wide. Edge effects reach 100 m into the wood. Hazel dormice live in the wood and avoid crossing open ground. Marsh tits, small birds of old woods, fly across gaps of up to 200 m.",
+  "text": "A rectangular wood of 3,000 m by 1,000 m is surrounded by fields. A rail line needs a cleared strip 100 m wide. Route 1 crosses the middle of the wood, from one long side to the other. Route 2 runs along one long side, just inside the border, for the whole 3,000 m. Edge effects reach 100 m into the wood. Hazel dormice live in the wood and avoid crossing open ground. Marsh tits, small birds of old woods, fly across gaps of up to 200 m.",
   "table": {
    "caption": "The wood (invented data for practice)",
    "cols": [
     "",
-    "Before",
-    "After"
+    "Today",
+    "Route 1",
+    "Route 2"
    ],
    "rows": [
     [
      "Pieces of wood",
      "1",
-     "2"
+     "2",
+     "1"
     ],
     [
      "Size of each piece (m)",
      "3,000 × 1,000",
-     "1,450 × 1,000"
+     "1,450 × 1,000",
+     "3,000 × 900"
     ],
     [
      "Total area (ha)",
      "300",
-     "290"
+     "290",
+     "270"
+    ],
+    [
+     "Core area (ha)",
+     "224",
+     "?",
+     "?"
     ]
    ]
   }
@@ -51,28 +61,29 @@
   {
    "label": "a",
    "points": 3,
-   "prompt": "Find the core area before and after, in hectares. By what percent does it fall, and by what percent does the area of the wood fall?",
+   "prompt": "Find the core area left under route 2 and under route 1, in hectares. Route 2 clears three times as much forest. Does it also cost three times as much core?",
    "rubric": [
     {
-     "point": "Before: (3,000 − 200) × (1,000 − 200) = 224 ha.",
+     "point": "Route 2: (3,000 − 200) × (900 − 200) = 196 ha.",
      "accept": [
-      "224 ha"
+      "196 ha"
      ]
     },
     {
-     "point": "After: 2 × (1,450 − 200) × (1,000 − 200) = 200 ha.",
+     "point": "Route 1: 2 × (1,450 − 200) × (1,000 − 200) = 200 ha.",
      "accept": [
       "200 ha"
      ]
     },
     {
-     "point": "Core falls by 10.7%, total area by 3.3%.",
+     "point": "No. The core falls by 28 ha under route 2 and by 24 ha under route 1, which is nearly the same.",
      "accept": [
-      "11% against 3%"
+      "route 1 makes new edges in the middle of the core",
+      "12.5% against 10.7%"
      ]
     }
    ],
-   "sample": "Before: 2,800 m × 800 m = 2,240,000 m² = 224 ha. After: 2 × 1,250 m × 800 m = 2,000,000 m² = 200 ha. The core falls by 24/224 = 10.7%. The wood itself falls by 10/300 = 3.3%. The core shrinks about three times as much.",
+   "sample": "Route 2: 2,800 m × 700 m = 1,960,000 m² = 196 ha. Route 1: 2 × 1,250 m × 800 m = 2,000,000 m² = 200 ha. The wood loses 30 ha under route 2 and 10 ha under route 1, but the core loses 28 ha and 24 ha. Route 1 opens two new edges in the middle of the core, while route 2 moves an old edge inward.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -82,12 +93,18 @@
        {
         "fn": "mul",
         "args": [
-         2,
          {
-          "fn": "mul",
+          "fn": "sub",
           "args": [
-           1250,
-           800
+           3000,
+           200
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           900,
+           200
           ]
          }
         ]
@@ -101,8 +118,12 @@
      "askUnit": false,
      "mistakes": [
       {
-       "value": 216,
-       "why": "Take the edge zone off both ends of each piece: 1,450 − 200."
+       "value": 232,
+       "why": "Take the edge zone off both ends of each side: 3,000 − 200 and 900 − 200."
+      },
+      {
+       "value": 270,
+       "why": "That is the whole wood. Take off the edge zone."
       }
      ]
     }
@@ -111,7 +132,7 @@
   {
    "label": "b",
    "points": 2,
-   "prompt": "For which of the two animals does the line cut the wood in two? Explain, and name the idea.",
+   "prompt": "For which of the two animals does route 1 cut the wood in two? Explain, and name the idea.",
    "rubric": [
     {
      "point": "For the dormice, which avoid open ground. Marsh tits can cross the 100 m strip.",
@@ -131,7 +152,7 @@
   {
    "label": "c",
    "points": 2,
-   "prompt": "Ten years later all the species of the wood are still present in both pieces. A newspaper writes that the line has done no harm. Give one reason why this is too early to say, and one measurement that would be more telling than a list of species.",
+   "prompt": "Route 1 is built. Ten years later all the species of the wood are still present in both pieces. A newspaper writes that the line has done no harm. Give one reason why this is too early to say, and one measurement that would be more telling than a list of species.",
    "rubric": [
     {
      "point": "Small, isolated populations can last for some time before they die out: an extinction debt.",

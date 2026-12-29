@@ -60,53 +60,41 @@
   },
   "island-biogeography-s3": {
    "kind": "quantitative",
-   "title": "Size, distance and birds",
-   "text": "Six islands off one coast have been searched for breeding land birds.",
+   "title": "Twenty years on four islands",
+   "text": "Breeding land birds were listed each year for 20 years on four islands off one coast. Two islands are large and two small, two lie near the coast and two far out. The table shows what the lists gave, but not which island is which.",
    "invented": true,
    "table": {
-    "caption": "Birds of six islands (invented data for practice)",
+    "caption": "Birds of four islands, means of 20 years (invented data for practice)",
     "cols": [
      "Island",
-     "Area (km²)",
-     "Distance to the coast (km)",
-     "Bird species"
+     "Species present",
+     "New species per year",
+     "Species lost per year"
     ],
     "rows": [
      [
-      "A",
-      "200",
-      "10",
-      "52"
+      "K",
+      "28",
+      "2.4",
+      "2.3"
      ],
      [
-      "B",
-      "200",
-      "150",
-      "31"
+      "L",
+      "11",
+      "3.7",
+      "3.6"
      ],
      [
-      "C",
-      "10",
-      "10",
-      "24"
+      "M",
+      "12",
+      "1.0",
+      "1.0"
      ],
      [
-      "D",
-      "10",
-      "150",
-      "11"
-     ],
-     [
-      "E",
-      "200",
-      "400",
-      "18"
-     ],
-     [
-      "F",
-      "10",
-      "400",
-      "5"
+      "N",
+      "3",
+      "1.1",
+      "1.2"
      ]
     ]
    }
@@ -458,22 +446,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "Which pair shows the effect of distance alone?",
+   "q": "What do islands L and M show?",
    "stimulus": "island-biogeography-s3",
    "options": [
-    "A and D",
-    "A and B",
-    "A and C",
-    "B and C"
+    "Islands with the same number of species change equally fast",
+    "Similar numbers of species can go with very different turnover",
+    "An island with much turnover runs out of birds in the end",
+    "Gains and losses cannot be equal on a small island"
    ],
    "correct": 1,
    "why": {
-    "correct": "To see one factor, hold the other one constant.",
+    "correct": "The number of species is the result of two rates. High arrivals with high losses can give the same number as low arrivals with low losses.",
     "options": [
-     "They differ in area and in distance.",
-     "Right: both have 200 km².",
-     "They are at the same distance and differ in area.",
-     "They differ in both."
+     "L replaces more than three times as many species a year as M.",
+     "Right: 11 and 12 species, but 3.7 against 1.0 new ones a year.",
+     "On L gains and losses nearly balance, so the number holds.",
+     "On L and N they are nearly equal."
     ]
    }
   },
@@ -485,31 +473,39 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "At 10 km from the coast, how many times as many species has the large island as the small one?",
+   "q": "What percent of its species does island L lose in a year?",
    "stimulus": "island-biogeography-s3",
    "why": {
-    "correct": "$\\frac{52}{24} = 2.2$ times. At 400 km it is $\\frac{18}{5} = 3.6$ times."
+    "correct": "$\\frac{3.6}{11} = 0.33$, or 33%. On island K it is $\\frac{2.3}{28} = 8$%."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pct",
      "args": [
-      52,
-      24
+      3.6,
+      11
      ]
     },
     "prob": false,
-    "tol": 0.05,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 28,
-      "why": "That is the difference. Divide instead."
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.6,
+        3.7
+       ]
+      },
+      "why": "That compares losses with gains. Divide by the species present, 11."
      },
      {
-      "value": 20,
-      "why": "That is the ratio of the areas."
+      "value": 3.6,
+      "why": "That is the number of species lost. Divide it by the 11 present."
      }
-    ]
+    ],
+    "unit": "%",
+    "askUnit": false
    }
   },
   {
@@ -520,22 +516,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "The species-area line is steeper far from the coast. Why is that expected?",
+   "q": "Which island is most likely the large one far from the coast?",
    "stimulus": "island-biogeography-s3",
    "options": [
-    "Far islands are smaller on average",
-    "Far islands have fewer habitats than near ones",
-    "Large islands far out get more arrivals than near ones",
-    "Arrivals keep up small islands near the coast"
+    "K, since it holds the most species",
+    "L, since its list changes fastest",
+    "N, since it holds the fewest species",
+    "M, since few arrive and a small share is lost"
    ],
    "correct": 3,
    "why": {
-    "correct": "This is the rescue effect that you know from metapopulations. Steady arrivals prevent some of the extinctions.",
+    "correct": "Work back from the rates. Few arrivals point to a far island. A small share lost each year points to a large one. So K is large and near, L small and near, N small and far.",
     "options": [
-     "The areas are the same in each pair.",
-     "Nothing suggests this, and it would not make the line steeper by itself.",
-     "Far islands get fewer.",
-     "Right: far out, a species lost on a small island is seldom replaced."
+     "Its arrivals are frequent for an island that is already so full, so it lies near.",
+     "Frequent arrivals point to the coast, and it loses 33% of its species a year.",
+     "It gets few arrivals, but it loses 40% of its species a year, so it is small.",
+     "Right: 1.0 new species a year, and 8% lost a year against 40% on N."
     ]
    }
   },
@@ -547,7 +543,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A biologist finds that island A has 14 species found nowhere else, and all six islands are 5 million years old. What does the simple theory leave out here?",
+   "q": "Suppose 9 of the species on island K live nowhere else, and the island is 5 million years old. What does the simple theory leave out here?",
    "stimulus": "island-biogeography-s3",
    "options": [
     "New species that form on the island",
@@ -638,7 +634,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "New near tubs hold a quarter of the water. What does the theory predict?",
+   "q": "New near tubs are just as wide but hold a quarter of the water. What does the theory predict?",
    "stimulus": "island-biogeography-s4",
    "options": [
     "Fewer species, since fewer of them arrive in a year",
@@ -648,9 +644,9 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "If small tubs are also hit by fewer flying beetles, arrivals drop too. That is the target effect.",
+    "correct": "The tubs are equally wide, so as many flying beetles hit them. A narrower tub would get fewer arrivals as well. That is the target effect.",
     "options": [
-     "In the basic theory distance sets arrivals, and that is the same.",
+     "Distance and width are the same, so arrivals are too.",
      "Right: smaller populations are lost more often.",
      "Size matters as well.",
      "Searching is not part of the theory."

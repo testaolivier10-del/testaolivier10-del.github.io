@@ -299,32 +299,38 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "How many cubic meters run off from the shopping center? (2 ha = 20,000 m², 50 mm = 0.050 m)",
+   "q": "A basin with a floor of 400 m² is to hold all the runoff from the shopping center. How deep must it be, in meters? (2 ha = 20,000 m², 50 mm = 0.050 m)",
    "stimulus": "urban-farm-ecology-s2",
    "why": {
-    "correct": "Rain: $20{,}000 \\times 0.050 = 1{,}000$ m³. Runoff: $0.60 \\times 1{,}000 = 600$ m³."
+    "correct": "Rain: $20{,}000 \\times 0.050 = 1{,}000$ m³. Runoff: $0.60 \\times 1{,}000 = 600$ m³. Depth: $\\frac{600}{400} = 1.5$ m."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      20000,
-      0.05,
-      0.6
+      {
+       "fn": "mul",
+       "args": [
+        20000,
+        0.05,
+        0.6
+       ]
+      },
+      400
      ]
     },
     "prob": false,
-    "unit": "m^3",
+    "unit": "m",
     "askUnit": false,
-    "tol": 3,
+    "tol": 0.02,
     "mistakes": [
      {
-      "value": 1000,
-      "why": "That is all the rain. 60% of it runs off."
+      "value": 2.5,
+      "why": "That holds all the rain. 60% of it runs off."
      },
      {
-      "value": 600000,
-      "why": "50 mm is 0.050 m, not 50 m."
+      "value": 600,
+      "why": "That is the volume in m³. Divide it by the floor of the basin."
      }
     ]
    }
