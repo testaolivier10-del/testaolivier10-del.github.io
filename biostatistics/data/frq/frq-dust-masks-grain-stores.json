@@ -1,0 +1,181 @@
+{
+ "id": "frq-dust-masks-grain-stores",
+ "type": "problem",
+ "points": 9,
+ "title": "Dust masks in grain stores",
+ "units": [
+  "rates-risk-screening"
+ ],
+ "topics": [
+  "risk-ratio-difference",
+  "odds-odds-ratio"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "A trial of dust masks",
+  "text": "Dust in grain stores can cause a lasting cough. In a trial, 400 workers without a cough are assigned at random to wear a new dust mask or to work as usual. After one season, the researchers count who has developed a lasting cough.",
+  "table": {
+   "caption": "Lasting cough after one season (invented data for practice)",
+   "cols": [
+    "Group",
+    "Cough",
+    "No cough",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Mask",
+     "18",
+     "182",
+     "200"
+    ],
+    [
+     "As usual",
+     "48",
+     "152",
+     "200"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the risk of a lasting cough in each group and the risk ratio, mask against usual work. Say in one sentence what the ratio means.",
+   "rubric": [
+    {
+     "point": "The risks are 18/200 = 0.09 and 48/200 = 0.24.",
+     "accept": [
+      "9% and 24%"
+     ]
+    },
+    {
+     "point": "The risk ratio is 0.09/0.24 = 0.375.",
+     "accept": [
+      "0.37 to 0.38"
+     ]
+    },
+    {
+     "point": "Workers with a mask had 0.375 times the risk of the others over one season (62.5% lower).",
+     "accept": [
+      "the risk was cut by about 63%"
+     ]
+    }
+   ],
+   "sample": "With a mask the risk is 18/200 = 0.09, and without it 48/200 = 0.24. The risk ratio is 0.09/0.24 = 0.375. Over one season, workers with a mask had 0.375 times the risk of a lasting cough, which is 62.5% lower.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       18,
+       182,
+       48,
+       152
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "riskRatio",
+        "args": [
+         48,
+         152,
+         18,
+         182
+        ]
+       },
+       "why": "The mask group goes on top. You divided the other way round."
+      },
+      {
+       "from": {
+        "fn": "oddsRatio",
+        "args": [
+         18,
+         182,
+         48,
+         152
+        ]
+       },
+       "why": "That is the odds ratio. A risk divides by all 200 workers of a group."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the risk difference and the number needed to treat.",
+   "rubric": [
+    {
+     "point": "The risk difference is 0.24 − 0.09 = 0.15, or 15 fewer coughs per 100 workers.",
+     "accept": [
+      "−0.15",
+      "15 percentage points"
+     ]
+    },
+    {
+     "point": "The number needed to treat is 1/0.15 = 6.7, so 7 workers for one season.",
+     "accept": [
+      "6.7"
+     ]
+    }
+   ],
+   "sample": "The difference is 0.24 − 0.09 = 0.15: 15 fewer lasting coughs for each 100 workers. Then 1/0.15 = 6.7. About 7 workers must wear the mask for one season to spare one of them a lasting cough."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the odds ratio for a cough, mask against usual work. Explain why it is not equal to the risk ratio.",
+   "rubric": [
+    {
+     "point": "The odds ratio is (18 × 152)/(182 × 48) = 0.31.",
+     "accept": [
+      "0.313"
+     ]
+    },
+    {
+     "point": "A cough is common in the usual group (24%), so odds and risks differ, and the odds ratio lies further from 1.",
+     "accept": [
+      "the outcome is not rare"
+     ]
+    }
+   ],
+   "sample": "The odds ratio is (18 × 152)/(182 × 48) = 2736/8736 = 0.31. It lies further from 1 than the risk ratio, 0.375. The two agree only when an outcome is rare, and here 24% of the usual group developed a cough."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Does the design allow the conclusion that the masks caused the lower risk? What is one limit of the study?",
+   "rubric": [
+    {
+     "point": "Yes, in principle: workers were assigned at random, so other differences between the groups are left to chance.",
+     "accept": [
+      "random assignment deals with confounding"
+     ]
+    },
+    {
+     "point": "One sensible limit, such as: workers knew who wore a mask and may have reported coughs differently.",
+     "accept": [
+      "no blinding",
+      "just one season",
+      "some workers may not have worn the mask",
+      "other kinds of dust may differ"
+     ]
+    }
+   ],
+   "sample": "Yes, the design supports a causal conclusion. Random assignment leaves differences such as age and smoking to chance. One limit is that nobody was blinded. Workers with a mask knew it, and may have reported fewer coughs for that reason."
+  }
+ ]
+}

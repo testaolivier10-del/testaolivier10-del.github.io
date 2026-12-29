@@ -1,0 +1,175 @@
+{
+ "id": "frq-anemia-test-two-groups",
+ "type": "problem",
+ "points": 10,
+ "title": "One fingertip test, two groups",
+ "units": [
+  "rates-risk-screening"
+ ],
+ "topics": [
+  "sensitivity-specificity",
+  "predictive-values",
+  "roc-likelihood-ratios"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "A fingertip test for anemia",
+  "text": "A fingertip test for anemia takes one minute. In studies against a full lab count, its sensitivity is 90% and its specificity is 95%. A health service plans to use it on 1,500 schoolchildren in a region where 8% of children have anemia.",
+  "table": {
+   "caption": "The plan (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Children tested",
+     "1,500"
+    ],
+    [
+     "Prevalence of anemia",
+     "8%"
+    ],
+    [
+     "Sensitivity",
+     "90%"
+    ],
+    [
+     "Specificity",
+     "95%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Work out how many children you expect in each of the four groups: true positives, false negatives, false positives and true negatives.",
+   "rubric": [
+    {
+     "point": "120 children have anemia: 108 true positives and 12 false negatives.",
+     "accept": [
+      "108 and 12"
+     ]
+    },
+    {
+     "point": "1,380 children do not: 69 false positives.",
+     "accept": [
+      "0.05 × 1,380 = 69"
+     ]
+    },
+    {
+     "point": "1,311 true negatives.",
+     "accept": [
+      "1,380 − 69"
+     ]
+    }
+   ],
+   "sample": "Of 1,500 children, 8% or 120 have anemia. The test finds 90% of them: 108 true positives, and 12 false negatives. The other 1,380 do not have anemia. Of these, 5% test positive: 69 false positives. That leaves 1,311 true negatives."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A child tests positive. What is the chance that the child has anemia?",
+   "rubric": [
+    {
+     "point": "Divide the true positives by all positive tests: 108/(108 + 69).",
+     "accept": [
+      "Bayes' theorem with 0.08, 0.90 and 0.95"
+     ]
+    },
+    {
+     "point": "The positive predictive value is 0.61.",
+     "accept": [
+      "61%"
+     ]
+    }
+   ],
+   "sample": "There are 108 + 69 = 177 positive tests, and 108 of these children have anemia. The chance is 108/177 = 0.61.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "ppv",
+      "args": [
+       0.08,
+       0.9,
+       0.95
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "value": 0.9,
+       "why": "That is the sensitivity. It starts from children who have anemia, not from positive tests."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         69,
+         177
+        ]
+       },
+       "why": "That is the share of positive tests that are wrong."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Check your answer to part b with a likelihood ratio.",
+   "rubric": [
+    {
+     "point": "The positive likelihood ratio is 0.90/0.05 = 18.",
+     "accept": [
+      "18"
+     ]
+    },
+    {
+     "point": "Pretest odds 0.08/0.92 = 0.087, times 18 = 1.565, which is a probability of 1.565/2.565 = 0.61.",
+     "accept": [
+      "108/69 as odds"
+     ]
+    }
+   ],
+   "sample": "The likelihood ratio of a positive test is 0.90/(1 − 0.95) = 18. The pretest odds are 0.08/0.92 = 0.087. Multiplied by 18 they become 1.565. As a probability this is 1.565/2.565 = 0.61, the same as before."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The service also wants to test young men, of whom about 1% have anemia. Without a full calculation, say what happens to sensitivity, to the positive predictive value and to the negative predictive value, and why.",
+   "rubric": [
+    {
+     "point": "Sensitivity stays about the same, since it is worked out within people who have anemia.",
+     "accept": [
+      "it is a property of the test"
+     ]
+    },
+    {
+     "point": "The positive predictive value falls a lot, because true cases are few and false alarms stay about as many. (It is about 15%.)",
+     "accept": [
+      "most positive tests would be false"
+     ]
+    },
+    {
+     "point": "The negative predictive value rises, because fewer people with a negative test have anemia.",
+     "accept": [
+      "it gets closer to 100%"
+     ]
+    }
+   ],
+   "sample": "Sensitivity should stay about the same, because it looks only at people who have anemia. The positive predictive value falls: there are far fewer true cases, while about 5% of the many healthy men still test positive. It would be about 15%. The negative predictive value rises, because there are fewer cases to miss."
+  }
+ ]
+}
