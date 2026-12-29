@@ -1,0 +1,768 @@
+{
+ "stimuli": {
+  "primary-production-s1": {
+   "kind": "quantitative",
+   "title": "Bottles in a fjord",
+   "text": "Water from a fjord is filled into bottles and hung at 3 m depth for 6 hours. Plankton in the clear bottle has light. The dark bottle is wrapped in foil.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen in the bottles (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Oxygen (mg/L)"
+    ],
+    "rows": [
+     [
+      "At the start",
+      "8.0"
+     ],
+     [
+      "Clear, after 6 h",
+      "10.6"
+     ],
+     [
+      "Dark, after 6 h",
+      "7.4"
+     ]
+    ]
+   }
+  },
+  "primary-production-s2": {
+   "kind": "quantitative",
+   "title": "Willows by the harvest method",
+   "text": "In spring and in autumn, students cut and dig up willows in sample plots and dry them. They also collect fallen leaves and estimate what beetles ate in between.",
+   "invented": true,
+   "table": {
+    "caption": "Dry mass in a willow plot (invented data for practice)",
+    "cols": [
+     "Part",
+     "May (g/m²)",
+     "September (g/m²)"
+    ],
+    "rows": [
+     [
+      "Shoots",
+      "120",
+      "860"
+     ],
+     [
+      "Roots",
+      "400",
+      "560"
+     ],
+     [
+      "Leaves shed since May",
+      "",
+      "90"
+     ],
+     [
+      "Eaten since May",
+      "",
+      "30"
+     ]
+    ]
+   }
+  },
+  "primary-production-s3": {
+   "kind": "quantitative",
+   "title": "Small stock, large flow",
+   "text": "Biomass and net primary production of three systems, in dry mass.",
+   "invented": true,
+   "table": {
+    "caption": "Stock and flow (invented data for practice)",
+    "cols": [
+     "System",
+     "Biomass (g/m²)",
+     "NPP (g per m² per year)"
+    ],
+    "rows": [
+     [
+      "Old forest",
+      "30,000",
+      "1,200"
+     ],
+     [
+      "Prairie",
+      "1,600",
+      "800"
+     ],
+     [
+      "Coastal plankton",
+      "4",
+      "300"
+     ]
+    ]
+   }
+  },
+  "primary-production-s4": {
+   "kind": "quantitative",
+   "title": "Does the forest gain carbon?",
+   "text": "For three forests on similar soil, the table gives yearly flows of carbon.",
+   "invented": true,
+   "table": {
+    "caption": "Yearly carbon flows (invented data for practice)",
+    "cols": [
+     "Forest",
+     "GPP (g C per m²)",
+     "Respiration of plants (g C per m²)",
+     "Respiration of animals and decomposers (g C per m²)"
+    ],
+    "rows": [
+     [
+      "Burned two years ago",
+      "300",
+      "150",
+      "700"
+     ],
+     [
+      "Young, 30 years",
+      "1,800",
+      "800",
+      "400"
+     ],
+     [
+      "Old, 250 years",
+      "2,400",
+      "1,500",
+      "850"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-primary-production-1",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is net primary production?",
+   "options": [
+    "The total of the carbon that plants fix",
+    "The total mass of the plants in an area",
+    "What plants fix minus what they respire",
+    "The growth of the animals that eat plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gross is the pay, respiration is the plant's own cost of living, net is what is left.",
+    "options": [
+     "That is gross primary production.",
+     "That is biomass, an amount and not a rate.",
+     "Right: this is what can be added to plants, eaten or shed.",
+     "That is production too, but not by producers."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-2",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much oxygen did respiration use in 6 hours, in mg/L?",
+   "stimulus": "primary-production-s1",
+   "why": {
+    "correct": "In the dark there is just respiration: $8.0 - 7.4 = 0.6$ mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      7.4
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "That is the gap between the two bottles, the gross production."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-3",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for gross primary production, in mg of oxygen per liter in 6 hours. Then give it.",
+   "stimulus": "primary-production-s1",
+   "why": {
+    "correct": "Net production is the gain in the clear bottle, 2.6. Respiration is 0.6. Gross is $2.6 + 0.6 = 3.2$ mg/L, the same as clear minus dark."
+   },
+   "setup": {
+    "answer": "(10.6 - 8.0) + (8.0 - 7.4)",
+    "mistakes": [
+     {
+      "expr": "10.6 - 8.0",
+      "why": "That is net production. The plankton used 0.6 mg/L in the clear bottle too."
+     },
+     {
+      "expr": "(10.6 - 8.0) - (8.0 - 7.4)",
+      "why": "Add the respiration back. It was fixed first and then used."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       10.6,
+       7.4
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "eco-primary-production-4",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Photosynthesis gives off 32 g of oxygen for each 12 g of carbon it fixes. How much carbon is the gross production of 3.2 mg/L of oxygen, in mg/L?",
+   "stimulus": "primary-production-s1",
+   "why": {
+    "correct": "$3.2 \\times \\frac{12}{32} = 1.2$ mg of carbon per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.2,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.2,
+        {
+         "fn": "div",
+         "args": [
+          32,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "You turned the ratio over. There is less carbon than oxygen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-5",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the clear bottle alone not give gross production?",
+   "stimulus": "primary-production-s1",
+   "options": [
+    "Respiration uses oxygen in the light too",
+    "The clear bottle also lets in heat from the sun",
+    "Photosynthesis stops when the bottle is closed",
+    "Oxygen leaks out through clear glass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method also assumes that respiration is the same in light and dark. This is roughly true.",
+    "options": [
+     "Right: the gain in the clear bottle is what is left after respiration.",
+     "Both bottles hang at the same depth, at nearly the same temperature.",
+     "It goes on, as the rise in oxygen shows.",
+     "A sealed bottle does not leak."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-6",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net primary production from May to September, in g/m²?",
+   "stimulus": "primary-production-s2",
+   "why": {
+    "correct": "Growth of shoots: 740. Growth of roots: 160. Shed: 90. Eaten: 30. Total $740 + 160 + 90 + 30 = 1{,}020$ g/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        860,
+        120
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        560,
+        400
+       ]
+      },
+      90,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "g/m²",
+    "askUnit": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 900,
+      "why": "That is the gain in living mass. Leaves that were shed or eaten had been produced too."
+     },
+     {
+      "value": 1420,
+      "why": "That is the biomass in September. Take away what was there in May."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-7",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent would the students miss the true value if they ignored the roots?",
+   "stimulus": "primary-production-s2",
+   "why": {
+    "correct": "Roots grew by 160 of 1,020 g/m²: $\\frac{160}{1020} = 16\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      160,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          860,
+          120
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          560,
+          400
+         ]
+        },
+        90,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        160,
+        860
+       ]
+      },
+      "why": "Divide by the total net production with the roots, 1,020."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-8",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the net production does even a careful harvest usually miss?",
+   "stimulus": "primary-production-s2",
+   "options": [
+    "The wood of the shoots",
+    "Fine roots that grew and died in between",
+    "The respiration of the willows",
+    "The sunlight that passes between the leaves to the ground"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Production below the ground is hard to measure and often guessed too low.",
+    "options": [
+     "It is cut and weighed.",
+     "Right: they are gone by autumn, and nobody saw them.",
+     "That is not a part of net production.",
+     "Light that is not used was never production."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-9",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the turnover time of the forest biomass, in years?",
+   "stimulus": "primary-production-s3",
+   "why": {
+    "correct": "$\\frac{30{,}000}{1{,}200} = 25$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "residence",
+     "args": [
+      30000,
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.04,
+      "why": "You turned the fraction over. That is the share replaced each year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-10",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the turnover time of the plankton, in days?",
+   "stimulus": "primary-production-s3",
+   "why": {
+    "correct": "$\\frac{4}{300} = 0.0133$ years. Times 365 this is 4.9 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      365,
+      {
+       "fn": "residence",
+       "args": [
+        4,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "residence",
+       "args": [
+        300,
+        4
+       ]
+      },
+      "why": "Divide the biomass by the production, not the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-11",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A visitor says that the plankton must be unproductive, since there is so little of it. What is the best answer?",
+   "stimulus": "primary-production-s3",
+   "options": [
+    "Right, since 4 g is far less than 30,000 g",
+    "Wrong, since plankton makes more matter per year than the forest does",
+    "Right, since the cells of the plankton live for just a few days each",
+    "Wrong, since a small stock can be renewed many times a year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Biomass is what is there. Production is what is made per year.",
+    "options": [
+     "That compares stocks. Production is a flow.",
+     "It makes 300 g per m² a year, the forest 1,200.",
+     "A short life goes with fast replacement.",
+     "Right: the plankton is renewed about 75 times a year."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-12",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net ecosystem production of the young forest, in g C per m² per year?",
+   "stimulus": "primary-production-s4",
+   "why": {
+    "correct": "NPP is $1{,}800 - 800 = 1{,}000$. Take away the respiration of animals and decomposers: $1{,}000 - 400 = 600$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1800,
+        800
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "g/m²/year",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is NPP. Animals and decomposers respire as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-13",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of its gross production does the old forest keep as net primary production?",
+   "stimulus": "primary-production-s4",
+   "why": {
+    "correct": "NPP is $2{,}400 - 1{,}500 = 900$. That is $\\frac{900}{2400} = 37.5\\%$. The young forest keeps 56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      900,
+      2400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 62.5,
+      "why": "That is the share that the plants respire."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        2400
+       ]
+      },
+      "why": "You took away the respiration of animals and decomposers too. That gives NEP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-14",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which forest loses carbon to the air, and why?",
+   "stimulus": "primary-production-s4",
+   "options": [
+    "The burned one, since rotting releases more than plants fix",
+    "The old one, since its many large plants respire the most",
+    "The young one, since its trees are still small",
+    "No forest, since each of them has a positive gross production in the table"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The sign of NEP tells whether an ecosystem is a sink or a source of carbon.",
+    "options": [
+     "Right: 300 − 150 − 700 = −550. Dead roots and logs rot while few plants grow.",
+     "2,400 − 1,500 − 850 = +50. It is close to balance.",
+     "It has the highest gain, 600.",
+     "Gross production is the first step. All respiration has to be taken away."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-15",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these is a rate of production, not a stock?",
+   "options": [
+    "4 g of algae per m² of sea",
+    "250 g of new grass per m² per year",
+    "30 kg of wood per m² of forest",
+    "8 mg of oxygen per liter of lake water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for \"per year\", \"per day\" or \"per hour\".",
+    "options": [
+     "This is what is there at one moment.",
+     "Right: it has an area and a time.",
+     "This is biomass.",
+     "This is a concentration. A change over time would tell you a rate."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-16",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are parts of the net primary production of a meadow in one year? Select all that apply.",
+   "options": [
+    "Grass that a vole ate in June",
+    "Sugar that the grass used in its own respiration",
+    "New roots",
+    "The body mass that the vole gained"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Net production can end up as new plant mass, as food or as litter.",
+    "options": [
+     "Right: it was made by the plants and was available to an eater.",
+     "This is the part that is taken away from the gross production.",
+     "Right: growth below the ground counts.",
+     "That is production of a consumer."
+    ]
+   }
+  },
+  {
+   "id": "eco-primary-production-17",
+   "unit": "food-webs-energy",
+   "topic": "primary-production",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the whole Earth.",
+   "why": {
+    "correct": "About half of the yearly production comes from the sea, from a tiny stock that is renewed every few days."
+   },
+   "specific": {
+    "frame": "Christopher Field and colleagues (1998) estimated a net primary production of about 105 billion tonnes of carbon a year. Land gave 56 and the ocean 49. The ocean covers about 70% of the Earth, so per square meter it is ___ productive than the land. Its producers are mostly ___, so their biomass is ___.",
+    "slots": {
+     "a": {
+      "label": "Per square meter",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has more area but gives less in total."
+      }
+     },
+     "b": {
+      "label": "Producers",
+      "options": [
+       "single cells",
+       "seaweeds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Seaweeds grow near coasts and make just a small part."
+      }
+     },
+     "c": {
+      "label": "Biomass",
+      "options": [
+       "very small",
+       "larger than on land"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Forests hold far more living mass."
+      }
+     }
+    },
+    "model": "Per square meter the ocean is less productive. Its producers are mostly single cells, so their biomass is very small."
+   }
+  }
+ ]
+}
