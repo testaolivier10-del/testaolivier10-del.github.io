@@ -1,0 +1,181 @@
+{
+ "id": "frq-endocrine-after-pituitary-surgery",
+ "type": "problem",
+ "points": 9,
+ "title": "After an operation on the pituitary",
+ "units": [
+  "endocrine-control"
+ ],
+ "topics": [
+  "hypothalamus-pituitary-axes",
+  "thyroid-hormones"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Blood values three months after the operation",
+  "invented": true,
+  "text": "Part of Hugo’s pituitary was removed together with a tumor. Three months later he is tired and cold. He then begins to take T4 as a tablet every day. The half-life of T4 is 7.0 days.",
+  "table": {
+   "caption": "Morning values (invented data for practice)",
+   "cols": [
+    "Hormone",
+    "Hugo",
+    "Usual range"
+   ],
+   "rows": [
+    [
+     "TSH (mU/L)",
+     "1.2",
+     "0.4 to 4.0"
+    ],
+    [
+     "Free T4 (pM)",
+     "6",
+     "10 to 23"
+    ],
+    [
+     "ACTH (pM)",
+     "1",
+     "2 to 11"
+    ],
+    [
+     "Cortisol (nM)",
+     "75",
+     "140 to 690"
+    ],
+    [
+     "Prolactin (percent of the upper limit)",
+     "260",
+     "up to 100"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is his lack of thyroid hormone primary or secondary? Explain why the TSH value, which lies within the range, supports your answer.",
+   "rubric": [
+    {
+     "point": "Secondary.",
+     "accept": [
+      "the pituitary is at fault"
+     ]
+    },
+    {
+     "point": "With free T4 this low, feedback is weak, and a healthy pituitary would raise TSH far above 4.0.",
+     "accept": [
+      "TSH is too low for this T4"
+     ]
+    }
+   ],
+   "sample": "It is secondary: the pituitary is at fault. A free T4 of 6 pM removes most of the negative feedback, so a healthy pituitary would release much more TSH, far above 4.0 mU/L. A value of 1.2 is too low for this situation, although it lies within the usual range."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Look only at the T4 that comes from the tablets, taken every day in the same dose. What percent of its final steady level is reached after 21 days?",
+   "rubric": [
+    {
+     "point": "21 days are three half-lives.",
+     "accept": [
+      "21/7 = 3"
+     ]
+    },
+    {
+     "point": "1 − 0.5<sup>3</sup> = 0.875, or about 88%.",
+     "accept": [
+      "87.5%"
+     ]
+    }
+   ],
+   "sample": "21/7.0 = 3 half-lives. The distance to the new steady level halves each time: 50%, 25%, 12.5% are still missing. So 100 − 12.5 = 87.5% is reached.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 12.5,
+       "why": "That is the part that is still missing. Subtract it from 100%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In most people who take T4, the dose is adjusted until TSH is within its range. Why does this not work for Hugo, and what should be measured in him?",
+   "rubric": [
+    {
+     "point": "His pituitary does not answer properly, so TSH does not show whether the dose is right.",
+     "accept": [
+      "TSH is unreliable here"
+     ]
+    },
+    {
+     "point": "Free T4 should be measured.",
+     "accept": [
+      "the hormone itself"
+     ]
+    }
+   ],
+   "sample": "TSH is a good guide only if the pituitary responds to thyroid hormone in the usual way. Hugo’s does not. His TSH was within the range even when he had far too little T4, so a TSH within the range proves nothing in him. His free T4 has to be followed instead."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "ACTH and TSH are low, but prolactin is high. Explain how one operation near the stalk can do both.",
+   "rubric": [
+    {
+     "point": "The orders for TSH and ACTH come in portal blood as releasing hormones, and cells that make them were lost. So both fall.",
+     "accept": [
+      "loss of TRH and CRH or of pituitary cells"
+     ]
+    },
+    {
+     "point": "Prolactin is held back by dopamine from the hypothalamus.",
+     "accept": [
+      "inhibition by dopamine"
+     ]
+    },
+    {
+     "point": "If the portal vessels in the stalk are damaged, less dopamine arrives, and the remaining cells release more prolactin.",
+     "accept": [
+      "the brake is lost"
+     ]
+    }
+   ],
+   "sample": "TSH and ACTH need releasing hormones, which arrive in the portal vessels of the stalk, and cells that make them were removed. So both are low. Prolactin is mostly controlled by a brake: dopamine from the hypothalamus. If the portal vessels are damaged, less dopamine reaches the anterior lobe, and the cells that are left release more prolactin."
+  }
+ ]
+}
