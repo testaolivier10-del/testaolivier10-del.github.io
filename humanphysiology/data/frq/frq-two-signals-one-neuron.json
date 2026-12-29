@@ -1,0 +1,232 @@
+{
+ "id": "frq-two-signals-one-neuron",
+ "type": "problem",
+ "points": 9,
+ "title": "A neuron that waits for two signals",
+ "units": [
+  "synapses-brain"
+ ],
+ "topics": [
+  "synaptic-integration",
+  "cable-properties",
+  "neurotransmitter-systems"
+ ],
+ "practices": [
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two inputs and a shunt",
+  "invented": true,
+  "text": "A model neuron gets two excitatory inputs. Each EPSP is a jump at the start of the axon that then decays with the time constant of the cell. EPSPs simply add.",
+  "table": {
+   "caption": "A model neuron (invented data for practice)",
+   "cols": [
+    "Property",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Resting potential",
+     "−70 mV"
+    ],
+    [
+     "Threshold",
+     "−56 mV"
+    ],
+    [
+     "Time constant",
+     "12 ms"
+    ],
+    [
+     "EPSP from input A",
+     "8.0 mV"
+    ],
+    [
+     "EPSP from input B",
+     "9.0 mV"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Inputs A and B fire at the same moment. Does the neuron fire? Show the numbers and name this kind of summation.",
+   "rubric": [
+    {
+     "point": "8.0 + 9.0 = 17 mV takes the cell to −53 mV, past −56 mV, so it fires.",
+     "accept": [
+      "17 mV is more than the 14 mV needed"
+     ]
+    },
+    {
+     "point": "Spatial summation: different synapses at the same time.",
+     "accept": [
+      "spatial"
+     ]
+    }
+   ],
+   "sample": "The EPSPs add to 17 mV, and the cell would reach −70 + 17 = −53 mV. That is past the threshold of −56 mV, so it fires. This is spatial summation, since two different synapses act at the same time."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Now B fires 10 ms after A. What is the highest voltage, and does the neuron fire?",
+   "rubric": [
+    {
+     "point": "8.0 × e<sup>−10/12</sup> = 3.5 mV of the first EPSP is left.",
+     "accept": [
+      "about 3.5 mV",
+      "43% is left"
+     ]
+    },
+    {
+     "point": "−70 + 3.5 + 9.0 = −57.5 mV, which is below threshold, so it does not fire.",
+     "accept": [
+      "12.5 mV is less than 14 mV"
+     ]
+    }
+   ],
+   "sample": "After 10 ms, $8.0 \\times e^{-10/12} = 3.5$ mV of the first EPSP is left. With B the change is 12.5 mV, so the cell reaches −57.5 mV. It does not fire.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       -70,
+       9,
+       {
+        "fn": "spread",
+        "args": [
+         8,
+         10,
+         12
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": -53,
+       "why": "The first EPSP has faded for 10 ms. Multiply it by e to the −10/12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What is the longest time by which A may come before B if the neuron is still to fire?",
+   "rubric": [
+    {
+     "point": "At least 14 − 9.0 = 5.0 mV of the EPSP from A must be left.",
+     "accept": [
+      "5 mV left"
+     ]
+    },
+    {
+     "point": "<i>t</i> = 12 × ln(8.0/5.0) = 5.6 ms.",
+     "accept": [
+      "any value from 5.5 to 5.8 ms"
+     ]
+    }
+   ],
+   "sample": "B gives 9.0 mV and 14 mV are needed, so 5.0 mV must be left of A. $8.0 \\times e^{-t/12} = 5.0$ gives $t = 12 \\times \\ln(1.6) = 5.6$ ms.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       12,
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           8,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "ms",
+     "askUnit": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         12,
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             8,
+             14
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "Only the part that B does not supply has to be left of A: 5.0 mV."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "An inhibitory synapse opens Cl<sup>−</sup> channels, and <i>E</i><sub>Cl</sub> is −70 mV. Alone it does not change the voltage. With it, A and B together no longer fire the neuron. Explain.",
+   "rubric": [
+    {
+     "point": "The open Cl<sup>−</sup> channels add conductance that holds the cell near −70 mV.",
+     "accept": [
+      "shunting inhibition",
+      "excitatory current leaks out through them"
+     ]
+    },
+    {
+     "point": "When the EPSPs depolarize the cell, Cl<sup>−</sup> has a driving force and enters, so the EPSPs are smaller.",
+     "accept": [
+      "chloride entry cancels part of the depolarization"
+     ]
+    }
+   ],
+   "sample": "This is shunting inhibition. At −70 mV there is no driving force on Cl<sup>−</sup>, so nothing is seen. As soon as the EPSPs depolarize the cell, Cl<sup>−</sup> enters and cancels part of the change. The EPSPs become too small to reach threshold."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A drug blocks GABA-A receptors in the whole brain. Predict its effect on the firing of such neurons.",
+   "rubric": [
+    {
+     "point": "Inhibition is lost, so neurons fire more easily and more often, which can lead to seizures.",
+     "accept": [
+      "more firing",
+      "overexcitation"
+     ]
+    }
+   ],
+   "sample": "Without GABA-A receptors the shunt and the IPSPs are missing. Neurons reach threshold more easily and fire too much, which can cause a seizure."
+  }
+ ]
+}

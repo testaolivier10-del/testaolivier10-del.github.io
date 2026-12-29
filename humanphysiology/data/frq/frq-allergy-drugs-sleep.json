@@ -1,0 +1,168 @@
+{
+ "id": "frq-allergy-drugs-sleep",
+ "type": "problem",
+ "points": 8,
+ "title": "Two allergy drugs, one sleepy patient",
+ "units": [
+  "synapses-brain"
+ ],
+ "topics": [
+  "brain-organization",
+  "sleep-circadian-rhythms",
+  "neurotransmitter-systems"
+ ],
+ "practices": [
+  "1",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Brain level and sleepiness",
+  "invented": true,
+  "text": "Drugs P and Q block the same histamine receptor, and both stop itching in the skin equally well. In the brain, histamine is one of the transmitters of the arousal system. Volunteers took each treatment on a different day, in random order, and were asked to nap at noon.",
+  "table": {
+   "caption": "Two antihistamines (invented data for practice)",
+   "cols": [
+    "Treatment",
+    "Level in the brain (% of the free plasma level)",
+    "Time to fall asleep at noon (min)"
+   ],
+   "rows": [
+    [
+     "Placebo",
+     "none",
+     "14"
+    ],
+    [
+     "Drug P",
+     "78",
+     "6"
+    ],
+    [
+     "Drug Q",
+     "4",
+     "13.5"
+    ],
+    [
+     "Drug Q in animals, with a pump in the capillary wall blocked",
+     "61",
+     "not tested"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Drug Q dissolves well in lipid, yet little of it stays in the brain. Use the data to explain why.",
+   "rubric": [
+    {
+     "point": "A pump in the cells of the brain capillaries sends it back into the blood.",
+     "accept": [
+      "it is pumped out",
+      "an efflux pump"
+     ]
+    },
+    {
+     "point": "With the pump blocked its level rises from 4 to 61%.",
+     "accept": [
+      "the level rises about 15 times"
+     ]
+    }
+   ],
+   "sample": "Drug Q can enter the capillary cells, but a pump there sends it back to the blood. The evidence is the last row: with the pump blocked, the level rises from 4 to 61%."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what factor does blocking the pump raise the level of drug Q? Why could this matter for someone who takes a second drug?",
+   "rubric": [
+    {
+     "point": "61/4 = 15 times.",
+     "accept": [
+      "about 15"
+     ]
+    },
+    {
+     "point": "If the second drug blocks the pump, drug Q could reach the brain and cause sleepiness.",
+     "accept": [
+      "more drug in the brain",
+      "a drug interaction"
+     ]
+    }
+   ],
+   "sample": "61/4 = 15. If a second drug blocked the same pump, much more of drug Q would stay in the brain, and it could make the person sleepy, as drug P does.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       61,
+       4
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 57,
+       "why": "That is the difference. A factor is a ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain how drug P makes people fall asleep faster.",
+   "rubric": [
+    {
+     "point": "It crosses into the brain and blocks histamine receptors there.",
+     "accept": [
+      "acts as an antagonist in the brain"
+     ]
+    },
+    {
+     "point": "Histamine helps to keep the cortex awake, so blocking it weakens the arousal system.",
+     "accept": [
+      "less arousal"
+     ]
+    }
+   ],
+   "sample": "Drug P reaches the brain and blocks the receptors for histamine there. Histamine is part of the arousal system, which keeps the cortex awake. With this signal blocked, sleep comes sooner."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "What change in the EEG would you expect as a volunteer on drug P closes the eyes, relaxes and drifts off?",
+   "rubric": [
+    {
+     "point": "From small fast waves to alpha waves and then to slower waves (theta).",
+     "accept": [
+      "waves become larger and slower"
+     ]
+    }
+   ],
+   "sample": "Small, fast beta waves give way to alpha waves with the eyes closed, and then to slower theta waves in light sleep."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Why did the study need the placebo day?",
+   "rubric": [
+    {
+     "point": "Anyone may fall asleep at noon, so the drugs must be compared with the same people without a drug.",
+     "accept": [
+      "it is the control condition",
+      "it shows the time without any drug effect"
+     ]
+    }
+   ],
+   "sample": "People can fall asleep at noon without any drug. The placebo day shows how long that takes, so a difference can be put down to the drug."
+  }
+ ]
+}
