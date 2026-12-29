@@ -1,0 +1,160 @@
+{
+ "id": "frq-fever-at-the-summer-camp",
+ "type": "problem",
+ "points": 8,
+ "title": "Fever at the summer camp",
+ "units": [
+  "antibody-methods"
+ ],
+ "topics": [
+  "elisa-assay",
+  "agglutination-precipitation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two tests, 500 campers",
+  "invented": true,
+  "text": "A bacterium in lake water has made some campers ill. The 500 people at the camp are screened with an ELISA for antibodies. It is 95% sensitive and 95% specific, and 40 of the 500 are truly infected. Three campers then have a second test. Their serum is diluted 1:20 in the first tube and then doubled from tube to tube, and mixed with the bacteria.",
+  "table": {
+   "caption": "Tubes that clump, out of eight (invented data for practice)",
+   "cols": [
+    "Camper",
+    "First week",
+    "Three weeks later"
+   ],
+   "rows": [
+    [
+     "Noor",
+     "1 and 2",
+     "1 to 5"
+    ],
+    [
+     "Theo",
+     "1 to 4",
+     "1 to 4"
+    ],
+    [
+     "Sam",
+     "not tested",
+     "3 to 8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "A camper has a positive ELISA. What is the chance, as a percentage, that this camper is infected?",
+   "rubric": [
+    {
+     "point": "True positives: 0.95 × 40 = 38. False positives: 0.05 × 460 = 23.",
+     "accept": [
+      "38 and 23"
+     ]
+    },
+    {
+     "point": "38/61 = 62%.",
+     "accept": [
+      "about 62%",
+      "0.62"
+     ]
+    }
+   ],
+   "sample": "Of 40 infected people, 38 test positive. Of the 460 others, 5% test positive, which is 23. So there are 61 positive tests, and 38 are right: 38/61 = 62%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       38,
+       {
+        "fn": "add",
+        "args": [
+         38,
+         23
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 95,
+       "why": "That is the sensitivity. Start from the positive tests, right ones and wrong ones."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give Noor's two titers and say what they show.",
+   "rubric": [
+    {
+     "point": "40 in the first week and 320 three weeks later.",
+     "accept": [
+      "tube 2 is 1:40 and tube 5 is 1:320"
+     ]
+    },
+    {
+     "point": "The titer rose 8 times, more than the fourfold rise that marks a recent infection.",
+     "accept": [
+      "a real rise, so she was infected recently"
+     ]
+    }
+   ],
+   "sample": "The tubes hold 1:20, 1:40, 1:80, 1:160 and 1:320. Her titer went from 40 to 320. That is a rise of 8 times. Four times or more is taken as a sign of a recent response, so she was probably infected at the camp."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Theo has a titer of 160 both times. Was he infected at the camp? Explain what his result can and cannot tell you.",
+   "rubric": [
+    {
+     "point": "There is no rise, so there is no sign of a recent infection.",
+     "accept": [
+      "stable titer"
+     ]
+    },
+    {
+     "point": "He has antibodies, probably from an earlier infection, but the test cannot say when.",
+     "accept": [
+      "older exposure or cross-reacting antibodies"
+     ]
+    }
+   ],
+   "sample": "Probably not. His titer did not change in three weeks, and after a new infection it should rise. He does have antibodies against the bacterium, most likely from an earlier meeting with it or with a relative. The test does not show when that was."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Sam was very ill. His first two tubes do not clump, but tubes 3 to 8 do. Explain the first two tubes, and say what a lab that used the first tube alone would have reported.",
+   "rubric": [
+    {
+     "point": "Prozone: so many antibodies that each covers its own site and few link two bacteria.",
+     "accept": [
+      "antibody excess, no bridges"
+     ]
+    },
+    {
+     "point": "The lab would have called the test negative, although Sam has the most antibody.",
+     "accept": [
+      "a false negative"
+     ]
+    }
+   ],
+   "sample": "In the first tubes there are so many antibodies that each site on the bacteria has its own antibody, and hardly any antibody holds two bacteria. This is the prozone. After more dilution bridges can form. A lab that used the first tube alone would have reported a false negative, although Sam's titer is 2,560 or higher."
+  }
+ ]
+}

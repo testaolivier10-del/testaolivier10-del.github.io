@@ -1,0 +1,181 @@
+{
+ "id": "frq-an-antibody-on-trial",
+ "type": "problem",
+ "points": 9,
+ "title": "An antibody on trial",
+ "units": [
+  "antibody-methods"
+ ],
+ "topics": [
+  "western-blot-immunofluorescence",
+  "flow-cytometry",
+  "elisa-assay",
+  "monoclonal-polyclonal-antibodies"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before you trust it",
+  "invented": true,
+  "text": "Ines has a new mouse monoclonal antibody against protein T, a protein inside macrophages with a mass of 44 kDa. She tests it on a western blot with extracts of ordinary macrophages and of macrophages without the gene for T. Actin is the loading control.",
+  "table": {
+   "caption": "Strength of the bands on Ines's blot (invented data for practice)",
+   "cols": [
+    "Extract",
+    "Band at 44 kDa",
+    "Band at 70 kDa",
+    "Actin"
+   ],
+   "rows": [
+    [
+     "ordinary cells",
+     "2,600",
+     "1,900",
+     "5,200"
+    ],
+    [
+     "ordinary cells, treated with a cytokine",
+     "6,300",
+     "1,500",
+     "4,200"
+    ],
+    [
+     "cells without the gene for T",
+     "0",
+     "1,850",
+     "5,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which band is protein T? What is the other band? Give the evidence.",
+   "rubric": [
+    {
+     "point": "The 44 kDa band is T: it has the expected mass and is missing in cells without the gene.",
+     "accept": [
+      "right size and gone in the cells without the gene"
+     ]
+    },
+    {
+     "point": "The 70 kDa band is another protein that the antibody also binds, since it stays when the gene is gone.",
+     "accept": [
+      "cross-reactivity"
+     ]
+    }
+   ],
+   "sample": "The band at 44 kDa is T. It has the right mass, and it is gone in cells without the gene. The band at 70 kDa stays in these cells, so it is another protein. It probably carries a similar epitope, so the antibody cross-reacts."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "By what factor does the cytokine change the amount of T? Show the steps, and say what goes wrong if you compare the bands directly.",
+   "rubric": [
+    {
+     "point": "Divides each 44 kDa band by actin: 0.50 and 1.50.",
+     "accept": [
+      "2600/5200 and 6300/4200"
+     ]
+    },
+    {
+     "point": "The ratio is 3.0.",
+     "accept": [
+      "three times more T"
+     ]
+    },
+    {
+     "point": "The raw bands give 2.4, which is too low, because the treated lane held less protein.",
+     "accept": [
+      "loading differed"
+     ]
+    }
+   ],
+   "sample": "Untreated: 2,600/5,200 = 0.50. Treated: 6,300/4,200 = 1.50. The cytokine raises T by 1.50/0.50 = 3.0 times. The raw bands give 6,300/2,600 = 2.4. That is too low, because less protein was loaded in the treated lane, as actin shows.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         6300,
+         4200
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         2600,
+         5200
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         6300,
+         2600
+        ]
+       },
+       "why": "You compared the raw bands. Divide each by its actin band first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Ines plans to use this antibody to measure T in opened macrophages by flow cytometry. Explain why the result would mislead her, and name a control that would show it.",
+   "rubric": [
+    {
+     "point": "Flow cytometry does not sort by size, so light from the 70 kDa protein would be counted as T.",
+     "accept": [
+      "it gives one brightness for both proteins"
+     ]
+    },
+    {
+     "point": "Stain cells without the gene for T: they would still be bright.",
+     "accept": [
+      "the cells without the gene"
+     ]
+    }
+   ],
+   "sample": "A flow cytometer gives one brightness per cell. The antibody binds T and the 70 kDa protein, and both add light. On a blot size keeps them apart, and here nothing does. If she stains the cells without the gene for T, they will still be bright, and that light is not from T."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A company offers a sandwich ELISA for T that uses one monoclonal antibody both on the well and with the enzyme. T is a single chain, and the epitope occurs once on it. Will the test work? Explain.",
+   "rubric": [
+    {
+     "point": "No: the antibody on the well covers the epitope, so the labeled one finds no place.",
+     "accept": [
+      "one epitope can hold one antibody at a time"
+     ]
+    },
+    {
+     "point": "It needs a second antibody against a different place on T.",
+     "accept": [
+      "two antibodies with separate epitopes"
+     ]
+    }
+   ],
+   "sample": "No. When T is held by the antibody on the well, its only copy of the epitope is covered, and the labeled antibody cannot bind. The test needs two antibodies that bind T at different places."
+  }
+ ]
+}
