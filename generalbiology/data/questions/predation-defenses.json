@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "predation-defenses-s1": {
+   "kind": "quantitative",
+   "title": "A moth in a wasp’s coat",
+   "text": "The hornet moth has clear wings and yellow and black bands. It cannot sting. Toads that had never seen a wasp, and toads that had been stung by hornets, were each offered 24 insects.",
+   "invented": true,
+   "table": {
+    "caption": "What the toads ate (invented data for practice)",
+    "cols": [
+     "Toads",
+     "Insect offered",
+     "Eaten, out of 24"
+    ],
+    "rows": [
+     [
+      "never stung",
+      "hornet moth",
+      "21"
+     ],
+     [
+      "stung before",
+      "hornet moth",
+      "4"
+     ],
+     [
+      "stung before",
+      "plain brown moth",
+      "22"
+     ]
+    ]
+   }
+  },
+  "predation-defenses-s2": {
+   "kind": "quantitative",
+   "title": "Mites on strawberries",
+   "text": "Spider mites suck the juice of strawberry leaves. In greenhouse 1 a grower lets predatory mites loose in week 3. Greenhouse 2 gets none.",
+   "invented": true,
+   "table": {
+    "caption": "Mites in two greenhouses (invented data for practice)",
+    "cols": [
+     "Week",
+     "Spider mites per leaf, house 1",
+     "Predatory mites per leaf, house 1",
+     "Spider mites per leaf, house 2"
+    ],
+    "rows": [
+     [
+      "3",
+      "20",
+      "0.5",
+      "20"
+     ],
+     [
+      "5",
+      "45",
+      "2",
+      "50"
+     ],
+     [
+      "7",
+      "30",
+      "6",
+      "90"
+     ],
+     [
+      "9",
+      "6",
+      "8",
+      "120"
+     ],
+     [
+      "11",
+      "2",
+      "3",
+      "125"
+     ],
+     [
+      "13",
+      "5",
+      "1",
+      "118"
+     ]
+    ]
+   }
+  },
+  "predation-defenses-s3": {
+   "kind": "quantitative",
+   "title": "Fences on a slope",
+   "text": "Part of a hillside has been fenced against goats for 12 years. A spiny shrub grows on both sides. Ten shrubs are measured on each side.",
+   "invented": true,
+   "table": {
+    "caption": "Shrubs on both sides of a fence (invented data for practice)",
+    "cols": [
+     "",
+     "Inside the fence",
+     "Outside, with goats"
+    ],
+    "rows": [
+     [
+      "Length of spines (mm)",
+      "12",
+      "27"
+     ],
+     [
+      "Leaves eaten in a week (%)",
+      "2",
+      "19"
+     ],
+     [
+      "Fruits per shrub",
+      "340",
+      "140"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-predation-defenses-1",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the hornet moths did the toads that had been stung eat?",
+   "stimulus": "predation-defenses-s1",
+   "why": {
+    "correct": "$\\frac{4}{24} = 0.167$, or 17%. The toads that had never been stung ate 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 87.5,
+      "why": "That is the group that had never been stung."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-2",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the stung toads offered plain brown moths too?",
+   "stimulus": "predation-defenses-s1",
+   "options": [
+    "To give them enough to eat before the test",
+    "To teach them that moths taste good",
+    "To show that they still ate harmless prey",
+    "To find out which moth is the better mimic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the control. Without it, the stung toads might simply have lost their appetite.",
+    "options": [
+     "A full toad would spoil the test.",
+     "They were tested, not trained.",
+     "Right: they ate 22 of 24, so they were hungry. They refused the banded pattern, not food in general.",
+     "A brown moth copies nothing that stings."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-3",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of mimicry is this?",
+   "stimulus": "predation-defenses-s1",
+   "options": [
+    "Müllerian, because both insects carry the same bands",
+    "Batesian, since the moth is harmless",
+    "Müllerian, because the toads had to learn the pattern",
+    "Neither, because a moth and a hornet are not close relatives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask one question: can the look-alike defend itself? If not, it is Batesian.",
+    "options": [
+     "In Müllerian mimicry both would be harmful.",
+     "Right: a harmless species gains from the bad reputation of a harmful one.",
+     "Learning is needed for both kinds.",
+     "Mimics and models are often far apart on the tree of life."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-4",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hornets become rare in the valley, and the moths stay common. What is likely to happen to the moths over the years?",
+   "stimulus": "predation-defenses-s1",
+   "options": [
+    "More are eaten, because few young toads learn to fear the bands",
+    "Fewer are eaten, because fewer hornets compete for the same places",
+    "Fewer are eaten, because the moths have taken over the defense of the hornets",
+    "Nothing changes, because toads are born with a fear of yellow and black"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A Batesian mimic is safest when it is rarer than its model.",
+    "options": [
+     "Right: most banded insects are now harmless, so eating them pays.",
+     "The protection came from the hornets.",
+     "The moths cannot sting, however many there are.",
+     "Toads that had never been stung ate 21 of 24."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-5",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many weeks after the spider mites do the predatory mites reach their peak in house 1?",
+   "stimulus": "predation-defenses-s2",
+   "why": {
+    "correct": "Spider mites peak in week 5 and predatory mites in week 9: 4 weeks later."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "weeks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the week of the peak. Subtract the week of the other peak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-6",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In week 9, by what percent is the number of spider mites in house 1 lower than in house 2?",
+   "stimulus": "predation-defenses-s2",
+   "why": {
+    "correct": "$\\frac{120 - 6}{120} = 0.95$, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        6
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the part that is left."
+     },
+     {
+      "value": 114,
+      "why": "That is the difference in mites per leaf. Divide it by 120."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-7",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the predatory mites fall in number after week 9?",
+   "stimulus": "predation-defenses-s2",
+   "options": [
+    "They have grown too old to hunt spider mites",
+    "The strawberry plants have become bad for them",
+    "The spider mites have learned to fight back",
+    "Their prey is nearly gone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Prey feed predators, and predators cut down prey. Each number pulls on the other, with a delay.",
+    "options": [
+     "Young ones hatch while there is food. It is the food that ran out.",
+     "They eat mites, not strawberries.",
+     "Nothing in the data shows this, and spider mites are few.",
+     "Right: 2 spider mites on a leaf cannot feed 8 predators, so they starve or leave fewer young."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-8",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A grower wants to wipe out the last spider mites with a spray, and then rely on the predatory mites. What speaks against it?",
+   "stimulus": "predation-defenses-s2",
+   "options": [
+    "Predatory mites eat more when spider mites are gone",
+    "The predators starve, so new spider mites find no enemy",
+    "Spider mites are needed for the strawberries to flower",
+    "Strawberries grow better with many spider mites on them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Biological control keeps a pest low. It rarely removes it.",
+    "options": [
+     "With no prey there is nothing to eat.",
+     "Right: a few prey keep the predators alive for the next wave.",
+     "They harm the plant. They have no part in its flowers.",
+     "The mites drain the leaves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-9",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long are the spines outside the fence?",
+   "stimulus": "predation-defenses-s3",
+   "why": {
+    "correct": "$\\frac{27}{12} = 2.25$ times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in mm. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-10",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the fruits show?",
+   "stimulus": "predation-defenses-s3",
+   "options": [
+    "Goats are good for the shrub, since spines grow longer",
+    "Spines keep the goats away from the shrub",
+    "Being eaten costs the shrub offspring",
+    "Goats eat the fruits before they are counted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A plant that survives being eaten still pays, in seeds it does not make.",
+    "options": [
+     "Longer spines are no gain in themselves. The shrubs with goats bear fewer fruits.",
+     "The goats still ate 19% of the leaves in a week.",
+     "Right: 140 fruits instead of 340. Lost leaves and long spines both cost sugar.",
+     "That may add to it, but the table does not show it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-11",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Did each shrub grow longer spines because it was bitten, or did goats remove the shrubs with short spines? Which test can tell?",
+   "stimulus": "predation-defenses-s3",
+   "options": [
+    "Fence in shrubs from outside and measure the new spines",
+    "Measure the spines of ten more shrubs on each side of the fence",
+    "Count how many goats walk along the fence in each season",
+    "Compare the shrub with a spineless plant from another hill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many plants do both: they have inherited defenses, and they add more after an attack.",
+    "options": [
+     "Right: if the shrubs respond to bites, their new spines will be short. If the difference is inherited, they will stay long.",
+     "That repeats the pattern. Both explanations predict it.",
+     "That says how strong the pressure is, not how the shrubs changed.",
+     "Another species does not tell how this one changed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-12",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pair of signs fits both predation and herbivory?",
+   "options": [
+    "−/−",
+    "+/+",
+    "+/0",
+    "+/−"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The difference: prey dies, while a plant that is bitten often lives on.",
+    "options": [
+     "That is competition.",
+     "Then both sides would gain.",
+     "The one that is eaten does not stay unharmed.",
+     "Right: the eater gains food, and the eaten one is harmed or killed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-13",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A leaf insect has the shape, color and even the brown spots of a chewed leaf. What is its defense?",
+   "options": [
+    "Warning coloration",
+    "Cryptic coloration",
+    "Batesian mimicry",
+    "Müllerian mimicry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Predators overlook it. A warning color does the opposite and asks to be seen.",
+    "options": [
+     "It does not stand out, and it is good to eat.",
+     "Right: it blends in with what is around it.",
+     "It copies a leaf, not a harmful animal.",
+     "There are no two harmful species here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-14",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hawk catches a vole in 3 of every 20 dives. It needs 6 voles a day. How many dives a day does it make, on average?",
+   "why": {
+    "correct": "The chance per dive is $\\frac{3}{20} = 0.15$. So it needs $\\frac{6}{0.15} = 40$ dives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dives",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "You used one catch in 20 dives. It is 3 in 20."
+     },
+     {
+      "value": 0.9,
+      "why": "You multiplied. The hawk needs more dives than voles, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-15",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two bitter butterflies of the same forest carry the same orange bands. Which statements are right? Select all that apply.",
+   "options": [
+    "Each species loses fewer members while young birds learn",
+    "One species is the honest model and the other is a cheat",
+    "Birds would learn faster if the two had different colors",
+    "A third, tasty butterfly could gain from having the same bands"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In Müllerian mimicry the look-alikes help each other. A Batesian mimic takes a free ride.",
+    "options": [
+     "Right: the birds learn one pattern from both species, so the cost is shared.",
+     "Not right: both are bitter. This is Müllerian mimicry.",
+     "Not right: then there would be two patterns to learn.",
+     "Right: it would be a Batesian mimic."
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-16",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Young birds in a valley kill 40 bitter butterflies of each color pattern before they have learned to avoid it. Species A has 900 members and species B has 300. If they share one pattern, birds take A and B in proportion to their numbers. How many of B are killed then?",
+   "why": {
+    "correct": "B is $\\frac{300}{900 + 300} = \\frac{1}{4}$ of the butterflies, so it loses $\\frac{1}{4} \\times 40 = 10$. With a pattern of its own it would lose 40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "div",
+       "args": [
+        300,
+        1200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "butterflies",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the loss with a pattern of its own."
+     },
+     {
+      "value": 20,
+      "why": "Half would be right for equal numbers. Species A is three times as common."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-predation-defenses-17",
+   "unit": "community-ecology",
+   "topic": "predation-defenses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A predator and its prey rise and fall together over the years. Complete the explanation.",
+   "why": {
+    "correct": "Real cycles often have more than one cause. The food of the prey and disease can take part."
+   },
+   "specific": {
+    "frame": "When prey is common, predators leave ___ young. More predators then make prey ___. The peak of the predators comes ___ the peak of the prey.",
+    "slots": {
+     "a": {
+      "label": "Young",
+      "options": [
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plenty of food means more young."
+      }
+     },
+     "b": {
+      "label": "Prey",
+      "options": [
+       "rare",
+       "common"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More hunters take more prey."
+      }
+     },
+     "c": {
+      "label": "Order",
+      "options": [
+       "after",
+       "before",
+       "at the same time as"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Predators can multiply once the food is there.",
+       "2": "It takes time to raise young, so there is a delay."
+      }
+     }
+    },
+    "model": "When prey is common, predators leave more young. More predators then make prey rare. The peak of the predators comes after the peak of the prey."
+   }
+  }
+ ]
+}
