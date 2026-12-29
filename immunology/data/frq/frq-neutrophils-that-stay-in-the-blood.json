@@ -1,0 +1,141 @@
+{
+ "id": "frq-neutrophils-that-stay-in-the-blood",
+ "type": "problem",
+ "points": 8,
+ "title": "Neutrophils that stay in the blood",
+ "units": [
+  "cytokines-inflammation"
+ ],
+ "topics": [
+  "leukocyte-extravasation",
+  "acute-inflammation",
+  "cytokines-receptors"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three puppies",
+  "invented": true,
+  "text": "A breeder has three puppies from one litter. Two are often ill. A veterinary laboratory takes neutrophils from each puppy and lets them flow over a glass plate coated with E-selectin, ICAM-1 and CXCL8. In a second test a drug is added that forces integrins open without any signal.",
+  "table": {
+   "caption": "Neutrophils in the blood and on the plate (invented data for practice)",
+   "cols": [
+    "Puppy",
+    "Blood neutrophils (per µL)",
+    "Rolling",
+    "Stuck",
+    "Stuck with the drug"
+   ],
+   "rows": [
+    [
+     "Healthy",
+     "7,000",
+     "80",
+     "52",
+     "70"
+    ],
+    [
+     "Puppy 1",
+     "49,000",
+     "78",
+     "2",
+     "3"
+    ],
+    [
+     "Puppy 2",
+     "42,000",
+     "81",
+     "4",
+     "66"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "At which step of leaving the blood do the neutrophils of puppies 1 and 2 fail? Use the numbers.",
+   "rubric": [
+    {
+     "point": "Rolling is normal: 78 and 81, against 80.",
+     "accept": [
+      "selectins work"
+     ]
+    },
+    {
+     "point": "Sticking fails: 2 and 4, against 52.",
+     "accept": [
+      "firm adhesion is missing"
+     ]
+    }
+   ],
+   "sample": "Rolling is normal in both puppies (78 and 81, compared with 80), so selectins and their sugars work. Sticking fails (2 and 4, compared with 52). The cells cannot go from rolling to firm adhesion."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "The drug helps puppy 2 but not puppy 1. What is most likely wrong in each? Explain.",
+   "rubric": [
+    {
+     "point": "Puppy 1 lacks a working integrin, for example because CD18 is missing.",
+     "accept": [
+      "no LFA-1"
+     ]
+    },
+    {
+     "point": "Puppy 2 has integrins, but the signal that opens them fails.",
+     "accept": [
+      "a broken chemokine receptor or a step behind it",
+      "kindlin-3 or another opener is missing"
+     ]
+    },
+    {
+     "point": "Reason: the drug skips the signal, so it can help a cell that has the integrin.",
+     "accept": [
+      "forcing open works if there is something to open"
+     ]
+    }
+   ],
+   "sample": "The drug opens integrins without a signal. In puppy 2 this restores sticking (66), so the integrins are present, and the fault lies in the signal that should open them, such as the chemokine receptor or a protein behind it. In puppy 1 the drug does nothing (3), so there is no integrin to open. CD18 is probably missing."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Puppy 1 has seven times the usual number of neutrophils in its blood and still gets severe skin infections, with hardly any pus. Explain both observations.",
+   "rubric": [
+    {
+     "point": "The cells cannot leave the blood, and the marrow keeps sending more, so the count is high.",
+     "accept": [
+      "they pile up in the vessels"
+     ]
+    },
+    {
+     "point": "Few neutrophils reach the skin, so bacteria are not killed and there is little pus, which is mostly dead neutrophils.",
+     "accept": [
+      "defense works in the tissue, not in the blood"
+     ]
+    }
+   ],
+   "sample": "The neutrophils cannot stick to the vessel wall, so they stay in the blood. The infection goes on, cytokines keep calling, and the marrow releases more cells, so the count climbs. In the skin few neutrophils arrive. The bacteria survive, and pus, which is mostly dead neutrophils, does not form."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The infected skin of puppy 1 is still red, warm and swollen within an hour. Why?",
+   "rubric": [
+    {
+     "point": "These signs come from wider, leaky vessels acted on by histamine and other signals, and need no neutrophils.",
+     "accept": [
+      "the vascular part of inflammation is normal"
+     ]
+    }
+   ],
+   "sample": "Redness, warmth and swelling come from vessels that widen and leak under histamine, prostaglandins and similar signals. That part does not need neutrophils to leave the blood."
+  }
+ ]
+}
