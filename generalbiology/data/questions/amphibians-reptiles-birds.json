@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "amphibians-reptiles-birds-s1": {
+   "kind": "quantitative",
+   "title": "Four animals in dry air",
+   "text": "Four animals of equal mass sit in a stream of dry air at 25 °C for 4 hours. They get no water. The loss of mass is almost all water.",
+   "invented": true,
+   "table": {
+    "caption": "Mass before and after (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Start (g)",
+     "After 4 hours (g)"
+    ],
+    "rows": [
+     [
+      "Stream frog",
+      "40.0",
+      "34.0"
+     ],
+     [
+      "Toad",
+      "40.0",
+      "36.8"
+     ],
+     [
+      "Lizard of wet forest",
+      "40.0",
+      "39.6"
+     ],
+     [
+      "Lizard of dry scrub",
+      "40.0",
+      "39.9"
+     ]
+    ]
+   }
+  },
+  "amphibians-reptiles-birds-s2": {
+   "kind": "quantitative",
+   "title": "Eggs with a coat of wax",
+   "text": "Hen eggs are painted with wax on day 1. The wax blocks the pores of the shell. Each group has 50 eggs.",
+   "invented": true,
+   "table": {
+    "caption": "Wax and hatching (invented data for practice)",
+    "cols": [
+     "Shell covered",
+     "Oxygen taken up on day 15 (mL per hour)",
+     "Chicks that hatch"
+    ],
+    "rows": [
+     [
+      "0%",
+      "20",
+      "44"
+     ],
+     [
+      "25%",
+      "16",
+      "37"
+     ],
+     [
+      "50%",
+      "11",
+      "21"
+     ],
+     [
+      "100%",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "amphibians-reptiles-birds-s3": {
+   "kind": "quantitative",
+   "title": "Frogs in two valleys",
+   "text": "A fungus that attacks the skin of amphibians reached valley A in early 2023. It has not been found in valley B. The numbers are adult frogs per 100 m of stream.",
+   "invented": true,
+   "table": {
+    "caption": "Frogs along two streams (invented data for practice)",
+    "cols": [
+     "Year",
+     "Valley A",
+     "Valley B"
+    ],
+    "rows": [
+     [
+      "2021",
+      "62",
+      "58"
+     ],
+     [
+      "2022",
+      "60",
+      "61"
+     ],
+     [
+      "2023",
+      "14",
+      "57"
+     ],
+     [
+      "2024",
+      "6",
+      "59"
+     ]
+    ]
+   }
+  },
+  "amphibians-reptiles-birds-s4": {
+   "kind": "quantitative",
+   "title": "Dinosaur, bird or both?",
+   "text": "The table compares two fossils with a living pigeon.",
+   "source": "Standard descriptions of these fossils",
+   "table": {
+    "caption": "Traits of three animals",
+    "cols": [
+     "Trait",
+     "<i>Velociraptor</i>, about 75 million years old",
+     "<i>Archaeopteryx</i>, about 150 million years old",
+     "Pigeon"
+    ],
+    "rows": [
+     [
+      "Feathers",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Wishbone",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Teeth",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "Long tail with many bones",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "Large keel on the breastbone",
+      "no",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-amphibians-reptiles-birds-1",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of its mass that the stream frog loses per hour. Then give the number.",
+   "stimulus": "amphibians-reptiles-birds-s1",
+   "why": {
+    "correct": "$\\frac{40.0 - 34.0}{40.0} = 0.15$, so 15% in 4 hours, and $\\frac{15}{4} = 3.75$% per hour."
+   },
+   "setup": {
+    "answer": "(40.0 - 34.0) / 40.0 / 4 * 100",
+    "mistakes": [
+     {
+      "expr": "(40.0 - 34.0) / 40.0 * 100",
+      "why": "That is the loss in all 4 hours. Divide by 4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         6,
+         40
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-2",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The frog dies when it has lost 30% of its mass. How many hours can it stay in this dry air, at a steady rate of loss?",
+   "stimulus": "amphibians-reptiles-birds-s1",
+   "why": {
+    "correct": "It loses 3.75% per hour: $\\frac{30}{3.75} = 8$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      3.75
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        15
+       ]
+      },
+      "why": "You divided by the loss in 4 hours. Use the loss per hour, 3.75%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-3",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the gap between the frog and the dry scrub lizard?",
+   "stimulus": "amphibians-reptiles-birds-s1",
+   "options": [
+    "The lizard is smaller, so it has less water to lose",
+    "The lizard sweats less, because it is cooler",
+    "Lizard skin has dry, tough scales",
+    "The frog breathes faster in dry air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Thin wet skin takes in oxygen well. Its price is water.",
+    "options": [
+     "They have the same mass.",
+     "Neither one sweats like you do, and the air was equally warm.",
+     "Right: a layer of tough protein and lipids keeps water in. Frog skin is thin and wet.",
+     "Even if so, most water leaves through its skin."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-4",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect of a frog species that lives in a dry region?",
+   "stimulus": "amphibians-reptiles-birds-s1",
+   "options": [
+    "It has thin, wet skin and is active at noon",
+    "It hides in moist soil until it rains",
+    "It has the dry scales of a lizard",
+    "It lays eggs that have a hard shell and an amnion"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Toads get by with half the loss of the stream frog, and still most of them hunt at night.",
+    "options": [
+     "It would be dead by evening.",
+     "Right: behavior can make up for a skin that loses water.",
+     "Scales like these belong to the reptile branch.",
+     "Frogs are not amniotes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-5",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the eggs with half of the shell covered hatch?",
+   "stimulus": "amphibians-reptiles-birds-s2",
+   "why": {
+    "correct": "$\\frac{21}{50} = 0.42$, or 42%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      21,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the number of chicks. Divide by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-6",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data show about the shell?",
+   "stimulus": "amphibians-reptiles-birds-s2",
+   "options": [
+    "It has to let oxygen in",
+    "It supplies the embryo with oxygen that is stored in it",
+    "It has to let food in",
+    "It is no longer needed once the embryo has formed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A shell keeps most of the water in and still lets gases pass.",
+    "options": [
+     "Right: the more pores are blocked, the less oxygen is taken up and the fewer chicks hatch.",
+     "A sealed egg would then do well for a while. Uptake fell to 0.",
+     "Food is in the yolk, inside the egg from the start.",
+     "The table has no egg without a shell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-7",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parts pick up the oxygen that comes through the shell?",
+   "stimulus": "amphibians-reptiles-birds-s2",
+   "options": [
+    "The amnion and its fluid",
+    "The yolk sac",
+    "The gills of the embryo",
+    "The chorion and the allantois"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The allantois does two jobs. It stores waste and brings blood close to the shell.",
+    "options": [
+     "They cushion the embryo and keep it wet.",
+     "Its blood vessels bring food from the yolk.",
+     "A chick embryo has no working gills.",
+     "Right: they lie just under the shell, with many blood vessels."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-8",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another test, whole shells were sealed on day 3 or on day 17. In which group do the embryos die sooner after sealing, and why?",
+   "stimulus": "amphibians-reptiles-birds-s2",
+   "options": [
+    "Day 3, since young embryos need the most oxygen",
+    "Day 17, since a large embryo uses more oxygen",
+    "Day 3, since the shell is thinner then",
+    "Both at once, since the seal is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Supply is one side, demand is the other.",
+    "options": [
+     "A tiny embryo uses very little.",
+     "Right: it uses up what is left in the egg much faster.",
+     "The wax seals both kinds of shell.",
+     "The seal is the same, but the demand is not."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-9",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the number in valley A fall from 2022 to 2024?",
+   "stimulus": "amphibians-reptiles-birds-s3",
+   "why": {
+    "correct": "$\\frac{60 - 6}{60} = 0.90$, or 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        6
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share that is left."
+     },
+     {
+      "value": 54,
+      "why": "That is the difference in frogs. Divide it by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-10",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does valley B add to the evidence?",
+   "stimulus": "amphibians-reptiles-birds-s3",
+   "options": [
+    "It proves that the fungus was what killed the frogs",
+    "It shows that the frogs of valley A moved there",
+    "It makes a cause that hit both valleys less likely",
+    "It shows that valley B is safe for the future"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Valley B plays the part of a control group.",
+    "options": [
+     "One comparison of two valleys is strong support, not proof.",
+     "Its numbers did not rise.",
+     "Right: a drought or a cold spring would have hit both valleys.",
+     "The fungus could still arrive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-11",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a disease of the skin kill a frog so easily?",
+   "stimulus": "amphibians-reptiles-birds-s3",
+   "options": [
+    "Water, salts and oxygen pass through it",
+    "It makes the blood cells and the hormones of a frog",
+    "A frog keeps the same skin for all of its life",
+    "The skin holds up the body of a frog"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For most lizards the same damage would matter much less.",
+    "options": [
+     "Right: when it is damaged, the salts in the blood fall, and in the end the heart stops.",
+     "Those are made inside the body.",
+     "Frogs shed it often.",
+     "The skeleton does that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-12",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which trait could you use to tell a pigeon from both fossils?",
+   "stimulus": "amphibians-reptiles-birds-s4",
+   "options": [
+    "Feathers",
+    "A wishbone",
+    "Long arms",
+    "A large keel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The keel fits an animal that flaps hard and long.",
+    "options": [
+     "All three have them.",
+     "All three have one.",
+     "The table does not list them.",
+     "Right: large flight muscles are attached to it. Of the three, the pigeon alone has it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-13",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A friend says that <i>Velociraptor</i> was the ancestor of <i>Archaeopteryx</i>. Which fact speaks against this?",
+   "stimulus": "amphibians-reptiles-birds-s4",
+   "options": [
+    "Both animals had teeth in their jaws",
+    "<i>Velociraptor</i> lived much later",
+    "<i>Archaeopteryx</i> had feathers",
+    "Pigeons have no teeth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both come from an older feathered ancestor.",
+    "options": [
+     "Shared traits fit a close relationship of any kind.",
+     "Right: it lived 75 million years after the other, so it cannot be its ancestor. The two are cousins.",
+     "So did the other one.",
+     "That tells you about pigeons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-14",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements fit the table? Select all that apply.",
+   "stimulus": "amphibians-reptiles-birds-s4",
+   "options": [
+    "Feathers are older than strong flapping flight",
+    "Any animal with teeth is no bird",
+    "Feathers evolved so that birds could fly one day",
+    "Birds are a branch of the theropod dinosaurs"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "So not all dinosaurs died out 66 million years ago.",
+    "options": [
+     "Right: animals without a keel had them. They may have served for warmth or display first.",
+     "Not right: early birds had teeth and lost them later.",
+     "Not right: evolution has no plan for the future.",
+     "Right: feathers, wishbone and many other traits tie them to this branch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-15",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these animals is a tetrapod?",
+   "options": [
+    "A lungfish",
+    "A shark",
+    "A snake",
+    "An octopus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tetrapod names a branch, not a count of legs.",
+    "options": [
+     "It is a close relative, but it has fins.",
+     "It has fins and is farther away on the tree.",
+     "Right: it has no legs, but its ancestors had four.",
+     "It is a mollusk, without a backbone."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-16",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two living groups are sister groups?",
+   "options": [
+    "Birds and crocodiles",
+    "Lizards and crocodiles",
+    "Frogs and lizards",
+    "Birds and bats"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Looks mislead here. The tree rests on skeletons and DNA.",
+    "options": [
+     "Right: they share an ancestor that no other living group shares.",
+     "They look alike, but crocodiles are closer to birds.",
+     "Lizards are amniotes and frogs are not.",
+     "Bats are mammals. Their wings evolved separately."
+    ]
+   }
+  },
+  {
+   "id": "gbi-amphibians-reptiles-birds-17",
+   "unit": "vertebrates",
+   "topic": "amphibians-reptiles-birds",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare a frog egg with a turtle egg.",
+   "why": {
+    "correct": "The embryo still grows in water. The turtle packs the pond into the egg."
+   },
+   "specific": {
+    "frame": "A frog egg has ___ around it and dries out on land. In a turtle egg the embryo floats in fluid inside the ___. The turtle can therefore lay its eggs ___.",
+    "slots": {
+     "a": {
+      "label": "Cover of the frog egg",
+      "options": [
+       "jelly",
+       "a leathery shell",
+       "a chorion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the cover of the turtle egg.",
+       "2": "It belongs to amniotes."
+      }
+     },
+     "b": {
+      "label": "Membrane",
+      "options": [
+       "amnion",
+       "yolk sac",
+       "swim bladder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It holds the food.",
+       "2": "That is a gas sac in fishes."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "on dry land",
+       "only in a pond",
+       "in the open sea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A turtle embryo would drown under water.",
+       "2": "Sea turtles come ashore to lay."
+      }
+     }
+    },
+    "model": "A frog egg has jelly around it. The turtle embryo floats inside the amnion, so the egg can lie on dry land."
+   }
+  }
+ ]
+}
