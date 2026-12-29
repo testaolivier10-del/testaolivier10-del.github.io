@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "human-digestion-absorption-s1": {
+   "kind": "quantitative",
+   "title": "Samples along a pig’s gut",
+   "text": "Pigs have a digestive tract much like ours. They get a meal of bread, egg and oil. A lab takes samples at three places and finds how much of each nutrient is still undigested.",
+   "invented": true,
+   "table": {
+    "caption": "Share still undigested (invented data for practice)",
+    "cols": [
+     "Place",
+     "Starch (%)",
+     "Protein (%)",
+     "Fat (%)"
+    ],
+    "rows": [
+     [
+      "End of the stomach",
+      "74",
+      "70",
+      "93"
+     ],
+     [
+      "Middle of the small intestine",
+      "16",
+      "28",
+      "35"
+     ],
+     [
+      "End of the small intestine",
+      "3",
+      "6",
+      "4"
+     ]
+    ]
+   },
+   "figure": "human-digestion-absorption-organs"
+  },
+  "human-digestion-absorption-s2": {
+   "kind": "quantitative",
+   "title": "What does lipase need?",
+   "text": "Five tubes with oil and water at 37 °C and pH 8 get different additions. After 20 minutes, a lab measures the fatty acids that were set free.",
+   "invented": true,
+   "table": {
+    "caption": "Digestion of oil in five tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Added",
+     "Fatty acids (µmol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "lipase",
+      "7"
+     ],
+     [
+      "2",
+      "bile salts",
+      "0"
+     ],
+     [
+      "3",
+      "lipase and bile salts",
+      "42"
+     ],
+     [
+      "4",
+      "boiled lipase and bile salts",
+      "0"
+     ],
+     [
+      "5",
+      "lipase, and hard shaking",
+      "23"
+     ]
+    ]
+   }
+  },
+  "human-digestion-absorption-s3": {
+   "kind": "quantitative",
+   "title": "Nine liters a day",
+   "text": "The table gives typical volumes of fluid that enter an adult’s digestive tube in one day.",
+   "invented": true,
+   "table": {
+    "caption": "Fluid entering the tube (invented data for practice)",
+    "cols": [
+     "Source",
+     "Liters per day"
+    ],
+    "rows": [
+     [
+      "Food and drink",
+      "2.1"
+     ],
+     [
+      "Saliva",
+      "1.2"
+     ],
+     [
+      "Gastric juice",
+      "2.0"
+     ],
+     [
+      "Bile",
+      "0.7"
+     ],
+     [
+      "Pancreatic juice",
+      "1.5"
+     ],
+     [
+      "Glands of the small intestine",
+      "1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-human-digestion-absorption-1",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement fits the first row?",
+   "stimulus": "human-digestion-absorption-s1",
+   "options": [
+    "Digestion of fat is almost complete by the end of the stomach",
+    "The stomach has no effect on protein",
+    "Protein and starch are partly digested, fat hardly",
+    "Starch was digested by pepsin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An enzyme fits its substrate. That is why the columns differ.",
+    "options": [
+     "93% of the fat is still undigested there.",
+     "30% of it has been broken down.",
+     "Right: saliva started on starch and pepsin on protein.",
+     "Pepsin cuts proteins. Amylase from saliva works on starch until acid stops it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-2",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the fat is digested between the end of the stomach and the middle of the small intestine?",
+   "stimulus": "human-digestion-absorption-s1",
+   "why": {
+    "correct": "$93 - 35 = 58$% of the fat from the meal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      93,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is what is still undigested in the middle."
+     },
+     {
+      "value": 65,
+      "why": "You counted from the start of the meal. Begin at the end of the stomach, with 93%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-3",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a pig whose pancreas makes no juice, which value would change most at the end of the small intestine?",
+   "stimulus": "human-digestion-absorption-s1",
+   "options": [
+    "Protein, which would fall to 0%",
+    "Fat, which would stay close to 93%",
+    "Starch, which would stay at 100%",
+    "No value, since the small intestine makes its own enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Starch and protein have other enzymes that help a little. Fat depends on the pancreas.",
+    "options": [
+     "Without trypsin, more protein would be left, not less.",
+     "Right: nearly all the lipase comes from the pancreas.",
+     "Saliva has already digested part of it.",
+     "Its own cells finish the job. They do not begin it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-4",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many fatty acids are set free with bile salts as with lipase alone?",
+   "stimulus": "human-digestion-absorption-s2",
+   "why": {
+    "correct": "$\\frac{42}{7} = 6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      42,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the difference. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-5",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do tubes 2 and 4 show together?",
+   "stimulus": "human-digestion-absorption-s2",
+   "options": [
+    "Bile salts do not cut fat molecules",
+    "Bile salts destroy lipase",
+    "Lipase works better after boiling",
+    "Oil contains no fatty acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bile is not an enzyme. It prepares the fat for one.",
+    "options": [
+     "Right: without working lipase nothing is set free.",
+     "Tube 3 has both and works best.",
+     "Boiled lipase gave nothing. It is denatured.",
+     "Tube 3 shows that it does."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-6",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does shaking help in tube 5?",
+   "stimulus": "human-digestion-absorption-s2",
+   "options": [
+    "It warms the tube past 100 °C",
+    "It adds oxygen from the air, which burns the fat",
+    "It turns lipase into bile salts",
+    "It breaks the oil into small drops"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Smaller drops, more surface, faster digestion.",
+    "options": [
+     "The tubes were kept at 37 °C.",
+     "Lipase cuts by hydrolysis, without oxygen.",
+     "One is a protein, the other a lipid made from cholesterol.",
+     "Right: lipase works at the surface of the drops. Bile salts do the same and also stop the drops from joining again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-7",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all this fluid does the body itself release?",
+   "stimulus": "human-digestion-absorption-s3",
+   "why": {
+    "correct": "All: 9.0 L. From the body: $9.0 - 2.1 = 6.9$ L. $\\frac{6.9}{9.0} = 0.77$, or 77%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1.2,
+        2.0,
+        0.7,
+        1.5,
+        1.5
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        2.1,
+        1.2,
+        2.0,
+        0.7,
+        1.5,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.1,
+        9
+       ]
+      },
+      "why": "That is the share from food and drink."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-8",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1.4 L pass on to the large intestine, and 0.1 L leaves with the feces. What percent of the 9.0 L does the small intestine absorb?",
+   "stimulus": "human-digestion-absorption-s3",
+   "why": {
+    "correct": "$9.0 - 1.4 = 7.6$ L, and $\\frac{7.6}{9.0} = 0.84$, or 84%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        1.4
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.4,
+        9
+       ]
+      },
+      "why": "That is the share that passes on."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8.9,
+        9
+       ]
+      },
+      "why": "That is the work of both intestines together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-9",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cholera toxin makes cells of the small intestine pump ions into the tube. Why does a person lose liters of water?",
+   "stimulus": "human-digestion-absorption-s3",
+   "options": [
+    "The toxin opens small holes in the stomach wall",
+    "Water follows the ions by osmosis",
+    "The ions kill the bacteria of the large intestine, which hold the water",
+    "Peristalsis stops"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treatment uses the same rule in reverse: glucose and sodium ions are taken up together, and water follows them.",
+    "options": [
+     "It acts on cells of the small intestine.",
+     "Right: the solute moves first, and water goes after it.",
+     "Bacteria do not hold back liters of water.",
+     "Then the fluid would stay inside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-10",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The folds of the small intestine enlarge its surface about 1.6 times, villi another 6.5 times, and microvilli another 13 times. A smooth tube of the same size would have 0.22 m². How large is the real surface, in m²?",
+   "why": {
+    "correct": "Each step multiplies: $0.22 \\times 1.6 \\times 6.5 \\times 13 = 29.7$, so about 30 m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.22,
+      1.6,
+      6.5,
+      13
+     ]
+    },
+    "prob": false,
+    "unit": "m^2",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.22,
+        {
+         "fn": "add",
+         "args": [
+          1.6,
+          6.5,
+          13
+         ]
+        }
+       ]
+      },
+      "why": "You added the factors. Each fold carries villi, and each villus carries microvilli, so multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.22,
+        1.6,
+        6.5
+       ]
+      },
+      "why": "You left out the microvilli."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-11",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pepsin is released as pepsinogen, and trypsin as trypsinogen. What is the use of this?",
+   "options": [
+    "The inactive forms digest fat first",
+    "The active forms are too large to leave a cell",
+    "The cells that make them are not digested",
+    "Inactive enzymes last for years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ending “-ogen” marks an inactive form, as in fibrinogen.",
+    "options": [
+     "They do not digest anything.",
+     "Size is not the problem. The danger is.",
+     "Right: the enzymes are switched on in the tube, by acid or by another enzyme.",
+     "They are used within minutes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-12",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose from an apple is absorbed. Which organ gets it first?",
+   "options": [
+    "The liver, through a portal vein",
+    "The brain, through the aorta",
+    "The heart, through the lacteals",
+    "The kidneys, through the bladder and the lymph"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two sets of capillaries in a row: one in the intestine, one in the liver.",
+    "options": [
+     "Right: the liver takes up much of it and evens out the blood sugar.",
+     "Blood from the intestine first goes to the liver, then to the heart.",
+     "Lacteals carry fat. Sugars enter the capillaries.",
+     "The bladder holds urine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-13",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the way of a fat molecule are right? Select all that apply.",
+   "options": [
+    "Lipase in saliva finishes its digestion in the mouth",
+    "Its parts are joined to fat again inside the cells of the lining",
+    "It needs a pump to cross the plasma membrane",
+    "It enters lymph before it reaches the blood"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Chylomicrons are too large for the walls of capillaries.",
+    "options": [
+     "Not right: most fat is digested in the small intestine.",
+     "Right: fatty acids and monoglycerides become triglycerides again.",
+     "Not right: its parts are nonpolar and can pass through membranes.",
+     "Right: as part of a chylomicron, through a lacteal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-14",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In celiac disease, the immune system attacks the lining of the small intestine when gluten is eaten, and the villi flatten. What would you expect? Select all that apply.",
+   "options": [
+    "More absorption, since food moves over a smooth wall",
+    "No protein digestion in the stomach",
+    "Anemia, since too little iron is absorbed",
+    "A higher pH in the mouth"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Less surface, less uptake, and shortages of iron, vitamins and energy.",
+    "options": [
+     "Not right: the surface gets much smaller.",
+     "Not right: the stomach is not the target.",
+     "Right: loss of surface means loss of nutrients.",
+     "Not right: the mouth has nothing to do with it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-15",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks the pumps that send H⁺ into the stomach. Which effect do you expect?",
+   "options": [
+    "Pepsin works more slowly",
+    "Fat digestion stops",
+    "Bicarbonate from the pancreas is needed more than before",
+    "Food skips the small intestine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such drugs help ulcers to heal, because the wall meets less acid.",
+    "options": [
+     "Right: pH rises, pepsinogen is switched on less, and pepsin is far from its best pH.",
+     "Fat is digested mostly in the small intestine, at a pH near neutral.",
+     "There is less acid to neutralize, so less is needed.",
+     "The way of the food stays the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-16",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bite of egg white is protein. Put the steps in order.",
+   "options": [
+    "Acid in the stomach unfolds the protein",
+    "Pepsin cuts it into shorter chains",
+    "Trypsin from the pancreas cuts the chains further",
+    "Enzymes of the lining free single amino acids",
+    "Amino acids enter the blood in the capillaries of a villus"
+   ],
+   "why": {
+    "correct": "Unfolding first, so that enzymes can reach the peptide bonds. Then long chains, short chains, amino acids, and last the uptake."
+   }
+  },
+  {
+   "id": "gbi-human-digestion-absorption-17",
+   "unit": "digestion-excretion",
+   "topic": "human-digestion-absorption",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of the large intestine?",
+   "options": [
+    "Digesting protein with acid",
+    "Making bile",
+    "Absorbing most of the glucose",
+    "Taking up water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Too little water uptake gives diarrhea, too much gives constipation.",
+    "options": [
+     "This happens in the stomach.",
+     "The liver makes it.",
+     "The small intestine has done that already.",
+     "Right: what is left becomes feces."
+    ]
+   }
+  }
+ ]
+}
