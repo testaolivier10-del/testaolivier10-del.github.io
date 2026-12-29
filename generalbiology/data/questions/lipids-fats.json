@@ -1,0 +1,791 @@
+{
+ "stimuli": {
+  "lipids-fats-s1": {
+   "kind": "quantitative",
+   "title": "Four fatty acids",
+   "text": "Each fatty acid has a chain of carbon atoms. The double bonds in these are all cis.",
+   "source": "Published melting points, rounded to whole degrees",
+   "table": {
+    "caption": "Four common fatty acids",
+    "cols": [
+     "Fatty acid",
+     "Carbons",
+     "C=C double bonds",
+     "Melting point (°C)"
+    ],
+    "rows": [
+     [
+      "Palmitic",
+      "16",
+      "0",
+      "63"
+     ],
+     [
+      "Stearic",
+      "18",
+      "0",
+      "69"
+     ],
+     [
+      "Oleic",
+      "18",
+      "1",
+      "13"
+     ],
+     [
+      "Linoleic",
+      "18",
+      "2",
+      "−5"
+     ]
+    ]
+   }
+  },
+  "lipids-fats-s2": {
+   "kind": "quantitative",
+   "title": "Fuel for a night flight",
+   "text": "A small songbird uses 3.0 kcal of energy for each hour of flying. Fat gives 9 kcal per gram. Glycogen gives 4 kcal per gram, and in the body each gram of it is stored with about 3 g of water.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to store energy (invented data for practice)",
+    "cols": [
+     "Fuel",
+     "Energy (kcal per g of dry fuel)",
+     "Water stored with 1 g (g)"
+    ],
+    "rows": [
+     [
+      "Fat",
+      "9",
+      "0"
+     ],
+     [
+      "Glycogen",
+      "4",
+      "3"
+     ]
+    ]
+   }
+  },
+  "lipids-fats-s3": {
+   "kind": "quantitative",
+   "title": "Three unknown lipids",
+   "text": "A lab shakes three pure lipids with water, then takes some of each apart.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on three lipids (invented data for practice)",
+    "cols": [
+     "Lipid",
+     "Fatty acids in each molecule",
+     "Phosphate group",
+     "What it does in water"
+    ],
+    "rows": [
+     [
+      "X",
+      "3",
+      "No",
+      "Floats up in oily drops"
+     ],
+     [
+      "Y",
+      "2",
+      "Yes",
+      "Forms thin double layers"
+     ],
+     [
+      "Z",
+      "0",
+      "No",
+      "Settles as flat crystals"
+     ]
+    ]
+   }
+  },
+  "lipids-fats-s4": {
+   "kind": "quantitative",
+   "title": "A leaf without its wax",
+   "text": "A student wipes the wax off some leaves with a solvent, then measures how fast water leaves them in dry air. Another group of leaves is wiped with plain water.",
+   "invented": true,
+   "table": {
+    "caption": "Water lost by one leaf (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Water lost (mg per hour)"
+    ],
+    "rows": [
+     [
+      "Wiped with water",
+      "14"
+     ],
+     [
+      "Wax removed with solvent",
+      "98"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-lipids-fats-1",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do fats, phospholipids, steroids and waxes have in common?",
+   "options": [
+    "They have large nonpolar parts, so they mix poorly with water",
+    "They are chains of the same monomer joined by dehydration",
+    "They contain three fatty acids joined to a glycerol",
+    "They contain a phosphate group with a negative charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lipid is a group name based on behavior: mostly carbon and hydrogen, and so mostly nonpolar.",
+    "options": [
+     "Right: lipids are grouped by this behavior, not by a shared monomer.",
+     "Lipids are not polymers. They have no repeating unit.",
+     "That describes fats. Steroids have rings and no glycerol.",
+     "That describes phospholipids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-2",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these fatty acids are liquid on a kitchen shelf at 20 °C?",
+   "stimulus": "lipids-fats-s1",
+   "options": [
+    "Palmitic and stearic acids",
+    "Stearic and linoleic acids",
+    "Oleic and linoleic acids",
+    "Palmitic and oleic acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A substance is liquid above its melting point.",
+    "options": [
+     "They melt at 63 °C and 69 °C, so at 20 °C they are still solid.",
+     "Stearic acid melts at 69 °C, far above 20 °C.",
+     "Right: both melt below 20 °C.",
+     "Palmitic acid stays solid until 63 °C."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-3",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare stearic, oleic and linoleic acid. What does a cis double bond do?",
+   "stimulus": "lipids-fats-s1",
+   "options": [
+    "It adds hydrogen, which makes the chains heavier and slower to melt",
+    "It bends the chain, so neighbors pack less closely and separate at a lower temperature",
+    "It gives the chain a charge, so neighbors push each other apart",
+    "It shortens the chain, so there is less surface for neighbors to touch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Keep the length the same and change one thing. Only the number of double bonds differs among these three.",
+    "options": [
+     "A double bond means fewer hydrogens, and the melting point falls.",
+     "Right: 69, then 13, then −5 °C as double bonds are added.",
+     "A C=C bond carries no charge.",
+     "All three have 18 carbons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-4",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Stearic acid is C<sub>18</sub>H<sub>36</sub>O<sub>2</sub>. How many hydrogen atoms does linoleic acid have?",
+   "stimulus": "lipids-fats-s1",
+   "why": {
+    "correct": "Each C=C bond costs two hydrogens. Two double bonds cost four: 36 − 4 = 32."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "That is for one double bond, as in oleic acid."
+     },
+     {
+      "value": 40,
+      "why": "A double bond leaves less room for hydrogen, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-5",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A food maker adds hydrogen to linoleic acid until its double bonds are gone. What is the melting point of the product?",
+   "stimulus": "lipids-fats-s1",
+   "options": [
+    "About −5 °C, because the number of carbons is the same",
+    "About 13 °C, because one double bond is left",
+    "About 63 °C, because the chain now has no double bonds",
+    "About 69 °C, because the product is stearic acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Adding hydrogen to an oil makes it more solid. Food makers call this hydrogenation.",
+    "options": [
+     "Length is only half the story. The double bonds have gone too.",
+     "All of them are gone in this case.",
+     "That is the chain with 16 carbons. This one has 18.",
+     "Right: 18 carbons and no double bonds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-6",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours can the bird fly on 5.0 g of fat?",
+   "stimulus": "lipids-fats-s2",
+   "why": {
+    "correct": "5.0 g × 9 kcal/g = 45 kcal. At 3.0 kcal per hour that lasts $\\frac{45}{3.0} = 15$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        9
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the energy in kcal. Divide it by the energy used per hour."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          4
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That uses the value for glycogen. Fat gives 9 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-7",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of dry glycogen hold the same energy as 5.0 g of fat?",
+   "stimulus": "lipids-fats-s2",
+   "why": {
+    "correct": "The fat holds 45 kcal. $\\frac{45}{4} = 11.25$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        9
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          4
+         ]
+        },
+        9
+       ]
+      },
+      "why": "That is upside down. Glycogen holds less energy per gram, so more of it is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-8",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now count the water. What total mass would the bird carry if that energy were stored as glycogen, in grams?",
+   "stimulus": "lipids-fats-s2",
+   "why": {
+    "correct": "Each gram of glycogen brings 3 g of water, so multiply by 4: 11.25 × 4 = 45 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          9
+         ]
+        },
+        4
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5,
+            9
+           ]
+          },
+          4
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That is the water alone. Add the glycogen itself."
+     },
+     {
+      "value": 11.25,
+      "why": "That is the dry glycogen. Its water flies along too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-9",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this tell you about why fat suits the long flight?",
+   "stimulus": "lipids-fats-s2",
+   "options": [
+    "Fat stores more energy for each gram carried, partly because it keeps water out",
+    "Fat releases its energy faster than glycogen does, so the wings beat harder",
+    "Fat mixes well with water, so it moves to the muscles quickly",
+    "Fat is lighter than air, so it helps to lift the bird"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More C–H bonds and no water make fat the lighter way to carry energy.",
+    "options": [
+     "Right: 5 g of fat does the job of 45 g of stored glycogen.",
+     "The data are about how much energy, not how fast it comes out.",
+     "Fat is nonpolar and does not mix with water.",
+     "Fat floats on water. It is much denser than air."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-10",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement matches the lipids to their classes?",
+   "stimulus": "lipids-fats-s3",
+   "options": [
+    "X is a phospholipid, Y is a fat, and Z is a steroid",
+    "X is a fat, Y is a phospholipid, and Z is a steroid",
+    "X is a fat, Y is a steroid, and Z is a phospholipid",
+    "X is a steroid, Y is a phospholipid, and Z is a fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three tails: a fat. Two tails and a phosphate: a phospholipid. No tails, four rings: a steroid.",
+    "options": [
+     "Y has the phosphate group, and X has three fatty acids.",
+     "Right: count the fatty acids, then look for phosphate.",
+     "Steroids have no fatty acid tails, and Z has none.",
+     "A steroid has rings, not three fatty acids."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-11",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many water molecules are used to hydrolyze one molecule of X into glycerol and free fatty acids?",
+   "stimulus": "lipids-fats-s3",
+   "why": {
+    "correct": "Three fatty acids are held by three bonds, and each bond needs one water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Glycerol is not a link in a chain. Each fatty acid has its own bond to it."
+     },
+     {
+      "value": 1,
+      "why": "One water splits one bond. There are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-12",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Y form double layers while X forms drops?",
+   "stimulus": "lipids-fats-s3",
+   "options": [
+    "Y is heavier than X, so it sinks and spreads out flat",
+    "Y has shorter tails than X, so its molecules lie too far apart to gather into drops",
+    "Y has no parts that attract water, while the whole of X does",
+    "Y has a head that attracts water and tails that avoid it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A molecule that is part water loving and part water avoiding hides one part and shows the other.",
+    "options": [
+     "The shape comes from how the parts meet water, not from weight.",
+     "The table says nothing about length, and Y does gather together.",
+     "It is the reverse. X has almost nothing that attracts water.",
+     "Right: in a double layer the heads touch water and the tails touch each other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-13",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster do the leaves without wax lose water?",
+   "stimulus": "lipids-fats-s4",
+   "why": {
+    "correct": "$\\frac{98}{14} = 7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      98,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 84,
+      "why": "That is the difference in mg per hour. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-14",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a thin layer of wax slow the loss so much?",
+   "stimulus": "lipids-fats-s4",
+   "options": [
+    "Wax bonds to water and holds it inside the leaf",
+    "Wax takes up water and stores it for dry days",
+    "Wax is nonpolar, so few water molecules pass through it",
+    "Wax cools the leaf until the water inside it freezes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A layer that water does not mix with is a good seal. Feathers, fur and fruit use wax too.",
+    "options": [
+     "Wax is nonpolar and does not attract water.",
+     "A nonpolar layer does not soak up water.",
+     "Right: polar water does not mix with the long hydrocarbon chains.",
+     "Nothing here suggests freezing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-15",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says the solvent may have harmed the leaf cells, and that this caused the extra loss. Which result would answer the classmate best?",
+   "stimulus": "lipids-fats-s4",
+   "options": [
+    "Coating the solvent leaves with new wax brings the loss back close to 14 mg per hour",
+    "Repeating the test with ten more leaves gives nearly the same two averages again",
+    "Leaves wiped with water weigh a little more than leaves wiped with solvent at the end",
+    "Leaves wiped with solvent for twice as long lose even more water in an hour"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Put back the one thing you think matters, and see whether the effect goes away.",
+    "options": [
+     "Right: if the cells were the problem, new wax would not fix it.",
+     "That makes the result more certain. The solvent could still be harming the cells.",
+     "That is what faster water loss would give in either case.",
+     "More solvent could mean less wax or more harm, so this does not decide it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-16",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these describe a phospholipid? Select all that apply.",
+   "options": [
+    "It has three fatty acid tails",
+    "Its head attracts water",
+    "Its tails avoid water",
+    "It is built on four joined rings"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "One molecule with two natures is what makes membranes possible.",
+    "options": [
+     "Not true. It has two. The third place holds the phosphate group.",
+     "Right: the phosphate group is negative.",
+     "Right: they are long hydrocarbon chains.",
+     "Not true. That is a steroid."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-17",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these molecules is a steroid? Select all that apply.",
+   "options": [
+    "Glycerol",
+    "Oleic acid",
+    "Sucrose",
+    "Cholesterol"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Look for four fused rings. Several hormones, including testosterone and estradiol, are made from cholesterol.",
+    "options": [
+     "Not this one. It is a small molecule with three carbons.",
+     "Not this one. It is a fatty acid.",
+     "Not this one. It is a sugar.",
+     "Right: it has four joined carbon rings."
+    ]
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-18",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare butter and olive oil on a counter at 20 °C. Complete the statement.",
+   "why": {
+    "correct": "Straight tails pack closely. Bent tails do not."
+   },
+   "specific": {
+    "frame": "Butter is solid because many of its tails are ___ and ___. Olive oil is liquid because many of its tails have a ___ double bond.",
+    "slots": {
+     "a": {
+      "label": "Butter tails",
+      "options": [
+       "saturated",
+       "unsaturated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Unsaturated tails are the ones that keep an oil liquid."
+      }
+     },
+     "b": {
+      "label": "Shape",
+      "options": [
+       "straight",
+       "bent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bent tails pack loosely and melt at a lower temperature."
+      }
+     },
+     "c": {
+      "label": "Double bond",
+      "options": [
+       "cis",
+       "trans"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A trans double bond leaves the tail nearly straight."
+      }
+     }
+    },
+    "model": "Butter is solid because many of its tails are saturated and straight. Olive oil is liquid because many of its tails have a cis double bond."
+   }
+  },
+  {
+   "id": "gbi-lipids-fats-19",
+   "unit": "molecules-of-life",
+   "topic": "lipids-fats",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trans fats are unsaturated, yet they behave more like saturated fats and are fairly solid. Why?",
+   "options": [
+    "A trans double bond takes on extra hydrogen, so in the end the fat turns out to be a saturated one",
+    "A trans double bond leaves the tail almost straight, so the tails pack closely",
+    "A trans double bond makes the tail much longer than a saturated one",
+    "A trans double bond carries a charge that holds the tails together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cis and trans come from Carbon, isomers and functional groups. Here the difference shows up on your plate.",
+    "options": [
+     "The double bond is still there, so the fat is still unsaturated.",
+     "Right: shape sets how closely tails pack, and trans tails have no real bend.",
+     "The number of carbons is the same.",
+     "C=C bonds are not charged."
+    ]
+   }
+  }
+ ]
+}
