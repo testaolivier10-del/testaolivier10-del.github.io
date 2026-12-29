@@ -5529,6 +5529,95 @@
    ]
   },
   {
+   "id": "photosynthesis",
+   "term": "photosynthesis (overall process)",
+   "aliases": [],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "redox-reaction"
+   ]
+  },
+  {
+   "id": "wavelength",
+   "term": "wavelength (light)",
+   "aliases": [],
+   "taughtIn": "light-pigments",
+   "dependsOn": []
+  },
+  {
+   "id": "photon",
+   "term": "photon",
+   "aliases": [],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "wavelength"
+   ]
+  },
+  {
+   "id": "pigment",
+   "term": "photosynthetic pigment",
+   "aliases": [],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "wavelength"
+   ]
+  },
+  {
+   "id": "chlorophyll",
+   "term": "chlorophyll a",
+   "aliases": [
+    "chlorophyll b"
+   ],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "pigment"
+   ]
+  },
+  {
+   "id": "carotenoid",
+   "term": "carotenoid",
+   "aliases": [],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "pigment"
+   ]
+  },
+  {
+   "id": "absorption-spectrum",
+   "term": "absorption spectrum",
+   "aliases": [
+    "absorption spectra"
+   ],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "pigment",
+    "wavelength"
+   ]
+  },
+  {
+   "id": "action-spectrum",
+   "term": "action spectrum",
+   "aliases": [
+    "action spectra"
+   ],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "absorption-spectrum",
+    "photosynthesis"
+   ]
+  },
+  {
+   "id": "stoma",
+   "term": "stoma",
+   "aliases": [
+    "stomata"
+   ],
+   "taughtIn": "light-pigments",
+   "dependsOn": [
+    "photosynthesis"
+   ]
+  },
+  {
    "id": "ligand",
    "term": "ligand",
    "aliases": [
@@ -6654,6 +6743,82 @@
    "dependsOn": [
     "genetic-map"
    ]
+  },
+  {
+   "id": "nondisjunction",
+   "term": "nondisjunction",
+   "aliases": [],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": [
+    "meiosis"
+   ]
+  },
+  {
+   "id": "aneuploidy",
+   "term": "aneuploidy",
+   "aliases": [
+    "aneuploid",
+    "trisomy",
+    "monosomy"
+   ],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": [
+    "nondisjunction",
+    "diploid"
+   ]
+  },
+  {
+   "id": "polyploidy",
+   "term": "polyploidy",
+   "aliases": [
+    "polyploid",
+    "triploid",
+    "tetraploid"
+   ],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": [
+    "diploid"
+   ]
+  },
+  {
+   "id": "karyotype",
+   "term": "karyotype",
+   "aliases": [],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": [
+    "autosome",
+    "sex-chromosome"
+   ]
+  },
+  {
+   "id": "chromosomal-deletion",
+   "term": "chromosomal deletion",
+   "aliases": [],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": []
+  },
+  {
+   "id": "chromosomal-duplication",
+   "term": "chromosomal duplication",
+   "aliases": [],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": []
+  },
+  {
+   "id": "chromosomal-inversion",
+   "term": "chromosomal inversion",
+   "aliases": [],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": []
+  },
+  {
+   "id": "chromosomal-translocation",
+   "term": "chromosomal translocation",
+   "aliases": [
+    "reciprocal translocation"
+   ],
+   "taughtIn": "nondisjunction-chromosome-changes",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
