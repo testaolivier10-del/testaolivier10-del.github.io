@@ -1,0 +1,734 @@
+{
+ "stimuli": {
+  "parasite-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Antibody from adults, given to children",
+   "text": "In an invented study modeled on work done in West Africa in the 1960s, children with malaria are given purified IgG from healthy adults who have lived with malaria all their lives, or IgG from adult donors in a country without malaria. Parasites are counted per microliter of blood.",
+   "invented": true,
+   "table": {
+    "caption": "Parasites in the blood after two kinds of IgG (invented data for practice)",
+    "cols": [
+     "Day",
+     "Parasites with IgG from local adults",
+     "Parasites with IgG from donors elsewhere"
+    ],
+    "rows": [
+     [
+      "0",
+      "62,000",
+      "58,000"
+     ],
+     [
+      "2",
+      "9,000",
+      "54,000"
+     ],
+     [
+      "4",
+      "1,200",
+      "61,000"
+     ],
+     [
+      "7",
+      "400",
+      "49,000"
+     ]
+    ]
+   }
+  },
+  "parasite-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Living with the parasite",
+   "text": "An invented survey in an area with year-round malaria tests 4,000 people. \"Parasites present\" means that parasites are found in a drop of blood, whether or not the person feels ill.",
+   "invented": true,
+   "table": {
+    "caption": "Parasites, fever and severe disease by age (invented data for practice)",
+    "cols": [
+     "Age group",
+     "People",
+     "Parasites present (%)",
+     "Fever with parasites (%)",
+     "Severe malaria (cases)"
+    ],
+    "rows": [
+     [
+      "under 1 year",
+      "500",
+      "28",
+      "22",
+      "31"
+     ],
+     [
+      "1 to 4 years",
+      "1,100",
+      "61",
+      "38",
+      "44"
+     ],
+     [
+      "5 to 14 years",
+      "1,400",
+      "66",
+      "12",
+      "6"
+     ],
+     [
+      "15 and over",
+      "1,000",
+      "47",
+      "3",
+      "1"
+     ]
+    ]
+   }
+  },
+  "parasite-immunity-s3": {
+   "kind": "quantitative",
+   "title": "Pushing a worm out",
+   "text": "Mice are infected with a gut worm. Each group lacks one part of the type 2 response. The table gives the worms still in the gut on day 21, the goblet cells in the gut lining and the eggs in the droppings.",
+   "invented": true,
+   "table": {
+    "caption": "Worms and the gut lining in four groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "Worms on day 21",
+     "Goblet cells per field",
+     "Eggs per gram of droppings"
+    ],
+    "rows": [
+     [
+      "normal",
+      "0",
+      "118",
+      "0"
+     ],
+     [
+      "no IL-4 and no IL-13",
+      "240",
+      "22",
+      "9,600"
+     ],
+     [
+      "no IL-5 (few eosinophils)",
+      "14",
+      "104",
+      "320"
+     ],
+     [
+      "no mast cells",
+      "96",
+      "88",
+      "3,800"
+     ]
+    ]
+   }
+  },
+  "parasite-immunity-s4": {
+   "kind": "quantitative",
+   "title": "Eggs in the liver",
+   "text": "Some worms lay eggs that lodge in liver tissue. Three groups of mice are infected with the same number of worms.",
+   "invented": true,
+   "table": {
+    "caption": "Granulomas, scarring and survival in three groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "Average granuloma around an egg (µm across)",
+     "Liver tissue scarring (score 0 to 10)",
+     "Mice alive at 12 weeks (%)"
+    ],
+    "rows": [
+     [
+      "normal",
+      "340",
+      "4",
+      "86"
+     ],
+     [
+      "no CD4 T cells",
+      "40",
+      "1",
+      "21"
+     ],
+     [
+      "treated to lower the response by half",
+      "170",
+      "2",
+      "94"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-parasite-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this comparison show?",
+   "stimulus": "parasite-immunity-s1",
+   "options": [
+    "Human IgG of any origin lowers the number of parasites",
+    "Antibody of this kind prevents the bite that starts it",
+    "The children cleared the parasites without any help",
+    "IgG from immune adults acts on the blood stage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The parasites in blood are outside cells for a short time between red blood cells, and that is where antibody reaches them.",
+    "options": [
+     "The second column hardly moves at all over seven days.",
+     "The children were already infected when the IgG was given to them.",
+     "The second group had the same chance to do so and did not.",
+     "Right: that IgG alone lowers the count, and it does so within days."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the count fall by day 7 in the children given IgG from local adults?",
+   "stimulus": "parasite-immunity-s1",
+   "why": {
+    "correct": "$\\frac{62{,}000}{400} = 155$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      62000,
+      400
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 61600,
+      "why": "That is the fall in parasites per microliter. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the starting count was left on day 2 in the same group?",
+   "stimulus": "parasite-immunity-s1",
+   "why": {
+    "correct": "$\\frac{9{,}000}{62{,}000} \\times 100 \\approx 14.5\\%$."
+   },
+   "setup": {
+    "answer": "9000 / 62000 * 100",
+    "mistakes": [
+     {
+      "expr": "9000/58000*100",
+      "why": "That uses the starting count of the other group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       9000,
+       62000
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same IgG is given to children two days before they are bitten, and it does not prevent infection. Why not?",
+   "stimulus": "parasite-immunity-s1",
+   "options": [
+    "The children had no complement for the antibody to use",
+    "Its first days are spent inside liver cells",
+    "Mosquito saliva destroys human antibody at the bite",
+    "IgG given this way is cleared from the blood within a day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where the parasite is at a given hour decides which weapon can touch it.",
+    "options": [
+     "The blood stage fell with no added complement in the first study.",
+     "Right: antibody does not reach a parasite inside a cell.",
+     "Antibody is not inactivated by a bite in this way.",
+     "IgG has a half-life of about three weeks in the circulation."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the pattern across the last three rows show?",
+   "stimulus": "parasite-immunity-s2",
+   "options": [
+    "The blood test misses the parasites that adults carry",
+    "People stop being infected once they reach school age",
+    "Illness falls while parasites stay common",
+    "The younger children in this area are bitten far more often"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Premunition holds the parasite down rather than clearing it, and it fades when a person leaves the area for a few years.",
+    "options": [
+     "Then the adult column would be low, and it reads 47%.",
+     "Two thirds of the 5 to 14 year olds carry parasites in this survey.",
+     "Right: partial immunity built over years of repeated infection.",
+     "Nothing here measures bites, and the oldest group still carries parasites."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate of severe malaria in the 1 to 4 year olds, per 1,000 children?",
+   "stimulus": "parasite-immunity-s2",
+   "why": {
+    "correct": "$\\frac{44}{1{,}100} \\times 1{,}000 = 40$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      44,
+      1100,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "per 1000",
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is a percentage. The question asks per 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do babies under 1 year have the lowest share with parasites and still a high rate of severe disease?",
+   "stimulus": "parasite-immunity-s2",
+   "options": [
+    "Babies in this area are bitten more than any other group",
+    "Severe malaria runs a milder course in babies than in adults",
+    "Antibody from the mother fades in the first months",
+    "Babies clear the parasite faster than older children do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The exact shares vary by place and season, but the shape of this curve is found wherever malaria is common.",
+    "options": [
+     "Nothing here measures bites, and this group has the fewest parasites.",
+     "The table shows the opposite: 31 severe cases among only 500 babies.",
+     "Right: it gives early cover, and severe disease follows once it is gone.",
+     "Their share with parasites is lower, and their severe disease rate is high."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult from this area moves abroad and returns after six years. What would you expect? Select all that apply.",
+   "stimulus": "parasite-immunity-s2",
+   "options": [
+    "Lifelong protection from the years she spent there",
+    "A higher risk of illness than when she left",
+    "A need for the same prevention advice as a first-time visitor",
+    "No risk, since she still carries antibody to one strain"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Protection that needs constant reminders is a kind of memory that malaria makes hard to build.",
+    "options": [
+     "Immunity to malaria is not lifelong and depends on repeated infection.",
+     "Partial immunity fades without repeated exposure.",
+     "That is standard advice for people returning after years away.",
+     "The parasite varies, and one strain is a small part of what she will meet."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the response matters most for clearing this gut worm?",
+   "stimulus": "parasite-immunity-s3",
+   "options": [
+    "No part of the response tested in this table",
+    "Mast cells, ahead of the other parts tested",
+    "IL-5 and the eosinophils it brings in",
+    "IL-4 and IL-13"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IL-13 drives goblet cells, mucus and muscle waves: weep and sweep.",
+    "options": [
+     "Three of the four groups differ clearly from the normal one.",
+     "Without them 96 worms are left, fewer than without IL-4 and IL-13.",
+     "Without them 14 worms are left, close to the normal result of none.",
+     "Right: without them 240 worms are left and the goblet cells are few."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more goblet cells does the normal gut have than the gut without IL-4 and IL-13?",
+   "stimulus": "parasite-immunity-s3",
+   "why": {
+    "correct": "$\\frac{118}{22} \\approx 5.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      118,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the difference per field, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do the mice without mast cells still carry 96 worms, when their goblet cells are nearly normal?",
+   "stimulus": "parasite-immunity-s3",
+   "options": [
+    "They carry the eggs of the worm out of the gut",
+    "They make the IL-13 that drives the goblet cells",
+    "They add fluid and muscle waves to the mucus",
+    "They swallow the smaller worms whole in the gut wall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several parts push together, and losing one leaves the gut less able to move its contents.",
+    "options": [
+     "Eggs leave in the droppings, which is why they are counted there.",
+     "The goblet cell count stays at 88 without any mast cells.",
+     "Right: mucus by itself does not move a worm along.",
+     "A worm is thousands of times too large for a cell to swallow."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the egg count in the droppings useful as a measure?",
+   "stimulus": "parasite-immunity-s3",
+   "options": [
+    "It shows how strong the immune response has become",
+    "It follows how many female worms are present",
+    "It tells you how long ago the infection was picked up",
+    "It counts the eggs that hatch inside the wall of the gut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Worm disease depends on burden, so a count is more useful than a yes or no answer.",
+    "options": [
+     "Eggs come from the worms rather than from the response.",
+     "Right: this is how worm burden is measured in people too.",
+     "Counts rise and fall with the number of worms, not with time alone.",
+     "These eggs leave with the droppings and hatch outside the body."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is surprising about the mice without CD4 T cells?",
+   "stimulus": "parasite-immunity-s4",
+   "options": [
+    "The smallest granulomas go with the worst survival",
+    "They live longest of the three in spite of small granulomas",
+    "They have the most scarring of the three groups by far",
+    "They build the largest granulomas around each egg"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A response can be both the cause of the damage and the thing that keeps a host alive.",
+    "options": [
+     "Right: a granuloma protects the tissue from what the egg releases.",
+     "Of these mice 21% are alive at 12 weeks, against 86% of normal mice.",
+     "Their scarring score is the lowest of the three, at 1 out of 10.",
+     "Their granulomas are the smallest in the table, at 40 micrometers."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third group suggest about treating this disease?",
+   "stimulus": "parasite-immunity-s4",
+   "options": [
+    "Switching the response off completely is the better plan",
+    "Lowering the response part way may help",
+    "The size of the granuloma makes no difference to survival",
+    "Scarring and survival rise and fall together here"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treatments that aim at the response are studied alongside drugs that kill the worms.",
+    "options": [
+     "The group without CD4 T cells had much the worst survival.",
+     "Right: less scarring and the best survival of the three groups.",
+     "Survival differs sharply between groups whose granulomas differ.",
+     "The group with the least scarring survived worst of the three."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times larger is the granuloma in normal mice than in mice without CD4 T cells?",
+   "stimulus": "parasite-immunity-s4",
+   "why": {
+    "correct": "$\\frac{340}{40} = 8.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      340,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is the difference in micrometers, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a granuloma a reasonable answer to an egg?",
+   "stimulus": "parasite-immunity-s4",
+   "options": [
+    "Granulomas move the egg back into the blood",
+    "An egg is far too large to be swallowed or killed",
+    "An egg contains no protein for T cells to recognize",
+    "An egg divides quickly unless it is walled off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same reasoning applies to a splinter, to some fungi, and to the bacteria of Chapter 10.",
+    "options": [
+     "A granuloma holds something in place.",
+     "Right: so the response walls it off instead.",
+     "Eggs release proteins, which is what the response answers.",
+     "An egg does not divide inside the liver."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can a phagocyte not swallow a worm?",
+   "options": [
+    "Its surface carries nothing that a receptor can bind",
+    "It is thousands of times larger than the cell",
+    "It is not recognized as foreign by the immune system",
+    "It spends its whole life inside our own cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size decides the weapon: swallow what is small, attack what is large from outside.",
+    "options": [
+     "Worms carry a rich surface that antibody binds well.",
+     "Right: so the attack has to happen on the outside of the worm.",
+     "Worms raise strong type 2 responses, so they are clearly recognized.",
+     "Most parasitic worms live in the gut, blood vessels or tissue."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which belong to the type 2 answer to worms? Select all that apply.",
+   "options": [
+    "IgE bound to mast cells",
+    "More mucus from goblet cells",
+    "Swallowing of the worm by alveolar macrophages",
+    "Killing of infected cells by cytotoxic T cells",
+    "Lysis of the worm by the membrane attack complex"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Type 2 immunity is built for things too big to eat.",
+    "options": [
+     "Cross-linking it releases mediators that act on the gut wall.",
+     "IL-13 drives the goblet cells that make it.",
+     "No cell can swallow something thousands of times its size.",
+     "Worms live outside cells, so there is no infected cell to kill.",
+     "A worm has a tough outer layer that the complex does little to."
+    ]
+   }
+  },
+  {
+   "id": "imm-parasite-immunity-19",
+   "unit": "infection-evolution",
+   "topic": "parasite-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Say which arm fits which parasite.",
+   "why": {
+    "correct": "One parasite can need three different answers in one week."
+   },
+   "specific": {
+    "frame": "The malaria parasite inside a liver cell is met by ___. The same parasite between red blood cells is met by ___. A worm in the gut is met by ___.",
+    "slots": {
+     "a": {
+      "label": "Inside a liver cell",
+      "options": [
+       "cytotoxic T cells that recognize peptides on class I",
+       "IgE and eosinophils"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those act on worms and other large parasites in tissue."
+      }
+     },
+     "b": {
+      "label": "Between red blood cells",
+      "options": [
+       "antibody, which blocks entry and brings in phagocytes",
+       "neutrophils in the bone marrow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The blood stage is met in the blood itself, mainly by antibody."
+      }
+     },
+     "c": {
+      "label": "A worm in the gut",
+      "options": [
+       "IL-13, mucus and faster muscle waves",
+       "complement, which punches holes in the worm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A worm has a tough outer layer that resists the membrane attack complex."
+      }
+     }
+    },
+    "model": "Cytotoxic T cells; antibody; IL-13 with mucus and muscle waves."
+   }
+  }
+ ]
+}
