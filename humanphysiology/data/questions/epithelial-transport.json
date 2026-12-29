@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "epithelial-transport-s1": {
+   "kind": "quantitative",
+   "title": "A sheet of gut cells in a chamber",
+   "text": "A living sheet of small intestine is clamped between two fluids. Glucose at 5 mM is put on both sides, so there is no gradient across the sheet. Net movement of glucose toward the blood side is measured over an hour.",
+   "invented": true,
+   "table": {
+    "caption": "A sheet of gut cells in a chamber (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Net glucose to the blood side (% of normal)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "100"
+     ],
+     [
+      "No Na<sup>+</sup> in the gut-side fluid",
+      "6"
+     ],
+     [
+      "Ouabain on the gut side",
+      "98"
+     ],
+     [
+      "Ouabain on the blood side",
+      "9"
+     ],
+     [
+      "Phloretin (blocks the glucose carrier GLUT2) on the blood side",
+      "14"
+     ]
+    ]
+   }
+  },
+  "epithelial-transport-s2": {
+   "kind": "quantitative",
+   "title": "Three epithelia",
+   "text": "Three sheets of cells are tested. Electrical resistance tells how hard it is for ions to slip between cells: high means tight. A large dye that does not enter cells is put on one side.",
+   "invented": true,
+   "table": {
+    "caption": "Three epithelia (values modeled on real tissues) (invented data for practice)",
+    "cols": [
+     "Sheet",
+     "Resistance (Ω·cm<sup>2</sup>)",
+     "Dye that crosses in an hour (%)",
+     "Largest Na<sup>+</sup> gradient it can hold"
+    ],
+    "rows": [
+     [
+      "Start of a kidney tubule",
+      "6",
+      "4.0",
+      "1.1 to 1"
+     ],
+     [
+      "Small intestine",
+      "60",
+      "1.5",
+      "2 to 1"
+     ],
+     [
+      "End of a kidney tubule",
+      "1500",
+      "0.05",
+      "100 to 1"
+     ]
+    ]
+   }
+  },
+  "epithelial-transport-s3": {
+   "kind": "quantitative",
+   "title": "Release from a gland cell",
+   "text": "Gland cells store a protein in vesicles. The cells are stimulated for 5 minutes, and the protein released and the area of cell membrane are measured. An average vesicle has 0.80 μm<sup>2</sup> of membrane.",
+   "invented": true,
+   "table": {
+    "caption": "Release from a gland cell (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Protein released (units)",
+     "Cell membrane area (μm<sup>2</sup>)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "2",
+      "900"
+     ],
+     [
+      "Stimulated",
+      "90",
+      "1220"
+     ],
+     [
+      "Stimulated, no Ca<sup>2+</sup> can enter",
+      "3",
+      "902"
+     ],
+     [
+      "20 minutes after the stimulus",
+      "2",
+      "905"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-epithelial-transport-1",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With 5 mM glucose on both sides, what does the net movement show?",
+   "stimulus": "epithelial-transport-s1",
+   "options": [
+    "Glucose diffuses through the junctions between the cells",
+    "Energy is being spent to move glucose across the sheet",
+    "Glucose is being made by the cells on the gut side",
+    "The two membranes of each cell are the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Net movement with equal concentrations is the mark of active transport across the sheet.",
+    "options": [
+     "Diffusion between cells needs a gradient, and there is none here.",
+     "Right: net movement without a gradient has to be driven by something.",
+     "The simplest reading of the other rows is transport that depends on Na<sup>+</sup>.",
+     "If they were, the cell would have no reason to favor one direction."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-2",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ouabain blocks the sodium-potassium pump from outside the cell. What do its two rows show?",
+   "stimulus": "epithelial-transport-s1",
+   "options": [
+    "The pumps lie on the gut side of the cells",
+    "The pumps lie on both sides in equal numbers",
+    "The pumps are not needed for glucose to cross",
+    "The pumps lie on the blood side of the cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pump sits on the basolateral membrane in nearly every epithelium.",
+    "options": [
+     "Ouabain on that side did almost nothing.",
+     "Then each side would show a similar effect.",
+     "On the blood side, blocking them cut transport to 9%.",
+     "Right: ouabain works only where it can reach them."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-3",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blocking a pump on the blood side stop glucose entry on the gut side?",
+   "stimulus": "epithelial-transport-s1",
+   "options": [
+    "Na<sup>+</sup> builds up in the cell, so the symporter loses its drive",
+    "K<sup>+</sup> builds up in the cell and takes the place of glucose",
+    "The pump carries glucose out, so glucose is trapped in the cell",
+    "The junctions seal, so the path between the cells is shut off"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two doors on two sides are linked by one gradient.",
+    "options": [
+     "Right: the entry step runs on the Na<sup>+</sup> gradient that the pump keeps up.",
+     "With the pump blocked, K<sup>+</sup> in the cell falls.",
+     "The pump moves Na<sup>+</sup> and K<sup>+</sup>. Glucose leaves on its own carrier.",
+     "Nothing here suggests a change in the junctions."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-4",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With phloretin on the blood side, what do you expect inside the cells?",
+   "stimulus": "epithelial-transport-s1",
+   "options": [
+    "Less glucose than normal, since the entry is blocked",
+    "The same glucose as normal, since the pump still runs",
+    "More glucose than normal, since the exit is blocked",
+    "Almost no glucose, since the cells burn it at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block the exit step and the load builds up in the cell.",
+    "options": [
+     "Phloretin is on the blood side. Entry on the gut side still works for a time.",
+     "The way out is blocked, and the way in is not.",
+     "Right: glucose is still loaded by the symporter and has no carrier to leave by.",
+     "The cells burn only part of what they take in."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-5",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sheet has the tightest junctions, and how do you know?",
+   "stimulus": "epithelial-transport-s2",
+   "options": [
+    "Start of a kidney tubule, because the most dye crosses",
+    "Small intestine, because it has a middle value in each test",
+    "End of a kidney tubule, because ions and dye hardly cross",
+    "Small intestine, because it needs to keep food out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High resistance and little dye both point to tight junctions.",
+    "options": [
+     "More dye crossing means looser junctions.",
+     "A middle value is not the tightest.",
+     "Right: it has the highest resistance and the lowest leak.",
+     "The data show it leaks more than the end of the tubule."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-6",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the leaky sheet not hold a steep Na<sup>+</sup> gradient?",
+   "stimulus": "epithelial-transport-s2",
+   "options": [
+    "It has no pumps to move the Na<sup>+</sup>",
+    "Na<sup>+</sup> slips back between the cells as fast as it is moved",
+    "Its cells are too thin to store the Na<sup>+</sup>",
+    "Na<sup>+</sup> is taken up by the dye on the other side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leaky sheets move a lot with small gradients. Tight sheets move less and can build steep ones.",
+    "options": [
+     "It moves large amounts of Na<sup>+</sup>, so it has plenty of pumps.",
+     "Right: a leaky path lets the gradient run down.",
+     "The gradient is across the sheet, not stored in cells.",
+     "The dye is only a marker for leaks."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-7",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The leaky sheet moves 100 mmol of Na<sup>+</sup> toward the blood, and the fluid absorbed is isotonic. Roughly how much water goes with it? Count a negative ion with each Na<sup>+</sup>, and take body fluid as 290 mOsm/L.",
+   "stimulus": "epithelial-transport-s2",
+   "options": [
+    "About 0.7 L",
+    "About 0.35 L",
+    "About 1.5 L",
+    "No water, because water is not pumped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Water follows solute. Move salt across a leaky sheet and you move water.",
+    "options": [
+     "Right: 200 mOsm ÷ 290 mOsm/L = 0.69 L.",
+     "That counts the Na<sup>+</sup> and leaves out the negative ions.",
+     "That is upside down: 290 ÷ 200.",
+     "Water is not pumped, but it follows the solute by osmosis."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-8",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many vesicles fused with the membrane during the stimulus? Write the setup, then the number.",
+   "stimulus": "epithelial-transport-s3",
+   "why": {
+    "correct": "The added area is 320 μm<sup>2</sup>. At 0.80 μm<sup>2</sup> for each vesicle, that is 400 vesicles."
+   },
+   "setup": {
+    "answer": "(1220 - 900) / 0.80",
+    "mistakes": [
+     {
+      "expr": "(1220 + 900) / 0.80",
+      "why": "Subtract the area at rest. What counts is the area that was added."
+     },
+     {
+      "expr": "(1220 - 900) * 0.80",
+      "why": "Divide the added area by the area of one vesicle."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1220,
+         900
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-9",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What links the stimulus to the release?",
+   "stimulus": "epithelial-transport-s3",
+   "options": [
+    "A rise in Na<sup>+</sup>, which drags the vesicles outward",
+    "A fall in membrane area, which squeezes protein out",
+    "An opening of pores that are large enough for the protein",
+    "A rise in Ca<sup>2+</sup> inside, which triggers fusion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ca<sup>2+</sup> is the usual trigger for release on demand, in glands and in nerve endings.",
+    "options": [
+     "The table tests Ca<sup>2+</sup>, and removing it stops the release.",
+     "The area goes up during release.",
+     "Then the area of the membrane would not change.",
+     "Right: with no Ca<sup>2+</sup> entry the vesicles stay put."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-10",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What returns the membrane to its first area within 20 minutes?",
+   "stimulus": "epithelial-transport-s3",
+   "options": [
+    "The added membrane is burned for energy",
+    "Endocytosis brings the added membrane back in",
+    "The cell loses water and shrinks by about a third",
+    "The added membrane goes out along with the protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Exocytosis adds surface and endocytosis takes it back. Over time the two balance.",
+    "options": [
+     "Cells do not trim their surface in this way.",
+     "Right: vesicles pinch off inward and can be filled again.",
+     "A smaller cell would have a folded surface, not less membrane.",
+     "Fusion adds the vesicle membrane to the cell. It is not released."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-11",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which side of a kidney tubule cell faces the urine?",
+   "options": [
+    "The basolateral side",
+    "The paracellular side",
+    "The apical side",
+    "The capillary side"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Apical faces the open space. Basolateral faces the blood.",
+    "options": [
+     "That side faces the interstitial fluid and the blood.",
+     "Paracellular names a route between cells, not a side.",
+     "Right: it faces the open space of the tube.",
+     "The capillary lies beyond the base of the cell."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-12",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gut segment receives 9.0 L of fluid in a day. It absorbs 7.6 L and passes the rest on. What percent of the fluid does it absorb?",
+   "why": {
+    "correct": "7.6 ÷ 9.0 = 0.844, or 84%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7.6,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.4,
+        9
+       ]
+      },
+      "why": "That is the share passed on. The question asks about the share absorbed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-13",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An oral rehydration drink holds 75 mM Na<sup>+</sup>. A symporter in the gut takes up 2 Na<sup>+</sup> with each glucose. How much glucose, in mM, would match all of that Na<sup>+</sup> on this carrier alone?",
+   "why": {
+    "correct": "2 Na<sup>+</sup> need 1 glucose, so 75 ÷ 2 = 37.5 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      75,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "It is 2 Na⁺ for each glucose, not 2 glucose for each Na⁺."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-14",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has 3000 water channels on its surface. After a signal, 240 vesicles fuse with the surface, and 40 vesicles of the same kind pinch off inward. Each holds 25 water channels. How many are on the surface now?",
+   "why": {
+    "correct": "Net vesicles added: 240 − 40 = 200. Each brings 25 channels: 200 × 25 = 5000. New total: 8000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3000,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          240,
+          40
+         ]
+        },
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 9000,
+      "why": "Take off the 40 vesicles that went back in."
+     },
+     {
+      "value": 5000,
+      "why": "That is the number added. The surface had 3000 already."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-15",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these happen because epithelial cells have different proteins on their two sides? Select all that apply.",
+   "options": [
+    "Glucose moves one way across the gut wall",
+    "Oxygen diffuses into the cells from the blood",
+    "Na<sup>+</sup> enters on one side and is pumped out on the other",
+    "Water crosses toward the more concentrated side"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A cell with the same doors on both sides could not move anything one way.",
+    "options": [
+     "Right: it enters on a symporter on one side and leaves on another carrier on the other side.",
+     "That needs no protein and works from any side.",
+     "Right: this gives Na<sup>+</sup> a direction.",
+     "That follows from osmosis, whichever side it is."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-16",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these cross cells mainly in vesicles? Select all that apply.",
+   "options": [
+    "Glucose in the gut",
+    "Antibodies passing from breast milk into a baby animal's blood",
+    "Na<sup>+</sup> in the kidney",
+    "Carbon dioxide in the lungs"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Whole proteins are too large for carriers. Transcytosis takes them across intact. Human newborns get most of their antibodies this way before birth, across the placenta.",
+    "options": [
+     "It crosses on carriers.",
+     "Right: these large proteins bind a receptor and are carried across in vesicles.",
+     "It crosses on carriers, channels and pumps.",
+     "It diffuses through lipid."
+    ]
+   }
+  },
+  {
+   "id": "hph-epithelial-transport-17",
+   "unit": "membrane-transport",
+   "topic": "epithelial-transport",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the path of glucose from a meal to the blood.",
+   "why": {
+    "correct": "Uphill into the cell, then downhill out of it."
+   },
+   "specific": {
+    "frame": "Glucose enters the gut cell across the ___ membrane on a symporter with ___. It leaves across the other membrane by ___.",
+    "slots": {
+     "a": {
+      "label": "Entry side",
+      "options": [
+       "apical",
+       "basolateral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That side faces the blood. Food is on the other side."
+      }
+     },
+     "b": {
+      "label": "Partner",
+      "options": [
+       "Na<sup>+</sup>",
+       "K<sup>+</sup>",
+       "ATP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "K⁺ is high inside the cell, so it would not drive entry.",
+       "2": "ATP is split at the pump on the other side, not at this carrier."
+      }
+     },
+     "c": {
+      "label": "Exit",
+      "options": [
+       "facilitated diffusion",
+       "a pump that splits ATP",
+       "exocytosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose is high in the cell after uptake, so it can leave downhill.",
+       "2": "Glucose is small and leaves on a carrier."
+      }
+     }
+    },
+    "model": "Glucose enters across the apical membrane on a symporter with sodium. It leaves across the other membrane by facilitated diffusion."
+   }
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "id": "frq-membrane-transport-desert-hike",
+ "type": "problem",
+ "points": 10,
+ "title": "Sweat, water and cell volume on a desert hike",
+ "units": [
+  "membrane-transport"
+ ],
+ "topics": [
+  "tonicity-fluid-shifts",
+  "osmosis-osmolarity",
+  "body-fluid-compartments"
+ ],
+ "practices": [
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before and during the hike",
+  "invented": true,
+  "text": "Noor starts a hike with 45 L of body water at 288 mOsm/L. Over five hours Noor sweats out 3.0 L of fluid that contains 50 mM NaCl, and drinks nothing. Ignore urine and the water lost in breath. Assume that salt stays outside cells and that the amount of solute in cells does not change.",
+  "table": {
+   "caption": "Starting values (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Water inside cells",
+     "30 L"
+    ],
+    [
+     "Water outside cells",
+     "15 L"
+    ],
+    [
+     "Osmolarity, both spaces",
+     "288 mOsm/L"
+    ],
+    [
+     "Sweat lost",
+     "3.0 L with 50 mM NaCl"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the osmolarity of Noor's body fluids after the hike.",
+   "rubric": [
+    {
+     "point": "The sweat has 100 mOsm/L, so 300 mOsm of solute is lost.",
+     "accept": [
+      "50 mM NaCl is 100 mOsm/L, times 3.0 L"
+     ]
+    },
+    {
+     "point": "Total solute left: 45 × 288 − 300 = 12,660 mOsm.",
+     "accept": [
+      "12,960 − 300"
+     ]
+    },
+    {
+     "point": "Divided by 42 L, that is 301 mOsm/L.",
+     "accept": [
+      "301 to 302 mOsm/L"
+     ]
+    }
+   ],
+   "sample": "NaCl gives two particles, so the sweat is 100 mOsm/L, and 3.0 L takes away 300 mOsm. At the start there were 45 × 288 = 12,960 mOsm, so 12,660 mOsm is left. In 42 L of water that is 12,660/42 = 301 mOsm/L.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           45,
+           288
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           100
+          ]
+         }
+        ]
+       },
+       42
+      ]
+     },
+     "prob": false,
+     "unit": "mOsm/L",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           45,
+           288
+          ]
+         },
+         42
+        ]
+       },
+       "why": "That leaves out the salt lost in the sweat. Take 300 mOsm off the total first."
+      },
+      {
+       "value": 288,
+       "why": "Sweat is much more dilute than body fluid, so what stays behind is more concentrated."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the new volume inside cells and the new volume outside cells. Which space lost more water?",
+   "rubric": [
+    {
+     "point": "Inside: 30 × 288 = 8640 mOsm, divided by 301.4 = 28.7 L.",
+     "accept": [
+      "28.6 to 28.7 L"
+     ]
+    },
+    {
+     "point": "Outside: 42 − 28.7 = 13.3 L.",
+     "accept": [
+      "13.3 to 13.4 L"
+     ]
+    },
+    {
+     "point": "Outside lost about 1.7 L and inside about 1.3 L, so the space outside cells lost more.",
+     "accept": [
+      "the space outside, with the two losses compared"
+     ]
+    }
+   ],
+   "sample": "The solute in cells is still 30 × 288 = 8640 mOsm. At 301.4 mOsm/L it holds 8640/301.4 = 28.7 L. Outside cells there is 42 − 28.7 = 13.3 L. Cells lost 1.3 L and the space outside lost 1.7 L, so the space outside lost more.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         288
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             45,
+             288
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             3,
+             100
+            ]
+           }
+          ]
+         },
+         42
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.12,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "Osmolarity outside went up, so water left the cells."
+      },
+      {
+       "value": 28,
+       "why": "Do not split the loss by two thirds. The lost salt all came from outside cells, so use the fixed solute in cells."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain in terms of water and solute why Noor's cells shrank, though no fluid was taken directly from them.",
+   "rubric": [
+    {
+     "point": "Sweat takes proportionally more water than solute, so the fluid outside cells becomes more concentrated in solute that cannot enter cells.",
+     "accept": [
+      "the loss is hypotonic, so effective osmolarity outside rises"
+     ]
+    },
+    {
+     "point": "Water leaves the cells by osmosis until the two sides are equal again.",
+     "accept": [
+      "water moves toward the side with more trapped solute"
+     ]
+    }
+   ],
+   "sample": "The sweat was much more dilute than body fluid, so the salt left outside cells became more concentrated. Salt does not enter cells to stay. Water therefore moved out of the cells by osmosis, toward the higher osmolarity, until both sides matched at about 301 mOsm/L."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Noor now drinks 3.0 L of plain water, so total body water is 45 L again. Are both spaces back to where they started? Support your answer with a number or a clear argument.",
+   "rubric": [
+    {
+     "point": "No. The osmolarity is now 12,660/45 = 281 mOsm/L, because the salt was not replaced.",
+     "accept": [
+      "the osmolarity is below the starting value"
+     ]
+    },
+    {
+     "point": "Cells are larger than at the start (8640/281 = 30.7 L) and the space outside is smaller (14.3 L).",
+     "accept": [
+      "cells swell past their first volume while the space outside stays short"
+     ]
+    }
+   ],
+   "sample": "No. The water is back but the 300 mOsm of salt is not. The osmolarity is 12,660/45 = 281 mOsm/L. Cells hold 8640/281.3 = 30.7 L, which is more than at the start, and the space outside holds 14.3 L, which is less. Water without salt does not fully refill the space outside cells."
+  }
+ ]
+}

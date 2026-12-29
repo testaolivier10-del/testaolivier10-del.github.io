@@ -1,0 +1,72 @@
+{
+ "topic": "epithelial-transport",
+ "hook": "Your gut keeps bacteria and half-digested food out of your blood and lets sugar, salt and water in. The wall that does this is one cell thick. Its secret is that each cell has different doors on its two sides.",
+ "prereq": [
+  {
+   "q": "What powers a Na<sup>+</sup> and glucose symporter?",
+   "options": [
+    "Na<sup>+</sup> running down its gradient",
+    "ATP split by the symporter",
+    "Glucose running down its gradient"
+   ],
+   "correct": 0,
+   "why": "The pump makes the gradient, and the symporter uses it.",
+   "review": "active-transport"
+  },
+  {
+   "q": "A cell moves salt from left to right. What does water do?",
+   "options": [
+    "It follows to the right",
+    "It moves to the left",
+    "It stays where it is"
+   ],
+   "correct": 0,
+   "why": "Water goes to the side with more trapped solute.",
+   "review": "osmosis-osmolarity"
+  }
+ ],
+ "figure": {
+  "figure": "epithelial-transport-gut",
+  "caption": "Glucose climbs into the cell on one side and runs down out of it on the other."
+ },
+ "chain": [
+  {
+   "cause": "The pump on the blood side keeps Na<sup>+</sup> low in the cell",
+   "effect": "Na<sup>+</sup> enters from the gut side"
+  },
+  {
+   "cause": "Na<sup>+</sup> brings glucose in with it",
+   "effect": "glucose builds up in the cell"
+  },
+  {
+   "cause": "Glucose is now higher than in blood",
+   "effect": "it leaves on a carrier on the blood side"
+  },
+  {
+   "cause": "Salt and glucose have crossed",
+   "effect": "water follows by osmosis"
+  }
+ ],
+ "ideas": [
+  "Tight junctions join the cells and keep the proteins of the two sides apart.",
+  "<b>Apical:</b> faces the open space. <b>Basolateral:</b> faces the blood. The sodium-potassium pump is almost always basolateral.",
+  "<b>Transcellular:</b> through the cell. <b>Paracellular:</b> between cells, and passive.",
+  "Leaky sheets move large volumes with small gradients. Tight sheets hold steep gradients.",
+  "Large loads travel in vesicles: exocytosis out, endocytosis in, transcytosis across."
+ ],
+ "misconception": {
+  "wrong": "Epithelia absorb water by pumping it.",
+  "right": "They pump salt. Water follows by osmosis, through cells and between them."
+ },
+ "check": [
+  "hph-epithelial-transport-1",
+  "hph-epithelial-transport-2",
+  "hph-epithelial-transport-3",
+  "hph-epithelial-transport-5",
+  "hph-epithelial-transport-6",
+  "hph-epithelial-transport-8",
+  "hph-epithelial-transport-9",
+  "hph-epithelial-transport-11"
+ ],
+ "summary": "Epithelial cells move solutes one way because their two sides carry different proteins. The pump on the blood side sets the Na<sup>+</sup> gradient, a symporter on the other side uses it, and water follows. Tight junctions decide how much leaks between the cells. Whole proteins and other large loads travel in vesicles."
+}
