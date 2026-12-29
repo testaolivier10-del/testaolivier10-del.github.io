@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "how-dna-replicates-s1": {
+   "kind": "quantitative",
+   "title": "Glowing chromosomes",
+   "text": "Root cells with 12 chromosomes copy their DNA once with radioactive nucleotides. Then they are moved to ordinary nucleotides and copy their DNA again. After each copying, a lab checks which sister chromatids are radioactive when the chromosomes line up.",
+   "source": "After J. H. Taylor, P. S. Woods and W. L. Hughes, 1957, simplified",
+   "table": {
+    "caption": "Label in the chromosomes of root cells",
+    "cols": [
+     "Copying",
+     "Nucleotides",
+     "Radioactive chromatids in each chromosome"
+    ],
+    "rows": [
+     [
+      "First",
+      "radioactive",
+      "both sisters"
+     ],
+     [
+      "Second",
+      "ordinary",
+      "one of the two sisters"
+     ]
+    ]
+   }
+  },
+  "how-dna-replicates-s2": {
+   "kind": "visual",
+   "title": "A fork that moves to the left",
+   "text": "The drawing shows a replication fork. The ends of the strands are not marked.",
+   "invented": true,
+   "figure": "how-dna-replicates-quiz"
+  },
+  "how-dna-replicates-s3": {
+   "kind": "quantitative",
+   "title": "Racing to copy a chromosome",
+   "text": "Copying starts at each origin and runs in both directions, so each origin has two forks. The origins are evenly spaced and all start at once.",
+   "invented": true,
+   "table": {
+    "caption": "Two chromosomes (invented data for practice)",
+    "cols": [
+     "Chromosome",
+     "Base pairs",
+     "Origins",
+     "Speed of one fork (base pairs per second)"
+    ],
+    "rows": [
+     [
+      "Bacterium",
+      "3,000,000",
+      "1",
+      "1,000"
+     ],
+     [
+      "Animal",
+      "90,000,000",
+      "300",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-how-dna-replicates-1",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What can DNA polymerase do?",
+   "options": [
+    "Start a new strand from nothing",
+    "Add nucleotides to the 3′ end of a strand",
+    "Add nucleotides to the 5′ end of a strand",
+    "Separate the two strands of a helix"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This one limit explains primers, two kinds of new strands and the short pieces.",
+    "options": [
+     "It needs an end to add to, which the primer gives it.",
+     "Right: so new DNA grows in the 5′ to 3′ direction.",
+     "No known DNA polymerase works in that direction.",
+     "That is the work of helicase."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-2",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many radioactive chromatids does a cell have when its chromosomes line up after the first copying?",
+   "stimulus": "how-dna-replicates-s1",
+   "why": {
+    "correct": "12 chromosomes with two sisters each, and both sisters carry label: $12 \\times 2 = 24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Both sisters are radioactive, so count two for each chromosome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-3",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are both sisters radioactive after the first copying?",
+   "stimulus": "how-dna-replicates-s1",
+   "options": [
+    "Each sister is made of new DNA in both strands",
+    "The label moves freely between the sisters",
+    "The old DNA was radioactive too",
+    "Each sister has one new strand"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both copies get one new strand. That is semiconservative.",
+    "options": [
+     "Then there would be no old strands left. The second row shows that they are still there.",
+     "The nucleotides are held by covalent bonds.",
+     "The cells had no label before the first copying.",
+     "Right: one old, unlabeled strand and one new, labeled strand."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-4",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose copying left the old double helix whole and made one that was all new. What would the lab have seen after the first copying?",
+   "stimulus": "how-dna-replicates-s1",
+   "options": [
+    "One radioactive sister in each chromosome",
+    "Two radioactive sisters in each chromosome",
+    "No radioactive sisters",
+    "Half of the chromosomes with two radioactive sisters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good experiment is one that could have come out against an idea.",
+    "options": [
+     "Right: the old one would have no label. The result was different, so this model is out.",
+     "That is what they saw, and it does not fit this model.",
+     "The new helix would be made from radioactive nucleotides.",
+     "Each chromosome is copied in the same way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-5",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The cells divide and copy their DNA a third time, again with ordinary nucleotides. On average, how many of the 12 chromosomes in a cell will have one radioactive sister?",
+   "stimulus": "how-dna-replicates-s1",
+   "why": {
+    "correct": "After the second copying one sister in two carried the label, and the sisters were shared out by chance. So about half of the 12 chromosomes that a cell got have a labeled strand: 6. When these are copied, one of their sisters has the label."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the result of the second copying. The unlabeled sisters went into new cells too."
+     },
+     {
+      "value": 3,
+      "why": "Halve the number once, not twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-6",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is enzyme P?",
+   "stimulus": "how-dna-replicates-s2",
+   "options": [
+    "DNA polymerase",
+    "Primase",
+    "Helicase",
+    "DNA ligase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Helicase leads the way.",
+    "options": [
+     "It works at the growing 3′ ends of the new strands.",
+     "It makes the short RNA pieces.",
+     "Right: it sits at the fork and separates the strands.",
+     "It joins finished pieces, behind the fork."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-7",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the three numbered pieces was started last?",
+   "stimulus": "how-dna-replicates-s2",
+   "options": [
+    "Piece 1",
+    "Piece 2",
+    "Piece 3",
+    "The three were started together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each new piece starts near the fork and grows away from it.",
+    "options": [
+     "Right: it is closest to the fork, where new template has just been opened.",
+     "Piece 1 is closer to the fork, so it was started later.",
+     "It is the oldest. Its primer has already been replaced.",
+     "The template under piece 1 was still closed when piece 3 was made."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-8",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which end of the top template is at the far right of the drawing?",
+   "stimulus": "how-dna-replicates-s2",
+   "options": [
+    "The 3′ end",
+    "The 5′ end",
+    "Both ends, because DNA has two strands",
+    "Neither, because this DNA is a circle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "New strand and template are antiparallel. A new 3′ end at the right means a template 5′ end at the right.",
+    "options": [
+     "If it were, the new strand could be made in one piece toward the fork.",
+     "Right: the pieces grow to the right, 5′ to 3′, so the template runs the other way.",
+     "Each strand has one end there. The question is about the top one.",
+     "Even in a circle, a strand has a direction."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-9",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Enzyme Q stops working. What will the new DNA look like?",
+   "stimulus": "how-dna-replicates-s2",
+   "options": [
+    "Neither template will be copied",
+    "The bottom strand will be in pieces, and the top one whole",
+    "The red pieces will be longer than usual",
+    "The top strand will stay in pieces"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without ligase, breaks are left in the backbone.",
+    "options": [
+     "Q works after the DNA has been made.",
+     "The bottom strand was made in one piece from the start.",
+     "Primase makes them. Q does not.",
+     "Right: Q is ligase, which joins the pieces."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-10",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the time it takes to copy the bacterial chromosome, in seconds. Then give the number.",
+   "stimulus": "how-dna-replicates-s3",
+   "why": {
+    "correct": "Two forks share the work: $\\frac{3{,}000{,}000}{2 \\times 1{,}000} = 1{,}500$ seconds, or 25 minutes."
+   },
+   "setup": {
+    "answer": "3000000/(2*1000)",
+    "mistakes": [
+     {
+      "expr": "3000000/1000*2",
+      "why": "Two forks make the job faster, so divide by 2."
+     },
+     {
+      "expr": "3000000/(1+1000)",
+      "why": "Divide by the speed of both forks together, 2 times 1,000."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3000000,
+       2000
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-11",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many minutes does it take to copy the animal chromosome?",
+   "stimulus": "how-dna-replicates-s3",
+   "why": {
+    "correct": "300 origins make 600 forks. $\\frac{90{,}000{,}000}{600 \\times 50} = 3{,}000$ seconds, which is 50 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90000000,
+        {
+         "fn": "mul",
+         "args": [
+          600,
+          50
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Each origin has two forks, so there are 600."
+     },
+     {
+      "value": 3000,
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-12",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many days would the animal chromosome take with one origin in the middle?",
+   "stimulus": "how-dna-replicates-s3",
+   "why": {
+    "correct": "$\\frac{90{,}000{,}000}{2 \\times 50} = 900{,}000$ seconds. A day has 86,400 seconds, so that is 10.4 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90000000,
+        100
+       ]
+      },
+      86400
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          90000000,
+          50
+         ]
+        },
+        86400
+       ]
+      },
+      "why": "One origin still has two forks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-13",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the animal cell finish in under an hour with such slow forks?",
+   "stimulus": "how-dna-replicates-s3",
+   "options": [
+    "Its forks speed up near the end",
+    "It copies one strand and leaves the other for later",
+    "It starts at many places at the same time",
+    "Its chromosome is shorter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Eukaryotes have large chromosomes and slow forks. Many origins make up for it.",
+    "options": [
+     "The table gives one speed.",
+     "Both strands are copied at each fork.",
+     "Right: each pair of forks has only a short stretch to do.",
+     "It is 30 times longer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-14",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "specific",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each job with the molecule that does it.",
+   "why": {
+    "correct": "Open, start, build, join."
+   },
+   "specific": {
+    "frame": "___ separates the strands. ___ makes the primer. ___ joins the pieces.",
+    "slots": {
+     "a": {
+      "label": "Separates",
+      "options": [
+       "Helicase",
+       "Ligase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ligase joins. It does not separate."
+      }
+     },
+     "b": {
+      "label": "Makes the primer",
+      "options": [
+       "Primase",
+       "DNA polymerase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It cannot start a strand. That is why a primer is needed."
+      }
+     },
+     "c": {
+      "label": "Joins",
+      "options": [
+       "DNA ligase",
+       "Helicase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Helicase works at the front of the fork."
+      }
+     }
+    },
+    "model": "Helicase separates the strands. Primase makes the primer. DNA ligase joins the pieces."
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-15",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a bacterium a stretch of 24,000 bases of the lagging strand is made in fragments of 1,500 bases. How many primers does it need?",
+   "why": {
+    "correct": "Each fragment needs its own primer: $\\frac{24{,}000}{1{,}500} = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24000,
+      1500
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One primer is enough for the leading strand. The lagging strand needs one for each fragment."
+     },
+     {
+      "value": 15,
+      "why": "That is the number of joints between the fragments. Each of the 16 fragments has a primer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-16",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true of both the leading and the lagging strand? Select all that apply.",
+   "options": [
+    "They grow at their 3′ ends",
+    "They are made toward the fork",
+    "They start from an RNA primer",
+    "They are made in short pieces"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The chemistry is the same. The direction of the template makes the difference.",
+    "options": [
+     "Right: DNA polymerase works in one direction only.",
+     "Not true of both: the lagging strand is made away from it.",
+     "Right: one primer for the leading strand, many for the lagging strand.",
+     "Not true of both: the leading strand is made in one long piece."
+    ]
+   }
+  },
+  {
+   "id": "gbi-how-dna-replicates-17",
+   "unit": "dna-replication",
+   "topic": "how-dna-replicates",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A medicine is a nucleotide that has no –OH on its 3′ carbon. A virus’s polymerase builds it into new DNA. What happens next? Select all that apply.",
+   "options": [
+    "The new strand grows faster",
+    "The template strand breaks",
+    "The new strand grows from its 5′ end instead",
+    "The new strand stops growing"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Some medicines against HIV and herpes viruses work by ending the chain. (HIV’s polymerase copies RNA into DNA.)",
+    "options": [
+     "Not right: the chain has lost the place where the next one attaches.",
+     "Not right: the template is not changed.",
+     "Not right: polymerases do not add there.",
+     "Right: the next nucleotide has no –OH to join to."
+    ]
+   }
+  }
+ ]
+}

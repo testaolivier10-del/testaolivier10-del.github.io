@@ -1,0 +1,75 @@
+{
+ "topic": "how-dna-replicates",
+ "hook": "Your cells copy more than 6 billion base pairs each time they divide. The enzyme that builds the new DNA has two odd limits. It cannot start on its own, and it works in one direction. Almost everything strange about copying DNA follows from those two facts.",
+ "prereq": [
+  {
+   "q": "How do the two strands of a double helix run?",
+   "options": [
+    "In opposite directions",
+    "In the same direction",
+    "Across each other at each turn"
+   ],
+   "correct": 0,
+   "why": "The 5′ end of one strand lies next to the 3′ end of the other.",
+   "review": "dna-double-helix"
+  },
+  {
+   "q": "When does a cell copy its DNA?",
+   "options": [
+    "In S phase",
+    "In mitosis",
+    "In G1"
+   ],
+   "correct": 0,
+   "why": "S stands for synthesis. It lies between G1 and G2.",
+   "review": "chromosomes-cell-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "how-dna-replicates-fork",
+  "caption": "Both new strands grow at their 3′ ends. Only one of them can follow the fork."
+ },
+ "chain": [
+  {
+   "cause": "Helicase opens the helix",
+   "effect": "two single strands can serve as templates"
+  },
+  {
+   "cause": "Primase lays down a short RNA primer",
+   "effect": "DNA polymerase has a 3′ end to add to"
+  },
+  {
+   "cause": "Polymerase follows the fork on one template",
+   "effect": "the leading strand is made in one piece"
+  },
+  {
+   "cause": "On the other template polymerase has to work away from the fork",
+   "effect": "the lagging strand is made in short fragments"
+  },
+  {
+   "cause": "The RNA is replaced by DNA, and ligase seals the joints",
+   "effect": "two whole double helices"
+  }
+ ],
+ "ideas": [
+  "Semiconservative: each new helix has one old and one new strand.",
+  "DNA polymerase needs a primer and adds to the 3′ end only.",
+  "Leading: one piece, toward the fork. Lagging: Okazaki fragments, away from the fork.",
+  "Eukaryotes use many origins, so large chromosomes are copied in hours."
+ ],
+ "misconception": {
+  "wrong": "The lagging strand is made in the 3′ to 5′ direction.",
+  "right": "Each fragment is made 5′ to 3′, like all DNA. The strand <i>as a whole</i> gets longer toward the fork, piece by piece."
+ },
+ "check": [
+  "gbi-how-dna-replicates-1",
+  "gbi-how-dna-replicates-2",
+  "gbi-how-dna-replicates-3",
+  "gbi-how-dna-replicates-4",
+  "gbi-how-dna-replicates-5",
+  "gbi-how-dna-replicates-14",
+  "gbi-how-dna-replicates-15",
+  "gbi-how-dna-replicates-16"
+ ],
+ "summary": "DNA is copied by separating its strands and building a new partner on each. Helicase opens the fork, primase makes RNA primers, DNA polymerase adds nucleotides to 3′ ends, and ligase joins the pieces. Because the strands are antiparallel, one new strand is made in one piece and the other in Okazaki fragments. Each new helix has one old strand and one new one."
+}

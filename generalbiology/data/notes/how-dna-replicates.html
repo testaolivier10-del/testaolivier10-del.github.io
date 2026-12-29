@@ -1,0 +1,59 @@
+<p>A human cell copies more than 6 billion base pairs in about 8 hours. Only a few mistakes remain at the end. The plan behind this is simple: pull the strands apart and build a partner on each. The details are odd, and they are odd for one reason. The enzyme that builds DNA has limits.</p>
+
+<h2>One old strand, one new</h2>
+<p>Watson and Crick guessed that each strand would serve as a template, a pattern for its new partner. Each new helix would then have one old strand and one new strand. That is <b>semiconservative replication</b>. There were two other ideas. The old helix might stay whole and an all-new one appear (conservative). Or old and new pieces might be mixed in each strand (dispersive).</p>
+<p>In 1958 Matthew Meselson and Franklin Stahl tested the three. They grew bacteria with heavy nitrogen (<sup>15</sup>N), so that all the DNA was heavy. Then they moved the cells to ordinary nitrogen (<sup>14</sup>N) and spun the DNA in tubes that sort it by density.</p>
+<figure id="fig-ms" data-fig="how-dna-replicates-semiconservative"><figcaption>Purple: heavy strands. Gold: light strands.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: rule out the other models.</b> What would each model predict, and what do the tubes say?</p>
+<p><b>1. After one copying.</b> Conservative predicts two bands, heavy and light. There was one band in the middle. So the conservative model is out.</p>
+<p><b>2. After two copyings.</b> Dispersive predicts one band again, a little lighter. There were two bands, middle and light. So the dispersive model is out.</p>
+<p><b>3. What is left.</b> Semiconservative predicts one middle band, and then half middle and half light. Both match.</p>
+<p><b>4. Go on.</b> After three copyings there are 8 helices for each one at the start. Two still have an old strand, so $\frac{2}{8} = 25\%$ are in the middle band.</p>
+</div>
+
+<h2>Opening the helix</h2>
+<p>Copying begins at an origin of replication, a certain sequence of bases. The strands separate there, and a <b>replication fork</b> moves out in each direction. Most bacteria have one origin on their circular chromosome. A human cell uses tens of thousands, spread over its 46 chromosomes.</p>
+<ul>
+<li><b>Helicase</b> separates the strands at the fork.</li>
+<li>Single-strand binding proteins keep them from closing again.</li>
+<li>Topoisomerase works ahead of the fork. Opening a twisted rope makes the rest twist tighter. This enzyme cuts the DNA, lets it unwind, and joins it again.</li>
+</ul>
+
+<h2>Two limits of DNA polymerase</h2>
+<p><b>DNA polymerase</b> adds nucleotides that match the template: A across from T, G across from C. Each one arrives with three phosphate groups. Two are split off, and that pays for the new bond.</p>
+<ol>
+<li><b>It cannot start a strand.</b> It can only add to an end that is already there. So the enzyme primase first makes a <b>primer</b>, about ten nucleotides of RNA.</li>
+<li><b>It adds only to a 3′ end.</b> New DNA always grows from 5′ to 3′.</li>
+</ol>
+
+<h2>Leading and lagging</h2>
+<p>The two templates run in opposite directions, and there is one fork. So the two new strands cannot be made in the same way.</p>
+<figure id="fig-fork" data-fig="how-dna-replicates-fork"><figcaption>Dark: old strands. Light teal: new DNA. Red: RNA primers.</figcaption></figure>
+<p>On one template, 5′ to 3′ points toward the fork. DNA polymerase follows the fork and makes one long piece, the <b>leading strand</b>. On the other template, 5′ to 3′ points away from the fork. The enzyme must wait until a stretch is open, copy it backward, and then return to the fork and start again. This is the <b>lagging strand</b>. Its pieces are <b>Okazaki fragments</b>: 1,000 to 2,000 nucleotides in bacteria and 100 to 200 in eukaryotes.</p>
+<p>At the end the RNA primers are removed and replaced with DNA. In <i>E. coli</i>, DNA polymerase III does most of the building, and DNA polymerase I replaces the primers. <b>DNA ligase</b> closes the last gap in the backbone between the pieces.</p>
+<table class="compare">
+<thead><tr><th></th><th>Leading strand</th><th>Lagging strand</th></tr></thead>
+<tbody>
+<tr><th>Made toward the fork?</th><td>Yes</td><td>No, away from it</td></tr>
+<tr><th>Pieces</th><td>One</td><td>Many Okazaki fragments</td></tr>
+<tr><th>Primers</th><td>One</td><td>One for each fragment</td></tr>
+<tr><th>Direction of building</th><td>5′ to 3′</td><td>5′ to 3′</td></tr>
+</tbody>
+</table>
+
+<h2>How long does it take?</h2>
+<div class="worked">
+<p><b>Worked problem: why so many origins?</b> A plant chromosome has 60 million base pairs. A fork copies 40 base pairs each second. How long would one origin take, and how many are needed to finish in 5 hours?</p>
+<p><b>1. One origin.</b> It has two forks: $2 \times 40 = 80$ base pairs each second. $\frac{60{,}000{,}000}{80} = 750{,}000$ seconds, or about 208 hours.</p>
+<p><b>2. Five hours.</b> $5 \times 3{,}600 = 18{,}000$ seconds.</p>
+<p><b>3. Origins.</b> $\frac{750{,}000}{18{,}000} = 41.7$, so at least 42, if they are evenly spaced and start together.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading direction and building direction.</b> The template is read 3′ to 5′. The new strand is built 5′ to 3′.</li>
+<li><b>Forgetting the second fork.</b> Each origin sends out two.</li>
+<li><b>Thinking that one old helix stays whole.</b> Each new helix gets one old strand.</li>
+<li><b>Mixing up helicase and topoisomerase.</b> Helicase opens the helix. Topoisomerase relieves the twist ahead of it.</li>
+</ul>
