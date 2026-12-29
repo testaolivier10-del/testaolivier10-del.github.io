@@ -1,0 +1,808 @@
+{
+ "stimuli": {
+  "characteristics-of-life-s1": {
+   "kind": "quantitative",
+   "title": "Is it alive?",
+   "text": "A student fills in a checklist for five things.",
+   "source": "General knowledge, arranged for practice",
+   "table": {
+    "caption": "A checklist for five things",
+    "cols": [
+     "Thing",
+     "Made of cells",
+     "Uses energy",
+     "Gets bigger",
+     "Makes more of itself"
+    ],
+    "rows": [
+     [
+      "Yeast from a bread packet",
+      "Yes",
+      "Yes, very slowly while dry",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Candle flame",
+      "No",
+      "Yes, it burns wax",
+      "Yes",
+      "Yes, it can light another candle"
+     ],
+     [
+      "Icicle",
+      "No",
+      "No",
+      "Yes",
+      "No"
+     ],
+     [
+      "Mule (parents: a horse and a donkey)",
+      "Yes",
+      "Yes",
+      "Yes",
+      "Almost never"
+     ],
+     [
+      "Virus particle",
+      "No",
+      "Not on its own",
+      "No",
+      "Inside a living cell"
+     ]
+    ]
+   }
+  },
+  "characteristics-of-life-s2": {
+   "kind": "quantitative",
+   "title": "A nest that stays warm",
+   "text": "A sensor sits in a bumble bee nest with its bees, a second in an empty nest box beside it, and a third in the open air.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature through one summer day (invented data for practice)",
+    "cols": [
+     "Time",
+     "Open air (°C)",
+     "Empty box (°C)",
+     "Nest with bees (°C)"
+    ],
+    "rows": [
+     [
+      "4:00",
+      "9.0",
+      "10.5",
+      "30.2"
+     ],
+     [
+      "8:00",
+      "14.0",
+      "13.0",
+      "30.6"
+     ],
+     [
+      "12:00",
+      "23.0",
+      "21.0",
+      "31.4"
+     ],
+     [
+      "16:00",
+      "27.0",
+      "26.0",
+      "32.0"
+     ],
+     [
+      "20:00",
+      "18.0",
+      "20.0",
+      "31.0"
+     ]
+    ]
+   }
+  },
+  "characteristics-of-life-s3": {
+   "kind": "quantitative",
+   "title": "A moss that dries out",
+   "text": "Some mosses can lose nearly all their water and wait. A researcher measures how much oxygen one patch uses. A living cell that is active uses oxygen to release energy from food.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen used by one patch of moss (invented data for practice)",
+    "cols": [
+     "State of the patch",
+     "Oxygen used (µL per hour)"
+    ],
+    "rows": [
+     [
+      "Day 0, wet",
+      "80"
+     ],
+     [
+      "Day 3, drying",
+      "22"
+     ],
+     [
+      "Day 10, dry",
+      "0.4"
+     ],
+     [
+      "Day 40, dry",
+      "0.4"
+     ],
+     [
+      "Day 40, one hour after rain",
+      "36"
+     ],
+     [
+      "Day 41, wet",
+      "76"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-characteristics-of-life-1",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does homeostasis mean?",
+   "options": [
+    "Staying alive for as long as possible in one place",
+    "Changing features over many generations of a group",
+    "Keeping inside conditions within a narrow range",
+    "Reacting to a sound, a touch or a flash of light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Homeostasis is a steady inside in a changing outside. It takes energy to keep it up.",
+    "options": [
+     "Long life is not the point. A mayfly with a one day adult life also keeps its insides steady.",
+     "That is evolution. It happens to groups across generations.",
+     "Right: temperature, water and salt inside stay fairly steady while the outside changes.",
+     "That is responding to the environment. Responses can help homeostasis, but the two are not the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-2",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which column best separates the yeast from the candle flame?",
+   "stimulus": "characteristics-of-life-s1",
+   "options": [
+    "Made of cells",
+    "Uses energy",
+    "Gets bigger",
+    "Makes more of itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One feature is rarely enough. A flame passes several of the tests but has no cells and carries no inherited instructions.",
+    "options": [
+     "Right: yeast is a living cell with DNA inside. A flame is hot, glowing gas.",
+     "Both have a yes here. Burning wax releases energy too.",
+     "Both can get bigger, so this column does not tell them apart.",
+     "A flame can spread to a new candle, so both have a yes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-3",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The icicle gets bigger. Why does this not count as the growth of a living thing?",
+   "stimulus": "characteristics-of-life-s1",
+   "options": [
+    "Because it happens more slowly than most living growth",
+    "Because it stops when the weather becomes warm again",
+    "Because an icicle is cold, and living growth needs warmth",
+    "Because water freezes onto its surface and no cells are at work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Living growth is built from within, using energy and instructions. An icicle is just more of the same ice on the outside.",
+    "options": [
+     "Speed is not the test. Some lichens grow less than a millimeter a year and are alive.",
+     "Many plants also stop growing in some seasons.",
+     "Some algae grow in sea ice. Being cold does not rule out life.",
+     "Right: living growth takes in materials, changes them and builds new cells or larger ones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-4",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most mules cannot have offspring. How should the student classify a mule?",
+   "stimulus": "characteristics-of-life-s1",
+   "options": [
+    "Not alive, because one of the features is missing",
+    "Alive, because its cells carry out the work of life",
+    "Alive until the age when horses usually have offspring",
+    "Partly alive, halfway between a horse and a stone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reproduction is a feature of life as a whole. One organism can lack it and still be fully alive.",
+    "options": [
+     "The list describes life in general. One missing feature in one animal does not cancel the rest.",
+     "Right: its cells use energy, grow, respond and make new cells. A person who never has children is alive too.",
+     "Being alive does not switch off at an age when others reproduce.",
+     "Nothing about how a mule works is halfway. It has the same kinds of cells and body parts as a horse."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-5",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many biologists do not count viruses as living things. Which facts support that view? Select all that apply.",
+   "stimulus": "characteristics-of-life-s1",
+   "options": [
+    "Virus particles are far smaller than a grain of sand",
+    "A virus particle is not made of cells",
+    "A virus is copied by the cell that it enters",
+    "Some viruses make people sick"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Viruses carry inherited instructions and they evolve, so biologists still debate the label. The two facts that count against them are no cells and no work of their own.",
+    "options": [
+     "Not a reason. Bacteria are also far smaller than sand, and they are alive.",
+     "Right: it is a packet of instructions with a coat, not a cell.",
+     "Right: outside a cell it carries out no metabolism and makes no copies.",
+     "Not a reason. Some bacteria make people sick, and they are alive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-6",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many degrees did the temperature of the nest with bees change between its lowest and highest reading?",
+   "stimulus": "characteristics-of-life-s2",
+   "why": {
+    "correct": "The highest is 32.0 and the lowest is 30.2, so the change is 32.0 − 30.2 = 1.8 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      32,
+      30.2
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the change in the open air. Use the last column."
+     },
+     {
+      "value": 15.5,
+      "why": "That is the change in the empty box. Use the column for the nest with bees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-7",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger was the change in the open air than the change in the nest with bees?",
+   "stimulus": "characteristics-of-life-s2",
+   "why": {
+    "correct": "Open air: 27.0 − 9.0 = 18.0 °C. Nest: 1.8 °C. 18.0 ÷ 1.8 = 10 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        27,
+        9
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        32,
+        30.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 16.2,
+      "why": "That is a subtraction, 18.0 − 1.8. \"How many times larger\" asks you to divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          32,
+          30.2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          27,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. Put the change in the open air on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-8",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the empty box tell you?",
+   "stimulus": "characteristics-of-life-s2",
+   "options": [
+    "That bees prefer to live in boxes that are warm",
+    "That the sensors in the study were not working well",
+    "That the box alone does not keep the temperature steady",
+    "That a nest gets its heat from the soil under it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The box is the comparison. Same place, same walls, no bees, and no steady temperature.",
+    "options": [
+     "The box was empty, so it cannot show what bees prefer.",
+     "The empty box follows the open air closely, which is what a working sensor should show.",
+     "Right: the empty box follows the outside air, so the steady warmth must come from the bees.",
+     "Then the empty box, on the same ground, would be warm too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-9",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a very hot day the nest reaches 34 °C. Which response would be homeostasis?",
+   "stimulus": "characteristics-of-life-s2",
+   "options": [
+    "The bees shiver their flight muscles to release heat",
+    "The bees fan their wings and move hot air out of the nest",
+    "The bees let the nest become as hot as the open air",
+    "The bees raise the usual nest temperature to 34 °C for good"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In homeostasis the response works against the change: too hot leads to cooling, too cold leads to warming.",
+    "options": [
+     "That would warm the nest even more, away from its usual range.",
+     "Right: the response pushes the temperature back toward its usual range.",
+     "Following the outside is what the empty box does.",
+     "Homeostasis brings the inside back toward its range. It does not follow every push."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-10",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "On day 10, what percent of the wet rate (day 0) was the moss using?",
+   "stimulus": "characteristics-of-life-s3",
+   "why": {
+    "correct": "0.4 ÷ 80 = 0.005, and 0.005 × 100 = 0.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.4,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.005,
+      "why": "That is the fraction. Multiply by 100 to turn it into a percent."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        22,
+        80
+       ]
+      },
+      "why": "That uses the value for day 3. Day 10 is 0.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-11",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement best describes the moss on day 10?",
+   "stimulus": "characteristics-of-life-s3",
+   "options": [
+    "Alive, with its metabolism almost stopped",
+    "Dead, because its use of oxygen is almost zero",
+    "Alive, with its metabolism at its usual rate",
+    "Not yet alive, because life starts when water arrives"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Metabolism can slow almost to a stop. Seeds, some mosses and some tiny animals wait this way until water returns.",
+    "options": [
+     "Right: the rate is very low, and it comes back when water does.",
+     "A dead patch would not go back to 76 µL per hour a day after rain.",
+     "The rate is half a percent of the wet rate.",
+     "Its cells and their DNA were there all along. Water restarted them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-12",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result is the best evidence that the moss was still alive on day 40?",
+   "stimulus": "characteristics-of-life-s3",
+   "options": [
+    "Its color and shape looked the same as on day 0",
+    "Its rate on day 40 was the same as on day 10",
+    "Its rate fell between day 0 and day 3",
+    "Its rate rose within an hour after the rain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for what a living patch can do and a dead one cannot. Restarting metabolism is that sign.",
+    "options": [
+     "Pressed plants in a museum also keep their shape, and they are dead.",
+     "A dead patch would also give two equal, very low values.",
+     "A fall would also be seen in a patch that was dying.",
+     "Right: dead cells do not start their metabolism again when they get wet."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-13",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "To what percent of the day 0 rate had the moss recovered on day 41?",
+   "stimulus": "characteristics-of-life-s3",
+   "why": {
+    "correct": "76 ÷ 80 = 0.95, which is 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      76,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        80
+       ]
+      },
+      "why": "That is one hour after the rain. Day 41 is 76."
+     },
+     {
+      "value": 5,
+      "why": "That is the part still missing. The question asks for the part that has returned."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-14",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an adaptation?",
+   "options": [
+    "A dog learns to sit when its owner raises a hand",
+    "A hiker breathes faster while climbing a steep hill",
+    "A desert fox has large ears that let heat escape",
+    "A houseplant turns pale after a month in a dark room"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two questions. Is it inherited? Did it spread because it helped earlier generations? An adaptation needs both.",
+    "options": [
+     "Learning happens in one lifetime and is not passed on in DNA.",
+     "That is a response of one body. It ends when the hill does.",
+     "Right: the feature is inherited, and it became common because it helped earlier foxes in the heat.",
+     "That is damage or a short term change in one plant, not an inherited feature."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-15",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Beach mice on pale sand are lighter in color than mice of the same kind inland. How did evolution lead to this?",
+   "options": [
+    "Each mouse turned lighter during its life to match the sand",
+    "Lighter mice left more offspring, so the group changed over generations",
+    "The mice needed to be light, so their offspring were born that way",
+    "The sun bleached the parents, and they passed the bleached fur on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Individuals survive or do not. Groups evolve, because the inherited features of survivors become more common.",
+    "options": [
+     "One mouse does not evolve. The color it is born with depends on its DNA.",
+     "Right: hawks and owls catch the mice that stand out, and pale color is inherited.",
+     "Need does not change DNA. Pale mice were already there, and more of them survived.",
+     "Bleached hair is not inherited. The instructions in the DNA stay the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-16",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One bacterium, a unicellular organism, divides into two every 30 minutes under good conditions. If every cell survives, how many cells are there after 5 hours?",
+   "why": {
+    "correct": "5 hours is 10 rounds of 30 minutes. Each round doubles the number: 2<sup>10</sup> = 1,024 cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "cells",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That adds 2 for each round. Dividing doubles the number each time."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        5
+       ]
+      },
+      "why": "That counts one division per hour. There are two in each hour, so 10 rounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-17",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 4.0 g shrew eats 5.0 g of insects in a day. A 60 kg person eats 1.5 kg of food in a day. How many times more food does the shrew eat for each gram of its body? Write the setup, then the number.",
+   "why": {
+    "correct": "Shrew: 5.0 ÷ 4.0 = 1.25 g of food per gram of body. Person: 1.5 ÷ 60 = 0.025. The ratio is 1.25 ÷ 0.025 = 50 times. A small, warm body loses heat fast, so its metabolism runs fast."
+   },
+   "setup": {
+    "answer": "(5.0/4.0) / (1.5/60)",
+    "mistakes": [
+     {
+      "expr": "(1.5/60) / (5.0/4.0)",
+      "why": "That is the person over the shrew. The question asks how many times more the shrew eats, so the shrew goes on top."
+     },
+     {
+      "expr": "(4.0/5.0) / (60/1.5)",
+      "why": "Both rates are upside down. Food goes on top, body mass on the bottom."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         5,
+         4
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         1.5,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "units": [
+     "g",
+     "kg"
+    ]
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-18",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sunflower seedling on a windowsill bends toward the glass over two days. Complete the statement.",
+   "why": {
+    "correct": "A response happens within one life. The ability to respond is inherited and has a history."
+   },
+   "specific": {
+    "frame": "Bending toward the window is a ___. The inherited ability to bend is ___. It makes the seedling's ___ easier to supply with energy.",
+    "slots": {
+     "a": {
+      "label": "What the bending is",
+      "options": [
+       "response to light",
+       "case of evolution",
+       "form of reproduction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Evolution happens to groups over generations, not to one seedling in two days.",
+       "2": "No new plant was made. One plant changed its shape."
+      }
+     },
+     "b": {
+      "label": "What the ability is",
+      "options": [
+       "an adaptation",
+       "a learned habit",
+       "homeostasis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plants do not learn this. The ability is in the DNA that the seedling got from its parents.",
+       "2": "Homeostasis is a steady inside. The question asks about an inherited feature."
+      }
+     },
+     "c": {
+      "label": "What needs the energy",
+      "options": [
+       "metabolism",
+       "DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA carries instructions. The chemical changes of the whole plant are what use the energy."
+      }
+     }
+    },
+    "model": "Bending toward the window is a response to light. The inherited ability to bend is an adaptation. It makes the seedling's metabolism easier to supply with energy."
+   }
+  },
+  {
+   "id": "gbi-characteristics-of-life-19",
+   "unit": "science-of-life",
+   "topic": "characteristics-of-life",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is true of all living organisms? Select all that apply.",
+   "options": [
+    "They move from place to place",
+    "They need oxygen",
+    "They are made of many cells",
+    "They carry DNA"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Movement, oxygen and many cells are common in the animals we know best. They are not rules for all life.",
+    "options": [
+     "Not right: an oak and a mushroom stay where they are.",
+     "Not right: some bacteria live without it, and for some it is a poison.",
+     "Not right: bacteria and yeast are unicellular.",
+     "Right: every cell that has been studied carries its instructions in DNA."
+    ]
+   }
+  }
+ ]
+}
