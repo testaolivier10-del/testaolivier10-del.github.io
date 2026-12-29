@@ -2,112 +2,112 @@
  "stimuli": {
   "nucleus-endomembrane-s1": {
    "kind": "quantitative",
-   "title": "Following a protein by its glow",
-   "text": "Gland cells of a snail make a slime protein. A lab gives them glowing amino acids for 3 minutes, washes these away, and then tracks where the glow is.",
+   "title": "A sundew that cannot digest",
+   "text": "A sundew is a plant that traps insects. Glands on its leaves make a digestive protein and let it out onto the prey. A lab finds three mutant plants and measures where the protein is.",
    "invented": true,
    "table": {
-    "caption": "Where the glow is at four times (invented data for practice)",
+    "caption": "Where the digestive protein is found (invented data for practice)",
     "cols": [
-     "Time after the start",
+     "Plant",
+     "Cytosol (%)",
      "Rough ER (%)",
      "Golgi (%)",
-     "Vesicles (%)",
      "Outside the cell (%)"
     ],
     "rows": [
      [
-      "3 min",
-      "88",
-      "8",
-      "3",
-      "1"
-     ],
-     [
-      "20 min",
-      "35",
-      "48",
-      "14",
-      "3"
-     ],
-     [
-      "45 min",
-      "10",
-      "22",
-      "50",
-      "18"
-     ],
-     [
-      "120 min",
-      "3",
+      "Usual sundew",
+      "1",
       "6",
-      "16",
-      "75"
+      "8",
+      "85"
+     ],
+     [
+      "Mutant 1",
+      "2",
+      "84",
+      "5",
+      "9"
+     ],
+     [
+      "Mutant 2",
+      "1",
+      "9",
+      "78",
+      "12"
+     ],
+     [
+      "Mutant 3",
+      "94",
+      "2",
+      "1",
+      "3"
      ]
     ]
    }
   },
   "nucleus-endomembrane-s2": {
    "kind": "quantitative",
-   "title": "Three cells, three jobs",
-   "text": "The table shows how much of all the membrane in a cell belongs to each part.",
+   "title": "Getting ready to spin",
+   "text": "A caterpillar makes silk, which is a protein, in a pair of long glands. A lab measures the gland cells while the caterpillar is feeding and again just before it spins its cocoon.",
    "invented": true,
    "table": {
-    "caption": "Share of cell membrane in three cells (invented data for practice)",
+    "caption": "Parts of one silk gland cell (invented data for practice)",
     "cols": [
-     "Cell",
-     "Rough ER (%)",
-     "Smooth ER (%)",
-     "Lysosomes (%)"
+     "Part of the cell",
+     "Feeding",
+     "About to spin"
     ],
     "rows": [
      [
-      "P",
-      "58",
-      "1",
-      "1"
+      "Rough ER (µm²)",
+      "2,000",
+      "14,000"
      ],
      [
-      "Q",
-      "5",
-      "47",
-      "1"
+      "Smooth ER (µm²)",
+      "300",
+      "320"
      ],
      [
-      "R",
-      "9",
-      "2",
-      "14"
+      "Golgi stacks",
+      "15",
+      "90"
      ]
     ]
    }
   },
   "nucleus-endomembrane-s3": {
    "kind": "quantitative",
-   "title": "A protein that likes acid",
-   "text": "A digestive protein is taken from lysosomes and tested at several pH values. Inside a lysosome the pH is close to 5.0. In the cytosol it is about 7.2.",
+   "title": "A petal that turns blue",
+   "text": "The color of one flower comes from a substance dissolved in the central vacuole of its petal cells. The substance is purple in a slightly acid fluid and blue in a slightly basic one. A lab measures the pH in two places as the flower opens.",
    "invented": true,
    "table": {
-    "caption": "Speed of one lysosome protein (invented data for practice)",
+    "caption": "pH in petal cells (invented data for practice)",
     "cols": [
-     "pH",
-     "Speed (% of the highest)"
+     "Stage",
+     "pH in the vacuole",
+     "pH in the cytosol",
+     "Color of the petal"
     ],
     "rows": [
      [
-      "4.0",
-      "62"
-     ],
-     [
-      "5.0",
-      "100"
-     ],
-     [
-      "6.0",
-      "35"
-     ],
-     [
+      "Bud",
+      "6.6",
       "7.2",
-      "4"
+      "Purple"
+     ],
+     [
+      "Half open",
+      "7.1",
+      "7.2",
+      "Violet"
+     ],
+     [
+      "Open",
+      "7.6",
+      "7.2",
+      "Blue"
      ]
     ]
    }
@@ -175,22 +175,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "Which route do the data show?",
+   "q": "Which step has failed in mutant 1?",
    "stimulus": "nucleus-endomembrane-s1",
    "options": [
-    "Golgi, then rough ER, then vesicles, then outside",
-    "Rough ER, then vesicles, then Golgi, then outside",
-    "Rough ER, then Golgi, then vesicles, then outside",
-    "Vesicles, then rough ER, then outside, then Golgi"
+    "Threading the new protein into the rough ER",
+    "Carrying the protein from the Golgi to the plasma membrane",
+    "Carrying the protein from the rough ER to the Golgi",
+    "Copying the instructions for the protein into RNA"
    ],
    "correct": 2,
    "why": {
-    "correct": "Find the time at which each column peaks and put the places in that order.",
+    "correct": "Material piles up just before the failed step. Here it piles up in the rough ER.",
     "options": [
-     "At 3 minutes most of the glow is in the rough ER, not in the Golgi.",
-     "The largest share in vesicles comes after the peak in the Golgi.",
-     "Right: each place has its highest share later than the one before.",
-     "Few vesicles glow at 3 minutes."
+     "The protein is in the rough ER, so it got in.",
+     "Little of the protein ever reaches the Golgi in this plant.",
+     "Right: it is made and enters the ER, but it does not move on.",
+     "Then there would be no protein to measure."
     ]
    }
   },
@@ -202,17 +202,17 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "By how many percentage points does the share outside the cell rise between 45 and 120 minutes?",
+   "q": "By how many percentage points is the share outside the cell lower in mutant 2 than in the usual sundew?",
    "stimulus": "nucleus-endomembrane-s1",
    "why": {
-    "correct": "75 − 18 = 57 percentage points."
+    "correct": "85 − 12 = 73 percentage points."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      75,
-      18
+      85,
+      12
      ]
     },
     "prob": false,
@@ -221,8 +221,12 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 75,
-      "why": "That is the share at 120 minutes. Take away what was there at 45 minutes."
+      "value": 12,
+      "why": "That is what still gets out in mutant 2. Compare it with 85."
+     },
+     {
+      "value": 76,
+      "why": "That is mutant 1, at 9%."
      }
     ]
    }
@@ -235,22 +239,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why was the glow given for only 3 minutes and then washed away?",
+   "q": "In mutant 3, a short stretch at the start of the protein is missing. Why does the protein stay in the cytosol?",
    "stimulus": "nucleus-endomembrane-s1",
    "options": [
-    "Longer contact would make the cells produce another protein",
-    "One short batch of labeled protein can be followed from place to place",
-    "The glow fades fully within 3 minutes, so more would be wasted",
-    "Amino acids enter the nucleus during the first few minutes"
+    "The shorter protein is too small for a membrane to hold",
+    "Without that stretch, its ribosome does not settle on the ER",
+    "Without that stretch, no ribosome can build the protein",
+    "The protein is built in the nucleus and cannot get out"
    ],
    "correct": 1,
    "why": {
-    "correct": "It is like dropping one red leaf in a stream and watching where it goes.",
+    "correct": "The start of a new protein works like an address label. No label, no delivery to the ER.",
     "options": [
-     "The label does not change which protein is made.",
-     "Right: with a steady supply, every place would soon glow and the order would be lost.",
-     "It could still be seen at 120 minutes.",
-     "Proteins are built in the cytoplasm, and nothing here is about the nucleus."
+     "Membranes hold back far smaller things than a protein.",
+     "Right: the ribosome stays free, and the protein is let go in the cytosol.",
+     "The protein was built. It is in the wrong place.",
+     "Proteins are built by ribosomes in the cytoplasm."
     ]
    }
   },
@@ -262,22 +266,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A drug stops vesicles from leaving the ER. What would the row for 120 minutes look like?",
+   "q": "The lab also follows a second protein, one that usually works in the cytosol. Where should most of it be in mutant 1?",
    "stimulus": "nucleus-endomembrane-s1",
    "options": [
-    "Most of the glow would be outside the cell",
-    "Most of the glow would be in the Golgi",
-    "Most of the glow would be in vesicles",
-    "Most of the glow would be in the rough ER"
+    "In the rough ER, where the digestive protein is stuck",
+    "In the Golgi, because the ER is already full",
+    "Outside the cell, because the ER cannot hold it back",
+    "In the cytosol, because it never enters the rough ER"
    ],
    "correct": 3,
    "why": {
-    "correct": "Material piles up just before the blocked step.",
+    "correct": "Proteins that stay in the cytosol are made on free ribosomes. A fault on the export route does not touch them.",
     "options": [
-     "To leave, the protein must first get out of the ER.",
-     "The Golgi receives its protein in vesicles from the ER.",
-     "No new vesicles leave the ER.",
-     "Right: the protein is made there and has no way on."
+     "It is not made on the rough ER, so it is not caught there.",
+     "A protein of the cytosol does not pass through the Golgi.",
+     "To leave, it would first have to enter the ER.",
+     "Right: the fault lies on a route that this protein does not use."
     ]
    }
   },
@@ -289,22 +293,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "Which cell most likely sends out large amounts of a digestive protein?",
+   "q": "Why does the rough ER grow so much?",
    "stimulus": "nucleus-endomembrane-s2",
    "options": [
-    "Cell P",
-    "Cell Q",
-    "Cell R",
-    "Cells Q and R equally"
+    "Silk is a protein that is sent out of the cell",
+    "Silk is a lipid, and rough ER makes the lipids",
+    "Rough ER digests leaves that the caterpillar ate",
+    "Rough ER stores the DNA with the instructions for silk"
    ],
    "correct": 0,
    "why": {
     "correct": "More of a structure usually means more of its job.",
     "options": [
-     "Right: proteins for export are made on rough ER, and this cell is full of it.",
-     "A lot of smooth ER suits making lipids.",
-     "A lot of lysosomes suits digesting things inside the cell.",
-     "Both have little rough ER."
+     "Right: a protein for export needs many ribosomes on the ER.",
+     "Silk is a protein. Lipids are made in smooth ER.",
+     "Digesting is not a job of the ER.",
+     "DNA is kept in the nucleus."
     ]
    }
   },
@@ -316,22 +320,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "A cell in the testis makes the steroid testosterone. Which cell in the table is it most like?",
+   "q": "Later, the adult moth gives off a scent that is made from lipids. Which part would you expect to be large in the cells that make this scent?",
    "stimulus": "nucleus-endomembrane-s2",
    "options": [
-    "Cell P",
-    "Cell Q",
-    "Cell R",
-    "No cell here, as steroids are made in the nucleus"
+    "The rough ER",
+    "The smooth ER",
+    "The lysosomes",
+    "The nucleolus"
    ],
    "correct": 1,
    "why": {
-    "correct": "From Lipids: a steroid is a lipid, not a protein.",
+    "correct": "Ask first what is being made. Here it comes from lipids, not from protein.",
     "options": [
-     "Rough ER makes proteins. A steroid is a lipid.",
-     "Right: smooth ER makes lipids, including steroids.",
-     "Lysosomes break things down. They do not build steroids.",
-     "The nucleus holds DNA. Steroids are built mostly at the smooth ER."
+     "Rough ER makes proteins for export and for membranes.",
+     "Right: smooth ER is where a cell makes most of its lipids.",
+     "Lysosomes break things down.",
+     "The nucleolus makes the parts of ribosomes."
     ]
    }
   },
@@ -343,31 +347,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Cell P has 9,000 µm² of membrane in all. How many µm² of this is rough ER?",
+   "q": "How many times larger is the area of rough ER just before spinning than during feeding?",
    "stimulus": "nucleus-endomembrane-s2",
    "why": {
-    "correct": "0.58 × 9,000 = 5,220 µm²."
+    "correct": "$\\frac{14{,}000}{2{,}000} = 7$ times."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      0.58,
-      9000
+      14000,
+      2000
      ]
     },
     "prob": false,
-    "unit": "µm²",
+    "unit": "times",
     "askUnit": false,
-    "tol": 10,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 522000,
-      "why": "Turn the percent into a fraction first: 58% is 0.58."
+      "value": 12000,
+      "why": "That is the difference in µm². Divide to find how many times."
      },
      {
-      "value": 3780,
-      "why": "That is all the rest of the membrane."
+      "value": 6,
+      "why": "That is the Golgi: 90 ÷ 15."
      }
     ]
    }
@@ -380,22 +384,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "When a person takes certain drugs for weeks, their liver cells come to look more like cell Q. What effect follows?",
+   "q": "The number of Golgi stacks rises from 15 to 90. What need does this meet?",
    "stimulus": "nucleus-endomembrane-s2",
    "options": [
-    "The liver makes more protein for export, so the drug works longer",
-    "The liver stores more of the drug in its nucleus, so the drug works longer",
-    "The liver breaks the drug down faster, so the same dose does less",
-    "The liver loses its lysosomes, so the drug can no longer enter"
+    "More lipid has to be broken down for energy",
+    "More DNA has to be copied for new cells",
+    "More protein has to be sorted and packed",
+    "More water has to be stored in the gland"
    ],
    "correct": 2,
    "why": {
-    "correct": "Growth of smooth ER is one reason that a body can become less sensitive to a drug.",
+    "correct": "The parts of the route grow together. What the ER sends on, the Golgi has to handle.",
     "options": [
-     "Smooth ER does not make proteins for export.",
-     "The nucleus does not store drugs.",
-     "Right: proteins in the smooth ER of the liver change many drugs so they can leave the body.",
-     "Drugs do not need lysosomes to get in."
+     "Breaking down lipids is not a job of the Golgi.",
+     "DNA is copied in the nucleus.",
+     "Right: the silk arrives from the ER in vesicles and is packed for its way out.",
+     "That is a job for a vacuole."
     ]
    }
   },
@@ -407,25 +411,37 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many times faster does the protein work at pH 5.0 than at pH 7.2?",
+   "q": "How many times more concentrated is H<sup>+</sup> in the vacuole of the bud than in the vacuole of the open flower?",
    "stimulus": "nucleus-endomembrane-s3",
    "why": {
-    "correct": "$\\frac{100}{4} = 25$ times."
+    "correct": "The pH differs by 7.6 − 6.6 = 1.0 unit, and one unit is a factor of 10: 10 times."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pow",
      "args": [
-      100,
-      4
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.6,
+        6.6
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.3,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.03,
     "mistakes": [
      {
-      "value": 96,
-      "why": "That is the difference in percentage points. Divide to find how many times."
+      "value": 1,
+      "why": "That is the difference in pH. Each unit is a factor of 10."
+     },
+     {
+      "value": 0.1,
+      "why": "That is upside down. The lower pH has more H+."
      }
     ]
    }
@@ -438,10 +454,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How many times more concentrated is H<sup>+</sup> inside the lysosome than in the cytosol?",
+   "q": "In the bud, how many times more concentrated is H<sup>+</sup> in the vacuole than in the cytosol?",
    "stimulus": "nucleus-endomembrane-s3",
    "why": {
-    "correct": "The pH differs by 7.2 − 5.0 = 2.2 units, and each unit is a factor of 10: $10^{2.2} = 158$ times."
+    "correct": "The pH differs by 7.2 − 6.6 = 0.6 units: 10<sup>0.6</sup> = 4.0 times."
    },
    "numeric": {
     "from": {
@@ -452,17 +468,23 @@
        "fn": "sub",
        "args": [
         7.2,
-        5
+        6.6
        ]
       }
      ]
     },
     "prob": false,
+    "unit": "times",
+    "askUnit": false,
     "rel": 0.03,
     "mistakes": [
      {
-      "value": 2.2,
-      "why": "That is the difference in pH. Each unit is a factor of 10, so do not divide the two pH values either."
+      "value": 0.6,
+      "why": "That is the difference in pH. Raise 10 to this power."
+     },
+     {
+      "value": 6,
+      "why": "Each unit multiplies by 10, so 0.6 units is 10^0.6, not 0.6 × 10."
      }
     ]
    }
@@ -475,22 +497,22 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "One lysosome breaks open. Why does the cell usually survive?",
+   "q": "The pH in the vacuole changes by a whole unit while the cytosol stays at 7.2. What does this show?",
    "stimulus": "nucleus-endomembrane-s3",
    "options": [
-    "Its proteins work poorly at the pH of the cytosol",
-    "Its proteins are too large to leave the lysosome",
-    "Its proteins act on food and leave the cell alone",
-    "Its acid turns the whole cytosol to pH 5.0"
+    "A membrane keeps the two fluids apart",
+    "The fluid in the vacuole is cytosol with a color added",
+    "The vacuole has no membrane, so ions pass in and out freely",
+    "The vacuole holds the DNA that sets the color of the petal"
    ],
    "correct": 0,
    "why": {
-    "correct": "The low pH is a safety catch. The proteins work only where they are meant to.",
+    "correct": "A membrane makes a separate room. The same holds for a lysosome, which stays at about pH 5 inside a cell at about pH 7.",
     "options": [
-     "Right: at pH 7.2 this one runs at 4% of its top speed.",
-     "If the sac is broken, they can get out.",
-     "They would act on the same kinds of molecule in the cell.",
-     "That would harm the cell. A tiny sac cannot do it, and the cytosol is buffered."
+     "Right: two fluids can differ only if something keeps them apart.",
+     "Then the two would have the same pH at each stage.",
+     "Then the two pH values would soon be equal.",
+     "DNA is in the nucleus. The vacuole holds the colored substance."
     ]
    }
   },
@@ -502,22 +524,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Lysosomes use proteins in their membrane to pump in H<sup>+</sup>. A drug stops these pumps. What happens to a bacterium that a white blood cell has just swallowed?",
+   "q": "A protein in the membrane of the vacuole moves H<sup>+</sup> out of it as the flower opens. In a mutant this protein does not work. What do its open flowers look like?",
    "stimulus": "nucleus-endomembrane-s3",
    "options": [
-    "It is digested faster, because the pH inside falls further",
-    "It is digested at the same speed, because the proteins are still there",
-    "It is sent to the nucleus, because the lysosome is closed",
-    "It is digested slowly, because the pH inside rises toward 7"
+    "They are blue from the bud on, because H<sup>+</sup> cannot get in",
+    "They have no color, because the substance is not made",
+    "They turn blue sooner, because the vacuole becomes more basic",
+    "They stay purple, because the vacuole stays slightly acid"
    ],
    "correct": 3,
    "why": {
-    "correct": "Pumps keep the pH low, and low pH keeps the proteins working.",
+    "correct": "Follow the H<sup>+</sup>: if it is not moved out, the pH in the vacuole does not rise.",
     "options": [
-     "Without pumps the pH rises.",
-     "They are there, but the table shows how much they depend on pH.",
-     "Swallowed bacteria do not go to the nucleus.",
-     "Right: the digestive proteins lose most of their speed."
+     "The bud starts at pH 6.6, which gives purple.",
+     "The protein moves H<sup>+</sup>. Nothing says that it makes the colored substance.",
+     "Without the protein, H<sup>+</sup> stays inside and the fluid does not become basic.",
+     "Right: the pH stays near 6.6, and at that pH the substance is purple."
     ]
    }
   },
@@ -619,7 +641,7 @@
     "RNA on its way to ribosomes in the cytoplasm",
     "DNA on its way to the ribosomes",
     "Proteins that work in the nucleus",
-    "Slime protein on its way out of the cell"
+    "A digestive protein on its way out of the cell"
    ],
    "correct": [
     0,

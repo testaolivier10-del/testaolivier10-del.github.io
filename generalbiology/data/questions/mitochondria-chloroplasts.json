@@ -38,31 +38,31 @@
   },
   "mitochondria-chloroplasts-s2": {
    "kind": "quantitative",
-   "title": "Folds inside",
-   "text": "A lab measures the two membranes of single mitochondria from a kidney cell, a heart cell, and a mutant heart cell.",
+   "title": "Sun, shade and stacks",
+   "text": "A lab measures the membranes of single chloroplasts from a leaf in full sun, from a leaf in deep shade, and from the leaf of a pale mutant plant kept in deep shade.",
    "invented": true,
    "table": {
-    "caption": "Area of the two membranes (invented data for practice)",
+    "caption": "Area of membrane in one chloroplast (invented data for practice)",
     "cols": [
-     "Mitochondrion",
-     "Outer membrane (µm²)",
-     "Inner membrane (µm²)"
+     "Chloroplast from",
+     "Outermost membrane (µm²)",
+     "Thylakoids (µm²)"
     ],
     "rows": [
      [
-      "Kidney",
-      "4.0",
-      "22"
+      "Leaf in full sun",
+      "60",
+      "540"
      ],
      [
-      "Heart",
-      "4.0",
-      "52"
+      "Leaf in deep shade",
+      "60",
+      "1,080"
      ],
      [
-      "Mutant heart",
-      "4.0",
-      "9"
+      "Pale mutant in deep shade",
+      "60",
+      "90"
      ]
     ]
    }
@@ -104,27 +104,29 @@
   },
   "mitochondria-chloroplasts-s4": {
    "kind": "quantitative",
-   "title": "A drug made for bacteria",
-   "text": "A lab adds a drug that blocks the ribosomes of bacteria. It then measures how much protein is still built in three places.",
+   "title": "White seedlings",
+   "text": "A drug blocks the ribosomes of bacteria. A lab waters pea seedlings with it for three weeks. Some seedlings are also given sugar, which they can take up and use as food.",
    "invented": true,
    "table": {
-    "caption": "Protein building with the drug present (invented data for practice)",
+    "caption": "Pea seedlings after three weeks (invented data for practice)",
     "cols": [
-     "Where protein is built",
-     "Protein still built (%)"
+     "Water",
+     "New leaves",
+     "Height, sugar given (cm)",
+     "Height, no sugar (cm)"
     ],
     "rows": [
      [
-      "A bacterium",
-      "3"
+      "Plain",
+      "Green",
+      "12.0",
+      "11.5"
      ],
      [
-      "Inside chloroplasts of a pea",
-      "6"
-     ],
-     [
-      "In the cytosol of a pea cell",
-      "98"
+      "With the drug",
+      "White",
+      "10.8",
+      "1.5"
      ]
     ]
    }
@@ -283,25 +285,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "In the heart mitochondrion, how many times larger is the inner membrane than the outer one?",
+   "q": "In the chloroplast from the shaded leaf, how many times larger is the area of the thylakoids than that of the outermost membrane?",
    "stimulus": "mitochondria-chloroplasts-s2",
    "why": {
-    "correct": "$\\frac{52}{4.0} = 13$ times."
+    "correct": "$\\frac{1080}{60} = 18$ times."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      52,
-      4
+      1080,
+      60
      ]
     },
     "prob": false,
+    "unit": "times",
+    "askUnit": false,
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 48,
+      "value": 1020,
       "why": "That is the difference in µm². Divide to find how many times."
+     },
+     {
+      "value": 9,
+      "why": "That is the leaf in full sun: 540 ÷ 60."
      }
     ]
    }
@@ -314,22 +322,22 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "How can the inner membrane be larger than the outer membrane that surrounds it?",
+   "q": "How can the thylakoids have more area than the membrane that surrounds them?",
    "stimulus": "mitochondria-chloroplasts-s2",
    "options": [
-    "It is thinner, so it stretches out much further",
-    "It is folded, so a lot of surface fits into a small space",
-    "It passes through the outer membrane into the cytosol",
-    "It is made of cellulose, which takes up less room"
+    "They are thinner, so they stretch out much further",
+    "They are flat sacs in stacks, so a lot of surface fits in",
+    "They pass through the outer membranes into the cytosol",
+    "They are made of cellulose, which takes up less room"
    ],
    "correct": 1,
    "why": {
-    "correct": "Think of a sleeping bag stuffed into its sack.",
+    "correct": "Think of a stack of paper: a small pile holds a huge area.",
     "options": [
-     "Its area comes from its shape, not from being stretched.",
-     "Right: the folds are the cristae.",
-     "The inner membrane stays inside.",
-     "Both membranes are made of lipids and proteins."
+     "Their area comes from their shape, not from being stretched.",
+     "Right: one such stack is a granum. In a mitochondrion, folds do the same job.",
+     "The thylakoids stay inside.",
+     "These membranes are made of lipids and proteins."
     ]
    }
   },
@@ -341,22 +349,22 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does it make sense that heart mitochondria have more inner membrane than kidney ones here?",
+   "q": "Why does it make sense that a chloroplast in the shade has more thylakoid membrane?",
    "stimulus": "mitochondria-chloroplasts-s2",
    "options": [
-    "The proteins that release energy sit in that membrane, and the heart beats without a rest",
-    "The inner membrane stores oxygen, and the heart has to hold it between beats",
-    "The inner membrane pushes on the cell from the inside, and this makes the heart beat",
-    "The heart is larger than a kidney, so each part inside its cells has to be larger too"
+    "The green substance sits in that membrane, and light is scarce in the shade",
+    "The thylakoids store oxygen, and a shaded leaf has to save it for the night",
+    "The thylakoids push on the leaf from the inside, and this turns it to the sun",
+    "A shaded leaf is larger, so each part inside its cells has to be larger too"
    ],
    "correct": 0,
    "why": {
-    "correct": "Structure fits function: work done on a surface needs more surface.",
+    "correct": "Structure fits function: more membrane holds more of the substance that catches light.",
     "options": [
-     "Right: more membrane holds more of them.",
+     "Right: with little light around, it helps to catch as much of it as possible.",
      "Membranes do not store oxygen for later use.",
-     "The beat comes from muscle proteins, not from mitochondria pushing.",
-     "Organ size does not set the size of a membrane, and the outer ones are equal."
+     "A leaf is not turned by its chloroplasts pushing.",
+     "Organ size does not set the size of a membrane, and the outermost ones are equal here."
     ]
    }
   },
@@ -368,36 +376,36 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "If energy release goes up in step with inner membrane area, what percent of the usual heart value would the mutant reach?",
+   "q": "If the catching of light goes up in step with thylakoid area, what percent of the usual value in the shade would the mutant reach?",
    "stimulus": "mitochondria-chloroplasts-s2",
    "why": {
-    "correct": "$\\frac{9}{52} = 17\\%$."
+    "correct": "$\\frac{90}{1080} = 8.3\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      9,
-      52
+      90,
+      1080
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.6,
+    "tol": 0.3,
     "mistakes": [
-     {
-      "value": 43,
-      "why": "That is the difference in µm². The question asks for a percent of 52."
-     },
      {
       "from": {
        "fn": "pct",
        "args": [
-        9,
-        22
+        90,
+        540
        ]
       },
-      "why": "That compares it with the kidney. The usual heart value is 52."
+      "why": "That compares it with the leaf in full sun. The mutant was kept in the shade, where the usual value is 1,080."
+     },
+     {
+      "value": 990,
+      "why": "That is the difference in µm². The question asks for a percent of 1,080."
      }
     ]
    }
@@ -491,22 +499,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What do these results suggest about the ribosomes in chloroplasts?",
+   "q": "The drug hardly slows growth when sugar is given, but the leaves are white. What do the results suggest about the ribosomes in chloroplasts?",
    "stimulus": "mitochondria-chloroplasts-s4",
    "options": [
     "They resemble the ribosomes of bacteria",
     "They resemble the ribosomes of the cytosol",
-    "They are made in the nucleus and sent out",
-    "They are missing, so no protein is built"
+    "They are used only when sugar is given",
+    "They are missing from plants that are green"
    ],
    "correct": 0,
    "why": {
-    "correct": "Two things that respond in the same way to a selective drug probably share a structure.",
+    "correct": "A drug that is made to fit one kind of ribosome should leave a different kind alone. It harmed the chloroplasts and spared the rest of the cell.",
     "options": [
-     "Right: the drug stops both and leaves those of the cytosol alone.",
-     "The drug had almost no effect in the cytosol.",
-     "The table says nothing about where they are made.",
-     "Protein is built there when the drug is absent."
+     "Right: the drug that blocks those of bacteria also keeps chloroplasts from forming properly.",
+     "Then the drug would harm both alike, and the seedlings could not grow even with sugar.",
+     "With the drug, the leaves were white. Sugar did not bring the green back.",
+     "Green plants are the ones with working chloroplasts."
     ]
    }
   },
@@ -548,27 +556,36 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By how many percentage points did the drug cut protein building inside the chloroplasts?",
+   "q": "With the drug, what percent of the height with sugar do the seedlings reach without sugar?",
    "stimulus": "mitochondria-chloroplasts-s4",
    "why": {
-    "correct": "Building fell from 100% to 6%, a drop of 94 percentage points."
+    "correct": "$\\frac{1.5}{10.8} = 14\\%$. White leaves cannot build sugar, so these seedlings have only what was stored in the seed."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "pct",
      "args": [
-      100,
-      6
+      1.5,
+      10.8
      ]
     },
     "prob": false,
-    "unit": "percentage points",
-    "askUnit": false,
-    "tol": 0.5,
+    "unit": "%",
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 6,
-      "why": "That is what is left. The cut is the rest."
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.5,
+        11.5
+       ]
+      },
+      "why": "That compares them with the green seedlings. Stay in the row with the drug."
+     },
+     {
+      "value": 9.3,
+      "why": "That is the difference in cm. Divide 1.5 by 10.8."
      }
     ]
    }
