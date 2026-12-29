@@ -3627,6 +3627,156 @@
    ]
   },
   {
+   "id": "signal-transduction",
+   "term": "signal transduction",
+   "aliases": [
+    "signaling pathway",
+    "signaling cascade"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "second-messenger",
+   "term": "second messenger",
+   "aliases": [],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "protein-kinase",
+   "term": "protein kinase",
+   "aliases": [
+    "protein phosphatase",
+    "protein phosphorylation"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "g-protein-coupled-receptor",
+   "term": "G protein-coupled receptor",
+   "aliases": [
+    "GPCR",
+    "G-protein-coupled receptor"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "g-protein",
+   "term": "G protein",
+   "aliases": [
+    "heterotrimeric G protein"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "g-protein-coupled-receptor"
+   ]
+  },
+  {
+   "id": "adenylyl-cyclase",
+   "term": "adenylyl cyclase",
+   "aliases": [
+    "adenylate cyclase"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "g-protein"
+   ]
+  },
+  {
+   "id": "cyclic-amp",
+   "term": "cAMP",
+   "aliases": [
+    "cyclic AMP"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "adenylyl-cyclase",
+    "second-messenger"
+   ]
+  },
+  {
+   "id": "protein-kinase-a",
+   "term": "protein kinase A",
+   "aliases": [
+    "PKA"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "cyclic-amp",
+    "protein-kinase"
+   ]
+  },
+  {
+   "id": "phosphodiesterase",
+   "term": "phosphodiesterase",
+   "aliases": [],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "cyclic-amp"
+   ]
+  },
+  {
+   "id": "phospholipase-c",
+   "term": "phospholipase C",
+   "aliases": [
+    "IP3",
+    "inositol trisphosphate",
+    "diacylglycerol",
+    "DAG"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "g-protein",
+    "second-messenger"
+   ]
+  },
+  {
+   "id": "protein-kinase-c",
+   "term": "protein kinase C",
+   "aliases": [
+    "PKC"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "phospholipase-c",
+    "protein-kinase"
+   ]
+  },
+  {
+   "id": "calcium-second-messenger",
+   "term": "calmodulin",
+   "aliases": [
+    "calcium signal",
+    "calcium-calmodulin"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "second-messenger"
+   ]
+  },
+  {
+   "id": "signal-amplification",
+   "term": "signal amplification",
+   "aliases": [
+    "amplification cascade"
+   ],
+   "taughtIn": "g-proteins-second-messengers",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
    "id": "membrane-potential",
    "term": "membrane potential",
    "aliases": [
@@ -3958,6 +4108,92 @@
    "taughtIn": "cable-properties",
    "dependsOn": [
     "length-constant"
+   ]
+  },
+  {
+   "id": "action-potential",
+   "term": "action potential",
+   "aliases": [
+    "action potentials",
+    "nerve impulse"
+   ],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "depolarization",
+    "axon"
+   ]
+  },
+  {
+   "id": "voltage-gated-channel",
+   "term": "voltage-gated channel",
+   "aliases": [
+    "voltage-gated",
+    "voltage-gated ion channel"
+   ],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "gated-channel",
+    "membrane-potential"
+   ]
+  },
+  {
+   "id": "threshold-potential",
+   "term": "threshold",
+   "aliases": [
+    "threshold potential",
+    "thresholds"
+   ],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "action-potential",
+    "voltage-gated-channel"
+   ]
+  },
+  {
+   "id": "all-or-none",
+   "term": "all-or-none",
+   "aliases": [
+    "all-or-none law",
+    "all-or-nothing"
+   ],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "threshold-potential"
+   ]
+  },
+  {
+   "id": "overshoot",
+   "term": "overshoot (action potential)",
+   "aliases": [],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "action-potential"
+   ]
+  },
+  {
+   "id": "repolarization",
+   "term": "repolarization",
+   "aliases": [
+    "repolarize",
+    "repolarizes",
+    "repolarized",
+    "repolarizing"
+   ],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "depolarization"
+   ]
+  },
+  {
+   "id": "afterhyperpolarization",
+   "term": "afterhyperpolarization",
+   "aliases": [
+    "undershoot"
+   ],
+   "taughtIn": "action-potential-phases",
+   "dependsOn": [
+    "repolarization",
+    "hyperpolarization"
    ]
   },
   {

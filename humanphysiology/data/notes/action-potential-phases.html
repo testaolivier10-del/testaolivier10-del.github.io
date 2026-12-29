@@ -1,0 +1,59 @@
+<p>Flush a toilet gently and nothing happens beyond a trickle. Push the handle a bit farther and the whole tank empties, just as fast as if you had slammed it down. An axon behaves in the same way. Small pushes fade. One that is just large enough sets off the full event, and the event runs on energy that was stored beforehand.</p>
+
+<h2>What you see</h2>
+<p>An <b>action potential</b>, or nerve impulse, is a brief swing of the membrane potential. In a typical nerve axon:</p>
+<ol>
+<li><b>Rest</b>, near −70 mV.</li>
+<li><b>Threshold.</b> A graded potential brings the first stretch of the axon to about −55 mV.</li>
+<li><b>Upstroke.</b> The voltage shoots up, passes 0 and peaks near +30 or +40 mV. The part above 0 is the <b>overshoot</b>.</li>
+<li><b>Repolarization.</b> It falls back.</li>
+<li><b>Afterhyperpolarization</b> (or undershoot). For a few milliseconds it is a little more negative than at rest.</li>
+</ol>
+<figure id="fig-cond" data-fig="action-potential-phases-conductances"><figcaption>Computed from the Hodgkin-Huxley model, shifted so that rest is −70 mV. Conductance is in mS/cm².</figcaption></figure>
+
+<h2>What causes it</h2>
+<p>Two kinds of <b>voltage-gated channel</b> do the work. Both respond to depolarization, but with different timing.</p>
+<table class="compare">
+<thead><tr><th></th><th>Voltage-gated Na<sup>+</sup> channel</th><th>Voltage-gated K<sup>+</sup> channel</th></tr></thead>
+<tbody>
+<tr><th>Opens</th><td>At once, in a fraction of a millisecond</td><td>After a delay, near the peak</td></tr>
+<tr><th>Ends</th><td>Inactivates by itself within about 1 ms</td><td>Closes slowly once the voltage has fallen</td></tr>
+<tr><th>Effect</th><td>Na<sup>+</sup> in: upstroke</td><td>K<sup>+</sup> out: downstroke and undershoot</td></tr>
+</tbody>
+</table>
+<p>Now follow the chain:</p>
+<ul>
+<li>The membrane depolarizes. Some Na<sup>+</sup> channels open.</li>
+<li>Na<sup>+</sup> enters and depolarizes it more, so more Na<sup>+</sup> channels open. This is <b>positive feedback</b>, and it is why the upstroke is so steep.</li>
+<li>Na<sup>+</sup> is now the ion with the widest path, so the voltage heads for <i>E</i><sub>Na</sub>.</li>
+<li>It never quite arrives. The Na<sup>+</sup> channels inactivate, and the K<sup>+</sup> channels open. K<sup>+</sup> leaves, and the voltage falls toward <i>E</i><sub>K</sub>.</li>
+<li>The K<sup>+</sup> channels are slow to close. For a moment the K<sup>+</sup> conductance is higher than at rest, so the voltage lies closer to <i>E</i><sub>K</sub>.</li>
+</ul>
+
+<h2>Why there is a threshold</h2>
+<p>A small depolarization opens a few Na<sup>+</sup> channels, but it also increases the driving force on K<sup>+</sup> through the leak channels. Below threshold, more K<sup>+</sup> leaves than Na<sup>+</sup> enters, and the voltage slides back. At <b>threshold</b> the inward current just wins, and from there the feedback takes over. Threshold is therefore a tipping point between two currents. It is not a fixed number for all cells, and it shifts if Na<sup>+</sup> channels are fewer or inactivated.</p>
+<p>This explains the <b>all-or-none</b> rule. The stimulus only tips the balance. The size of the swing depends on the axon's channels and gradients. So how does the nervous system tell a light touch from a firm press? By the <i>number</i> of action potentials per second, and by how many axons fire.</p>
+<div class="worked">
+<p><b>Worked problem: will it fire?</b> An axon rests at −72 mV and has a threshold of −54 mV. A signal of 26 mV starts on a dendrite, 0.60 mm from the start of the axon. The length constant is 1.5 mm. Does the axon fire?</p>
+<p><b>1. Needed depolarization.</b> −54 − (−72) = 18 mV.</p>
+<p><b>2. What arrives.</b> 26 × e<sup>−0.60/1.5</sup> = 26 × 0.670 = 17.4 mV.</p>
+<p><b>3. Compare.</b> 17.4 is less than 18, so it does not fire. The voltage rises to −54.6 mV and fades away.</p>
+<p><b>4. Push it.</b> A second small signal of 1 mV at the same moment would be enough, and the action potential would have its full height.</p>
+</div>
+
+<h2>How many ions move?</h2>
+<div class="worked">
+<p><b>Worked problem: count the sodium.</b> The membrane holds about 1 × 10<sup>−14</sup> coulombs for each square micrometer and each volt. How many Na<sup>+</sup> must enter 1 μm² to change its voltage by 110 mV? One ion carries 1.6 × 10<sup>−19</sup> coulombs.</p>
+<p><b>1. Charge.</b> 1 × 10<sup>−14</sup> × 0.110 = 1.1 × 10<sup>−15</sup> coulombs.</p>
+<p><b>2. Ions.</b> 1.1 × 10<sup>−15</sup> / 1.6 × 10<sup>−19</sup> = about 6900 ions.</p>
+<p><b>3. Is that a lot?</b> In a thin axon it raises Na<sup>+</sup> inside by well under 1%. In a wide one the change is far smaller still. (In life more Na<sup>+</sup> enters than this minimum, since K<sup>+</sup> is already leaving.)</p>
+</div>
+<p>So one action potential leaves the gradients almost untouched. An axon with a blocked pump can still fire many times. The pump works in the background to put the ions back.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"The pump repolarizes the axon."</b> K<sup>+</sup> channels do.</li>
+<li><b>"Na<sup>+</sup> fills the axon and K<sup>+</sup> empties out."</b> The voltage swings. The concentrations hardly move.</li>
+<li><b>"A stronger stimulus makes a bigger action potential."</b> It makes more of them.</li>
+<li><b>Reading the peak as <i>E</i><sub>Na</sub>.</b> The peak comes close but stays below it.</li>
+</ul>

@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "action-potential-phases-s1": {
+   "kind": "visual",
+   "title": "One action potential",
+   "text": "The trace is computed for a nerve axon that rests at −70 mV. Five moments are numbered.",
+   "invented": true,
+   "figure": "action-potential-phases-numbered"
+  },
+  "action-potential-phases-s2": {
+   "kind": "quantitative",
+   "title": "Finding the threshold",
+   "text": "An axon rests at −68 mV. It is given short pulses of current of rising strength. The highest voltage after each pulse is recorded.",
+   "invented": true,
+   "table": {
+    "caption": "Response to short pulses (invented data for practice)",
+    "cols": [
+     "Current (nA)",
+     "Highest voltage (mV)"
+    ],
+    "rows": [
+     [
+      "0.10",
+      "−64"
+     ],
+     [
+      "0.20",
+      "−60"
+     ],
+     [
+      "0.30",
+      "−56"
+     ],
+     [
+      "0.32",
+      "+36"
+     ],
+     [
+      "0.60",
+      "+36"
+     ],
+     [
+      "1.20",
+      "+37"
+     ]
+    ]
+   }
+  },
+  "action-potential-phases-s3": {
+   "kind": "quantitative",
+   "title": "Taking sodium away",
+   "text": "An axon is bathed in fluids with less and less Na<sup>+</sup>. Another ion that cannot cross replaces it, so the total stays the same. The inside Na<sup>+</sup> is not changed.",
+   "invented": true,
+   "table": {
+    "caption": "Action potentials in low sodium (invented data for practice)",
+    "cols": [
+     "Na<sup>+</sup> outside (mM)",
+     "Rest (mV)",
+     "Peak (mV)"
+    ],
+    "rows": [
+     [
+      "144",
+      "−70",
+      "+40"
+     ],
+     [
+      "72",
+      "−71",
+      "+24"
+     ],
+     [
+      "36",
+      "−71",
+      "+7"
+     ],
+     [
+      "5",
+      "−72",
+      "no action potential"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-action-potential-phases-1",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which numbered moment is the net current inward and largest?",
+   "stimulus": "action-potential-phases-s1",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The slope of the trace tells you the net current. Steep and rising means a large inward current.",
+    "options": [
+     "At rest the inward and outward currents cancel.",
+     "Right: the voltage is climbing fastest here, so the most positive charge is coming in.",
+     "At the peak the voltage stops changing for an instant, so the net current is zero.",
+     "The voltage is falling, so the net current is outward."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-2",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two events turn the voltage around at moment 3?",
+   "stimulus": "action-potential-phases-s1",
+   "options": [
+    "Na<sup>+</sup> channels open and K<sup>+</sup> channels close",
+    "The pump speeds up and Na<sup>+</sup> channels stay open",
+    "Na<sup>+</sup> channels inactivate and K<sup>+</sup> channels open",
+    "K<sup>+</sup> runs out inside and Na<sup>+</sup> fills the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sodium channels shut themselves within about a millisecond, and the slower potassium channels are open by then.",
+    "options": [
+     "That would push the voltage up.",
+     "The pump is far too slow to shape an action potential.",
+     "Right: the inward current dies away as an outward one builds up.",
+     "Very few ions move. The concentrations hardly change."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-3",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is the inside more negative at moment 5 than at rest?",
+   "stimulus": "action-potential-phases-s1",
+   "options": [
+    "Extra K<sup>+</sup> channels are still open",
+    "Extra Na<sup>+</sup> channels are still open",
+    "The pump has pushed out the Na<sup>+</sup> that came in",
+    "The cell has lost most of its K<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The slow gates of these K<sup>+</sup> channels take a few milliseconds to close.",
+    "options": [
+     "Right: K<sup>+</sup> pulls harder than usual, so the cell moves closer to <i>E</i><sub>K</sub>.",
+     "Na<sup>+</sup> would make the inside less negative.",
+     "The pump works slowly, over many seconds, and its voltage effect is small.",
+     "Only a tiny share has left."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-4",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The peak is near +33 mV, but <i>E</i><sub>Na</sub> is about +50 mV here. Why does the voltage not get there?",
+   "stimulus": "action-potential-phases-s1",
+   "options": [
+    "<i>E</i><sub>Na</sub> falls to +33 mV as Na<sup>+</sup> rushes in",
+    "The pump pushes back when the inside turns positive",
+    "The threshold of the axon was too low to reach it",
+    "K<sup>+</sup> channels open and Na<sup>+</sup> channels shut first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From \"The resting potential\": with two open paths the voltage lies between their equilibrium potentials.",
+    "options": [
+     "The Na<sup>+</sup> that enters is far too little to move <i>E</i><sub>Na</sub>.",
+     "The pump is much too slow for this.",
+     "Threshold sets the start, not the height.",
+     "Right: K<sup>+</sup> pulls the other way, and the Na<sup>+</sup> path is already closing."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-5",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Below threshold, how many mV of depolarization does each 0.10 nA give?",
+   "stimulus": "action-potential-phases-s2",
+   "why": {
+    "correct": "From −68 to −64 to −60 to −56 mV: 4 mV for each 0.10 nA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -60,
+      -64
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the total at 0.20 nA. The question asks about each 0.10 nA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-6",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best estimate of the threshold?",
+   "stimulus": "action-potential-phases-s2",
+   "options": [
+    "About −68 mV",
+    "Exactly −60 mV",
+    "Between −56 and −55 mV",
+    "Somewhere between −55 and +36 mV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use the steady 4 mV per 0.10 nA to work out where 0.32 nA takes the axon before it fires.",
+    "options": [
+     "That is rest.",
+     "At −60 mV the axon did not fire.",
+     "Right: 0.30 nA reaches −56 mV and fails. 0.32 nA would reach about −55 mV, and it fires.",
+     "Nothing in between is ever a resting place. Once past threshold the voltage runs up by itself."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-7",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "0.32 nA and 1.20 nA give nearly the same peak. Why?",
+   "stimulus": "action-potential-phases-s2",
+   "options": [
+    "The larger current leaks out before it can act",
+    "Past threshold, the axon does the rest",
+    "The electrode delivers 0.32 nA at the most",
+    "The pump holds the peak at a fixed voltage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the all-or-none rule. A match lights the same fire as a blowtorch.",
+    "options": [
+     "It acts, but it no longer decides the height.",
+     "Right: the stimulus is only the trigger, and the ions of the axon supply the current.",
+     "The table says that it did.",
+     "The pump plays no part in the peak."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-8",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mV does <i>E</i><sub>Na</sub> fall when Na<sup>+</sup> outside is cut from 144 to 72 mM? Give the size of the fall.",
+   "stimulus": "action-potential-phases-s3",
+   "why": {
+    "correct": "61.5 × log(144/72) = 61.5 × 0.301 = 18.5 mV. The peak fell by 16 mV, almost as much."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      61.54,
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the fall in the peak, from the table. Use the Nernst equation for <i>E</i><sub>Na</sub>."
+     },
+     {
+      "value": 30.8,
+      "why": "Half the concentration is not half of 61.5. Take the log of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-9",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rest hardly changes, but the peak falls a lot. What does this show?",
+   "stimulus": "action-potential-phases-s3",
+   "options": [
+    "Few Na<sup>+</sup> channels are open at rest, many at the peak",
+    "The resting axon has no Na<sup>+</sup> gradient until it fires",
+    "The new ion blocks the Na<sup>+</sup> channels each time the axon fires",
+    "K<sup>+</sup> carries the charge both at rest and at the peak"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hodgkin and Katz did an experiment like this on squid axons in 1949. It showed that Na<sup>+</sup> makes the upstroke.",
+    "options": [
+     "Right: a change in <i>E</i><sub>Na</sub> matters only while the Na<sup>+</sup> path is wide.",
+     "The gradient is there the whole time.",
+     "Then the peak would not follow <i>E</i><sub>Na</sub> so closely.",
+     "If K<sup>+</sup> made the peak, less Na<sup>+</sup> would not matter."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-10",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 5 mM Na<sup>+</sup> the axon does not fire at all. What is the best explanation?",
+   "stimulus": "action-potential-phases-s3",
+   "options": [
+    "Its resting potential is too far from normal",
+    "Its K<sup>+</sup> channels have closed for good",
+    "The replacement ion has flowed in",
+    "The Na<sup>+</sup> current is too weak to win"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Threshold is a race between two currents. With little Na<sup>+</sup> outside, the inward one cannot win.",
+    "options": [
+     "It is only 2 mV off.",
+     "Then the resting potential would be lost.",
+     "It cannot cross the membrane.",
+     "Right: opening Na<sup>+</sup> channels no longer brings in enough charge to drive the voltage up."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-11",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes the upstroke of an action potential feed on itself?",
+   "options": [
+    "K<sup>+</sup> leaving opens more K<sup>+</sup> channels",
+    "Depolarization opens Na<sup>+</sup> channels, and Na<sup>+</sup> depolarizes more",
+    "The pump sends in Na<sup>+</sup> faster as the voltage rises",
+    "Each Na<sup>+</sup> that enters pulls another Na<sup>+</sup> through the same channel"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From \"Feedback loops\": this is positive feedback. It ends when the Na<sup>+</sup> channels inactivate.",
+    "options": [
+     "That comes later, and it brings the voltage down.",
+     "Right: each step causes more of the step before it.",
+     "The pump sends Na<sup>+</sup> out.",
+     "Ions do not pull each other through."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-12",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a different axon the K<sup>+</sup> channels open twice as slowly as usual. The Na<sup>+</sup> channels are normal. How does its action potential change?",
+   "options": [
+    "It has a much lower peak",
+    "It is lost, as the axon stays below threshold",
+    "It lasts longer",
+    "It starts from a more negative resting potential"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The downstroke needs K<sup>+</sup> to leave. Delay that and the action potential widens.",
+    "options": [
+     "Slower K<sup>+</sup> channels oppose the upstroke less, so the peak is not lower.",
+     "The Na<sup>+</sup> channels are normal, so the upstroke still starts.",
+     "Right: with K<sup>+</sup> leaving later, the voltage takes longer to fall.",
+     "These channels are mostly closed at rest."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-13",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the events of an action potential in order, starting from rest.",
+   "options": [
+    "A graded potential brings the axon to threshold",
+    "Many Na<sup>+</sup> channels open and Na<sup>+</sup> rushes in",
+    "Na<sup>+</sup> channels inactivate and K<sup>+</sup> channels open",
+    "K<sup>+</sup> leaves and the inside turns negative again",
+    "K<sup>+</sup> channels close slowly, and the voltage settles at rest"
+   ],
+   "why": {
+    "correct": "Threshold, sodium in, sodium channels shut, potassium out, potassium channels shut. Each step causes the next."
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-14",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "During one action potential, about 7000 extra Na<sup>+</sup> enter each square micrometer of membrane. A thin axon has 3.1 × 10<sup>3</sup> μm² of membrane for each millimeter of length, and that millimeter holds about 5.7 × 10<sup>9</sup> Na<sup>+</sup>. By what percent does one action potential raise its Na<sup>+</sup>?",
+   "why": {
+    "correct": "7000 × 3100 = 2.2 × 10<sup>7</sup> ions. $\\frac{2.2 \\times 10^7}{5.7 \\times 10^9} \\times 100 = 0.38\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7000,
+        3100
+       ]
+      },
+      5700000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "value": 0.0038,
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-15",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A poison blocks the sodium-potassium pump of an axon completely. What happens in the first few seconds? Select all that apply.",
+   "options": [
+    "Action potentials stop at once",
+    "The axon can still fire many times",
+    "The voltage can no longer return to rest after a peak",
+    "Na<sup>+</sup> channels can no longer open"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The pump recharges the battery. It does not make the spark.",
+    "options": [
+     "The gradients are still there, so firing goes on.",
+     "Right: each action potential uses a tiny part of the gradients.",
+     "K<sup>+</sup> leaving through channels does that, not the pump.",
+     "They respond to voltage, not to the pump."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-16",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements separate an action potential from a graded potential? Select all that apply.",
+   "options": [
+    "It has a threshold",
+    "It is a change in membrane potential",
+    "It gets larger with a stronger stimulus",
+    "It keeps its size along the axon"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "All-or-none, with a threshold, and renewed along the way.",
+    "options": [
+     "Right: below it nothing happens beyond a small graded change.",
+     "Both are.",
+     "That is true of graded potentials.",
+     "Right: it is made again at each point."
+    ]
+   }
+  },
+  {
+   "id": "hph-action-potential-phases-17",
+   "unit": "electrical-signals",
+   "topic": "action-potential-phases",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "An action potential is a change in permeability, not in concentration."
+   },
+   "specific": {
+    "frame": "At rest the membrane is most permeable to ___. At the peak it is most permeable to ___. The concentrations inside the axon have ___.",
+    "slots": {
+     "a": {
+      "label": "At rest",
+      "options": [
+       "K⁺",
+       "Na⁺",
+       "Ca²⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few Na⁺ channels are open at rest.",
+       "2": "Ca²⁺ has little part in the resting potential."
+      }
+     },
+     "b": {
+      "label": "At the peak",
+      "options": [
+       "Na⁺",
+       "K⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "K⁺ channels open more slowly and bring the voltage back down."
+      }
+     },
+     "c": {
+      "label": "Concentrations",
+      "options": [
+       "hardly changed",
+       "become equal",
+       "switched sides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Far too few ions cross for that.",
+       "2": "The gradients stay in place. Only the voltage swings."
+      }
+     }
+    },
+    "model": "At rest the membrane is most permeable to K⁺. At the peak it is most permeable to Na⁺. The concentrations inside the axon have hardly changed."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "action-potential-phases",
+ "hook": "A nerve signal lasts about a thousandth of a second. In that time the inside of the axon swings from −70 mV to above zero and back, and every signal is the same size, whether you feel a feather or a hammer.",
+ "prereq": [
+  {
+   "q": "Many Na<sup>+</sup> channels open in a resting cell. Toward which voltage does it move?",
+   "options": [
+    "Toward <i>E</i><sub>Na</sub>, about +60 mV",
+    "Toward <i>E</i><sub>K</sub>, about −90 mV",
+    "Toward the resting potential"
+   ],
+   "correct": 0,
+   "why": "An ion that flows takes the cell toward its own equilibrium potential.",
+   "review": "resting-potential-ghk"
+  },
+  {
+   "q": "Why can a graded potential not carry a signal to your foot?",
+   "options": [
+    "It fades within a few millimeters",
+    "It is too slow to start",
+    "It works in one direction"
+   ],
+   "correct": 0,
+   "why": "With a length constant of about a millimeter, nothing is left after a few centimeters.",
+   "review": "cable-properties"
+  }
+ ],
+ "figure": {
+  "figure": "action-potential-phases-conductances",
+  "caption": "Read the two graphs together: the red channels push the voltage up, and the gold ones bring it down."
+ },
+ "chain": [
+  {
+   "cause": "A graded potential reaches threshold",
+   "effect": "Na<sup>+</sup> channels open faster than K<sup>+</sup> can compensate"
+  },
+  {
+   "cause": "Na<sup>+</sup> enters and depolarizes the membrane",
+   "effect": "more Na<sup>+</sup> channels open: positive feedback"
+  },
+  {
+   "cause": "Na<sup>+</sup> channels inactivate and K<sup>+</sup> channels open",
+   "effect": "the voltage turns around and falls"
+  },
+  {
+   "cause": "K<sup>+</sup> channels close slowly",
+   "effect": "the voltage dips below rest, then settles"
+  }
+ ],
+ "ideas": [
+  "Threshold is often near −55 mV. Below it, inward Na<sup>+</sup> current loses to outward K<sup>+</sup> current.",
+  "An action potential is <b>all-or-none</b>: full size or nothing.",
+  "Upstroke: Na<sup>+</sup> in. Downstroke: Na<sup>+</sup> channels shut and K<sup>+</sup> out.",
+  "The concentrations hardly change. The pump is not part of the action potential.",
+  "A stronger stimulus gives more action potentials per second, not larger ones."
+ ],
+ "misconception": {
+  "wrong": "The sodium-potassium pump brings the voltage back down after the peak.",
+  "right": "K<sup>+</sup> leaving through its voltage-gated channels brings it down. The pump is far too slow, and it only restores the small number of ions later."
+ },
+ "check": [
+  "hph-action-potential-phases-1",
+  "hph-action-potential-phases-2",
+  "hph-action-potential-phases-3",
+  "hph-action-potential-phases-5",
+  "hph-action-potential-phases-6",
+  "hph-action-potential-phases-7",
+  "hph-action-potential-phases-11",
+  "hph-action-potential-phases-13"
+ ],
+ "summary": "An action potential starts when the membrane reaches threshold. Voltage-gated Na<sup>+</sup> channels open in a burst of positive feedback and the inside turns positive. Then these channels inactivate, K<sup>+</sup> channels open and the voltage falls, with a short dip below rest. It is all-or-none, it lasts about a millisecond, and it hardly changes any concentration."
+}
