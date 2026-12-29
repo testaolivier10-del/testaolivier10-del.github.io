@@ -5312,11 +5312,10 @@
    ]
   },
   {
-   "id": "tied-ranks",
-   "term": "tied ranks",
+   "id": "rank-sum",
+   "term": "rank sum",
    "aliases": [
-    "average rank",
-    "midrank"
+    "sum of the ranks"
    ],
    "taughtIn": "sign-signed-rank",
    "dependsOn": [
@@ -5324,12 +5323,13 @@
    ]
   },
   {
-   "id": "rank-sum",
-   "term": "rank sum",
+   "id": "tied-ranks",
+   "term": "tied ranks",
    "aliases": [
-    "sum of the ranks"
+    "average rank",
+    "midrank"
    ],
-   "taughtIn": "mann-whitney",
+   "taughtIn": "sign-signed-rank",
    "dependsOn": [
     "nonparametric-test"
    ]
@@ -5674,6 +5674,68 @@
    "dependsOn": [
     "odds-ratio",
     "discordant-pairs"
+   ]
+  },
+  {
+   "id": "simpsons-paradox",
+   "term": "Simpson's paradox",
+   "aliases": [
+    "Simpson paradox"
+   ],
+   "taughtIn": "simpson-mantel-haenszel",
+   "dependsOn": [
+    "confounding-variable",
+    "risk-ratio"
+   ]
+  },
+  {
+   "id": "stratified-analysis",
+   "term": "stratified analysis",
+   "aliases": [
+    "stratify by",
+    "stratifying"
+   ],
+   "taughtIn": "simpson-mantel-haenszel",
+   "dependsOn": [
+    "confounding-variable",
+    "stratified-sample"
+   ]
+  },
+  {
+   "id": "crude-odds-ratio",
+   "term": "crude odds ratio",
+   "aliases": [
+    "crude ratio"
+   ],
+   "taughtIn": "simpson-mantel-haenszel",
+   "dependsOn": [
+    "odds-ratio"
+   ]
+  },
+  {
+   "id": "mantel-haenszel-odds-ratio",
+   "term": "Mantel-Haenszel odds ratio",
+   "aliases": [
+    "Mantel-Haenszel estimate"
+   ],
+   "taughtIn": "simpson-mantel-haenszel",
+   "dependsOn": [
+    "odds-ratio",
+    "stratified-analysis"
+   ]
+  },
+  {
+   "id": "cochran-mantel-haenszel-test",
+   "term": "Mantel-Haenszel test",
+   "aliases": [
+    "Cochran-Mantel-Haenszel test",
+    "Cochran-Mantel-Haenszel",
+    "CMH test"
+   ],
+   "taughtIn": "simpson-mantel-haenszel",
+   "dependsOn": [
+    "pearson-chi-square",
+    "stratified-analysis"
    ]
   },
   {
@@ -6217,6 +6279,80 @@
    "taughtIn": "multiple-regression",
    "dependsOn": [
     "multiple-regression"
+   ]
+  },
+  {
+   "id": "indicator-variable",
+   "term": "indicator variable",
+   "aliases": [
+    "indicator variables",
+    "dummy variable",
+    "dummy variables"
+   ],
+   "taughtIn": "categories-ancova",
+   "dependsOn": [
+    "multiple-regression",
+    "categorical-variable"
+   ]
+  },
+  {
+   "id": "reference-level",
+   "term": "reference level",
+   "aliases": [
+    "baseline category",
+    "reference category"
+   ],
+   "taughtIn": "categories-ancova",
+   "dependsOn": [
+    "indicator-variable"
+   ]
+  },
+  {
+   "id": "covariate",
+   "term": "covariate",
+   "aliases": [
+    "covariates"
+   ],
+   "taughtIn": "categories-ancova",
+   "dependsOn": [
+    "multiple-regression"
+   ]
+  },
+  {
+   "id": "analysis-of-covariance",
+   "term": "analysis of covariance",
+   "aliases": [
+    "ANCOVA"
+   ],
+   "taughtIn": "categories-ancova",
+   "dependsOn": [
+    "covariate",
+    "analysis-of-variance"
+   ]
+  },
+  {
+   "id": "adjusted-mean",
+   "term": "adjusted mean",
+   "aliases": [
+    "adjusted means",
+    "least squares means",
+    "estimated marginal means"
+   ],
+   "taughtIn": "categories-ancova",
+   "dependsOn": [
+    "analysis-of-covariance"
+   ]
+  },
+  {
+   "id": "equal-slopes-assumption",
+   "term": "equal slopes assumption",
+   "aliases": [
+    "parallel lines assumption",
+    "homogeneity of slopes"
+   ],
+   "taughtIn": "categories-ancova",
+   "dependsOn": [
+    "analysis-of-covariance"
    ]
   },
   {
