@@ -12,6 +12,8 @@ problems was worked out again in SciPy and plain Python, outside the course code
 - `contingency-chi-square` glossary, test of independence: close to our AP® Statistics entry, reworded.
 - Notes of `two-proportions` and `contingency-chi-square`: "lots decided" reads as "many decided". Now "chance decided". One awkward sentence rewritten.
 - Figure `contingency-expected-counts`: a shaded box ran into the right edge, narrowed. Figure `fisher-exact-dogs`: missing period in the alt text and `<desc>`.
+- Two terms of the logistic regression chapter were used early ("log odds ratio" in a table, "adjusted odds ratio" in an explanation): replaced. The map check
+  let them pass. A separate script over notes, lessons, questions and glossary found no others.
 
 ## Generality: nothing correct in another class is marked wrong
 Checked: pooled or unpooled standard error, 5 or 10 as the smallest count, Yates's correction, independence or homogeneity, the two ways of a two-sided
