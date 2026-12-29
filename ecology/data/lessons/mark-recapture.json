@@ -1,0 +1,72 @@
+{
+ "topic": "mark-recapture",
+ "hook": "A biologist scoops ten fish out of a murky pond, clips a tiny mark into each fin and lets them go. The next day eight fish are in the net, and two of them have the mark. From these three numbers you can work out how many fish live in water that nobody can see through.",
+ "prereq": [
+  {
+   "q": "You see 12 hares and know that you notice 60% of those present. How many are there?",
+   "options": [
+    "20",
+    "7",
+    "19"
+   ],
+   "correct": 0,
+   "why": "12 ÷ 0.60 = 20.",
+   "review": "sampling-field-data"
+  },
+  {
+   "q": "What is the density of 240 squirrels in 8 km² of forest?",
+   "options": [
+    "30 per km²",
+    "1,920 per km²",
+    "0.033 per km²"
+   ],
+   "correct": 0,
+   "why": "Number divided by area.",
+   "review": "density-dispersion"
+  }
+ ],
+ "figure": {
+  "figure": "mark-pond-sample",
+  "caption": "Ten marks in the pond, two among eight fish in the net. One in four is marked."
+ },
+ "chain": [
+  {
+   "cause": "You mark <i>M</i> animals and let them mix",
+   "effect": "a share <i>M</i>/<i>N</i> of the population now carries a mark"
+  },
+  {
+   "cause": "You catch <i>C</i> animals",
+   "effect": "about the same share of them, <i>R</i>/<i>C</i>, has a mark"
+  },
+  {
+   "cause": "Set the two shares equal",
+   "effect": "<i>N</i> = <i>MC</i>/<i>R</i>"
+  },
+  {
+   "cause": "Something changes <i>R</i>, such as lost marks or shy animals",
+   "effect": "the estimate moves the opposite way"
+  }
+ ],
+ "ideas": [
+  "<i>M</i>/<i>N</i> = <i>R</i>/<i>C</i>, so <i>N</i> = <i>MC</i>/<i>R</i>.",
+  "With few recaptures use Chapman: (<i>M</i> + 1)(<i>C</i> + 1)/(<i>R</i> + 1) − 1.",
+  "Assumptions: closed population, marks stay, equal chance of capture.",
+  "<i>R</i> too large: estimate too low. <i>R</i> too small: estimate too high.",
+  "Removal sampling works from catches that shrink."
+ ],
+ "misconception": {
+  "wrong": "The number of different animals you caught is the size of the population.",
+  "right": "That is the least it can be. The formula adds those you never met."
+ },
+ "check": [
+  "eco-mark-recapture-2",
+  "eco-mark-recapture-3",
+  "eco-mark-recapture-4",
+  "eco-mark-recapture-5",
+  "eco-mark-recapture-6",
+  "eco-mark-recapture-7",
+  "eco-mark-recapture-9",
+  "eco-mark-recapture-14"
+ ],
+ "summary": "Mark some animals, let them mix, catch again. The share with marks in the second catch stands for the share in the population. The method needs a closed population, lasting marks and equal chances of capture. When something is wrong, work out what it does to the recaptures. More recaptures make the estimate steadier."
+}

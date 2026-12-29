@@ -1,0 +1,781 @@
+{
+ "stimuli": {
+  "mark-recapture-s1": {
+   "kind": "quantitative",
+   "title": "Crayfish in a stream pool",
+   "text": "On Monday, 64 crayfish are caught by hand at night, marked with a dot of paint on the shell and set free. On Thursday, 80 are caught, and 16 of them have a dot.",
+   "invented": true,
+   "table": {
+    "caption": "Two nights of catching (invented data for practice)",
+    "cols": [
+     "Night",
+     "Caught",
+     "With a dot"
+    ],
+    "rows": [
+     [
+      "Monday",
+      "64",
+      "none yet"
+     ],
+     [
+      "Thursday",
+      "80",
+      "16"
+     ]
+    ]
+   }
+  },
+  "mark-recapture-s2": {
+   "kind": "quantitative",
+   "title": "Four tests with a known answer",
+   "text": "To test the method, students release exactly 200 mice into each of four large pens and let other students estimate the number. Something is different in each pen.",
+   "invented": true,
+   "table": {
+    "caption": "True number at the start: 200 (invented data for practice)",
+    "cols": [
+     "Pen",
+     "What was different",
+     "Estimate"
+    ],
+    "rows": [
+     [
+      "1",
+      "nothing",
+      "206"
+     ],
+     [
+      "2",
+      "bait was so good that marked mice came back again and again",
+      "118"
+     ],
+     [
+      "3",
+      "the first catch frightened the mice",
+      "370"
+     ],
+     [
+      "4",
+      "80 new mice were let in between the two catches",
+      "287"
+     ]
+    ]
+   }
+  },
+  "mark-recapture-s3": {
+   "kind": "quantitative",
+   "title": "Trout, three rounds",
+   "text": "A stretch of stream is closed off with nets at both ends. Trout are caught with a weak electric current, counted and kept in a tank. This is done three times with equal effort. Then all are set free.",
+   "invented": true,
+   "table": {
+    "caption": "Trout taken out (invented data for practice)",
+    "cols": [
+     "Round",
+     "Trout caught"
+    ],
+    "rows": [
+     [
+      "1",
+      "120"
+     ],
+     [
+      "2",
+      "48"
+     ],
+     [
+      "3",
+      "19"
+     ]
+    ]
+   }
+  },
+  "mark-recapture-s4": {
+   "kind": "quantitative",
+   "title": "Ocelots on camera",
+   "text": "Each ocelot has its own pattern of spots. Camera traps in a forest of 350 km² take pictures in March and again in April.",
+   "invented": true,
+   "table": {
+    "caption": "Ocelots known by their spots (invented data for practice)",
+    "cols": [
+     "Month",
+     "Different ocelots photographed",
+     "Also seen in March"
+    ],
+    "rows": [
+     [
+      "March",
+      "14",
+      "not counted"
+     ],
+     [
+      "April",
+      "18",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-mark-recapture-1",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In <i>N</i> = <i>MC</i>/<i>R</i>, what does <i>R</i> stand for?",
+   "options": [
+    "Animals caught and marked the first time",
+    "Animals caught the second time, with or without a mark",
+    "Marked animals among those caught the second time",
+    "Animals that carry a mark in the whole population"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Symbols differ between classes: some write <i>n</i><sub>1</sub>, <i>n</i><sub>2</sub> and <i>m</i>. The idea is the same.",
+    "options": [
+     "That is <i>M</i>.",
+     "That is <i>C</i>.",
+     "Right: the recaptures.",
+     "If no mark is lost, that is <i>M</i>."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-2",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the crayfish caught on Thursday had a dot?",
+   "stimulus": "mark-recapture-s1",
+   "why": {
+    "correct": "$\\frac{16}{80} = 20\\%$. If the catch is a fair sample, about 20% of all crayfish in the pool have a dot."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        64
+       ]
+      },
+      "why": "That is the share of the marked animals that were seen again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-3",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the number of crayfish in the pool with the Lincoln-Petersen formula.",
+   "stimulus": "mark-recapture-s1",
+   "why": {
+    "correct": "$\\frac{64 \\times 80}{16} = 320$. Check: 64 is 20% of 320."
+   },
+   "numeric": {
+    "from": {
+     "fn": "markRecapture",
+     "args": [
+      64,
+      80,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "crayfish",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          64,
+          16
+         ]
+        },
+        80
+       ]
+      },
+      "why": "<i>R</i> goes below the line. The population cannot be smaller than the number marked."
+     },
+     {
+      "value": 128,
+      "why": "That is 64 + 80 − 16, the number of different animals seen. Many were never caught."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-4",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the Chapman estimate. Then give the number to the nearest whole crayfish.",
+   "stimulus": "mark-recapture-s1",
+   "why": {
+    "correct": "$\\frac{65 \\times 81}{17} - 1 = 309.7 - 1 = 308.7$, so 309. It is a little lower than 320, because the simple formula tends to be too high when recaptures are few."
+   },
+   "setup": {
+    "answer": "(64+1)*(80+1)/(16+1) - 1",
+    "mistakes": [
+     {
+      "expr": "64*80/16 + 0",
+      "why": "That is the simple formula. Add 1 to each number, divide, then take off 1."
+     },
+     {
+      "expr": "(64+1)*(80+1)/(16+1) + 1",
+      "why": "Take off 1 at the end."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "chapman",
+      "args": [
+       64,
+       80,
+       16
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "eco-mark-recapture-5",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later the team learns that a quarter of the dots had washed off by Thursday. What is the better estimate with the Lincoln-Petersen formula?",
+   "stimulus": "mark-recapture-s1",
+   "why": {
+    "correct": "Only $0.75 \\times 64 = 48$ dots were left: $\\frac{48 \\times 80}{16} = 240$. Lost marks had made the estimate too high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "markRecapture",
+     "args": [
+      48,
+      80,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "crayfish",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "That uses all 64 dots."
+     },
+     {
+      "from": {
+       "fn": "markRecapture",
+       "args": [
+        64,
+        80,
+        12
+       ]
+      },
+      "why": "The 16 seen were really seen. The number of marks still in the pool is what changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-6",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the estimate in pen 2 too low?",
+   "stimulus": "mark-recapture-s2",
+   "options": [
+    "Too few mice were caught the second time",
+    "Marked mice were caught too often",
+    "Some of the marks fell off",
+    "Mice had died before the second catch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask first what happens to <i>R</i>. The estimate goes the opposite way.",
+    "options": [
+     "A smaller catch would not shift the result in one direction.",
+     "Right: <i>R</i> is too large, and <i>N</i> = <i>MC</i>/<i>R</i> comes out too small.",
+     "That would lower <i>R</i> and raise the estimate.",
+     "If marked and unmarked mice die alike, the share with marks stays the same."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-7",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to the number of recaptures in pen 3?",
+   "stimulus": "mark-recapture-s2",
+   "options": [
+    "It was too small, so the estimate came out too large",
+    "It was too large, so the estimate came out too large",
+    "It was too small, so the estimate came out too small",
+    "It was right, but the mice hid their marks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trap-shy: too high. Trap-happy: too low.",
+    "options": [
+     "Right: trap-shy animals are missing from the second catch.",
+     "A large <i>R</i> makes <i>N</i> small.",
+     "<i>R</i> stands below the line. A small <i>R</i> makes <i>N</i> large.",
+     "The marks are easy to see on mice in the hand."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-8",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The estimate for pen 4 was 287. How should it be read?",
+   "stimulus": "mark-recapture-s2",
+   "options": [
+    "It is close to the number of mice at the time of the first catch",
+    "It shows that the method fails with more than 200 mice",
+    "It is too high because the new mice lost their marks",
+    "It is close to the number of mice at the time of the second catch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With arrivals and no deaths, the formula estimates the size at the second catch.",
+    "options": [
+     "There were 200 then.",
+     "The size of the population is not the problem.",
+     "The new mice never had marks.",
+     "Right: arrivals dilute the marks, so the result fits the $200 + 80 = 280$ mice of the later date."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-9",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the trout present is caught in a round? Compare rounds 1 and 2, and give a decimal.",
+   "stimulus": "mark-recapture-s3",
+   "why": {
+    "correct": "The second catch is $\\frac{48}{120} = 0.40$ of the first, so 40% were left behind and 60% were caught: 0.60. Round 3 fits: $\\frac{19}{48} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        48,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the share that escaped each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-10",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the first catch and the share of 0.60 to estimate how many trout there were at the start.",
+   "stimulus": "mark-recapture-s3",
+   "why": {
+    "correct": "120 is 60% of the total: $\\frac{120}{0.60} = 200$ trout."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "trout",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 187,
+      "why": "That is the number caught in three rounds. A few are left."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        0.6
+       ]
+      },
+      "why": "120 is the part. Divide by 0.60 to get the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-11",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that trout which escape the first round learn to hide, so fewer are caught in later rounds. What does this do to the estimate?",
+   "stimulus": "mark-recapture-s3",
+   "options": [
+    "Nothing, since the first catch stays the same",
+    "It makes the estimate too high",
+    "It makes the estimate too low",
+    "It makes the estimate impossible to calculate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Removal sampling assumes the same chance of capture in each round.",
+    "options": [
+     "The estimate uses the drop between rounds as well.",
+     "The catches fall faster, which looks as if nearly all had been caught.",
+     "Right: a steep drop suggests that few are left, when many are hiding.",
+     "You still get a number, but a wrong one."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-12",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the density of ocelots, in animals per 100 km². Use the Lincoln-Petersen formula.",
+   "stimulus": "mark-recapture-s4",
+   "why": {
+    "correct": "$N = \\frac{14 \\times 18}{9} = 28$. Density: $\\frac{28}{350} = 0.080$ per km², or 8.0 per 100 km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "markRecapture",
+         "args": [
+          14,
+          18,
+          9
+         ]
+        },
+        350
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the number in the forest. Divide by 350 km² and multiply by 100."
+     },
+     {
+      "value": 0.08,
+      "why": "That is per 1 km². Multiply by 100 for an area of 100 km²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-13",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By luck, 7 and not 9 of the ocelots seen in April might have been known from March. What would the estimate of the number be then?",
+   "stimulus": "mark-recapture-s4",
+   "why": {
+    "correct": "$\\frac{14 \\times 18}{7} = 36$. Two animals fewer move the estimate from 28 to 36. With few recaptures the result is shaky."
+   },
+   "numeric": {
+    "from": {
+     "fn": "markRecapture",
+     "args": [
+      14,
+      18,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "ocelots",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "markRecapture",
+       "args": [
+        14,
+        18,
+        9
+       ]
+      },
+      "why": "That is the estimate with 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-14",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is an advantage of cameras over cage traps for this method?",
+   "stimulus": "mark-recapture-s4",
+   "options": [
+    "Cameras photograph each animal in the forest",
+    "The first picture hardly changes how the animals behave",
+    "Cameras work for species without spots or stripes just as well",
+    "No second survey is needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Spots, scars, fin edges and DNA from hair or droppings can all serve as marks.",
+    "options": [
+     "They miss some, and that is why the formula is needed.",
+     "Right: so there is less trap response, and no stress from handling.",
+     "Without natural marks you cannot tell one animal from another.",
+     "The method compares two surveys."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-15",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pond holds about 500 newts. You plan to mark 100 and to catch 150 a week later. How many recaptures should you expect?",
+   "why": {
+    "correct": "A share of $\\frac{100}{500} = 0.20$ is marked, so $150 \\times 0.20 = 30$ recaptures. That is enough for a steady estimate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      {
+       "fn": "div",
+       "args": [
+        100,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "newts",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That would need every marked newt to be caught again."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.2,
+        0.2
+       ]
+      },
+      "why": "The second catch is 150. Take the marked share of that number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-16",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bright leg bands make marked quail easy for hawks to see, so many marked birds are eaten before the second catch. Complete the statement.",
+   "why": {
+    "correct": "Go in steps: what happens to the marks, then to R, then to N."
+   },
+   "specific": {
+    "frame": "The second catch holds ___ marked birds than it should. So the estimate of the population is ___. A better plan is to use ___.",
+    "slots": {
+     "a": {
+      "label": "Marked birds",
+      "options": [
+       "fewer",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hawks have taken marked birds out."
+      }
+     },
+     "b": {
+      "label": "Estimate",
+      "options": [
+       "too high",
+       "too low",
+       "still right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>R</i> is below the line. A small <i>R</i> gives a large <i>N</i>.",
+       "2": "That would need equal deaths in marked and unmarked birds."
+      }
+     },
+     "c": {
+      "label": "Better plan",
+      "options": [
+       "marks that hawks do not see",
+       "a larger second catch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The share of marked birds would still be too small."
+      }
+     }
+    },
+    "model": "The second catch holds fewer marked birds than it should. So the estimate is too high. A better plan is to use marks that hawks do not see."
+   }
+  },
+  {
+   "id": "eco-mark-recapture-17",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are assumptions of the Lincoln-Petersen method? Select all that apply.",
+   "options": [
+    "Marks are not lost or overlooked",
+    "At least half of the population gets a mark",
+    "Marked and unmarked animals are equally likely to be caught",
+    "The two catches have the same size"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The third one is that the population is closed between the two catches.",
+    "options": [
+     "Right: lost marks make <i>R</i> too small.",
+     "No such share is needed, although more marks give a steadier result.",
+     "Right: the second catch must mirror the population.",
+     "They may differ. <i>C</i> takes care of that."
+    ]
+   }
+  },
+  {
+   "id": "eco-mark-recapture-18",
+   "unit": "distribution-abundance",
+   "topic": "mark-recapture",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You mark 90 grasshoppers in a corner of a meadow and catch 100 in the same corner ten minutes later. What is the main problem?",
+   "options": [
+    "The marked ones have not mixed with the others yet",
+    "Too many new grasshoppers have hatched since then",
+    "The marks have worn off by now",
+    "The second catch is larger than the first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Wait long enough for mixing and not so long that many die, hatch or leave.",
+    "options": [
+     "Right: the second catch has too many marks, and the estimate is too low.",
+     "Ten minutes is too short for that.",
+     "Marks hold for much longer.",
+     "That is allowed."
+    ]
+   }
+  }
+ ]
+}
