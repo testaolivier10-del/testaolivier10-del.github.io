@@ -57,54 +57,54 @@
   },
   "correlation-traps-s3": {
    "kind": "quantitative",
-   "title": "Two kinds of shrew",
-   "text": "A student weighs eight shrews and times how long each stays under water. Four are water shrews and four are pygmy shrews.",
+   "title": "Two kinds of frog",
+   "text": "A student weighs eight frogs at a pond and times how long each stays under water after it jumps in. Four are tree frogs and four are pond frogs.",
    "invented": true,
    "table": {
-    "caption": "Mass and dive time (invented data for practice)",
+    "caption": "Mass and time under water (invented data for practice)",
     "cols": [
      "Species",
      "Mass (g)",
-     "Dive (s)"
+     "Time under water (s)"
     ],
     "rows": [
      [
-      "Pygmy",
+      "Tree frog",
       "5",
       "11"
      ],
      [
-      "Pygmy",
+      "Tree frog",
       "6",
       "10"
      ],
      [
-      "Pygmy",
+      "Tree frog",
       "7",
       "10"
      ],
      [
-      "Pygmy",
+      "Tree frog",
       "8",
       "9"
      ],
      [
-      "Water",
+      "Pond frog",
       "11",
       "18"
      ],
      [
-      "Water",
+      "Pond frog",
       "12",
       "17"
      ],
      [
-      "Water",
+      "Pond frog",
       "13",
       "17"
      ],
      [
-      "Water",
+      "Pond frog",
       "14",
       "16"
      ]
@@ -384,7 +384,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "For all eight shrews together, the products of deviations add up to 78. The squared deviations add up to 82 for mass and 102 for dive time. Find <i>r</i>.",
+   "q": "For all eight frogs together, the products of deviations add up to 78. The squared deviations add up to 82 for mass and 102 for time. Find <i>r</i>.",
    "stimulus": "correlation-traps-s3",
    "why": {
     "correct": "$r = \\frac{78}{\\sqrt{82 \\times 102}} = \\frac{78}{91.5} = 0.85$."
@@ -449,16 +449,16 @@
    "q": "Within each species, <i>r</i> is −0.95. What does the value for all eight show?",
    "stimulus": "correlation-traps-s3",
    "options": [
-    "Heavier shrews of either species dive for longer",
+    "Heavier frogs of either species stay down longer",
     "The two values contradict each other, so one is wrong",
-    "Water shrews are heavier and also dive for longer",
-    "Mass and dive time are not related in shrews"
+    "Pond frogs are heavier and also stay down longer",
+    "Mass and time under water are not related in frogs"
    ],
    "correct": 2,
    "why": {
     "correct": "Two clouds side by side can look like one rising band. This is Simpson’s paradox with numbers.",
     "options": [
-     "Within each species the heavier ones dive for a shorter time.",
+     "Within each species the heavier ones stay down for a shorter time.",
      "Both are right. They answer different questions.",
      "Right: the gap between the species makes the rising pattern.",
      "They are related within each species, and the species differ too."
@@ -538,7 +538,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "The cows of a farm give 28 liters of milk a day on average. The farmer picks the cows with the least milk, which average 18 liters. The correlation between two months is 0.80. What mean do you expect for the picked cows next month?",
+   "q": "The cows of a farm give 28 liters of milk a day on average. The farmer picks the cows with the least milk, which average 18 liters. The correlation between two months is 0.80, and the mean and the spread of the herd stay the same. What mean do you expect for the picked cows next month?",
    "why": {
     "correct": "They were 10 liters below the mean. Next month expect $0.80 \\times 10 = 8$ liters below: $28 - 8 = 20$ liters."
    },
@@ -653,20 +653,20 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In 24 countries, mean sugar intake and mean number of bad teeth have <i>r</i> = 0.80. What can you say about single people?",
+   "q": "In 24 towns, the mean daily walking time and the mean resting pulse have <i>r</i> = −0.80. What can you say about single people?",
    "options": [
-    "For single people <i>r</i> is 0.80 too",
-    "A person who eats much sugar has an 80% chance of bad teeth",
-    "Sugar has no effect on the teeth of a single person",
+    "For single people <i>r</i> is −0.80 too",
+    "A person who walks a lot has an 80% chance of a low pulse",
+    "Walking has no effect on the pulse of a single person",
     "Among people the link may be much weaker"
    ],
    "correct": 3,
    "why": {
     "correct": "Moving from groups to persons is the ecological fallacy.",
     "options": [
-     "Averages hide the scatter among people, so <i>r</i> for people is likely smaller.",
+     "Averages hide the scatter among people, so <i>r</i> for people is likely closer to 0.",
      "<i>r</i> is not a chance.",
-     "The table of countries cannot show that either.",
+     "Averages of towns cannot show that either.",
      "Right: a correlation of averages is no guide to its size for people."
     ]
    }
