@@ -1,0 +1,72 @@
+{
+ "topic": "gas-laws-partial-pressure",
+ "hook": "On a pass at 5,500 m, the air still holds 21% oxygen, the same as on a beach. A newcomer who runs up a few steps there has to stop and gasp. The percentage hides what matters.",
+ "prereq": [
+  {
+   "q": "In Fick's law, what drives diffusion?",
+   "options": [
+    "A difference across the barrier",
+    "The thickness of the barrier",
+    "The size of the area"
+   ],
+   "correct": 0,
+   "why": "Area and thickness set how fast it goes. The difference sets the direction and pushes.",
+   "review": "diffusion-ficks-law"
+  },
+  {
+   "q": "A sealed syringe of air is squeezed to half its volume. What happens to the pressure?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Boyle's law: pressure times volume is constant.",
+   "review": "ventilation-pressures"
+  }
+ ],
+ "figure": {
+  "figure": "gas-laws-partial-pressure-flasks",
+  "caption": "Count the dots in the water. Then compare the pressures."
+ },
+ "chain": [
+  {
+   "cause": "Every gas in a mixture pushes on its own",
+   "effect": "partial pressure = share × total pressure"
+  },
+  {
+   "cause": "Air is moistened in the airways",
+   "effect": "water vapor takes 47 mmHg, so P<sub>O2</sub> drops to 150"
+  },
+  {
+   "cause": "Gas meets liquid",
+   "effect": "molecules go in until the partial pressures are equal"
+  },
+  {
+   "cause": "Solubility differs",
+   "effect": "the same partial pressure can mean very different amounts"
+  }
+ ],
+ "ideas": [
+  "<b>Dalton:</b> partial pressure = fraction × total pressure.",
+  "In moist air at 37 °C: fraction × (barometric pressure − 47).",
+  "<b>Henry:</b> amount dissolved = solubility × partial pressure.",
+  "Dissolved in plasma: 0.003 mL of O<sub>2</sub> and about 0.067 mL of CO<sub>2</sub> per dL for each mmHg.",
+  "Gases diffuse from high to low partial pressure, not from high to low amount."
+ ],
+ "misconception": {
+  "wrong": "Blood with more oxygen in it always has a higher P<sub>O2</sub>.",
+  "right": "Oxygen on hemoglobin is not dissolved and makes no partial pressure. Two samples can hold very different amounts at the same P<sub>O2</sub>."
+ },
+ "check": [
+  "hph-gas-laws-partial-pressure-1",
+  "hph-gas-laws-partial-pressure-3",
+  "hph-gas-laws-partial-pressure-5",
+  "hph-gas-laws-partial-pressure-6",
+  "hph-gas-laws-partial-pressure-9",
+  "hph-gas-laws-partial-pressure-10",
+  "hph-gas-laws-partial-pressure-12",
+  "hph-gas-laws-partial-pressure-15"
+ ],
+ "summary": "Each gas in a mixture has a partial pressure: its share of the total. In the airways, 47 mmHg goes to water vapor first. In a liquid at equilibrium the partial pressure equals that of the gas above, and the amount dissolved depends on solubility. Every gas diffuses down its own partial pressure."
+}
