@@ -1,0 +1,62 @@
+<p>A gardener grows two kinds of bean. Both reach a mean height of 20 cm in two weeks. In the first kind nearly every plant is close to 20. In the second, some are 8 cm and some are 32. If you only heard the averages, you would think the two were alike.</p>
+
+<h2>The middle: mean and median</h2>
+<p>The <b>mean</b> is the sum of the values divided by how many there are. The <b>median</b> is the middle value once they are in order. With an even number of values, take the mean of the two in the middle.</p>
+<p>Most of the time they are close. They part when a few values are extreme. If six people own 1 cat each and a seventh owns 22, the mean is 4 cats and the median is 1. The median describes the usual person better.</p>
+
+<h2>The spread: standard deviation</h2>
+<figure id="fig-spread" data-fig="graphs-error-bars-spread"><figcaption>Invented heights of 14 seedlings in each group. The line under each group reaches one standard deviation to either side of the mean.</figcaption></figure>
+<p>The <b>standard deviation</b> (SD, or <i>s</i>) says how far a typical value lies from the mean:</p>
+<p>$$s = \sqrt{\frac{\sum (x - \bar{x})^2}{n - 1}}$$</p>
+<p>Here $\bar{x}$ is the mean, <i>n</i> is the number of values and Σ means "add them all up". For many measurements in biology, about two thirds of the values lie within one SD of the mean, and about 95% within two.</p>
+
+<h2>How sure are you of the mean? Standard error</h2>
+<p>Measure 10 frogs today and 10 others tomorrow, and the two means will differ a little. The <b>standard error</b> (SE, or SEM) tells you how far a sample mean is likely to be from the true one:</p>
+<p>$$SE = \frac{s}{\sqrt{n}}$$</p>
+<p>A larger sample gives a smaller SE. The SD does not shrink, because frogs do not become more alike when you measure more of them.</p>
+<div class="worked">
+<p><b>Worked problem: mean, SD and SE by hand.</b> Four newborn hedgehogs have masses of 14, 18, 16 and 20 g.</p>
+<p><b>1. Mean.</b> 14 + 18 + 16 + 20 = 68, and 68 ÷ 4 = 17 g.</p>
+<p><b>2. Distance of each value from the mean.</b> −3, 1, −1, 3.</p>
+<p><b>3. Square them and add.</b> 9 + 1 + 1 + 9 = 20.</p>
+<p><b>4. Divide by <i>n</i> − 1 and take the root.</b> 20 ÷ 3 = 6.67, and √6.67 = 2.6 g. This is the SD.</p>
+<p><b>5. Divide by √<i>n</i>.</b> 2.6 ÷ 2 = 1.3 g. This is the SE.</p>
+<p>You would report 17 ± 1.3 g (mean ± SE, <i>n</i> = 4).</p>
+</div>
+
+<h2>Error bars and what they let you say</h2>
+<p>An <b>error bar</b> is a line above and below a mean on a graph. It can show the SD, the SE or a <b>95% confidence interval</b>, which reaches about two SE to each side. (With small samples the exact number is more than 2. Many classes use 2, and some use 1.96.) The method behind a 95% interval catches the true mean in about 95 of every 100 studies.</p>
+<table class="compare">
+<thead><tr><th>The bars show</th><th>They tell you about</th><th>What overlap means</th></tr></thead>
+<tbody>
+<tr><th>SD</th><td>Spread of the individuals</td><td>Little about whether the means differ</td></tr>
+<tr><th>SE</th><td>Certainty of the mean</td><td>If they overlap, no clear difference. A gap alone is not enough.</td></tr>
+<tr><th>95% interval</th><td>Likely range of the true mean</td><td>No overlap: the means probably differ. Some overlap: cannot tell from the graph.</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: do they differ?</b> Snails fed lettuce grow 48 mm (SE 2). Snails fed carrot grow 55 mm (SE 1). Compare their 95% intervals.</p>
+<p><b>1. Lettuce.</b> 48 ± 2 × 2 is 44 to 52 mm.</p>
+<p><b>2. Carrot.</b> 55 ± 2 × 1 is 53 to 57 mm.</p>
+<p><b>3. Compare.</b> The ranges do not overlap, so the two means probably differ.</p>
+<p><b>4. Say it with care.</b> "Snails grew longer on carrot than on lettuce in this test." Not "this proves that carrot is better for snails".</p>
+</div>
+<p>To settle close cases, researchers use a statistical test. It gives a <b><i>p</i>-value</b>: how often chance alone would produce a difference at least this large if there were no real one. By habit, a value below 0.05 is called "statistically significant". That does not mean large or important.</p>
+
+<h2>Choosing and reading a graph</h2>
+<ul>
+<li><b>Line graph:</b> something measured along a continuous scale, such as time or temperature.</li>
+<li><b>Bar graph:</b> separate groups, such as species or treatments.</li>
+<li><b>Scatter plot:</b> two measurements on each individual, to see if they go together.</li>
+<li><b>Histogram:</b> how many individuals fall into each range of one measurement.</li>
+</ul>
+<figure id="fig-slope" data-fig="graphs-error-bars-slope"><figcaption>Height of a bamboo shoot, invented data. The slope of the line is a growth rate.</figcaption></figure>
+<p>Read a graph in this order. What is on each axis, and in what units? Where does each axis start? What is the overall trend? Then the details. The slope, rise over run, is a rate and carries both units, such as cm per day. On a <b>log scale</b> each step multiplies the value, usually by 10, so equal steps are not equal amounts.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by <i>n</i> for the SE.</b> Divide by √<i>n</i>.</li>
+<li><b>Swapping the axes.</b> The independent variable goes across.</li>
+<li><b>Comparing bars when the axis does not start at zero.</b> A small gap can look huge.</li>
+<li><b>Reading far past the last point.</b> The pattern may change where you have no data.</li>
+</ul>

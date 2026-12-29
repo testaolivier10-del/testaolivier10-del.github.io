@@ -1,0 +1,72 @@
+{
+ "topic": "graphs-error-bars",
+ "hook": "Two sunscreens are tested. One gives 41 minutes of protection on average, the other 44. Is the second one better? You cannot say yet. If people vary by 2 minutes, a gap of 3 may matter. If they vary by 30, it means almost nothing. The average is half of the story.",
+ "prereq": [
+  {
+   "q": "An experiment tests how water temperature changes the breathing rate of fish. Which is the dependent variable?",
+   "options": [
+    "Breathing rate",
+    "Water temperature",
+    "The kind of fish"
+   ],
+   "correct": 0,
+   "why": "The dependent variable is what you measure to see the effect.",
+   "review": "hypotheses-experiments"
+  },
+  {
+   "q": "Why do researchers test many individuals in each group?",
+   "options": [
+    "So that one unusual individual does not decide the result",
+    "So that the control group is not needed",
+    "So that the hypothesis is proven"
+   ],
+   "correct": 0,
+   "why": "Replication makes the comparison less open to chance.",
+   "review": "hypotheses-experiments"
+  }
+ ],
+ "figure": {
+  "figure": "graphs-error-bars-spread",
+  "caption": "Both groups average 20 cm. The averages alone would hide the difference."
+ },
+ "chain": [
+  {
+   "cause": "Individuals differ from one another",
+   "effect": "the values spread around the mean (standard deviation)"
+  },
+  {
+   "cause": "A sample is one draw of many that were possible",
+   "effect": "its mean differs a little from the true mean (standard error)"
+  },
+  {
+   "cause": "The sample gets larger",
+   "effect": "the standard error shrinks with its square root"
+  },
+  {
+   "cause": "Two 95% intervals do not overlap",
+   "effect": "the means probably differ"
+  }
+ ],
+ "ideas": [
+  "<b>Mean:</b> sum ÷ number of values. <b>Median:</b> the middle value, less affected by extremes.",
+  "<b>Standard deviation (SD):</b> spread of the data.",
+  "<b>Standard error (SE):</b> SD ÷ √<i>n</i>, how sure you are of the mean.",
+  "<b>95% confidence interval:</b> about mean ± 2 SE.",
+  "Independent variable on the horizontal axis, dependent on the vertical. Slope = rise ÷ run."
+ ],
+ "misconception": {
+  "wrong": "If the error bars of two groups overlap, the groups are the same.",
+  "right": "Overlap means that the data do not clearly show a difference. It does not show that there is none. And it matters what the bars are: read the caption."
+ },
+ "check": [
+  "gbi-graphs-error-bars-1",
+  "gbi-graphs-error-bars-2",
+  "gbi-graphs-error-bars-3",
+  "gbi-graphs-error-bars-4",
+  "gbi-graphs-error-bars-7",
+  "gbi-graphs-error-bars-10",
+  "gbi-graphs-error-bars-12",
+  "gbi-graphs-error-bars-17"
+ ],
+ "summary": "Report a mean together with its spread or its uncertainty. The standard deviation describes the individuals and the standard error describes the mean. On a graph, put the independent variable across, label the units, read the slope as a rate, and check what the error bars stand for before you compare."
+}

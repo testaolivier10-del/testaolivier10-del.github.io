@@ -1,0 +1,876 @@
+{
+ "stimuli": {
+  "graphs-error-bars-s1": {
+   "kind": "quantitative",
+   "title": "Limpets low and high on the shore",
+   "text": "Limpets are small animals with a cone shaped shell that cling to rocks. A class measures the shells of five from low on the shore and five from high on the shore.",
+   "invented": true,
+   "table": {
+    "caption": "Shell lengths (invented data for practice)",
+    "cols": [
+     "Place",
+     "Shell length (mm)"
+    ],
+    "rows": [
+     [
+      "Low",
+      "16, 18, 20, 22, 24"
+     ],
+     [
+      "High",
+      "26, 27, 28, 29, 30"
+     ]
+    ]
+   }
+  },
+  "graphs-error-bars-s2": {
+   "kind": "quantitative",
+   "title": "A puffball grows",
+   "text": "A student measures the width of one puffball mushroom every two days.",
+   "invented": true,
+   "table": {
+    "caption": "Width of one puffball (invented data for practice)",
+    "cols": [
+     "Day",
+     "Width (cm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0"
+     ],
+     [
+      "2",
+      "5.0"
+     ],
+     [
+      "4",
+      "8.0"
+     ],
+     [
+      "6",
+      "11.0"
+     ],
+     [
+      "8",
+      "11.4"
+     ]
+    ]
+   }
+  },
+  "graphs-error-bars-s3": {
+   "kind": "quantitative",
+   "title": "Lizards on three surfaces",
+   "text": "The top speed of 16 lizards is measured on each of three surfaces.",
+   "invented": true,
+   "table": {
+    "caption": "Top speed, 16 lizards on each surface (invented data for practice)",
+    "cols": [
+     "Surface",
+     "Mean speed (m/s)",
+     "Standard deviation (m/s)"
+    ],
+    "rows": [
+     [
+      "Sand",
+      "2.10",
+      "0.40"
+     ],
+     [
+      "Bark",
+      "2.60",
+      "0.40"
+     ],
+     [
+      "Smooth glass",
+      "1.20",
+      "0.60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-graphs-error-bars-1",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a standard deviation describe?",
+   "options": [
+    "How spread out the single values are around the mean",
+    "How far the sample mean may be from the true mean",
+    "How large the biggest value is compared with the mean",
+    "How many values there are on each side of the median"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Standard deviation: spread of the data. Standard error: how sure you are of the mean.",
+    "options": [
+     "Right: a small one means that most values lie close to the mean.",
+     "That is the standard error. It gets smaller as the sample grows.",
+     "That uses one value. The standard deviation uses every value.",
+     "By definition there are equally many on each side of the median."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-2",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean shell length low on the shore?",
+   "stimulus": "graphs-error-bars-s1",
+   "why": {
+    "correct": "16 + 18 + 20 + 22 + 24 = 100, and 100 ÷ 5 = 20 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       16,
+       18,
+       20,
+       22,
+       24
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the sum. Divide by the 5 limpets."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         26,
+         27,
+         28,
+         29,
+         30
+        ]
+       ]
+      },
+      "why": "That is the high group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-3",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of the low group? (Divide by <i>n</i> − 1.)",
+   "stimulus": "graphs-error-bars-s1",
+   "why": {
+    "correct": "The distances from the mean of 20 are −4, −2, 0, 2 and 4. Squared: 16, 4, 0, 4 and 16, which add to 40. 40 ÷ 4 = 10, and the square root of 10 is 3.2 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sd",
+     "args": [
+      [
+       16,
+       18,
+       20,
+       22,
+       24
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.07,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the last step but one. Take its square root to get back to mm."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        8
+       ]
+      },
+      "why": "That divides by <i>n</i> = 5. For a sample, divide by <i>n</i> − 1 = 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-4",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard error of the mean for the low group?",
+   "stimulus": "graphs-error-bars-s1",
+   "why": {
+    "correct": "Divide the standard deviation by the square root of the sample size: 3.16 ÷ 2.24 = 1.4 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sd",
+       "args": [
+        [
+         16,
+         18,
+         20,
+         22,
+         24
+        ]
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sd",
+         "args": [
+          [
+           16,
+           18,
+           20,
+           22,
+           24
+          ]
+         ]
+        },
+        5
+       ]
+      },
+      "why": "That divides by 5. Divide by the square root of 5, which is 2.24."
+     },
+     {
+      "from": {
+       "fn": "sd",
+       "args": [
+        [
+         16,
+         18,
+         20,
+         22,
+         24
+        ]
+       ]
+      },
+      "why": "That is the standard deviation. One more step is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-5",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which group has the larger standard deviation, and how can you tell without calculating?",
+   "stimulus": "graphs-error-bars-s1",
+   "options": [
+    "The high group, because its shells are longer",
+    "The low group, because its values lie farther apart",
+    "The two are equal, because each group has five limpets",
+    "The high group, because its mean is farther from zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the distances between the values. The low group runs over 8 mm and the high group over 4 mm.",
+    "options": [
+     "Length sets the mean. Spread is about how far the values are from one another.",
+     "Right: the values step by 2 mm in the low group and by 1 mm in the high group.",
+     "Sample size does not set the spread.",
+     "The standard deviation is measured from the mean, not from zero."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-6",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How should these data be graphed?",
+   "stimulus": "graphs-error-bars-s2",
+   "options": [
+    "A bar graph with width on the horizontal axis",
+    "A pie chart with one slice for each day",
+    "A line graph with day on the horizontal axis",
+    "A line graph with day on the vertical axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Independent variable across, dependent variable up. Time gets a line graph.",
+    "options": [
+     "The width is what was measured, so it belongs on the vertical axis.",
+     "A pie chart shows parts of a whole. Widths on different days are not parts of anything.",
+     "Right: time is continuous, and it goes on the horizontal axis.",
+     "The independent variable, here time, goes on the horizontal axis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-7",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast did the puffball widen from day 0 to day 6?",
+   "stimulus": "graphs-error-bars-s2",
+   "why": {
+    "correct": "The slope is the change in width divided by the change in time: (11.0 − 2.0) ÷ (6 − 0) = 1.5 cm per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11,
+        2
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "cm/day",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11,
+        6
+       ]
+      },
+      "why": "That divides the width on day 6. Use the change, 11.0 − 2.0 = 9.0 cm."
+     },
+     {
+      "value": 3,
+      "why": "That is the change from one measurement to the next. They are two days apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-8",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the line to estimate the width on day 3.",
+   "stimulus": "graphs-error-bars-s2",
+   "why": {
+    "correct": "Day 3 is halfway between days 2 and 4, so the width is halfway between 5.0 and 8.0: 6.5 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       5,
+       8
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is day 2. A day later the puffball is wider."
+     },
+     {
+      "value": 8,
+      "why": "That is day 4. A day earlier the puffball was narrower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-9",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate extends the straight line from days 0 to 6 and predicts 47 cm on day 30. What is the main problem?",
+   "stimulus": "graphs-error-bars-s2",
+   "options": [
+    "The slope was worked out in the wrong units",
+    "A line graph is not suited to a width of more than 20 cm",
+    "The width on day 0 should have been left out",
+    "The growth had already slowed down by day 8"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reading between points is fairly safe. Going far beyond the last one assumes that nothing changes.",
+    "options": [
+     "The slope is in cm per day, which is right for this use.",
+     "Any range can be put on an axis.",
+     "The starting value is part of the data.",
+     "Right: from day 6 to day 8 the width rose by 0.4 cm, not 3 cm. The pattern changed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-10",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard error of the mean on smooth glass?",
+   "stimulus": "graphs-error-bars-s3",
+   "why": {
+    "correct": "0.60 ÷ √16 = 0.60 ÷ 4 = 0.15 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      {
+       "fn": "sqrt",
+       "args": [
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.6,
+        16
+       ]
+      },
+      "why": "That divides by 16. Divide by its square root, 4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.4,
+        4
+       ]
+      },
+      "why": "That is the value for sand or bark. Glass has a standard deviation of 0.60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-11",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the upper end of the 95% confidence interval for sand? Use the mean plus two standard errors.",
+   "stimulus": "graphs-error-bars-s3",
+   "why": {
+    "correct": "The standard error is 0.40 ÷ 4 = 0.10. Two of them are 0.20, so the upper end is 2.10 + 0.20 = 2.30 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.1,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          0.4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.9,
+      "why": "That adds two standard deviations. Use the standard error, 0.10."
+     },
+     {
+      "value": 2.2,
+      "why": "That adds one standard error. A 95% interval takes about two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-12",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With two standard errors on each side, sand runs from 1.90 to 2.30 m/s and bark from 2.40 to 2.80 m/s. What is the best conclusion?",
+   "stimulus": "graphs-error-bars-s3",
+   "options": [
+    "The lizards are probably faster on bark than on sand",
+    "The lizards run at the same speed on bark and on sand",
+    "Each lizard ran faster on bark than any lizard on sand",
+    "It is proven that bark makes a lizard run at 2.60 m/s"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Error bars that show 95% intervals and do not overlap point to a real difference between the means.",
+    "options": [
+     "Right: the two intervals do not overlap, so chance alone is an unlikely reason for the gap.",
+     "The intervals are apart, which is evidence against equal speeds.",
+     "The intervals are about means. With a standard deviation of 0.40, single speeds overlap a lot.",
+     "The mean is an estimate, and data support an idea without proving it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-13",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would most likely happen to the standard error for sand if 64 lizards were tested instead of 16?",
+   "stimulus": "graphs-error-bars-s3",
+   "options": [
+    "It would stay near 0.10 m/s",
+    "It would fall to about 0.05 m/s",
+    "It would fall to about 0.025 m/s",
+    "It would rise to about 0.20 m/s"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sample size sits under a square root. To halve the standard error, you need four times the data.",
+    "options": [
+     "That would be true of the standard deviation, which does not shrink with sample size.",
+     "Right: 0.40 ÷ √64 = 0.40 ÷ 8 = 0.05. Four times the sample halves the standard error.",
+     "That divides by 4. The square root of 4 is 2, so the standard error is halved.",
+     "More data make the mean more certain, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-14",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A camera records how long seven bees stay at a flower, in seconds: 4, 42, 6, 5, 8, 5, 7. What is the median?",
+   "why": {
+    "correct": "In order: 4, 5, 5, 6, 7, 8, 42. The middle one of seven is the fourth: 6 seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         4,
+         42,
+         6,
+         5,
+         8,
+         5,
+         7
+        ]
+       ]
+      },
+      "why": "That is the mean, 77 ÷ 7. The median is the middle value in order."
+     },
+     {
+      "value": 5,
+      "why": "If you took the fourth value as listed, sort them first. The most common value is also 5, but that is not the median."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-15",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For those seven visits (4, 5, 5, 6, 7, 8 and 42 seconds) the mean is 11 and the median is 6. Which one better describes a usual visit?",
+   "options": [
+    "The mean, because it uses each of the seven values",
+    "The mean, because it is the larger of the two numbers",
+    "The median, because one long visit hardly moves it",
+    "The median, because it is easier to work out by hand"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The mean is pulled toward extreme values. The median is not. Many papers give both when the data are lopsided.",
+    "options": [
+     "It does, and that is why one visit of 42 seconds pulls it up.",
+     "Size is not a reason. Six of the seven visits were shorter than the mean.",
+     "Right: six visits lasted from 4 to 8 seconds, and 6 is in the middle of those.",
+     "Ease is not a reason to choose a summary."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-16",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "A student measures the wing length and the body mass of 60 moths and wants to see whether the two go together. Which graph fits?",
+   "options": [
+    "A bar graph with one bar for each moth",
+    "A pie chart with one slice for each moth",
+    "A line graph that joins the 60 moths in order",
+    "A scatter plot with one point for each moth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two measurements on each individual: scatter plot.",
+    "options": [
+     "Sixty bars show one measurement each and hide the link between two.",
+     "Slices show shares of a total. These are not shares.",
+     "Moths have no natural order, so the line would mean nothing.",
+     "Right: each point shows both measurements, and a pattern shows as a sloping cloud."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-17",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The heart rates of 36 resting frogs have a standard deviation of 6.0 beats per minute. Write the setup for the standard error of the mean, then the number.",
+   "why": {
+    "correct": "6.0 ÷ √36 = 6.0 ÷ 6 = 1.0 beat per minute."
+   },
+   "setup": {
+    "answer": "6.0 / sqrt(36)",
+    "mistakes": [
+     {
+      "expr": "sqrt(6.0 / 36)",
+      "why": "The root goes on the sample size alone. The 6.0 stays outside it."
+     },
+     {
+      "expr": "6.0 * sqrt(36)",
+      "why": "A larger sample should make the standard error smaller. Divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6,
+       {
+        "fn": "sqrt",
+        "args": [
+         36
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-18",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A graph shows two bars with error bars, and the caption does not say what the error bars are. Which statements are right? Select all that apply.",
+   "options": [
+    "They could be standard deviations, standard errors or 95% intervals",
+    "They show the mistakes that were made while measuring",
+    "You cannot judge the difference between the bars from them",
+    "Error bars that touch show that the two means are equal"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Read the caption first. With no label, error bars tell you very little.",
+    "options": [
+     "Right: all three are drawn in the same way.",
+     "Not right: they show spread or uncertainty, not blunders.",
+     "Right: overlap means different things for each kind.",
+     "Not right: means whose bars touch may still differ."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-19",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company shows sales of two teas as bars. The vertical axis starts at 95 and ends at 101. One bar is at 96, the other at 100. Which statement is right? Select all that apply.",
+   "options": [
+    "The second tea sold about five times as much",
+    "A graph has to start its vertical axis at zero to be true",
+    "The labels on the axis have been written wrongly",
+    "The second tea sold about 4% more than the first"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Read the numbers on the axis before you compare heights.",
+    "options": [
+     "Not right: the bar looks five times as tall because the axis starts at 95.",
+     "Not right: line graphs often start elsewhere. For bars it misleads, because we compare their heights.",
+     "Not right: the numbers can be right while the picture misleads.",
+     "Right: 100 is 4 more than 96, and 4 ÷ 96 is about 4%."
+    ]
+   }
+  },
+  {
+   "id": "gbi-graphs-error-bars-20",
+   "unit": "science-of-life",
+   "topic": "graphs-error-bars",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two classes measure the same kind of beetle. Class one measures 10 beetles, class two measures 160. Complete the statement.",
+   "why": {
+    "correct": "Standard deviation belongs to the beetles. Standard error belongs to your estimate."
+   },
+   "specific": {
+    "frame": "The standard deviations of the two classes should be ___. The standard error of class two should be ___. The more certain mean comes from ___.",
+    "slots": {
+     "a": {
+      "label": "Standard deviations",
+      "options": [
+       "about the same",
+       "far smaller in class two",
+       "far larger in class two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A bigger sample does not make beetles more alike. The spread is a feature of the beetles.",
+       "2": "More beetles do not make the spread itself bigger."
+      }
+     },
+     "b": {
+      "label": "Standard error of class two",
+      "options": [
+       "about 4 times smaller",
+       "about 16 times smaller",
+       "about the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sample is 16 times larger, but it sits under a square root: √16 = 4.",
+       "2": "The standard error shrinks as the sample grows."
+      }
+     },
+     "c": {
+      "label": "More certain mean",
+      "options": [
+       "class two",
+       "class one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smaller sample leaves more to chance."
+      }
+     }
+    },
+    "model": "The standard deviations of the two classes should be about the same. The standard error of class two should be about 4 times smaller. The more certain mean comes from class two."
+   }
+  }
+ ]
+}
