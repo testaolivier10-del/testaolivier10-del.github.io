@@ -2,45 +2,40 @@
  "stimuli": {
   "sensory-receptors-chemical-s1": {
    "kind": "quantitative",
-   "title": "A hair on a tarantula",
-   "text": "A tarantula feels moving air with fine hairs on its legs. A lab bends one hair by a set distance and records from the sensory neuron at its base.",
+   "title": "Wind on a tarantula’s leg",
+   "text": "A tarantula feels moving air with fine hairs on its legs. Each hair bends in the wind and has a sensory neuron at its base. A lab blows on one leg and records from the neurons of 40 hairs.",
    "invented": true,
    "table": {
-    "caption": "Response of one hair (invented data for practice)",
+    "caption": "Response of 40 hairs (invented data for practice)",
     "cols": [
-     "Bend (µm)",
-     "Receptor potential (mV)",
-     "Action potentials per second"
+     "Air speed (cm/s)",
+     "Hairs whose neuron fires (of 40)",
+     "Action potentials per second in each of these"
     ],
     "rows": [
      [
-      "2",
       "1",
+      "0",
       "0"
      ],
      [
-      "5",
-      "4",
-      "0"
-     ],
-     [
-      "10",
-      "8",
+      "2",
+      "3",
       "16"
      ],
      [
-      "20",
-      "14",
+      "5",
+      "12",
       "38"
      ],
      [
-      "40",
-      "19",
+      "10",
+      "31",
       "55"
      ],
      [
-      "80",
       "20",
+      "40",
       "57"
      ]
     ]
@@ -154,22 +149,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What does the row for 5 µm show?",
+   "q": "At 1 cm/s the hairs do bend a little, but no neuron fires. What is the best explanation?",
    "stimulus": "sensory-receptors-chemical-s1",
    "options": [
-    "The hair does not respond to a small bend",
-    "Some receptor potentials stay below threshold",
-    "The neuron has used up its neurotransmitter",
-    "Action potentials shrink with a weak stimulus"
+    "The hairs have adapted before the test began",
+    "The receptor potentials stay below threshold",
+    "The neurons have used up their neurotransmitter",
+    "The action potentials are too small to see"
    ],
    "correct": 1,
    "why": {
-    "correct": "The brain hears nothing of this bend.",
+    "correct": "A receptor potential is graded. A weak stimulus makes a small one, and that may not be enough.",
     "options": [
-     "There is a receptor potential of 4 mV, so it does respond.",
-     "Right: it is a graded potential, and here it stays below threshold.",
-     "No action potential was fired, so none was used.",
-     "They are all or none. Here there are none."
+     "Then they would be silent in the stronger tests as well.",
+     "Right: channels open and the voltage shifts, but not as far as threshold.",
+     "They fire well in the next tests.",
+     "Action potentials are all or none. There are no small ones."
     ]
    }
   },
@@ -181,31 +176,37 @@
    "practice": "5",
    "level": "apply",
    "diff": 1,
-   "q": "By what factor does the rate of action potentials rise from 10 to 20 µm?",
+   "q": "At 5 cm/s, how many action potentials per second leave the 40 hairs in total?",
    "stimulus": "sensory-receptors-chemical-s1",
    "why": {
-    "correct": "$\\frac{38}{16} = 2.4$ times."
+    "correct": "$12 \\times 38 = 456$ per second. The other 28 hairs are silent."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      38,
-      16
+      12,
+      38
      ]
     },
     "prob": false,
-    "unit": "times",
+    "unit": "per second",
     "askUnit": false,
-    "tol": 0.06,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 2,
-      "why": "That is the change in the bend. Compare the rates."
+      "value": 38,
+      "why": "That is one hair. Twelve hairs fire."
      },
      {
-      "value": 22,
-      "why": "That is the difference. A factor is a ratio."
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        38
+       ]
+      },
+      "why": "You counted all 40 hairs. Just 12 of them fire at this speed."
      }
     ]
    }
@@ -218,22 +219,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "How would the brain learn that the hair is bent by 40 µm and not by 20 µm?",
+   "q": "How would the spider’s nervous system learn that the air moves at 10 cm/s and not at 5 cm/s?",
    "stimulus": "sensory-receptors-chemical-s1",
    "options": [
-    "The action potentials come more often",
+    "More neurons fire, and each fires more often",
     "The action potentials are taller",
     "The action potentials travel faster",
-    "The signal arrives at another part of the brain"
+    "The signals arrive at another part of the brain"
    ],
    "correct": 0,
    "why": {
-    "correct": "Which neuron fires tells what and where. How often tells how much.",
+    "correct": "The strength of a stimulus is coded in two ways: how often, and from how many.",
     "options": [
-     "Right: 55 instead of 38 per second.",
-     "Height stays the same along an axon.",
+     "Right: 31 hairs in place of 12, and 55 per second in place of 38.",
+     "They are all or none in each axon.",
      "Speed depends on the axon, not on the stimulus.",
-     "The place in the brain tells which hair it is, not how far it bends."
+     "The same leg reports in both cases, over the same axons."
     ]
    }
   },
@@ -245,7 +246,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "The lab bends the hair by 160 µm. What do you predict?",
+   "q": "The lab blows at 40 cm/s. What do you predict for each hair?",
    "stimulus": "sensory-receptors-chemical-s1",
    "options": [
     "About 114 action potentials per second",
@@ -255,12 +256,12 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "Every receptor has a range. Beyond it, stronger stimuli look alike.",
+    "correct": "From 10 to 20 cm/s the rate hardly rose. A hair can bend just so far, and each neuron has a highest rate.",
     "options": [
-     "Doubling the bend from 40 to 80 µm added just two.",
-     "A strong stimulus does not silence it in this table.",
-     "Adaptation is a matter of time. No time is given.",
-     "Right: the receptor potential has almost reached its limit."
+     "Twice the wind does not mean twice the rate. From 10 to 20 cm/s it rose by 2.",
+     "Stronger wind gave more signals in each test, not fewer.",
+     "Adaptation is a change over time in a steady stimulus. This is a new, stronger one.",
+     "Right: the response has nearly reached its limit."
     ]
    }
   },
