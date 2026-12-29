@@ -1,0 +1,197 @@
+{
+ "id": "frq-whole-body-same-stairs",
+ "type": "problem",
+ "points": 10,
+ "title": "The same stairs, three people",
+ "units": [
+  "integrative-physiology"
+ ],
+ "topics": [
+  "exercise-response",
+  "training-vo2max",
+  "heart-failure"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three people at their highest effort",
+  "invented": true,
+  "text": "Three invented people of the same age and body mass are tested on a treadmill until they cannot go on. Ana is healthy. Ben has heart failure with a reduced ejection fraction. Cleo has a severe lack of iron. Climbing stairs at a normal pace takes 1.2 L of oxygen a minute for each of them.",
+  "table": {
+   "caption": "Values at the highest effort (invented data for practice)",
+   "cols": [
+    "",
+    "Ana",
+    "Ben",
+    "Cleo"
+   ],
+   "rows": [
+    [
+     "Heart rate (beats/min)",
+     "160",
+     "130",
+     "164"
+    ],
+    [
+     "Stroke volume (mL)",
+     "100",
+     "62",
+     "104"
+    ],
+    [
+     "Arterial oxygen content (mL per L)",
+     "190",
+     "188",
+     "105"
+    ],
+    [
+     "Mixed venous oxygen content (mL per L)",
+     "60",
+     "48",
+     "33"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Calculate the cardiac output and the highest oxygen use of each person.",
+   "rubric": [
+    {
+     "point": "Ana: 160 × 0.100 = 16.0 L/min, and 16.0 × (190 − 60) = 2080 mL/min, about 2.1 L/min.",
+     "accept": [
+      "16.0 L/min and 2.1 L/min"
+     ]
+    },
+    {
+     "point": "Ben: 130 × 0.062 = 8.1 L/min, and 8.06 × (188 − 48) = 1130 mL/min, about 1.1 L/min.",
+     "accept": [
+      "8.1 L/min and 1.1 L/min"
+     ]
+    },
+    {
+     "point": "Cleo: 164 × 0.104 = 17.1 L/min, and 17.06 × (105 − 33) = 1230 mL/min, about 1.2 L/min.",
+     "accept": [
+      "17.1 L/min and 1.2 L/min"
+     ]
+    }
+   ],
+   "sample": "Ana: output 160 × 0.100 = 16.0 L/min, oxygen use 16.0 × 130 = 2080 mL/min. Ben: 130 × 0.062 = 8.06 L/min, times 140 is 1130 mL/min. Cleo: 164 × 0.104 = 17.1 L/min, times 72 is 1230 mL/min."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Ben and Cleo have nearly the same low ceiling. For each of them, name the factor that is at fault, and support it with a number from the table.",
+   "rubric": [
+    {
+     "point": "Ben: cardiac output, through a small stroke volume (62 against 100 mL) and a lower heart rate. His arterial content is normal.",
+     "accept": [
+      "low stroke volume",
+      "low output of 8.1 L/min"
+     ]
+    },
+    {
+     "point": "Cleo: arterial oxygen content (105 against 190 mL per L), because of too little hemoglobin. Her output is as high as that of Ana.",
+     "accept": [
+      "low oxygen content",
+      "low hemoglobin"
+     ]
+    }
+   ],
+   "sample": "Ben pumps too little: 62 mL a beat against 100, with a normal arterial oxygen content. Cleo pumps as much as Ana, 17 L/min, but each liter carries 105 mL of oxygen in place of 190, because she lacks hemoglobin."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percentage of the highest oxygen use do the stairs take for Ana? What do the stairs mean for Ben?",
+   "rubric": [
+    {
+     "point": "Ana: 1.2/2.08 = 58%.",
+     "accept": [
+      "about 58%"
+     ]
+    },
+    {
+     "point": "Ben: 1.2 L/min is more than his ceiling of 1.13, so he cannot climb at this pace for more than a short time and has to stop or slow down.",
+     "accept": [
+      "above 100%, 106%",
+      "he has to rest"
+     ]
+    }
+   ],
+   "sample": "For Ana the stairs take 1.2/2.08 = 58% of her ceiling. For Ben they would take 106%. He can do it for a short time with the help of glycolysis, and then he has to stop.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1.2,
+       2.08
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1.2,
+         1.128
+        ]
+       },
+       "why": "That is Ben. Ana can use 2.08 L/min."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "In both Ben and Cleo, lactate in the blood rises already on a slow walk. Explain why, although the cause of the trouble differs.",
+   "rubric": [
+    {
+     "point": "In both, too little oxygen is delivered to the working muscles each minute, so the muscles reach the limit of aerobic metabolism early and glycolysis makes up the rest.",
+     "accept": [
+      "low oxygen delivery in both",
+      "more glycolysis"
+     ]
+    }
+   ],
+   "sample": "Delivery is output times content. Ben has a low output and Cleo a low content, so in both the muscles get too little oxygen. Glycolysis has to supply more of the ATP, and lactate builds up at a low speed."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A plan suggests extra salt water by vein for both. Predict what it would do to each of them, and say why it does not solve the problem.",
+   "rubric": [
+    {
+     "point": "Ben: his ventricle is overfull already. More volume raises the filling pressure and pushes fluid into the lungs, with little gain in output.",
+     "accept": [
+      "worse congestion",
+      "pulmonary edema",
+      "flat Frank-Starling curve"
+     ]
+    },
+    {
+     "point": "Cleo: salt water dilutes her hemoglobin further, so each liter carries even less oxygen. She needs red cells, not volume.",
+     "accept": [
+      "lower oxygen content",
+      "dilution"
+     ]
+    }
+   ],
+   "sample": "Ben’s weak ventricle works on the flat part of its curve. More volume mostly raises the pressure behind it, and water enters the lungs. In Cleo salt water dilutes the red cells, and the oxygen content falls further. Volume was not the thing that either of them lacked."
+  }
+ ]
+}
