@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "dna-double-helix-s1": {
+   "kind": "quantitative",
+   "title": "DNA from three sources",
+   "text": "A lab breaks DNA from three sources into its bases and measures the share of each.",
+   "invented": true,
+   "table": {
+    "caption": "Base composition of three DNAs (invented data for practice)",
+    "cols": [
+     "Source",
+     "A (%)",
+     "G (%)",
+     "C (%)",
+     "T (%)"
+    ],
+    "rows": [
+     [
+      "A sea worm",
+      "31.2",
+      "18.7",
+      "18.9",
+      "31.2"
+     ],
+     [
+      "A bacterium from a hot spring",
+      "15.1",
+      "34.8",
+      "35.0",
+      "15.1"
+     ],
+     [
+      "A phage",
+      "24.3",
+      "23.9",
+      "18.6",
+      "33.2"
+     ]
+    ]
+   }
+  },
+  "dna-double-helix-s2": {
+   "kind": "quantitative",
+   "title": "Heating three pieces of DNA",
+   "text": "Three pieces of DNA have the same length and are in the same salt solution. A lab heats them slowly. The table gives the temperature at which half of the DNA has come apart.",
+   "invented": true,
+   "table": {
+    "caption": "DNA melting (invented data for practice)",
+    "cols": [
+     "Piece",
+     "G + C (%)",
+     "Half apart at (°C)"
+    ],
+    "rows": [
+     [
+      "1",
+      "35",
+      "84"
+     ],
+     [
+      "2",
+      "50",
+      "90"
+     ],
+     [
+      "3",
+      "65",
+      "96"
+     ]
+    ]
+   }
+  },
+  "dna-double-helix-s3": {
+   "kind": "quantitative",
+   "title": "Three long molecules",
+   "text": "In the usual form of DNA, one base pair adds 0.34 nm to the length. One full turn of the helix has about 10 base pairs (10.5 by more exact measurement).",
+   "source": "Reference genome sequences, rounded",
+   "table": {
+    "caption": "Sizes of three DNA molecules",
+    "cols": [
+     "DNA molecule",
+     "Base pairs"
+    ],
+    "rows": [
+     [
+      "DNA of the phage lambda",
+      "48,500"
+     ],
+     [
+      "Chromosome of <i>E. coli</i>",
+      "4.6 million"
+     ],
+     [
+      "Human chromosome 1",
+      "248 million"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-dna-double-helix-1",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where are the bases in a DNA double helix?",
+   "options": [
+    "On the outside, where they face the water",
+    "In the backbone, between the sugars",
+    "On the inside, in pairs",
+    "At the two ends of the molecule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Negative phosphate groups face the water. The bases hide inside.",
+    "options": [
+     "That was an early wrong model. The bases are flat and mostly nonpolar, and they avoid water.",
+     "The backbone is made of sugars and phosphate groups.",
+     "Right: they lie flat across the middle, stacked like coins.",
+     "There is a pair at each step along the whole length."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-2",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is special about the phage DNA?",
+   "stimulus": "dna-double-helix-s1",
+   "options": [
+    "It has uracil in place of thymine",
+    "It is most likely single-stranded",
+    "It has no purines",
+    "It is made of protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chargaff’s rules hold only when each base has a partner on the other strand. A few phages do have single-stranded DNA.",
+    "options": [
+     "The table lists T for it.",
+     "Right: A is not equal to T, and G is not equal to C, so the bases are not all paired.",
+     "Its A and G add up to 48.2%.",
+     "It was measured as DNA, and it has the four bases of DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-3",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the sea worm’s DNA is purines, in percent?",
+   "stimulus": "dna-double-helix-s1",
+   "why": {
+    "correct": "Purines are A and G: $31.2 + 18.7 = 49.9\\%$. In paired DNA it is close to 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      31.2,
+      18.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 62.4,
+      "why": "That is A and T. They pair with each other, but T is a pyrimidine."
+     },
+     {
+      "value": 37.6,
+      "why": "That is G and C. C is a pyrimidine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-4",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are G and C not exactly equal in the worm?",
+   "stimulus": "dna-double-helix-s1",
+   "options": [
+    "Each measurement has a small error",
+    "Some G is paired with T in the worm",
+    "The worm has a third strand of DNA",
+    "The worm’s DNA is partly RNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chargaff’s own numbers were not exact either. He saw that the small differences did not matter.",
+    "options": [
+     "Right: 18.7 and 18.9 are equal within the accuracy of the method.",
+     "Then A and T would differ too. They match.",
+     "DNA in cells has two strands.",
+     "No uracil is reported, and the DNA was purified."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-5",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which DNA will need the highest temperature to come apart?",
+   "stimulus": "dna-double-helix-s1",
+   "options": [
+    "The sea worm’s, because it has the most A and T",
+    "The phage’s, because it has a different share of each base",
+    "The three will separate at the same temperature",
+    "The bacterium’s, because it has the most G and C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "G and C make 69.8% of the bacterium’s DNA.",
+    "options": [
+     "A–T pairs come apart more easily than G–C pairs.",
+     "It is likely to have only one strand, so there are no two strands to separate.",
+     "The temperature depends on the base composition.",
+     "Right: G–C pairs have three hydrogen bonds, and they stack more tightly."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-6",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pattern is a straight line. At what temperature would a piece with 80% G + C be half apart, in °C?",
+   "stimulus": "dna-double-helix-s2",
+   "why": {
+    "correct": "Each 15 points of G + C add 6 °C. From 65% to 80% is 15 points more: $96 + 6 = 102$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      96,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That adds 4 °C. From piece 2 to piece 3, 15 points of G + C added 6 °C."
+     },
+     {
+      "value": 111,
+      "why": "That adds the 15 percentage points to the temperature. They add 6 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-7",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does heat break when DNA melts?",
+   "stimulus": "dna-double-helix-s2",
+   "options": [
+    "The bonds between sugar and phosphate",
+    "The bonds that hold each base to its sugar",
+    "The hydrogen bonds between the paired bases",
+    "The rings of the bases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weak bonds between the strands, strong bonds along each strand.",
+    "options": [
+     "Those are covalent and hold far better.",
+     "Those are covalent too.",
+     "Right: many weak bonds give way, and stacking is lost. Each strand stays whole.",
+     "Rings are held by covalent bonds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-8",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Piece 1 is heated to 98 °C and then cooled slowly. What happens?",
+   "stimulus": "dna-double-helix-s2",
+   "options": [
+    "It stays as two single strands, because the base pairs are lost for good",
+    "The strands find each other and form a double helix again",
+    "The strands join end to end",
+    "Each strand pairs with itself to make a copy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The order of the bases decides which strands belong together. Labs use this in many methods.",
+    "options": [
+     "With slow cooling the strands meet again and pair.",
+     "Right: matching bases pair up along the whole length.",
+     "That would need new covalent bonds.",
+     "A strand cannot copy itself. It needs its partner sequence."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-9",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the DNA of phage lambda, in micrometers? (1 µm = 1,000 nm)",
+   "stimulus": "dna-double-helix-s3",
+   "why": {
+    "correct": "$48{,}500 \\times 0.34 = 16{,}490$ nm, which is 16.5 µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        48500,
+        0.34
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 16490,
+      "why": "That is the length in nanometers. Divide by 1,000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          48500,
+          3.4
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "A whole turn is 3.4 nm long. One base pair adds 0.34 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-10",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The chromosome of <i>E. coli</i> is 1.56 mm long when stretched. The cell is about 2 µm long. Write the setup for how many times longer the DNA is than the cell. Then give the number. (1 mm = 1,000 µm)",
+   "stimulus": "dna-double-helix-s3",
+   "why": {
+    "correct": "$1.56 \\times 1{,}000 = 1{,}560$ µm. $\\frac{1{,}560}{2} = 780$ times."
+   },
+   "setup": {
+    "answer": "1.56*1000/2",
+    "mistakes": [
+     {
+      "expr": "1.56*1000*2",
+      "why": "To compare two lengths, divide one by the other."
+     },
+     {
+      "expr": "2/(1.56*1000)",
+      "why": "That is how the cell compares with the DNA. The question asks for the DNA over the cell."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1560,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 6
+    }
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-11",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many centimeters long would human chromosome 1 be if it were stretched out? (1 cm = 10,000,000 nm)",
+   "stimulus": "dna-double-helix-s3",
+   "why": {
+    "correct": "$248{,}000{,}000 \\times 0.34 = 84{,}320{,}000$ nm. Divide by 10,000,000: 8.4 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        248000000.0,
+        0.34
+       ]
+      },
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          248000000.0,
+          3.4
+         ]
+        },
+        10000000.0
+       ]
+      },
+      "why": "You used the length of a full turn, 3.4 nm. One base pair adds 0.34 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-12",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "specific",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the description of DNA.",
+   "why": {
+    "correct": "These three facts fit together: only one arrangement keeps the helix even."
+   },
+   "specific": {
+    "frame": "The two strands are ___. The backbones are on the ___. A purine pairs with ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "antiparallel",
+       "parallel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If both ran the same way, the bases would not line up to pair in the usual form of DNA."
+      }
+     },
+     "b": {
+      "label": "Backbones",
+      "options": [
+       "outside",
+       "inside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bases are inside. The charged backbones face the water."
+      }
+     },
+     "c": {
+      "label": "Purine",
+      "options": [
+       "a pyrimidine",
+       "a purine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two purines are too wide for the space between the backbones."
+      }
+     }
+    },
+    "model": "The two strands are antiparallel. The backbones are on the outside. A purine pairs with a pyrimidine."
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-13",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would DNA look like if purines could pair with purines and pyrimidines with pyrimidines?",
+   "options": [
+    "It would have three strands",
+    "It would look the same as it does now",
+    "It would have no backbone",
+    "It would bulge in some places and narrow in others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The X-ray pictures showed a helix of even width, 2 nm. That was a strong hint.",
+    "options": [
+     "Pairing two by two still gives two strands.",
+     "The pairs would have different widths.",
+     "The backbone does not depend on which bases pair.",
+     "Right: two purines are wide and two pyrimidines are narrow."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-14",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosalind Franklin’s X-ray picture of DNA had spots in the form of an X. What did that pattern show?",
+   "options": [
+    "The molecule is a helix",
+    "The molecule is made of crossed strands in the shape of an X",
+    "The order of the bases",
+    "A pairs with T, while G pairs with C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Diffraction shows repeats: 0.34 nm from base to base and 3.4 nm for a turn.",
+    "options": [
+     "Right: an X of spots is the mark of a helix, and the spacing gives its measures.",
+     "The picture is a pattern of scattered X-rays, not a photo of the molecule.",
+     "The pattern shows repeating shape, not sequence.",
+     "That came from Chargaff’s numbers and from building models."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-15",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A strand reads 5′-AGGCTA-3′. Which are correct ways to write its partner? Select all that apply.",
+   "options": [
+    "5′-TCCGAT-3′",
+    "3′-TCCGAT-5′",
+    "3′-AGGCTA-5′",
+    "5′-TAGCCT-3′"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Match each base, mark the ends in reverse, and then you may turn the whole strand around.",
+    "options": [
+     "Not correct: the bases match, but the ends are the wrong way round.",
+     "Right: each base is matched, and the strand runs the other way.",
+     "Not correct: these are the same bases, not the matching ones.",
+     "Right: this is the same partner, written from its 5′ end."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-double-helix-16",
+   "unit": "dna-replication",
+   "topic": "dna-double-helix",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many proteins find their place on DNA without pulling the strands apart. Which feature of DNA makes this possible? Select all that apply.",
+   "options": [
+    "The bases stick out from the outside of the helix",
+    "The backbone has a different sugar at each base",
+    "The edges of the base pairs can be reached in the grooves",
+    "The hydrogen bonds between bases open and stay open"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The major groove is wider, so more proteins read the DNA there.",
+    "options": [
+     "Not right: they are inside.",
+     "Not right: the sugar is the same all along.",
+     "Right: a protein can “read” the pattern of groups there.",
+     "Not right: the helix stays closed most of the time."
+    ]
+   }
+  }
+ ]
+}
