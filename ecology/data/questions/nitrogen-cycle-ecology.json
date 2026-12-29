@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "nitrogen-cycle-ecology-s1": {
+   "kind": "quantitative",
+   "title": "Three jars of soil",
+   "text": "Soil from one field is put into closed jars at 25 °C for 14 days. No plants grow in it. The numbers are mg of nitrogen (N) per kg of soil.",
+   "invented": true,
+   "table": {
+    "caption": "Mineral nitrogen in soil jars (invented data for practice)",
+    "cols": [
+     "Jar",
+     "Ammonium N",
+     "Nitrate N"
+    ],
+    "rows": [
+     [
+      "At the start",
+      "6",
+      "10"
+     ],
+     [
+      "Moist, with air, day 14",
+      "4",
+      "33"
+     ],
+     [
+      "Under water, no oxygen, day 14",
+      "25",
+      "1"
+     ],
+     [
+      "Moist, with air, nitrification blocked, day 14",
+      "28",
+      "9"
+     ]
+    ]
+   }
+  },
+  "nitrogen-cycle-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Where the fertilizer went",
+   "text": "A maize field got 160 kg of N per hectare as fertilizer labeled with the heavy isotope ¹⁵N. After the harvest the label was traced.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled nitrogen after one season (invented data for practice)",
+    "cols": [
+     "Place",
+     "kg of N per hectare"
+    ],
+    "rows": [
+     [
+      "Grain",
+      "64"
+     ],
+     [
+      "Stalks and roots",
+      "24"
+     ],
+     [
+      "Soil",
+      "36"
+     ],
+     [
+      "Water below the roots",
+      "20"
+     ],
+     [
+      "Lost as gas",
+      "not measured"
+     ]
+    ]
+   }
+  },
+  "nitrogen-cycle-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Fixed nitrogen, worldwide",
+   "text": "A teragram (Tg) is a million tonnes. The table shows how much N₂ is turned into reactive nitrogen per year. All numbers have large errors.",
+   "source": "Fowler and colleagues (2013)",
+   "table": {
+    "caption": "Nitrogen fixed per year, about 2010",
+    "cols": [
+     "Source",
+     "Tg of N per year"
+    ],
+    "rows": [
+     [
+      "Bacteria on land, natural",
+      "58"
+     ],
+     [
+      "Bacteria in the ocean",
+      "140"
+     ],
+     [
+      "Lightning",
+      "5"
+     ],
+     [
+      "Fertilizer and industry",
+      "120"
+     ],
+     [
+      "Crops such as beans and clover",
+      "60"
+     ],
+     [
+      "Engines, power plants and other burning",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-nitrogen-cycle-ecology-1",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The air is 78% nitrogen. Why do most plants still lack it?",
+   "options": [
+    "Nitrogen gas is too heavy to enter the pores of a leaf",
+    "Nitrogen gas dissolves too fast in the water of the soil",
+    "Plants need nitrogen in the dark, when pores are closed",
+    "They lack the enzyme that can split N₂"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Plants depend on ammonium, nitrate and some small organic molecules in the soil.",
+    "options": [
+     "It enters the leaf along with the other gases of the air.",
+     "It dissolves poorly, and that is not the point.",
+     "The time of day plays no part.",
+     "Right: a triple bond holds the two atoms. Only some bacteria and archaea can break it."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-2",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the net mineralization in the moist jar, in mg of N per kg per day?",
+   "stimulus": "nitrogen-cycle-ecology-s1",
+   "why": {
+    "correct": "Mineral N rose from $6 + 10 = 16$ to $4 + 33 = 37$. $\\frac{37 - 16}{14} = 1.5$ mg per kg per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        14
+       ]
+      },
+      "why": "You looked at nitrate alone. Add ammonium and nitrate before you compare."
+     },
+     {
+      "value": 21,
+      "why": "That is the rise in 14 days. Divide by the days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-3",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ammonium hardly changed in the moist jar. Does that mean that decomposers released none?",
+   "stimulus": "nitrogen-cycle-ecology-s1",
+   "options": [
+    "No: it was turned into nitrate as fast as it was released",
+    "No: it escaped from the jar as nitrogen gas within hours",
+    "Yes: without plants there is no release",
+    "Yes: nitrate came straight from the air in the jar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pool can stay small while a large flux passes through it.",
+    "options": [
+     "Right: the jar in which nitrification is blocked shows the ammonium piling up.",
+     "The nitrate shows where it went.",
+     "Decomposers work without plants.",
+     "N₂ does not turn into nitrate in this way."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-4",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to the nitrate in the jar under water?",
+   "stimulus": "nitrogen-cycle-ecology-s1",
+   "options": [
+    "Plants took it up",
+    "It was washed out of the jar",
+    "Microbes used it in place of oxygen",
+    "It turned back into a mineral of the rock"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "New nitrate could not form either, since nitrification needs oxygen.",
+    "options": [
+     "There were no plants.",
+     "The jar was closed.",
+     "Right: this is denitrification. The nitrogen left as gas.",
+     "Nitrate salts dissolve easily and form no rock in wet soil."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-5",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farmer adds urea, which turns to ammonium within days, before a week of heavy rain. Why could an additive that blocks nitrification save fertilizer?",
+   "stimulus": "nitrogen-cycle-ecology-s1",
+   "options": [
+    "It makes plants grow roots faster",
+    "Ammonium sticks to clay, nitrate washes out",
+    "It kills the microbes of the soil, so they use up less fertilizer",
+    "Nitrate is a gas and would escape at once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clay and humus carry negative charges. They hold NH₄⁺ and not NO₃⁻.",
+    "options": [
+     "It acts on microbes, not on roots.",
+     "Right: as long as the N stays ammonium, less is leached and less is denitrified.",
+     "It blocks one step, carried out by a few kinds of microbes.",
+     "Nitrate is an ion that dissolves in water."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-6",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much was lost as gas, in kg of N per hectare, if nothing else is missing?",
+   "stimulus": "nitrogen-cycle-ecology-s2",
+   "why": {
+    "correct": "$64 + 24 + 36 + 20 = 144$. $160 - 144 = 16$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      160,
+      144
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "You left out the nitrogen in the water below the roots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-7",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the fertilizer ended up in the grain?",
+   "stimulus": "nitrogen-cycle-ecology-s2",
+   "why": {
+    "correct": "$\\frac{64}{160} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      64,
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        64,
+        144
+       ]
+      },
+      "why": "Divide by what was put on the field, 160 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-8",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "setup",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that 1.0% of the fertilizer N leaves as nitrous oxide, N₂O. One kg of N makes $\\frac{44}{28}$ kg of N₂O. Write the setup for the kg of N₂O per hectare. Then give the number.",
+   "stimulus": "nitrogen-cycle-ecology-s2",
+   "why": {
+    "correct": "$160 \\times 0.010 \\times \\frac{44}{28} = 1.6 \\times 1.57 = 2.5$ kg."
+   },
+   "setup": {
+    "answer": "160 * 0.010 * 44/28",
+    "mistakes": [
+     {
+      "expr": "160 * 0.010 * 28/44",
+      "why": "N₂O also contains oxygen, so it weighs more than its nitrogen."
+     },
+     {
+      "expr": "160 * 0.010",
+      "why": "That is the nitrogen in the gas. Convert it to N₂O."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.6,
+       {
+        "fn": "div",
+        "args": [
+         44,
+         28
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-9",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change would most directly raise the share of the fertilizer that the crop takes up?",
+   "stimulus": "nitrogen-cycle-ecology-s2",
+   "options": [
+    "Give the fertilizer in the fall, before the soil freezes",
+    "Give the whole dose at once and water the field well afterwards",
+    "Give smaller doses at the times when the crop grows fastest",
+    "Give twice the dose, so that enough is left for the plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Losses are largest when mineral N is present and roots are not.",
+    "options": [
+     "Months without plants are months of loss.",
+     "Water carries nitrate below the roots.",
+     "Right: less mineral N lies unused in the soil.",
+     "The share taken up falls as the dose rises."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-10",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all fixed nitrogen comes from human activity?",
+   "stimulus": "nitrogen-cycle-ecology-s3",
+   "why": {
+    "correct": "People: $120 + 60 + 30 = 210$. All: $210 + 58 + 140 + 5 = 413$. $\\frac{210}{413} = 51\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      210,
+      413
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        413
+       ]
+      },
+      "why": "Planted beans and clover count too, since people sow them."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        210,
+        203
+       ]
+      },
+      "why": "Divide by the total of all sources."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-11",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On land, how many times as much does human activity fix as natural sources do, lightning included?",
+   "stimulus": "nitrogen-cycle-ecology-s3",
+   "why": {
+    "correct": "$\\frac{210}{58 + 5} = 3.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      210,
+      63
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        210,
+        203
+       ]
+      },
+      "why": "You included the ocean. The question is about land."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-12",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Denitrification does not keep pace with this new input everywhere. Which result would you expect?",
+   "stimulus": "nitrogen-cycle-ecology-s3",
+   "options": [
+    "Less nitrate in rivers, since more is taken up by crops",
+    "More nitrate in rivers and more N₂O in the air",
+    "Less N₂ in the air, so that plants run short of it",
+    "More legumes in wild grassland, since N is plentiful"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One atom of reactive nitrogen can do harm in several places before it returns to N₂.",
+    "options": [
+     "Crops take up a part. The rest moves on.",
+     "Right: reactive N builds up and moves through soil, water and air.",
+     "The air holds a pool so large that this change cannot be noticed.",
+     "Where N is plentiful, plants that fix their own lose their advantage."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-13",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each step to what it does.",
+   "why": {
+    "correct": "Look at what each step starts from and what it ends with."
+   },
+   "specific": {
+    "frame": "Ammonium becomes nitrate by ___. Nitrate becomes N₂ by ___. Protein in dead leaves becomes ammonium by ___.",
+    "slots": {
+     "a": {
+      "label": "Ammonium to nitrate",
+      "options": [
+       "nitrification",
+       "nitrogen fixation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fixation starts from N₂."
+      }
+     },
+     "b": {
+      "label": "Nitrate to N₂",
+      "options": [
+       "denitrification",
+       "mineralization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mineralization starts from organic matter."
+      }
+     },
+     "c": {
+      "label": "Protein to ammonium",
+      "options": [
+       "mineralization",
+       "immobilization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the way back, from mineral N into microbes."
+      }
+     }
+    },
+    "model": "Nitrification makes nitrate, denitrification makes N₂, and mineralization makes ammonium."
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-14",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conditions favor denitrification? Select all that apply.",
+   "options": [
+    "Soil that is full of water",
+    "Dry sandy soil with much air",
+    "Soil without organic matter",
+    "Plenty of nitrate and rotting plants"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Edges between wet and drained soil are hot spots: nitrate forms on one side and is used up on the other.",
+    "options": [
+     "Right: water keeps oxygen out.",
+     "Not right: with oxygen around, microbes use it first.",
+     "Not right: the microbes need carbon as fuel.",
+     "Right: that is the oxygen substitute and the fuel."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-15",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Clover fixes nitrogen with the help of bacteria in its roots. In a plot that gets a lot of nitrogen fertilizer, clover forms few nodules and loses ground to grass. What explains this best?",
+   "options": [
+    "Fixing nitrogen costs sugar, and it is no longer worth the price",
+    "Fertilizer kills the leaves of clover and leaves those of grass unharmed",
+    "Grass takes the bacteria over and fixes nitrogen by itself",
+    "Clover is unable to take up nitrate through its roots"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met the trade between plant and bacteria in the chapter on mutualism.",
+    "options": [
+     "Right: grass gets the same nitrogen from the soil at a lower cost.",
+     "Fertilizer at normal doses does not kill leaves.",
+     "The grasses of a meadow do not form nodules.",
+     "It can, and it uses it when it is there."
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-16",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "To fix one molecule of N₂, bacteria spend at least 16 ATP. How many ATP does it take per nitrogen atom?",
+   "why": {
+    "correct": "N₂ has two nitrogen atoms: $\\frac{16}{2} = 8$ ATP for each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "You multiplied. One N₂ gives two atoms, so the cost is shared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-nitrogen-cycle-ecology-17",
+   "unit": "nutrient-cycles",
+   "topic": "nitrogen-cycle-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gardener digs a thick layer of sawdust into a bed. The tomatoes planted there turn pale, as if they lacked nitrogen. Sawdust has plenty of carbon and hardly any nitrogen. What happened?",
+   "options": [
+    "The sawdust gave off nitrogen gas that harmed the roots",
+    "The sawdust released so much ammonium that roots burned",
+    "The tomatoes fed on the sawdust and took up too much carbon",
+    "Microbes that ate the sawdust took ammonium from the soil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Microbes need nitrogen for their own proteins, and they are quick to take it.",
+    "options": [
+     "Nitrogen gas is harmless and fills the soil pores anyway.",
+     "It holds hardly any nitrogen to release.",
+     "Plants take their carbon from the air.",
+     "Right: this is immobilization. When the sawdust is used up and the microbes die, the nitrogen comes back."
+    ]
+   }
+  }
+ ]
+}
