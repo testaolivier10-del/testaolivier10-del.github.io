@@ -2,31 +2,31 @@
  "stimuli": {
   "photorespiration-c4-cam-s1": {
    "kind": "quantitative",
-   "title": "A warm afternoon in a potato leaf",
-   "text": "As a leaf warms up, rubisco picks O₂ more often. The table counts what 100 rubisco reactions in a potato leaf do at three temperatures. For every two reactions with O₂, one CO₂ is lost again in photorespiration.",
+   "title": "A potato leaf in two kinds of air",
+   "text": "Normal air is 21% O<sub>2</sub>. In a chamber, a potato leaf is also given air with the same CO<sub>2</sub> but just 2% O<sub>2</sub>, which all but stops photorespiration. CO<sub>2</sub> uptake is measured in bright light at three temperatures.",
    "invented": true,
    "table": {
-    "caption": "What 100 rubisco reactions do (invented data for practice)",
+    "caption": "CO₂ uptake (µmol per m² each second) (invented data for practice)",
     "cols": [
      "Leaf temperature (°C)",
-     "Reactions with CO₂",
-     "Reactions with O₂"
+     "Uptake in normal air",
+     "Uptake in air with 2% O₂"
     ],
     "rows": [
      [
       "15",
-      "84",
-      "16"
+      "14.0",
+      "16.0"
      ],
      [
       "25",
-      "76",
-      "24"
+      "20.0",
+      "26.0"
      ],
      [
       "35",
-      "66",
-      "34"
+      "17.0",
+      "27.2"
      ]
     ]
    }
@@ -132,12 +132,12 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "When do the stomata of a CAM plant open?",
+   "q": "What is unusual about the stomata of a CAM plant?",
    "options": [
-    "At noon, when the light is strongest",
-    "Day and night, as long as the soil is dry",
-    "After rain has fallen on the leaves",
-    "At night, when the air is cooler and more humid"
+    "They open widest at noon, when the light is strongest",
+    "They stay open day and night, as long as the soil is dry",
+    "They wait for rain to fall on the leaves before they open",
+    "They open at night and are mostly shut by day"
    ],
    "correct": 3,
    "why": {
@@ -158,29 +158,29 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many CO<sub>2</sub> are lost by photorespiration in 100 reactions at 25 °C?",
+   "q": "How much CO<sub>2</sub> uptake does photorespiration cost the leaf at 25 °C, in the units of the table?",
    "stimulus": "photorespiration-c4-cam-s1",
    "why": {
-    "correct": "One is lost for every two reactions with O<sub>2</sub>: $\\frac{24}{2} = 12$."
+    "correct": "The two kinds of air differ in photorespiration alone: 26.0 − 20.0 = 6.0 µmol per m² each second."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
-      24,
-      2
+      26,
+      20
      ]
     },
     "prob": false,
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 24,
-      "why": "It takes two reactions with O<sub>2</sub> to lose one CO<sub>2</sub>."
+      "value": 10.2,
+      "why": "That is the cost at 35 °C. Use the row for 25 °C."
      },
      {
-      "value": 48,
-      "why": "Divide by two. Do not multiply."
+      "value": 26,
+      "why": "That is the uptake with hardly any photorespiration. Take away the uptake in normal air."
      }
     ]
    }
@@ -193,35 +193,48 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the net gain of CO<sub>2</sub> in 100 reactions at 35 °C?",
+   "q": "At 15 °C, what percentage of the uptake in 2% O<sub>2</sub> is lost when the leaf is in normal air?",
    "stimulus": "photorespiration-c4-cam-s1",
    "why": {
-    "correct": "Fixed: 66. Lost: $\\frac{34}{2} = 17$. Net: 66 − 17 = 49."
+    "correct": "$\\frac{16.0 - 14.0}{16.0} = 12.5\\%$."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "pct",
      "args": [
-      66,
       {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        34,
-        2
+        16,
+        14
        ]
-      }
+      },
+      16
      ]
     },
     "prob": false,
-    "tol": 0.1,
+    "unit": "%",
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 32,
-      "why": "You took away all 34. Only half as many CO<sub>2</sub> are lost as there are reactions with O<sub>2</sub>."
+      "value": 2,
+      "why": "That is the loss in the units of the table. Divide it by 16.0 for a percentage."
      },
      {
-      "value": 66,
-      "why": "That is what is fixed. Some of it is lost again."
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          16,
+          14
+         ]
+        },
+        14
+       ]
+      },
+      "why": "Divide by the uptake in 2% O<sub>2</sub>, 16.0. The question asks what share of that is lost."
      }
     ]
    }
@@ -234,48 +247,71 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "What percentage of the CO<sub>2</sub> that is fixed is lost again at 35 °C?",
+   "q": "The share of uptake that is lost grows as the leaf warms. How many times larger is it at 35 °C than at 15 °C?",
    "stimulus": "photorespiration-c4-cam-s1",
    "why": {
-    "correct": "$\\frac{17}{66} = 26\\%$."
+    "correct": "At 35 °C: $\\frac{27.2 - 17.0}{27.2} = 37.5\\%$. At 15 °C it is 12.5%. $\\frac{37.5}{12.5} = 3$ times."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
       {
-       "fn": "div",
+       "fn": "pct",
        "args": [
-        17,
-        66
+        {
+         "fn": "sub",
+         "args": [
+          27.2,
+          17
+         ]
+        },
+        27.2
        ]
       },
-      100
+      {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          16,
+          14
+         ]
+        },
+        16
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.6,
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 17,
-      "why": "That is the number lost. Divide it by the 66 that were fixed."
+      "value": 37.5,
+      "why": "That is the share lost at 35 °C, in percent. Divide it by the share at 15 °C."
      },
      {
       "from": {
-       "fn": "mul",
+       "fn": "div",
        "args": [
         {
-         "fn": "div",
+         "fn": "sub",
          "args": [
-          34,
-          66
+          27.2,
+          17
          ]
         },
-        100
+        {
+         "fn": "sub",
+         "args": [
+          16,
+          14
+         ]
+        }
        ]
       },
-      "why": "One CO<sub>2</sub> is lost for two reactions with O<sub>2</sub>, so halve it first."
+      "why": "That compares the losses themselves. Turn each one into a share of the uptake in 2% O<sub>2</sub> first."
      }
     ]
    }
@@ -586,19 +622,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The Calvin cycle uses 3 ATP for each CO<sub>2</sub>, and the C<sub>4</sub> step adds 2. Set up the ATP a corn plant uses to fix 6 CO<sub>2</sub>.",
+   "q": "The Calvin cycle uses 3 ATP for each CO<sub>2</sub>, and the C<sub>4</sub> step adds 2. Set up the ATP a corn plant uses to fix 14 CO<sub>2</sub>.",
    "why": {
-    "correct": "6 × (3 + 2) = 30 ATP, against 18 in a C<sub>3</sub> plant that has no photorespiration."
+    "correct": "14 × (3 + 2) = 70 ATP, against 42 in a C<sub>3</sub> plant that has no photorespiration."
    },
    "setup": {
-    "answer": "6*(3+2)",
+    "answer": "14*(3+2)",
     "mistakes": [
      {
-      "expr": "6*3",
+      "expr": "14*3",
       "why": "That is a C<sub>3</sub> plant. Add the 2 ATP of the extra step."
      },
      {
-      "expr": "6*3+2",
+      "expr": "14*3+2",
       "why": "The extra 2 ATP are needed for each CO<sub>2</sub>, not once."
      }
     ],
@@ -606,7 +642,7 @@
      "from": {
       "fn": "mul",
       "args": [
-       6,
+       14,
        {
         "fn": "add",
         "args": [
