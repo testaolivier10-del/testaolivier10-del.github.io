@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "ventilation-perfusion-s1": {
+   "kind": "quantitative",
+   "title": "Three groups of alveoli",
+   "text": "One invented lung has three groups of alveoli. Values are at rest on room air.",
+   "invented": true,
+   "table": {
+    "caption": "Air and blood in three parts of a lung (invented data for practice)",
+    "cols": [
+     "Group",
+     "Alveolar ventilation (L/min)",
+     "Blood flow (L/min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.7",
+      "3.0"
+     ],
+     [
+      "2",
+      "0.3",
+      "1.5"
+     ],
+     [
+      "3",
+      "1.4",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "ventilation-perfusion-s2": {
+   "kind": "quantitative",
+   "title": "Blood that never met air",
+   "text": "A plug of mucus blocks the airway to one lobe of an invented patient. The lobe collapses, but some blood still goes through it. Oxygen content is in mL per dL.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen content at three places (invented data for practice)",
+    "cols": [
+     "Blood",
+     "Oxygen content (mL/dL)"
+    ],
+    "rows": [
+     [
+      "Leaving alveoli that work well",
+      "20.0"
+     ],
+     [
+      "Mixed venous",
+      "15.0"
+     ],
+     [
+      "Arterial",
+      "18.6"
+     ]
+    ]
+   }
+  },
+  "ventilation-perfusion-s3": {
+   "kind": "visual",
+   "title": "From the top of the lung to the bottom",
+   "text": "The graph shows, for a person sitting upright, how much air and how much blood each slice of lung gets. Values are for equal volumes of lung, in relative units.",
+   "invented": true,
+   "figure": "ventilation-perfusion-height"
+  },
+  "ventilation-perfusion-s4": {
+   "kind": "quantitative",
+   "title": "Four people with a low oxygen pressure",
+   "text": "Four invented young adults have too little oxygen in their arteries. The alveolar value was worked out with the alveolar gas equation. The last column is arterial P<sub>O2</sub> after 15 minutes on pure oxygen, where it was tried.",
+   "invented": true,
+   "table": {
+    "caption": "Blood gases (invented data for practice)",
+    "cols": [
+     "Person",
+     "Arterial P<sub>CO2</sub> (mmHg)",
+     "Alveolar P<sub>O2</sub> (mmHg)",
+     "Arterial P<sub>O2</sub> (mmHg)",
+     "On pure oxygen (mmHg)"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "62",
+      "72",
+      "64",
+      "not tried"
+     ],
+     [
+      "Ben",
+      "30",
+      "63",
+      "56",
+      "not tried"
+     ],
+     [
+      "Cleo",
+      "35",
+      "106",
+      "54",
+      "540"
+     ],
+     [
+      "Dov",
+      "33",
+      "108",
+      "50",
+      "74"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-ventilation-perfusion-1",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do small arteries in the lungs respond when the alveoli around them hold little oxygen?",
+   "options": [
+    "They widen, as arterioles in a working muscle do",
+    "They stay as they were, since nerves set their width",
+    "They narrow, which sends the blood to other alveoli",
+    "They close for good, and new vessels grow elsewhere"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The opposite response from the rest of the body, and it makes sense when you ask what the blood is there for.",
+    "options": [
+     "In muscle, low oxygen means a need for blood. In the lung it means a poor place to send it.",
+     "The response is local and also happens in a lung without nerves.",
+     "Right: blood is turned away from places with little to offer.",
+     "The narrowing lets go when the oxygen returns."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-2",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the V/Q ratio of the whole lung?",
+   "stimulus": "ventilation-perfusion-s1",
+   "why": {
+    "correct": "(2.7 + 0.3 + 1.4)/(3.0 + 1.5 + 0.5) = 4.4/5.0 = 0.88."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.4,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        0.9,
+        0.2,
+        2.8
+       ]
+      },
+      "why": "That averages three ratios. Add up the air and the blood first, then divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-3",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The V/Q of the whole lung is close to the usual 0.8. Why can the arterial blood still be low in oxygen?",
+   "stimulus": "ventilation-perfusion-s1",
+   "options": [
+    "The ratio of the whole lung is what sets arterial oxygen",
+    "Group 2 gets 30% of the blood and only 7% of the air",
+    "Group 3 gets so much air that it dries out the blood",
+    "Group 1 gets less air per liter of blood than group 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts is the match in each place, not the average.",
+    "options": [
+     "A good total can hide a bad match inside.",
+     "Right: a large stream of poorly supplied blood joins the rest.",
+     "Extra air is wasted, but it does not harm the blood.",
+     "Its ratio is 0.9, against 0.2 for group 2."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-4",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gas pressures belong to the alveoli of group 2?",
+   "stimulus": "ventilation-perfusion-s1",
+   "options": [
+    "P<sub>O2</sub> 128 and P<sub>CO2</sub> 28 mmHg",
+    "P<sub>O2</sub> 100 and P<sub>CO2</sub> 40 mmHg",
+    "P<sub>O2</sub> 128 and P<sub>CO2</sub> 45 mmHg",
+    "P<sub>O2</sub> 52 and P<sub>CO2</sub> 45 mmHg"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A low ratio pulls alveolar gas toward venous blood. A high ratio pulls it toward inspired air.",
+    "options": [
+     "That is a group with a lot of air for little blood, such as group 3.",
+     "That is a well matched group.",
+     "The two move in opposite directions when the ratio changes.",
+     "Right: little fresh air, so the values lie close to those of venous blood, 40 and 46."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-5",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The arteries to group 2 narrow, and 1.0 L/min of its blood moves to group 3. What is the result?",
+   "stimulus": "ventilation-perfusion-s1",
+   "options": [
+    "Group 2 rises to a ratio of 0.6 and group 3 falls to 0.9",
+    "Group 2 falls to a ratio of 0.1 and group 3 rises to 4.0",
+    "Both ratios stay as they were, because the total flow is the same",
+    "Group 2 rises to a ratio of 0.6 and group 3 loses its blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is what hypoxic pulmonary vasoconstriction does all the time, in small steps.",
+    "options": [
+     "Right: 0.3/0.5 and 1.4/1.5. Both are closer to a good match.",
+     "Less blood for the same air raises the ratio.",
+     "The total is the same, but each group has a new share.",
+     "Group 3 gains blood. It does not lose any."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-6",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the cardiac output passes the lungs without gaining oxygen?",
+   "stimulus": "ventilation-perfusion-s2",
+   "why": {
+    "correct": "(20.0 − 18.6)/(20.0 − 15.0) = 1.4/5.0 = 0.28 = 28%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        18.6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          18.6,
+          15
+         ]
+        },
+        5
+       ]
+      },
+      "why": "That is the share that did pick up oxygen. The rest is the shunt."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.4,
+        20
+       ]
+      },
+      "why": "Divide by the full gain, 20.0 − 15.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-7",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The patient breathes pure oxygen, and arterial P<sub>O2</sub> hardly improves. Why?",
+   "stimulus": "ventilation-perfusion-s2",
+   "options": [
+    "The oxygen is toxic and shuts down the healthy alveoli",
+    "The healthy alveoli keep the same P<sub>O2</sub> as they had before",
+    "It does not reach the shunted blood, and the rest was full",
+    "The blood flow to the collapsed lobe rises to match the oxygen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A poor answer to oxygen is the mark of a shunt. In the other causes, some oxygen gets to every alveolus.",
+    "options": [
+     "Harm from high oxygen takes many hours to appear.",
+     "Theirs rises to over 600 mmHg.",
+     "Right: hemoglobin leaving good alveoli was already almost full, so it can add little.",
+     "No oxygen gets into that lobe, so nothing there calls for more flow."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-8",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The lobe narrows its arteries, and the shunt drops to 10% of the cardiac output. The other contents stay the same. What is the arterial oxygen content now, in mL/dL?",
+   "stimulus": "ventilation-perfusion-s2",
+   "why": {
+    "correct": "Mix the two streams: 0.90 × 20.0 + 0.10 × 15.0 = 18.0 + 1.5 = 19.5 mL/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.9,
+        20
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL per dL",
+     "mL"
+    ],
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 17.5,
+      "why": "That is an even mix. Weigh each content by its share of the flow."
+     },
+     {
+      "value": 18,
+      "why": "That leaves out the oxygen that the shunted blood still carries, 0.10 × 15.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-9",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the V/Q ratio at the very top?",
+   "stimulus": "ventilation-perfusion-s3",
+   "why": {
+    "correct": "Air 0.6 and blood 0.2: 0.6/0.2 = 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.35,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.6
+       ]
+      },
+      "why": "Upside down. Ventilation goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-10",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the upright lung has the highest alveolar P<sub>O2</sub>, and why?",
+   "stimulus": "ventilation-perfusion-s3",
+   "options": [
+    "The top, because it gets more air than blood",
+    "The bottom, because it gets the largest amount of air",
+    "The bottom, because it gets the largest flow of blood",
+    "The middle, because the air and the blood are equal there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alveolar gas depends on the ratio, not on the amount of air alone.",
+    "options": [
+     "Right: about 130 mmHg there, against 89 at the bottom.",
+     "It gets even more blood, so its ratio is low.",
+     "More blood takes away more oxygen.",
+     "The ratio there is near 1, below that of the top."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-11",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The person lies down flat. What happens to the difference between the top and the bottom end of the lungs?",
+   "stimulus": "ventilation-perfusion-s3",
+   "options": [
+    "It grows, because the heart is now higher than the lungs",
+    "It turns around, with most of the blood now at the top end",
+    "It stays, because the vessels at the top are narrower",
+    "It shrinks, because gravity no longer pulls along that line"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The low pressure in lung arteries, a mean near 15 mmHg, is just enough to lift blood to the top when upright.",
+    "options": [
+     "Lying down puts the heart and the lungs at about the same height.",
+     "Gravity now pulls from front to back, not toward the top end.",
+     "The vessels are alike. Low pressure keeps those at the top pressed shut.",
+     "Right: the difference is now between the front and the back."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-12",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which person breathes too little, with lungs that work well?",
+   "stimulus": "ventilation-perfusion-s4",
+   "options": [
+    "Ben",
+    "Ada",
+    "Dov",
+    "Cleo"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "High carbon dioxide and a small A–a difference: the lungs pass on what little they get.",
+    "options": [
+     "His P<sub>CO2</sub> is low, so he breathes a lot. The low alveolar value comes from thin air.",
+     "Right: a high P<sub>CO2</sub> and a small gap of 8 mmHg.",
+     "A gap of 58 mmHg shows a problem in the lungs.",
+     "A gap of 52 mmHg shows a problem in the lungs, and P<sub>CO2</sub> is low."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-13",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cleo and Dov look alike on room air. What does pure oxygen show?",
+   "stimulus": "ventilation-perfusion-s4",
+   "options": [
+    "Cleo has the shunt, because oxygen helped so much",
+    "Both have thin air to breathe, because oxygen helped both",
+    "Dov has a large shunt, and Cleo has V/Q mismatch",
+    "Dov has weak breathing muscles, and Cleo has a thick wall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A slow diffusion problem also improves with oxygen, so more tests are needed to tell it from mismatch.",
+    "options": [
+     "A shunt hardly answers to oxygen.",
+     "Then the A–a difference would be small, and here it is over 50.",
+     "Right: even badly aired alveoli fill up with pure oxygen in time. Blood that meets no alveoli gains nothing.",
+     "Weak muscles would raise P<sub>CO2</sub>. His is low."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-14",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the A–a difference of Ben, in mmHg? What does it point to?",
+   "stimulus": "ventilation-perfusion-s4",
+   "why": {
+    "correct": "63 − 56 = 7 mmHg, an ordinary value. With a low P<sub>CO2</sub>, this fits healthy lungs at high altitude."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      63,
+      56
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That subtracts carbon dioxide. Take alveolar minus arterial oxygen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-15",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mean pressure is 15 mmHg in the pulmonary artery and 8 mmHg in the left atrium. Cardiac output is 5.6 L/min. What is the pulmonary vascular resistance, in mmHg per L/min?",
+   "why": {
+    "correct": "(15 − 8)/5.6 = 1.25 mmHg per L/min. The systemic value is about 17, more than ten times higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        15,
+        8
+       ]
+      },
+      5.6
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg/(L/min)",
+    "units": [
+     "mmHg min/L",
+     "mmHg per L/min"
+    ],
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        5.6
+       ]
+      },
+      "why": "Use the difference between the two ends, 15 − 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-16",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "During a hard run, blood flow through the lungs triples. Mean pressure in the pulmonary artery rises from 15 to only about 25 mmHg. Why so little?",
+   "options": [
+    "The right ventricle beats too weakly to raise it further",
+    "The arteries of the lungs narrow and hold the blood back",
+    "The blood gets thinner in exercise and flows more easily",
+    "Closed capillaries open and open ones widen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pressure = flow × resistance. The flow goes up and the resistance comes down.",
+    "options": [
+     "It pumps three times as much, so it is working hard.",
+     "That would raise the pressure.",
+     "If anything, sweating makes it a little thicker.",
+     "Right: more paths in parallel and wider ones lower the resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-ventilation-perfusion-17",
+   "unit": "gas-exchange-transport",
+   "topic": "ventilation-perfusion",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "V/Q mismatch lowers arterial oxygen but often leaves arterial carbon dioxide normal. Which statements help to explain this? Select all that apply.",
+   "options": [
+    "Alveoli with extra air can blow off extra carbon dioxide",
+    "Carbon dioxide depends on blood flow and not on ventilation",
+    "Alveoli with extra air can load their blood with twice the oxygen",
+    "The person breathes more, which clears more carbon dioxide"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Extra air in one place can make up for lost carbon dioxide removal in another, but not for lost oxygen.",
+    "options": [
+     "Right: this makes up for the carbon dioxide left by the others.",
+     "Not right: ventilation sets it. That is why extra breathing helps.",
+     "Not right: hemoglobin is already almost full there.",
+     "Right: rising carbon dioxide drives breathing until it is back to normal."
+    ]
+   }
+  }
+ ]
+}
