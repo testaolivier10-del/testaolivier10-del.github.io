@@ -1,0 +1,169 @@
+{
+ "id": "frq-extra-carbon-dioxide",
+ "type": "problem",
+ "points": 9,
+ "title": "Breathing air with extra carbon dioxide",
+ "units": [
+  "physiology-foundations"
+ ],
+ "topics": [
+  "feedback-loops",
+  "homeostasis"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Air with extra carbon dioxide",
+  "invented": true,
+  "text": "Two volunteers breathe air to which a little carbon dioxide has been added. This would raise the carbon dioxide level of their arterial blood from 40 to 65 mmHg if breathing did not change. Volunteer 1 is healthy. In volunteer 2 the cells in the brain that sense carbon dioxide work poorly. The table shows the values after ten minutes.",
+  "table": {
+   "caption": "Response to added carbon dioxide (invented data for practice)",
+   "cols": [
+    "",
+    "Volunteer 1",
+    "Volunteer 2"
+   ],
+   "rows": [
+    [
+     "Carbon dioxide in arterial blood before (mmHg)",
+     "40",
+     "40"
+    ],
+    [
+     "After ten minutes (mmHg)",
+     "45",
+     "55"
+    ],
+    [
+     "Air breathed before (L/min)",
+     "6",
+     "6"
+    ],
+    [
+     "After ten minutes (L/min)",
+     "30",
+     "11"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the regulated variable, the sensor and the effector in this control system.",
+   "rubric": [
+    {
+     "point": "Regulated variable: carbon dioxide in arterial blood.",
+     "accept": [
+      "the carbon dioxide level of the blood"
+     ]
+    },
+    {
+     "point": "Sensor: the cells in the brain that sense carbon dioxide.",
+     "accept": [
+      "cells that detect carbon dioxide"
+     ]
+    },
+    {
+     "point": "Effector: the breathing muscles.",
+     "accept": [
+      "the muscles that move the chest",
+      "the diaphragm"
+     ]
+    }
+   ],
+   "sample": "The regulated variable is the carbon dioxide level of the arterial blood. The sensors are the cells in the brain that sense carbon dioxide. The effectors are the breathing muscles, which move more air and so remove more carbon dioxide."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the feedback gain in volunteer 1 and in volunteer 2.",
+   "rubric": [
+    {
+     "point": "Volunteer 1: the correction is 20 mmHg and the error left is 5 mmHg, so the gain is 4.",
+     "accept": [
+      "4",
+      "−4 if negative feedback is written with a minus sign"
+     ]
+    },
+    {
+     "point": "Volunteer 2: the correction is 10 mmHg and the error left is 15 mmHg, so the gain is 0.67.",
+     "accept": [
+      "about 0.7",
+      "2/3"
+     ]
+    }
+   ],
+   "sample": "Without control the level would rise by 65 − 40 = 25 mmHg. In volunteer 1 it rises by 5, so 20 is corrected: 20/5 = 4. In volunteer 2 it rises by 15, so 10 is corrected: 10/15 = 0.67.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       20,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 5,
+       "why": "That is 25 divided by 5. Use the correction, 25 − 5 = 20, on top."
+      },
+      {
+       "value": 0.25,
+       "why": "That is upside down. Divide the correction by the error left."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In volunteer 1 the level stays at 45 mmHg and does not return to 40 as long as the air contains extra carbon dioxide. Explain why.",
+   "rubric": [
+    {
+     "point": "The extra breathing is driven by the error, the difference between the actual level and the set point.",
+     "accept": [
+      "without an error there is no response"
+     ]
+    },
+    {
+     "point": "If the level went back to 40, breathing would slow down and the level would rise again.",
+     "accept": [
+      "some error must remain while the disturbance lasts"
+     ]
+    }
+   ],
+   "sample": "The breathing muscles work harder because the level is above the set point. If the level fell back to 40 mmHg, the error would be zero and breathing would return to 6 L/min. The extra carbon dioxide in the air would then raise the level again. So a small error remains."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "At the start of a bicycle ride, breathing goes up within the first seconds, before the carbon dioxide level of the blood has changed. Name this kind of control, and give one advantage and one weakness of it.",
+   "rubric": [
+    {
+     "point": "Feedforward control.",
+     "accept": [
+      "feedforward"
+     ]
+    },
+    {
+     "point": "Advantage: it acts before an error arises, so the error stays small. Weakness: it can be wrong in size or come without the expected change, so feedback still has to check it.",
+     "accept": [
+      "any correct advantage together with a correct weakness"
+     ]
+    }
+   ],
+   "sample": "This is feedforward control. It starts before the blood changes, so carbon dioxide hardly builds up. But it is a guess: if the ride is easier than expected, the person breathes too much, and feedback has to correct it."
+  }
+ ]
+}
