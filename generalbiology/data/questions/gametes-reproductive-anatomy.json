@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "gametes-reproductive-anatomy-s1": {
+   "kind": "quantitative",
+   "title": "Cells on the way to a sperm",
+   "text": "A technician sorts human cells from a testis by their DNA content. A body cell before it copies its DNA holds 6.6 picograms (pg). Chromosomes are counted under the microscope.",
+   "invented": true,
+   "table": {
+    "caption": "Four cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Chromosomes",
+     "DNA (pg)"
+    ],
+    "rows": [
+     [
+      "W",
+      "46",
+      "6.6"
+     ],
+     [
+      "X",
+      "46",
+      "13.2"
+     ],
+     [
+      "Y",
+      "23",
+      "6.6"
+     ],
+     [
+      "Z",
+      "23",
+      "3.3"
+     ]
+    ]
+   }
+  },
+  "gametes-reproductive-anatomy-s2": {
+   "kind": "quantitative",
+   "title": "A supply that shrinks",
+   "text": "The table gives the approximate number of oocytes in both human ovaries at four times of life.",
+   "source": "MSD Manual, How Many Eggs (approximate counts); read December 2026",
+   "table": {
+    "caption": "Oocytes over life",
+    "cols": [
+     "Time",
+     "Oocytes, about"
+    ],
+    "rows": [
+     [
+      "fifth month before birth",
+      "7,000,000"
+     ],
+     [
+      "birth",
+      "1,000,000 to 2,000,000"
+     ],
+     [
+      "puberty",
+      "300,000"
+     ],
+     [
+      "menopause, around age 51",
+      "almost none"
+     ]
+    ]
+   }
+  },
+  "gametes-reproductive-anatomy-s3": {
+   "kind": "quantitative",
+   "title": "Three samples",
+   "text": "A clinic looks at three semen samples (invented). A sperm that swims forward is called progressive.",
+   "invented": true,
+   "table": {
+    "caption": "Semen samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Volume (mL)",
+     "Sperm (million per mL)",
+     "Progressive (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.0",
+      "60",
+      "50"
+     ],
+     [
+      "2",
+      "1.5",
+      "80",
+      "10"
+     ],
+     [
+      "3",
+      "4.0",
+      "0",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-gametes-reproductive-anatomy-1",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cell has copied its DNA but has not yet divided?",
+   "stimulus": "gametes-reproductive-anatomy-s1",
+   "options": [
+    "Cell W",
+    "Cell X",
+    "Cell Y",
+    "Cell Z"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Copying doubles the DNA but not the count of chromosomes.",
+    "options": [
+     "It has the DNA of an ordinary body cell before copying.",
+     "Right: 46 chromosomes with two chromatids each, so twice the DNA.",
+     "It has half of the chromosomes, so one division is over.",
+     "It has a quarter of the DNA of cell X. Both divisions are over."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-2",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is cell Y?",
+   "stimulus": "gametes-reproductive-anatomy-s1",
+   "options": [
+    "A cell that is ready for mitosis",
+    "A finished sperm",
+    "A cell between meiosis I and II",
+    "A body cell with chromosomes missing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "23 chromosomes with two chromatids each hold as much DNA as 46 single ones.",
+    "options": [
+     "That has 46 chromosomes and 13.2 pg.",
+     "A sperm has 3.3 pg.",
+     "Right: homologs have separated, but each chromosome still has two chromatids.",
+     "Half of the set is gone in a regular way: one of each pair."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-3",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many cells of type Z does one cell of type X give?",
+   "stimulus": "gametes-reproductive-anatomy-s1",
+   "why": {
+    "correct": "$\\frac{13.2}{3.3} = 4$. Two divisions follow one round of copying."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13.2,
+      3.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is after meiosis I. A second division follows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-4",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A testis starts 25 million cells of type X in one day. If all of them finish, how many sperm carry a Y chromosome?",
+   "stimulus": "gametes-reproductive-anatomy-s1",
+   "why": {
+    "correct": "Each cell gives 4 sperm, 2 with an X and 2 with a Y: $25 \\times 2 = 50$ million. You may type it as 5e7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25000000.0,
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25000000.0,
+        4
+       ]
+      },
+      "why": "That is the number of all sperm. Half of them carry a Y."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-5",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the oocytes of the fifth month are left at puberty?",
+   "stimulus": "gametes-reproductive-anatomy-s2",
+   "why": {
+    "correct": "$\\frac{300{,}000}{7{,}000{,}000} = 0.043$, or about 4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      300000,
+      7000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.35,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          300000,
+          7000000.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that has been lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-6",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 400 eggs are released over a lifetime. What percent of the oocytes present at puberty is that?",
+   "stimulus": "gametes-reproductive-anatomy-s2",
+   "why": {
+    "correct": "$\\frac{400}{300{,}000} = 0.0013$, or 0.13%. All others break down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      400,
+      300000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        300000
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-7",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about the making of new oocytes after birth?",
+   "stimulus": "gametes-reproductive-anatomy-s2",
+   "options": [
+    "Nothing in it points to new ones",
+    "New ones are made from puberty on",
+    "One new oocyte is made each month",
+    "As many are made as are lost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sperm are made fresh each day. Oocytes are as old as the person.",
+    "options": [
+     "Right: the number falls at each step. Most biologists hold that few or none are made after birth, though this has been debated.",
+     "The number keeps falling.",
+     "One is released each month. That is not the same.",
+     "Then the number would stay the same."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-8",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An egg released at age 42 began meiosis before birth. How does this help explain why trisomy 21 is more common with the mother’s age?",
+   "stimulus": "gametes-reproductive-anatomy-s2",
+   "options": [
+    "The egg gets new chromosomes from other cells",
+    "Older eggs are fertilized by two sperm",
+    "The egg has divided too many times",
+    "The proteins that hold homologs together wear out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Meiosis I pauses for decades. The longer the pause, the more can go wrong.",
+    "options": [
+     "Cells do not hand chromosomes to an egg.",
+     "That would add a whole set, not one chromosome.",
+     "It has not divided since before birth.",
+     "Right: after decades the pairs come apart more easily, and nondisjunction becomes more likely."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-9",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many million progressive sperm are in sample 1?",
+   "stimulus": "gametes-reproductive-anatomy-s3",
+   "why": {
+    "correct": "$3.0 \\times 60 = 180$ million sperm, and half of them are progressive: 90 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        60
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is the total. Half of them swim forward."
+     },
+     {
+      "value": 30,
+      "why": "That is per mL. The sample has 3.0 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-10",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sample 3 has a normal volume but no sperm. The testes make sperm as usual. What fits best?",
+   "stimulus": "gametes-reproductive-anatomy-s3",
+   "options": [
+    "The prostate is missing",
+    "The testes lie too far outside the body",
+    "The tubes from the testes are blocked",
+    "The urethra is blocked"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sperm make up just a few percent of the volume.",
+    "options": [
+     "Then the volume would be lower.",
+     "They normally do. That is good for sperm.",
+     "Right: most of the fluid comes from glands beyond the block. After a vasectomy the result is the same.",
+     "Then no fluid would come out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-11",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In sample 2 the sperm have normal heads, but most do not swim. Under the electron microscope the middle piece looks empty. What is missing?",
+   "stimulus": "gametes-reproductive-anatomy-s3",
+   "options": [
+    "Mitochondria",
+    "Ribosomes",
+    "A nucleus",
+    "Chloroplasts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sperm is a nucleus with an engine and a tail.",
+    "options": [
+     "Right: they fill the middle piece and supply ATP for the tail.",
+     "A finished sperm makes almost no protein.",
+     "It sits in the head, which is normal here.",
+     "No animal cell has its own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-12",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does fertilization normally take place in humans?",
+   "options": [
+    "In the ovary",
+    "In a uterine tube",
+    "In the uterus",
+    "In the vagina"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cilia and muscle of the tube move the egg toward the uterus.",
+    "options": [
+     "The egg has left the ovary by then.",
+     "Right: the embryo then travels to the uterus for some days.",
+     "The embryo arrives there days later.",
+     "Sperm start there, but the egg does not get that far."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-13",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the sperm.",
+   "why": {
+    "correct": "From the tubules to the epididymis, the vas deferens and the urethra."
+   },
+   "specific": {
+    "frame": "Sperm are made in the ___. They mature and wait in the ___. At ejaculation they pass through the ___ and are mixed with fluid from glands.",
+    "slots": {
+     "a": {
+      "label": "Made in",
+      "options": [
+       "seminiferous tubules",
+       "prostate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a gland that adds fluid."
+      }
+     },
+     "b": {
+      "label": "Mature in",
+      "options": [
+       "epididymis",
+       "uterine tube"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is in the female body."
+      }
+     },
+     "c": {
+      "label": "Pass through",
+      "options": [
+       "vas deferens",
+       "cervix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the lower opening of the uterus."
+      }
+     }
+    },
+    "model": "Sperm are made in the seminiferous tubules, mature in the epididymis and pass through the vas deferens."
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-14",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does oogenesis cut off tiny polar bodies and not make four equal eggs?",
+   "options": [
+    "Polar bodies are needed as food for the sperm",
+    "The oocyte has too few chromosomes for four cells",
+    "Polar bodies grow into the placenta",
+    "One egg keeps nearly all the cytoplasm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The extra sets of chromosomes have to go, but the cytoplasm is too precious to share.",
+    "options": [
+     "They play no such part.",
+     "It has enough for four sets, as in sperm.",
+     "The placenta grows from the embryo and the uterus.",
+     "Right: the embryo lives on these stores in its first days."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-15",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements hold for oogenesis but not for spermatogenesis? Select all that apply.",
+   "options": [
+    "It pauses for years in meiosis I",
+    "It makes haploid cells",
+    "It includes crossing over",
+    "It ends when a sperm enters"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Same divisions, different timing and sharing.",
+    "options": [
+     "Right: from before birth until shortly before the egg is released.",
+     "Not right: both do.",
+     "Not right: both do.",
+     "Right: the oocyte finishes meiosis II after a sperm has entered."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-16",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man sits in hot baths daily for some weeks. Two months later his sperm count is low, and later it recovers. What explains this?",
+   "options": [
+    "Heat dissolved the stored sperm in the prostate",
+    "Making sperm needs a cooler place",
+    "Heat changed his Y chromosome in each cell",
+    "Water entered the testes and diluted the sperm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The delay is a clue to how long it takes to make a sperm.",
+    "options": [
+     "Sperm are not stored there.",
+     "Right: the testes hang outside the body, 2 to 4 °C cooler. Making sperm takes over two months, so the effect shows late.",
+     "Then the count would not recover.",
+     "Water does not pass that way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-gametes-reproductive-anatomy-17",
+   "unit": "reproduction-development",
+   "topic": "gametes-reproductive-anatomy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cat has 38 chromosomes in its body cells. How many chromatids are in a cat’s secondary oocyte, the cell after meiosis I?",
+   "why": {
+    "correct": "Meiosis I leaves 19 chromosomes, and each still has two chromatids: $19 \\times 2 = 38$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        38,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is the number of chromosomes. Each has two chromatids at this stage."
+     },
+     {
+      "value": 76,
+      "why": "That is the primary oocyte, before meiosis I."
+     }
+    ]
+   }
+  }
+ ]
+}
