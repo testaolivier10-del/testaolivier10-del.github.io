@@ -1,0 +1,774 @@
+{
+ "stimuli": {
+  "ecosystem-management-s1": {
+   "kind": "quantitative",
+   "title": "When to mow",
+   "text": "A meadow bird nests in hay fields. In a joint project, farmers and park staff mowed 12 fields on three dates chosen by lot. The birds need on average 2.0 chicks per pair and year to hold their number.",
+   "invented": true,
+   "table": {
+    "caption": "Hay and chicks (invented data for practice)",
+    "cols": [
+     "Mowing date",
+     "Hay (tonnes per ha)",
+     "Chicks per pair"
+    ],
+    "rows": [
+     [
+      "June 1",
+      "5.0",
+      "0.3"
+     ],
+     [
+      "July 1",
+      "4.4",
+      "1.9"
+     ],
+     [
+      "August 1",
+      "3.2",
+      "3.1"
+     ]
+    ]
+   }
+  },
+  "ecosystem-management-s2": {
+   "kind": "quantitative",
+   "title": "Cut now or wait?",
+   "text": "An owner has a forest worth \\$1 million. Left standing, its value grows by 3% a year. The owner could also cut it now and put the money in a bank at 5% a year.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to grow a million (invented data for practice)",
+    "cols": [
+     "Choice",
+     "Growth per year"
+    ],
+    "rows": [
+     [
+      "Let the forest stand",
+      "3%"
+     ],
+     [
+      "Cut and put the money in the bank",
+      "5%"
+     ]
+    ]
+   }
+  },
+  "ecosystem-management-s3": {
+   "kind": "quantitative",
+   "title": "A well that is shared",
+   "text": "A valley pumps its water from the ground. Rain refills the store slowly.",
+   "invented": true,
+   "table": {
+    "caption": "Water under a valley (invented data for practice)",
+    "cols": [
+     "Groundwater",
+     "Million m³"
+    ],
+    "rows": [
+     [
+      "Store",
+      "900"
+     ],
+     [
+      "Refilled per year",
+      "30"
+     ],
+     [
+      "Pumped per year",
+      "45"
+     ],
+     [
+      "Needed per year by the springs that feed a stream",
+      "10"
+     ]
+    ]
+   }
+  },
+  "ecosystem-management-s4": {
+   "kind": "quantitative",
+   "title": "Three ages, one bay",
+   "text": "Divers of three ages were asked how many scallops they gathered per hour when they began. Today everyone gathers about 50.",
+   "invented": true,
+   "table": {
+    "caption": "Memories of a bay (invented data for practice)",
+    "cols": [
+     "Divers",
+     "Began in",
+     "Scallops per hour then"
+    ],
+    "rows": [
+     [
+      "Oldest",
+      "1960",
+      "400"
+     ],
+     [
+      "Middle",
+      "1990",
+      "180"
+     ],
+     [
+      "Youngest",
+      "2020",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-ecosystem-management-1",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets adaptive management apart from trying things out until something works?",
+   "options": [
+    "It is carried out by scientists and not by managers",
+    "It waits until the main facts about a system are known for certain",
+    "It changes the plan each year, whatever the results are",
+    "It states a prediction, then measures the outcome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Management is treated as an experiment, with a prediction, a measurement and a decision.",
+    "options": [
+     "Both take part, often with the people who live there.",
+     "It starts while facts are missing. This is its purpose.",
+     "Change follows from results, not from the calendar.",
+     "Right: so a failure teaches as much as a success."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-2",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percent of the hay does a farmer lose by mowing on August 1 instead of June 1?",
+   "stimulus": "ecosystem-management-s1",
+   "why": {
+    "correct": "$\\frac{5.0 - 3.2}{5.0} = 36\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        3.2
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.2,
+        5
+       ]
+      },
+      "why": "That is what is left. The question asks for the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-3",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hay sells for \\$150 a tonne. What payment per hectare makes up for mowing on August 1 instead of June 1, in dollars?",
+   "stimulus": "ecosystem-management-s1",
+   "why": {
+    "correct": "The loss is 1.8 tonnes per hectare: $1.8 \\times 150 = 270$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        3.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        3.2
+       ]
+      },
+      "why": "That is the income that is left. Pay for the 1.8 tonnes that are lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-4",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that a share of the fields is mowed on August 1 and the rest on June 1, and pairs are spread evenly. Write the setup for the smallest share of August fields that gives 2.0 chicks per pair on average. Then give the number.",
+   "stimulus": "ecosystem-management-s1",
+   "why": {
+    "correct": "With a share <i>x</i>: $0.3 + 2.8x = 2.0$, so $x = \\frac{1.7}{2.8} = 0.61$. About three fields in five."
+   },
+   "setup": {
+    "answer": "(2.0-0.3)/(3.1-0.3)",
+    "mistakes": [
+     {
+      "expr": "(2.0-0.3)/3.1",
+      "why": "Each August field adds 3.1 − 0.3 = 2.8 more than a June field."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         2,
+         0.3
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         3.1,
+         0.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-5",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After two years the project shifts most fields to July and tests strips left standing for the chicks. Which feature makes this adaptive management?",
+   "stimulus": "ecosystem-management-s1",
+   "options": [
+    "The next step is built on the last result",
+    "The farmers are paid for the hay that they lose",
+    "The birds are protected by law in this region",
+    "The fields are mowed later than they were before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Act, measure, adjust, and test the next idea.",
+    "options": [
+     "Right: July came close to the goal at a small loss of hay. The new test may close the gap.",
+     "Payment helps, but it is found in fixed plans as well.",
+     "A law may be the reason for the project, not its method.",
+     "Late mowing alone could be a rule that nobody ever checks."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-6",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the standing forest worth after 20 years, in millions of dollars?",
+   "stimulus": "ecosystem-management-s2",
+   "why": {
+    "correct": "$1.03^{20} = 1.81$ million dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "geoGrow",
+     "args": [
+      1,
+      1.03,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "You added 3% of the first value 20 times. Growth compounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-7",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much more would the owner have after 20 years by cutting now, in millions of dollars?",
+   "stimulus": "ecosystem-management-s2",
+   "why": {
+    "correct": "$1.05^{20} - 1.03^{20} = 2.65 - 1.81 = 0.85$ million dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "geoGrow",
+       "args": [
+        1,
+        1.05,
+        20
+       ]
+      },
+      {
+       "fn": "geoGrow",
+       "args": [
+        1,
+        1.03,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "geoGrow",
+       "args": [
+        1,
+        1.05,
+        20
+       ]
+      },
+      "why": "That is the whole sum in the bank. Subtract the value of the forest."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "geoGrow",
+         "args": [
+          1,
+          1.02,
+          20
+         ]
+        },
+        1
+       ]
+      },
+      "why": "Do not subtract the rates. Find both values and subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-8",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this example show about slow-growing resources such as old forests or whales?",
+   "stimulus": "ecosystem-management-s2",
+   "options": [
+    "They are safe with an owner, since owners think of the future",
+    "They should be cut, since the bank is better for people as a whole",
+    "Profit alone can favor using them up, even for a sole owner",
+    "They would grow faster if the bank paid a lower rate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The problem is not just open access. Rules or payments for other services can change the sum.",
+    "options": [
+     "This owner earns more by cutting everything.",
+     "The sum leaves out water, birds, carbon and the people who come later.",
+     "Right: if the stock grows more slowly than money does, waiting costs money.",
+     "The rate of the bank changes the choice, not the trees."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-9",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "At this rate, after how many years is the store empty?",
+   "stimulus": "ecosystem-management-s3",
+   "why": {
+    "correct": "The store shrinks by 45 − 30 = 15 million m³ per year: $\\frac{900}{15} = 60$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "You left out the 30 that flows in each year."
+     },
+     {
+      "value": 30,
+      "why": "That uses the inflow alone. The store shrinks by the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-10",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By how many percent must pumping fall so that the store stays level and the springs get their 10?",
+   "stimulus": "ecosystem-management-s3",
+   "why": {
+    "correct": "With a level store, 30 comes in and 10 leaves by the springs. That leaves 20 to pump. $\\frac{45 - 20}{45} = 56\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        20
+       ]
+      },
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        45
+       ]
+      },
+      "why": "That keeps the store level and leaves nothing for the springs."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        30
+       ]
+      },
+      "why": "Compare the cut with the pumping, 45, not with the inflow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-11",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the language of natural capital, what is the valley doing now?",
+   "stimulus": "ecosystem-management-s3",
+   "options": [
+    "It lives on the interest and leaves the capital alone",
+    "It uses up capital and counts it as income",
+    "It adds to the capital, since the farms are growing",
+    "It has no capital, since the rain is free"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Income is what you can take each year without having less next year.",
+    "options": [
+     "That would be pumping no more than flows in.",
+     "Right: a third of the water pumped each year comes out of the store.",
+     "The store of water gets smaller each year.",
+     "The store of 900 million m³ is the capital, whatever the price."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-12",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percent have catches fallen since the youngest divers began?",
+   "stimulus": "ecosystem-management-s4",
+   "why": {
+    "correct": "$\\frac{60 - 50}{60} = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        60
+       ]
+      },
+      "why": "That is the share left, not the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-13",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "And since the oldest divers began?",
+   "stimulus": "ecosystem-management-s4",
+   "why": {
+    "correct": "$\\frac{400 - 50}{400} = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      350,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        400
+       ]
+      },
+      "why": "That is the share left, not the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-14",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The youngest divers say that the bay is \"nearly as good as ever\". What risk does this carry for a management plan?",
+   "stimulus": "ecosystem-management-s4",
+   "options": [
+    "The plan would close the bay, though it is healthy",
+    "The plan would copy the rules of the oldest divers",
+    "The plan would leave scallops out of its list of species in the bay",
+    "The plan would take the poor state of 2020 as its goal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Old records, shells in mud and the memory of elders help to set an honest goal.",
+    "options": [
+     "They think it is healthy, so they would not ask for that.",
+     "They compare with 2020, not with 1960.",
+     "They do gather scallops there.",
+     "Right: this is a shifting baseline. A low start makes a low goal look good."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-15",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemical is suspected to harm the eggs of river fish. Studies are few. Complete the statement.",
+   "why": {
+    "correct": "Waiting is a decision as well, with risks of its own."
+   },
+   "specific": {
+    "frame": "The precautionary principle says that ___ certainty is not a reason to wait if the harm could be ___. It ___ what level of risk is acceptable. People have to decide that.",
+    "slots": {
+     "a": {
+      "label": "Certainty",
+      "options": [
+       "a lack of full",
+       "a high level of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "High certainty would be a reason to act in any case."
+      }
+     },
+     "b": {
+      "label": "Harm",
+      "options": [
+       "serious or lasting",
+       "small and brief"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For small, brief harm, waiting for better data costs little."
+      }
+     },
+     "c": {
+      "label": "It",
+      "options": [
+       "does not say",
+       "states exactly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a guide for acting under doubt and gives no number."
+      }
+     }
+    },
+    "model": "The precautionary principle says that a lack of full certainty is not a reason to wait if the harm could be serious or lasting. It does not say what level of risk is acceptable. People have to decide that."
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-16",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report of September 2025 judged seven of nine planetary boundaries to be crossed, among them those for climate and for nutrient flows. What does \"crossed\" mean here?",
+   "options": [
+    "The process has stopped, and people have no way to start it again",
+    "The risk of large and lasting change is now higher",
+    "The Earth will no longer support people from this year on",
+    "The countries of the world have agreed to stop the change"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The ozone layer is on the safe side again because countries acted.",
+    "options": [
+     "Climate and nutrient flows go on. They are changing.",
+     "Right: a boundary marks a zone of rising risk. It is not a cliff edge.",
+     "The boundaries say nothing of this kind.",
+     "A boundary is an estimate by scientists and not a treaty."
+    ]
+   }
+  },
+  {
+   "id": "eco-ecosystem-management-17",
+   "unit": "conservation-ecology",
+   "topic": "ecosystem-management",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lake has been managed for one goal: the largest catch of trout. Which steps belong to a change toward ecosystem management? Select all that apply.",
+   "options": [
+    "Set the trout quota with the loons in mind that feed on them",
+    "Stock more trout from a hatchery so that the quota can rise",
+    "Bring farmers from the catchment to the table",
+    "Draw the border of the plan at the shore of the lake"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Borders follow nature, and goals include more than one product.",
+    "options": [
+     "Right: links between species enter the plan.",
+     "That is still one species and one goal.",
+     "Right: what they put on their fields reaches the lake.",
+     "The lake depends on the land that drains into it."
+    ]
+   }
+  }
+ ]
+}
