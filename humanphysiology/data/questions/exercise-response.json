@@ -1,0 +1,803 @@
+{
+ "stimuli": {
+  "exercise-response-s1": {
+   "kind": "quantitative",
+   "title": "A rower in four steps",
+   "text": "An invented rower works on a rowing machine at three loads, five minutes each. The last one is the hardest the rower can keep up. Values are from the end of each step.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen use and the heart (invented data for practice)",
+    "cols": [
+     "Step",
+     "Oxygen use (L/min)",
+     "Heart rate (beats/min)",
+     "Stroke volume (mL)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "0.26",
+      "60",
+      "80"
+     ],
+     [
+      "Easy",
+      "1.50",
+      "110",
+      "112"
+     ],
+     [
+      "Hard",
+      "2.80",
+      "158",
+      "118"
+     ],
+     [
+      "Hardest",
+      "3.60",
+      "188",
+      "117"
+     ]
+    ]
+   }
+  },
+  "exercise-response-s2": {
+   "kind": "quantitative",
+   "title": "Pedaling and gripping",
+   "text": "A volunteer is measured at rest, while pedaling a bicycle, and while squeezing a handle at a third of full force. Take right atrial pressure as 0.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of effort (invented data for practice)",
+    "cols": [
+     "",
+     "Rest",
+     "Pedaling",
+     "Gripping"
+    ],
+    "rows": [
+     [
+      "Heart rate (beats/min)",
+      "66",
+      "150",
+      "96"
+     ],
+     [
+      "Systolic pressure (mmHg)",
+      "118",
+      "178",
+      "162"
+     ],
+     [
+      "Diastolic pressure (mmHg)",
+      "76",
+      "76",
+      "108"
+     ],
+     [
+      "Cardiac output (L/min)",
+      "5.2",
+      "17.5",
+      "6.6"
+     ]
+    ]
+   }
+  },
+  "exercise-response-s3": {
+   "kind": "quantitative",
+   "title": "A cuff at the end of the grip",
+   "text": "Volunteers squeeze a handle for two minutes and let go. On one day nothing else happens. On another day a cuff on the upper arm is pumped up just before they let go, so that blood stays trapped in the forearm.",
+   "invented": true,
+   "table": {
+    "caption": "What stays when the muscle rests (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Mean arterial pressure (mmHg)",
+     "Heart rate (beats/min)"
+    ],
+    "rows": [
+     [
+      "Before",
+      "92",
+      "64"
+     ],
+     [
+      "End of the grip",
+      "122",
+      "92"
+     ],
+     [
+      "Two minutes later, no cuff",
+      "93",
+      "65"
+     ],
+     [
+      "Two minutes later, with the cuff",
+      "112",
+      "66"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-exercise-response-1",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is central command?",
+   "options": [
+    "A reflex that starts in the carotid sinus",
+    "A brain signal that goes to heart and muscles together",
+    "A hormone that the brain releases into the blood in hard work",
+    "A message from tired muscles to the medulla"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is feedforward control: the heart speeds up before anything in the blood has changed.",
+    "options": [
+     "That is the baroreceptor reflex.",
+     "Right: the plan to move also speeds the heart and the breathing.",
+     "It travels in nerves, not in the blood.",
+     "That is the exercise pressor reflex. It runs the other way."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-2",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cardiac output at the hard step, in L/min?",
+   "stimulus": "exercise-response-s1",
+   "why": {
+    "correct": "158 × 118 = 18,644 mL/min, or 18.6 L/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cardiacOutput",
+     "args": [
+      158,
+      118
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 18644,
+      "why": "That is in mL/min. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-3",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the oxygen that each liter of blood gives up at the hardest step, in mL of oxygen per L of blood. Then give the number.",
+   "stimulus": "exercise-response-s1",
+   "why": {
+    "correct": "Cardiac output is 188 × 0.117 L = 22.0 L/min. 3600 mL/min ÷ 22.0 L/min = 164 mL per L, more than three times the resting value."
+   },
+   "setup": {
+    "answer": "3600 / (188 * 0.117)",
+    "mistakes": [
+     {
+      "expr": "260 / (60 * 0.080)",
+      "why": "That is the resting step. Take the last row."
+     },
+     {
+      "expr": "188 * 0.117 / 3600",
+      "why": "This is upside down. Oxygen use goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3600,
+       {
+        "fn": "cardiacOutput",
+        "args": [
+         188,
+         117
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "hph-exercise-response-4",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From the easy step to the hardest, oxygen use goes up 2.4 times. What contributes most?",
+   "stimulus": "exercise-response-s1",
+   "options": [
+    "Heart rate, which rises about 1.7 times",
+    "Stroke volume, which keeps climbing to the end",
+    "Extraction, which more than doubles",
+    "Arterial oxygen content, which rises with breathing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In most untrained people stroke volume levels off at around half of the highest oxygen use. After that, heart rate does the work.",
+    "options": [
+     "Right: extraction adds about 1.35 times, and stroke volume almost nothing.",
+     "It goes from 112 to 117 mL. It had done its rising before the easy step was over.",
+     "It goes from 122 to 164 mL per L, about 1.35 times.",
+     "Arterial blood is nearly saturated at rest. There is no room for a large rise."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-5",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oxygen use rises 13.8 times from rest to the hardest step. Cardiac output accounts for a factor of 4.58. What factor is left for oxygen extraction?",
+   "stimulus": "exercise-response-s1",
+   "why": {
+    "correct": "Oxygen use = output × extraction, so the factors multiply: 13.8/4.58 = 3.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3.6,
+        0.26
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "cardiacOutput",
+         "args": [
+          188,
+          117
+         ]
+        },
+        {
+         "fn": "cardiacOutput",
+         "args": [
+          60,
+          80
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.846,
+        4.5825
+       ]
+      },
+      "why": "The two factors multiply. Divide instead of subtracting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-6",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean arterial pressure during gripping, in mmHg?",
+   "stimulus": "exercise-response-s2",
+   "why": {
+    "correct": "108 + (162 − 108)/3 = 126 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "map",
+     "args": [
+      162,
+      108
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        162,
+        108
+       ]
+      },
+      "why": "Diastole counts more. Add a third of the pulse pressure to the diastolic value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-7",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total peripheral resistance during pedaling, in mmHg per L/min?",
+   "stimulus": "exercise-response-s2",
+   "why": {
+    "correct": "MAP is 76 + 102/3 = 110 mmHg. 110/17.5 = 6.3 mmHg per L/min. At rest it was 90/5.2 = 17.3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "tpr",
+     "args": [
+      {
+       "fn": "map",
+       "args": [
+        178,
+        76
+       ]
+      },
+      0,
+      17.5
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg per L/min",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "tpr",
+       "args": [
+        {
+         "fn": "map",
+         "args": [
+          118,
+          76
+         ]
+        },
+        0,
+        5.2
+       ]
+      },
+      "why": "That is the value at rest."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        178,
+        17.5
+       ]
+      },
+      "why": "Use mean arterial pressure, not systolic."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-8",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does diastolic pressure stay the same in pedaling and climb in gripping?",
+   "stimulus": "exercise-response-s2",
+   "options": [
+    "The heart rests between beats in pedaling and not in gripping",
+    "Blood gets thicker when a person grips a handle",
+    "In pedaling a large mass of muscle opens its arterioles",
+    "The baroreceptors are switched off in gripping"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same nerves, different plumbing. In dynamic exercise, open muscle arterioles take the pressure off.",
+    "options": [
+     "It fills between beats in both cases.",
+     "Not in a few minutes, and not enough to matter.",
+     "Right: resistance drops to about a third. A small, squeezed forearm cannot offer that.",
+     "They still work, around a higher level."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-9",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement compares the load on the left ventricle?",
+   "stimulus": "exercise-response-s2",
+   "options": [
+    "Pedaling loads it with neither volume nor pressure",
+    "Gripping is mostly a volume load",
+    "Both load it in the same way",
+    "Pedaling is mostly a volume load, gripping a pressure load"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Afterload rises in static work. In dynamic work the heart handles a lot of blood.",
+    "options": [
+     "It pumps more than three times as much blood as at rest.",
+     "Output rises by little more than a liter a minute.",
+     "One raises flow a lot. The other raises pressure with little extra flow.",
+     "Right: the two kinds of load shape the heart differently, as the next topic shows."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-10",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the cuff, pressure stays high although the hand is relaxed. What is the best explanation?",
+   "stimulus": "exercise-response-s3",
+   "options": [
+    "Central command goes on after the hand has let go",
+    "Chemicals trapped in the muscle keep exciting its nerve endings",
+    "The cuff squeezes blood out of the arm into the chest",
+    "The arm muscles go on contracting without being noticed by the person"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without the cuff, blood washes the chemicals out, and pressure falls within a minute or two.",
+    "options": [
+     "The volunteer is no longer trying to squeeze. That signal is over.",
+     "Right: this is the part of the exercise pressor reflex that answers to chemicals.",
+     "It traps blood in the arm.",
+     "The hand is relaxed in both conditions."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-11",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the pressure rise during the grip is kept up by the trapped blood?",
+   "stimulus": "exercise-response-s3",
+   "why": {
+    "correct": "20 of the 30 mmHg remain: 67%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        112,
+        92
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        122,
+        92
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        112,
+        122
+       ]
+      },
+      "why": "Compare the rises above the starting value, not the pressures themselves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-12",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heart rate falls back in both conditions. What does this suggest about the fast heart during the grip?",
+   "stimulus": "exercise-response-s3",
+   "options": [
+    "It came mostly from central command",
+    "It came mostly from chemicals in the muscle",
+    "It came mostly from a low arterial pressure",
+    "It came mostly from a lack of blood in the arm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One experiment separates two signals: one stops with the will to move, the other stays with the chemicals.",
+    "options": [
+     "Right: that signal ends when the volunteer lets go, and vagal activity returns.",
+     "They are still trapped, and the heart is slow again.",
+     "Pressure was high, which slows the heart.",
+     "The arm still has none of its own supply with the cuff, and the heart is slow."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-13",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest muscle gets 18% of a cardiac output of 5.0 L/min. In hard exercise it gets 84% of 21 L/min. By what factor does muscle blood flow rise?",
+   "why": {
+    "correct": "17.6 L/min against 0.90 L/min: 19.6 times. Output rises about 4 times and the share about 5 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.84,
+        21
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.18,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        21,
+        5
+       ]
+      },
+      "why": "That is the rise in output alone. The share that goes to muscle changes too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        18
+       ]
+      },
+      "why": "That is the change in share. The output has risen as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-14",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone starts to run up a long hill. Put these events in the order in which they begin.",
+   "options": [
+    "The brain sends its command to the muscles and to the heart",
+    "Local chemicals open the arterioles of the leg muscles",
+    "Core temperature has risen, and skin vessels open"
+   ],
+   "why": {
+    "correct": "Less than a second, then seconds, then many minutes. Feedforward comes first, local control next, heat last."
+   }
+  },
+  {
+   "id": "hph-exercise-response-15",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A cyclist uses 3.0 L of oxygen a minute. Each liter releases 20 kJ, and 22% of the energy becomes work on the pedals. How many watts of heat does the body make? (1 W is 1 J/s.)",
+   "why": {
+    "correct": "3.0 × 20,000 J = 60,000 J a minute. 78% of that is 46,800 J, and divided by 60 s it is 780 W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        20000,
+        0.78
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "tol": 10,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          20000,
+          0.22
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is the work on the pedals. Heat is the other 78%."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          20000
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is all of the energy. Take off the part that becomes work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-16",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person walks briskly. Ventilation triples. What happens to arterial P<sub>CO2</sub>?",
+   "options": [
+    "It rises about three times, and that is what drives breathing",
+    "It falls to a third, as in hyperventilation",
+    "It stays close to 40 mmHg",
+    "It falls at first and then doubles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hyperventilation means breathing too much for the carbon dioxide produced. In moderate exercise that is not the case.",
+    "options": [
+     "A rise of a few mmHg would already be a strong signal. It hardly changes.",
+     "More carbon dioxide is made, and the extra breathing just removes it.",
+     "Right: carbon dioxide production and alveolar ventilation rise together.",
+     "Neither happens. The match is good within the first minutes."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-17",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes help a working muscle to take more oxygen out of each liter of blood? Select all that apply.",
+   "options": [
+    "Its tissue is warmer and more acid, so hemoglobin lets go more easily",
+    "Its fibers make less carbon dioxide",
+    "More of its capillaries carry a good flow",
+    "Its veins hold blood back"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A steeper gradient, a shorter path and a curve that shifts: the tools of earlier chapters, used together.",
+    "options": [
+     "Right: the curve moves to the right just where it is useful.",
+     "Not right: they make much more, and that helps hemoglobin unload.",
+     "Right: oxygen has a shorter way to go, and there is more surface.",
+     "Not right: contractions empty the veins and keep blood moving."
+    ]
+   }
+  },
+  {
+   "id": "hph-exercise-response-18",
+   "unit": "integrative-physiology",
+   "topic": "exercise-response",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Forty minutes into a steady run on a warm day, heart rate has climbed from 142 to 156 and stroke volume has fallen. Speed is unchanged. Which statement is right? Select all that apply.",
+   "options": [
+    "Cardiac output has to be much higher than at the start",
+    "The baroreceptors have stopped working",
+    "The muscles need more than twice the oxygen by now",
+    "Plasma has been lost to sweat, and more blood is in the skin"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This is cardiovascular drift. It is stronger in the heat and when fluid is lost.",
+    "options": [
+     "Not right: a faster heart with smaller beats gives about the same output.",
+     "Not right: they are part of the reason why the rate goes up.",
+     "Not right: at the same speed oxygen use changes only a little.",
+     "Right: less blood fills the heart. A faster heart also leaves less time to fill."
+    ]
+   }
+  }
+ ]
+}
