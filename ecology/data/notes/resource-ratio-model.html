@@ -1,0 +1,54 @@
+<p>The competition model of Lotka and Volterra needs a coefficient α for each pair, and you only learn it by letting the two compete. Could you predict the winner from each species alone? In the 1970s and 1980s David Tilman showed a way. Look at what they compete for.</p>
+
+<h2>The lowest level wins</h2>
+<p>Grow one alga in a tank through which water flows slowly. The water brings phosphate and washes some algae out. At first there is plenty of phosphate and the algae increase. As they use it up, growth slows. In the end growth just makes up for the loss, and the phosphate level stays where it is. This level is <b><i>R</i>*</b> (say "R star"), the lowest level on which the species can hold steady.</p>
+<figure id="fig-rstar" data-fig="resource-ratio-model-rstar"><figcaption>Two algae (invented). X grows faster in rich water. Y can live on less.</figcaption></figure>
+<p>Now add a second species with a lower <i>R</i>*. It goes on growing and draws the phosphate below the level that the first one needs. So the rule for one limiting resource is: the species with the lowest <i>R</i>* wins. This is the exclusion principle with a reason attached.</p>
+<p>If growth follows $\mu = \frac{\mu_{max}R}{k + R}$ and the loss rate is <i>m</i>, setting the two equal gives</p>
+<p>$$R^* = \frac{km}{\mu_{max} - m}$$</p>
+<p>Here μ<sub>max</sub> is the highest growth rate, and <i>k</i> is the resource level at which growth is half of that.</p>
+<div class="worked">
+<p><b>Worked problem: grazing changes the winner.</b> Alga 1 has μ<sub>max</sub> = 1.0 per day and <i>k</i> = 3.0 µmol/L. Alga 2 has 0.60 per day and 1.0 µmol/L. Compare them at a loss of 0.10 per day, and at 0.50 per day when grazers are many.</p>
+<p><b>1. Low loss, alga 1:</b> 3.0 × 0.10/0.90 = 0.33 µmol/L.</p>
+<p><b>2. Low loss, alga 2:</b> 1.0 × 0.10/0.50 = 0.20 µmol/L. Alga 2 wins.</p>
+<p><b>3. High loss, alga 1:</b> 3.0 × 0.50/0.50 = 3.0 µmol/L.</p>
+<p><b>4. High loss, alga 2:</b> 1.0 × 0.50/0.10 = 5.0 µmol/L. Now alga 1 wins.</p>
+<p><b>5. The lesson:</b> <i>R</i>* is not fixed. Frugal species win when losses are low, fast ones when losses are high.</p>
+</div>
+
+<h2>Does it work in soil?</h2>
+<p>At Cedar Creek in Minnesota, David Wedin and Tilman grew four grasses alone and in pairs for five years on poor and richer soils. Little bluestem draws soil nitrate down very far. On the poor soils it displaced or greatly reduced two other grasses, no matter which was there first. For all four pairs tested along the soil gradient, the grass that left less nitrate when alone was the one that won (1993). But where a lot of nitrogen was added, the forecast failed. Plants grew dense, litter piled up, and light became scarce. A different resource means a different contest.</p>
+
+<h2>Two resources, two winners</h2>
+<p>Plants need nitrogen, phosphorus and more. Each is an <b>essential resource</b>: none can replace another. Growth is set by the one that is most scarce compared with the need. So for each species there is an L-shaped line on a graph of two resources. On the line it holds steady, outside it grows.</p>
+<figure id="fig-two" data-fig="resource-ratio-model-two-nutrients"><figcaption>Two diatoms (invented). A has the orange line, B the blue one. A point on the graph is the supply of a lake.</figcaption></figure>
+<p>If the L of one species lies inside the other for both resources, it wins everywhere. If the lines cross, each species is better at one resource. Then two more things count: the <b>supply point</b>, which shows how much of each resource the place would hold if nobody used it, and the proportion in which each species uses them up, drawn as a <b>consumption vector</b>.</p>
+<table class="compare">
+<thead><tr><th>Silicate supplied per phosphate</th><th>What runs short</th><th>Outcome in the figure</th></tr></thead>
+<tbody>
+<tr><td>Above 40</td><td>Phosphate, for both</td><td>A wins: lower <i>R</i>* for phosphate</td></tr>
+<tr><td>Between 10 and 40</td><td>Silicate for A, phosphate for B</td><td>Both stay</td></tr>
+<tr><td>Below 10</td><td>Silicate, for both</td><td>B wins: lower <i>R</i>* for silicate</td></tr>
+</tbody>
+</table>
+<p>In the middle, each species uses relatively more of the resource that limits itself. It hurts itself more than its rival, which is the old rule for stable coexistence. If each used more of what limits the <i>other</i>, the start would decide.</p>
+<p>In 76 long experiments with the diatoms <i>Asterionella</i> and <i>Cyclotella</i>, Tilman (1977) found these three outcomes: one won when phosphate limited both, the other when silicate did, and both stayed when each was limited by a different one.</p>
+<div class="worked">
+<p><b>Worked problem: read a lake.</b> A lake holds 1.6 units of phosphate and 26 of silicate before any algae grow. Both diatoms of the figure arrive. What happens?</p>
+<p><b>1. Go to the crossing point:</b> 0.6 phosphate and 6 silicate.</p>
+<p><b>2. Supply beyond it:</b> 1.0 phosphate and 20 silicate. The ratio is 20.</p>
+<p><b>3. Compare with 10 and 40:</b> it lies between them, so both stay.</p>
+<p><b>4. Add phosphate from a farm, up to 4.6:</b> now 4.0 against 20, a ratio of 5. Silicate limits both, and B takes over.</p>
+</div>
+<p>The <b>resource ratio hypothesis</b> takes this further: as the ratio of supplies changes along a gradient, one set of species gives way to the next. It fits many algae well. In land plants the support is mixed.</p>
+
+<h2>The paradox of the plankton</h2>
+<p>In 1961 G. Evelyn Hutchinson asked how dozens of kinds of algae can share a lake when only a few nutrients run short. By the theory there should be no more species than limiting resources. This is the <b>paradox of the plankton</b>. The answers all come down to a broken assumption. Water, light and temperature change before anyone has won. The lake is patchy. Grazers and diseases hold back the most common kinds. And some models with three or more resources never settle down at all.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Betting on the fastest grower.</b> At the end the resource is scarce.</li>
+<li><b>Taking a high <i>R</i>* for strength.</b> It means that the species needs more.</li>
+<li><b>Comparing <i>R</i>* for a resource that is not limiting.</b> First find what runs short.</li>
+<li><b>Using this <i>R</i>* for something else.</b> It has nothing to do with <i>r</i>, or with the <i>R</i><sub>0</sub> of life tables.</li>
+</ul>

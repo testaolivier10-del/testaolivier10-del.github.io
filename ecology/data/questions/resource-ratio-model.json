@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "resource-ratio-model-s1": {
+   "kind": "quantitative",
+   "title": "Two algae in a flow tank",
+   "text": "Water with phosphate flows through a tank, and 0.20 of the volume is replaced each day, which washes out algae at 0.20 per day. Growth follows $\\mu = \\frac{\\mu_{max}R}{k + R}$, where <i>R</i> is the phosphate level.",
+   "invented": true,
+   "table": {
+    "caption": "Two algae and phosphate (invented data for practice)",
+    "cols": [
+     "Alga",
+     "Highest growth rate, μ<sub>max</sub> (per day)",
+     "<i>k</i> (µmol/L)"
+    ],
+    "rows": [
+     [
+      "X",
+      "1.20",
+      "4.0"
+     ],
+     [
+      "Y",
+      "0.80",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "resource-ratio-model-s2": {
+   "kind": "quantitative",
+   "title": "Two diatoms and two nutrients",
+   "text": "Diatoms need phosphate and silicate. The table gives <i>R</i>* for each nutrient and how many units of silicate each species uses per unit of phosphate. The supply ratio counts what is supplied beyond the point where both species hold steady.",
+   "invented": true,
+   "table": {
+    "caption": "Needs of two diatoms (invented data for practice)",
+    "cols": [
+     "Diatom",
+     "<i>R</i>*, phosphate",
+     "<i>R</i>*, silicate",
+     "Silicate used per phosphate"
+    ],
+    "rows": [
+     [
+      "A",
+      "0.2",
+      "6",
+      "40"
+     ],
+     [
+      "B",
+      "0.6",
+      "2",
+      "10"
+     ]
+    ]
+   }
+  },
+  "resource-ratio-model-s3": {
+   "kind": "quantitative",
+   "title": "Three prairie grasses",
+   "text": "Three grasses are grown for four years in separate plots on the same poor soil. Then the nitrate left in the soil is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrate under three grasses (invented data for practice)",
+    "cols": [
+     "Grass",
+     "Nitrate left in the soil (mg/kg)",
+     "Height (cm)"
+    ],
+    "rows": [
+     [
+      "J",
+      "0.3",
+      "50"
+     ],
+     [
+      "K",
+      "0.7",
+      "80"
+     ],
+     [
+      "L",
+      "1.2",
+      "110"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-resource-ratio-model-1",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the <i>R</i>* of a species?",
+   "options": [
+    "The largest amount of a resource it can take up",
+    "The share of a resource that it leaves for its rivals to use up",
+    "Its highest growth rate when resources are plentiful",
+    "The resource level at which its growth equals its losses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A resident population draws the resource down to its own <i>R</i>*.",
+    "options": [
+     "<i>R</i>* is a level in the surroundings, and a low one.",
+     "It is not a share.",
+     "That is the maximum rate, far from <i>R</i>*.",
+     "Right: below it the species declines, above it the species grows."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-2",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "At <i>R</i>*, growth equals the loss <i>m</i>, which gives $R^* = \\frac{km}{\\mu_{max} - m}$. Write the setup for the <i>R</i>* of alga X, in µmol/L. Then give the number.",
+   "stimulus": "resource-ratio-model-s1",
+   "why": {
+    "correct": "$R^* = \\frac{4.0 \\times 0.20}{1.20 - 0.20} = \\frac{0.80}{1.00} = 0.80$ µmol/L."
+   },
+   "setup": {
+    "answer": "4.0*0.20/(1.20-0.20)",
+    "mistakes": [
+     {
+      "expr": "4.0*0.20/1.20",
+      "why": "Take the loss away from the highest growth rate."
+     },
+     {
+      "expr": "4.0/(1.20-0.20)",
+      "why": "Multiply <i>k</i> by the loss rate, 0.20."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         0.2
+        ]
+       },
+       1
+      ]
+     },
+     "prob": false,
+     "unit": "µmol/L",
+     "askUnit": false,
+     "tol": 0.008
+    }
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-3",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the <i>R</i>* of alga Y, in µmol/L?",
+   "stimulus": "resource-ratio-model-s1",
+   "why": {
+    "correct": "$\\frac{1.0 \\times 0.20}{0.80 - 0.20} = \\frac{0.20}{0.60} = 0.33$ µmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        0.2
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/L",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.8
+       ]
+      },
+      "why": "Take the loss away from 0.80 first."
+     },
+     {
+      "value": 0.8,
+      "why": "That is the <i>R</i>* of alga X."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-4",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both are put into the tank. What happens in the end?",
+   "stimulus": "resource-ratio-model-s1",
+   "options": [
+    "X wins, since it can grow faster",
+    "X wins, since it needs more phosphate",
+    "Y wins, since it can live on less phosphate",
+    "Both stay, each at its own <i>R</i>*"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The winner is the one that can still hold steady when the other can no longer do so.",
+    "options": [
+     "It grows faster when phosphate is plentiful. In the end it is scarce.",
+     "Needing more is a drawback here.",
+     "Right: Y draws phosphate down to 0.33, where X loses more than it grows.",
+     "The water can have a single phosphate level at a time."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-5",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The flow is raised to 0.70 per day. What is the <i>R</i>* of alga Y now, in µmol/L? (For X it becomes 5.6.)",
+   "stimulus": "resource-ratio-model-s1",
+   "why": {
+    "correct": "$\\frac{1.0 \\times 0.70}{0.80 - 0.70} = 7.0$ µmol/L. Now X has the lower value, 5.6, and wins. Fast growth pays when losses are high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.7,
+      {
+       "fn": "sub",
+       "args": [
+        0.8,
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.6
+       ]
+      },
+      "why": "That is at the old flow."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.7,
+        0.8
+       ]
+      },
+      "why": "Take the loss, 0.70, away from 0.80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-6",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lake is supplied with 80 units of silicate per unit of phosphate. Which species wins?",
+   "stimulus": "resource-ratio-model-s2",
+   "options": [
+    "A, since phosphate runs short and A needs less",
+    "B, since it has the lower <i>R</i>* for silicate, which is supplied in excess",
+    "B, since it uses less silicate for each unit of phosphate",
+    "Neither, since the supply does not match the use of either one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask first which nutrient runs out. Then compare <i>R</i>* for that nutrient.",
+    "options": [
+     "Right: both use less than 80 silicate per phosphate, so phosphate is used up first.",
+     "Silicate is plentiful here and limits neither.",
+     "That matters when silicate is scarce.",
+     "A supply that does not match leaves some of one nutrient over. That does no harm."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-7",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another lake gets 4 units of silicate per unit of phosphate. Which species wins there?",
+   "stimulus": "resource-ratio-model-s2",
+   "options": [
+    "A",
+    "B",
+    "Both stay",
+    "Whichever arrives first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both use more than 4 silicate per phosphate, so silicate runs out first.",
+    "options": [
+     "Its <i>R</i>* for silicate is 6. B draws silicate down to 2.",
+     "Right: silicate runs short for both, and B can live on less of it.",
+     "The supply ratio would have to lie between 10 and 40.",
+     "Here one species has the lower <i>R</i>* for the nutrient that limits both."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-8",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A third lake gets 20 units of silicate per unit of phosphate. What limits each species there?",
+   "stimulus": "resource-ratio-model-s2",
+   "options": [
+    "Phosphate limits both",
+    "Silicate limits both",
+    "Phosphate limits A, silicate limits B",
+    "Silicate limits A, phosphate limits B"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each one uses up more of the nutrient that limits itself. It then limits itself more than its rival.",
+    "options": [
+     "Then A would win. A runs out of silicate first, as it uses 40 per phosphate.",
+     "Then B would win. B uses just 10 per phosphate and has silicate left over.",
+     "It is the other way round. Compare 20 with the 40 and the 10.",
+     "Right: each is held back by a different nutrient, so both stay."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-9",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before algae grow, a fourth lake holds 2.6 units of phosphate and 36 of silicate. The two species hold steady together at 0.6 and 6. Write the setup for the supply ratio beyond that point, silicate per phosphate. Then give the number.",
+   "stimulus": "resource-ratio-model-s2",
+   "why": {
+    "correct": "$\\frac{36 - 6}{2.6 - 0.6} = \\frac{30}{2.0} = 15$. That is between 10 and 40, so both stay."
+   },
+   "setup": {
+    "answer": "(36-6)/(2.6-0.6)",
+    "mistakes": [
+     {
+      "expr": "(36-6)/2.6",
+      "why": "Take the 0.6 away from the phosphate as well."
+     },
+     {
+      "expr": "(2.6-0.6)/(36-6)",
+      "why": "That is phosphate per silicate."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       30,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-10",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "All three are sown together on this soil. Which one should win if nitrogen is the limiting resource?",
+   "stimulus": "resource-ratio-model-s3",
+   "options": [
+    "J",
+    "K",
+    "L",
+    "The three share the plot evenly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What a species leaves behind when grown alone is an estimate of its <i>R</i>*.",
+    "options": [
+     "Right: it leaves the least nitrate, less than K or L can live on.",
+     "J draws nitrate below the 0.7 that K needs.",
+     "It is the tallest, but light is not what is scarce on poor soil.",
+     "One resource limits all of them, so one should win."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-11",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mixed plots are now fertilized with plenty of nitrogen. What is the most likely change?",
+   "stimulus": "resource-ratio-model-s3",
+   "options": [
+    "J wins even faster, since it is best at using nitrogen",
+    "Nothing changes, since the order of <i>R</i>* is the same",
+    "L gains, since light becomes scarce under dense growth",
+    "The three disappear, since so much nitrate is harmful"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When one shortage ends, the next one begins.",
+    "options": [
+     "Its strength is living on little. That no longer counts.",
+     "The order for nitrogen is the same, but nitrogen is no longer scarce.",
+     "Right: the limiting resource changes, and height helps with light.",
+     "Plants grow more with it."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-12",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the nitrate under J lower than under L?",
+   "stimulus": "resource-ratio-model-s3",
+   "why": {
+    "correct": "$\\frac{1.2 - 0.3}{1.2} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.9,
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is what is left under J as a share of L."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.9,
+          0.3
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the value under L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-13",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about what sets <i>R</i>*.",
+   "why": {
+    "correct": "R* joins growth and loss in one number that can be measured with the species alone."
+   },
+   "specific": {
+    "frame": "A species that takes up a scarce resource well has a ___ <i>R</i>*. If losses to grazing or washing out go up, its <i>R</i>* goes ___. With one limiting resource, the species with the ___ <i>R</i>* wins.",
+    "slots": {
+     "a": {
+      "label": "Good uptake when scarce",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A high value means that it needs a lot around it just to hold steady."
+      }
+     },
+     "b": {
+      "label": "More losses",
+      "options": [
+       "up",
+       "down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Growth must make up for larger losses, and that takes more of the resource."
+      }
+     },
+     "c": {
+      "label": "Winner",
+      "options": [
+       "lowest",
+       "highest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The species with the highest value is the first to decline."
+      }
+     }
+    },
+    "model": "A species that takes up a scarce resource well has a low R*. If losses to grazing or washing out go up, its R* goes up. With one limiting resource, the species with the lowest R* wins."
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-14",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the simple theory, no more species can last in a steady, uniform place than there are limiting resources. A pond has 3 limiting nutrients and 35 kinds of algae. How many kinds are more than the theory allows?",
+   "why": {
+    "correct": "$35 - 3 = 32$. That so many share the water is the paradox of the plankton."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      35,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "kinds",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35,
+        3
+       ]
+      },
+      "why": "Take the 3 allowed species away from the 35."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-15",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts help to solve the paradox of the plankton? Select all that apply.",
+   "options": [
+    "Algae are too small to compete with each other",
+    "Wind, light and temperature change within days to weeks",
+    "Lake water contains no limiting nutrients",
+    "Grazers and diseases hit the most common kinds hardest"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The theory assumes a steady and uniform place. A lake is neither.",
+    "options": [
+     "They draw nutrients down to very low levels, which harms others.",
+     "Right: the winner changes before exclusion is complete.",
+     "Phosphorus, nitrogen or silicate often runs short.",
+     "Right: that holds back the best competitor."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-16",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "David Tilman and colleagues (1981) grew the diatoms <i>Asterionella</i> and <i>Synedra</i> together with little silicate. <i>Asterionella</i> won in cool water, and <i>Synedra</i> won at 20 °C and above. What does this show about <i>R</i>*?",
+   "options": [
+    "It is a fixed trait of a species, like the number of its chromosomes",
+    "It depends on conditions, so the winner can change along a gradient",
+    "It cannot be used for diatoms, as these need two nutrients",
+    "It is higher in the species that wins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Measure <i>R</i>* under the conditions you want to predict.",
+    "options": [
+     "Then the winner would be the same at each temperature.",
+     "Right: uptake, growth and losses all change with temperature.",
+     "Silicate was the scarce one here, and the model predicted the result well.",
+     "The winner has the lower value."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-ratio-model-17",
+   "unit": "competition-species",
+   "topic": "resource-ratio-model",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want to test the <i>R</i>* rule with four pond algae and one scarce nutrient. Which plan is the strongest test?",
+   "options": [
+    "Measure <i>R</i>* for each alone, write down the forecast, then mix them",
+    "Mix them, see which wins, and say that it has the lowest <i>R</i>*",
+    "Measure which one grows fastest in rich water, then mix them",
+    "Grow each one alone and compare the numbers reached"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A rule is tested by a forecast that could turn out wrong.",
+    "options": [
+     "Right: the prediction is made before the contest, from separate data.",
+     "That can never fail, so it tests nothing.",
+     "The rule is about scarce resources.",
+     "High numbers alone do not give the level left in the water."
+    ]
+   }
+  }
+ ]
+}
