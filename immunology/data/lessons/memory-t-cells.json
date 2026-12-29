@@ -1,0 +1,72 @@
+{
+ "topic": "memory-t-cells",
+ "hook": "A cold sore comes back on the same spot of the lip, again and again. Biopsies of healed skin at such places show something waiting there: T cells that know the virus and have not left since the last time. Memory has an address.",
+ "prereq": [
+  {
+   "q": "What does CCR7 let a T cell do?",
+   "options": [
+    "Enter lymph nodes",
+    "Kill an infected cell",
+    "Release antibody"
+   ],
+   "correct": 0,
+   "why": "Its chemokines are made in the T cell zone of the node.",
+   "review": "lymphocyte-homing"
+  },
+  {
+   "q": "What happens to most effector T cells after the microbe is gone?",
+   "options": [
+    "They die by apoptosis",
+    "They become B cells",
+    "They return to the thymus"
+   ],
+   "correct": 0,
+   "why": "About 90 to 95% disappear in the contraction phase.",
+   "review": "immune-response-timeline"
+  }
+ ],
+ "figure": {
+  "figure": "memory-t-cells-homes",
+  "caption": "Resident, effector memory and central memory cells divide the work."
+ },
+ "chain": [
+  {
+   "cause": "Naive T cells expand in a first infection",
+   "effect": "a few of them keep the IL-7 receptor"
+  },
+  {
+   "cause": "Contraction removes most effector cells",
+   "effect": "the cells with the IL-7 receptor survive"
+  },
+  {
+   "cause": "IL-7 and IL-15 drive slow division",
+   "effect": "the number of memory cells stays nearly steady"
+  },
+  {
+   "cause": "The microbe returns",
+   "effect": "resident cells act in hours, and central memory cells send reinforcements"
+  }
+ ],
+ "ideas": [
+  "Central memory: CCR7, lymph nodes, strong growth.",
+  "Effector memory: no CCR7, blood and tissues, action within hours.",
+  "Resident memory: stays in one tissue and does not mix with the blood.",
+  "Naive human T cells carry CD45RA. Most memory cells carry CD45RO.",
+  "Memory lasts because the group renews itself, without foreign antigen."
+ ],
+ "misconception": {
+  "wrong": "Memory T cells survive because a bit of the microbe is left to keep them awake.",
+  "right": "They last without it. IL-7 and IL-15 keep them alive and slowly dividing."
+ },
+ "check": [
+  "imm-memory-t-cells-1",
+  "imm-memory-t-cells-2",
+  "imm-memory-t-cells-5",
+  "imm-memory-t-cells-6",
+  "imm-memory-t-cells-8",
+  "imm-memory-t-cells-9",
+  "imm-memory-t-cells-12",
+  "imm-memory-t-cells-13"
+ ],
+ "summary": "After a response a small part of the T cells survives as memory cells. Central memory cells pass through lymph nodes and divide strongly. Effector memory cells patrol blood and tissues and act within hours. Resident memory cells stay in skin, lung or gut and guard the place of the last infection. IL-7 and IL-15 keep the group alive by slow division, so memory can last for decades."
+}

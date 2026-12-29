@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "memory-t-cells-s1": {
+   "kind": "quantitative",
+   "title": "Four boxes on a plot",
+   "text": "A lab stains human CD8 T cells from blood for CCR7 and CD45RA and sorts four groups. Each group is then stimulated through its receptor.",
+   "invented": true,
+   "table": {
+    "caption": "CD8 T cells of one adult (invented data for practice)",
+    "cols": [
+     "Group",
+     "CCR7",
+     "CD45RA",
+     "Share of CD8 T cells (%)",
+     "Cells that make interferon gamma after 6 hours (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "yes",
+      "yes",
+      "44",
+      "1"
+     ],
+     [
+      "2",
+      "yes",
+      "no",
+      "12",
+      "14"
+     ],
+     [
+      "3",
+      "no",
+      "no",
+      "28",
+      "61"
+     ],
+     [
+      "4",
+      "no",
+      "yes",
+      "16",
+      "66"
+     ]
+    ]
+   }
+  },
+  "memory-t-cells-s2": {
+   "kind": "quantitative",
+   "title": "Two mice, one bloodstream",
+   "text": "A surgeon joins two mice under the skin so that they share their blood. Both had the same skin virus two months before, and each has its own color of T cells. After six weeks a lab counts whose memory CD8 T cells are in mouse P.",
+   "invented": true,
+   "table": {
+    "caption": "Origin of memory cells in mouse P (invented data for practice)",
+    "cols": [
+     "Place in mouse P",
+     "Memory CD8 T cells that come from the partner (%)"
+    ],
+    "rows": [
+     [
+      "blood",
+      "49"
+     ],
+     [
+      "spleen",
+      "47"
+     ],
+     [
+      "lymph nodes",
+      "44"
+     ],
+     [
+      "skin where the virus had been",
+      "2"
+     ]
+    ]
+   }
+  },
+  "memory-t-cells-s3": {
+   "kind": "quantitative",
+   "title": "Decades later",
+   "text": "A group of people got one vaccine as children and has not met the virus since. A lab measures helper T cells that recognize the virus. Assume a steady loss with one half-life.",
+   "invented": true,
+   "table": {
+    "caption": "Memory cells in the blood (invented data for practice)",
+    "cols": [
+     "Years after the vaccine",
+     "Specific helper T cells per million"
+    ],
+    "rows": [
+     [
+      "5",
+      "640"
+     ],
+     [
+      "17",
+      "320"
+     ],
+     [
+      "29",
+      "160"
+     ],
+     [
+      "41",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-memory-t-cells-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group holds the naive cells?",
+   "stimulus": "memory-t-cells-s1",
+   "options": [
+    "Group 1",
+    "Group 2",
+    "Group 3",
+    "Group 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One marker is not enough. Group 4 shows why: CD45RA can come back on experienced cells.",
+    "options": [
+     "Right: CCR7 for entry to lymph nodes, CD45RA, and almost no quick cytokine.",
+     "These have CCR7 but have lost CD45RA. They are central memory cells.",
+     "No CCR7 and a quick response: effector memory cells.",
+     "They carry CD45RA, but they lack CCR7 and respond within hours."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sample holds 250,000 CD8 T cells. How many are central memory cells?",
+   "stimulus": "memory-t-cells-s1",
+   "why": {
+    "correct": "Central memory cells have CCR7 and lack CD45RA: group 2, 12%. $0.12 \\times 250{,}000 = 30{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      250000,
+      [
+       12
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 100,
+    "mistakes": [
+     {
+      "value": 110000,
+      "why": "You used group 1, the naive cells."
+     },
+     {
+      "value": 70000,
+      "why": "You used group 3. Those cells lack CCR7, so they are effector memory cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percentage of all CD8 T cells in the sample make interferon gamma within 6 hours?",
+   "stimulus": "memory-t-cells-s1",
+   "why": {
+    "correct": "Weight each group by its share: $44 \\times 0.01 + 12 \\times 0.14 + 28 \\times 0.61 + 16 \\times 0.66 = 0.4 + 1.7 + 17.1 + 10.6 = 29.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        44,
+        0.01
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        0.14
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        0.61
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        16,
+        0.66
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 35.5,
+      "why": "You took the plain average of the four percentages. The groups differ in size, so weight them."
+     },
+     {
+      "value": 142,
+      "why": "You added the last column. A share of all cells cannot be above 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All four groups are put into mice that accept human cells. Which group will be found in lymph nodes least often?",
+   "stimulus": "memory-t-cells-s1",
+   "options": [
+    "Groups 1 and 2 together",
+    "Group 2",
+    "Group 3",
+    "Group 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CCR7 decides on the route. The other marker says something about the cell’s past.",
+    "options": [
+     "Both have CCR7, the key for this door.",
+     "Central memory cells have CCR7 and use the same door as naive cells.",
+     "Right: without CCR7 a T cell can hardly enter a node through its special vessels.",
+     "Naive cells with CCR7 pass through nodes all the time."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "memory-t-cells-s2",
+   "options": [
+    "Skin memory cells do not trade places with the blood",
+    "Cells of the partner die when they enter the skin",
+    "Skin gets no blood from the partner mouse",
+    "Skin holds no memory cells of its own after a virus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the classic way to prove residence: share the blood, and see who moves.",
+    "options": [
+     "Right: in six weeks almost no partner cell joined them, and the blood was fully mixed.",
+     "Then they would also be missing from other tissues, and nothing shows that they died.",
+     "The blood is shared, and skin has plenty of vessels.",
+     "The row is about where the cells come from. They are there."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The virus now returns to the same patch of skin. Which cells respond within the first hours?",
+   "stimulus": "memory-t-cells-s2",
+   "options": [
+    "Central memory cells in the spleen",
+    "Memory cells in that skin",
+    "Naive T cells in the nearest node",
+    "Memory cells of the bone marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells in place gain a day or more over cells that must be recruited.",
+    "options": [
+     "They have to meet antigen, divide and travel first. That takes days.",
+     "Right: they are already at the door. They kill, and call others with interferon gamma.",
+     "They are the slowest of all to respond.",
+     "They are far from the skin and have to be called."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which result would you expect if all memory cells kept moving between skin and blood?",
+   "stimulus": "memory-t-cells-s2",
+   "options": [
+    "About half partner cells in skin",
+    "No memory cells in the spleen",
+    "Nearly 100% partner cells in skin",
+    "About 2% partner cells in the shared blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say what each idea predicts before you look at the data.",
+    "options": [
+     "Right: a freely moving group mixes in the same way as the cells in the blood.",
+     "Moving cells pass through the spleen all the time.",
+     "The mouse has its own cells too, so the mixture would be near half.",
+     "Blood mixes because it is shared. This would point to a failed surgery."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of these cells as a group, in years?",
+   "stimulus": "memory-t-cells-s3",
+   "why": {
+    "correct": "The number halves from 640 to 320 between year 5 and year 17: 12 years. It halves again by year 29."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      17,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "You counted from the vaccine. Take the time between the two measurements."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many specific cells per million do you expect in year 41?",
+   "stimulus": "memory-t-cells-s3",
+   "why": {
+    "correct": "Year 41 is 12 years after year 29, one more half-life: $160 \\div 2 = 80$ per million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      160,
+      12,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "A steady half-life does not bring the number to zero in a fixed time. It halves again."
+     },
+     {
+      "value": 160,
+      "why": "The number stays level only if nothing is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protection from severe disease is thought to need 20 cells per million. How many years after the vaccine will the group reach this level?",
+   "stimulus": "memory-t-cells-s3",
+   "why": {
+    "correct": "$\\frac{640}{20} = 32 = 2^5$, so five half-lives: $5 \\times 12 = 60$ years. Counted from year 5, that is year 65."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      {
+       "fn": "timeToLevel",
+       "args": [
+        640,
+        20,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the time after the first measurement. It was taken in year 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Single memory T cells live for weeks to months. How can the group last for decades?",
+   "stimulus": "memory-t-cells-s3",
+   "options": [
+    "The thymus makes the same receptor again",
+    "Slow division replaces lost cells",
+    "The childhood vaccine stays in the body",
+    "Red blood cells carry the memory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IL-7 and IL-15 drive this slow division. No foreign antigen is needed for it.",
+    "options": [
+     "Receptors are joined by chance. The same one hardly ever comes back in numbers.",
+     "Right: a clone can outlive each of its members.",
+     "Most vaccines are broken down within days to weeks.",
+     "They have no T cell receptor and live about four months."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do central memory T cells do best?",
+   "options": [
+    "Release antibody into the blood",
+    "Stay in the skin and guard one spot",
+    "Kill targets within minutes of leaving a node",
+    "Divide and make many new effector cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Central: slower to act, strong to grow. Effector memory: quick to act, weaker at growing.",
+    "options": [
+     "Plasma cells do this.",
+     "That is the job of resident memory cells.",
+     "Effector memory cells are the quick ones.",
+     "Right: they pass through lymph nodes, ready to expand."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do memory T cells differ from naive cells with the same receptor?",
+   "options": [
+    "They answer to a wider range of peptides",
+    "They bind the peptide with a mutated receptor",
+    "They recognize peptides without MHC",
+    "They need less costimulation to respond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More cells, more places, a lower threshold. The receptor itself stays as it was.",
+    "options": [
+     "The receptor is the same, so the target is the same.",
+     "T cells do not mutate their receptor after activation. B cells do.",
+     "They are MHC-restricted as before.",
+     "Right: their genes for cytokines stand ready, and more kinds of cell can switch them on."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At the peak of a response, which signs mark a CD8 T cell that is likely to become a memory cell? Select all that apply.",
+   "options": [
+    "A strong ability to divide again",
+    "A great supply of granzyme and few receptors for IL-7",
+    "A receptor made of an antibody chain",
+    "A missing T cell receptor",
+    "Many receptors for IL-7"
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "why": {
+    "correct": "The choice begins during the expansion phase, long before the microbe is gone.",
+    "options": [
+     "Memory needs cells that are not worn out.",
+     "This describes a cell made for the fight. Most of these die in contraction.",
+     "T cells do not use antibody chains.",
+     "Without it the cell could not have been chosen.",
+     "IL-7 will keep it alive once the antigen is gone."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice without helper T cells fight off a virus with their CD8 T cells. At a second infection weeks later, these CD8 T cells hardly divide. What does this show?",
+   "options": [
+    "Helper T cells carry the memory for CD8 T cells",
+    "Good CD8 memory needs help at the start",
+    "The virus lost its peptides between infections",
+    "CD8 T cells turn into helper T cells later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Help is given during the first response. Its lack shows up weeks later.",
+    "options": [
+     "CD8 T cells have a memory of their own. It is of poor quality here.",
+     "Right: signals such as CD40 ligand, by way of dendritic cells, prepare the cells for a long life.",
+     "The same virus was given, and in ordinary mice the cells do divide.",
+     "CD4 or CD8 is settled in the thymus."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nasal vaccine and an injected vaccine give the same number of specific T cells in blood. Mice with the nasal vaccine have less virus in the airway one day after infection. Why?",
+   "options": [
+    "Their blood holds more central memory cells",
+    "They have resident memory cells there",
+    "Their naive T cells respond within a day",
+    "Their T cells have a receptor that binds more tightly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The place of the first response shapes the place of the memory.",
+    "options": [
+     "The number in blood is said to be the same.",
+     "Right: a response that starts in the airway leaves cells in the airway. A blood test does not count them.",
+     "Naive cells take several days, whatever the vaccine.",
+     "T cells do not improve their receptor by mutation."
+    ]
+   }
+  },
+  {
+   "id": "imm-memory-t-cells-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "memory-t-cells",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about skin memory.",
+   "why": {
+    "correct": "The exit signal is sphingosine-1-phosphate. Many resident cells also carry an integrin, CD103, that holds E-cadherin on lining cells."
+   },
+   "specific": {
+    "frame": "A resident memory T cell stays in the skin because it ___. It cannot help much against the same virus in ___.",
+    "slots": {
+     "a": {
+      "label": "Why it stays",
+      "options": [
+       "lacks the receptor for the exit signal and holds on to lining cells",
+       "has no blood vessels nearby",
+       "is too large to enter a vessel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Skin below the outer layer is full of vessels.",
+       "2": "It got in as a T cell of ordinary size."
+      }
+     },
+     "b": {
+      "label": "Where it is missing",
+      "options": [
+       "the lung",
+       "the same patch of skin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the place it guards."
+      }
+     }
+    },
+    "model": "A resident memory T cell stays in the skin because it lacks the receptor for the exit signal and holds on to lining cells. It cannot help much against the same virus in the lung."
+   }
+  }
+ ]
+}
