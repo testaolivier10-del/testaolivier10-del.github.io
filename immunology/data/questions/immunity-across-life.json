@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "immunity-across-life-s1": {
+   "kind": "quantitative",
+   "title": "A baby’s first year",
+   "text": "Invented data in the usual shape. IgG in the blood of one healthy baby, in mg/mL, with the part that came from the mother and the part the baby made.",
+   "invented": true,
+   "table": {
+    "caption": "IgG in mg/mL (invented data for practice)",
+    "cols": [
+     "Age",
+     "IgG from the mother",
+     "IgG made by the baby",
+     "Total IgG"
+    ],
+    "rows": [
+     [
+      "birth",
+      "11.0",
+      "0.1",
+      "11.1"
+     ],
+     [
+      "1 month",
+      "7.0",
+      "0.3",
+      "7.3"
+     ],
+     [
+      "3 months",
+      "2.8",
+      "0.9",
+      "3.7"
+     ],
+     [
+      "6 months",
+      "0.4",
+      "2.4",
+      "2.8"
+     ],
+     [
+      "12 months",
+      "0.0",
+      "5.5",
+      "5.5"
+     ],
+     [
+      "adult value",
+      "0.0",
+      "11.0",
+      "11.0"
+     ]
+    ]
+   }
+  },
+  "immunity-across-life-s2": {
+   "kind": "quantitative",
+   "title": "Three mothers, three babies",
+   "text": "Invented data. Antibody against whooping cough, in units/mL, measured in mothers at delivery and in their babies at birth and at 2 months.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody against whooping cough (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Mother at delivery",
+     "Baby at birth",
+     "Baby at 2 months"
+    ],
+    "rows": [
+     [
+      "A (mother vaccinated in pregnancy)",
+      "120",
+      "150",
+      "60"
+     ],
+     [
+      "B (mother vaccinated years ago)",
+      "14",
+      "17",
+      "7"
+     ],
+     [
+      "C (mother vaccinated 3 days before delivery)",
+      "110",
+      "20",
+      "9"
+     ]
+    ]
+   }
+  },
+  "immunity-across-life-s3": {
+   "kind": "quantitative",
+   "title": "Aging and a vaccine",
+   "text": "Invented data. Three age groups get the same new vaccine. The table shows naive CD8 T cells, the antibody response four weeks later, and the level of IL-6 in blood before the vaccine.",
+   "invented": true,
+   "table": {
+    "caption": "Three age groups (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Naive CD8 T cells (% of CD8 T cells)",
+     "Antibody at 4 weeks (units)",
+     "IL-6 before the vaccine (pg/mL)"
+    ],
+    "rows": [
+     [
+      "20 to 30 years",
+      "52",
+      "1,800",
+      "1.0"
+     ],
+     [
+      "50 to 60 years",
+      "30",
+      "1,100",
+      "1.8"
+     ],
+     [
+      "75 years and over",
+      "11",
+      "420",
+      "3.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-immunity-across-life-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the half-life of the mother’s IgG in this baby over the first month, in days?",
+   "stimulus": "immunity-across-life-s1",
+   "why": {
+    "correct": "$\\frac{11.0}{7.0} = 1.57$ times lower, which is $2^{0.65}$. $\\frac{30}{0.65} = 46$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      {
+       "fn": "divisionsNeeded",
+       "args": [
+        7,
+        11
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the usual half-life of IgG in an adult. Work it out from these numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "When is the total IgG at its lowest, and why?",
+   "stimulus": "immunity-across-life-s1",
+   "options": [
+    "At 12 months, when the mother’s IgG is zero",
+    "At 6 months, when both sources are small",
+    "At 3 months, when the fall is fastest",
+    "At birth, when the baby makes very little"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This low point, the nadir, is a real dip in protection, and it shapes the vaccine schedule.",
+    "options": [
+     "By then the baby makes 5.5 mg/mL.",
+     "Right: the mother’s IgG has nearly gone, and the baby makes only a quarter of the adult amount.",
+     "The fastest fall is not the lowest point. The total is still 3.7.",
+     "The total at birth is as high as an adult level, because of the mother."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percentage of the adult IgG level does this baby have at the nadir?",
+   "stimulus": "immunity-across-life-s1",
+   "why": {
+    "correct": "$\\frac{2.8}{11.0} \\times 100 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.8,
+      11.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2.8,
+      "why": "That is the level in mg/mL. The question asks for a percentage of 11.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A baby born 10 weeks early has much less IgG at birth. Why?",
+   "stimulus": "immunity-across-life-s1",
+   "options": [
+    "The mother makes less IgG before the due date",
+    "Most IgG crosses in the last weeks of pregnancy",
+    "An early baby breaks IgG down faster",
+    "The placenta sends IgM instead of IgG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is one reason why very early babies are given antibody or extra care in the first months.",
+    "options": [
+     "Her level is not the limit here.",
+     "Right: transfer rises steeply in the third trimester, so a birth before that misses much of it.",
+     "The breakdown is not the main reason, and the level at birth is set by what crossed.",
+     "The receptor that carries antibody across holds IgG, and IgM does not cross."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A vaccine against a virus is given at 2 months. The baby’s own antibody response is far weaker than that of an adult. Name the most likely reason from this table.",
+   "stimulus": "immunity-across-life-s1",
+   "options": [
+    "The baby has no thymus at this age",
+    "The mother’s antibody is in the way",
+    "The vaccine is broken down faster in babies",
+    "The baby has no B cells yet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why the measles vaccine is not usually given before about 12 months.",
+    "options": [
+     "The thymus is at its largest in childhood.",
+     "Right: it covers the antigen before the baby’s B cells reach it, and it damps the response.",
+     "Nothing in the table is about breakdown of the vaccine.",
+     "B cells are present from before birth. The baby already makes 0.3 mg/mL."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does baby A have more antibody than its mother at delivery?",
+   "stimulus": "immunity-across-life-s2",
+   "options": [
+    "The test counts the mother’s IgM in the baby too",
+    "The baby made its own antibody before birth",
+    "The placenta concentrates IgG",
+    "The baby’s blood volume is smaller"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Active transport, not leakage. That is also why the amount depends on how long the transport had.",
+    "options": [
+     "IgM does not cross the placenta.",
+     "A newborn makes very little antibody of its own.",
+     "Right: the receptor carries IgG actively, so a baby at term can end up above its mother.",
+     "A concentration does not depend on the volume in this way."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pair C has a well vaccinated mother and a poorly protected baby. Why?",
+   "stimulus": "immunity-across-life-s2",
+   "options": [
+    "Antibody made late crosses as IgM",
+    "The vaccine harmed the baby’s immune system",
+    "The baby broke it down within three days",
+    "There was no time for the transport"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why vaccination in pregnancy is timed to leave weeks before the birth.",
+    "options": [
+     "The class does not change with the timing, and IgM does not cross.",
+     "Nothing here points to harm, and the baby has antibody of its own kind at 2 months.",
+     "The baby started with little, so there was little to break down.",
+     "Right: her own level rose in time, but carrying IgG across takes weeks."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is baby A better protected than baby B at 2 months?",
+   "stimulus": "immunity-across-life-s2",
+   "why": {
+    "correct": "$\\frac{60}{7} = 8.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      60,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 53,
+      "why": "That is the difference in units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which measurement would show best whether maternal vaccination protects babies in practice?",
+   "stimulus": "immunity-across-life-s2",
+   "options": [
+    "Antibody in the mothers at delivery",
+    "The number of mothers who accept the vaccine",
+    "Cases in babies under 3 months, by the mother’s vaccination",
+    "Antibody in the babies at birth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An antibody level is a correlate. Ask for the outcome when it can be measured.",
+    "options": [
+     "It says nothing about what reached the baby.",
+     "That is about uptake, not protection.",
+     "Right: an antibody level is a stand-in. Illness is what matters.",
+     "It is a step closer, but still not the outcome."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor is the antibody response lower in the oldest group than in the youngest?",
+   "stimulus": "immunity-across-life-s3",
+   "why": {
+    "correct": "$\\frac{1{,}800}{420} = 4.3$ times lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1800,
+      420
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1380,
+      "why": "That is the difference in units, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the fall in naive T cells help to explain the weaker response?",
+   "stimulus": "immunity-across-life-s3",
+   "options": [
+    "A new antigen finds fewer cells that fit it",
+    "Naive cells carry the antibody of the vaccine",
+    "Memory cells stop forming after 70",
+    "Naive T cells are the ones that release antibody"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why age hits responses to new antigens harder than responses to old ones.",
+    "options": [
+     "Right: fewer naive cells means a smaller pool to select from for something never met before.",
+     "Naive T cells carry T cell receptors and no antibody.",
+     "Older people do make memory cells, if less well.",
+     "Plasma cells release antibody."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column describe?",
+   "stimulus": "immunity-across-life-s3",
+   "options": [
+    "The antibody response in units",
+    "Inflammaging",
+    "An infection in the oldest group",
+    "A side effect of the vaccine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Higher background inflammation goes with frailty and with weaker responses, though cause and effect are hard to separate.",
+    "options": [
+     "Antibody is in the column before.",
+     "Right: a slow rise in inflammatory signals with age, with no infection to explain it.",
+     "A level of 3.4 pg/mL is far below what an infection gives.",
+     "The measurement was made before the vaccine."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Vaccine makers use higher doses or stronger adjuvants for older adults. Which problem does that address?",
+   "stimulus": "immunity-across-life-s3",
+   "options": [
+    "The smaller thymus",
+    "The loss of memory cells from childhood",
+    "The higher background level of IL-6",
+    "The weaker response to the antigen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a practical fix for one part of the problem. High dose and adjuvanted influenza vaccines for older adults work in this way.",
+    "options": [
+     "No adjuvant rebuilds the thymus.",
+     "Memory from childhood is largely kept.",
+     "An adjuvant adds inflammation rather than lowering it.",
+     "Right: a stronger push can partly make up for fewer and less responsive cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which antibody does a baby get in breast milk?",
+   "options": [
+    "IgG that enters the baby’s blood in large amounts",
+    "IgM from the mother’s plasma cells",
+    "IgA",
+    "IgE, which guards against pollen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two routes, two classes, two places: IgG through the placenta for the blood, IgA in milk for the gut.",
+    "options": [
+     "IgG crosses the placenta. Little of the IgG in milk reaches a baby’s blood.",
+     "IgM is a large ring and is not the main antibody of milk.",
+     "Right: it works on the lining of the gut rather than in the blood. Chapter 13 follows this route.",
+     "IgE is not the main antibody of milk."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a mother not reject a fetus that carries the father’s HLA molecules? Select all that apply.",
+   "options": [
+    "The outer cells of the placenta show almost no ordinary class I and no class II",
+    "Regulatory T cells that recognize the father’s molecules increase in pregnancy",
+    "No cell of the fetus ever meets the mother’s blood",
+    "The placenta makes signals that hold T cells back",
+    "The fetus has no HLA molecules until birth"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Hiding the target and holding the response back, in one place, for nine months.",
+    "options": [
+     "This removes the main target of the mother’s T cells.",
+     "They hold back responses in the womb.",
+     "Cells of both do meet, and cells of the fetus are found in the mother for years.",
+     "Local signals, such as those that use up tryptophan, damp responses.",
+     "Fetal cells carry HLA, which is why the question arises."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the thymus with age?",
+   "options": [
+    "It starts making B cells instead",
+    "It grows, which keeps naive T cells up",
+    "It shrinks and is replaced largely by fat",
+    "It moves into the bone marrow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most T cells of an older adult are copies of cells made long ago, kept up by slow division.",
+    "options": [
+     "B cells mature in the marrow.",
+     "Naive T cells fall with age.",
+     "Right: involution begins in childhood and goes on through life.",
+     "It stays behind the breastbone."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does shingles, a return of the chickenpox virus, become more common after 60?",
+   "options": [
+    "Older people meet the virus for the first time",
+    "The virus changes its surface with age",
+    "T cell control of it weakens",
+    "The antibody against the virus disappears"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A vaccine with a strong adjuvant is used in older adults for exactly this reason.",
+    "options": [
+     "Most have met it in childhood.",
+     "The change is in the person, not in the virus.",
+     "Right: the virus stays in nerve cells for life, and the T cells that hold it down lose strength.",
+     "Antibody stays measurable. Control of the sleeping virus is a T cell job."
+    ]
+   }
+  },
+  {
+   "id": "imm-immunity-across-life-18",
+   "unit": "immune-memory-tolerance",
+   "topic": "immunity-across-life",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the first year.",
+   "why": {
+    "correct": "The dip is normal. A very deep or very long one is worth looking into."
+   },
+   "specific": {
+    "frame": "A baby’s IgG is lowest at about ___ months, because maternal IgG has mostly gone while the baby’s own IgG is still ___.",
+    "slots": {
+     "a": {
+      "label": "Age",
+      "options": [
+       "3 to 6",
+       "12",
+       "birth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By 12 months the baby makes about half the adult level.",
+       "2": "At birth the total is near an adult level."
+      }
+     },
+     "b": {
+      "label": "Own IgG",
+      "options": [
+       "rising slowly",
+       "at the adult level",
+       "absent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A baby reaches adult IgG levels only in later childhood.",
+       "2": "A baby does make some IgG."
+      }
+     }
+    },
+    "model": "A baby’s IgG is lowest at about 3 to 6 months, because maternal IgG has mostly gone while the baby’s own IgG is still rising slowly."
+   }
+  }
+ ]
+}
