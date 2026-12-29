@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "secondary-immunodeficiency-s1": {
+   "kind": "quantitative",
+   "title": "Three weeks after a dose",
+   "text": "A woman gets a dose of chemotherapy on day 0. The drugs kill dividing cells. Her blood is counted several times. In this hospital the risk of infection is called high when neutrophils are below 500 per µL.",
+   "invented": true,
+   "table": {
+    "caption": "Blood counts after chemotherapy (invented data for practice)",
+    "cols": [
+     "Day",
+     "Neutrophils per µL",
+     "CD4 T cells per µL",
+     "Red blood cells (% of start)"
+    ],
+    "rows": [
+     [
+      "0",
+      "4,400",
+      "820",
+      "100"
+     ],
+     [
+      "5",
+      "1,900",
+      "600",
+      "97"
+     ],
+     [
+      "9",
+      "310",
+      "390",
+      "94"
+     ],
+     [
+      "13",
+      "180",
+      "340",
+      "92"
+     ],
+     [
+      "17",
+      "1,200",
+      "330",
+      "91"
+     ],
+     [
+      "21",
+      "3,900",
+      "350",
+      "92"
+     ]
+    ]
+   }
+  },
+  "secondary-immunodeficiency-s2": {
+   "kind": "quantitative",
+   "title": "Why is the IgG low?",
+   "text": "Three adults have low IgG. The lab compares other results. Usual ranges are IgG 7 to 16 g/L, IgM 0.4 to 2.3 g/L and B cells 5 to 20% of lymphocytes.",
+   "invented": true,
+   "table": {
+    "caption": "Low IgG in three adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "IgG (g/L)",
+     "IgM (g/L)",
+     "B cells (%)",
+     "Protein in urine",
+     "Titer rise after a new vaccine"
+    ],
+    "rows": [
+     [
+      "W",
+      "3.0",
+      "1.2",
+      "12",
+      "very high",
+      "16 times"
+     ],
+     [
+      "X",
+      "3.4",
+      "0.2",
+      "0",
+      "none",
+      "none"
+     ],
+     [
+      "Y",
+      "3.2",
+      "0.1",
+      "11",
+      "low",
+      "none"
+     ]
+    ]
+   }
+  },
+  "secondary-immunodeficiency-s3": {
+   "kind": "quantitative",
+   "title": "A blood filter",
+   "text": "Bacteria with a capsule are injected into the blood of mice. Some mice have had their spleen removed. Some have antibody against the capsule. After one hour the lab counts the living bacteria left in the blood, as a percentage of the dose.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria in blood after one hour (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Spleen",
+     "Antibody against the capsule",
+     "Bacteria left (%)"
+    ],
+    "rows": [
+     [
+      "group 1",
+      "yes",
+      "yes",
+      "2"
+     ],
+     [
+      "group 2",
+      "yes",
+      "no",
+      "38"
+     ],
+     [
+      "group 3",
+      "no",
+      "yes",
+      "19"
+     ],
+     [
+      "group 4",
+      "no",
+      "no",
+      "86"
+     ]
+    ]
+   }
+  },
+  "secondary-immunodeficiency-s4": {
+   "kind": "quantitative",
+   "title": "What measles takes away",
+   "text": "Blood is taken from children before and two months after measles. The lab counts how many out of 120 common viral and bacterial targets their antibodies recognize.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody targets before and after measles (invented data for practice)",
+    "cols": [
+     "Child",
+     "Targets before",
+     "Targets after"
+    ],
+    "rows": [
+     [
+      "1",
+      "96",
+      "42"
+     ],
+     [
+      "2",
+      "88",
+      "66"
+     ],
+     [
+      "3",
+      "104",
+      "89"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-secondary-immunodeficiency-1",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a secondary immunodeficiency?",
+   "options": [
+    "Few T cells after a year of poor nutrition",
+    "No thymus because a piece of chromosome 22 is missing",
+    "Few B cells from birth because BTK does not work",
+    "No respiratory burst because of a changed oxidase gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Primary: a gene. Secondary: something that happened to a system that was built correctly.",
+    "options": [
+     "Right: the cause comes from outside and can be reversed.",
+     "The cause is genetic, so this is primary.",
+     "A gene is the cause, so this is primary.",
+     "This is chronic granulomatous disease, a primary form."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-2",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage had the neutrophils fallen on day 13, compared with day 0?",
+   "stimulus": "secondary-immunodeficiency-s1",
+   "why": {
+    "correct": "$1 - \\frac{180}{4400} = 0.96$, a fall of 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          180,
+          4400
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        180,
+        4400
+       ]
+      },
+      "why": "That is what is left, about 4%. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-3",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drug hits the marrow on day 0. Why are the neutrophils lowest around day 13 and not on day 1?",
+   "stimulus": "secondary-immunodeficiency-s1",
+   "options": [
+    "The neutrophils hide in lymph nodes until day 13",
+    "Finished cells are still released for some days",
+    "Neutrophils live in the blood for about two weeks before they die",
+    "The drug needs nearly two weeks to reach the bone marrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The dividing precursors are hit first. The blood feels it once their descendants fail to arrive.",
+    "options": [
+     "Neutrophils do not gather in lymph nodes to wait.",
+     "Right: the marrow holds a store of finished neutrophils. The gap shows when the store runs out.",
+     "They live there for about a day or less, so the blood depends on daily supply.",
+     "It arrives with the blood within minutes."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-4",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the CD4 T cells in the table?",
+   "stimulus": "secondary-immunodeficiency-s1",
+   "options": [
+    "They fall and rise at the same time as the neutrophils do",
+    "They recover first, since they can divide in the blood",
+    "They fall by half and are still low on day 21",
+    "They are not affected by the drugs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Different cells return at different speeds. After strong treatment, T cells may need a year or more.",
+    "options": [
+     "Neutrophils are nearly back on day 21. T cells are not.",
+     "They stay low through day 21.",
+     "Right: 350 against 820 at the start, a little more than half lost. New T cells need the thymus, which is small in adults.",
+     "They fall from 820 to about 340."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-5",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She has a fever on day 12 and no other sign of infection. Which reading is best?",
+   "stimulus": "secondary-immunodeficiency-s1",
+   "options": [
+    "It may be a severe infection, since pus and redness need neutrophils",
+    "It is an allergy to the drug that she received on day 0",
+    "It is harmless, since an infection would show redness and pus",
+    "It shows that her neutrophils have returned and are fighting"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In neutropenia, fever may be the one sign of an infection.",
+    "options": [
+     "Right: the usual signs can be missing. Doctors start antibiotics at once.",
+     "An allergy would appear soon after the dose, not on day 12.",
+     "Redness and pus are made largely by neutrophils, and she has very few.",
+     "On day 13 there are still 180 per µL."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-6",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person W makes antibody normally but loses it. Which results show this?",
+   "stimulus": "secondary-immunodeficiency-s2",
+   "options": [
+    "The share of B cells is higher than in person X",
+    "Low IgG together with a usual share of B cells in the blood",
+    "IgG is lower than in person Y by 0.2 g/L",
+    "Good rise after a vaccine, and much protein in the urine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IgM is a very large molecule and stays in the blood longer, which fits its normal level.",
+    "options": [
+     "That shows that B cells exist. It does not show a loss.",
+     "Person Y has this too, and makes little antibody.",
+     "The difference is small and says nothing about the cause.",
+     "Right: production works. The kidneys let IgG leak out."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-7",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person X took a drug for an autoimmune disease six months ago. What did the drug most likely do?",
+   "stimulus": "secondary-immunodeficiency-s2",
+   "options": [
+    "It removed B cells that carry CD20",
+    "It blocked the common gamma chain for good",
+    "It opened the filter of the kidneys to antibody",
+    "It switched B cells from IgG back to IgM"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "B cells usually return 6 to 12 months after the last dose. Plasma cells carry little CD20 and survive, so IgG falls slowly.",
+    "options": [
+     "Right: B cells are at 0%. Antibody drugs such as rituximab do this.",
+     "That would affect T cells and NK cells. The table points to B cells.",
+     "No protein is found in the urine.",
+     "IgM is low too, and class switching does not run backward."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-8",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Person Y has a cancer of plasma cells in the bone marrow. Why are the <i>useful</i> antibodies low?",
+   "stimulus": "secondary-immunodeficiency-s2",
+   "options": [
+    "The cancer has emptied the blood of B cells",
+    "The cancer cells digest the antibodies of other plasma cells",
+    "One clone fills the marrow and crowds out the others",
+    "Plasma cells of a cancer lose the ability to release protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cancers of B cells and plasma cells are among the most common causes of low antibody in older adults.",
+    "options": [
+     "B cells are at 11%.",
+     "They do not feed on antibody. They take the space and signals.",
+     "Right: the clone may release much of one antibody, which protects against little.",
+     "Many release large amounts of one protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-9",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does group 3 show?",
+   "stimulus": "secondary-immunodeficiency-s3",
+   "options": [
+    "The spleen is the one place where bacteria are cleared",
+    "Antibody still helps when the spleen is gone, but less well",
+    "Antibody works better when there is no spleen",
+    "Without a spleen, antibody makes no difference"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Macrophages in the liver also remove coated bacteria. The spleen does it best when the coat is thin.",
+    "options": [
+     "Without it most bacteria are still removed if antibody is present. The liver does part of the work.",
+     "Right: 19% are left, against 86% without antibody and 2% with a spleen as well.",
+     "With a spleen just 2% are left.",
+     "It lowers the share from 86% to 19%."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-10",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In mice without antibody, how many times more bacteria are left when the spleen is missing?",
+   "stimulus": "secondary-immunodeficiency-s3",
+   "why": {
+    "correct": "Compare group 4 with group 2: $\\frac{86}{38} = 2.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      86,
+      38
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        19,
+        2
+       ]
+      },
+      "why": "Those are the groups with antibody."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-11",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A man will have his spleen removed next month. Which step follows from the table?",
+   "stimulus": "secondary-immunodeficiency-s3",
+   "options": [
+    "Give him extra iron before the operation",
+    "Keep him away from vaccines, since he will be weak",
+    "Give him new blood stem cells after the operation",
+    "Vaccinate him against bacteria with capsules now"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The spleen also holds marginal zone B cells, which answer to capsule sugars. That is why the vaccine is best given before.",
+    "options": [
+     "Iron does not replace a filter for bacteria.",
+     "Vaccines that are not alive are advised for people without a spleen.",
+     "His stem cells work, and they would not form a spleen.",
+     "Right: antibody made before the operation makes up for part of the loss."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-12",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the targets did child 1 lose?",
+   "stimulus": "secondary-immunodeficiency-s4",
+   "why": {
+    "correct": "$\\frac{96 - 42}{96} = \\frac{54}{96} = 56\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          42,
+          96
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        42,
+        96
+       ]
+      },
+      "why": "That is the share that remains."
+     },
+     {
+      "value": 45,
+      "why": "You divided the 54 lost targets by 120. Divide by the 96 that the child had."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-13",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which mechanism explains this loss?",
+   "stimulus": "secondary-immunodeficiency-s4",
+   "options": [
+    "The new antibodies against measles replace the older ones in the blood",
+    "The fever breaks down most antibodies in the blood",
+    "The measles virus changes the antigens of the other microbes",
+    "The virus infects and kills memory lymphocytes and plasma cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The immune system recovers, but the lost memory has to be built again by new infections or vaccines.",
+    "options": [
+     "There is no fixed number of places for antibodies.",
+     "Fever does not destroy the antibody proteins in blood.",
+     "It has no contact with them.",
+     "Right: many memory cells carry CD150, the receptor that the measles virus uses."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-14",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this mean for the value of the measles vaccine?",
+   "stimulus": "secondary-immunodeficiency-s4",
+   "options": [
+    "It should be given after a child has had measles",
+    "It gives memory against the other 119 targets",
+    "It also protects the memory of other infections",
+    "It has less value, since memory returns on its own"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After measles, children have more illness from other infections for two years or longer.",
+    "options": [
+     "Its purpose is to prevent the first illness.",
+     "The vaccine teaches measles, or measles with mumps and rubella, and not the rest.",
+     "Right: it prevents the disease that erases memory, and the vaccine itself does not cause such a loss.",
+     "Memory returns by meeting microbes again, and that can mean new illness."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-15",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an opportunistic infection? Select all that apply.",
+   "options": [
+    "Seasonal flu in a healthy student",
+    "Measles in a healthy child who had no vaccine",
+    "<i>Pneumocystis</i> pneumonia in a woman with 90 CD4 T cells per µL",
+    "Food poisoning from a bacterial toxin at a picnic"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask whether the microbe would make a healthy person ill.",
+    "options": [
+     "Flu makes healthy people ill as well.",
+     "Measles infects nearly anyone without immunity to it.",
+     "Healthy people meet this fungus often and stay well.",
+     "The toxin harms healthy people too."
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-16",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has 2,200 white blood cells per µL, and 15% of them are neutrophils. How many more neutrophils per µL are needed to reach 500?",
+   "why": {
+    "correct": "$2200 \\times 0.15 = 330$ neutrophils per µL. $500 - 330 = 170$ more are needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      500,
+      {
+       "fn": "cellCount",
+       "args": [
+        2200,
+        [
+         15
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "per µL",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 330,
+      "why": "That is the present count. Subtract it from 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-secondary-immunodeficiency-17",
+   "unit": "immunodeficiency-hiv",
+   "topic": "secondary-immunodeficiency",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man will start a drug that blocks TNF. He was infected with <i>Mycobacterium tuberculosis</i> years ago and has no symptoms. Which statements are right? Select all that apply.",
+   "options": [
+    "A blood count of neutrophils will show whether he carries the bacteria",
+    "The bacteria may be walled off in granulomas",
+    "The drug could let the old infection wake up",
+    "He is safe because he has no symptoms"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Doctors test for tuberculosis before they start such a drug.",
+    "options": [
+     "A test of T cell memory is used, such as an interferon gamma release assay.",
+     "This is how the infection is held in check.",
+     "TNF is needed to keep granulomas intact.",
+     "A silent infection is the one that can wake up."
+    ]
+   }
+  }
+ ]
+}
