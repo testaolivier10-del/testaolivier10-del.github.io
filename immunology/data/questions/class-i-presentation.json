@@ -1,0 +1,738 @@
+{
+ "stimuli": {
+  "class-i-presentation-s1": {
+   "kind": "quantitative",
+   "title": "Four cell lines",
+   "text": "Cell lines that lack one protein are studied. The lab measures class I on the surface. Then it adds a peptide that fits the groove from outside, at a cool 26 °C, and measures again after a night.",
+   "invented": true,
+   "table": {
+    "caption": "MHC class I at the surface (invented data for practice)",
+    "cols": [
+     "Missing protein",
+     "Class I on surface (%)",
+     "After adding peptide outside at 26 °C (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "100",
+      "112"
+     ],
+     [
+      "TAP",
+      "6",
+      "64"
+     ],
+     [
+      "Beta-2 microglobulin",
+      "1",
+      "1"
+     ],
+     [
+      "Tapasin",
+      "24",
+      "71"
+     ]
+    ]
+   }
+  },
+  "class-i-presentation-s2": {
+   "kind": "quantitative",
+   "title": "Same protein, two lifetimes",
+   "text": "A lab makes two versions of one viral protein. They are made at the same rate. Version Q carries a tag that sends it to the proteasome within minutes. Complexes are counted four hours after the cells begin to make the protein.",
+   "invented": true,
+   "table": {
+    "caption": "Two versions of one protein (invented data for practice)",
+    "cols": [
+     "Version",
+     "Half-life of the protein",
+     "Protein left in the cell (relative)",
+     "Peptide-MHC class I complexes per cell"
+    ],
+    "rows": [
+     [
+      "S (stable)",
+      "8 hours",
+      "100",
+      "45"
+     ],
+     [
+      "Q (quickly destroyed)",
+      "10 minutes",
+      "3",
+      "990"
+     ]
+    ]
+   }
+  },
+  "class-i-presentation-s3": {
+   "kind": "quantitative",
+   "title": "Which fragments can be used?",
+   "text": "A class I molecule shows the peptide SLQDTKAYV. The proteasome leaves different fragments of the same region. In the ER, the enzyme ERAP can remove amino acids from the front (left) end but not from the back (right) end.",
+   "invented": true,
+   "table": {
+    "caption": "Fragments from one viral protein (invented data for practice)",
+    "cols": [
+     "Fragment",
+     "Sequence"
+    ],
+    "rows": [
+     [
+      "1",
+      "GRSLQDTKAYV"
+     ],
+     [
+      "2",
+      "SLQDTKAYVKE"
+     ],
+     [
+      "3",
+      "RSLQDTKAYV"
+     ],
+     [
+      "4",
+      "LQDTKAYV"
+     ]
+    ]
+   }
+  },
+  "class-i-presentation-s4": {
+   "kind": "quantitative",
+   "title": "From virus to display",
+   "text": "An infected cell makes 1,500 copies of a viral protein each minute. The cell destroys 20% of them right away because they are misfolded or unfinished. About 1 in 1,000 destroyed copies leads to one peptide on a class I molecule at the surface. The numbers are rounded for practice.",
+   "invented": true,
+   "table": {
+    "caption": "A rough budget (invented data for practice)",
+    "cols": [
+     "Step",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Copies made per minute",
+      "1,500"
+     ],
+     [
+      "Destroyed right away",
+      "20%"
+     ],
+     [
+      "Destroyed copies for each peptide shown",
+      "1,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-class-i-presentation-1",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is a peptide loaded onto an MHC class I molecule?",
+   "options": [
+    "In the endoplasmic reticulum",
+    "In the cytosol, beside the proteasome",
+    "At the cell surface, from outside",
+    "In the lysosome, at a low pH"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cut in the cytosol, load in the ER, show at the surface.",
+    "options": [
+     "Right: TAP brings peptides in, and new class I molecules wait there.",
+     "The cutting happens there. The groove of class I faces the inside of the ER.",
+     "Molecules normally arrive at the surface with their peptide in place.",
+     "That is close to the place where class II is loaded."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-2",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does added peptide help the cells without TAP?",
+   "stimulus": "class-i-presentation-s1",
+   "options": [
+    "The added peptide enters the nucleus and turns on genes",
+    "The added peptide repairs the TAP pump in the ER",
+    "Cool cells make a second kind of TAP molecule",
+    "Their class I molecules lack peptides, not parts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cell without TAP makes class I but cannot feed it.",
+    "options": [
+     "Nothing here points to new gene activity. The molecules were being made all along.",
+     "A short peptide cannot replace a missing membrane pump.",
+     "The cells still lack TAP. Cooling lets unstable class I molecules last longer.",
+     "Right: a few unstable molecules reach the surface when it is cool, and peptide from outside steadies them."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-3",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the same treatment fail in cells without beta-2 microglobulin?",
+   "stimulus": "class-i-presentation-s1",
+   "options": [
+    "The cells have lost the genes for the class I heavy chain",
+    "The heavy chain does not fold without its partner",
+    "The proteasome has stopped cutting proteins in these cells",
+    "The added peptide binds to beta-2 microglobulin instead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missing part and a missing peptide look alike at first. The second column tells them apart.",
+    "options": [
+     "Beta-2 microglobulin has its own gene. The heavy chain genes are intact.",
+     "Right: hardly any molecule reaches the surface, so there is nothing to steady.",
+     "Cutting is not affected, and the peptide was supplied ready made.",
+     "The peptide binds the groove of the heavy chain, and here the partner is missing."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-4",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Adding peptide raises class I on the cells without TAP how many times?",
+   "stimulus": "class-i-presentation-s1",
+   "why": {
+    "correct": "$\\frac{64}{6} = 10.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      64,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        64,
+        6
+       ]
+      },
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        71,
+        24
+       ]
+      },
+      "why": "That is the row for tapasin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-5",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A virus infects the cells that lack TAP. Cytotoxic T cells against that virus hardly respond. Which change would help most?",
+   "stimulus": "class-i-presentation-s1",
+   "options": [
+    "Add a drug that blocks the proteasome",
+    "Add antibodies against the virus",
+    "Coat the cells with a viral peptide that fits",
+    "Add more of the whole viral protein from outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Laboratories use such cells to test which peptides a class I molecule can hold.",
+    "options": [
+     "This would remove another step on the same route.",
+     "Antibodies stop free virus. They do not load class I.",
+     "Right: this skips the missing step, as in the second column.",
+     "Whole protein outside does not get into the groove of class I on these cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-6",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many complexes does version Q give?",
+   "stimulus": "class-i-presentation-s2",
+   "why": {
+    "correct": "$\\frac{990}{45} = 22$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      990,
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        45,
+        990
+       ]
+      },
+      "why": "That is upside down. Q gives the larger number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-7",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do these data say about the source of class I peptides?",
+   "stimulus": "class-i-presentation-s2",
+   "options": [
+    "Peptides come from proteins that the cell has released",
+    "Peptides follow the amount of a protein, and not its breakdown",
+    "Peptides come from proteins at least 8 hours old",
+    "Peptides follow the breakdown of a protein, not its amount"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cell can show a new virus early, before much viral protein has built up.",
+    "options": [
+     "Both versions stay in the cell, and the tag acts on the proteasome.",
+     "Then S, with over 30 times as much protein, would be shown more.",
+     "Q lasts for minutes and gives the most peptides.",
+     "Right: Q is scarce in the cell and yet is shown far more."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-8",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the cells stop making protein S, what percentage of it is left after 4 hours? Its half-life is 8 hours.",
+   "stimulus": "class-i-presentation-s2",
+   "why": {
+    "correct": "Four hours is half of a half-life: $100 \\times (\\frac{1}{2})^{4/8} = 70.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      100,
+      4,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "You halved the loss in a straight line. Decay is not linear: use the power of one half."
+     },
+     {
+      "value": 50,
+      "why": "That is after a full half-life of 8 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-9",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that blocks the proteasome is added at the start. What should happen to the counts of complexes?",
+   "stimulus": "class-i-presentation-s2",
+   "options": [
+    "Both stay the same, because TAP still works",
+    "Q rises sharply, because more protein is left over",
+    "Q falls sharply, down toward the count for S or lower",
+    "S rises to the old count of Q, and Q stays the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block a step, and the steps after it run dry.",
+    "options": [
+     "TAP can only pump peptides that something has cut.",
+     "More protein stays in the cell, but it is not cut into peptides.",
+     "Right: without cutting, the advantage of rapid destruction is gone.",
+     "Blocking the cutter cannot raise display of a protein that depends on it."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-10",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fragments can end up as SLQDTKAYV on the surface? Select all that apply.",
+   "stimulus": "class-i-presentation-s3",
+   "options": [
+    "Fragment 3",
+    "Fragment 2",
+    "Fragment 4",
+    "Fragment 1"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The proteasome must make the right back end. The front can be fixed later.",
+    "options": [
+     "ERAP can remove R from the front.",
+     "It has two extra amino acids, KE, at the back. ERAP does not cut there.",
+     "It has already lost the S at the front. ERAP cannot add an amino acid.",
+     "ERAP can remove G and R from the front."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-11",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many amino acids must ERAP remove from fragment 1?",
+   "stimulus": "class-i-presentation-s3",
+   "why": {
+    "correct": "The fragment has 11 amino acids and the peptide 9: $11 - 9 = 2$, G and then R."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the length of the finished peptide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-12",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The immunoproteasome makes more fragments with a greasy or a positively charged back end. Why does this help?",
+   "stimulus": "class-i-presentation-s3",
+   "options": [
+    "CD8 binds to the greasy end of the peptide",
+    "TAP pumps out peptides that have such an end",
+    "Many class I grooves prefer such an end anchor",
+    "ERAP can trim greasy ends faster than other ends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interferon gamma turns on the immunoproteasome, TAP and class I together.",
+    "options": [
+     "CD8 binds the third domain of the heavy chain.",
+     "TAP pumps peptides into the ER, and it favors such ends.",
+     "Right: the last amino acid often sits in a pocket that takes just these side chains.",
+     "ERAP works on the front end."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-13",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many viral peptides reach the surface per minute?",
+   "stimulus": "class-i-presentation-s4",
+   "why": {
+    "correct": "$1500 \\times 0.20 = 300$ copies are destroyed each minute, and $\\frac{300}{1000} = 0.3$ peptides are shown."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.2
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per minute",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That uses all 1,500 copies. Take the 20% that are destroyed first."
+     },
+     {
+      "value": 300,
+      "why": "That is the number of copies destroyed. One in 1,000 of them gives a peptide on show."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-14",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cytotoxic T cell needs about 30 of these complexes to respond. After how many minutes does the cell reach that number, if none is lost?",
+   "stimulus": "class-i-presentation-s4",
+   "why": {
+    "correct": "$\\frac{30}{0.3} = 100$ minutes. Many viruses need several hours to finish new particles, so there is time to stop them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "You multiplied. Divide the number needed by the number gained each minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-15",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it useful to sample faulty and unfinished copies?",
+   "stimulus": "class-i-presentation-s4",
+   "options": [
+    "The cell can show a virus soon after infection starts",
+    "Faulty copies bind to class I without being cut first",
+    "The cell can tell viral proteins from its own in this way",
+    "Faulty copies are the ones that make new virus particles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Waste makes a good early warning.",
+    "options": [
+     "Right: finished viral proteins may last for days, but some copies fail at once.",
+     "They are cut into peptides like any other protein.",
+     "The cell samples both kinds. T cells tell them apart.",
+     "Working copies build the virus. The faulty ones are waste."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-16",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Several herpesviruses make a protein that blocks TAP in the cells they infect. What does this do for the virus?",
+   "options": [
+    "Fewer viral peptides are shown to CD8 T cells",
+    "Fewer antibodies can bind to the free virus",
+    "More of the viral protein is made by the ribosomes",
+    "More class II molecules appear on the infected cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That so many viruses attack this route shows how much it matters. Another kind of cell, met in Chapter 10, watches for missing class I.",
+    "options": [
+     "Right: peptides pile up in the cytosol and class I stays empty.",
+     "Antibodies bind the virus outside cells. TAP plays no part in that.",
+     "TAP moves peptides. It does not control translation.",
+     "Blocking TAP does not add class II to a cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-17",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug stops all traffic from the ER to the Golgi. It is added to cells just as a virus infects them. Which steps still take place? Select all that apply.",
+   "options": [
+    "Viral proteins are cut by the proteasome",
+    "Viral peptides are pumped into the ER",
+    "New class I molecules bring viral peptides to the surface",
+    "Cytotoxic T cells find the infected cell more easily"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Steps before a block go on. Steps after it stop.",
+    "options": [
+     "This happens in the cytosol, before the block.",
+     "TAP works in the ER membrane, before the block.",
+     "They would have to pass through the Golgi, and the way is closed.",
+     "Without new complexes at the surface they find it less easily."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-18",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells without TAP still show a little class I with peptides inside. Where could these peptides come from?",
+   "options": [
+    "From beta-2 microglobulin that sits in the peptide groove",
+    "From proteins that enter the ER while they are being made",
+    "From proteins that the proteasome cuts up in the cytosol",
+    "From proteins that are taken apart inside the cell nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "HLA-A*02 holds some of these pieces well, so it depends less on TAP than most class I molecules.",
+    "options": [
+     "Beta-2 microglobulin lies beside the third domain, not in the groove.",
+     "Right: the piece that guides such a protein into the ER is cut off there, so it needs no pump.",
+     "Those peptides need TAP to cross the ER membrane.",
+     "Peptides cut in the nucleus also have to cross the ER membrane, and that takes TAP."
+    ]
+   }
+  },
+  {
+   "id": "imm-class-i-presentation-19",
+   "unit": "mhc-antigen-presentation",
+   "topic": "class-i-presentation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow one viral protein to the surface.",
+   "why": {
+    "correct": "Cut, pump, load, travel."
+   },
+   "specific": {
+    "frame": "The protein is cut by the ___. The peptides are pumped by ___ into the ___. The loaded class I molecule then travels through the Golgi to the surface.",
+    "slots": {
+     "a": {
+      "label": "Cutter",
+      "options": [
+       "proteasome",
+       "lysosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The lysosome cuts swallowed proteins. That route leads to class II."
+      }
+     },
+     "b": {
+      "label": "Pump",
+      "options": [
+       "TAP",
+       "ERAP",
+       "tapasin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ERAP trims peptides inside the ER. It is not a pump.",
+       "2": "Tapasin holds class I next to the pump."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "endoplasmic reticulum",
+       "nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Class I molecules are not made or loaded in the nucleus."
+      }
+     }
+    },
+    "model": "The proteasome cuts, TAP pumps the peptides into the endoplasmic reticulum, and class I carries them to the surface."
+   }
+  }
+ ]
+}
