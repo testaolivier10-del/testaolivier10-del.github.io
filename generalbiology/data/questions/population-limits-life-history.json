@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "population-limits-life-history-s1": {
+   "kind": "quantitative",
+   "title": "Wild goats in four valleys",
+   "text": "Wild goats live at different densities in four valleys. In one winter a storm with deep snow killed 30% of the goats in each valley. The table gives the other data for normal years.",
+   "invented": true,
+   "table": {
+    "caption": "Four valleys in normal years (invented data for practice)",
+    "cols": [
+     "Goats per km²",
+     "Kids per female per year",
+     "Adults that die per year (%)"
+    ],
+    "rows": [
+     [
+      "10",
+      "1.4",
+      "4"
+     ],
+     [
+      "20",
+      "1.3",
+      "5"
+     ],
+     [
+      "40",
+      "0.9",
+      "11"
+     ],
+     [
+      "80",
+      "0.5",
+      "25"
+     ]
+    ]
+   }
+  },
+  "population-limits-life-history-s2": {
+   "kind": "quantitative",
+   "title": "Grouse with and without worms",
+   "text": "On moorland, a game bird is counted each spring. A gut worm spreads faster when birds are dense. On one moor, birds were caught and given a drug against the worms before each expected crash.",
+   "invented": true,
+   "table": {
+    "caption": "Birds per km² in spring (invented data for practice)",
+    "cols": [
+     "Year",
+     "Untreated moor",
+     "Treated moor"
+    ],
+    "rows": [
+     [
+      "1",
+      "120",
+      "120"
+     ],
+     [
+      "2",
+      "220",
+      "210"
+     ],
+     [
+      "3",
+      "310",
+      "290"
+     ],
+     [
+      "4",
+      "60",
+      "240"
+     ],
+     [
+      "5",
+      "110",
+      "250"
+     ],
+     [
+      "6",
+      "230",
+      "260"
+     ],
+     [
+      "7",
+      "320",
+      "280"
+     ],
+     [
+      "8",
+      "70",
+      "230"
+     ]
+    ]
+   }
+  },
+  "population-limits-life-history-s3": {
+   "kind": "quantitative",
+   "title": "Two frogs",
+   "text": "Two frogs live in the same forest. One lays its eggs in ponds and leaves. The other carries its few tadpoles on its back, one by one, to small pools in plants, and feeds them.",
+   "invented": true,
+   "table": {
+    "caption": "Two life histories (invented data for practice)",
+    "cols": [
+     "",
+     "Pond frog",
+     "Carrier frog"
+    ],
+    "rows": [
+     [
+      "Eggs per year",
+      "4,000",
+      "12"
+     ],
+     [
+      "Young that live to be adults (%)",
+      "0.05",
+      "25"
+     ],
+     [
+      "Age at first breeding (years)",
+      "1",
+      "2"
+     ],
+     [
+      "Adults that live to the next year (%)",
+      "30",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-population-limits-life-history-1",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a factor density-dependent?",
+   "options": [
+    "Its effect per head grows with crowding",
+    "It kills more animals in a larger population",
+    "It comes from other living things",
+    "It acts in the same way each year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare shares, not numbers.",
+    "options": [
+     "Right: a larger share dies, or fewer young are born per female, when density is high.",
+     "If the share is the same, it is density-independent, even though the number is larger.",
+     "Many such factors do, but the effect per head is what counts.",
+     "Regular timing has nothing to do with density."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-2",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the number of kids per female lower at 80 goats per km² than at 10?",
+   "stimulus": "population-limits-life-history-s1",
+   "why": {
+    "correct": "$\\frac{1.4 - 0.5}{1.4} = 0.64$, or 64%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.4,
+        0.5
+       ]
+      },
+      1.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.5,
+        1.4
+       ]
+      },
+      "why": "That is what is left. Ask for the drop."
+     },
+     {
+      "value": 0.9,
+      "why": "That is the difference in kids. Divide it by 1.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-3",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The most crowded valley covers 15 km². How many goats did the storm kill there?",
+   "stimulus": "population-limits-life-history-s1",
+   "why": {
+    "correct": "$80 \\times 15 = 1{,}200$ goats, and 30% of them is $1200 \\times 0.30 = 360$. In a valley of the same size with 10 goats per km² it would be 45, the same share."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        15
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "goats",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1200,
+      "why": "That is how many lived there. Take 30% of them."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        0.3
+       ]
+      },
+      "why": "That is the number per km². Multiply by 15 km²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-4",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of factors were the storm and the deaths in normal years?",
+   "stimulus": "population-limits-life-history-s1",
+   "options": [
+    "Both density-dependent",
+    "Both density-independent",
+    "Storm independent, normal deaths dependent",
+    "Storm dependent, normal deaths independent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The storm killed more goats in the crowded valley, but the same share.",
+    "options": [
+     "The storm took the same share in each valley.",
+     "In normal years the share that dies rises from 4% to 25%.",
+     "Right: 30% everywhere against a share that rises with crowding.",
+     "That is the reverse."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-5",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the data for normal years best?",
+   "stimulus": "population-limits-life-history-s1",
+   "options": [
+    "Predators are missing from the crowded valleys",
+    "Each goat gets less food where it is crowded",
+    "Goats in crowded valleys are older",
+    "Snow is deeper where there are more goats"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both births and deaths change in the direction you expect when food per head falls.",
+    "options": [
+     "Fewer predators would mean fewer deaths there.",
+     "Right: hungry females have fewer kids, and weak adults die more often.",
+     "The table says nothing on age, and why would they be?",
+     "Snow does not depend on goats."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-6",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of the two can hold a population near a certain level, and why?",
+   "stimulus": "population-limits-life-history-s1",
+   "options": [
+    "The storm, since it takes many at once",
+    "The storm, since it comes in cold years",
+    "Normal deaths, since they are smaller each year",
+    "Normal deaths, since they rise with crowding"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only density-dependent factors regulate a population. The others push it up and down.",
+    "options": [
+     "It takes the same share of a small population. So it cannot tell “too many” from “too few”.",
+     "The date has nothing to do with the number of goats.",
+     "Their size is not the point. Their response is.",
+     "Right: high density brings more deaths and fewer births, low density the opposite. This is negative feedback."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-7",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years pass from one low on the untreated moor to the next?",
+   "stimulus": "population-limits-life-history-s2",
+   "why": {
+    "correct": "The lows are in year 4 and year 8, so the cycle takes 4 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the time from the low to the next peak. Count from low to low."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-8",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the treated moor show?",
+   "stimulus": "population-limits-life-history-s2",
+   "options": [
+    "Worms play a large part in the crashes",
+    "Worms have no effect on the birds",
+    "The drug makes birds lay more eggs",
+    "The weather causes the crashes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Treating one moor and leaving the other alone is an experiment. Real tests of this kind with red grouse in northern England reached a similar result.",
+    "options": [
+     "Right: with the worms held down, the deep lows did not come.",
+     "Then both moors would have crashed.",
+     "The treated moor did not rise above the peaks of the other.",
+     "Two moors with similar weather behaved differently."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-9",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a delay turn a density-dependent factor into cycles?",
+   "stimulus": "population-limits-life-history-s2",
+   "options": [
+    "A delay makes the factor independent of density",
+    "A delay gives the birds time to adapt",
+    "The brake comes too late",
+    "The factor stops working after a while"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A heating system with a slow sensor does the same: too warm, too cold, too warm.",
+    "options": [
+     "It still depends on density, just on that of last year.",
+     "Adaptation takes many generations.",
+     "Right: the birds are far too many before the worms strike, and worms are still common when the birds are few.",
+     "It works each time."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-10",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of its young of one year does the pond frog bring to adulthood on average?",
+   "stimulus": "population-limits-life-history-s3",
+   "why": {
+    "correct": "0.05% is 0.0005: $4000 \\times 0.0005 = 2$. The carrier frog gets $12 \\times 0.25 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000,
+      0.0005
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4000,
+        0.05
+       ]
+      },
+      "why": "0.05% is 0.0005, not 0.05."
+     },
+     {
+      "value": 3,
+      "why": "That is the carrier frog."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-11",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison show?",
+   "stimulus": "population-limits-life-history-s3",
+   "options": [
+    "The pond frog is better, since it lays more eggs",
+    "Many cheap young or few costly ones can both work",
+    "The carrier frog has too few eggs to last",
+    "Care for the young does not pay"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An animal cannot have the most eggs and the largest investment in each. This is a trade-off.",
+    "options": [
+     "What counts is how many young grow up.",
+     "Right: 2 and 3 adults a year, by opposite routes.",
+     "It brings up more adults per year than the other.",
+     "A quarter of its young survive, against 1 in 2,000."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-12",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "New roads fill the forest with ponds that hold water for just a few weeks. Which frog is more likely to use them quickly?",
+   "stimulus": "population-limits-life-history-s3",
+   "options": [
+    "The pond frog",
+    "The carrier frog",
+    "Both to the same degree",
+    "Neither, since frogs do not use new ponds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fast breeders do well where chances come and go.",
+    "options": [
+     "Right: it breeds early and makes thousands of eggs, so some land in a pond that lasts.",
+     "It has few young and needs plants with pools.",
+     "Their numbers of eggs differ more than 300 times.",
+     "Many do, and soon."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-13",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An octopus mother guards her one clutch of eggs for months without eating and dies when they hatch. What is this?",
+   "options": [
+    "Iteroparity",
+    "A population cycle",
+    "A metapopulation",
+    "Semelparity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Semel is Latin for once, itero for repeat.",
+    "options": [
+     "That means breeding several times.",
+     "This is about one life, not about numbers over the years.",
+     "That is a set of linked populations.",
+     "Right: one breeding event, then death."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-14",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small fish has 40 surviving young in each breeding season. It has a 0.50 chance of living to a second season and a 0.25 chance of living to a third, the last. How many surviving young does it have in its life, on average?",
+   "why": {
+    "correct": "$40 + 0.50 \\times 40 + 0.25 \\times 40 = 40 + 20 + 10 = 70$. A mutant that put all into one season would need more than 70 to do better."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          40
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "You counted three full seasons. Many fish do not live to the second."
+     },
+     {
+      "value": 40,
+      "why": "That is the first season alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-15",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under which conditions would you expect breeding once in a lifetime to evolve?",
+   "options": [
+    "Adults survive well, young survive badly",
+    "Adults and young both survive well",
+    "Adults have little chance to breed again",
+    "Young need care from a parent for years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare what is saved for later with the chance that there is a later.",
+    "options": [
+     "Then it pays to try again and again.",
+     "Then nothing is gained by risking all at once.",
+     "Right: if there is hardly a tomorrow, put all into today.",
+     "A dead parent cannot care."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-16",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Butterflies live on 20 small meadows with fields between them. Each year some meadows lose their butterflies, and others get new ones. Which statements are right? Select all that apply.",
+   "options": [
+    "The butterflies form a metapopulation",
+    "An empty meadow is of no use to the species",
+    "Hedges that guide butterflies can help",
+    "One large loss of a meadow ends the species there for good"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The whole can last although each part is lost now and then.",
+    "options": [
+     "Right: separate patches, linked by movement.",
+     "Not right: it can be settled again.",
+     "Right: more movement means that empty meadows are refilled sooner.",
+     "Not right: others can send new settlers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-population-limits-life-history-17",
+   "unit": "population-ecology",
+   "topic": "population-limits-life-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A weed appears within weeks on bare ground, flowers after two months and makes 30,000 tiny seeds. Where would the older scheme of r and K place it?",
+   "options": [
+    "K-selected, since it makes so many seeds",
+    "r-selected, since it breeds early and fast",
+    "K-selected, since bare ground is stable",
+    "Neither, since the scheme is just for animals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sketch, not a law: an oak is long-lived and still makes masses of seeds.",
+    "options": [
+     "Many small young is the mark of the other side.",
+     "Right: early breeding, many cheap young, new places.",
+     "Bare ground soon fills up. It is a passing chance.",
+     "It has been used for plants as well."
+    ]
+   }
+  }
+ ]
+}
