@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "tumor-immune-evasion-s1": {
+   "kind": "quantitative",
+   "title": "A tumor and its history",
+   "text": "Tumors arise in normal mice or in mice without B and T cells (RAG2 missing). Each tumor is then moved into new hosts. The pattern follows experiments published in 2001.",
+   "invented": true,
+   "table": {
+    "caption": "Growth after the move (invented data for practice)",
+    "cols": [
+     "Tumor arose in",
+     "New host",
+     "Tumors that grew"
+    ],
+    "rows": [
+     [
+      "normal mice",
+      "normal mice",
+      "24 of 24"
+     ],
+     [
+      "normal mice",
+      "mice without lymphocytes",
+      "24 of 24"
+     ],
+     [
+      "mice without lymphocytes",
+      "normal mice",
+      "15 of 25"
+     ],
+     [
+      "mice without lymphocytes",
+      "mice without lymphocytes",
+      "25 of 25"
+     ]
+    ]
+   }
+  },
+  "tumor-immune-evasion-s2": {
+   "kind": "quantitative",
+   "title": "Four tumors that came back",
+   "text": "Four people had T cells that killed their tumor well. Months later the tumor grows again. Cells from each new tumor are tested. The first row shows the cells before treatment.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on the returned tumors (invented data for practice)",
+    "cols": [
+     "Tumor cells",
+     "MHC class I",
+     "The peptide's protein",
+     "PD-L1 after interferon gamma",
+     "Killed by the T cells (%)",
+     "Killed by NK cells (%)"
+    ],
+    "rows": [
+     [
+      "before",
+      "present",
+      "made",
+      "rises",
+      "66",
+      "8"
+     ],
+     [
+      "person 1",
+      "absent",
+      "made",
+      "rises",
+      "2",
+      "44"
+     ],
+     [
+      "person 2",
+      "present",
+      "not made",
+      "rises",
+      "3",
+      "9"
+     ],
+     [
+      "person 3",
+      "present",
+      "made",
+      "does not rise",
+      "21",
+      "10"
+     ],
+     [
+      "person 4",
+      "present",
+      "made",
+      "very high from the start",
+      "18",
+      "8"
+     ]
+    ]
+   }
+  },
+  "tumor-immune-evasion-s3": {
+   "kind": "quantitative",
+   "title": "Counting T cells under the microscope",
+   "text": "Thin slices of three tumors are stained for CD8. The lab counts cells per mm² in the middle of the tumor and at its edge.",
+   "invented": true,
+   "table": {
+    "caption": "CD8 T cells per mm² (invented data for practice)",
+    "cols": [
+     "Tumor",
+     "CD8 cells in the middle",
+     "CD8 cells at the edge",
+     "PD-L1 on tumor cells"
+    ],
+    "rows": [
+     [
+      "X",
+      "840",
+      "910",
+      "high"
+     ],
+     [
+      "Y",
+      "25",
+      "780",
+      "low"
+     ],
+     [
+      "Z",
+      "6",
+      "12",
+      "low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-tumor-immune-evasion-1",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the tumors from mice without lymphocytes was rejected by normal mice?",
+   "stimulus": "tumor-immune-evasion-s1",
+   "why": {
+    "correct": "15 of 25 grew, so 10 of 25 were rejected: $\\frac{10}{25} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the share that grew. The rejected ones are the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-2",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did normal mice reject some tumors from the hosts without lymphocytes, but none from normal hosts?",
+   "stimulus": "tumor-immune-evasion-s1",
+   "options": [
+    "The cells came from another strain and were foreign",
+    "Lymphocytes had not yet weeded out the visible cells",
+    "The cells had been weakened by living in a sick mouse",
+    "The cells had learned to hide from T cells before the move"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tumor from a normal mouse has already passed a test. Only the cells that immunity missed are left.",
+    "options": [
+     "The mice are of one strain. If strain were the reason, tumors from normal hosts would tell us nothing.",
+     "Right: in a host without lymphocytes, cells with strong antigens survive. Normal mice then see them.",
+     "They grew in all 25 mice without lymphocytes, so they were able to grow well.",
+     "Then normal mice would have accepted them."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-3",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the purpose of the fourth row?",
+   "stimulus": "tumor-immune-evasion-s1",
+   "options": [
+    "To show that these tumors can grow after a move",
+    "To show how a tumor escapes from T cells",
+    "To show that tumors need lymphocytes in order to grow",
+    "To show that a move makes tumor cells more visible"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without this row, one could think that the cells were simply weak.",
+    "options": [
+     "Right: so the losses in normal mice are due to the lymphocytes of the host.",
+     "There are no T cells in these hosts to escape from.",
+     "They grew without any lymphocytes in the host.",
+     "No tumor was rejected in this row."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-4",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which phase does a tumor that arose in a normal mouse represent?",
+   "stimulus": "tumor-immune-evasion-s1",
+   "options": [
+    "Elimination: cells that immunity is clearing away",
+    "Equilibrium: cells that immunity keeps at a small number",
+    "Tolerance in the thymus: cells that T cells learn to spare",
+    "Escape: cells that immunity no longer controls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Elimination, equilibrium, escape: the three phases of immunoediting.",
+    "options": [
+     "A cleared tumor would not have been there to move.",
+     "It grew into a tumor that could be found and moved.",
+     "That is about the T cells as they mature, not a phase of the tumor.",
+     "Right: it grew although B and T cells were there."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-5",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which broken gene explains person 1 best?",
+   "stimulus": "tumor-immune-evasion-s2",
+   "options": [
+    "The gene for the T cell receptor",
+    "Beta-2 microglobulin",
+    "The gene for MHC class II",
+    "The gene for PD-L1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Loss of class I shows in two columns: less killing by T cells, more by NK cells.",
+    "options": [
+     "That gene is used by T cells. The tumor cells are the ones that changed.",
+     "Right: without it no class I reaches the surface, so CD8 T cells are blind and NK cells lose their brake signal.",
+     "CD8 T cells read class I, and class I is what is missing here.",
+     "PD-L1 still rises in these cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-6",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells of person 3 no longer answer interferon gamma. Which change is most likely?",
+   "stimulus": "tumor-immune-evasion-s2",
+   "options": [
+    "A broken perforin gene in the tumor",
+    "A broken JAK1 or JAK2",
+    "A broken CD28 gene in the tumor",
+    "A second copy of the gene for interferon gamma"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such mutations have been found in melanomas that came back during treatment. The cells also stop obeying the order to divide less.",
+    "options": [
+     "Perforin is made by the killer, and the target does not need it.",
+     "Right: the receptor signals through these kinases. Without them there is no rise of PD-L1, and no rise of class I either.",
+     "CD28 belongs to T cells.",
+     "More interferon gamma does not take away the ability to respond."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-7",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The T cells for the old peptide are multiplied and given to person 2 again. What do you expect?",
+   "stimulus": "tumor-immune-evasion-s2",
+   "options": [
+    "A strong effect, since the class I molecule is present",
+    "Little effect, since the peptide is no longer there",
+    "A strong effect, since NK cells are braked",
+    "Little effect, since PD-L1 can rise in these cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is antigen loss. T cells for other peptides of the tumor would have a chance.",
+    "options": [
+     "Class I is present, but it shows other peptides.",
+     "Right: more keys do not help when the lock is gone.",
+     "NK cells are braked here, and that gives no help to the T cells.",
+     "PD-L1 could rise before treatment too, and 66% of the cells were killed."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-8",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does killing by NK cells rise in person 1, compared with the cells before treatment?",
+   "stimulus": "tumor-immune-evasion-s2",
+   "why": {
+    "correct": "$44 - 8 = 36$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      44,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5.5,
+      "why": "That is the ratio, 44/8. Percentage points are a difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-9",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which person would an antibody that blocks PD-1 be most likely to help the T cells?",
+   "stimulus": "tumor-immune-evasion-s2",
+   "options": [
+    "Person 2",
+    "Person 1",
+    "Person 3",
+    "Person 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask first whether the T cell can see the target. Then ask what holds it back.",
+    "options": [
+     "The peptide is gone. The brake is not the problem.",
+     "The T cells have nothing to see, so taking off the brake changes little.",
+     "PD-L1 does not rise there, so the brake is weak already.",
+     "Right: the T cells can see the tumor, and a strong brake holds them."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-10",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which tumor is \"hot\"?",
+   "stimulus": "tumor-immune-evasion-s3",
+   "options": [
+    "Y, with many T cells around the outside",
+    "X, with many T cells inside",
+    "Z, with few T cells in either place",
+    "Y and Z, since both show little PD-L1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The words hot and cold are about T cells. They have nothing to do with temperature.",
+    "options": [
+     "They have come close but stay out of the nests of tumor cells.",
+     "Right: hot, or T cell-inflamed, means that T cells are inside.",
+     "That is a cold tumor.",
+     "Hot refers to T cells. PD-L1 often follows them."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-11",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is PD-L1 high in tumor X, of all tumors?",
+   "stimulus": "tumor-immune-evasion-s3",
+   "options": [
+    "Its lack of T cells lets the tumor make PD-L1 in peace",
+    "Its T cells carry PD-L1 into the tumor cells",
+    "Its T cells release interferon gamma, and that raises PD-L1",
+    "Its PD-L1 attracts CD8 T cells from the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High PD-L1 can be a sign that a fight is going on.",
+    "options": [
+     "X has the most T cells of the three.",
+     "The tumor cells switch on their own gene.",
+     "Right: the brake is partly an answer to the attack.",
+     "PD-L1 brakes T cells. Chemokines attract them."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-12",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tumor Y lies in dense connective tissue full of TGF-β. What seems to be the main problem there?",
+   "stimulus": "tumor-immune-evasion-s3",
+   "options": [
+    "No T cells were made against it",
+    "T cells are killed by a lack of MHC class I",
+    "T cells get in and are then exhausted",
+    "T cells arrive but do not get in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This pattern is called immune-excluded. TGF-β makes connective tissue cells lay down fibers.",
+    "options": [
+     "Then few would gather at the edge, as in Z.",
+     "A target without class I is ignored. It does not kill the T cell.",
+     "Few are found in the middle.",
+     "Right: 780 at the edge and 25 in the middle."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-13",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more CD8 cells per mm² are at the edge than in the middle of tumor Y?",
+   "stimulus": "tumor-immune-evasion-s3",
+   "why": {
+    "correct": "$\\frac{780}{25} = 31.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      780,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 755,
+      "why": "You subtracted. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-14",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by immunoediting?",
+   "options": [
+    "Immunity removes visible tumor cells, and hidden ones remain",
+    "Doctors change the genes of T cells before giving them back",
+    "Immune cells repair the damaged genes of a tumor cell",
+    "A tumor rewrites the receptor genes of T cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Edit here means select.",
+    "options": [
+     "Right: it protects and selects at the same time.",
+     "That is a treatment, which comes later in this chapter.",
+     "They kill cells. They do not correct DNA.",
+     "Tumors can brake T cells, but their receptor genes stay the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-15",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "T cells kill a tumor of $10^{8}$ cells except for 1 cell in 10,000 that has lost the antigen. The survivors double every 30 days. How many days until there are $10^{8}$ cells again? Assume that no cell dies.",
+   "why": {
+    "correct": "Survivors: $10^{8} / 10^{4} = 10^{4}$. Doublings: $\\frac{\\log(10^{8}/10^{4})}{\\log 2} = \\frac{4}{0.301} = 13.3$. Time: $13.3 \\times 30 \\approx 399$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "generations",
+       "args": [
+        10000.0,
+        100000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "generations",
+       "args": [
+        10000.0,
+        100000000.0
+       ]
+      },
+      "why": "That is the number of doublings. Each takes 30 days."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "generations",
+         "args": [
+          1,
+          100000000.0
+         ]
+        }
+       ]
+      },
+      "why": "You started from one cell. There are 10,000 survivors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-16",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these hold T cells back inside many tumors? Select all that apply.",
+   "options": [
+    "IL-12 from macrophages",
+    "Regulatory T cells",
+    "Mature dendritic cells with much CD80",
+    "Suppressor cells that break down arginine"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask of each: would it help a T cell in a lymph node? If so, it does not protect the tumor.",
+    "options": [
+     "It drives Th1 cells and helps the attack.",
+     "Many tumors attract them. They take up IL-2 and carry CTLA-4.",
+     "These would start a T cell response.",
+     "T cells need arginine to divide."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-17",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tumor cell cuts MICA off its surface, so that MICA floats free in the blood. Which effect helps the tumor? Select all that apply.",
+   "options": [
+    "NK cells get less of an activating signal from the tumor",
+    "CD8 T cells lose the peptide that they recognize",
+    "Macrophages take up more tumor cells",
+    "B cells switch from IgM to IgE"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Evasion concerns each killer. T cells and NK cells need different tricks.",
+    "options": [
+     "Right: MICA on the surface is a stress ligand for NKG2D. Floating MICA also occupies and lowers NKG2D.",
+     "The peptide is on MHC class I, which is not touched.",
+     "That would harm the tumor.",
+     "MICA has no such role."
+    ]
+   }
+  },
+  {
+   "id": "imm-tumor-immune-evasion-18",
+   "unit": "tumor-immunotherapy",
+   "topic": "tumor-immune-evasion",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow one tumor through the three phases.",
+   "why": {
+    "correct": "The three words start with E and follow the course of the fight."
+   },
+   "specific": {
+    "frame": "In ___ most abnormal cells are killed. In ___ a few survive, held in check by T cells. In ___ variants that T cells cannot see or cannot attack grow out.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "elimination",
+       "escape",
+       "equilibrium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Escape comes last, when control is lost.",
+       "2": "Equilibrium is the standoff in the middle."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "equilibrium",
+       "elimination",
+       "escape"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then no tumor cells would be left to hold in check.",
+       "2": "In escape the T cells no longer hold the cells in check."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "escape",
+       "equilibrium",
+       "elimination"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In equilibrium the number stays about the same.",
+       "2": "Elimination is the clearing at the start."
+      }
+     }
+    },
+    "model": "In elimination most abnormal cells are killed. In equilibrium a few survive, held in check by T cells. In escape variants that T cells cannot see or cannot attack grow out."
+   }
+  }
+ ]
+}
