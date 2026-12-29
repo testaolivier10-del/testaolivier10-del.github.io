@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "nucleus-endomembrane-s1": {
+   "kind": "quantitative",
+   "title": "Following a protein by its glow",
+   "text": "Gland cells of a snail make a slime protein. A lab gives them glowing amino acids for 3 minutes, washes these away, and then tracks where the glow is.",
+   "invented": true,
+   "table": {
+    "caption": "Where the glow is at four times (invented data for practice)",
+    "cols": [
+     "Time after the start",
+     "Rough ER (%)",
+     "Golgi (%)",
+     "Vesicles (%)",
+     "Outside the cell (%)"
+    ],
+    "rows": [
+     [
+      "3 min",
+      "88",
+      "8",
+      "3",
+      "1"
+     ],
+     [
+      "20 min",
+      "35",
+      "48",
+      "14",
+      "3"
+     ],
+     [
+      "45 min",
+      "10",
+      "22",
+      "50",
+      "18"
+     ],
+     [
+      "120 min",
+      "3",
+      "6",
+      "16",
+      "75"
+     ]
+    ]
+   }
+  },
+  "nucleus-endomembrane-s2": {
+   "kind": "quantitative",
+   "title": "Three cells, three jobs",
+   "text": "The table shows how much of all the membrane in a cell belongs to each part.",
+   "invented": true,
+   "table": {
+    "caption": "Share of cell membrane in three cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Rough ER (%)",
+     "Smooth ER (%)",
+     "Lysosomes (%)"
+    ],
+    "rows": [
+     [
+      "P",
+      "58",
+      "1",
+      "1"
+     ],
+     [
+      "Q",
+      "5",
+      "47",
+      "1"
+     ],
+     [
+      "R",
+      "9",
+      "2",
+      "14"
+     ]
+    ]
+   }
+  },
+  "nucleus-endomembrane-s3": {
+   "kind": "quantitative",
+   "title": "A protein that likes acid",
+   "text": "A digestive protein is taken from lysosomes and tested at several pH values. Inside a lysosome the pH is close to 5.0. In the cytosol it is about 7.2.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of one lysosome protein (invented data for practice)",
+    "cols": [
+     "pH",
+     "Speed (% of the highest)"
+    ],
+    "rows": [
+     [
+      "4.0",
+      "62"
+     ],
+     [
+      "5.0",
+      "100"
+     ],
+     [
+      "6.0",
+      "35"
+     ],
+     [
+      "7.2",
+      "4"
+     ]
+    ]
+   }
+  },
+  "nucleus-endomembrane-s4": {
+   "kind": "quantitative",
+   "title": "When one lysosome protein is missing",
+   "text": "In some inherited disorders, one lysosome protein does not work. A lab measures one fatty substance in cells from two people. In the last row, the working protein was added to the fluid around the cells for a week.",
+   "invented": true,
+   "table": {
+    "caption": "A fatty substance in three groups of cells (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Fatty substance (units per cell)"
+    ],
+    "rows": [
+     [
+      "From an unaffected person",
+      "3"
+     ],
+     [
+      "From a person with the disorder",
+      "72"
+     ],
+     [
+      "From a person with the disorder, protein added",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-nucleus-endomembrane-1",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of the Golgi apparatus?",
+   "options": [
+    "It changes, sorts and ships proteins and lipids from the ER",
+    "It stores the DNA and lets copies of its instructions out",
+    "It joins amino acids together to make new protein chains",
+    "It digests worn out parts of the cell in an acid fluid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Products of the ER arrive at one face of the Golgi and leave from the other.",
+    "options": [
+     "Right: think of it as the mail room of the cell.",
+     "That is the nucleus.",
+     "That is done by ribosomes.",
+     "That is done by lysosomes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-2",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which route do the data show?",
+   "stimulus": "nucleus-endomembrane-s1",
+   "options": [
+    "Golgi, then rough ER, then vesicles, then outside",
+    "Rough ER, then vesicles, then Golgi, then outside",
+    "Rough ER, then Golgi, then vesicles, then outside",
+    "Vesicles, then rough ER, then outside, then Golgi"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the time at which each column peaks and put the places in that order.",
+    "options": [
+     "At 3 minutes most of the glow is in the rough ER, not in the Golgi.",
+     "The largest share in vesicles comes after the peak in the Golgi.",
+     "Right: each place has its highest share later than the one before.",
+     "Few vesicles glow at 3 minutes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-3",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does the share outside the cell rise between 45 and 120 minutes?",
+   "stimulus": "nucleus-endomembrane-s1",
+   "why": {
+    "correct": "75 − 18 = 57 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      75,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the share at 120 minutes. Take away what was there at 45 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-4",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the glow given for only 3 minutes and then washed away?",
+   "stimulus": "nucleus-endomembrane-s1",
+   "options": [
+    "Longer contact would make the cells produce another protein",
+    "One short batch of labeled protein can be followed from place to place",
+    "The glow fades fully within 3 minutes, so more would be wasted",
+    "Amino acids enter the nucleus during the first few minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is like dropping one red leaf in a stream and watching where it goes.",
+    "options": [
+     "The label does not change which protein is made.",
+     "Right: with a steady supply, every place would soon glow and the order would be lost.",
+     "It could still be seen at 120 minutes.",
+     "Proteins are built in the cytoplasm, and nothing here is about the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-5",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug stops vesicles from leaving the ER. What would the row for 120 minutes look like?",
+   "stimulus": "nucleus-endomembrane-s1",
+   "options": [
+    "Most of the glow would be outside the cell",
+    "Most of the glow would be in the Golgi",
+    "Most of the glow would be in vesicles",
+    "Most of the glow would be in the rough ER"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Material piles up just before the blocked step.",
+    "options": [
+     "To leave, the protein must first get out of the ER.",
+     "The Golgi receives its protein in vesicles from the ER.",
+     "No new vesicles leave the ER.",
+     "Right: the protein is made there and has no way on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-6",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cell most likely sends out large amounts of a digestive protein?",
+   "stimulus": "nucleus-endomembrane-s2",
+   "options": [
+    "Cell P",
+    "Cell Q",
+    "Cell R",
+    "Cells Q and R equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More of a structure usually means more of its job.",
+    "options": [
+     "Right: proteins for export are made on rough ER, and this cell is full of it.",
+     "A lot of smooth ER suits making lipids.",
+     "A lot of lysosomes suits digesting things inside the cell.",
+     "Both have little rough ER."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-7",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell in the testis makes the steroid testosterone. Which cell in the table is it most like?",
+   "stimulus": "nucleus-endomembrane-s2",
+   "options": [
+    "Cell P",
+    "Cell Q",
+    "Cell R",
+    "No cell here, as steroids are made in the nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From Lipids: a steroid is a lipid, not a protein.",
+    "options": [
+     "Rough ER makes proteins. A steroid is a lipid.",
+     "Right: smooth ER makes lipids, including steroids.",
+     "Lysosomes break things down. They do not build steroids.",
+     "The nucleus holds DNA. Steroids are built mostly at the smooth ER."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-8",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cell P has 9,000 µm² of membrane in all. How many µm² of this is rough ER?",
+   "stimulus": "nucleus-endomembrane-s2",
+   "why": {
+    "correct": "0.58 × 9,000 = 5,220 µm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.58,
+      9000
+     ]
+    },
+    "prob": false,
+    "unit": "µm²",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 522000,
+      "why": "Turn the percent into a fraction first: 58% is 0.58."
+     },
+     {
+      "value": 3780,
+      "why": "That is all the rest of the membrane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-9",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When a person takes certain drugs for weeks, their liver cells come to look more like cell Q. What effect follows?",
+   "stimulus": "nucleus-endomembrane-s2",
+   "options": [
+    "The liver makes more protein for export, so the drug works longer",
+    "The liver stores more of the drug in its nucleus, so the drug works longer",
+    "The liver breaks the drug down faster, so the same dose does less",
+    "The liver loses its lysosomes, so the drug can no longer enter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Growth of smooth ER is one reason that a body can become less sensitive to a drug.",
+    "options": [
+     "Smooth ER does not make proteins for export.",
+     "The nucleus does not store drugs.",
+     "Right: proteins in the smooth ER of the liver change many drugs so they can leave the body.",
+     "Drugs do not need lysosomes to get in."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-10",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster does the protein work at pH 5.0 than at pH 7.2?",
+   "stimulus": "nucleus-endomembrane-s3",
+   "why": {
+    "correct": "$\\frac{100}{4} = 25$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the difference in percentage points. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-11",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times more concentrated is H<sup>+</sup> inside the lysosome than in the cytosol?",
+   "stimulus": "nucleus-endomembrane-s3",
+   "why": {
+    "correct": "The pH differs by 7.2 − 5.0 = 2.2 units, and each unit is a factor of 10: $10^{2.2} = 158$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 2.2,
+      "why": "That is the difference in pH. Each unit is a factor of 10, so do not divide the two pH values either."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-12",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One lysosome breaks open. Why does the cell usually survive?",
+   "stimulus": "nucleus-endomembrane-s3",
+   "options": [
+    "Its proteins work poorly at the pH of the cytosol",
+    "Its proteins are too large to leave the lysosome",
+    "Its proteins act on food and leave the cell alone",
+    "Its acid turns the whole cytosol to pH 5.0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The low pH is a safety catch. The proteins work only where they are meant to.",
+    "options": [
+     "Right: at pH 7.2 this one runs at 4% of its top speed.",
+     "If the sac is broken, they can get out.",
+     "They would act on the same kinds of molecule in the cell.",
+     "That would harm the cell. A tiny sac cannot do it, and the cytosol is buffered."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-13",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lysosomes use proteins in their membrane to pump in H<sup>+</sup>. A drug stops these pumps. What happens to a bacterium that a white blood cell has just swallowed?",
+   "stimulus": "nucleus-endomembrane-s3",
+   "options": [
+    "It is digested faster, because the pH inside falls further",
+    "It is digested at the same speed, because the proteins are still there",
+    "It is sent to the nucleus, because the lysosome is closed",
+    "It is digested slowly, because the pH inside rises toward 7"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pumps keep the pH low, and low pH keeps the proteins working.",
+    "options": [
+     "Without pumps the pH rises.",
+     "They are there, but the table shows how much they depend on pH.",
+     "Swallowed bacteria do not go to the nucleus.",
+     "Right: the digestive proteins lose most of their speed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-14",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of the substance do the cells of the affected person hold than those of the unaffected person?",
+   "stimulus": "nucleus-endomembrane-s4",
+   "why": {
+    "correct": "$\\frac{72}{3} = 24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      72,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 69,
+      "why": "That is the difference. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-15",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where in the cell would you expect the substance to pile up?",
+   "stimulus": "nucleus-endomembrane-s4",
+   "options": [
+    "In the nucleolus, where it is made",
+    "On the ribosomes, where the protein is missing",
+    "Inside lysosomes, where it should be broken down",
+    "Outside the cell, where vesicles carry it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a breakdown step fails, its starting material collects in that place.",
+    "options": [
+     "The nucleolus makes the parts of ribosomes.",
+     "Ribosomes build proteins. They do not break down fatty substances.",
+     "Right: it goes in as usual but is not taken apart.",
+     "The data are units per cell, so it is inside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-16",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row suggest about a possible treatment?",
+   "stimulus": "nucleus-endomembrane-s4",
+   "options": [
+    "Adding the protein corrects the DNA of the cells",
+    "Protein from outside can be taken up and reach the lysosomes",
+    "The protein breaks the substance down before it enters the cells",
+    "The cells learn to make the protein after one week"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treatments that supply the missing protein by drip are used for several of these disorders.",
+    "options": [
+     "Protein does not change the DNA. If the supply stopped, the substance would build up again.",
+     "Right: the amount fell from 72 to 8, so the protein got to where it is needed.",
+     "The substance was already in the cells, and it fell there.",
+     "They still have the same DNA instructions."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-17",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these must pass through pores in the nuclear envelope? Select all that apply.",
+   "options": [
+    "RNA on its way to ribosomes in the cytoplasm",
+    "DNA on its way to the ribosomes",
+    "Proteins that work in the nucleus",
+    "Slime protein on its way out of the cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Copies go out, and the original stays in.",
+    "options": [
+     "Right: RNA is made in the nucleus and used outside.",
+     "Not so. DNA stays in the nucleus.",
+     "Right: they are built in the cytoplasm and then brought in.",
+     "Not so. It goes from ER to Golgi to vesicle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-18",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is not part of the endomembrane system? Select all that apply.",
+   "options": [
+    "Golgi apparatus",
+    "Rough ER",
+    "Lysosome",
+    "Nucleolus"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "To belong, a part needs a membrane and a link to the others, by touch or by vesicles.",
+    "options": [
+     "It is part of the system.",
+     "It is part of the system.",
+     "It is part of the system.",
+     "Right: it has no membrane. It is a dense region inside the nucleus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nucleus-endomembrane-19",
+   "unit": "cell-structure",
+   "topic": "nucleus-endomembrane",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A potted plant is left without water, and its leaves droop. Complete the statement.",
+   "why": {
+    "correct": "Pressure of the vacuole against the wall holds up soft plant parts."
+   },
+   "specific": {
+    "frame": "The ___ in each cell loses water. It then pushes less against the ___, so the cells go soft. Water the plant and it ___.",
+    "slots": {
+     "a": {
+      "label": "Part that loses water",
+      "options": [
+       "central vacuole",
+       "nucleolus",
+       "Golgi apparatus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That makes parts of ribosomes and holds no store of water.",
+       "2": "That sorts and ships. The large water store is the vacuole."
+      }
+     },
+     "b": {
+      "label": "What it pushes on",
+      "options": [
+       "cell wall",
+       "nuclear envelope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The firmness of a leaf comes from pressure on the outer wall."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "stands up again",
+       "stays limp for good"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The vacuole refills if the cells are still alive."
+      }
+     }
+    },
+    "model": "The central vacuole in each cell loses water. It then pushes less against the cell wall, so the cells go soft. Water the plant and it stands up again."
+   }
+  }
+ ]
+}
