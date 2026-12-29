@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "checkpoint-inhibitors-s1": {
+   "kind": "quantitative",
+   "title": "Ten years later",
+   "text": "In a trial, 945 people with advanced melanoma were assigned by chance to one of three treatments. Ipilimumab blocks CTLA-4, and nivolumab blocks PD-1. The results after at least ten years were published in 2024.",
+   "source": "Wolchok and colleagues, New England Journal of Medicine, 2024, as reported by OncLive",
+   "table": {
+    "caption": "Results of the CheckMate 067 trial",
+    "cols": [
+     "Treatment",
+     "People",
+     "Alive at 10 years (%)",
+     "Serious side effects from the drugs (%)"
+    ],
+    "rows": [
+     [
+      "both antibodies",
+      "314",
+      "43",
+      "63"
+     ],
+     [
+      "nivolumab",
+      "316",
+      "37",
+      "25"
+     ],
+     [
+      "ipilimumab",
+      "315",
+      "19",
+      "30"
+     ]
+    ]
+   }
+  },
+  "checkpoint-inhibitors-s2": {
+   "kind": "quantitative",
+   "title": "Which mice are cured?",
+   "text": "Mice carry a colon tumor with many mutations or a tumor with few. They get an antibody against PD-1 or a control antibody.",
+   "invented": true,
+   "table": {
+    "caption": "Response to a PD-1 blocker (invented data for practice)",
+    "cols": [
+     "Tumor",
+     "Treatment",
+     "Tumor gone after 60 days"
+    ],
+    "rows": [
+     [
+      "many mutations",
+      "control antibody",
+      "1 of 20"
+     ],
+     [
+      "many mutations",
+      "anti-PD-1",
+      "13 of 20"
+     ],
+     [
+      "many mutations",
+      "anti-PD-1, CD8 T cells removed",
+      "1 of 20"
+     ],
+     [
+      "few mutations",
+      "anti-PD-1",
+      "1 of 20"
+     ],
+     [
+      "many mutations, no beta-2 microglobulin",
+      "anti-PD-1",
+      "2 of 20"
+     ]
+    ]
+   }
+  },
+  "checkpoint-inhibitors-s3": {
+   "kind": "quantitative",
+   "title": "Tumors that cannot correct copying errors",
+   "text": "In a study published in 2017, 86 people with 12 kinds of cancer got a PD-1 blocker. All of their tumors had lost mismatch repair. Such tumors carry about 1,700 mutations on average, against about 70 in a typical tumor.",
+   "source": "Le and colleagues, Science 2017, numbers as given by Memorial Sloan Kettering Cancer Center",
+   "table": {
+    "caption": "Results with a PD-1 blocker",
+    "cols": [
+     "Outcome",
+     "People"
+    ],
+    "rows": [
+     [
+      "tumor shrank a lot or vanished",
+      "46"
+     ],
+     [
+      "of these, no tumor left on the scans",
+      "18"
+     ],
+     [
+      "tumor shrank a lot, vanished or stopped growing",
+      "66"
+     ],
+     [
+      "all treated",
+      "86"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-checkpoint-inhibitors-1",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many of the 314 people who got both antibodies were alive at 10 years?",
+   "stimulus": "checkpoint-inhibitors-s1",
+   "why": {
+    "correct": "$314 \\times 0.43 \\approx 135$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      314,
+      0.43
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        314,
+        0.57
+       ]
+      },
+      "why": "That is the number who had died. 43% were alive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-2",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does adding ipilimumab to nivolumab raise serious side effects?",
+   "stimulus": "checkpoint-inhibitors-s1",
+   "why": {
+    "correct": "$63 - 25 = 38$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      63,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "You compared with ipilimumab alone. The question starts from nivolumab."
+     },
+     {
+      "value": 6,
+      "why": "That is the gain in survival at 10 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-3",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can blocking both brakes do more than blocking one?",
+   "stimulus": "checkpoint-inhibitors-s1",
+   "options": [
+    "The first antibody opens the tumor for the second antibody",
+    "They are two names for one brake, so the dose doubles",
+    "They act at different places and in different ways",
+    "The second antibody removes antibodies against the first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More new clones and less exhaustion can add up.",
+    "options": [
+     "Neither antibody opens tissue. Both bind T cells.",
+     "CTLA-4 binds CD80 and CD86. PD-1 binds PD-L1 and PD-L2.",
+     "Right: CTLA-4 limits the start in the lymph node, and PD-1 limits the work in the tissue.",
+     "Such a job is not known for either."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-4",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A colleague says: \"The side effects are worth it for everybody, since 43 is more than 37.\" What is the best answer?",
+   "stimulus": "checkpoint-inhibitors-s1",
+   "options": [
+    "The gain is not real, because 43% and 37% are the same number",
+    "The gain over nivolumab is small, and the harm is much more common",
+    "The side effects show that the drugs do not act on T cells",
+    "The trial says little, since people chose their treatment"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put benefit and harm side by side in the same units.",
+    "options": [
+     "They differ, although this trial was not planned to compare these two groups with each other.",
+     "Right: 6 points more alive stand against 38 points more with serious side effects. People weigh this differently.",
+     "They are caused by T cells that have lost a brake.",
+     "They were assigned by chance."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-5",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row show?",
+   "stimulus": "checkpoint-inhibitors-s2",
+   "options": [
+    "The antibody kills tumor cells directly",
+    "The antibody works better in mice with weak immunity",
+    "The antibody works through CD8 T cells",
+    "The antibody works by removing CD8 T cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The drug has no quarrel with the tumor. It speaks to T cells.",
+    "options": [
+     "Then the loss of CD8 T cells would not matter.",
+     "It worked in 13 of 20 with these cells and in 1 of 20 without.",
+     "Right: without them the effect is gone.",
+     "The researchers removed them, and the effect was lost."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-6",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more of the 20 mice with a many-mutation tumor does anti-PD-1 cure than the control antibody? Give percentage points.",
+   "stimulus": "checkpoint-inhibitors-s2",
+   "why": {
+    "correct": "$\\frac{13}{20} - \\frac{1}{20} = 65\\% - 5\\% = 60$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        13,
+        20
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        1,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of mice. Turn it into a share of 20."
+     },
+     {
+      "value": 65,
+      "why": "Subtract the 5% that were cured without the drug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-7",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the last row best?",
+   "stimulus": "checkpoint-inhibitors-s2",
+   "options": [
+    "T cells freed from the brake have no peptide to see",
+    "PD-1 needs beta-2 microglobulin to bind its partner",
+    "T cells without beta-2 microglobulin fail to kill",
+    "Tumors without class I have no mutations"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A brake matters only if somebody is pressing the gas pedal.",
+    "options": [
+     "Right: without beta-2 microglobulin no class I reaches the surface.",
+     "PD-1 binds PD-L1. Beta-2 microglobulin belongs to class I.",
+     "The gene is missing in the tumor. The T cells of the mice are unchanged.",
+     "They still carry the many mutations. They cannot show them."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-8",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the tumor with few mutations hardly respond?",
+   "stimulus": "checkpoint-inhibitors-s2",
+   "options": [
+    "It carries the gene for the control antibody",
+    "It has no blood vessels, so the antibody stays out",
+    "It has more mutations in the gene for PD-1",
+    "It has few neoantigens, so few T cells fit it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Few mutations usually means a cold tumor.",
+    "options": [
+     "Antibodies are given from outside.",
+     "A growing tumor has vessels, and the table does not speak of them.",
+     "PD-1 is made by the T cells, not by the tumor.",
+     "Right: there is little for the drug to set free."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-9",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of all treated people had a tumor that shrank a lot or vanished?",
+   "stimulus": "checkpoint-inhibitors-s3",
+   "why": {
+    "correct": "$\\frac{46}{86} = 53\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      46,
+      86
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        66,
+        86
+       ]
+      },
+      "why": "That includes the tumors that only stopped growing."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        46
+       ]
+      },
+      "why": "That is the share of complete responses among those who responded."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-10",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do these tumors respond, although they come from 12 different organs?",
+   "stimulus": "checkpoint-inhibitors-s3",
+   "options": [
+    "Copying errors give them the same neoantigen",
+    "Copying errors remove the gene for PD-1 in T cells",
+    "Copying errors stop the tumors from dividing",
+    "Copying errors give each of them many neoantigens"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In May 2017 this led to the first US approval of a cancer drug for a feature of the tumor instead of an organ.",
+    "options": [
+     "Errors fall in many places. Most of the new peptides differ from tumor to tumor.",
+     "T cells of the patient usually have working repair in this case.",
+     "They grow. Otherwise nobody would need treatment.",
+     "Right: the fault in repair matters more than the organ."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-11",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "There was no control group. What makes the result convincing all the same?",
+   "stimulus": "checkpoint-inhibitors-s3",
+   "options": [
+    "A study with 86 people needs no comparison group",
+    "Advanced tumors rarely shrink untreated",
+    "The people were of the same age and sex",
+    "The number of mutations was the same in each tumor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For questions such as \"do people live longer?\", a comparison group is still needed.",
+    "options": [
+     "Size does not replace a comparison.",
+     "Right: a response in half of the people is far above what chance would give.",
+     "The table does not say so, and it would not show what happens without the drug.",
+     "1,700 is an average."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-12",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does nivolumab bind?",
+   "options": [
+    "PD-L1 on tumor cells",
+    "CD28 on T cells",
+    "CTLA-4 on T cells",
+    "PD-1 on T cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "PD-1 blockers and PD-L1 blockers cut the same contact from two sides.",
+    "options": [
+     "That is where atezolizumab binds. The effect is similar.",
+     "CD28 is the gas pedal. Blocking it would weaken T cells.",
+     "That is the target of ipilimumab.",
+     "Right: so PD-L1 cannot press the brake."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-13",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight weeks after starting ipilimumab, a man has watery stools ten times a day. No microbe is found. What is the most likely mechanism?",
+   "options": [
+    "The dying tumor releases toxins into the gut",
+    "The antibody poisons the dividing cells of the gut",
+    "IgE against the drug empties the mast cells of the gut",
+    "T cells without their brake attack the lining of the gut"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such side effects are treated by holding the drug and calming the T cells, usually with corticosteroids.",
+    "options": [
+     "Tumors of the skin or lung do not do this.",
+     "That is how classical chemotherapy harms the gut.",
+     "That would start within minutes of an infusion.",
+     "Right: colitis is a typical immune-related side effect of CTLA-4 blockers."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-14",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A woman gets a PD-1 blocker. After six weeks she is tired and cold. Her thyroid hormone is low, and TSH is high. What happened?",
+   "options": [
+    "Her thyroid is driven by antibodies, as in Graves disease",
+    "Her tumor makes TSH in large amounts",
+    "Her thyroid is under attack and makes too little hormone",
+    "Her pituitary is under attack and makes too little TSH"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many people have a few T cells for thyroid proteins. The brake usually keeps them quiet.",
+    "options": [
+     "Then thyroid hormone would be high and TSH low.",
+     "That would push a healthy thyroid to make more hormone.",
+     "Right: the pituitary raises TSH to push a gland that is failing.",
+     "Then TSH would be low. That happens too, more often with CTLA-4 blockers."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-15",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two kinds of checkpoint inhibitor.",
+   "why": {
+    "correct": "The split is a rule of thumb. Both receptors act in both places to some degree."
+   },
+   "specific": {
+    "frame": "A CTLA-4 blocker mainly helps ___. A PD-1 blocker mainly helps ___. Neither works if ___.",
+    "slots": {
+     "a": {
+      "label": "CTLA-4 blocker",
+      "options": [
+       "T cells being activated in the lymph node",
+       "T cells already worn out in the tumor",
+       "B cells making antibodies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the main place of PD-1.",
+       "2": "CTLA-4 is a brake of T cells."
+      }
+     },
+     "b": {
+      "label": "PD-1 blocker",
+      "options": [
+       "T cells already in the tumor",
+       "T cells maturing in the thymus",
+       "NK cells that miss MHC class I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These cells are not yet fighting a tumor.",
+       "2": "Their main brakes are KIR and NKG2A."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "no T cell can recognize the tumor",
+       "the tumor has PD-L1 on its cells",
+       "the tumor has many mutations"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a situation in which the blocker tends to help.",
+       "2": "Many mutations make a response more likely."
+      }
+     }
+    },
+    "model": "A CTLA-4 blocker mainly helps T cells being activated in the lymph node. A PD-1 blocker mainly helps T cells already in the tumor. Neither works if no T cell can recognize the tumor."
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-16",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings in a tumor sample make a response to a PD-1 blocker more likely? Select all that apply.",
+   "options": [
+    "Loss of both copies of the gene for beta-2 microglobulin",
+    "No PD-L1 and no T cells",
+    "Many CD8 T cells between the tumor cells",
+    "Very many mutations"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "These signs shift the odds. None of them decides the case of a single patient.",
+    "options": [
+     "Then CD8 T cells have no target.",
+     "This is a cold tumor with nothing to unblock.",
+     "They are the cells that the drug sets free.",
+     "More neoantigens can be seen."
+    ]
+   }
+  },
+  {
+   "id": "imm-checkpoint-inhibitors-17",
+   "unit": "tumor-immunotherapy",
+   "topic": "checkpoint-inhibitors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Antibodies against PD-1 are often made as IgG4 or with a changed Fc region. Which reason fits? Select all that apply.",
+   "options": [
+    "IgG4 binds PD-1 with its Fc region",
+    "The T cells that carry PD-1 should not be flagged for killing",
+    "IgG4 can be swallowed as a tablet",
+    "IgG4 crosses into the tumor cell and enters its nucleus"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Choose the stem for the job, as in Therapeutic antibodies.",
+    "options": [
+     "The arms bind PD-1, in each subclass.",
+     "Right: they are the ones that must do the work.",
+     "Antibodies are digested in the gut, so they are given into a vein or under the skin.",
+     "Antibodies do not enter living cells in this way."
+    ]
+   }
+  }
+ ]
+}
