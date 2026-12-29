@@ -10,7 +10,7 @@
   "synaptic-integration-s2": {
    "kind": "quantitative",
    "title": "Counting votes",
-   "text": "A neuron rests at −68 mV and fires at −54 mV at the start of its axon. The table gives the change that each kind of input causes <i>there</i>. Inputs that fire together simply add in this model.",
+   "text": "A neuron rests at −66 mV and fires at −50 mV at the start of its axon. The table gives the change that each kind of input causes <i>there</i>. Inputs that fire together simply add in this model.",
    "invented": true,
    "table": {
     "caption": "Size of each input (invented data for practice)",
@@ -192,13 +192,13 @@
    "q": "What is the smallest number of far synapses that can fire the neuron if they act together?",
    "stimulus": "synaptic-integration-s2",
    "why": {
-    "correct": "It needs −54 − (−68) = 14 mV. 14/0.4 = 35."
+    "correct": "It needs −50 − (−66) = 16 mV. 16/0.4 = 40."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      14,
+      16,
       0.4
      ]
     },
@@ -207,7 +207,7 @@
     "tol": 0.4,
     "mistakes": [
      {
-      "value": 12,
+      "value": 14,
       "why": "That is for synapses near the cell body, at 1.2 mV each."
      }
     ]
@@ -221,17 +221,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "10 near synapses, 15 far synapses and 1 inhibitory synapse fire together. What voltage would the start of the axon reach, in mV, if it did not fire?",
+   "q": "12 near synapses, 15 far synapses and 1 inhibitory synapse fire together. What voltage would the start of the axon reach, in mV, if it did not fire?",
    "stimulus": "synaptic-integration-s2",
    "why": {
-    "correct": "+12 + 6 − 2 = +16 mV. −68 + 16 = −52 mV. This is past −54 mV, so the neuron fires."
+    "correct": "+14.4 + 6 − 2 = +18.4 mV. −66 + 18.4 = −47.6 mV. This is past −50 mV, so the neuron fires."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      -68,
-      12,
+      -66,
+      14.4,
       6,
       -2
      ]
@@ -242,11 +242,11 @@
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 16,
-      "why": "That is the change. Add it to the resting value of −68 mV."
+      "value": 18.4,
+      "why": "That is the change. Add it to the resting value of −66 mV."
      },
      {
-      "value": -48,
+      "value": -43.6,
       "why": "The inhibitory input takes 2 mV away."
      }
     ]
@@ -260,26 +260,31 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "With the same 25 excitatory synapses, how many inhibitory synapses in total are needed to keep the neuron silent?",
+   "q": "With the same 27 excitatory synapses, what is the smallest total number of inhibitory synapses that keeps the neuron silent?",
    "stimulus": "synaptic-integration-s2",
    "why": {
-    "correct": "Excitation gives +18 mV, and the neuron fires at +14 mV. Two inhibitory synapses bring it to exactly +14, still enough. The third brings it to +12."
+    "correct": "Excitation gives +20.4 mV, and the neuron fires at +16 mV. Two inhibitory synapses leave +16.4, still enough to fire. The third brings it to +14.4."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
       {
-       "fn": "div",
+       "fn": "round",
        "args": [
         {
-         "fn": "sub",
+         "fn": "div",
          "args": [
-          18,
-          14
+          {
+           "fn": "sub",
+           "args": [
+            20.4,
+            16
+           ]
+          },
+          2
          ]
-        },
-        2
+        }
        ]
       },
       1
@@ -290,10 +295,10 @@
     "mistakes": [
      {
       "value": 2,
-      "why": "Two bring the voltage exactly to threshold, −54 mV. One more is needed to keep it below."
+      "why": "Two leave +16.4 mV, which is still past threshold. One more is needed."
      },
      {
-      "value": 9,
+      "value": 11,
       "why": "You canceled all the excitation. It is enough to stay below threshold."
      }
     ]

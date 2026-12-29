@@ -474,43 +474,42 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A brain of 1.4 kg uses 49 mL of oxygen per minute. The whole body, 70 kg, uses 250 mL per minute. For each kilogram, how many times more oxygen does the brain use than the body as a whole? Give one decimal.",
+   "q": "A brain uses 49 mL of oxygen per minute. Each liter of blood arrives with 200 mL of oxygen, and the brain takes up 35% of that as the blood passes. How much blood does the brain need, in liters per minute?",
    "why": {
-    "correct": "Brain: 49/1.4 = 35 mL/min for each kg. Body: 250/70 = 3.57. 35/3.57 = 9.8 times."
+    "correct": "Each liter gives up 200 × 0.35 = 70 mL. 49/70 = 0.70 L per minute, about 15% of what the heart pumps at rest."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
+      49,
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        49,
-        1.4
-       ]
-      },
-      {
-       "fn": "div",
-       "args": [
-        250,
-        70
+        200,
+        0.35
        ]
       }
      ]
     },
     "prob": false,
+    "unit": "L/min",
     "askUnit": false,
-    "tol": 0.2,
+    "tol": 0.02,
     "mistakes": [
+     {
+      "value": 0.245,
+      "why": "That takes all the oxygen out of the blood. The brain takes up 35% of it."
+     },
      {
       "from": {
        "fn": "div",
        "args": [
-        49,
-        250
+        70,
+        49
        ]
       },
-      "why": "That is the share of the total, about 20%. Divide each value by its mass first."
+      "why": "The ratio is upside down. Divide what is needed by what each liter gives."
      }
     ]
    }
