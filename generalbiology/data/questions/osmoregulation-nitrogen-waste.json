@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "osmoregulation-nitrogen-waste-s1": {
+   "kind": "quantitative",
+   "title": "Three animals in a river mouth",
+   "text": "Where a river meets the sea, the water changes from fresh to salty twice a day. A team keeps three animals in water of different strengths and measures their body fluid. All values are in mOsm per liter, dissolved particles per liter.",
+   "invented": true,
+   "table": {
+    "caption": "Osmolarity of body fluid (invented data for practice)",
+    "cols": [
+     "Water",
+     "Mussel",
+     "Shore crab",
+     "Stickleback"
+    ],
+    "rows": [
+     [
+      "100",
+      "closes its shell",
+      "600",
+      "295"
+     ],
+     [
+      "300",
+      "310",
+      "660",
+      "305"
+     ],
+     [
+      "700",
+      "703",
+      "810",
+      "325"
+     ],
+     [
+      "1,000",
+      "1,002",
+      "1,010",
+      "345"
+     ]
+    ]
+   },
+   "figure": "osmoregulation-nitrogen-waste-lines"
+  },
+  "osmoregulation-nitrogen-waste-s2": {
+   "kind": "quantitative",
+   "title": "An eel goes to sea",
+   "text": "European eels live in rivers for years and then swim out to sea. A lab moves eels from fresh water to seawater and measures them again after two weeks.",
+   "invented": true,
+   "table": {
+    "caption": "An eel in two kinds of water (invented data for practice)",
+    "cols": [
+     "Measurement (per kg of eel)",
+     "In fresh water",
+     "In seawater"
+    ],
+    "rows": [
+     [
+      "Water drunk (mL per day)",
+      "4",
+      "90"
+     ],
+     [
+      "Urine (mL per day)",
+      "85",
+      "12"
+     ],
+     [
+      "Ions through the gills",
+      "taken up from the water",
+      "pumped out into the water"
+     ]
+    ]
+   }
+  },
+  "osmoregulation-nitrogen-waste-s3": {
+   "kind": "quantitative",
+   "title": "A toad changes its waste",
+   "text": "Toad tadpoles live in water. After metamorphosis the animals live on land. A lab measures in which form nitrogen leaves the body.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrogen waste of a toad (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Ammonia (% of nitrogen)",
+     "Urea (% of nitrogen)"
+    ],
+    "rows": [
+     [
+      "Tadpole",
+      "90",
+      "10"
+     ],
+     [
+      "Legs and short tail",
+      "40",
+      "60"
+     ],
+     [
+      "Adult on land",
+      "15",
+      "85"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-1",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits the shore crab?",
+   "stimulus": "osmoregulation-nitrogen-waste-s1",
+   "options": [
+    "It is an osmoconformer at each strength",
+    "It keeps the same value as well as the stickleback does",
+    "Its body fluid is more dilute than the water",
+    "It regulates in dilute water and conforms in seawater"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Conformer and regulator are two ends of a scale. Many animals sit in between.",
+    "options": [
+     "In water of 100 its body fluid is at 600, far above the water.",
+     "The crab goes from 600 to 1,010, the stickleback from 295 to 345.",
+     "It is equal to the water or higher, in each row.",
+     "Right: the gap is 500 at 100 and close to zero at 1,000."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-2",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mOsm per liter is the crab’s body fluid above the water when the water is at 300?",
+   "stimulus": "osmoregulation-nitrogen-waste-s1",
+   "why": {
+    "correct": "$660 - 300 = 360$ mOsm per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      660,
+      300
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the value for the stickleback."
+     },
+     {
+      "value": 960,
+      "why": "You added. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-3",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In water of 300 mOsm per liter, which animal spends least energy on salt and water?",
+   "stimulus": "osmoregulation-nitrogen-waste-s1",
+   "options": [
+    "The mussel, since it has almost no gradient to fight",
+    "The crab, since its fluid is the most concentrated",
+    "The crab, since its shell stops exchange with the water",
+    "The three animals pay the same price"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Conforming is cheap. The price is that the cells must put up with whatever comes.",
+    "options": [
+     "Right: body and water have nearly the same osmolarity.",
+     "That is why it pays more: water keeps flowing in, and salt leaks out.",
+     "Its gills must exchange gases, so water and ions pass there.",
+     "The cost grows with the gradient, and the gradients differ."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-4",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which water strength would the stickleback gain water by osmosis fastest?",
+   "stimulus": "osmoregulation-nitrogen-waste-s1",
+   "options": [
+    "At 1,000",
+    "At 100",
+    "At 300",
+    "At 700"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Water moves toward the higher concentration of particles.",
+    "options": [
+     "There the water is more concentrated than the fish, which loses water.",
+     "Right: the fish is at 295, so water flows in, and the difference is largest here.",
+     "Fish and water are nearly equal.",
+     "The fish loses water here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-5",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the volume of urine fall?",
+   "stimulus": "osmoregulation-nitrogen-waste-s2",
+   "why": {
+    "correct": "$85 - 12 = 73$ mL less. $\\frac{73}{85} = 0.86$, or 86%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        85,
+        12
+       ]
+      },
+      85
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        85
+       ]
+      },
+      "why": "That is the share that is left."
+     },
+     {
+      "value": 73,
+      "why": "That is the drop in mL. Divide it by 85."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-6",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the eel start to drink when it reaches the sea?",
+   "stimulus": "osmoregulation-nitrogen-waste-s2",
+   "options": [
+    "It needs the salt of the sea to make new cells",
+    "Seawater is more dilute than its blood",
+    "It loses water by osmosis and has to replace it",
+    "Its kidneys stop working"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fish in the sea is in danger of drying out, although it is surrounded by water.",
+    "options": [
+     "It gets more salt than it can use and must pump it out.",
+     "Seawater has about three times as many particles per liter.",
+     "Right: at 1,000 mOsm per liter, the sea draws water out of its body.",
+     "They still make urine, just less of it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-7",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poison blocks ATP production in the gills. What happens first to an eel in the sea?",
+   "stimulus": "osmoregulation-nitrogen-waste-s2",
+   "options": [
+    "It swells up with water",
+    "Salt builds up in its blood",
+    "Its blood gets as dilute as river water",
+    "Nothing, since osmosis needs no ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Osmosis is passive. Osmoregulation is not.",
+    "options": [
+     "In the sea water leaves the body.",
+     "Right: the gills use active transport to get rid of the salt it drinks.",
+     "It loses water and gains salt, so its blood gets more concentrated.",
+     "Osmosis goes on. What stops is the work against it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-8",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult gets rid of 0.10 g of nitrogen per day. Ammonia needs 500 mL of water per gram of nitrogen, and urea 50 mL. How many mL does the adult need?",
+   "stimulus": "osmoregulation-nitrogen-waste-s3",
+   "why": {
+    "correct": "Ammonia: $0.10 \\times 0.15 \\times 500 = 7.5$ mL. Urea: $0.10 \\times 0.85 \\times 50 = 4.25$ mL. Together 11.75 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        0.15,
+        500
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        0.85,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        500
+       ]
+      },
+      "why": "That assumes ammonia alone. Just 15% leaves as ammonia."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        550
+       ]
+      },
+      "why": "You did not use the shares of 15% and 85%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-9",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a tadpole not make urea, although it is less toxic?",
+   "stimulus": "osmoregulation-nitrogen-waste-s3",
+   "options": [
+    "Ammonia washes away, and urea costs ATP",
+    "Tadpoles eat no protein",
+    "Urea is poisonous to animals that breathe with gills or skin",
+    "Urea dissolves too badly in water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best waste depends on how much water is around.",
+    "options": [
+     "Right: why pay for a solution to a problem you do not have?",
+     "They do, and 10% of their nitrogen leaves as urea.",
+     "Sharks have gills and hold a lot of urea in their blood.",
+     "Urea dissolves very well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-10",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A related frog spends its whole life in ponds. What would you predict for the adult?",
+   "stimulus": "osmoregulation-nitrogen-waste-s3",
+   "options": [
+    "Its nitrogen would leave as uric acid paste",
+    "It would make no nitrogen waste",
+    "It would release more urea than the toad",
+    "It would still release much ammonia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The habitat predicts the waste better than the family tree does.",
+    "options": [
+     "That fits animals that must save a lot of water.",
+     "Each animal that breaks down protein makes some.",
+     "There is no shortage of water that would call for it.",
+     "Right: the African clawed frog, which stays in water, does this."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-11",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bird embryo grows inside a closed shell. Why is uric acid a good waste product for it?",
+   "options": [
+    "It is a gas that leaves through pores in the shell",
+    "It feeds the embryo",
+    "It drops out as harmless crystals",
+    "It is the cheapest waste to make"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What does not dissolve does not poison, and does not pull in water.",
+    "options": [
+     "Uric acid is a solid. Carbon dioxide leaves as a gas.",
+     "It is a waste product with no use for the embryo.",
+     "Right: ammonia or urea would reach harmful levels in the small space.",
+     "It costs the most ATP of the three."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-12",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gull drinks 40 mL of seawater with 470 millimoles of Na⁺ per liter. Its salt glands release a fluid with 800 millimoles per liter. How many mL of this fluid carry away all the Na⁺ it drank?",
+   "why": {
+    "correct": "Na⁺ drunk: $0.040 \\times 470 = 18.8$ millimoles. Volume: $\\frac{18.8}{800} = 0.0235$ L, or 23.5 mL. So 16.5 mL of water is left for the bird."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        470
+       ]
+      },
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 16.5,
+      "why": "That is the water the bird gains. The question asks for the fluid it releases."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          800
+         ]
+        },
+        470
+       ]
+      },
+      "why": "You turned the ratio round. The gland’s fluid is stronger, so its volume is smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-13",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bony fish of the sea and a shark both live at about 1,000 mOsm per liter. Which statement about the shark is right? Select all that apply.",
+   "options": [
+    "Its blood is as dilute as that of a trout",
+    "Urea in its blood brings it close to the osmolarity of the sea",
+    "It has the same amount of salt in its blood as the sea",
+    "It turns nitrogen into uric acid"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Same problem, another solution.",
+    "options": [
+     "Not right: a trout has about 300 mOsm per liter.",
+     "Right: so it hardly loses water and need not drink much.",
+     "Not right: it has less salt and removes the extra with a special gland.",
+     "Not right: it keeps urea."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-14",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish in a tank makes a lot of very dilute urine, and its gills take up salt from the water. What do you know about the tank?",
+   "options": [
+    "It holds seawater",
+    "It holds water with the osmolarity of its blood",
+    "It holds fresh water",
+    "It holds water warmer than the fish"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the organs backward: what they do tells you what they work against.",
+    "options": [
+     "There a fish makes little urine and pumps salt out.",
+     "Then no extra water would flow in, and there would be no need for much urine.",
+     "Right: water floods in and must go out, and lost salt must be replaced.",
+     "Temperature does not explain the uptake of salt."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-15",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which traits help a desert mammal to live without drinking? Select all that apply.",
+   "options": [
+    "Dry feces",
+    "Nitrogen waste in the form of ammonia",
+    "Sweating heavily during the day",
+    "Water made in cellular respiration"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Lose little, and use the water that comes with and from the food.",
+    "options": [
+     "Right: the large intestine takes back most of the water.",
+     "Not right: it needs the most water of all.",
+     "Not right: this loses water fast. Many desert mammals stay in burrows by day.",
+     "Right: oxygen ends up in water, and in a dry seed eater this is a large part of the supply."
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-16",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "To make one molecule of urea, the liver spends 4 ATP. One urea carries away 2 atoms of nitrogen. How many millimoles of ATP does it take to remove 60 millimoles of nitrogen?",
+   "why": {
+    "correct": "$\\frac{60}{2} = 30$ millimoles of urea, and $30 \\times 4 = 120$ millimoles of ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        60,
+        2
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "You counted one nitrogen per urea. Each urea carries two."
+     },
+     {
+      "value": 30,
+      "why": "That is the amount of urea. Multiply by 4 ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-osmoregulation-nitrogen-waste-17",
+   "unit": "digestion-excretion",
+   "topic": "osmoregulation-nitrogen-waste",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match animals and organs.",
+   "why": {
+    "correct": "All of them are tubes in which a fluid is changed on its way out."
+   },
+   "specific": {
+    "frame": "A flatworm removes extra water with ___. An earthworm collects fluid from its body cavity with ___. A grasshopper sends wastes into its gut through ___.",
+    "slots": {
+     "a": {
+      "label": "Flatworm",
+      "options": [
+       "protonephridia",
+       "kidneys",
+       "salt glands"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vertebrates have kidneys.",
+       "2": "Gulls and sea turtles have these."
+      }
+     },
+     "b": {
+      "label": "Earthworm",
+      "options": [
+       "metanephridia",
+       "Malpighian tubules",
+       "gills"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insects and spiders have these.",
+       "2": "Gills exchange gases, and in fish also ions."
+      }
+     },
+     "c": {
+      "label": "Grasshopper",
+      "options": [
+       "Malpighian tubules",
+       "protonephridia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are found in flatworms and some other small animals."
+      }
+     }
+    },
+    "model": "Protonephridia in flatworms, metanephridia in earthworms, Malpighian tubules in insects."
+   }
+  }
+ ]
+}
