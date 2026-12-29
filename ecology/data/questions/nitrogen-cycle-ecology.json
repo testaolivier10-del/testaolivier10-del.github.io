@@ -73,39 +73,41 @@
   },
   "nitrogen-cycle-ecology-s3": {
    "kind": "quantitative",
-   "title": "Fixed nitrogen, worldwide",
-   "text": "A teragram (Tg) is a million tonnes. The table shows how much N₂ is turned into reactive nitrogen per year. All numbers have large errors.",
-   "source": "Fowler and colleagues (2013)",
+   "title": "A heath beside a chicken farm",
+   "text": "A large chicken farm was built at the edge of a heath 25 years ago. Ammonia from its manure drifts over the heath and comes down there. Even far from any farm, 8 kg of N per hectare per year falls on heaths of this region.",
+   "invented": true,
    "table": {
-    "caption": "Nitrogen fixed per year, about 2010",
+    "caption": "Nitrogen deposition and plants on a heath (invented data for practice)",
     "cols": [
-     "Source",
-     "Tg of N per year"
+     "Distance from the farm (m)",
+     "N that comes down (kg per hectare per year)",
+     "Plant species per plot",
+     "Plot covered by tall grass (%)"
     ],
     "rows": [
      [
-      "Bacteria on land, natural",
-      "58"
+      "50",
+      "42",
+      "6",
+      "85"
      ],
      [
-      "Bacteria in the ocean",
-      "140"
+      "200",
+      "24",
+      "11",
+      "55"
      ],
      [
-      "Lightning",
-      "5"
+      "800",
+      "13",
+      "17",
+      "20"
      ],
      [
-      "Fertilizer and industry",
-      "120"
-     ],
-     [
-      "Crops such as beans and clover",
-      "60"
-     ],
-     [
-      "Engines, power plants and other burning",
-      "30"
+      "3,000",
+      "8",
+      "19",
+      "10"
      ]
     ]
    }
@@ -120,21 +122,21 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "The air is 78% nitrogen. Why do most plants still lack it?",
+   "q": "Which of these is an example of reactive nitrogen?",
    "options": [
-    "Nitrogen gas is too heavy to enter the pores of a leaf",
-    "Nitrogen gas dissolves too fast in the water of the soil",
-    "Plants need nitrogen in the dark, when pores are closed",
-    "They lack the enzyme that can split N₂"
+    "N₂ in the pores of a dry soil",
+    "N₂ dissolved in the water of a lake",
+    "N₂ that bubbles out of a wet bog",
+    "Nitrate in the water of a spring"
    ],
    "correct": 3,
    "why": {
-    "correct": "Plants depend on ammonium, nitrate and some small organic molecules in the soil.",
+    "correct": "Reactive nitrogen is all nitrogen that is not N₂. Plants can use some of its forms.",
     "options": [
-     "It enters the leaf along with the other gases of the air.",
-     "It dissolves poorly, and that is not the point.",
-     "The time of day plays no part.",
-     "Right: a triple bond holds the two atoms. Only some bacteria and archaea can break it."
+     "It is the same gas as in the air above.",
+     "Dissolved or not, its two atoms are still held by the triple bond.",
+     "That is the end of denitrification: reactive nitrogen has turned back into N₂.",
+     "Right: roots and microbes can take it up."
     ]
    }
   },
@@ -409,17 +411,17 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "What percent of all fixed nitrogen comes from human activity?",
+   "q": "What percent of the nitrogen that comes down 50 m from the farm was given off by the farm?",
    "stimulus": "nitrogen-cycle-ecology-s3",
    "why": {
-    "correct": "People: $120 + 60 + 30 = 210$. All: $210 + 58 + 140 + 5 = 413$. $\\frac{210}{413} = 51\\%$."
+    "correct": "From the farm: $42 - 8 = 34$ kg. $\\frac{34}{42} = 81\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      210,
-      413
+      34,
+      42
      ]
     },
     "prob": false,
@@ -431,21 +433,21 @@
       "from": {
        "fn": "pct",
        "args": [
-        150,
-        413
+        8,
+        42
        ]
       },
-      "why": "Planted beans and clover count too, since people sow them."
+      "why": "That is the share that would fall without the farm."
      },
      {
       "from": {
        "fn": "pct",
        "args": [
-        210,
-        203
+        34,
+        8
        ]
       },
-      "why": "Divide by the total of all sources."
+      "why": "Divide by all the nitrogen that comes down at 50 m, 42 kg."
      }
     ]
    }
@@ -458,33 +460,31 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "On land, how many times as much does human activity fix as natural sources do, lightning included?",
+   "q": "How much nitrogen from the farm has come down on a hectare at 200 m in the 25 years, in kg, if the rate was the same each year?",
    "stimulus": "nitrogen-cycle-ecology-s3",
    "why": {
-    "correct": "$\\frac{210}{58 + 5} = 3.3$ times."
+    "correct": "$24 - 8 = 16$ kg a year from the farm. $16 \\times 25 = 400$ kg."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      210,
-      63
+      25,
+      16
      ]
     },
     "prob": false,
-    "unit": "times",
+    "unit": "kg",
     "askUnit": false,
-    "tol": 0.06,
+    "tol": 4,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        210,
-        203
-       ]
-      },
-      "why": "You included the ocean. The question is about land."
+      "value": 600,
+      "why": "That counts the 8 kg a year that would fall without the farm too."
+     },
+     {
+      "value": 16,
+      "why": "That is one year. Multiply by 25."
      }
     ]
    }
@@ -497,22 +497,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Denitrification does not keep pace with this new input everywhere. Which result would you expect?",
+   "q": "What best explains why so few plant species live close to the farm?",
    "stimulus": "nitrogen-cycle-ecology-s3",
    "options": [
-    "Less nitrate in rivers, since more is taken up by crops",
-    "More nitrate in rivers and more N₂O in the air",
-    "Less N₂ in the air, so that plants run short of it",
-    "More legumes in wild grassland, since N is plentiful"
+    "Nitrogen in any amount is a poison for most wild plants",
+    "Tall grass uses the extra nitrogen and shades out small plants",
+    "Tall grass takes so much nitrogen that the small plants run short of it",
+    "Chickens from the farm eat the seeds of most plants on the heath"
    ],
    "correct": 1,
    "why": {
-    "correct": "One atom of reactive nitrogen can do harm in several places before it returns to N₂.",
+    "correct": "Heath plants are adapted to poor soil. Extra nitrogen takes that advantage away.",
     "options": [
-     "Crops take up a part. The rest moves on.",
-     "Right: reactive N builds up and moves through soil, water and air.",
-     "The air holds a pool so large that this change cannot be noticed.",
-     "Where N is plentiful, plants that fix their own lose their advantage."
+     "Plants need it. The tall grass thrives on it.",
+     "Right: grass cover rises from 10% to 85% as nitrogen rises. Light, not nitrogen, is then scarce.",
+     "Near the farm nitrogen is plentiful, with five times the usual input.",
+     "The text says nothing of this, and ammonia explains the change over 800 m better."
     ]
    }
   },
@@ -629,28 +629,32 @@
    "topic": "nitrogen-cycle-ecology",
    "type": "numeric",
    "practice": "2",
-   "level": "apply",
-   "diff": 1,
-   "q": "To fix one molecule of N₂, bacteria spend at least 16 ATP. How many ATP does it take per nitrogen atom?",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After the harvest a field of one hectare holds 75 kg of nitrate N. Winter rain washes out 60% of the nitrate that is still in the soil when the rain begins. A cover crop of rye would take up 45 kg before that. How many kg of N does the rye save from being washed out?",
    "why": {
-    "correct": "N₂ has two nitrogen atoms: $\\frac{16}{2} = 8$ ATP for each."
+    "correct": "Without rye: $0.60 \\times 75 = 45$ kg lost. With rye, 30 kg are left in the soil and $0.60 \\times 30 = 18$ kg are lost. Saved: $45 - 18 = 27$ kg."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      16,
-      2
+      0.6,
+      45
      ]
     },
     "prob": false,
-    "unit": "",
+    "unit": "kg",
     "askUnit": false,
-    "tol": 0.1,
+    "tol": 0.4,
     "mistakes": [
      {
-      "value": 32,
-      "why": "You multiplied. One N₂ gives two atoms, so the cost is shared."
+      "value": 45,
+      "why": "That is the loss without rye, and also what the rye takes up. Find the loss with rye and subtract it."
+     },
+     {
+      "value": 18,
+      "why": "That is what is still lost with rye. Compare it with the loss without rye."
      }
     ]
    }
