@@ -1,0 +1,71 @@
+{
+ "topic": "post-hoc-planned",
+ "hook": "The ANOVA is significant. Good news, but your reader wants to know <i>which</i> groups differ. With four groups there are six pairs, and testing them one by one brings back the very problem that ANOVA was meant to avoid.",
+ "prereq": [
+  {
+   "q": "What does a significant one-way ANOVA tell you?",
+   "options": [
+    "At least one population mean differs from another",
+    "All population means differ from each other",
+    "The largest sample mean is the best treatment"
+   ],
+   "correct": 0,
+   "why": "It does not name the groups.",
+   "review": "anova-table-f"
+  },
+  {
+   "q": "Why are six tests at α = 0.05 riskier than one?",
+   "options": [
+    "Each one adds a chance of a false alarm",
+    "Each one needs new data",
+    "Each one has a larger standard error"
+   ],
+   "correct": 0,
+   "why": "The family-wise error rate grows with the number of tests.",
+   "review": "multiple-testing"
+  }
+ ],
+ "figure": {
+  "figure": "post-hoc-tukey-intervals",
+  "caption": "One of the six intervals leaves out 0: drills and jogging differ."
+ },
+ "chain": [
+  {
+   "cause": "The ANOVA is significant",
+   "effect": "at least one mean differs, but you do not know which"
+  },
+  {
+   "cause": "You compare all pairs",
+   "effect": "there are many comparisons, so the cutoff has to be stricter"
+  },
+  {
+   "cause": "The Tukey method uses one cutoff for all pairs",
+   "effect": "the chance of even one false alarm stays at α"
+  },
+  {
+   "cause": "You planned one or two comparisons in advance",
+   "effect": "you can test just those, with more power"
+  }
+ ],
+ "ideas": [
+  "$HSD = q \\sqrt{\\frac{MS_{within}}{n}}$. A gap larger than this is significant.",
+  "Groups that share a letter do not differ significantly.",
+  "All pairs: Tukey. Several treatments against one control: Dunnett. A few questions fixed in advance: planned contrasts.",
+  "Unequal group sizes: Tukey-Kramer. Unequal spreads: Games-Howell."
+ ],
+ "misconception": {
+  "wrong": "If A does not differ from B, and B does not differ from C, then A and C are the same.",
+  "right": "\"Not significantly different\" does not mean equal. The middle group may simply lie between two that do differ."
+ },
+ "check": [
+  "bst-post-hoc-planned-1",
+  "bst-post-hoc-planned-2",
+  "bst-post-hoc-planned-3",
+  "bst-post-hoc-planned-5",
+  "bst-post-hoc-planned-6",
+  "bst-post-hoc-planned-10",
+  "bst-post-hoc-planned-14",
+  "bst-post-hoc-planned-16"
+ ],
+ "summary": "A significant ANOVA is followed by comparisons. Post hoc tests such as the Tukey method look at all pairs and use a stricter cutoff. Dunnett's test compares treatments with one control. Planned contrasts test a few questions that were fixed before the data came in, and so they keep more power."
+}

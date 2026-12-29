@@ -1,0 +1,56 @@
+<p>Remember the balance study: 40 volunteers, four warm-ups, F(3, 36) = 3.68, p = 0.021. The means were 45 seconds after jogging, 48 with no warm-up, 54 after stretching and 57 after balance drills. The means are not all equal. But which warm-up beats which?</p>
+<p>There are two honest ways to go on. You can look at every pair, with a stricter cutoff. Or you can test a few comparisons that you chose before the study.</p>
+
+<h2>All pairs: the Tukey method</h2>
+<p>A <b>post hoc test</b> (Latin for "after this") compares groups after the ANOVA. The most common one is <b>Tukey HSD</b>, for "honestly significant difference". Its idea is simple. If all population means are equal, how far apart are the <i>largest</i> and the <i>smallest</i> of <i>k</i> sample means likely to be? Set the cutoff there. Then no pair is likely to cross it by chance, and the whole family of pairs is protected at once.</p>
+<p>That largest gap, counted in standard errors of a mean, follows the <b>studentized range</b> distribution. Its critical value is called <i>q</i>. You look it up with two numbers: the number of groups and the degrees of freedom within. Then</p>
+<p>$$HSD = q \sqrt{\frac{MS_{within}}{n}}$$</p>
+<p>where <i>n</i> is the size of each group. Two means that are farther apart than this differ significantly.</p>
+<div class="worked">
+<p><b>Worked problem: which warm-ups differ?</b> MS within = 81.5, <i>n</i> = 10, and <i>q</i> = 3.81 for 4 groups and 36 df.</p>
+<p><b>1. Cutoff.</b> $HSD = 3.81 \sqrt{\frac{81.5}{10}} = 3.81 \times 2.85 = 10.9$ seconds.</p>
+<p><b>2. Gaps.</b> Drills − jogging 12. Drills − none 9. Stretching − jogging 9. Stretching − none 6. Drills − stretching 3. None − jogging 3.</p>
+<p><b>3. Compare.</b> One gap, 12, is larger than 10.9. Its adjusted p-value is 0.026.</p>
+<p><b>4. Conclude.</b> People balance longer after drills than after jogging, by 12 seconds, with a Tukey interval from 1 to 23 seconds. The other five pairs are not settled. In particular, the study does not show that any warm-up beats no warm-up.</p>
+</div>
+<figure id="fig-tukey" data-fig="post-hoc-tukey-intervals"><figcaption>Each interval is the difference ± 10.9 seconds. Together, all six cover the true differences with 95% confidence.</figcaption></figure>
+
+<h2>Reading the letters</h2>
+<p>Papers often sum up all pairs with letters. The rule: <b>groups that share a letter do not differ significantly.</b></p>
+<figure id="fig-letters" data-fig="post-hoc-letters"><figcaption>Drills (a) and jogging (b) share no letter, so they differ. The two in the middle carry both letters.</figcaption></figure>
+<p>"None" does not differ from drills, and it does not differ from jogging, yet drills and jogging differ. This is no contradiction. "Not shown to differ" is not "equal".</p>
+
+<h2>Planned comparisons</h2>
+<p>Sometimes the study was built around one question. A <b>planned comparison</b> is written down before the data come in. Since it is one test and not the best of many, it keeps the ordinary <i>t</i> critical value. You do not even need a significant ANOVA first. If you plan several, use Bonferroni or Holm for them.</p>
+<p>A planned comparison can involve more than two groups. A <b>contrast</b> gives each mean a weight $c_i$, and the weights add up to 0. Its standard error uses the pooled scatter of all the groups:</p>
+<p>$$L = \sum c_i \bar{x}_i \qquad SE = \sqrt{MS_{within} \sum \frac{c_i^2}{n_i}} \qquad t = \frac{L}{SE}$$</p>
+<div class="worked">
+<p><b>Worked problem: does anything in the vase help?</b> Cut cornflowers stand in plain water or in water with sugar, vinegar or a copper coin, 12 stems each, by lot. The planned question is: do additives, on average, change how long the flowers last? The means are plain 22, sugar 27, vinegar 31 and copper 24 hours. MS within = 19.7 with 44 df.</p>
+<p><b>1. Weights.</b> −1 for plain water and ⅓ for each additive. They add up to 0.</p>
+<p><b>2. Contrast.</b> $L = \frac{27 + 31 + 24}{3} - 22 = 27.3 - 22 = 5.3$ hours.</p>
+<p><b>3. Standard error.</b> $\sqrt{19.7 \times \frac{1 + \frac{1}{9} + \frac{1}{9} + \frac{1}{9}}{12}} = \sqrt{19.7 \times 0.111} = 1.48$ hours.</p>
+<p><b>4. Statistic.</b> $t = \frac{5.33}{1.48} = 3.60$ with 44 df, and p = 0.0008.</p>
+<p><b>5. Conclude.</b> On average, the additives keep the flowers fresh longer than plain water, by about 5 hours. This says nothing yet about copper alone, which gained just 2 hours.</p>
+</div>
+
+<h2>Which method?</h2>
+<table class="compare">
+<thead><tr><th>You want to compare</th><th>Method</th></tr></thead>
+<tbody>
+<tr><th>All pairs of means</th><td>Tukey (called Tukey-Kramer when the group sizes differ)</td></tr>
+<tr><th>Several treatments with one control</th><td>Dunnett's test</td></tr>
+<tr><th>One or a few questions fixed in advance</th><td>planned contrasts, with Bonferroni or Holm if there are several</td></tr>
+<tr><th>Any contrast that the data suggest</th><td>Scheffé's method, the strictest</td></tr>
+<tr><th>All pairs, unequal spreads</th><td>Games-Howell, the partner of Welch's ANOVA</td></tr>
+<tr><th>Pairs with no correction</th><td>Fisher's LSD. Some classes teach it, to be used after a significant F. With more than three groups it lets too many false alarms through.</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling a comparison planned after seeing the graph.</b> If the data suggested it, it is post hoc.</li>
+<li><b>Correcting an adjusted p-value again.</b> Tukey p-values from software are ready to compare with 0.05.</li>
+<li><b>Using a <i>t</i> critical value in the HSD formula.</b> It needs <i>q</i>, which is larger and has a different standard error next to it.</li>
+<li><b>Reading a shared letter as "equal".</b> It means "not shown to differ".</li>
+<li><b>Forgetting to say which way.</b> Report which mean is larger, by how much, and with what interval.</li>
+</ul>
