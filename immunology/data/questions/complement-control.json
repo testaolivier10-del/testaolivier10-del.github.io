@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "complement-control-s1": {
+   "kind": "quantitative",
+   "title": "Four patients, four tests",
+   "text": "Two tests ask how well serum bursts test cells. CH50 uses cells coated with antibody, so it needs the classical route from C1 to C9. AH50 uses cells that start the alternative route, so it needs factors B and D, properdin, and C3 to C9. C3 and C4 are measured as well. All values are percents of normal.",
+   "invented": true,
+   "table": {
+    "caption": "Complement tests (invented data for practice)",
+    "cols": [
+     "Patient",
+     "CH50",
+     "AH50",
+     "C3",
+     "C4"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "95",
+      "100",
+      "105"
+     ],
+     [
+      "2",
+      "0",
+      "0",
+      "98",
+      "100"
+     ],
+     [
+      "3",
+      "97",
+      "0",
+      "102",
+      "96"
+     ],
+     [
+      "4",
+      "45",
+      "94",
+      "95",
+      "12"
+     ]
+    ]
+   }
+  },
+  "complement-control-s2": {
+   "kind": "quantitative",
+   "title": "Who cuts C3b?",
+   "text": "Pure C3b is mixed with other proteins for 30 minutes. A gel then shows how much of the C3b is still whole.",
+   "invented": true,
+   "table": {
+    "caption": "Whole C3b after 30 minutes (invented data for practice)",
+    "cols": [
+     "Added to C3b",
+     "Whole C3b left (%)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "100"
+     ],
+     [
+      "factor I",
+      "97"
+     ],
+     [
+      "factor H",
+      "99"
+     ],
+     [
+      "factor H and factor I",
+      "6"
+     ],
+     [
+      "CD46 and factor I",
+      "8"
+     ],
+     [
+      "CD46 and factor H",
+      "98"
+     ]
+    ]
+   }
+  },
+  "complement-control-s3": {
+   "kind": "quantitative",
+   "title": "Red blood cells without their shields",
+   "text": "Red blood cells are placed in serum in which complement is mildly active. Some cells lack one or two surface proteins. The lab measures how many burst and how much C3b (with its pieces) sits on the cells that are left.",
+   "invented": true,
+   "table": {
+    "caption": "Bursting of red blood cells (invented data for practice)",
+    "cols": [
+     "Red blood cells",
+     "Drug that blocks C5?",
+     "Burst (%)",
+     "C3b pieces on the rest"
+    ],
+    "rows": [
+     [
+      "normal",
+      "no",
+      "1",
+      "2"
+     ],
+     [
+      "no DAF",
+      "no",
+      "6",
+      "40"
+     ],
+     [
+      "no CD59",
+      "no",
+      "45",
+      "3"
+     ],
+     [
+      "no DAF and no CD59",
+      "no",
+      "88",
+      "42"
+     ],
+     [
+      "no DAF and no CD59",
+      "yes",
+      "2",
+      "55"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-complement-control-1",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does CD59 do?",
+   "options": [
+    "It takes the C3 convertase apart",
+    "It keeps C9 from joining the pore",
+    "It cuts C3b that lands on a cell",
+    "It keeps C1 from cutting C4 and C2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Our cells have brakes at each stage. CD59 is the last one.",
+    "options": [
+     "DAF and factor H do that.",
+     "Right: it works at the very last step.",
+     "Factor I does that, with a helper.",
+     "That is the task of C1 inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-2",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which single missing proteins would fit patient 1? Select all that apply.",
+   "stimulus": "complement-control-s1",
+   "options": [
+    "Factor B",
+    "C4",
+    "C2",
+    "C6",
+    "C1q"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "One test fails and one works, so the fault lies in the part that they do not share.",
+    "options": [
+     "Then CH50 would work and AH50 would fail.",
+     "C4 was measured, and it is normal.",
+     "It is needed in the classical route and not in the alternative one. Its lack leaves C3 and C4 normal.",
+     "Both routes need C6 for the pore, so AH50 would be 0 as well.",
+     "It is the start of the classical route and is not needed in AH50."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-3",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which missing protein fits patient 2?",
+   "stimulus": "complement-control-s1",
+   "options": [
+    "C3",
+    "Factor D",
+    "C7",
+    "C1q"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both tests fail, so look at the shared end: C5 to C8.",
+    "options": [
+     "C3 is 98% of normal.",
+     "Then CH50 would be normal.",
+     "Right: both routes end in the pore, and C3 and C4 are normal.",
+     "Then AH50 would be normal."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-4",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which infection should the doctor of patient 2 watch for above all?",
+   "stimulus": "complement-control-s1",
+   "options": [
+    "Skin infections from yeast",
+    "Worms in the gut",
+    "Meningitis from <i>Neisseria</i>",
+    "Colds from common cold viruses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People who lack a protein from C5 to C9 are given vaccines against meningococci.",
+    "options": [
+     "The coat of C3b forms as usual, and phagocytes are normal.",
+     "Eosinophils and IgE matter more there.",
+     "Right: the pore matters most against this group of bacteria.",
+     "Complement has a small part in the control of colds."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-5",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fits patient 3?",
+   "stimulus": "complement-control-s1",
+   "options": [
+    "A fault in the lectin route, such as a lack of MBL",
+    "A fault in the alternative route, such as no factor D",
+    "A fault in the classical route, such as a lack of C1q",
+    "A fault in the shared part, such as a lack of C8"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mirror image of patient 1.",
+    "options": [
+     "Neither test measures that route. MBL would not change AH50.",
+     "Right: the classical route works from C1 to C9, so the shared part is fine.",
+     "CH50 is 97%. That route works.",
+     "Then CH50 would be 0 as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-6",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient 4 has attacks of swelling in the lips and the gut, without itching. Why is C4 so low while C3 is normal?",
+   "stimulus": "complement-control-s1",
+   "options": [
+    "Factor I is missing, so the C3 convertases run on",
+    "The gene for C4 is broken, so C1 has nothing to cut",
+    "C1 inhibitor is missing, so C1 keeps cutting C4",
+    "CD59 is missing, so the pore uses up the C4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low C4 with normal C3 is a typical clue to hereditary angioedema. The next test measures C1 inhibitor itself.",
+    "options": [
+     "That uses up C3. Here C3 is normal.",
+     "Then C4 would be 0. The swelling, too, needs another explanation.",
+     "Right: cutting in the fluid uses up C4 and C2, but few C3 convertases form on a surface.",
+     "C4 is not a part of the pore."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-7",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein is the enzyme that cuts C3b?",
+   "stimulus": "complement-control-s2",
+   "options": [
+    "CD46",
+    "Factor I",
+    "Factor H",
+    "C3b itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the one part that the two working mixes share.",
+    "options": [
+     "CD46 with factor H does nothing. It needs factor I.",
+     "Right: each mix that cuts C3b contains it.",
+     "With factor H alone, 99% stays whole.",
+     "Alone it stays 100% whole."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-8",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are factor H and CD46 in this test?",
+   "stimulus": "complement-control-s2",
+   "options": [
+    "Enzymes that cut C3b slowly",
+    "Helpers that the enzyme needs",
+    "Targets that the enzyme cuts first",
+    "Blockers that protect the C3b"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So C3b is cut where a cofactor is: on our own cells.",
+    "options": [
+     "Neither cuts C3b alone or together.",
+     "Right: they are called cofactors. One is dissolved in blood, and the other sits on our cells.",
+     "The gel follows C3b. Nothing suggests that they are cut.",
+     "With them C3b is lost, not protected."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-9",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person is born without factor I. What happens to C3 in the blood?",
+   "stimulus": "complement-control-s2",
+   "options": [
+    "It is normal, because the liver makes no factor I",
+    "It is high, because C3b is not cut any longer",
+    "It is normal, because factor H does the same job",
+    "It is low, because C3 convertases keep using it up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a lack of a brake can look like a lack of C3: the person has many bacterial infections.",
+    "options": [
+     "The liver does make factor I in other people. Without it C3 is used up.",
+     "C3b is not C3. The loop turns C3 into C3b at a high rate.",
+     "Factor H needs factor I to cut C3b.",
+     "Right: C3b is not cut, so the loop runs without a brake."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-10",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Loss of which single protein causes more bursting, and why?",
+   "stimulus": "complement-control-s3",
+   "options": [
+    "CD59, because more C3b then sits on the cells",
+    "CD59, because the pore can then be finished",
+    "DAF, because more C3b then sits on the cells",
+    "DAF, because the pore can then be finished"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bursting needs the pore, and CD59 guards that step.",
+    "options": [
+     "CD59 does not change C3b. The table shows 3 against 2.",
+     "Right: 45% burst, against 6% without DAF.",
+     "More C3b does sit there, but only 6% of the cells burst.",
+     "CD59 still blocks the pore in these cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-11",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drug stops the bursting. Which problem does it leave?",
+   "stimulus": "complement-control-s3",
+   "options": [
+    "C3b still collects, so phagocytes can eat the cells",
+    "CD59 is still missing, so C5 is cut even faster",
+    "C1 is still active, so new antibodies are formed",
+    "The pore still forms, but it is smaller than before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some treated patients still lose red blood cells in the spleen and liver. Newer drugs act earlier, at C3 or factor B.",
+    "options": [
+     "Right: the drug works at C5, after C3b has been made.",
+     "The drug keeps C5 from being cut.",
+     "C1 does not make antibodies.",
+     "Bursting falls to 2%. Without C5b no pore starts."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-12",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The CDC states that people on such drugs have up to 2,000 times the usual risk of meningococcal disease (page updated March 6, 2026). Suppose the usual risk is 0.2 cases per 100,000 people a year. How many cases per 100,000 a year is the highest risk?",
+   "stimulus": "complement-control-s3",
+   "why": {
+    "correct": "$0.2 \\times 2{,}000 = 400$ per 100,000, or about 1 in 250 each year. That is why vaccines are given first and doctors stay alert."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      2000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2000,
+        0.2
+       ]
+      },
+      "why": "Multiply the usual risk by the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-13",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An attack of hereditary angioedema hardly responds to antihistamines. Why?",
+   "options": [
+    "The swelling comes from C3b, which no drug can reach",
+    "The swelling comes from bradykinin, not from histamine",
+    "The swelling comes from the pore, not from fluid",
+    "The swelling comes from histamine made outside mast cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other drugs work: C1 inhibitor itself, or drugs that block the making or the action of bradykinin.",
+    "options": [
+     "C3b does not cause swelling.",
+     "Right: C1 inhibitor also holds back the enzymes that release bradykinin.",
+     "Fluid leaks from vessels. Cells are not being burst.",
+     "Then an antihistamine would work against it."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-14",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "PNH starts with a mutation in one gene in one stem cell. How can two proteins, DAF and CD59, be missing at once?",
+   "options": [
+    "Both are carried by the same antibody in the blood",
+    "Both are made in the liver, which has the mutation",
+    "Both are cut from one long protein by an enzyme",
+    "Both hang on the same kind of lipid anchor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mutation is not inherited. It arises in the marrow, and the descendants of that cell share it.",
+    "options": [
+     "They sit in the membrane of the cell itself.",
+     "The mutation is in a blood stem cell, and the cells make these proteins themselves.",
+     "They are two proteins from two genes.",
+     "Right: the gene, <i>PIGA</i>, is needed to make the anchor. Without it neither protein stays on the cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-15",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which people have a clearly raised risk of repeated severe infections with bacteria that have capsules? Select all that apply.",
+   "options": [
+    "A person without CD59",
+    "A person without C9",
+    "A person with low C1 inhibitor",
+    "A person without factor I",
+    "A child without C3"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "What counts for these bacteria is the coat of C3b.",
+    "options": [
+     "Red blood cells are harmed. Defense against bacteria still works.",
+     "The coat of C3b still forms. The risk is mostly from <i>Neisseria</i>, and it is mild in many people.",
+     "The main problem is swelling.",
+     "C3 is used up, so the result is close to having none.",
+     "No coat, no alarm and no pore."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-16",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hereditary angioedema is dominant. A man with one faulty copy of the gene and a woman with two working copies plan to have three children. What is the chance that at least one child inherits the faulty copy? Give a decimal.",
+   "why": {
+    "correct": "Each child has a chance of 1/2. The chance that no child gets it is $\\left(\\frac{1}{2}\\right)^3 = 0.125$, so the chance for at least one is $1 - 0.125 = 0.875$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.125,
+      "why": "That is the chance that none of the three inherits it. Subtract it from 1."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the chance for one child."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-17",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a missing link of the attack, and not a missing brake? Select all that apply.",
+   "options": [
+    "No C6 in the blood",
+    "No factor H in the blood",
+    "Half the usual C1 inhibitor",
+    "No DAF on red blood cells"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A lost link gives too little attack. A lost brake gives too much, or uses up the parts.",
+    "options": [
+     "C6 is a part of the pore.",
+     "Factor H guards our own surfaces, so it is a brake.",
+     "It stops C1, so it is a brake.",
+     "DAF takes convertases apart, so it is a brake."
+    ]
+   }
+  },
+  {
+   "id": "imm-complement-control-18",
+   "unit": "antibodies-complement",
+   "topic": "complement-control",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each brake to the step it controls.",
+   "why": {
+    "correct": "A brake at the start, in the middle and at the end."
+   },
+   "specific": {
+    "frame": "C1 inhibitor stops ___. DAF breaks up ___. CD59 blocks ___.",
+    "slots": {
+     "a": {
+      "label": "C1 inhibitor",
+      "options": [
+       "active C1",
+       "the pore"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pore is blocked by CD59."
+      }
+     },
+     "b": {
+      "label": "DAF",
+      "options": [
+       "C3 and C5 convertases",
+       "antibodies on the surface"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DAF acts on the enzymes built from C3b, C4b and their partners."
+      }
+     },
+     "c": {
+      "label": "CD59",
+      "options": [
+       "the joining of C9",
+       "the cutting of C4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is stopped earlier, by C1 inhibitor."
+      }
+     }
+    },
+    "model": "C1 inhibitor stops active C1. DAF breaks up C3 and C5 convertases. CD59 blocks the joining of C9."
+   }
+  }
+ ]
+}
