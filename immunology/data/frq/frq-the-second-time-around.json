@@ -1,0 +1,230 @@
+{
+ "id": "frq-the-second-time-around",
+ "type": "problem",
+ "points": 9,
+ "title": "The second time around",
+ "units": [
+  "immune-memory-tolerance"
+ ],
+ "topics": [
+  "immune-response-timeline",
+  "memory-t-cells",
+  "memory-b-cells"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One virus, twice",
+  "invented": true,
+  "text": "Mice meet a virus on day 0 and the same virus again a year later. The lab measures virus in the lung, CD8 T cells in the lung that fit a viral peptide, and IgG against the virus in blood. Day 0 of each infection is the day the virus is given.",
+  "table": {
+   "caption": "Both infections, measured in the same way (invented data for practice)",
+   "cols": [
+    "Day of the infection",
+    "Virus (first infection)",
+    "Virus (second infection)",
+    "T cells in the lung (first)",
+    "T cells in the lung (second)",
+    "IgG in blood (first)",
+    "IgG in blood (second)"
+   ],
+   "rows": [
+    [
+     "0",
+     "300",
+     "300",
+     "0",
+     "9,000",
+     "0",
+     "120"
+    ],
+    [
+     "2",
+     "80,000",
+     "4,000",
+     "0",
+     "40,000",
+     "0",
+     "150"
+    ],
+    [
+     "5",
+     "40,000",
+     "0",
+     "3,000",
+     "260,000",
+     "0",
+     "900"
+    ],
+    [
+     "8",
+     "900",
+     "0",
+     "150,000",
+     "190,000",
+     "6",
+     "4,800"
+    ],
+    [
+     "30",
+     "0",
+     "0",
+     "9,000",
+     "24,000",
+     "90",
+     "5,600"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give two differences between the two infections on day 2, and say what each one shows about memory.",
+   "rubric": [
+    {
+     "point": "There is far less virus the second time (4,000 against 80,000), so the virus is held down from the start.",
+     "accept": [
+      "20 times less virus on day 2"
+     ]
+    },
+    {
+     "point": "T cells that fit are already in the lung on day 0 and rise fast, and IgG is present before the virus arrives; both were absent the first time.",
+     "accept": [
+      "memory T cells are in place and IgG is there from the start"
+     ]
+    }
+   ],
+   "sample": "On day 2 the second infection holds 4,000 units of virus against 80,000 in the first, so the virus never builds up. The reason is visible in the other columns: 9,000 specific T cells are already in the lung on day 0 and 120 units of IgG are in the blood, while the first time both were zero."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "During the first infection, how many days pass between the day the virus peaks and the day the T cells in the lung peak? Explain why the T cells are late.",
+   "rubric": [
+    {
+     "point": "The virus peaks on day 2 and the T cells on day 8, so six days.",
+     "accept": [
+      "six days"
+     ]
+    },
+    {
+     "point": "Cells that fit are rare, antigen has to reach the draining lymph node, and the cells need several days of division before effector cells reach the lung.",
+     "accept": [
+      "rare cells plus travel plus many rounds of division"
+     ]
+    }
+   ],
+   "sample": "The virus peaks on day 2 and the T cells on day 8, six days later. A first response starts from a few hundred cells that fit. A dendritic cell needs about a day to carry antigen to the draining lymph node, the chosen cells then divide for several days, and only then do effector cells reach the lung.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       8,
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 8,
+       "why": "That is the day of the T cell peak. The question asks for the gap between the two peaks."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "By what factor is the IgG on day 8 of the second infection higher than on day 8 of the first?",
+   "rubric": [
+    {
+     "point": "4,800 / 6 = 800 times.",
+     "accept": [
+      "800-fold"
+     ]
+    }
+   ],
+   "sample": "4,800 divided by 6 is 800, so the level is 800 times higher.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       4800,
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 4794,
+       "why": "That is the difference in units. A factor is one value divided by the other."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The mice have 9,000 specific T cells in the lung on day 0 of the second infection, a year after the first. Name the kind of memory T cell this fits and explain how such a group can last a year although each cell lives weeks to months.",
+   "rubric": [
+    {
+     "point": "Resident memory T cells, which stay in the lung and do not go back to the blood.",
+     "accept": [
+      "tissue-resident memory T cells in the lung"
+     ]
+    },
+    {
+     "point": "The group is kept up by slow division driven by IL-7 and IL-15, so births replace deaths without the virus being present.",
+     "accept": [
+      "homeostatic proliferation on IL-7 and IL-15"
+     ]
+    }
+   ],
+   "sample": "T cells sitting in the lung before the virus arrives are resident memory T cells. They lack the receptor for the exit signal and stay in the tissue. The group lasts because IL-7 and IL-15 keep the cells alive and make them divide now and then, so new cells replace the ones that die. No virus is needed for this."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Mice are treated before the second infection with a drug that removes B cells, including memory B cells, but leaves long-lived plasma cells. Predict the IgG on day 0 and on day 8 of the second infection.",
+   "rubric": [
+    {
+     "point": "Day 0 is near 120 units, because plasma cells still make antibody; day 8 is far below 4,800, because the leap needs memory B cells.",
+     "accept": [
+      "day 0 unchanged, day 8 much lower"
+     ]
+    }
+   ],
+   "sample": "Day 0 stays near 120 units. That level is held by long-lived plasma cells in the bone marrow, which the drug does not remove. Day 8 is far below 4,800, because the big rise comes from memory B cells becoming plasma cells."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "A student says the second infection shows that the mice \"became immune to all viruses\". Say what the data support and what they do not.",
+   "rubric": [
+    {
+     "point": "They support faster, stronger protection against this virus; they say nothing about other viruses, which would need their own memory.",
+     "accept": [
+      "memory is specific to this virus and close look-alikes"
+     ]
+    }
+   ],
+   "sample": "The data show that the mice handle this virus far better. Memory cells carry receptors for its antigens, so they help against this virus and close look-alikes. Another virus would meet a body with no memory for it, and the response would look like the first infection."
+  }
+ ]
+}
