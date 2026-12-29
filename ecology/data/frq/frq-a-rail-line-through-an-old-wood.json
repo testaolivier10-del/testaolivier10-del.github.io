@@ -1,0 +1,179 @@
+{
+ "id": "frq-a-rail-line-through-an-old-wood",
+ "type": "problem",
+ "points": 10,
+ "title": "A rail line through an old wood",
+ "units": [
+  "biogeography-landscapes"
+ ],
+ "topics": [
+  "fragmentation-corridors",
+  "landscape-patterns",
+  "species-area-curves"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before and after the line",
+  "invented": true,
+  "text": "A rectangular wood of 3,000 m by 1,000 m is surrounded by fields. A rail line will cross it from one long side to the other and cut it into two equal pieces. The cleared strip is 100 m wide. Edge effects reach 100 m into the wood. Hazel dormice live in the wood and avoid crossing open ground. Marsh tits, small birds of old woods, fly across gaps of up to 200 m.",
+  "table": {
+   "caption": "The wood (invented data for practice)",
+   "cols": [
+    "",
+    "Before",
+    "After"
+   ],
+   "rows": [
+    [
+     "Pieces of wood",
+     "1",
+     "2"
+    ],
+    [
+     "Size of each piece (m)",
+     "3,000 × 1,000",
+     "1,450 × 1,000"
+    ],
+    [
+     "Total area (ha)",
+     "300",
+     "290"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the core area before and after, in hectares. By what percent does it fall, and by what percent does the area of the wood fall?",
+   "rubric": [
+    {
+     "point": "Before: (3,000 − 200) × (1,000 − 200) = 224 ha.",
+     "accept": [
+      "224 ha"
+     ]
+    },
+    {
+     "point": "After: 2 × (1,450 − 200) × (1,000 − 200) = 200 ha.",
+     "accept": [
+      "200 ha"
+     ]
+    },
+    {
+     "point": "Core falls by 10.7%, total area by 3.3%.",
+     "accept": [
+      "11% against 3%"
+     ]
+    }
+   ],
+   "sample": "Before: 2,800 m × 800 m = 2,240,000 m² = 224 ha. After: 2 × 1,250 m × 800 m = 2,000,000 m² = 200 ha. The core falls by 24/224 = 10.7%. The wood itself falls by 10/300 = 3.3%. The core shrinks about three times as much.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "mul",
+          "args": [
+           1250,
+           800
+          ]
+         }
+        ]
+       },
+       10000
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "unit": "ha",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 216,
+       "why": "Take the edge zone off both ends of each piece: 1,450 − 200."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "For which of the two animals does the line cut the wood in two? Explain, and name the idea.",
+   "rubric": [
+    {
+     "point": "For the dormice, which avoid open ground. Marsh tits can cross the 100 m strip.",
+     "accept": [
+      "connected for the bird, not for the dormouse"
+     ]
+    },
+    {
+     "point": "Landscape connectivity depends on the species as well as on the land.",
+     "accept": [
+      "connectivity is species specific"
+     ]
+    }
+   ],
+   "sample": "The strip is 100 m wide. Marsh tits cross gaps of up to 200 m, so for them the wood stays connected. Dormice avoid open ground, so they are now two populations. Connectivity is a property of a landscape for a given species."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Ten years later all the species of the wood are still present in both pieces. A newspaper writes that the line has done no harm. Give one reason why this is too early to say, and one measurement that would be more telling than a list of species.",
+   "rubric": [
+    {
+     "point": "Small, isolated populations can last for some time before they die out: an extinction debt.",
+     "accept": [
+      "losses come with a delay"
+     ]
+    },
+    {
+     "point": "A measurement of how well populations do, for example numbers of dormice over the years, breeding success or movement between the pieces.",
+     "accept": [
+      "trend in abundance",
+      "share of young animals"
+     ]
+    }
+   ],
+   "sample": "Species can hang on for years in pieces that are too small for them in the long run. That is an extinction debt. It would be better to count dormice in both pieces each year and to see how many young they raise."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The rail company can pay for one measure: (1) a bridge planted with shrubs across the line, or (2) planting 10 ha of new trees elsewhere in the county. Compare what each one does for the dormice and for the core area, and say what else you would need to know.",
+   "rubric": [
+    {
+     "point": "The bridge links the two dormouse populations, but adds next to no core area.",
+     "accept": [
+      "restores connectivity"
+     ]
+    },
+    {
+     "point": "New trees elsewhere make up for the lost 10 ha in area, but they do not link the pieces, and it takes decades until they are old woodland.",
+     "accept": [
+      "no help for the isolated dormice, time lag"
+     ]
+    },
+    {
+     "point": "One sensible open question, for example whether dormice use such bridges, how large the two populations are, or where the new wood would lie.",
+     "accept": [
+      "costs, use of bridges at other sites"
+     ]
+    }
+   ],
+   "sample": "A planted bridge would let dormice pass and join the two populations. It hardly changes the core area. New trees replace the 10 hectares on paper, but the wood stays cut, and young trees are not old woodland. To decide, I would want to know whether dormice use such bridges at other lines and how many live in each piece."
+  }
+ ]
+}

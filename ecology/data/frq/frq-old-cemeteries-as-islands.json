@@ -1,0 +1,211 @@
+{
+ "id": "frq-old-cemeteries-as-islands",
+ "type": "problem",
+ "points": 10,
+ "title": "Old cemeteries as islands",
+ "units": [
+  "biogeography-landscapes"
+ ],
+ "topics": [
+  "species-area-curves",
+  "island-biogeography",
+  "urban-farm-ecology"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Wild plants of six cemeteries",
+  "invented": true,
+  "text": "In a large city, old cemeteries have never been built over or plowed. Botanists list the wild woodland plants in six of them. The nearest large woodland lies along a river at the edge of the city. All six have similar soil and are mowed in the same way.",
+  "table": {
+   "caption": "Woodland plants in city cemeteries (invented data for practice)",
+   "cols": [
+    "Cemetery",
+    "Area (ha)",
+    "Distance to the river woodland (km)",
+    "Woodland plant species"
+   ],
+   "rows": [
+    [
+     "A",
+     "1",
+     "1",
+     "14"
+    ],
+    [
+     "B",
+     "4",
+     "1",
+     "21"
+    ],
+    [
+     "C",
+     "16",
+     "1",
+     "32"
+    ],
+    [
+     "D",
+     "1",
+     "9",
+     "6"
+    ],
+    [
+     "E",
+     "4",
+     "9",
+     "11"
+    ],
+    [
+     "F",
+     "16",
+     "9",
+     "21"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use cemeteries A and C to find <i>z</i> in <i>S</i> = <i>cA<sup>z</sup></i>. Then find it for D and F.",
+   "rubric": [
+    {
+     "point": "Near the river: z = log(32/14)/log 16 = 0.30.",
+     "accept": [
+      "0.298"
+     ]
+    },
+    {
+     "point": "Far from the river: z = log(21/6)/log 16 = 0.45.",
+     "accept": [
+      "0.452"
+     ]
+    }
+   ],
+   "sample": "Near: z = (log 32 − log 14)/(log 16 − log 1) = 0.359/1.204 = 0.30. Far: z = (log 21 − log 6)/1.204 = 0.544/1.204 = 0.45.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "log10",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           32,
+           14
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "log10",
+        "args": [
+         16
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 1.2,
+       "why": "That is the slope on plain axes, (32 − 14)/(16 − 1). Take logs first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The line is steeper far from the river. Explain this with the theory of island biogeography.",
+   "rubric": [
+    {
+     "point": "Far cemeteries get fewer arrivals of new species or seeds.",
+     "accept": [
+      "the distance effect"
+     ]
+    },
+    {
+     "point": "In small far cemeteries, species that die out are seldom replaced, while near ones are kept up by arrivals (rescue), so small areas suffer most far out.",
+     "accept": [
+      "small populations die out more often and are not rescued"
+     ]
+    }
+   ],
+   "sample": "Few seeds travel 9 km through the city. Small populations in a small cemetery die out often. Near the river, new seeds soon make up for the losses. Far from it they do not, so the small far cemeteries are especially poor."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Cemetery E had 11 species in both 2005 and 2025, and 7 of them were present in both years. Find the number of species lost and gained. What does this say about the claim that \"nothing has changed\" there?",
+   "rubric": [
+    {
+     "point": "4 lost and 4 gained.",
+     "accept": [
+      "11 − 7 = 4 for each"
+     ]
+    },
+    {
+     "point": "The number is steady but the species have changed. This is turnover, as expected near an equilibrium.",
+     "accept": [
+      "the claim confuses number with identity"
+     ]
+    }
+   ],
+   "sample": "11 − 7 = 4 species were lost and 4 were gained. The number stayed the same, but more than a third of the list is new. Balance does not mean that nothing changes."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Give two reasons why a cemetery in a city is not a perfect island in the sense of the theory.",
+   "rubric": [
+    {
+     "point": "First valid reason, for example: the land around it is not empty sea, since gardens, street trees and parks hold some of the species or let them pass.",
+     "accept": [
+      "the matrix is partly usable"
+     ]
+    },
+    {
+     "point": "Second valid reason, for example: people bring in and remove plants, by planting, mowing or on shoes.",
+     "accept": [
+      "there may be several sources of seeds and not one mainland",
+      "species differ in how they spread"
+     ]
+    }
+   ],
+   "sample": "First, the city is not a sea. Some woodland plants live in gardens and parks, which can serve as stepping stones. Second, people carry seeds, plant flowers and pull weeds, so arrivals and losses do not depend on distance and size alone."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The city wants more woodland plants in cemetery D. One plan is to stop mowing half of it. Design a test of this plan that uses several cemeteries, and state the result that would support it.",
+   "rubric": [
+    {
+     "point": "Several cemeteries in which part of the ground, chosen by lot, is left unmowed and the rest is mowed as before, with species counted on equal areas before and after.",
+     "accept": [
+      "treated and control plots, replicated"
+     ]
+    },
+    {
+     "point": "Support: the number of woodland species rises more in the unmowed parts than in the mowed parts.",
+     "accept": [
+      "a clear comparison with the control"
+     ]
+    }
+   ],
+   "sample": "Choose eight cemeteries far from the river. Divide each into two halves and pick by lot the half that is no longer mowed. Count woodland species in ten plots of equal size in each half before the change and each year for five years. The plan is supported if the number rises more in the unmowed halves than in the mowed ones. If no seeds arrive, it may fail even though the conditions are better."
+  }
+ ]
+}
