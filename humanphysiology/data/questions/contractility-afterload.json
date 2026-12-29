@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "contractility-afterload-s1": {
+   "kind": "visual",
+   "title": "Four points on three curves",
+   "text": "Each curve belongs to the same heart in a different state. A is the usual resting state. The pressure in the aorta is the same at all four points.",
+   "invented": true,
+   "figure": "contractility-afterload-points"
+  },
+  "contractility-afterload-s2": {
+   "kind": "quantitative",
+   "title": "Pushing against more pressure",
+   "text": "Two isolated hearts were filled to 120 mL before every beat. A pump then set the pressure in the aorta. Heart 1 is healthy and heart 2 has weak muscle.",
+   "invented": true,
+   "table": {
+    "caption": "Stroke volume at four pressures (invented data for practice)",
+    "cols": [
+     "Aortic pressure (mmHg)",
+     "Heart 1: stroke volume (mL)",
+     "Heart 2: stroke volume (mL)"
+    ],
+    "rows": [
+     [
+      "80",
+      "76",
+      "48"
+     ],
+     [
+      "100",
+      "70",
+      "38"
+     ],
+     [
+      "120",
+      "63",
+      "28"
+     ],
+     [
+      "140",
+      "55",
+      "17"
+     ]
+    ]
+   }
+  },
+  "contractility-afterload-s3": {
+   "kind": "quantitative",
+   "title": "Blocking the nerves",
+   "text": "A lab gave invented volunteers drugs at rest. Drug P blocks muscarinic receptors. Drug S blocks β1 receptors. Each drug was given alone, and then both together.",
+   "invented": true,
+   "table": {
+    "caption": "Resting heart rate (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Heart rate (beats/min)"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "66"
+     ],
+     [
+      "Drug S",
+      "58"
+     ],
+     [
+      "Drug P",
+      "112"
+     ],
+     [
+      "Both",
+      "101"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-contractility-afterload-1",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a rise in contractility?",
+   "options": [
+    "A fuller ventricle ejects more on its next beat",
+    "A ventricle ejects more because aortic pressure fell",
+    "A ventricle ejects more from the same filling and the same load",
+    "A heart pumps more in a minute because it beats faster"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To call it contractility, preload and afterload have to be ruled out first.",
+    "options": [
+     "That is the Frank-Starling relationship. The muscle started from a longer length.",
+     "That is a lower afterload. The muscle itself did not change.",
+     "Right: the muscle is stronger at a given stretch.",
+     "That is rate. Contractility is about the strength of a beat."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-2",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What moves the heart from A to B?",
+   "stimulus": "contractility-afterload-s1",
+   "options": [
+    "More blood returning to the heart",
+    "More norepinephrine at its receptors",
+    "A block of its calcium channels",
+    "A higher aortic pressure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Along a curve: preload. From one curve to another: contractility or afterload.",
+    "options": [
+     "Right: it stays on the same curve and moves right, so only the filling has changed.",
+     "That lifts the whole curve, so the heart would leave the middle line.",
+     "That lowers the whole curve.",
+     "The text says that this pressure is the same at all four points."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-3",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By about how many mL does stroke volume rise from A to C?",
+   "stimulus": "contractility-afterload-s1",
+   "why": {
+    "correct": "Both points sit at an end-diastolic volume of 120 mL. Stroke volume goes from about 70 to about 95 mL, so the rise is about 25 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      95,
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is A to B, along the middle curve. C is straight above A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-4",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is most likely true of the heart at D?",
+   "stimulus": "contractility-afterload-s1",
+   "options": [
+    "It is a healthy heart that has just lost a good deal of blood",
+    "It is a healthy heart under strong sympathetic drive",
+    "It is a weak heart that fills less than usual",
+    "It is a weak heart that keeps its output up by filling more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A failing ventricle uses the Frank-Starling relationship as a backup. The price is high pressure behind it.",
+    "options": [
+     "Then it would sit on the middle curve, to the left of A.",
+     "Then it would sit on the upper curve.",
+     "D lies to the right of A, so it fills more.",
+     "Right: a lower curve, but a larger end-diastolic volume brings stroke volume part of the way back."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-5",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which pair of points shows that ejection fraction can fall while stroke volume rises?",
+   "stimulus": "contractility-afterload-s1",
+   "options": [
+    "A and C",
+    "A and B",
+    "D and A",
+    "D and C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More filling adds to the bottom of the fraction faster than to the top. Contractility adds only to the top.",
+    "options": [
+     "From A to C both go up: 70 of 120 becomes 95 of 120.",
+     "Right: 70 of 120 is 58%, and 80 of 150 is 53%.",
+     "From D to A stroke volume rises from about 50 to 70 and the filling is smaller, so the fraction rises.",
+     "From D to C stroke volume rises and filling falls, so the fraction rises steeply."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-6",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the end-systolic volume of heart 1 at 140 mmHg, in mL?",
+   "stimulus": "contractility-afterload-s2",
+   "why": {
+    "correct": "EDV − SV = 120 − 55 = 65 mL. At 80 mmHg it was 44 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      120,
+      55
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the volume ejected. The question asks for what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-7",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percent does the stroke volume of heart 2 fall when the pressure goes from 80 to 140 mmHg?",
+   "stimulus": "contractility-afterload-s2",
+   "why": {
+    "correct": "(48 − 17)/48 = 65%. In heart 1 the fall is only (76 − 55)/76 = 28%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          48,
+          17
+         ]
+        },
+        48
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          17,
+          48
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the fall."
+     },
+     {
+      "value": 31,
+      "why": "That is the fall in mL. Divide it by the starting value, 48."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-8",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does stroke volume fall when the pressure in the aorta rises?",
+   "stimulus": "contractility-afterload-s2",
+   "options": [
+    "The ventricle fills less, because the high pressure holds blood back",
+    "The muscle releases less calcium, because it senses the pressure",
+    "The mitral valve leaks, because the pressure forces it open",
+    "The muscle shortens less, because more of its effort builds pressure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the force-velocity idea from skeletal muscle: the heavier the load, the slower the fibers shorten.",
+    "options": [
+     "Filling was fixed at 120 mL in every beat.",
+     "Nothing suggests that. The same calcium has a heavier job to do.",
+     "The mitral valve closes more firmly when pressure in the ventricle is high.",
+     "Right: a heavier load means slower, shorter shortening, and the valve shuts with more blood left."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-9",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug relaxes small arteries, and aortic pressure falls from 120 to 100 mmHg in both hearts. Which one gains the larger share of its stroke volume?",
+   "stimulus": "contractility-afterload-s2",
+   "options": [
+    "Heart 1, because healthy muscle responds more to any change",
+    "Heart 2, because weak muscle is held back more by its load",
+    "Neither, because the filling was the same in both of the hearts",
+    "Both the same, because the pressure fell by the same amount"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lowering the load helps a weak ventricle most. That is one idea behind drugs used in heart failure.",
+    "options": [
+     "It gains 7 mL on 63, about 11%.",
+     "Right: it gains 10 mL on 28, about 36%.",
+     "Filling was the same, but stroke volume also depends on the load.",
+     "The pressure change was equal and the gains were not: 7 mL against 10 mL."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-10",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate set by the SA node alone, with no nerves acting on it?",
+   "stimulus": "contractility-afterload-s3",
+   "options": [
+    "66 beats per minute",
+    "58 beats per minute",
+    "101 beats per minute",
+    "112 beats per minute"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take away both inputs and what is left belongs to the node itself.",
+    "options": [
+     "With no drug, both nerves act on the node.",
+     "With drug S the parasympathetic nerves still act.",
+     "Right: both kinds of receptor are blocked, so the node runs at its own rate.",
+     "With drug P the sympathetic nerves still act and push the rate up."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-11",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which nerves dominate at rest?",
+   "stimulus": "contractility-afterload-s3",
+   "options": [
+    "Parasympathetic, because the resting rate is far below 101",
+    "Sympathetic, because the rate falls when drug S is given",
+    "Neither, because the two of them cancel out while at rest",
+    "Sympathetic, because the rate is highest after drug P"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the resting rate with the rate of the bare node: 66 against 101. The brake is on.",
+    "options": [
+     "Right: blocking them raises the rate by 46, and blocking the others lowers it by only 8.",
+     "It falls by only 8. The other block changes it by 46.",
+     "If they canceled, the resting rate would be about 101.",
+     "After drug P the parasympathetic brake is off. That shows how strong the brake was."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-12",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A transplanted heart has its nerves cut. What do you predict for this heart?",
+   "stimulus": "contractility-afterload-s3",
+   "options": [
+    "No beat until the nerves have grown back in",
+    "A resting rate near 60, as in other healthy adults",
+    "A rate that jumps up at once when exercise begins",
+    "A resting rate near 100 that rises slowly in exercise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hormones still reach the heart through the blood, but they need a minute or more to act.",
+    "options": [
+     "The SA node needs no nerve to fire.",
+     "That needs parasympathetic nerves to slow the node.",
+     "The quick jump comes from taking off the parasympathetic brake.",
+     "Right: the node runs on its own at rest and later responds to epinephrine in the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-13",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a chamber shaped like a ball, wall stress = pressure × radius / (2 × wall thickness). A ventricle has a pressure of 120 mmHg, a radius of 2.5 cm and a wall 1.0 cm thick. Write the setup for its wall stress. Then give the number, in mmHg.",
+   "why": {
+    "correct": "120 × 2.5 = 300, and 300/2.0 = 150 mmHg."
+   },
+   "setup": {
+    "answer": "120 * 2.5 / (2 * 1.0)",
+    "mistakes": [
+     {
+      "expr": "120 * 1.0 / (2 * 2.5)",
+      "why": "Radius goes on top and thickness below."
+     },
+     {
+      "expr": "120 * 2.5 / 1.0",
+      "why": "That leaves out the 2 below the line."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         120,
+         2.5
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "tol": 1
+    },
+    "units": [
+     "mmHg",
+     "cm"
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-14",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same ventricle stretches to a radius of 3.6 cm with the same pressure and wall thickness. By what percent does its wall stress rise?",
+   "why": {
+    "correct": "Stress goes with the radius: 3.6/2.5 = 1.44, a rise of 44%. A larger heart has to pull harder to make the same pressure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3.6,
+          2.5
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 144,
+      "why": "That is the new stress as a percent of the old one. The rise is 44%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-15",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Digoxin blocks some of the Na<sup>+</sup>/K<sup>+</sup> pumps in heart cells. How does that make the beat stronger?",
+   "options": [
+    "Sodium inside rises, opens more L-type channels, and calcium enters",
+    "Sodium inside rises, so less calcium is swapped out and more is stored",
+    "Potassium inside rises, so each action potential gets much longer",
+    "ATP is saved by the idle pumps and goes to the cross-bridges instead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From \"Active transport\": the Na<sup>+</sup>/Ca<sup>2+</sup> exchanger runs on the sodium gradient. A weaker gradient means that less calcium leaves.",
+    "options": [
+     "L-type channels open with voltage. Sodium inside does not open them.",
+     "Right: the exchanger needs a steep sodium gradient, so the store fills with more calcium.",
+     "Blocking the pump lowers potassium inside.",
+     "Cross-bridges are not short of ATP in a healthy cell."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-16",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Norepinephrine binds β1 receptors on ventricular cells. Which effects follow? Select all that apply.",
+   "options": [
+    "More calcium enters through L-type channels",
+    "Phospholamban holds the calcium pump back more",
+    "The muscle relaxes faster after each beat",
+    "The curve of stroke volume against filling shifts down"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One signal gives a stronger, faster and shorter beat. All three are needed when the rate goes up.",
+    "options": [
+     "Right: the channels are phosphorylated and stay open more.",
+     "Not right: phosphorylated phospholamban lets go, and the pump speeds up.",
+     "Right: calcium is pumped away faster, which protects filling at a high rate.",
+     "Not right: it shifts up."
+    ]
+   }
+  },
+  {
+   "id": "hph-contractility-afterload-17",
+   "unit": "heart-physiology",
+   "topic": "contractility-afterload",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The vagus nerves to the heart become more active. Which change is largest? Select all that apply.",
+   "options": [
+    "Ventricular force falls by more than half",
+    "The ventricular plateau gets twice as long",
+    "The PR interval gets shorter",
+    "The SA node fires more slowly"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Parasympathetic control is mostly over rate and AV conduction. Sympathetic control covers rate and force.",
+    "options": [
+     "Not right: few vagal fibers reach ventricular muscle, so the drop in force is small.",
+     "Not right: the main targets are the two nodes and the atria.",
+     "Not right: the AV node conducts more slowly, so it gets longer.",
+     "Right: acetylcholine opens potassium channels and flattens the drift."
+    ]
+   }
+  }
+ ]
+}
