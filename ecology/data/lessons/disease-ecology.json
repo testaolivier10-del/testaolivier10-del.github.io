@@ -1,0 +1,71 @@
+{
+ "topic": "disease-ecology",
+ "hook": "In the winter of 2006 to 2007, bats in caves near Albany, New York, had white fuzz on their noses. They flew out in daylight, in the cold, and died. It was a fungus new to North America. Within a decade or so three kinds of bats had lost more than 90% of their numbers where it had arrived. How does a disease get to a new host, and what decides how bad it gets?",
+ "prereq": [
+  {
+   "q": "What does an effective reproduction number below 1 mean?",
+   "options": [
+    "The disease dies out",
+    "The disease spreads",
+    "The disease stays at the same level"
+   ],
+   "correct": 0,
+   "why": "Each case leads to less than one new case.",
+   "review": "sir-model"
+  },
+  {
+   "q": "Which kind of transmission has no threshold density?",
+   "options": [
+    "Frequency-dependent",
+    "Density-dependent",
+    "Transmission through the air in crowds"
+   ],
+   "correct": 0,
+   "why": "Contacts such as mating go on when hosts are rare.",
+   "review": "sir-model"
+  }
+ ],
+ "figure": {
+  "figure": "disease-spillover-path",
+  "caption": "The bats, horses and people stand for the Hendra virus in Australia. Other diseases skip the middle step."
+ },
+ "chain": [
+  {
+   "cause": "A germ lives in a reservoir host",
+   "effect": "it is always there, often without being noticed"
+  },
+  {
+   "cause": "People or other animals come into contact with it",
+   "effect": "now and then it spills over"
+  },
+  {
+   "cause": "In the new host each case causes less than one other",
+   "effect": "a few cases, and the chain ends"
+  },
+  {
+   "cause": "Each case causes more than one other",
+   "effect": "the disease emerges and spreads"
+  }
+ ],
+ "ideas": [
+  "A zoonosis passes from animals to people. More than 6 in 10 known infectious diseases of people can.",
+  "Wildlife suffers too: chytrid fungus in frogs, white-nose syndrome in bats, tumors in devils.",
+  "To control a disease, act on its reservoir, its paths or the contacts.",
+  "Dilution effect: poor hosts can lower the share of infected ticks. It does not hold everywhere."
+ ],
+ "misconception": {
+  "wrong": "Wild animals that carry a germ should be killed to protect people.",
+  "right": "Killing often fails: survivors move around more, and new animals move in. Vaccination, distance and healthy habitats usually do more."
+ },
+ "check": [
+  "eco-disease-ecology-1",
+  "eco-disease-ecology-2",
+  "eco-disease-ecology-4",
+  "eco-disease-ecology-5",
+  "eco-disease-ecology-8",
+  "eco-disease-ecology-10",
+  "eco-disease-ecology-14",
+  "eco-disease-ecology-15"
+ ],
+ "summary": "Most new diseases of people come from animals, and many from wildlife. A germ stays in a reservoir host and spills over when contact allows. Whether it spreads then depends on its reproduction number in the new host. Diseases also strike wildlife, sometimes to the edge of extinction, above all when they are new to the host or do not fade as the host becomes rare. More kinds of hosts can lower the risk, but not in every case."
+}

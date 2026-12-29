@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "disease-ecology-s1": {
+   "kind": "quantitative",
+   "title": "What did the ticks feed on?",
+   "text": "Young ticks take one blood meal and can pick up the germ of Lyme disease from it. In each of two woods, researchers find out what 300 young ticks fed on. Of the ticks that feed on mice, 80% become infected. For squirrels it is 25%, and for opossums it is close to 0%.",
+   "invented": true,
+   "table": {
+    "caption": "Hosts of young ticks (invented data for practice)",
+    "cols": [
+     "Host",
+     "Wood A: ticks fed",
+     "Wood B: ticks fed"
+    ],
+    "rows": [
+     [
+      "Mice",
+      "240",
+      "90"
+     ],
+     [
+      "Squirrels",
+      "40",
+      "60"
+     ],
+     [
+      "Opossums",
+      "20",
+      "150"
+     ]
+    ]
+   }
+  },
+  "disease-ecology-s2": {
+   "kind": "quantitative",
+   "title": "Bats in three caves",
+   "text": "A fungus that grows on the skin of hibernating bats reaches a region. Biologists count bats in three caves in the winter before and four winters after.",
+   "invented": true,
+   "table": {
+    "caption": "Bat counts (invented data for practice)",
+    "cols": [
+     "Cave",
+     "Winter temperature",
+     "Bats before",
+     "Bats after"
+    ],
+    "rows": [
+     [
+      "1",
+      "9 °C",
+      "2,400",
+      "110"
+     ],
+     [
+      "2",
+      "8 °C",
+      "900",
+      "60"
+     ],
+     [
+      "3",
+      "2 °C",
+      "1,500",
+      "1,380"
+     ]
+    ]
+   }
+  },
+  "disease-ecology-s3": {
+   "kind": "quantitative",
+   "title": "Tasmanian devils",
+   "text": "A cancer that passes from devil to devil by bites was first seen in 1996. Researchers at the University of Tasmania estimated the population of the whole island (published in 2021).",
+   "source": "University of Tasmania (2021), estimates of the devil population",
+   "table": {
+    "caption": "Devils and the tumor disease",
+    "cols": [
+     "Quantity",
+     "Estimate"
+    ],
+    "rows": [
+     [
+      "Devils at the peak in 1996",
+      "53,000"
+     ],
+     [
+      "Devils at the time of the study",
+      "17,000"
+     ],
+     [
+      "Typical fall where the disease has been for years",
+      "82%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-disease-ecology-1",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a reservoir host?",
+   "options": [
+    "A host that lives in lakes and rivers",
+    "A host that dies soon after infection",
+    "A species in which the germ stays for a long time",
+    "An animal that carries blood from one host to the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To stop a disease for good you have to know its reservoir.",
+    "options": [
+     "The word has nothing to do with water here.",
+     "Such a host is a poor place for a germ to stay.",
+     "Right: from there it can reach other species again and again.",
+     "That is a vector."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-2",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the ticks in wood A become infected?",
+   "stimulus": "disease-ecology-s1",
+   "why": {
+    "correct": "$240 \\times 0.80 + 40 \\times 0.25 = 192 + 10 = 202$, and $\\frac{202}{300} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            240,
+            0.8
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            40,
+            0.25
+           ]
+          }
+         ]
+        },
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the value for mice alone."
+     },
+     {
+      "value": 35,
+      "why": "You took the plain mean of 80, 25 and 0. Weight each by the number of ticks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-3",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the ticks in wood B become infected?",
+   "stimulus": "disease-ecology-s1",
+   "why": {
+    "correct": "$90 \\times 0.80 + 60 \\times 0.25 = 72 + 15 = 87$, and $\\frac{87}{300} = 29\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            90,
+            0.8
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            0.25
+           ]
+          }
+         ]
+        },
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "You divided by the 150 ticks on mice and squirrels. The ticks on opossums count too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-4",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the difference between the woods?",
+   "stimulus": "disease-ecology-s1",
+   "options": [
+    "Opossums in wood B cure the ticks that are already infected",
+    "In wood B many meals go to hosts that do not infect ticks",
+    "Mice in wood B are immune to the germ",
+    "Ticks in wood B take a smaller blood meal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word dilution fits: poor hosts water down the mixture of meals.",
+    "options": [
+     "The ticks were not infected before their first meal.",
+     "Right: half of the ticks feed on opossums. This is a dilution effect.",
+     "Mice pass it on at the same rate, 80%, in both woods.",
+     "The table does not say so."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-5",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Next summer wood A has 400 older ticks per hectare and wood B has 1,000, since more hosts can also feed more ticks. How many infected ticks per hectare are there in wood B?",
+   "stimulus": "disease-ecology-s1",
+   "why": {
+    "correct": "$1{,}000 \\times 0.29 = 290$. In wood A it is $400 \\times 0.673 = 269$. The share is far lower in wood B, but a walker meets about as many infected ticks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.29
+     ]
+    },
+    "prob": false,
+    "unit": "ticks",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 269,
+      "why": "That is the number in wood A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-6",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the number in cave 1 fall?",
+   "stimulus": "disease-ecology-s2",
+   "why": {
+    "correct": "$\\frac{2400 - 110}{2400} = 0.954$, or 95%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2400,
+        110
+       ]
+      },
+      2400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 4.6,
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-7",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the total of the three caves fall?",
+   "stimulus": "disease-ecology-s2",
+   "why": {
+    "correct": "Before: 4,800. After: 1,550. $\\frac{4800 - 1550}{4800} = 0.677$, or 68%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4800,
+        1550
+       ]
+      },
+      4800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 65.6,
+      "why": "You took the mean of the three percents. The caves differ in size, so add the bats first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-8",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best next step to test whether cold protects the bats of cave 3?",
+   "stimulus": "disease-ecology-s2",
+   "options": [
+    "Conclude that it does, since the numbers are clear",
+    "Count the same three caves once more",
+    "Move the bats of cave 3 to cave 1",
+    "Compare many caves over a range of temperatures"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With one cold cave there is one replicate. The pattern gives an idea, not proof.",
+    "options": [
+     "Cave 3 may differ in other ways, such as bat species or dampness.",
+     "That repeats the counts, not the comparison.",
+     "This risks the bats and still leaves one cave of a kind.",
+     "Right: with many caves, chance and other differences even out."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-9",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the number of devils on the island fall?",
+   "stimulus": "disease-ecology-s3",
+   "why": {
+    "correct": "$\\frac{53{,}000 - 17{,}000}{53{,}000} = 0.68$, or 68%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        53000,
+        17000
+       ]
+      },
+      53000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-10",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the fall for the whole island smaller than the 82% in long-infected areas?",
+   "stimulus": "disease-ecology-s3",
+   "options": [
+    "Some areas were reached late",
+    "Devils on the island are immune by now",
+    "One of the two estimates is wrong",
+    "Small areas are counted less well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An average over a large area hides what happens where the disease has arrived.",
+    "options": [
+     "Right: these areas have lost fewer devils so far, and some may not have been reached at all.",
+     "Then there would be no such local falls.",
+     "Both can be right, since they cover different areas.",
+     "Errors go both ways and would not explain a steady gap."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-11",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Devils bite each other mostly in the mating season, and they seek partners even when there are few. What does this mean for the disease?",
+   "stimulus": "disease-ecology-s3",
+   "options": [
+    "It fades out when devils become rare",
+    "It goes on at low density",
+    "It spreads badly at high density",
+    "It spreads just among young devils"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why the disease was feared to drive the devils to extinction. By now some devils have survived it, and resistance seems to be evolving.",
+    "options": [
+     "That holds for diseases that need a crowd.",
+     "Right: this is close to frequency-dependent transmission.",
+     "It spread fast when devils were common.",
+     "Adults bite and are bitten most."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-12",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A skin fungus reaches a pond with two kinds of frogs. Kind A dies of it. Kind B carries it without getting ill. Why is kind A more likely to vanish here than in a pond of its own?",
+   "options": [
+    "Kind B eats the sick frogs of kind A",
+    "Kind B gets the better places to live in the pond",
+    "The fungus does not fade as kind A becomes rare",
+    "Kind A becomes immune when kind B is near"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A reservoir host takes away the protection that a threshold density would give.",
+    "options": [
+     "Nothing in the question says so.",
+     "Competition may matter, but the question is about the fungus.",
+     "Right: kind B keeps it in the pond, so the last frogs of kind A are infected as well.",
+     "Then it would be less likely to vanish."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-13",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study counted 335 cases between 1940 and 2004 in which an infectious disease emerged in people. Of these, 60.3% were zoonoses, and of the zoonoses 71.8% came from wildlife. How many of the 335 came from wildlife?",
+   "why": {
+    "correct": "$335 \\times 0.603 = 202$ zoonoses, and $202 \\times 0.718 = 145$ from wildlife (Jones and colleagues, 2008). That is 43% of all cases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      335,
+      0.603,
+      0.718
+     ]
+    },
+    "prob": false,
+    "unit": "cases",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        335,
+        0.718
+       ]
+      },
+      "why": "The 71.8% apply to the zoonoses, not to all 335."
+     },
+     {
+      "value": 202,
+      "why": "That is the number of zoonoses. Some of them came from farm animals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-14",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A virus from bats infects people now and then. Among people each case causes 0.60 new cases on average. A chain then has 1 + 0.60 + 0.60² + … = 1/(1 − 0.60) cases on average. How many is that?",
+   "why": {
+    "correct": "$\\frac{1}{0.40} = 2.5$ cases. With a reproduction number below 1, chains end by themselves, but each spillover starts a new one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "cases",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "That stops after the first new cases. Those can infect others too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-15",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rabies stays in the foxes of a region. A dog is bitten by a fox and falls ill. Complete the statement.",
+   "why": {
+    "correct": "Vaccinating the reservoir protects dogs and people as well."
+   },
+   "specific": {
+    "frame": "The foxes are the ___. The bite of the dog is a ___. Since people can catch rabies from animals, it is a ___.",
+    "slots": {
+     "a": {
+      "label": "Foxes",
+      "options": [
+       "reservoir host",
+       "vector"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A vector carries a germ between hosts without being where it stays for good. Here the germ lives in the foxes."
+      }
+     },
+     "b": {
+      "label": "Dog",
+      "options": [
+       "spillover",
+       "dilution effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about many kinds of hosts lowering the risk."
+      }
+     },
+     "c": {
+      "label": "Kind of disease",
+      "options": [
+       "zoonosis",
+       "macroparasite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rabies is caused by a virus, a microparasite."
+      }
+     }
+    },
+    "model": "The foxes are the reservoir host. The bite of the dog is a spillover. Since people can catch rabies from animals, it is a zoonosis."
+   }
+  },
+  {
+   "id": "eco-disease-ecology-16",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make a spillover from wildlife to people more likely? Select all that apply.",
+   "options": [
+    "Farms and houses are built at the edge of a forest where the reservoir lives",
+    "Live wild animals of many species are sold in crowded markets",
+    "Pet dogs are vaccinated against rabies",
+    "People keep their distance from sick wild birds and report them"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Contact is the key, along with the number of infected animals and how easily the germ enters the new host.",
+    "options": [
+     "Right: more contact.",
+     "Right: animals that would not meet otherwise are kept close together and handled.",
+     "This closes one path to people.",
+     "Less contact lowers the risk."
+    ]
+   }
+  },
+  {
+   "id": "eco-disease-ecology-17",
+   "unit": "parasites-mutualists",
+   "topic": "disease-ecology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rinderpest was a virus of cattle that also killed wildebeest. When cattle around the Serengeti were vaccinated in the 1960s, the disease vanished from the wildebeest too, and their number rose steeply. What does this show?",
+   "options": [
+    "The wildebeest had been vaccinated by mistake",
+    "Wildebeest were the reservoir of the virus",
+    "The virus was harmless to the wildebeest",
+    "Cattle were the reservoir"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 2011 rinderpest was declared eradicated worldwide, the second disease after smallpox.",
+    "options": [
+     "The vaccine went to cattle.",
+     "Then it would have stayed in them.",
+     "Their number rose when it was gone.",
+     "Right: without cattle to bring it back, the virus could not last in the wildebeest."
+    ]
+   }
+  }
+ ]
+}
