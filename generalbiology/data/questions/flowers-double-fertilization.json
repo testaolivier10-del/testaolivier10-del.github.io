@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "flowers-double-fertilization-s1": {
+   "kind": "visual",
+   "title": "Inside one ovule",
+   "text": "The drawing shows a ripe ovule just before a pollen tube arrives. Letters mark its parts.",
+   "invented": true,
+   "figure": "flowers-double-fertilization-letters"
+  },
+  "flowers-double-fertilization-s2": {
+   "kind": "quantitative",
+   "title": "Counting chromosomes",
+   "text": "The table lists the number of chromosomes in a leaf cell (2n) of four crops.",
+   "source": "Standard published counts for these crops",
+   "table": {
+    "caption": "Chromosome numbers",
+    "cols": [
+     "Plant",
+     "2n"
+    ],
+    "rows": [
+     [
+      "Cucumber",
+      "14"
+     ],
+     [
+      "Onion",
+      "16"
+     ],
+     [
+      "Cacao",
+      "20"
+     ],
+     [
+      "Arabica coffee",
+      "44"
+     ]
+    ]
+   }
+  },
+  "flowers-double-fertilization-s3": {
+   "kind": "quantitative",
+   "title": "Passionflowers in paper bags",
+   "text": "A gardener has several passionflower vines grown from different seeds. She covers buds with paper bags so that no insect can get in, and pollinates some of them by hand. Forty flowers get each treatment.",
+   "invented": true,
+   "table": {
+    "caption": "Fruits after three weeks (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Flowers",
+     "Fruits"
+    ],
+    "rows": [
+     [
+      "Bagged, not touched",
+      "40",
+      "0"
+     ],
+     [
+      "Bagged, pollen from the same plant",
+      "40",
+      "2"
+     ],
+     [
+      "Bagged, pollen from another plant",
+      "40",
+      "32"
+     ],
+     [
+      "Not bagged, open to insects",
+      "40",
+      "18"
+     ]
+    ]
+   }
+  },
+  "flowers-double-fertilization-s4": {
+   "kind": "quantitative",
+   "title": "Down the silk",
+   "text": "Each silk of an ear of corn is a style. It leads to one ovule. In a test plot, pollen lands on all the silks at the same moment, and the tubes grow at 8.0 mm per hour.",
+   "invented": true,
+   "table": {
+    "caption": "Silks of one ear (invented data for practice)",
+    "cols": [
+     "Place on the ear",
+     "Length of the silk (mm)"
+    ],
+    "rows": [
+     [
+      "Tip",
+      "96"
+     ],
+     [
+      "Middle",
+      "168"
+     ],
+     [
+      "Base",
+      "216"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-flowers-double-fertilization-1",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which letter marks the cell that will become the zygote?",
+   "stimulus": "flowers-double-fertilization-s1",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The egg is near the opening of the ovule, where the pollen tube comes in.",
+    "options": [
+     "These three cells sit at the far end. They usually die without taking part.",
+     "These are the polar nuclei. They give rise to the food tissue.",
+     "Right: the egg lies near the opening, between two helper cells.",
+     "This is a helper cell beside the egg. It draws in the pollen tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-2",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sperm joins the nuclei at B. How many sets of chromosomes does the result have?",
+   "stimulus": "flowers-double-fertilization-s1",
+   "options": [
+    "Two, one from each parent",
+    "Three: two from the mother, one from the father",
+    "Four, because two cells join two nuclei",
+    "One, since sperm and nuclei are haploid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "1 + 1 + 1 = 3 sets. This tissue is the endosperm.",
+    "options": [
+     "That would be true if there were one nucleus at B. There are two.",
+     "Right: both nuclei at B are haploid and come from the mother.",
+     "One sperm joins here. The other one goes to the egg.",
+     "Haploid nuclei add up when they fuse."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-3",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "All the nuclei in this embryo sac come from one haploid cell. How many rounds of mitosis did it take to make them?",
+   "stimulus": "flowers-double-fertilization-s1",
+   "why": {
+    "correct": "Count the nuclei: 3 at A, 2 at B, 1 at C and 2 helpers make 8. One nucleus gives 2, 4, 8, so it takes 3 rounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        8
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of nuclei. Ask how often you must double 1 to reach 8."
+     },
+     {
+      "value": 7,
+      "why": "There are 7 cells, but the middle one holds two nuclei. The question is about rounds of doubling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-4",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a mutant plant the helper cells next to the egg are missing. Pollen tubes grow down the style but do not turn into the ovules. Which conclusions fit? Select all that apply.",
+   "stimulus": "flowers-double-fertilization-s1",
+   "options": [
+    "The egg itself draws in the pollen tube",
+    "The helper cells give off something that guides the tube",
+    "The plant will make seeds with food tissue but no embryo",
+    "The stigma of the mutant does not accept pollen"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Remove one part, see what fails, and you learn what the part does.",
+    "options": [
+     "Not right: the egg is still there, and the tubes miss it.",
+     "Right: when they are gone, guidance is lost.",
+     "Not right: no sperm arrive, so neither fertilization happens.",
+     "Not right: the tubes do grow down the style."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-5",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes does an endosperm cell of coffee have?",
+   "stimulus": "flowers-double-fertilization-s2",
+   "why": {
+    "correct": "One set is $\\frac{44}{2} = 22$. Endosperm has three sets: $3 \\times 22 = 66$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        44,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is a body cell with two sets. Endosperm has three."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        44
+       ]
+      },
+      "why": "You tripled 2n. Find one set first: 44/2 = 22."
+     },
+     {
+      "value": 22,
+      "why": "That is one set, as in an egg or a sperm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-6",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many chromosomes does the egg of an onion carry?",
+   "stimulus": "flowers-double-fertilization-s2",
+   "why": {
+    "correct": "The egg is haploid: $\\frac{16}{2} = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the zygote or any body cell. The egg has half."
+     },
+     {
+      "value": 24,
+      "why": "That is the endosperm, with three sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-7",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student counts 30 chromosomes in a cell from a cacao seed. Where was the cell?",
+   "stimulus": "flowers-double-fertilization-s2",
+   "options": [
+    "In the embryo of the seed",
+    "In the seed coat",
+    "In a helper cell beside the egg",
+    "In the endosperm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "20 is two sets, so one set is 10, and 30 is three sets.",
+    "options": [
+     "The embryo grows from the zygote and has 20.",
+     "The seed coat comes from the mother’s body cells and has 20.",
+     "Those cells are haploid, with 10.",
+     "Right: three sets of 10 make 30."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-8",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which parts of an onion seed or flower have 16 chromosomes in each cell? Select all that apply.",
+   "stimulus": "flowers-double-fertilization-s2",
+   "options": [
+    "The young plant inside the seed",
+    "The food tissue around it",
+    "The petals",
+    "A sperm in the pollen tube"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Diploid: the parent’s body and the new embryo. Haploid: gametes. Triploid: endosperm.",
+    "options": [
+     "Right: it grew from the zygote, which has two sets.",
+     "Not right: that is endosperm, with 24.",
+     "Right: they are part of the parent plant’s diploid body.",
+     "Not right: sperm are haploid and have 8."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-9",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the flowers pollinated with another plant’s pollen made fruit?",
+   "stimulus": "flowers-double-fertilization-s3",
+   "why": {
+    "correct": "$\\frac{32}{40} = 0.80$, or 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      32,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the number of fruits. Divide it by 40 flowers."
+     },
+     {
+      "value": 45,
+      "why": "That is 18 of 40, the open flowers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-10",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the second and third rows show together?",
+   "stimulus": "flowers-double-fertilization-s3",
+   "options": [
+    "The plant mostly rejects its own pollen",
+    "Bags keep flowers from making fruit",
+    "The flowers of this plant have no working pollen",
+    "Hand pollination harms the stigma"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is self-incompatibility. It leads to offspring from two different parents.",
+    "options": [
+     "Right: the flowers were treated alike except for the source of the pollen, 5% against 80%.",
+     "Both rows had bags, and one of them made 32 fruits.",
+     "Then its pollen would fail on others too. That was not tested here, and two fruits did form.",
+     "Both rows were pollinated by hand."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-11",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Open flowers set fruit in 45% of cases, hand-crossed ones in 80%. Which change would most likely raise the fruit set of open flowers?",
+   "stimulus": "flowers-double-fertilization-s3",
+   "options": [
+    "Removing the petals, so that bees reach the pollen",
+    "Planting more cuttings of the same vine nearby",
+    "Placing a beehive and an unrelated vine nearby",
+    "Covering the open flowers with bags at night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gap between 45% and 80% means that too little suitable pollen arrives.",
+    "options": [
+     "Petals help insects find the flower. Without them, visits should drop.",
+     "Cuttings are genetic copies. Their pollen would be rejected as well.",
+     "Right: it brings more visits and more pollen of the kind that is accepted.",
+     "Bags can keep insects out. They bring no pollen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-12",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the job of the first row, the bagged flowers that nobody touched?",
+   "stimulus": "flowers-double-fertilization-s3",
+   "options": [
+    "To find the greatest number of fruits possible",
+    "To show that no fruit forms without added pollen",
+    "To copy what happens in nature",
+    "To give the plant a rest from fruiting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Zero fruits here mean that fruits in the other bags came from the gardener’s pollen.",
+    "options": [
+     "That is closer to the third row.",
+     "Right: it is the control for the two hand-pollinated groups. The bag does keep pollen out.",
+     "The open flowers do that.",
+     "It is part of the test, not a treatment for the plant."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-13",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours does a pollen tube need to reach an ovule in the middle of the ear?",
+   "stimulus": "flowers-double-fertilization-s4",
+   "why": {
+    "correct": "$\\frac{168\\ \\text{mm}}{8.0\\ \\text{mm per hour}} = 21$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      168,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        168,
+        8
+       ]
+      },
+      "why": "You multiplied. Time is distance divided by speed."
+     },
+     {
+      "value": 27,
+      "why": "That is for the base of the ear, 216 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-14",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hours pass between the first and the last fertilization among these three places?",
+   "stimulus": "flowers-double-fertilization-s4",
+   "why": {
+    "correct": "$\\frac{216 - 96}{8.0} = \\frac{120}{8.0} = 15$ hours. The tip takes 12 hours and the base 27."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        216,
+        96
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is when the base is reached. Subtract the 12 hours for the tip."
+     },
+     {
+      "value": 120,
+      "why": "That is the difference in length, in mm. Divide by the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-15",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a drought, the tubes grow at 6.0 mm per hour and die after 30 hours. Which part of the ear will have no kernels?",
+   "stimulus": "flowers-double-fertilization-s4",
+   "options": [
+    "The tip",
+    "The middle and the base",
+    "No part: slow tubes just arrive later",
+    "The base"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "6.0 mm per hour × 30 hours = 180 mm. Compare it with each silk.",
+    "options": [
+     "96 mm takes 16 hours. The tubes get there.",
+     "The middle takes 28 hours, which is just in time.",
+     "They do not live long enough for the longest silks.",
+     "Right: in 30 hours a tube covers 180 mm, and the silk is 216 mm long."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-16",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the summary of double fertilization.",
+   "why": {
+    "correct": "Two sperm come down one tube, and both are used."
+   },
+   "specific": {
+    "frame": "One sperm joins the ___ and forms the ___. The other sperm joins the two polar nuclei and forms the ___.",
+    "slots": {
+     "a": {
+      "label": "First target",
+      "options": [
+       "egg",
+       "stigma",
+       "anther"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The stigma catches pollen. Sperm do not fuse with it.",
+       "2": "The anther makes pollen."
+      }
+     },
+     "b": {
+      "label": "First result",
+      "options": [
+       "zygote",
+       "seed coat",
+       "ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The seed coat comes from the outer layers of the ovule.",
+       "2": "The ovary is the part of the parent that holds the ovules."
+      }
+     },
+     "c": {
+      "label": "Second result",
+      "options": [
+       "endosperm",
+       "embryo",
+       "fruit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The embryo grows from the zygote.",
+       "2": "The fruit grows from the ovary wall."
+      }
+     }
+    },
+    "model": "One sperm joins the egg and forms the zygote. The other joins the polar nuclei and forms the endosperm."
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-17",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A flower is small, green and without scent. Its anthers hang out on long filaments, and it makes a lot of dry pollen. What most likely carries the pollen?",
+   "options": [
+    "Bees",
+    "Wind",
+    "Moths that fly at night",
+    "Hummingbirds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Grasses, oaks and birches have such flowers. Much of their pollen ends up in noses.",
+    "options": [
+     "Bees are drawn by color, scent and nectar. This flower has none of them.",
+     "Right: nothing is spent on attraction, and light pollen is shed into moving air.",
+     "Night moths usually visit pale, strongly scented flowers.",
+     "They visit bright flowers, often red, with much nectar."
+    ]
+   }
+  },
+  {
+   "id": "gbi-flowers-double-fertilization-18",
+   "unit": "plant-reproduction-responses",
+   "topic": "flowers-double-fertilization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between pollination and fertilization?",
+   "options": [
+    "Pollen lands on a stigma; later a sperm joins an egg",
+    "Pollination happens in animals, fertilization in plants",
+    "They are two names for one event",
+    "Fertilization comes first and pollination spreads the seeds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pollination is delivery. Fertilization is fusion.",
+    "options": [
+     "Right: hours or even months can lie between the two.",
+     "Both words describe steps in a flowering plant.",
+     "A flower can be pollinated without being fertilized, for example when the pollen is rejected.",
+     "Pollen comes first. Seeds form after fertilization."
+    ]
+   }
+  }
+ ]
+}

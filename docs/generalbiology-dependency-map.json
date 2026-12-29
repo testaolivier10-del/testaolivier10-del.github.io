@@ -8593,6 +8593,86 @@
    ]
   },
   {
+   "id": "capsid",
+   "term": "capsid",
+   "aliases": [],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "nucleic-acid"
+   ]
+  },
+  {
+   "id": "viral-envelope",
+   "term": "viral envelope",
+   "aliases": [
+    "enveloped virus"
+   ],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "capsid",
+    "phospholipid-bilayer"
+   ]
+  },
+  {
+   "id": "host-cell",
+   "term": "host cell",
+   "aliases": [],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "host-range",
+   "term": "host range",
+   "aliases": [],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "host-cell"
+   ]
+  },
+  {
+   "id": "lytic-cycle",
+   "term": "lytic cycle",
+   "aliases": [
+    "lytic"
+   ],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "bacteriophage",
+    "host-cell"
+   ]
+  },
+  {
+   "id": "lysogenic-cycle",
+   "term": "lysogenic cycle",
+   "aliases": [
+    "lysogenic"
+   ],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "bacteriophage",
+    "host-cell"
+   ]
+  },
+  {
+   "id": "prophage",
+   "term": "prophage",
+   "aliases": [],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "lysogenic-cycle"
+   ]
+  },
+  {
+   "id": "temperate-phage",
+   "term": "temperate phage",
+   "aliases": [],
+   "taughtIn": "virus-structure-cycles",
+   "dependsOn": [
+    "lysogenic-cycle",
+    "lytic-cycle"
+   ]
+  },
+  {
    "id": "land-plant",
    "term": "land plant",
    "aliases": [
@@ -9476,6 +9556,65 @@
    "dependsOn": [
     "essential-element"
    ]
+  },
+  {
+   "id": "embryo-sac",
+   "term": "embryo sac",
+   "aliases": [
+    "embryo sacs",
+    "female gametophyte of a flower"
+   ],
+   "taughtIn": "flowers-double-fertilization",
+   "dependsOn": [
+    "haploid"
+   ]
+  },
+  {
+   "id": "polar-nuclei",
+   "term": "polar nuclei",
+   "aliases": [
+    "polar nucleus",
+    "central cell"
+   ],
+   "taughtIn": "flowers-double-fertilization",
+   "dependsOn": [
+    "embryo-sac"
+   ]
+  },
+  {
+   "id": "double-fertilization",
+   "term": "double fertilization",
+   "aliases": [],
+   "taughtIn": "flowers-double-fertilization",
+   "dependsOn": [
+    "fertilization",
+    "embryo-sac"
+   ]
+  },
+  {
+   "id": "endosperm",
+   "term": "endosperm",
+   "aliases": [],
+   "taughtIn": "flowers-double-fertilization",
+   "dependsOn": [
+    "double-fertilization"
+   ]
+  },
+  {
+   "id": "self-incompatibility",
+   "term": "self-incompatibility",
+   "aliases": [
+    "self-incompatible"
+   ],
+   "taughtIn": "flowers-double-fertilization",
+   "dependsOn": []
+  },
+  {
+   "id": "dioecious",
+   "term": "dioecious",
+   "aliases": [],
+   "taughtIn": "flowers-double-fertilization",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
