@@ -5,11 +5,11 @@ Written 2026-12-29.
 | Topic | Questions | In sets | Notes words | Figures |
 |---|---|---|---|---|
 | gut-regulation | 17 | 10 | 819 | 2 |
-| gut-motility | 17 | 12 | 938 | 2 |
-| stomach-acid | 17 | 12 | 915 | 2 |
-| pancreas-bile-liver | 17 | 12 | 993 | 2 |
-| carbohydrate-protein-absorption | 17 | 11 | 809 | 2 |
-| fat-vitamin-mineral-absorption | 17 | 11 | 989 | 2 |
+| gut-motility | 17 | 11 | 938 | 2 |
+| stomach-acid | 17 | 10 | 915 | 2 |
+| pancreas-bile-liver | 17 | 11 | 993 | 2 |
+| carbohydrate-protein-absorption | 17 | 9 | 809 | 2 |
+| fat-vitamin-mineral-absorption | 17 | 9 | 990 | 2 |
 | colon-water-microbes | 16 | 10 | 986 | 2 |
 
 Written problems: `frq-gut-a-blocked-bile-duct` (10 points), `frq-gut-three-reasons-for-loose-stools` (8 points).
