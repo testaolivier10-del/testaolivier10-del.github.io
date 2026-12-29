@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "calcium-phosphate-pth-s1": {
+   "kind": "visual",
+   "title": "The curve of the gland",
+   "text": "The graph shows PTH release against ionized calcium. The solid curve is a usual gland. The dashed curve belongs to a person whose calcium-sensing receptor works weakly.",
+   "invented": true,
+   "figure": "calcium-phosphate-pth-curve"
+  },
+  "calcium-phosphate-pth-s2": {
+   "kind": "quantitative",
+   "title": "A day of calcium",
+   "text": "Values for an invented healthy adult in balance. The calcium that can pass the glomerulus (free and in small complexes) is 1.4 mM. One mmol of calcium is 40 mg.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium in a day (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Calcium in food",
+      "1000 mg/day"
+     ],
+     [
+      "Absorbed from the gut",
+      "350 mg/day"
+     ],
+     [
+      "Lost into the gut in digestive fluids",
+      "150 mg/day"
+     ],
+     [
+      "GFR",
+      "180 L/day"
+     ],
+     [
+      "Bone: taken away and put back",
+      "500 mg/day each"
+     ]
+    ]
+   }
+  },
+  "calcium-phosphate-pth-s3": {
+   "kind": "quantitative",
+   "title": "Four blood tests",
+   "text": "Four invented patients. Usual ranges: total calcium 8.5 to 10.5 mg/dL, phosphate 2.5 to 4.5 mg/dL, PTH 15 to 65 pg/mL. Albumin is normal in all four.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium, phosphate and PTH (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Calcium (mg/dL)",
+     "Phosphate (mg/dL)",
+     "PTH (pg/mL)",
+     "Kidney function"
+    ],
+    "rows": [
+     [
+      "Gil",
+      "11.8",
+      "2.1",
+      "148",
+      "normal"
+     ],
+     [
+      "Hana",
+      "7.1",
+      "5.6",
+      "4",
+      "normal"
+     ],
+     [
+      "Ines",
+      "8.2",
+      "2.0",
+      "170",
+      "normal"
+     ],
+     [
+      "Juan",
+      "8.1",
+      "6.4",
+      "390",
+      "12% of usual"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-calcium-phosphate-pth-1",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of plasma calcium do the parathyroid glands sense?",
+   "options": [
+    "The free, ionized calcium",
+    "The calcium bound to albumin",
+    "The total calcium, bound and free",
+    "The calcium in the bones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About half of plasma calcium is free. The rest is bound, mostly to albumin.",
+    "options": [
+     "Right: only free Ca<sup>2+</sup> can bind the receptor on the gland.",
+     "It is held by the protein and cannot reach the receptor.",
+     "A person with little albumin has a low total and a normal PTH.",
+     "The gland has no way to measure it."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-2",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what ionized calcium does the usual gland release half of its highest rate, in mM?",
+   "stimulus": "calcium-phosphate-pth-s1",
+   "why": {
+    "correct": "Go from 50% across to the solid curve and down: about 1.17 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      1.17,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 1.4,
+      "why": "That is where the dashed curve is near half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-3",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it useful that the curve is so steep near the usual level?",
+   "stimulus": "calcium-phosphate-pth-s1",
+   "options": [
+    "It keeps PTH the same whatever calcium does",
+    "It lets the gland store more PTH in its cells",
+    "It makes a small fall in calcium give a large rise in PTH",
+    "It lets high calcium bring PTH release to a full stop"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Steepness is what makes this one of the tightest controls in the body.",
+    "options": [
+     "A steep curve means the opposite: PTH changes a lot.",
+     "The shape shows release, not storage.",
+     "Right: a steep response is a high gain, so calcium is held within a narrow range.",
+     "A little PTH is released even at high calcium."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-4",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do you expect in the person with the dashed curve?",
+   "stimulus": "calcium-phosphate-pth-s1",
+   "options": [
+    "Low plasma calcium with high PTH",
+    "High plasma calcium with PTH that is not suppressed",
+    "Usual plasma calcium with no PTH",
+    "High plasma calcium that swings widely from hour to hour"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same receptor in the kidney saves too much calcium as well, so little is lost in the urine. The condition is inherited and usually harmless.",
+    "options": [
+     "The gland reads calcium as lower than it is, so it pushes calcium up.",
+     "Right: the gland defends a higher level, as if the set point had moved.",
+     "PTH is there. It is just turned off at a higher level.",
+     "The curve is still steep, so the level is held steady, only higher."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-5",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much calcium is in the urine, in mg/day, if the person is in balance?",
+   "stimulus": "calcium-phosphate-pth-s2",
+   "why": {
+    "correct": "Net gain from the gut is 350 − 150 = 200 mg. Bone gives and takes the same, so the kidney must excrete 200 mg/day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      350,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "mg/day",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 350,
+      "why": "Some calcium goes back into the gut with digestive fluids. Subtract the 150."
+     },
+     {
+      "value": 1000,
+      "why": "Most of the calcium in food is never absorbed. It leaves with the stool."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-6",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much calcium is filtered, in mg/day?",
+   "stimulus": "calcium-phosphate-pth-s2",
+   "why": {
+    "correct": "1.4 mmol/L × 180 L = 252 mmol. Times 40 mg/mmol: 10,080 mg/day. That is ten times what is eaten."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.4,
+      180,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "mg/day",
+    "tol": 100,
+    "mistakes": [
+     {
+      "value": 252,
+      "why": "That is in mmol. Multiply by 40 mg/mmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-7",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the filtered calcium is reabsorbed?",
+   "stimulus": "calcium-phosphate-pth-s2",
+   "why": {
+    "correct": "(10,080 − 200)/10,080 = 98%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10080,
+        200
+       ]
+      },
+      10080
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        10080
+       ]
+      },
+      "why": "That is the share that is excreted, 2%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-8",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which patient has a parathyroid gland that works too much by itself?",
+   "stimulus": "calcium-phosphate-pth-s3",
+   "options": [
+    "Gil",
+    "Hana",
+    "Ines",
+    "Juan"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always read PTH next to calcium. The question is whether it fits.",
+    "options": [
+     "Right: calcium is high, so PTH should be low. The gland ignores the feedback.",
+     "PTH is very low here. The glands are missing or not working.",
+     "PTH is high because calcium is low. The gland does what it should.",
+     "PTH is highest here, but calcium is low, so the gland has a reason."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-9",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ines has very little vitamin D. Why is her phosphate low and not high?",
+   "stimulus": "calcium-phosphate-pth-s3",
+   "options": [
+    "Her bones take up all of the phosphate from the blood",
+    "Her kidneys have failed and lose phosphate all day long",
+    "Her gut absorbs phosphate only when calcium is there too",
+    "Her high PTH has the kidneys excrete more phosphate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "PTH saves calcium and throws out phosphate.",
+    "options": [
+     "Her bones harden poorly, so they take up less.",
+     "Her kidney function is normal.",
+     "The two are absorbed by separate routes.",
+     "Right: less is absorbed as well, so both effects point down."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-10",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Juan also has a high PTH and low calcium, but his phosphate is high. What explains the difference from Ines?",
+   "stimulus": "calcium-phosphate-pth-s3",
+   "options": [
+    "His PTH is so high that it now holds phosphate back",
+    "His few nephrons cannot excrete it, whatever PTH says",
+    "His gut turns calcium into phosphate as it is absorbed",
+    "His glands release phosphate together with their PTH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is secondary hyperparathyroidism from kidney disease. The organ that should answer PTH is the one that fails.",
+    "options": [
+     "PTH always tells the tubule to give phosphate up.",
+     "Right: they also make little calcitriol, so less calcium is absorbed.",
+     "One element cannot turn into another.",
+     "Glands release the hormone, not phosphate in any amount that counts."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-11",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hana feels tingling around the mouth, and her hand cramps when a blood pressure cuff is left on. Why?",
+   "stimulus": "calcium-phosphate-pth-s3",
+   "options": [
+    "Low calcium keeps the muscle from pumping Ca<sup>2+</sup> back",
+    "Low calcium blocks the release of acetylcholine completely",
+    "Low calcium outside lets sodium channels open too easily",
+    "High phosphate gives the muscles more ATP than they need"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fibers with a lack of blood flow fire most easily, which is why the cuff brings on the cramp.",
+    "options": [
+     "The cramp starts in the nerve.",
+     "Release does need Ca<sup>2+</sup>, but at this level the effect on excitability wins.",
+     "Right: the threshold comes closer to rest, and nerves fire by themselves.",
+     "Plasma phosphate does not set the ATP of muscle."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-12",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Total plasma calcium is 2.45 mM. Of this, 41% is bound to proteins and 9% is in small complexes. What is the ionized calcium, in mM?",
+   "why": {
+    "correct": "100 − 41 − 9 = 50% is free: 0.50 × 2.45 = 1.23 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.45,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          0.41,
+          0.09
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.45,
+        0.59
+       ]
+      },
+      "why": "Take away the complexes as well. They are not free either."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-13",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An injured person gets ten units of stored blood in an hour. The bags contain citrate, which binds Ca<sup>2+</sup>. What must the team watch for?",
+   "options": [
+    "A high total calcium that slows the nerves and the gut",
+    "A high ionized calcium that makes kidney stones form",
+    "A low phosphate that makes the red blood cells burst",
+    "A low ionized calcium that weakens the heart and clotting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Citrate keeps the blood in the bag from clotting for the same reason. The liver clears it, but only so fast.",
+    "options": [
+     "Citrate brings no calcium with it.",
+     "Citrate takes free calcium away.",
+     "Citrate does not bind phosphate.",
+     "Right: the total may look normal, but the free part is what the heart and the clotting factors use."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-14",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has a total calcium of 7.6 mg/dL and albumin of 2.5 g/dL. A common correction adds 0.8 mg/dL for each g/dL of albumin below 4.0. Write the setup for the corrected calcium. Then give the number, in mg/dL.",
+   "why": {
+    "correct": "7.6 + 0.8 × 1.5 = 8.8 mg/dL, within the usual range. The bound part is low because there is less albumin."
+   },
+   "setup": {
+    "answer": "7.6 + 0.8 * (4.0 - 2.5)",
+    "mistakes": [
+     {
+      "expr": "7.6 - 0.8 * (4.0 - 2.5)",
+      "why": "With less albumin, the total looks lower than it should. Add the correction."
+     },
+     {
+      "expr": "7.6 + 0.8 * 2.5",
+      "why": "Use the gap below 4.0, not the albumin itself."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       7.6,
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg/dL",
+     "tol": 0.05
+    },
+    "units": [
+     "mg",
+     "dL",
+     "g"
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-15",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person who hyperventilates in a panic gets tingling fingers, although total calcium is normal. Why?",
+   "options": [
+    "The loss of carbon dioxide takes calcium out of the bones",
+    "Blood gets alkaline, and albumin then binds more calcium",
+    "The kidneys excrete calcium together with the bicarbonate",
+    "The fast breathing uses up calcium in the chest muscles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The total is the same, but the free part is smaller. Symptoms follow the free part.",
+    "options": [
+     "Bone does not react this quickly, and it would raise calcium.",
+     "Right: hydrogen ions leave the albumin, and Ca<sup>2+</sup> takes their places. Free Ca<sup>2+</sup> falls.",
+     "This would take hours, and the total would fall.",
+     "Muscle reuses its Ca<sup>2+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-16",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are actions of PTH? Select all that apply.",
+   "options": [
+    "It has the kidney make more calcitriol",
+    "It has the kidney reabsorb more phosphate",
+    "It acts on receptors of osteoclasts to start them",
+    "It has the distal tubule reabsorb more calcium"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "All of it raises calcium. Getting rid of phosphate keeps the two from forming crystals in the wrong places.",
+    "options": [
+     "Right: it turns on the enzyme in the proximal tubule.",
+     "Not right: it removes phosphate carriers from the proximal tubule.",
+     "Not right: it acts on the osteoblast line, which then signals with RANKL.",
+     "Right: this works within minutes to hours."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-17",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vitamin D from the skin must be changed twice. Which organ makes the last change, the one under control? Select all that apply.",
+   "options": [
+    "The skin",
+    "The liver",
+    "The kidney",
+    "The gut"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "So kidney disease can cause a lack of active vitamin D even in a sunny place.",
+    "options": [
+     "Not right: sunlight makes the first form here.",
+     "Not right: it makes 25-hydroxyvitamin D, the storage form, with little control.",
+     "Right: PTH and low phosphate speed it up, and FGF23 slows it.",
+     "Not right: this is where the active form does its main work."
+    ]
+   }
+  },
+  {
+   "id": "hph-calcium-phosphate-pth-18",
+   "unit": "growth-calcium-bone",
+   "topic": "calcium-phosphate-pth",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Ionized calcium has fallen a little. Complete the loop.",
+   "why": {
+    "correct": "The gut joins in more slowly, by way of calcitriol."
+   },
+   "specific": {
+    "frame": "The parathyroid glands release ___ PTH. More calcium comes from ___, the kidney loses ___ calcium in the urine, and the level comes back up.",
+    "slots": {
+     "a": {
+      "label": "PTH",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Less Ca<sup>2+</sup> on the receptor takes the brake off."
+      }
+     },
+     "b": {
+      "label": "Source",
+      "options": [
+       "bone",
+       "albumin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bound calcium is a small buffer, and PTH does not act on it."
+      }
+     },
+     "c": {
+      "label": "Urine",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The distal tubule takes back more calcium when PTH is high."
+      }
+     }
+    },
+    "model": "The parathyroid glands release more PTH. More calcium comes from bone, the kidney loses less calcium in the urine, and the level comes back up."
+   }
+  }
+ ]
+}
