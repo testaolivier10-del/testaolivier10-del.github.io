@@ -2171,7 +2171,10 @@
    "hormone",
    "hormones",
    "acetylcholine",
-   "histamine"
+   "histamine",
+   "hemoglobin",
+   "antibody",
+   "antibodies"
   ]
  },
  "concepts": [
@@ -5863,6 +5866,124 @@
    "dependsOn": [
     "sarcoplasmic-reticulum",
     "primary-active-transport"
+   ]
+  },
+  {
+   "id": "hematocrit",
+   "term": "hematocrit",
+   "aliases": [
+    "packed cell volume"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "plasma-blood"
+   ]
+  },
+  {
+   "id": "erythrocyte",
+   "term": "erythrocyte",
+   "aliases": [
+    "erythrocytes"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": []
+  },
+  {
+   "id": "hematopoiesis",
+   "term": "hematopoiesis",
+   "aliases": [
+    "hematopoietic stem cell",
+    "hematopoietic stem cells"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "erythrocyte"
+   ]
+  },
+  {
+   "id": "erythropoietin",
+   "term": "erythropoietin",
+   "aliases": [
+    "EPO"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "hematopoiesis",
+    "negative-feedback"
+   ]
+  },
+  {
+   "id": "reticulocyte",
+   "term": "reticulocyte",
+   "aliases": [
+    "reticulocytes"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "erythrocyte"
+   ]
+  },
+  {
+   "id": "transferrin",
+   "term": "transferrin",
+   "aliases": [],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "erythrocyte"
+   ]
+  },
+  {
+   "id": "ferritin",
+   "term": "ferritin",
+   "aliases": [],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "transferrin"
+   ]
+  },
+  {
+   "id": "hepcidin",
+   "term": "hepcidin",
+   "aliases": [
+    "ferroportin"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "transferrin",
+    "ferritin"
+   ]
+  },
+  {
+   "id": "bilirubin",
+   "term": "bilirubin",
+   "aliases": [
+    "jaundice"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "erythrocyte"
+   ]
+  },
+  {
+   "id": "anemia",
+   "term": "anemia",
+   "aliases": [
+    "anemic"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "hematocrit"
+   ]
+  },
+  {
+   "id": "polycythemia",
+   "term": "polycythemia",
+   "aliases": [
+    "erythrocytosis"
+   ],
+   "taughtIn": "blood-red-cells",
+   "dependsOn": [
+    "hematocrit"
    ]
   },
   {

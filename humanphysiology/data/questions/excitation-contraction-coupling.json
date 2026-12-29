@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "excitation-contraction-coupling-s1": {
+   "kind": "quantitative",
+   "title": "One twitch, step by step",
+   "text": "A single muscle fiber is stimulated once at time 0. The membrane potential, the free Ca<sup>2+</sup> in the cytosol and the force are recorded.",
+   "invented": true,
+   "table": {
+    "caption": "One twitch of a muscle fiber (invented data for practice)",
+    "cols": [
+     "Time (ms)",
+     "Membrane potential (mV)",
+     "Free Ca<sup>2+</sup> (µM)",
+     "Force (% of peak)"
+    ],
+    "rows": [
+     [
+      "0",
+      "−85",
+      "0.1",
+      "0"
+     ],
+     [
+      "1",
+      "+30",
+      "0.1",
+      "0"
+     ],
+     [
+      "5",
+      "−84",
+      "2.0",
+      "6"
+     ],
+     [
+      "20",
+      "−85",
+      "0.8",
+      "65"
+     ],
+     [
+      "45",
+      "−85",
+      "0.2",
+      "100"
+     ],
+     [
+      "120",
+      "−85",
+      "0.1",
+      "20"
+     ]
+    ]
+   }
+  },
+  "excitation-contraction-coupling-s2": {
+   "kind": "quantitative",
+   "title": "Calcium and force",
+   "text": "Fibers without an outer membrane are placed in baths with a fixed free Ca<sup>2+</sup>. ATP is plentiful. The force follows a steep curve with its half at 1.0 µM and a steepness of 3 (Hill coefficient).",
+   "invented": true,
+   "table": {
+    "caption": "Force at fixed calcium (invented data for practice)",
+    "cols": [
+     "Free Ca<sup>2+</sup> (µM)",
+     "Force (% of maximum)"
+    ],
+    "rows": [
+     [
+      "0.1",
+      "0"
+     ],
+     [
+      "0.5",
+      "11"
+     ],
+     [
+      "1.0",
+      "50"
+     ],
+     [
+      "1.5",
+      "?"
+     ],
+     [
+      "2.0",
+      "89"
+     ],
+     [
+      "10",
+      "100"
+     ]
+    ]
+   }
+  },
+  "excitation-contraction-coupling-s3": {
+   "kind": "quantitative",
+   "title": "Breaking the chain",
+   "text": "Whole muscle fibers are studied under five conditions. Each is stimulated once through its nerve, except the last.",
+   "invented": true,
+   "table": {
+    "caption": "Five conditions (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Action potential in the fiber",
+     "Ca<sup>2+</sup> released",
+     "Force"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "Yes",
+      "Yes",
+      "Normal twitch"
+     ],
+     [
+      "No Ca<sup>2+</sup> outside the fiber (stimulated directly)",
+      "Yes",
+      "Yes",
+      "Normal twitch"
+     ],
+     [
+      "DHP receptor missing",
+      "Yes",
+      "No",
+      "None"
+     ],
+     [
+      "SERCA blocked",
+      "Yes",
+      "Yes",
+      "Rises, falls very slowly"
+     ],
+     [
+      "Caffeine at high dose, no stimulus",
+      "No",
+      "Yes",
+      "Yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-excitation-contraction-coupling-1",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which order do the three signals reach their peaks?",
+   "stimulus": "excitation-contraction-coupling-s1",
+   "options": [
+    "Force, Ca<sup>2+</sup>, voltage",
+    "Ca<sup>2+</sup>, voltage, force",
+    "Voltage, Ca<sup>2+</sup>, force",
+    "Voltage, force, Ca<sup>2+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The order of the peaks shows the order of causes.",
+    "options": [
+     "Force is the last of the three, at 45 ms.",
+     "The voltage peaks at 1 ms, before Ca<sup>2+</sup> has changed.",
+     "Right: 1 ms, then 5 ms, then 45 ms. Each one causes the next.",
+     "Ca<sup>2+</sup> peaks at 5 ms and force at 45 ms."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-2",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is free Ca<sup>2+</sup> at its peak than at rest?",
+   "stimulus": "excitation-contraction-coupling-s1",
+   "why": {
+    "correct": "2.0 µM / 0.1 µM = 20 times. The store holds so much Ca<sup>2+</sup> that this takes only milliseconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "That is the difference in µM. Divide the peak by the resting value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-3",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By 45 ms free Ca<sup>2+</sup> is almost back at rest, yet the force is at its peak. Why?",
+   "stimulus": "excitation-contraction-coupling-s1",
+   "options": [
+    "Force depends on the voltage, which is still high",
+    "Cross-bridges need time to attach and to stretch the elastic parts",
+    "The muscle fiber no longer needs Ca<sup>2+</sup> once it has been stimulated",
+    "Ca<sup>2+</sup> from outside the cell has taken over"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mechanical answer always lags behind the chemical signal.",
+    "options": [
+     "The voltage was back at rest 40 ms earlier.",
+     "Right: Ca<sup>2+</sup> on troponin has switched them on, and the pull builds up behind it.",
+     "Without Ca<sup>2+</sup> on troponin the force soon fades, as at 120 ms.",
+     "A skeletal fiber relies on its own store."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-4",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second stimulus is given at 20 ms. Can the fiber respond to it?",
+   "stimulus": "excitation-contraction-coupling-s1",
+   "options": [
+    "No, because it is still contracting",
+    "No, because the force is not back at zero",
+    "Yes, but only with half an action potential",
+    "Yes, because the membrane has recovered"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A short electrical event and a long mechanical one: that is why twitches can add up.",
+    "options": [
+     "The electrical events ended long ago.",
+     "The force does not block a new action potential.",
+     "Action potentials are all-or-none.",
+     "Right: the refractory period is over after a few milliseconds. New Ca<sup>2+</sup> is released on top of the old."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-5",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing force at 1.5 µM, in % of the maximum?",
+   "stimulus": "excitation-contraction-coupling-s2",
+   "why": {
+    "correct": "$\\frac{1.5^3}{1.0^3 + 1.5^3} = \\frac{3.375}{4.375} = 0.77$, or 77%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        1.5,
+        1.0,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          1.5,
+          1,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "The steepness is 3, so raise both concentrations to the third power."
+     },
+     {
+      "value": 70,
+      "why": "The curve is not a straight line between 1.0 and 2.0 µM. Use the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-6",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Resting Ca<sup>2+</sup> is about 0.1 µM. What is the advantage of a steep curve?",
+   "stimulus": "excitation-contraction-coupling-s2",
+   "options": [
+    "A small rise in Ca<sup>2+</sup> switches the muscle from off to nearly full force",
+    "The muscle is partly active at rest, so it can start sooner",
+    "The muscle needs no Ca<sup>2+</sup> at high force",
+    "The force can rise far beyond its maximum"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Several Ca<sup>2+</sup> ions act together along the thin filament, and that makes the switch sharp.",
+    "options": [
+     "Right: between 0.5 and 2 µM the force goes from 11 to 89%.",
+     "At 0.1 µM the force is zero.",
+     "Force falls at once when Ca<sup>2+</sup> falls.",
+     "The curve levels off at 100%."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-7",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug makes troponin hold Ca<sup>2+</sup> more tightly, so that half of the force comes at 0.60 µM. What is the force at 0.50 µM now, in %?",
+   "stimulus": "excitation-contraction-coupling-s2",
+   "why": {
+    "correct": "$\\frac{0.5^3}{0.6^3 + 0.5^3} = \\frac{0.125}{0.341} = 0.37$, or 37%. Before it was 11%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        0.5,
+        0.6,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          0.6
+         ]
+        }
+       ]
+      },
+      "why": "Put both numbers into the equation, each to the third power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-8",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "excitation-contraction-coupling-s3",
+   "options": [
+    "Ca<sup>2+</sup> is not needed for contraction",
+    "The nerve releases transmitter without Ca<sup>2+</sup>",
+    "Ca<sup>2+</sup> enters the fiber through the DHP receptor",
+    "The Ca<sup>2+</sup> for contraction comes from the store in the fiber"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heart muscle is different: without Ca<sup>2+</sup> outside it stops beating.",
+    "options": [
+     "Ca<sup>2+</sup> is released in this row too. It comes from inside.",
+     "The nerve was not used here.",
+     "There is none outside that could enter.",
+     "Right: skeletal muscle does not depend on Ca<sup>2+</sup> from outside for a twitch."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-9",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein does caffeine most likely open?",
+   "stimulus": "excitation-contraction-coupling-s3",
+   "options": [
+    "The nicotinic receptor",
+    "The ryanodine receptor",
+    "The voltage-gated Na<sup>+</sup> channel",
+    "SERCA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doses in coffee are far too low to do this to a muscle.",
+    "options": [
+     "Then there would be an end-plate potential and an action potential.",
+     "Right: Ca<sup>2+</sup> leaves the store although no signal came down the T tubule.",
+     "That would give an action potential.",
+     "It pumps Ca<sup>2+</sup> into the store, not out."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-10",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the force fall so slowly when SERCA is blocked?",
+   "stimulus": "excitation-contraction-coupling-s3",
+   "options": [
+    "Ca<sup>2+</sup> stays in the cytosol and on troponin",
+    "ATP is used up, so the heads go into rigor",
+    "The membrane stays depolarized",
+    "The ryanodine receptor cannot close"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Relaxation is an active process. It costs ATP for the pump and for the heads.",
+    "options": [
+     "Right: the pump is what takes it away. Slower routes out of the cytosol do the rest.",
+     "Blocking a pump saves ATP.",
+     "The action potential is as short as before.",
+     "It closes when the voltage sensor returns to rest."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-11",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Caffeine at high dose is given to a fiber that has no DHP receptor. What do you expect?",
+   "stimulus": "excitation-contraction-coupling-s3",
+   "options": [
+    "No force, as in the third row",
+    "An action potential and then a normal twitch",
+    "Force without an action potential",
+    "No force, since the store is empty without the receptor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To find a broken link, start the chain behind it and see whether the rest works.",
+    "options": [
+     "That row used an action potential. Caffeine acts farther along the chain.",
+     "Caffeine does not start an action potential here.",
+     "Right: the step that is missing comes before the one that caffeine acts on.",
+     "SERCA fills the store with or without the DHP receptor."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-12",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Ca<sup>2+</sup> bind to in order to start a contraction in skeletal muscle?",
+   "options": [
+    "Myosin",
+    "Actin",
+    "Troponin",
+    "Tropomyosin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ca<sup>2+</sup> does not make the heads pull. It takes away what kept them off.",
+    "options": [
+     "Myosin binds ATP and actin. It is ready before Ca<sup>2+</sup> comes.",
+     "Ca<sup>2+</sup> does not bind there. It works on a control protein.",
+     "Right: troponin changes its shape and moves tropomyosin aside.",
+     "Tropomyosin covers actin. It is moved by troponin."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-13",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A twitch releases Ca<sup>2+</sup> that has to be pumped back. If 90 µmol of Ca<sup>2+</sup> are released for each liter of fiber, how much ATP does SERCA use for that, in µmol per liter?",
+   "why": {
+    "correct": "SERCA moves 2 Ca<sup>2+</sup> for each ATP: 90/2 = 45 µmol per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/L",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "One ATP moves two ions, so fewer ATP than ions are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-14",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The time for diffusion grows with the square of the distance. Ca<sup>2+</sup> crosses 1 µm from the store to the filaments in 1 ms. How many milliseconds would it take from the surface to the middle of a fiber, 30 µm away?",
+   "why": {
+    "correct": "30 times the distance takes 30² = 900 times as long: 900 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      30,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Time grows with the square of the distance, not in step with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-15",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the network of T tubules and sacs achieve? Select all that apply.",
+   "options": [
+    "It lets Ca<sup>2+</sup> from the blood flow to the filaments",
+    "The middle of a thick fiber contracts at the same time as its edge",
+    "It stores ATP for the next contraction",
+    "Ca<sup>2+</sup> has to diffuse over a very short distance"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Electricity covers the long distance and diffusion the short one.",
+    "options": [
+     "The tubules carry the action potential. The Ca<sup>2+</sup> comes from the sacs.",
+     "Right: the action potential reaches each depth within a millisecond or two.",
+     "ATP is made in the mitochondria and the cytosol.",
+     "Right: release happens next to each sarcomere."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-16",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some people inherit a ryanodine receptor that stays open when they breathe certain anesthetic gases. What happens in their muscles? Select all that apply.",
+   "options": [
+    "SERCA and myosin split ATP at a high rate, and the body heats up",
+    "The muscles go limp",
+    "The motor neurons fire without a pause",
+    "The stores fill up with Ca<sup>2+</sup>"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The drug dantrolene, which quiets the ryanodine receptor, is the treatment.",
+    "options": [
+     "Right: Ca<sup>2+</sup> keeps flowing out. Pumps and cross-bridges work without a break. This is malignant hyperthermia, an emergency.",
+     "Ca<sup>2+</sup> in the cytosol makes them stiff.",
+     "The fault lies in the muscle. The nerves are quiet.",
+     "They leak."
+    ]
+   }
+  },
+  {
+   "id": "hph-excitation-contraction-coupling-17",
+   "unit": "muscle-physiology",
+   "topic": "excitation-contraction-coupling",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "The two proteins touch, like a plug pulled by a chain."
+   },
+   "specific": {
+    "frame": "In skeletal muscle the DHP receptor opens the ryanodine receptor by ___. The Ca²⁺ that is released binds ___, and ___ moves off actin.",
+    "slots": {
+     "a": {
+      "label": "Link",
+      "options": [
+       "direct contact",
+       "letting in Ca²⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how heart muscle does it. A skeletal fiber works without Ca²⁺ from outside."
+      }
+     },
+     "b": {
+      "label": "Calcium sensor",
+      "options": [
+       "troponin",
+       "myosin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Myosin has no part in sensing Ca²⁺ in skeletal muscle."
+      }
+     },
+     "c": {
+      "label": "What moves",
+      "options": [
+       "tropomyosin",
+       "titin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Titin is the spring of the sarcomere."
+      }
+     }
+    },
+    "model": "In skeletal muscle the DHP receptor opens the ryanodine receptor by direct contact. The Ca²⁺ that is released binds troponin, and tropomyosin moves off actin."
+   }
+  }
+ ]
+}
