@@ -29,9 +29,9 @@ Written problem: `frq-animal-body-hormones-voles-in-the-cold`, 10 points. Every 
   ADH or vasopressin; epinephrine or adrenaline; mg/dL and mmol/L; arginine vasopressin deficiency, formerly diabetes insipidus.
 
 ## Open points
-- Claimed here, so chapters 27 to 32 should use and not claim: vasodilation, ADH, oxytocin, prolactin, smooth, cardiac and
+- Claimed here, so chapters 27 to 32 should use and not claim: vasodilation, ADH, oxytocin, prolactin, FSH and LH (as gonadotropins; 30.3 builds on this), smooth, cardiac and
   skeletal muscle, epithelium, interstitial fluid.
-- Used as plain words before their own topic: insulin, glucagon, cortisol, testosterone (FSH, LH and estrogen are left to 30.3). "Neuron" is left to 31.1 ("nerve cell" here), and
+- Used as plain words before their own topic: insulin, glucagon, cortisol, testosterone (estrogen is left to 30.3). "Neuron" is left to 31.1 ("nerve cell" here), and
   "inflammation" and "antibody" to chapter 29. Testosterone is best claimed with a qualifier in chapter 30.
 - Disease items describe invented patients and give no advice on treatment.
 - Originality: only the written problem was searched (titles only, no match). The other invented data sets were not searched.
