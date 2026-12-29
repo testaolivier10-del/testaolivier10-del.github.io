@@ -59,31 +59,31 @@
   },
   "digestive-systems-s3": {
    "kind": "quantitative",
-   "title": "Cow and horse on the same meadow",
-   "text": "A cow and a horse of 500 kg eat the same grass. Half of the dry mass of the grass is fiber.",
+   "title": "Where does the fiber go?",
+   "text": "A cow and a rabbit eat the same hay. Samples from three places show how much of the fiber has been digested by then.",
    "invented": true,
    "table": {
-    "caption": "Two grazers (invented data for practice)",
+    "caption": "Share of the eaten fiber that has been digested (invented data for practice)",
     "cols": [
-     "Measurement",
-     "Cow",
-     "Horse"
+     "Place",
+     "Cow (%)",
+     "Rabbit (%)"
     ],
     "rows": [
      [
-      "Dry grass eaten per day (kg)",
-      "10",
-      "16"
+      "End of the stomach",
+      "52",
+      "0"
      ],
      [
-      "Hours that food stays in the tract",
-      "70",
-      "35"
+      "End of the small intestine",
+      "52",
+      "0"
      ],
      [
-      "Share of the fiber that is digested (%)",
+      "End of the large intestine",
       "60",
-      "45"
+      "18"
      ]
     ]
    },
@@ -328,32 +328,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many kilograms of fiber does the cow digest per day?",
+   "q": "The cow digests 60% of the fiber in all. What percent of this work is done by the end of her stomach?",
    "stimulus": "digestive-systems-s3",
    "why": {
-    "correct": "$10 \\times 0.5 = 5$ kg of fiber are eaten, and 60% of this is digested: $5 \\times 0.60 = 3.0$ kg."
+    "correct": "$\\frac{52}{60} = 0.87$, or 87%. The rest is digested in the large intestine."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "pct",
      "args": [
-      10,
-      0.5,
-      0.6
+      52,
+      60
      ]
     },
     "prob": false,
-    "unit": "kg/day",
+    "unit": "%",
     "askUnit": false,
-    "tol": 0.03,
+    "tol": 0.7,
     "mistakes": [
      {
-      "value": 6,
-      "why": "You took 60% of all the grass. Only half of the grass is fiber."
+      "value": 52,
+      "why": "That is the share of all the fiber she ate. Compare it with the 60% that she digests."
      },
      {
-      "value": 5,
-      "why": "That is the fiber eaten. Multiply by the share that is digested."
+      "value": 8,
+      "why": "That is what the large intestine adds."
      }
     ]
    }
@@ -366,38 +365,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many kilograms of fiber does the horse digest per day?",
+   "q": "The rabbit eats 50 g of fiber in a day. How many grams of it leave the body undigested?",
    "stimulus": "digestive-systems-s3",
    "why": {
-    "correct": "$16 \\times 0.5 = 8$ kg are eaten. $8 \\times 0.45 = 3.6$ kg."
+    "correct": "$100 - 18 = 82$% is not digested, and $50 \\times 0.82 = 41$ g."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      16,
-      0.5,
-      0.45
+      50,
+      0.82
      ]
     },
     "prob": false,
-    "unit": "kg/day",
+    "unit": "g",
     "askUnit": false,
-    "tol": 0.04,
+    "tol": 0.4,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        16,
-        0.45
-       ]
-      },
-      "why": "You took 45% of all the grass. Half of it is fiber."
+      "value": 9,
+      "why": "That is the part that is digested."
      },
      {
-      "value": 8,
-      "why": "That is the fiber eaten, not the fiber digested."
+      "value": 82,
+      "why": "That is the percent. Take 82% of 50 g."
      }
     ]
    }
@@ -410,22 +402,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The horse digests a smaller share and still gets more out of the grass per day. How?",
+   "q": "The rabbit digests a much smaller share of the fiber. How can it still live on plants?",
    "stimulus": "digestive-systems-s3",
    "options": [
     "Its microbes come before the stomach",
     "Food moves through faster, so it eats more",
     "Its own cells make enzymes that cut cellulose",
-    "It needs less energy than a cow"
+    "It needs less energy per gram than a cow"
    ],
    "correct": 1,
    "why": {
     "correct": "Two plans: use each mouthful well, or push more through.",
     "options": [
-     "That is the cow. The horse’s microbes work in the cecum and large intestine.",
-     "Right: a lower share of a much larger amount.",
+     "That is the cow. The rabbit’s microbes work in the cecum, and its stomach digests no fiber.",
+     "Right: for its size it eats much more, and it takes the easy parts such as sugar, starch and protein.",
      "No mammal is known to live by its own enzymes for cellulose. Microbes do it.",
-     "The table shows uptake, not need."
+     "Small animals need more energy per gram, not less."
     ]
    }
   },
@@ -437,21 +429,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which animal gets more protein from the bodies of its own microbes, and why?",
+   "q": "A rabbit is kept from eating its soft droppings. Which animal then gets more protein from the bodies of its own microbes, and why?",
    "stimulus": "digestive-systems-s3",
    "options": [
-    "The horse, since its food moves faster",
+    "The rabbit, since its food moves faster",
     "Both the same, since both have microbes",
-    "The cow, since its microbes get digested too",
-    "The horse, since its cecum lies near the end of the tract"
+    "The cow, since her microbes get digested too",
+    "The rabbit, since its cecum lies near the end of the tract"
    ],
    "correct": 2,
    "why": {
-    "correct": "Order of the chambers decides. A rabbit solves this by eating soft droppings from its cecum.",
+    "correct": "Order of the chambers decides. The soft droppings give a rabbit a second chance to digest its microbes.",
     "options": [
-     "Speed does not help if the microbes leave with the dung.",
+     "Speed does not help if the microbes leave with the droppings.",
      "The place matters: digestion must come after the microbes.",
-     "Right: microbes from the rumen are digested like food.",
+     "Right: microbes from the rumen are digested like food in the true stomach and the small intestine.",
      "That is the reason why it loses most of them."
     ]
    }

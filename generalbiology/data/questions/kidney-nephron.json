@@ -2,36 +2,35 @@
  "stimuli": {
   "kidney-nephron-s1": {
    "kind": "quantitative",
-   "title": "One day in the kidneys of a sheep",
-   "text": "A lab measures what enters the filtrate of a resting sheep in a day and what leaves with the urine.",
+   "title": "Blood, filtrate and urine of a rabbit",
+   "text": "A lab takes tiny samples from the blood and the first part of the nephrons of a rabbit, and compares them with its urine. The rabbit makes 5.0 L of filtrate per day.",
    "invented": true,
    "table": {
-    "caption": "Filtered and excreted (invented data for practice)",
+    "caption": "Three fluids (invented data for practice)",
     "cols": [
      "Substance",
-     "Filtered per day",
-     "In the urine per day"
+     "Blood plasma",
+     "Filtrate in Bowman’s capsule",
+     "Urine"
     ],
     "rows": [
      [
-      "Water",
-      "110 L",
-      "1.1 L"
+      "Protein (g/L)",
+      "60",
+      "0",
+      "0"
      ],
      [
-      "Sodium ions",
-      "16,000 mmol",
-      "80 mmol"
+      "Glucose (mmol/L)",
+      "6",
+      "6",
+      "0"
      ],
      [
-      "Glucose",
-      "380 mmol",
-      "0 mmol"
-     ],
-     [
-      "Urea",
-      "600 mmol",
-      "330 mmol"
+      "Urea (mmol/L)",
+      "7",
+      "7",
+      "420"
      ]
     ]
    }
@@ -116,39 +115,25 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the filtered water is reabsorbed?",
+   "q": "How many times as concentrated is urea in the urine as in the filtrate?",
    "stimulus": "kidney-nephron-s1",
    "why": {
-    "correct": "$110 - 1.1 = 108.9$ L go back. $\\frac{108.9}{110} = 0.99$, or 99%."
+    "correct": "$\\frac{420}{7} = 60$ times."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "div",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        110,
-        1.1
-       ]
-      },
-      110
+      420,
+      7
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.3,
+    "tol": 0.5,
     "mistakes": [
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        1.1,
-        110
-       ]
-      },
-      "why": "That is the share that leaves with the urine."
+      "value": 413,
+      "why": "That is the difference. Divide to get the number of times."
      }
     ]
    }
@@ -161,43 +146,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What percent of the filtered urea is reabsorbed?",
+   "q": "How many millimoles of glucose do the tubules take back in one day?",
    "stimulus": "kidney-nephron-s1",
    "why": {
-    "correct": "$600 - 330 = 270$ mmol go back. $\\frac{270}{600} = 0.45$, or 45%."
+    "correct": "The filtrate brings $5.0 \\times 6 = 30$ mmol per day, and none of it is left in the urine. So all 30 mmol go back."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "mul",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        600,
-        330
-       ]
-      },
-      600
+      5,
+      6
      ]
     },
     "prob": false,
-    "unit": "%",
+    "unit": "mmol",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.3,
     "mistakes": [
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        330,
-        600
-       ]
-      },
-      "why": "That is the share in the urine. Subtract first."
+      "value": 6,
+      "why": "That is what one liter holds. The rabbit makes 5.0 L of filtrate per day."
      },
      {
-      "value": 270,
-      "why": "That is the amount in mmol. Divide it by the 600 that were filtered."
+      "value": 0,
+      "why": "That is what is left in the urine. The question asks what was taken back."
      }
     ]
    }
@@ -210,7 +183,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "The urine contains less urea than the filtrate did. Why does the concentration of urea rise so much on the way?",
+   "q": "Why is urea so much more concentrated in the urine than in the filtrate?",
    "stimulus": "kidney-nephron-s1",
    "options": [
     "The tubule cells make new urea from glucose",
@@ -223,8 +196,8 @@
     "correct": "Concentration depends on both, the amount and the volume it is in.",
     "options": [
      "Urea is made in the liver.",
-     "Right: 99% of the water goes back but 45% of the urea.",
-     "It is small and passes easily. 600 mmol are filtered.",
+     "Right: nearly all the water goes back into the blood, and much of the urea stays in the tubule.",
+     "It is small and passes easily: plasma and filtrate hold the same 7 mmol/L.",
      "The bladder just stores."
     ]
    }
@@ -237,7 +210,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "In another sheep, the filtrate gets twice as much glucose as usual, and glucose shows up in the urine. What explains this best?",
+   "q": "In another rabbit, blood and filtrate hold five times as much glucose as here, and glucose shows up in the urine. What explains this best?",
    "stimulus": "kidney-nephron-s1",
    "options": [
     "The holes of the glomerulus have become too large",
@@ -464,7 +437,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Why has evolution not given the water vole loops of 13 mm as well?",
+   "q": "Why do water voles not have loops of 13 mm as well?",
    "stimulus": "kidney-nephron-s3",
    "options": [
     "Long loops would cost energy and gain nothing",
