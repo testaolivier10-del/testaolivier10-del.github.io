@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "voluntary-movement-s1": {
+   "kind": "quantitative",
+   "title": "Three people reach for a light",
+   "text": "Three people reach for a small light 36 cm away as soon as it comes on. A camera follows the finger. The muscles of all three are strong.",
+   "invented": true,
+   "table": {
+    "caption": "A reach of 36 cm (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Ada",
+     "Ben",
+     "Cleo"
+    ],
+    "rows": [
+     [
+      "Time from light to start (ms)",
+      "240",
+      "250",
+      "430"
+     ],
+     [
+      "Duration of the first movement (ms)",
+      "500",
+      "560",
+      "1250"
+     ],
+     [
+      "Length of the first movement (cm)",
+      "36",
+      "47",
+      "20"
+     ],
+     [
+      "Small corrections afterward",
+      "0",
+      "4",
+      "3"
+     ],
+     [
+      "Shaking of the hand",
+      "None",
+      "Grows as the finger nears the light",
+      "Seen at rest, less while moving"
+     ]
+    ]
+   }
+  },
+  "voluntary-movement-s2": {
+   "kind": "quantitative",
+   "title": "A magnetic pulse over the head",
+   "text": "A short magnetic pulse over the motor cortex makes a hand muscle twitch. A second pulse over the neck excites the motor axons where they leave the spinal cord. Omar has no symptoms. Pia has noticed that her legs feel stiff.",
+   "invented": true,
+   "table": {
+    "caption": "Two pulses, two people (invented data for practice)",
+    "cols": [
+     "Time from pulse to hand muscle",
+     "Omar",
+     "Pia"
+    ],
+    "rows": [
+     [
+      "Pulse over the head (ms)",
+      "21.0",
+      "34.5"
+     ],
+     [
+      "Pulse over the neck (ms)",
+      "14.0",
+      "14.2"
+     ]
+    ]
+   }
+  },
+  "voluntary-movement-s3": {
+   "kind": "quantitative",
+   "title": "Two weak legs",
+   "text": "Two people have a weak right leg. A doctor examines both.",
+   "invented": true,
+   "table": {
+    "caption": "Findings in the right leg (invented data for practice)",
+    "cols": [
+     "Finding in the right leg",
+     "Ravi",
+     "Sofia"
+    ],
+    "rows": [
+     [
+      "Strength",
+      "Reduced",
+      "Reduced"
+     ],
+     [
+      "Resistance when the knee is moved",
+      "High, more with fast movement",
+      "Very low"
+     ],
+     [
+      "Knee jerk",
+      "Brisk",
+      "Absent"
+     ],
+     [
+      "Muscle size after three months",
+      "Slightly smaller",
+      "Much smaller"
+     ],
+     [
+      "Small twitches seen under the skin",
+      "None",
+      "Many"
+     ],
+     [
+      "Stroking the sole",
+      "Big toe goes up",
+      "No response"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-voluntary-movement-1",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average speed of Ada’s first movement, in cm/s?",
+   "stimulus": "voluntary-movement-s1",
+   "why": {
+    "correct": "36 cm in 0.500 s is 72 cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        0.74
+       ]
+      },
+      "why": "That includes the 240 ms before the movement began."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-2",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the brain is most likely damaged in Ben?",
+   "stimulus": "voluntary-movement-s1",
+   "options": [
+    "The basal ganglia",
+    "The cerebellum",
+    "The motor cortex",
+    "The spinal cord"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He starts on time and is strong, but he misses. Aim and smoothness are the work of the cerebellum.",
+    "options": [
+     "Then he would start late and move slowly, as Cleo does.",
+     "Right: he overshoots the light, and the shaking grows as he gets close.",
+     "Damage there would make him weak, and his muscles are strong.",
+     "Weakness or changed reflexes would be expected. Aim is worked out higher up."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-3",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cleo’s movements are late, slow and too small, and her hand shakes at rest. What is the best explanation?",
+   "stimulus": "voluntary-movement-s1",
+   "options": [
+    "Her cerebellum no longer compares plan and result",
+    "Her motor axons have lost their myelin",
+    "Her muscle spindles have stopped sending signals",
+    "Too little dopamine reaches her basal ganglia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These are the signs of Parkinson’s disease: hard to start, slow, small, with shaking at rest.",
+    "options": [
+     "That gives overshoot, and shaking that grows near the goal.",
+     "Then her muscles would be weak, and rest would bring no shaking.",
+     "She would then be clumsy in the dark, but shaking at rest would not follow.",
+     "Right: the brake on the thalamus is then not released enough, so movements start late and stay small."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-4",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ben has trouble with his right hand only. Which side of his cerebellum is affected?",
+   "stimulus": "voluntary-movement-s1",
+   "options": [
+    "The right side",
+    "The left side",
+    "Both sides equally",
+    "The hand gives no clue about the side"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cerebellum reaches the opposite cortex, and the path from that cortex crosses back. Two crossings cancel.",
+    "options": [
+     "Right: each half of the cerebellum works for the same side of the body.",
+     "That is the rule for the cortex, not for the cerebellum.",
+     "Then both hands would be clumsy.",
+     "The rule is reliable: same side."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-5",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does Omar’s signal need from the cortex to the axons that leave the neck, in ms?",
+   "stimulus": "voluntary-movement-s2",
+   "why": {
+    "correct": "21.0 − 14.0 = 7.0 ms. The part from the neck to the hand is the same in both tests, so it drops out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "Subtract the two times. Adding them counts the arm twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-6",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The way from Omar’s cortex to the lower neck is 0.33 m. One synapse there takes 1.0 ms. Write the setup for the speed in the central axons, in m/s. Then give the number.",
+   "stimulus": "voluntary-movement-s2",
+   "why": {
+    "correct": "7.0 − 1.0 = 6.0 ms = 0.0060 s for the axons. 0.33 ÷ 0.0060 = 55 m/s: thick axons with myelin."
+   },
+   "setup": {
+    "answer": "0.33 / ((21.0 - 14.0 - 1.0) / 1000)",
+    "mistakes": [
+     {
+      "expr": "0.33 / (21.0 / 1000)",
+      "why": "That uses the time all the way to the hand. The 0.33 m is just the way to the neck."
+     },
+     {
+      "expr": "0.33 / ((21.0 - 14.0) / 1000)",
+      "why": "The synapse takes 1.0 ms of these 7.0 ms."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.33,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           7,
+           1
+          ]
+         },
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-7",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is Pia’s signal delayed?",
+   "stimulus": "voluntary-movement-s2",
+   "options": [
+    "Between the neck and the hand",
+    "At the synapse between nerve and muscle",
+    "Between the cortex and the motor neurons in the neck",
+    "In both parts to the same degree"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pia: 34.5 − 14.2 = 20.3 ms for the central part, against 7.0 ms.",
+    "options": [
+     "This part takes 14.2 ms, nearly the same as in Omar.",
+     "That step is part of the second test, which is normal.",
+     "Right: the central part takes 20.3 ms, almost three times as long as Omar’s.",
+     "The two parts differ clearly: 20.3 against 14.2 ms."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-8",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pia’s delay comes from lost myelin in the brain and cord. What will the doctor most likely find when tapping the tendons of her legs?",
+   "stimulus": "voluntary-movement-s2",
+   "options": [
+    "Missing reflexes",
+    "Slower reflexes with a normal strength",
+    "Stronger reflexes than usual",
+    "Reflexes that are the same as in Omar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The arc in the cord is intact, and it has lost part of its control from above.",
+    "options": [
+     "That points to a break in the arc: the sensory axon, the motor axon or the muscle.",
+     "The reflex does not use the slow axons between brain and cord.",
+     "Right: with weaker control from above, the motor neurons answer the spindles more strongly.",
+     "Spinal reflexes run in the cord, but the brain sets how strong they are."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-9",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which kind of neuron is damaged in each person?",
+   "stimulus": "voluntary-movement-s3",
+   "options": [
+    "Ravi: upper motor neuron. Sofia: lower motor neuron.",
+    "Ravi: lower motor neuron. Sofia: upper motor neuron.",
+    "Both: upper motor neuron",
+    "Both: lower motor neuron"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Upper: stiff, brisk, toe up. Lower: limp, no reflexes, wasting, twitches.",
+    "options": [
+     "Right: his reflexes are free of control, and hers have lost their way out.",
+     "Without lower motor neurons a brisk knee jerk is impossible.",
+     "Sofia’s missing reflex and fast wasting do not fit.",
+     "Ravi’s stiffness and brisk knee jerk do not fit."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-10",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ravi’s problem began suddenly with a blocked artery in the brain. On which side?",
+   "stimulus": "voluntary-movement-s3",
+   "options": [
+    "On the right",
+    "In the middle, where both halves meet",
+    "The leg gives no clue about the side",
+    "On the left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The corticospinal tract crosses in the medulla, so the cortex commands the opposite side.",
+    "options": [
+     "The cortex commands the opposite side of the body.",
+     "That would tend to affect both legs.",
+     "With a single crossing in the medulla, the side can be told.",
+     "Right: most axons from the left cortex cross in the medulla and serve the right side."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-11",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Sofia’s muscle shrink so much more than Ravi’s?",
+   "stimulus": "voluntary-movement-s3",
+   "options": [
+    "Her muscle is worn out by the many small twitches",
+    "Her muscle fibers have lost contact with their nerve",
+    "Her brain sends stronger inhibition to the muscle",
+    "Her leg gets less blood, because she uses it less"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The muscle fiber depends on its motor axon. Ravi’s axons to the muscle are still there.",
+    "options": [
+     "The twitches are single tiny contractions, far too little to count as work.",
+     "Right: without the axon, fibers waste fast. Ravi’s fibers keep theirs.",
+     "The brain cannot inhibit a skeletal muscle directly.",
+     "Both legs are used less, and the difference remains."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-12",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the basal ganglia contribute to a voluntary movement?",
+   "options": [
+    "They send the final command straight to the muscles",
+    "They help to choose a movement and to start it",
+    "They measure the length of each muscle",
+    "They compare the plan with the result and correct the aim"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They sit in a loop: cortex, basal ganglia, thalamus, cortex.",
+    "options": [
+     "That is done by motor neurons in the spinal cord and brainstem.",
+     "Right: they release the brake on the wanted movement and keep it on the others.",
+     "That is the job of the muscle spindles.",
+     "That is the job of the cerebellum."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-13",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The fingers take up a much larger part of the motor cortex than the back, although the back has far more muscle. What does the size of an area on this map stand for?",
+   "options": [
+    "How strong its muscles are",
+    "How far the part is from the brain",
+    "How often its reflexes are used",
+    "How finely the part is controlled"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same rule as in the sensory map: space goes to precision, not to size.",
+    "options": [
+     "The back is stronger than the fingers and has a small area.",
+     "The foot is farthest away, and its area is smaller than that of the hand.",
+     "Spinal reflexes do not need the motor cortex.",
+     "Right: more neurons for a part allow more separate, exact movements."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-14",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You stand and lift an arm forward quickly. Your calf muscles become active 50 ms before the arm muscles. Why is this not a stretch reflex?",
+   "options": [
+    "The calf muscles act before the arm has moved, so nothing has stretched them",
+    "A stretch reflex would need more than one second",
+    "Calf muscles contain no spindles",
+    "A stretch reflex works lying down, not standing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is feedforward control: the brain corrects a problem that it expects.",
+    "options": [
+     "Right: the brain adds this to the command, because the arm will pull the body forward.",
+     "It needs about 30 to 50 ms.",
+     "They do, and they have a strong stretch reflex.",
+     "It works in any position."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-15",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the cerebellum use to judge whether a movement goes as planned? Select all that apply.",
+   "options": [
+    "A copy of the command from the cortex",
+    "Signals from muscle spindles and tendon organs",
+    "Direct signals to the muscles of the opposite side",
+    "Dopamine from the substantia nigra"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "It compares two things: what was ordered and what is happening.",
+    "options": [
+     "Right: this is the efference copy, which arrives before the limb moves.",
+     "Right: they report what the limb is really doing.",
+     "Not so: the cerebellum has no axons to muscles.",
+     "Not so: that goes mainly to the striatum, the entrance of the basal ganglia."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-16",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an animal whose spinal cord is cut from the brain, the legs can still make alternating steps on a moving belt. What does this show? Select all that apply.",
+   "options": [
+    "Networks in the spinal cord can make the rhythm of walking",
+    "The brain has no part in normal walking",
+    "Each step is a voluntary decision",
+    "The steps are knee jerks that follow each other"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The rhythm is made in the cord. The brain starts it, stops it and adjusts it.",
+    "options": [
+     "Right: no signal from the brain can pass the cut.",
+     "Not so: the cut animal cannot choose to walk, steer or keep its balance.",
+     "Not so: the brain cannot reach the legs, and they step anyway.",
+     "Not so: a chain of stretch reflexes does not explain left and right taking turns. Such rhythms can appear even without signals from the legs."
+    ]
+   }
+  },
+  {
+   "id": "hph-voluntary-movement-17",
+   "unit": "motor-autonomic-control",
+   "topic": "voluntary-movement",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for a movement that the basal ganglia let through. At rest, their output neurons fire all the time.",
+   "why": {
+    "correct": "Inhibiting an inhibitor sets the next neuron free."
+   },
+   "specific": {
+    "frame": "The output neurons ___ the thalamus at rest. When the striatum becomes active, it makes them fire ___. The thalamus then excites the cortex ___, and the movement can start.",
+    "slots": {
+     "a": {
+      "label": "Effect on the thalamus at rest",
+      "options": [
+       "inhibit",
+       "excite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the thalamus would drive all movements at once. The resting state is a brake."
+      }
+     },
+     "b": {
+      "label": "Output neurons now fire",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More firing would press the brake harder."
+      }
+     },
+     "c": {
+      "label": "The cortex is excited",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A thalamus freed from its brake excites the cortex more."
+      }
+     }
+    },
+    "model": "The output neurons inhibit the thalamus at rest. When the striatum becomes active, it makes them fire less. The thalamus then excites the cortex more, and the movement can start."
+   }
+  }
+ ]
+}

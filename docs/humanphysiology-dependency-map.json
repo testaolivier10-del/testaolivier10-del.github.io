@@ -6599,6 +6599,168 @@
    ]
   },
   {
+   "id": "pathogen",
+   "term": "pathogen",
+   "aliases": [
+    "pathogens"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": []
+  },
+  {
+   "id": "innate-immunity",
+   "term": "innate immunity",
+   "aliases": [
+    "innate immune",
+    "innate defense"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "neutrophil",
+   "term": "neutrophil",
+   "aliases": [
+    "neutrophils",
+    "monocyte",
+    "monocytes",
+    "leukocyte",
+    "leukocytes"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "hematopoiesis"
+   ]
+  },
+  {
+   "id": "phagocytosis",
+   "term": "phagocytosis",
+   "aliases": [
+    "phagocyte",
+    "phagocytes"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "macrophage",
+    "endocytosis"
+   ]
+  },
+  {
+   "id": "pattern-recognition-receptor",
+   "term": "pattern recognition receptor",
+   "aliases": [
+    "toll-like receptor",
+    "toll-like receptors",
+    "PAMP",
+    "PAMPs"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "pathogen",
+    "signal-receptor"
+   ]
+  },
+  {
+   "id": "acute-inflammation",
+   "term": "acute inflammation",
+   "aliases": [
+    "inflammatory response"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "mast-cell",
+   "term": "mast cell",
+   "aliases": [
+    "mast cells"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "acute-inflammation"
+   ]
+  },
+  {
+   "id": "cytokine",
+   "term": "cytokine",
+   "aliases": [
+    "cytokines",
+    "interleukin",
+    "chemokine",
+    "chemokines"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "paracrine-signal"
+   ]
+  },
+  {
+   "id": "chemotaxis",
+   "term": "chemotaxis",
+   "aliases": [
+    "extravasation"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "cytokine",
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "complement-system",
+   "term": "complement system",
+   "aliases": [
+    "complement",
+    "opsonin",
+    "opsonization",
+    "membrane attack complex"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "pathogen"
+   ]
+  },
+  {
+   "id": "interferon",
+   "term": "interferon",
+   "aliases": [
+    "interferons"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "natural-killer-cell",
+   "term": "natural killer cell",
+   "aliases": [
+    "natural killer cells",
+    "NK cell",
+    "NK cells"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "acute-phase-protein",
+   "term": "C-reactive protein",
+   "aliases": [
+    "acute phase protein",
+    "CRP"
+   ],
+   "taughtIn": "innate-immunity-inflammation",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [
