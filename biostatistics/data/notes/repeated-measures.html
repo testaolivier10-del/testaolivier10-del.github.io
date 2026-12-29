@@ -1,0 +1,69 @@
+<p>Does music change your heart rate? Six volunteers rest three times: in silence, with slow music and with fast music. The order is random for each person, with breaks between (invented data, beats per minute):</p>
+<table class="compare">
+<thead><tr><th>Person</th><th>Silence</th><th>Slow</th><th>Fast</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>61</td><td>64</td><td>70</td><td>65.0</td></tr>
+<tr><th>2</th><td>72</td><td>74</td><td>79</td><td>75.0</td></tr>
+<tr><th>3</th><td>58</td><td>63</td><td>66</td><td>62.3</td></tr>
+<tr><th>4</th><td>66</td><td>65</td><td>73</td><td>68.0</td></tr>
+<tr><th>5</th><td>80</td><td>86</td><td>88</td><td>84.7</td></tr>
+<tr><th>6</th><td>69</td><td>70</td><td>74</td><td>71.0</td></tr>
+<tr><th>Mean</th><td>67.7</td><td>70.3</td><td>75.0</td><td>71.0</td></tr>
+</tbody>
+</table>
+
+<h2>The same people, again and again</h2>
+<p>These are not three groups of 6. They are 6 people, each measured three times. With two conditions you would use a paired t-test. With three or more, use a <b>repeated measures ANOVA</b>. Music is a <b>within-subjects factor</b>, since each person meets all its levels. A factor such as smoker or nonsmoker is a between-subjects factor: a person has one level. Some studies have one of each kind, and are called mixed designs.</p>
+<figure id="fig-lines" data-fig="repeated-measures-lines"><figcaption>One thin line per person. The thick line joins the means.</figcaption></figure>
+<p>The good news is that you know the calculation. Each person is a block, so split the variation as in a randomized block ANOVA: conditions, people and error.</p>
+<div class="worked">
+<p><b>Worked problem: music.</b> Test at α = 0.05 whether mean heart rate depends on the sound.</p>
+<p><b>1. Hypotheses.</b> $H_0$: the mean heart rate is the same under all three conditions. $H_A$: at least one mean differs.</p>
+<p><b>2. Sound.</b> The sum of squares is $6[(67.67 - 71)^2 + (70.33 - 71)^2 + (75 - 71)^2] = 165.3$, 2 df, mean square 82.7.</p>
+<p><b>3. People.</b> $3[(65 - 71)^2 + (75 - 71)^2 + (62.33 - 71)^2 + ...] = 968.7$, 5 df.</p>
+<p><b>4. Error.</b> The total is 1156. So the error is $1156 - 165.3 - 968.7 = 22.0$, with $2 \times 5 = 10$ df. Mean square 2.2.</p>
+<p><b>5. F.</b> $\frac{82.7}{2.2} = 37.6$, p = 0.00002. Reject.</p>
+<p><b>6. Conclude.</b> Mean heart rate depends on the sound, and it was highest with fast music. The order was random, so the sound is a fair explanation.</p>
+</div>
+<p>A one-way ANOVA of the same numbers gives F = 1.25 and p = 0.31. It would count the differences between people as scatter, and it would treat 18 linked values as independent.</p>
+
+<h2>One more condition: sphericity</h2>
+<p>With three conditions there are three sets of differences: slow − silence, fast − silence and fast − slow. Repeated measures ANOVA assumes that these differences all vary by about the same amount. This is called <b>sphericity</b>. It often fails when the conditions are points in time, since measurements close in time are more alike than those far apart.</p>
+<p>If it fails, the plain p-value is too small. The usual repair is the <b>Greenhouse-Geisser correction</b>. It multiplies both degrees of freedom by a number called epsilon, which is 1 when sphericity holds and smaller when it does not. F stays the same, and p goes up. For the music study epsilon is 0.71, and the corrected p is still far below 0.05. Many programs also print Mauchly's test for sphericity and a milder correction by Huynh and Feldt. In small samples Mauchly's test misses a lot, so many researchers report the corrected line every time.</p>
+<p>With just two conditions there is one set of differences, and the question does not come up.</p>
+
+<h2>The rank version: Friedman</h2>
+<p>For ordinal data, or a small sample with strong skew, use the <b>Friedman test</b>. Rank the conditions <i>within each subject</i>, and add up the ranks for each condition. With <i>b</i> subjects and <i>k</i> conditions,</p>
+<p>$$\chi^2_F = \frac{12}{bk(k + 1)} \sum R_j^2 - 3b(k + 1)$$</p>
+<p>which is compared with chi-square, $k - 1$ degrees of freedom.</p>
+<figure id="fig-friedman" data-fig="repeated-measures-friedman"><figcaption>Four of the eight people from the problem below. A person who rates everything low gets the same kind of ranks as one who rates everything high.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: knee braces.</b> Eight people wear a hard, a soft and a gel brace in random order and rate the comfort from 1 to 5. The ranks within each person add up to 9 for hard, 17 for soft and 22 for gel. Do ratings differ?</p>
+<p><b>1. Check.</b> Each person hands out $1 + 2 + 3 = 6$, so the sums must add up to $8 \times 6 = 48$. They do.</p>
+<p><b>2. Statistic.</b> $\frac{12}{8 \times 3 \times 4}(81 + 289 + 484) - 3 \times 8 \times 4 = 106.75 - 96 = 10.75$.</p>
+<p><b>3. Decide.</b> With 2 df the critical value is 5.99, and p = 0.005. Reject.</p>
+<p><b>4. Conclude.</b> Comfort ratings tend to be higher for some braces than for others. For the pairs, use signed-rank tests with a correction.</p>
+</div>
+
+<h2>What you gain and what you risk</h2>
+<table class="compare">
+<thead><tr><th></th><th>Separate groups</th><th>Repeated measures</th></tr></thead>
+<tbody>
+<tr><th>People needed</th><td>many</td><td>fewer</td></tr>
+<tr><th>Differences between people</th><td>part of the scatter</td><td>taken out</td></tr>
+<tr><th>Order, practice, tiredness</th><td>no problem</td><td>a risk, so randomize the order</td></tr>
+<tr><th>Lasting effects (surgery, learning)</th><td>no problem</td><td>design does not work</td></tr>
+<tr><th>Someone drops out</th><td>lose one value</td><td>the classic ANOVA drops the whole person</td></tr>
+<tr><th>Numerical data</th><td>one-way ANOVA</td><td>repeated measures ANOVA</td></tr>
+<tr><th>Ranks</th><td>Kruskal-Wallis</td><td>Friedman</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using a one-way ANOVA or a Kruskal-Wallis test on repeated measurements.</b> Those need independent groups.</li>
+<li><b>Ranking all values together for the Friedman test.</b> Rank inside each subject.</li>
+<li><b>The same order for everyone.</b> Then the condition and its place in the order are confounded.</li>
+<li><b>Ignoring sphericity with three or more conditions.</b> Look at the corrected line.</li>
+<li><b>Counting measurements as subjects.</b> Six people measured three times are six people.</li>
+</ul>
