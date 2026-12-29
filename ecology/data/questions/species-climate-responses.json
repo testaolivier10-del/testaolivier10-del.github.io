@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "species-climate-responses-s1": {
+   "kind": "quantitative",
+   "title": "Birds on a ridge in Peru",
+   "text": "Birds were counted on one mountain slope in 1985 and again in 2017. In this region the air gets about 5.5 °C cooler with each 1,000 m of height.",
+   "source": "Freeman and colleagues (2018). The lapse rate is a typical value",
+   "table": {
+    "caption": "Birds of the Cerro de Pantiacolla",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Rise in average temperature",
+      "0.42 °C"
+     ],
+     [
+      "Average upward shift of 65 species",
+      "40 m"
+     ],
+     [
+      "Species found just near the ridge in 1985",
+      "16"
+     ],
+     [
+      "Of these, not found in 2017",
+      "8"
+     ],
+     [
+      "Change in the height range of lowland species",
+      "71 m wider"
+     ]
+    ]
+   }
+  },
+  "species-climate-responses-s2": {
+   "kind": "quantitative",
+   "title": "Tits, caterpillars and oaks",
+   "text": "In one wood, records give the average day on which oaks open their leaves, caterpillars are most common, and the chicks of a tit need the most food. The day is counted from January 1.",
+   "invented": true,
+   "table": {
+    "caption": "Spring in one wood (invented data for practice)",
+    "cols": [
+     "Event",
+     "1985",
+     "2020"
+    ],
+    "rows": [
+     [
+      "Oak leaves open",
+      "118",
+      "103"
+     ],
+     [
+      "Peak of caterpillars",
+      "142",
+      "128"
+     ],
+     [
+      "Peak need of the chicks",
+      "143",
+      "139"
+     ]
+    ]
+   }
+  },
+  "species-climate-responses-s3": {
+   "kind": "quantitative",
+   "title": "How fast does the climate move?",
+   "text": "The climate warms by 0.030 °C per year. On a plain it gets cooler by 0.0075 °C for each km you go north. On a mountain slope it gets cooler by 5 °C for each km you go up.",
+   "invented": true,
+   "table": {
+    "caption": "Speeds of three species (invented data for practice)",
+    "cols": [
+     "Species",
+     "Fastest spread (km per year)"
+    ],
+    "rows": [
+     [
+      "Beech tree",
+      "0.3"
+     ],
+     [
+      "Meadow butterfly",
+      "5"
+     ],
+     [
+      "Beetle without wings",
+      "0.1"
+     ]
+    ]
+   }
+  },
+  "species-climate-responses-s4": {
+   "kind": "quantitative",
+   "title": "How close to the limit?",
+   "text": "The table lists the highest temperature at which two lizards can still move, and the body temperature that they reach in the shade on the hottest days.",
+   "invented": true,
+   "table": {
+    "caption": "Heat limits of two lizards (invented data for practice)",
+    "cols": [
+     "Lizard",
+     "Upper limit (°C)",
+     "Hottest body temperature in shade (°C)"
+    ],
+    "rows": [
+     [
+      "Forest lizard, tropics",
+      "36.5",
+      "32.5"
+     ],
+     [
+      "Rock lizard, 45° north",
+      "43.0",
+      "33.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-species-climate-responses-1",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is an example of phenology?",
+   "options": [
+    "The number of eggs that a pair of swans lays in its nest",
+    "The depth to which a root grows",
+    "The number of species on a cliff",
+    "The date on which lilacs flower each year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Old diaries and herbarium sheets are a treasure for this field.",
+    "options": [
+     "That is part of a life history, not a date.",
+     "That is a trait of the plant.",
+     "That is species richness.",
+     "Right: phenology is about the timing of yearly events."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-2",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far uphill would a species have to move to stay at the same temperature, in m?",
+   "stimulus": "species-climate-responses-s1",
+   "why": {
+    "correct": "$\\frac{0.42}{5.5} \\times 1000 = 76$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.42,
+        5.5
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.42,
+        5.5
+       ]
+      },
+      "why": "Divide the warming by the drop per 1,000 m. Then convert to meters."
+     },
+     {
+      "value": 40,
+      "why": "That is what the birds did, not what the temperature did."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-3",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a comparison with the average shift of 40 m show?",
+   "stimulus": "species-climate-responses-s1",
+   "options": [
+    "The birds moved up, but less than the temperature did",
+    "The birds moved up faster than the warming asked them to",
+    "The birds did not respond to the warming",
+    "The birds moved down, away from the storms of the ridge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Single species differed a lot. Some moved far, and some moved down.",
+    "options": [
+     "Right: they covered about half the distance. Food plants, trees and other birds may hold them back.",
+     "40 m is less than 76 m.",
+     "The average is well above zero.",
+     "The shift is upward."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-4",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lowland species gained height range, while species of the ridge lost it. Why?",
+   "stimulus": "species-climate-responses-s1",
+   "options": [
+    "Lowland species are better at flying than those of the ridge",
+    "Ridge species prefer the warmth and stay behind",
+    "Lowland species can spread upward, ridge species cannot",
+    "People cut the forest at the top of the mountain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The authors compare it with an escalator that carries species up and off at the top.",
+    "options": [
+     "No such difference is needed to explain it.",
+     "They live where it is coolest.",
+     "Right: their upper edge moves up while the lower edge stays for now. On top there is no room to go.",
+     "The slope was chosen because its forest is intact."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-5",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight of 16 ridge species were not found in 2017. Why is \"eight species are extinct there\" too strong?",
+   "stimulus": "species-climate-responses-s1",
+   "options": [
+    "Eight is less than half of the birds of the mountain",
+    "Rare birds can be present and still be missed",
+    "It takes a bird species more than 32 years to die out",
+    "The survey of 1985 was done without any method"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met detection probability in the topic on sampling.",
+    "options": [
+     "The claim is about the ridge species.",
+     "Right: the detection probability is below 1. The authors count five of the eight as possibly gone from the slope.",
+     "Local loss can take a few years.",
+     "It used nets and counts that were repeated in 2017."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-6",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days after the caterpillar peak did the peak need of the chicks fall in 2020?",
+   "stimulus": "species-climate-responses-s2",
+   "why": {
+    "correct": "$139 - 128 = 11$ days. In 1985 it was 1 day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      139,
+      128
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is how much the birds shifted. Compare birds and caterpillars in the same year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-7",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what rate did the caterpillar peak shift, in days per decade? Give the size without a sign.",
+   "stimulus": "species-climate-responses-s2",
+   "why": {
+    "correct": "$142 - 128 = 14$ days in 35 years, which is 3.5 decades: $\\frac{14}{3.5} = 4.0$ days per decade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      3.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        3.5
+       ]
+      },
+      "why": "You used the birds. The caterpillars moved by 14 days."
+     },
+     {
+      "value": 0.4,
+      "why": "That is per year. Multiply by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-8",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oaks and caterpillars moved together, and the birds lagged behind. Which explanation fits best?",
+   "stimulus": "species-climate-responses-s2",
+   "options": [
+    "Leaves and insects follow warmth, the birds partly day length",
+    "The birds laid more eggs in 2020, and laying them takes longer",
+    "The birds do not eat caterpillars in this wood",
+    "Caterpillars can fly to warmer woods to feed earlier"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many birds use both cues. Species that travel far from the tropics have even less information about spring in the north.",
+    "options": [
+     "Right: day length is the same each year, so it does not follow the warming.",
+     "A few more eggs add a few days at most, and nothing here points to it.",
+     "Then the date would not matter to them, but tits feed their chicks mostly on them.",
+     "Caterpillars do not fly."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-9",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Females differ in their laying date, and the difference is partly inherited. What do you expect if the mismatch lasts?",
+   "stimulus": "species-climate-responses-s2",
+   "options": [
+    "Selection for later laying",
+    "Selection for earlier laying",
+    "No selection, since the females of the wood are late",
+    "Females learn the right date from their dead chicks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A change within a life is plasticity. A change in gene frequencies over generations is evolution. Both occur.",
+    "options": [
+     "Late chicks miss the peak even more.",
+     "Right: early broods get more food, so genes for early laying spread. Whether this is fast enough is the question.",
+     "They differ, and the earlier ones do better.",
+     "A parent may shift her date the next year, but this is not selection."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-10",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the climate velocity on the plain, in km per year?",
+   "stimulus": "species-climate-responses-s3",
+   "why": {
+    "correct": "$\\frac{0.030}{0.0075} = 4.0$ km per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.03,
+      0.0075
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "You turned the fraction around. Warming per year goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-11",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far does the range edge of the beech lag behind its climate on the plain after 60 years? Write the setup, then give the number in km.",
+   "stimulus": "species-climate-responses-s3",
+   "why": {
+    "correct": "Each year the gap grows by $4.0 - 0.3 = 3.7$ km. $3.7 \\times 60 = 222$ km."
+   },
+   "setup": {
+    "answer": "(4.0 - 0.3) * 60",
+    "mistakes": [
+     {
+      "expr": "4.0 * 60",
+      "why": "That is how far the climate moves. The beech spreads a little too."
+     },
+     {
+      "expr": "0.3 * 60",
+      "why": "That is how far the beech gets."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3.7,
+       60
+      ]
+     },
+     "prob": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-12",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the beetle keep up on the mountain, though not on the plain?",
+   "stimulus": "species-climate-responses-s3",
+   "options": [
+    "The mountain warms more slowly than the plain does over the same years",
+    "The beetle walks faster uphill than it does on flat ground",
+    "There are fewer enemies at great height",
+    "A few meters uphill bring as much cooling as kilometers north"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mountains offer a short way to cooler air, but the area gets smaller toward the top.",
+    "options": [
+     "Both warm by 0.030 °C a year here.",
+     "Its speed is the same in the table.",
+     "Enemies are not part of this comparison.",
+     "Right: 0.030/5 = 0.006 km, or 6 m a year."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-13",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Some foresters want to plant beech from the south farther north. Which statement is a fair summary of the debate about assisted migration?",
+   "stimulus": "species-climate-responses-s3",
+   "options": [
+    "It is safe, since trees from the same continent do no harm anywhere on it",
+    "It is useless, since planted trees die in a new place",
+    "It can save slow species, but moved species may harm others or fail",
+    "It is needed for butterflies more than for trees"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Moving seeds within the present range of a species is seen as less risky than moving a species to a new region.",
+    "options": [
+     "A species can become a pest even in a new part of its own continent.",
+     "Many planted trees grow well.",
+     "Right: supporters and critics weigh these two risks in different ways.",
+     "The butterfly spreads by itself faster than its climate moves."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-14",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the thermal safety margin of the forest lizard, in °C?",
+   "stimulus": "species-climate-responses-s4",
+   "why": {
+    "correct": "$36.5 - 32.5 = 4.0$ °C. That of the rock lizard is 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36.5,
+      32.5
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the rock lizard."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-15",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Warming is stronger in the north than in the tropics. Why may tropical lizards still be in greater danger?",
+   "stimulus": "species-climate-responses-s4",
+   "options": [
+    "They have more predators than lizards in the north",
+    "They already live close to their limit",
+    "They are cold-blooded, and northern lizards are not",
+    "They are unable to use shade"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shade counts for a lot. Where forest is cleared, lizards lose their cool places.",
+    "options": [
+     "The table is about heat.",
+     "Right: a small warming uses up a small margin. The rock lizard may even gain a longer season.",
+     "Both are ectotherms.",
+     "The values were taken in the shade, which they do use."
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-16",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tropics warm by 2.5 °C. The upper limit of the forest lizard rises by 0.1 °C for each degree of warming, through acclimatization. What margin is left, in °C?",
+   "stimulus": "species-climate-responses-s4",
+   "why": {
+    "correct": "Body temperature rises by 2.5, the limit by $2.5 \\times 0.1 = 0.25$. $4.0 - 2.5 + 0.25 = 1.75$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      {
+       "fn": "mul",
+       "args": [
+        2.5,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The limit rises a little as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-species-climate-responses-17",
+   "unit": "global-change",
+   "topic": "species-climate-responses",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which traits make a species more likely to suffer under fast warming? Select all that apply.",
+   "options": [
+    "It spreads by heavy seeds that fall below the parent",
+    "It breeds fast and has many young",
+    "It depends on one other species for food or pollination",
+    "It lives in many kinds of habitat over a wide range"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Risk joins three things: how strongly the place changes, how sensitive the species is, and how well it can move or adapt.",
+    "options": [
+     "Right: it cannot follow its climate.",
+     "Not right: such species recover and adapt faster.",
+     "Right: its partner has to cope as well.",
+     "Not right: a broad niche leaves more ways out."
+    ]
+   }
+  }
+ ]
+}
