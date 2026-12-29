@@ -1,0 +1,254 @@
+{
+ "id": "frq-skinks-and-a-new-predator",
+ "type": "problem",
+ "points": 10,
+ "title": "Skinks and a new predator",
+ "units": [
+  "life-tables-histories"
+ ],
+ "topics": [
+  "net-reproductive-rate",
+  "survivorship-types",
+  "life-table-basics",
+  "life-history-trade-offs"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A skink life table",
+  "invented": true,
+  "text": "Biologists follow female skinks on a rocky island from hatching. The table gives the share still alive at each age and the mean number of daughters that hatch per living female at that age. No skink reaches age 4.",
+  "table": {
+   "caption": "Life table of the skinks (invented data for practice)",
+   "cols": [
+    "Age (years)",
+    "Share alive, <i>l<sub>x</sub></i>",
+    "Daughters per female, <i>m<sub>x</sub></i>"
+   ],
+   "rows": [
+    [
+     "0",
+     "1.00",
+     "0"
+    ],
+    [
+     "1",
+     "0.40",
+     "1.0"
+    ],
+    [
+     "2",
+     "0.20",
+     "2.0"
+    ],
+    [
+     "3",
+     "0.10",
+     "3.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the net reproductive rate <i>R</i><sub>0</sub>, and say what it means for the population.",
+   "rubric": [
+    {
+     "point": "<i>R</i><sub>0</sub> = 0.40 + 0.40 + 0.30 = 1.1 daughters per newborn female.",
+     "accept": [
+      "1.1"
+     ]
+    },
+    {
+     "point": "It is above 1, so each generation is about 10% larger than the last and the population grows.",
+     "accept": [
+      "the population is growing, because each female more than replaces herself"
+     ]
+    }
+   ],
+   "sample": "Multiply at each age and add: 0.40 × 1.0 + 0.20 × 2.0 + 0.10 × 3.0 = 0.40 + 0.40 + 0.30 = 1.1. A newborn female has 1.1 daughters on average, so the population grows by about 10% per generation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "R0life",
+      "args": [
+       [
+        1,
+        0.4,
+        0.2,
+        0.1
+       ],
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 6,
+       "why": "You added the daughters without the chance of being alive. Multiply each by the share alive."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the generation time <i>T</i> and use it to estimate <i>r</i>, per year.",
+   "rubric": [
+    {
+     "point": "<i>T</i> = (0.40 + 0.80 + 0.90)/1.1 = 1.9 years.",
+     "accept": [
+      "2.1 divided by 1.1"
+     ]
+    },
+    {
+     "point": "<i>r</i> ≈ ln 1.1/1.9 = 0.050 per year.",
+     "accept": [
+      "about 5% a year",
+      "a value that follows from the student's own <i>T</i>"
+     ]
+    }
+   ],
+   "sample": "<i>T</i> = (1 × 0.40 + 2 × 0.40 + 3 × 0.30)/1.1 = 2.1/1.1 = 1.9 years. Then <i>r</i> ≈ ln 1.1/1.91 = 0.0953/1.91 = 0.050 per year.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "rApprox",
+      "args": [
+       [
+        1,
+        0.4,
+        0.2,
+        0.1
+       ],
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ln",
+        "args": [
+         1.1
+        ]
+       },
+       "why": "That is growth per generation. Divide by the generation time."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Work out the chance of living from each age to the next, up to age 3. Which type of survivorship curve comes closest?",
+   "rubric": [
+    {
+     "point": "The chances are 0.40, 0.50 and 0.50.",
+     "accept": [
+      "risks of death of 0.60, 0.50 and 0.50"
+     ]
+    },
+    {
+     "point": "Closest to Type II, since the risk is nearly the same at each age (a little higher in the first year).",
+     "accept": [
+      "nearly a straight line on a log scale"
+     ]
+    }
+   ],
+   "sample": "0.40/1.00 = 0.40, 0.20/0.40 = 0.50 and 0.10/0.20 = 0.50. The risk is close to one half at every age, so the curve is close to Type II, with a somewhat steeper first year."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Rats reach the island and eat adults. The chance of living from age 1 to age 2 falls from 0.50 to 0.25. Nothing else changes. What is <i>R</i><sub>0</sub> now, and what will happen?",
+   "rubric": [
+    {
+     "point": "New shares alive are 0.10 at age 2 and 0.05 at age 3, so <i>R</i><sub>0</sub> = 0.40 + 0.20 + 0.15 = 0.75.",
+     "accept": [
+      "0.75 with work shown"
+     ]
+    },
+    {
+     "point": "It is below 1, so the population will shrink if nothing else changes.",
+     "accept": [
+      "each generation is a quarter smaller"
+     ]
+    }
+   ],
+   "sample": "At age 2 the share alive is 0.40 × 0.25 = 0.10, and at age 3 it is 0.10 × 0.50 = 0.05. <i>R</i><sub>0</sub> = 0.40 + 0.20 + 0.15 = 0.75. That is below 1, so the skinks will decline.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "R0life",
+      "args": [
+       [
+        1,
+        0.4,
+        0.1,
+        0.05
+       ],
+       [
+        0,
+        1,
+        2,
+        3
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 0.9,
+       "why": "You halved the share at age 2 only. Those that die before age 2 are missing at age 3 as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Some skinks breed more at age 1 but grow less and have fewer young later. Predict how the rats change selection on this trait, and explain with the life table.",
+   "rubric": [
+    {
+     "point": "Skinks that put more into breeding at age 1 are now favored.",
+     "accept": [
+      "earlier breeding or a larger effort at age 1"
+     ]
+    },
+    {
+     "point": "With rats, fewer females live to ages 2 and 3, so later births add less to lifetime daughters and little is lost by breeding early.",
+     "accept": [
+      "the products at ages 2 and 3 fall from 0.70 to 0.35 while the one at age 1 stays 0.40"
+     ]
+    }
+   ],
+   "sample": "Early breeding is now favored. Before the rats, births at ages 2 and 3 added 0.70 of the 1.1 daughters. With rats they add 0.35. A female that gives up later births to breed more at age 1 loses less than before."
+  }
+ ]
+}

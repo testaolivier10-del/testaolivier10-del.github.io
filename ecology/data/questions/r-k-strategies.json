@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "r-k-strategies-s1": {
+   "kind": "quantitative",
+   "title": "Six mammals",
+   "text": "The table gives typical values for six invented mammals of a savanna.",
+   "invented": true,
+   "table": {
+    "caption": "Mammals from small to large (invented data for practice)",
+    "cols": [
+     "Species",
+     "Age at first breeding (years)",
+     "Young per year",
+     "Longest life (years)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.2",
+      "24",
+      "2"
+     ],
+     [
+      "2",
+      "1",
+      "6",
+      "8"
+     ],
+     [
+      "3",
+      "2",
+      "2",
+      "15"
+     ],
+     [
+      "4",
+      "4",
+      "1",
+      "25"
+     ],
+     [
+      "5",
+      "7",
+      "0.5",
+      "45"
+     ],
+     [
+      "6",
+      "12",
+      "0.25",
+      "65"
+     ]
+    ]
+   }
+  },
+  "r-k-strategies-s2": {
+   "kind": "quantitative",
+   "title": "Meadow, cliff and road edge",
+   "text": "Grime's model looks at two things. Stress is anything that slows growth, such as shade, cold or poor soil. Disturbance is anything that destroys plants, such as plowing, fire or grazing.",
+   "invented": true,
+   "table": {
+    "caption": "Four sites (invented data for practice)",
+    "cols": [
+     "Site",
+     "Stress",
+     "Disturbance"
+    ],
+    "rows": [
+     [
+      "Rich river meadow, rarely cut",
+      "Low",
+      "Low"
+     ],
+     [
+      "Cold limestone cliff ledge",
+      "High",
+      "Low"
+     ],
+     [
+      "Field plowed twice a year",
+      "Low",
+      "High"
+     ],
+     [
+      "Moving desert dune",
+      "High",
+      "High"
+     ]
+    ]
+   }
+  },
+  "r-k-strategies-s3": {
+   "kind": "quantitative",
+   "title": "Three fishes",
+   "text": "Life histories of three fishes (invented numbers).",
+   "invented": true,
+   "table": {
+    "caption": "Three fishes (invented data for practice)",
+    "cols": [
+     "Fish",
+     "Adult length (cm)",
+     "Age at first breeding",
+     "Eggs per female per year",
+     "Survival of a young fish to age 1"
+    ],
+    "rows": [
+     [
+      "Marsh minnow",
+      "4",
+      "3 months",
+      "400",
+      "0.02"
+     ],
+     [
+      "Banded cod",
+      "90",
+      "6 years",
+      "3,000,000",
+      "0.000002"
+     ],
+     [
+      "Cave catfish",
+      "25",
+      "3 years",
+      "60",
+      "0.10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-r-k-strategies-1",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which set of traits is linked with r-selection?",
+   "options": [
+    "Late breeding, few large young and long life",
+    "Early breeding, many small young and short life",
+    "Late breeding, many small young and long life",
+    "Early breeding, few large young and long life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The <i>r</i> stands for the growth rate. The <i>K</i> stands for the carrying capacity.",
+    "options": [
+     "That is the set linked with K-selection.",
+     "Right: traits that let numbers grow fast from a low level.",
+     "That is a mix, as in many trees and large fishes.",
+     "These rarely go together."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-2",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "How would you describe the pattern?",
+   "stimulus": "r-k-strategies-s1",
+   "options": [
+    "Two groups with a clear gap between them",
+    "No pattern, since each species differs",
+    "A line from fast to slow lives",
+    "Large litters go with long lives"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the fast-slow continuum. Species 1 and 6 are ends of a line, not two kinds of animal.",
+    "options": [
+     "The values change step by step.",
+     "All three columns change in order.",
+     "Right: later breeding goes with fewer young per year and a longer life.",
+     "The largest litters are in the shortest lives."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-3",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A female of species 5 breeds from age 7 until she dies at age 45. How many young does she have, at most?",
+   "stimulus": "r-k-strategies-s1",
+   "why": {
+    "correct": "$45 - 7 = 38$ years, and $38 \\times 0.5 = 19$ young."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      38,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "young",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        0.5
+       ]
+      },
+      "why": "She does not breed in her first 7 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-4",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hunters begin to take 10% of the adults of species 1 and of species 6 each year. Which is in more danger?",
+   "stimulus": "r-k-strategies-s1",
+   "options": [
+    "Species 6, since it replaces few adults a year",
+    "Species 1, since its members live for just 2 years each",
+    "Both alike, since the share taken is the same",
+    "Species 1, since it is small and easy to kill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slow species are the first to suffer from extra adult deaths, as with whales, sharks and great apes.",
+    "options": [
+     "Right: with 0.25 young a year, extra adult deaths outrun births.",
+     "It has 24 young a year and can make up the loss.",
+     "The share is the same. The ability to replace it is not.",
+     "The share killed is given. Replacement is what differs."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-5",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plants does the model expect on the plowed field?",
+   "stimulus": "r-k-strategies-s2",
+   "options": [
+    "Tall plants that shade out their neighbors",
+    "Slow, long-lived plants with tough leaves",
+    "No plants, since plowing destroys what comes up",
+    "Fast annuals that set seed in weeks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low stress and high disturbance favor a quick life.",
+    "options": [
+     "They need years without being destroyed.",
+     "They could not regrow between two plowings.",
+     "Seeds in the soil sprout after each plowing.",
+     "Right: these are the ruderals, plants of disturbed ground."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-6",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which site suits stress tolerators best?",
+   "stimulus": "r-k-strategies-s2",
+   "options": [
+    "The meadow",
+    "The cliff ledge",
+    "The plowed field",
+    "The dune"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With high stress and low disturbance it pays to keep what you have: slow growth, tough leaves and long life.",
+    "options": [
+     "There fast, tall competitors take the light.",
+     "Right: growth is slow there, but little destroys what has grown.",
+     "Slow plants are plowed under before they seed.",
+     "Slow growth and frequent destruction together leave no working strategy in the model."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-7",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The meadow is no longer left alone but is trampled by cattle every few weeks. What does the model predict?",
+   "stimulus": "r-k-strategies-s2",
+   "options": [
+    "Competitors gain, since cattle add dung",
+    "Stress tolerators gain, since cattle cause stress",
+    "Ruderals gain at the cost of tall competitors",
+    "Nothing changes, since the soil is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Name the axis that changed first. Then read off the strategy.",
+    "options": [
+     "Rich soil helps them only if they are not destroyed.",
+     "In this model trampling is disturbance. It destroys plant parts.",
+     "Right: disturbance goes up while stress stays low.",
+     "The model has two axes, and one of them moved."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-8",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many young of one banded cod live to age 1 in an average year?",
+   "stimulus": "r-k-strategies-s3",
+   "why": {
+    "correct": "$3{,}000{,}000 \\times 0.000002 = 6$. The catfish also has $60 \\times 0.10 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3000000.0,
+      2e-06
+     ]
+    },
+    "prob": false,
+    "unit": "young",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3000000.0,
+        0.02
+       ]
+      },
+      "why": "You used the survival of the minnow. The cod has 0.000002."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-9",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pairs each fish with its strategy in the model of Winemiller and Rose?",
+   "stimulus": "r-k-strategies-s3",
+   "options": [
+    "Minnow opportunistic, cod periodic, catfish equilibrium",
+    "Minnow periodic, cod opportunistic, catfish equilibrium",
+    "Minnow equilibrium, cod periodic, catfish opportunistic",
+    "Minnow opportunistic, cod equilibrium, catfish periodic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The model has three corners. Two would not be enough for fishes.",
+    "options": [
+     "Right: small and fast, huge numbers of eggs over a long life, and few young with care.",
+     "A periodic fish is long-lived and lays huge numbers of eggs. That is the cod.",
+     "Equilibrium goes with few, well equipped young. That is the catfish.",
+     "60 eggs a year is not the huge number of a periodic fish."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-10",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the cod not fit well on a line from r to K?",
+   "stimulus": "r-k-strategies-s3",
+   "options": [
+    "It lives in the sea, and the line was made for animals on land",
+    "It has so few young that <i>r</i> is not defined",
+    "Its numbers are not limited by anything",
+    "It is slow to breed but has huge numbers of eggs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trees do the same: late breeding, long life and clouds of tiny seeds.",
+    "options": [
+     "The setting is not the problem.",
+     "It lays 3 million eggs a year.",
+     "Its young die at a very high rate.",
+     "Right: it has traits from both ends."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-11",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In one year in twenty, currents carry the cod larvae to rich water and 100 times as many live. How many young of one female reach age 1 in such a year?",
+   "stimulus": "r-k-strategies-s3",
+   "why": {
+    "correct": "$6 \\times 100 = 600$. A long life lets the cod wait for such a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "young",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600,
+        20
+       ]
+      },
+      "why": "That spreads the good year over 20 years. The question asks about the good year itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-12",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the idea of r-selection and K-selection.",
+   "why": {
+    "correct": "The labels are still used as a short description. The explanation behind them has changed."
+   },
+   "specific": {
+    "frame": "Populations that are often knocked far below <i>K</i> were expected to be ___. Populations that stay near <i>K</i> were expected to be ___. Today most ecologists explain these traits by ___.",
+    "slots": {
+     "a": {
+      "label": "Far below K",
+      "options": [
+       "r-selected",
+       "K-selected"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Near <i>K</i>, competing well matters most."
+      }
+     },
+     "b": {
+      "label": "Near K",
+      "options": [
+       "K-selected",
+       "r-selected"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fast growth helps where there is free space."
+      }
+     },
+     "c": {
+      "label": "Explanation today",
+      "options": [
+       "the risk of death at each age",
+       "the size of the habitat alone",
+       "a plan of the species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Size of habitat does not say who dies and when.",
+       "2": "Selection has no plan."
+      }
+     }
+    },
+    "model": "Populations far below K were expected to be r-selected. Populations near K were expected to be K-selected. Today most ecologists explain these traits by the risk of death at each age."
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-13",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which criticisms of the r and K idea are fair? Select all that apply.",
+   "options": [
+    "Many species mix traits from both ends",
+    "The two ends do not exist in nature",
+    "High risk for adults can favor early breeding at any density",
+    "Growth rate and carrying capacity have no meaning"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The pattern is real in part. The proposed cause was too simple.",
+    "options": [
+     "Right: oaks and cod breed late and live long, but have huge numbers of small young.",
+     "Not fair: mice and elephants do differ in just this way.",
+     "Right: the pattern can come from who dies, and not from crowding.",
+     "Not fair: both are useful in models of growth."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-14",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want to test whether crowding itself selects for late breeding in fruit flies. Which experiment is best?",
+   "options": [
+    "Compare a fly species from a crowded place with another from an empty one",
+    "Keep lines at high and low density for generations, then raise all alike",
+    "Crowd one group for a week and see when the flies breed",
+    "Measure the breeding age of flies from one crowded bottle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selection needs generations, several lines of each kind and a common test at the end.",
+    "options": [
+     "Species differ in many ways besides crowding.",
+     "Right: only density differs in the past, and the common test shows inherited change.",
+     "That shows a response of the flies, not evolution.",
+     "There is nothing to compare it with."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-15",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For six bird species, mean yearly adult survival is 0.50 in the fast ones and 0.95 in the slow ones. Mean further life of an adult is about 1/(1 − survival). How many times as long do the slow ones live as adults?",
+   "why": {
+    "correct": "Fast: $\\frac{1}{0.50} = 2$ years. Slow: $\\frac{1}{0.05} = 20$ years. That is 10 times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.05
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "You divided the survival values. Turn each into a length of life first."
+     },
+     {
+      "value": 18,
+      "why": "That is the difference in years. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-16",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shrub on dry rock grows 1 cm a year, keeps each leaf for five years and may live for 200 years. Few animals eat it. How would Grime classify it?",
+   "options": [
+    "As a competitor, since it has held its place for so long",
+    "As a ruderal, since rocks are open ground with few other plants",
+    "As a stress tolerator",
+    "As a type that the model leaves out, since growth is so slow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Long-lived leaves pay when each one is costly to replace.",
+    "options": [
+     "Competitors grow fast and overtop others where supplies are good.",
+     "Ruderals live quickly on disturbed, richer ground.",
+     "Right: slow growth, long-lived leaves and little disturbance.",
+     "Slow growth under stress is one of the three corners."
+    ]
+   }
+  },
+  {
+   "id": "eco-r-k-strategies-17",
+   "unit": "life-tables-histories",
+   "topic": "r-k-strategies",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A shark has 2 daughters a year from age 10 on. A pup reaches age 10 with a chance of 0.10, and each year after that 0.80 of adults live on. The mean number of breeding years is 1/(1 − 0.80) = 5. Fishing lowers adult survival to 0.60. What is <i>R</i><sub>0</sub> then?",
+   "why": {
+    "correct": "Breeding years fall to $\\frac{1}{1 - 0.60} = 2.5$, so $R_0 = 0.10 \\times 2 \\times 2.5 = 0.5$. Before fishing it was $0.10 \\times 2 \\times 5 = 1.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the value before fishing."
+     },
+     {
+      "value": 0.75,
+      "why": "Survival fell by a quarter, but the number of breeding years fell by half."
+     }
+    ]
+   }
+  }
+ ]
+}
