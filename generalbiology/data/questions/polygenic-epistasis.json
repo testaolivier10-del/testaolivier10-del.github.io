@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "polygenic-epistasis-s1": {
+   "kind": "quantitative",
+   "title": "Coat color in horses",
+   "text": "Two genes on different chromosomes set the basic coat color. Horses with at least one <i>E</i> can make black pigment. Those that are <i>ee</i> are chestnut (reddish), whatever the other gene says. In horses with an <i>E</i>, allele <i>A</i> limits black to the mane, tail and legs (bay), and <i>aa</i> horses are black all over. A register lists the foals of parents that were all <i>AaEe</i>.",
+   "invented": true,
+   "table": {
+    "caption": "288 foals of AaEe × AaEe (invented data for practice)",
+    "cols": [
+     "Color",
+     "Genotypes",
+     "Foals"
+    ],
+    "rows": [
+     [
+      "Bay",
+      "<i>A</i>_ <i>E</i>_",
+      "160"
+     ],
+     [
+      "Black",
+      "<i>aa E</i>_",
+      "55"
+     ],
+     [
+      "Chestnut",
+      "<i>A</i>_ <i>ee</i> or <i>aa ee</i>",
+      "73"
+     ]
+    ]
+   }
+  },
+  "polygenic-epistasis-s2": {
+   "kind": "quantitative",
+   "title": "Leaf length with three genes",
+   "text": "In a simple model of a grass, three genes on different chromosomes add up to set leaf length. A plant with no capital alleles (<i>aabbcc</i>) has leaves of 10 cm. Each capital allele, of any of the three genes, adds 2 cm. The environment is kept the same.",
+   "invented": true,
+   "table": {
+    "caption": "A model with three genes (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Capital alleles",
+     "Leaf length"
+    ],
+    "rows": [
+     [
+      "<i>aabbcc</i>",
+      "0",
+      "10 cm"
+     ],
+     [
+      "<i>Aabbcc</i>",
+      "1",
+      "12 cm"
+     ],
+     [
+      "<i>AaBbCc</i>",
+      "3",
+      "?"
+     ],
+     [
+      "<i>AABBCC</i>",
+      "6",
+      "22 cm"
+     ]
+    ]
+   }
+  },
+  "polygenic-epistasis-s3": {
+   "kind": "quantitative",
+   "title": "Helmets in water fleas",
+   "text": "Some water fleas grow a pointed helmet that makes them harder to swallow. A lab took two clones. All animals of a clone have the same alleles. Half of each clone grew in plain water and half in water that had held a predator.",
+   "invented": true,
+   "table": {
+    "caption": "Average helmet length (invented data for practice)",
+    "cols": [
+     "Clone",
+     "Helmet in plain water (mm)",
+     "Helmet in predator water (mm)"
+    ],
+    "rows": [
+     [
+      "Clone 1",
+      "0.10",
+      "0.12"
+     ],
+     [
+      "Clone 2",
+      "0.10",
+      "0.45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-polygenic-epistasis-1",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "One gene variant in a person affects the eyes, the heart and the length of the bones. What is this called?",
+   "options": [
+    "Epistasis",
+    "Polygenic inheritance",
+    "Codominance",
+    "Pleiotropy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pleiotropy: one gene, many traits. Polygenic: many genes, one trait.",
+    "options": [
+     "That is one gene hiding or changing the effect of another.",
+     "That is many genes acting on one trait. Here it is one gene and many traits.",
+     "That describes how two alleles of a gene show together.",
+     "Right: one gene, several effects."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-2",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 288 foals would you expect to be chestnut?",
+   "stimulus": "polygenic-epistasis-s1",
+   "why": {
+    "correct": "One quarter of all foals are <i>ee</i>, which is 4 parts in 16: $288 \\times \\frac{4}{16} = 72$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      288,
+      [
+       9,
+       3,
+       4
+      ],
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is 3/16. The <i>aaee</i> foals are chestnut too, so add 1/16."
+     },
+     {
+      "value": 18,
+      "why": "That is the <i>aaee</i> class alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-3",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this cross give 9:3:4 and not 9:3:3:1?",
+   "stimulus": "polygenic-epistasis-s1",
+   "options": [
+    "The <i>ee</i> genotype hides what the <i>A</i> gene does",
+    "The two genes are close together on one chromosome",
+    "The <i>aaee</i> foals die before they are born",
+    "The alleles of the <i>A</i> gene are codominant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gametes still sort independently. Two phenotype classes have become one.",
+    "options": [
+     "Right: <i>A</i>_<i>ee</i> and <i>aaee</i> look alike, so the classes 3 and 1 join into 4.",
+     "They are on different chromosomes, and the genotypes still come in 9:3:3:1.",
+     "Then a class would be missing. Here it is counted with the chestnut foals.",
+     "Bay is the look of both <i>AA</i> and <i>Aa</i>, so <i>A</i> is dominant."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-4",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A black mare with the genotype <i>aaEe</i> is bred to a chestnut stallion with the genotype <i>Aaee</i>. What is the chance of a bay foal?",
+   "stimulus": "polygenic-epistasis-s1",
+   "why": {
+    "correct": "Bay needs <i>A</i> and <i>E</i>. <i>Aa</i>: 1/2. <i>Ee</i>: 1/2. Together 1/4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "aa Ee",
+      "Aa ee",
+      "A_ E_"
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "That fits two <i>AaEe</i> parents. Work out each gene for this pair."
+     },
+     {
+      "value": 0.5,
+      "why": "That covers one of the two genes. The foal needs both <i>A</i> and <i>E</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-5",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What color are the foals of two chestnut parents?",
+   "stimulus": "polygenic-epistasis-s1",
+   "options": [
+    "Bay or chestnut, depending on the <i>A</i> gene",
+    "Chestnut",
+    "Black, if both parents carry <i>a</i>",
+    "Any of the three colors, since two genes are involved"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two recessive alleles in the hiding gene decide the color alone.",
+    "options": [
+     "The <i>A</i> gene has no visible effect without an <i>E</i>.",
+     "Right: both parents are <i>ee</i>, so each foal is <i>ee</i>.",
+     "Black needs at least one <i>E</i>, and these parents have none.",
+     "Neither parent can give an <i>E</i>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-6",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long are the leaves of an <i>AaBbCc</i> plant, in cm?",
+   "stimulus": "polygenic-epistasis-s2",
+   "why": {
+    "correct": "Three capital alleles add $3 \\times 2 = 6$ cm to 10 cm: 16 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is what the capital alleles add. The base of 10 cm comes on top."
+     },
+     {
+      "value": 22,
+      "why": "Each of the three genes has one capital allele here, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-7",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which genotypes give the same leaf length as <i>AAbbCc</i>? Select all that apply.",
+   "stimulus": "polygenic-epistasis-s2",
+   "options": [
+    "<i>AaBbCc</i>",
+    "<i>AAbbcc</i>",
+    "<i>aaBBCc</i>",
+    "<i>AABbCc</i>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In this model the number of capital alleles counts, not which gene they belong to.",
+    "options": [
+     "Right: three capital alleles.",
+     "Not the same: two capital alleles.",
+     "Right: three capital alleles.",
+     "Not the same: four capital alleles."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-8",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two <i>AaBbCc</i> plants are crossed. What fraction of the offspring has leaves of 22 cm?",
+   "stimulus": "polygenic-epistasis-s2",
+   "why": {
+    "correct": "Only <i>AABBCC</i> has six capital alleles: $\\frac{1}{4} \\times \\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{64}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "extremeFraction",
+     "args": [
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        64
+       ]
+      },
+      "why": "That is the share with at least one capital allele of each gene. Here all six must be capital."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is for two genes. There are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-9",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A real field of this grass shows leaves of every length from 9 to 23 cm, not seven separate lengths. What best explains this?",
+   "stimulus": "polygenic-epistasis-s2",
+   "options": [
+    "Each plant has a different number of genes",
+    "One gene has hundreds of alleles",
+    "The three genes do not follow the law of segregation",
+    "Light, water and soil add small differences"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many genes give many small steps. The environment fills the gaps.",
+    "options": [
+     "Plants of a species have the same genes. They differ in alleles.",
+     "Nothing here points to that, and a few genes are enough.",
+     "They do. That is how the model was built.",
+     "Right: the environment blurs the steps into a smooth range."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-10",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What causes the difference between the two groups of clone 2?",
+   "stimulus": "polygenic-epistasis-s3",
+   "options": [
+    "A difference in alleles between the two groups",
+    "Chance alone, since the animals were split at random",
+    "The environment, since the alleles are the same",
+    "The parents of clone 2, since they had long helmets"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same genotype, different environment: any difference comes from the environment.",
+    "options": [
+     "All animals of a clone have the same alleles.",
+     "A more than fourfold change in the average is hard to put down to chance.",
+     "Right: one genotype gave two phenotypes.",
+     "Both groups have the same parents."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-11",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In plain water the two clones look alike. What can you say about their alleles?",
+   "stimulus": "polygenic-epistasis-s3",
+   "options": [
+    "The clones have the same alleles, since they look the same",
+    "They differ in alleles that affect the response to a predator",
+    "Their alleles changed when the predator water was added",
+    "Alleles play no part in helmet length in water fleas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A single environment can hide a genetic difference.",
+    "options": [
+     "They respond differently to predator water, so they are not the same.",
+     "Right: the difference shows in one environment and not in the other.",
+     "A changed helmet does not mean a changed allele.",
+     "Then both clones would respond in the same way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-12",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long is the helmet of clone 2 in predator water as in plain water?",
+   "stimulus": "polygenic-epistasis-s3",
+   "why": {
+    "correct": "$\\frac{0.45}{0.10} = 4.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.45,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.35,
+      "why": "That is the difference in mm. Divide to compare as a number of times."
+     },
+     {
+      "value": 1.2,
+      "why": "That is the change in clone 1. Use the row for clone 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-13",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A variant for extra fingers was found in 45 people of one large family group. Of these, 36 have an extra finger. What is the penetrance, in percent?",
+   "why": {
+    "correct": "$\\frac{36}{45} = 0.80$, or 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share who have the variant and do not show it."
+     },
+     {
+      "value": 125,
+      "why": "You divided 45 by 36. Penetrance cannot be above 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-14",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a line of lupins, purple petals need at least one <i>C</i> and at least one <i>P</i>. All other plants are white. The genes are on different chromosomes. Write the setup for the share of white plants among the offspring of two <i>CcPp</i> plants. Then give the number.",
+   "why": {
+    "correct": "Purple needs both: $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. The rest is white: $1 - \\frac{9}{16} = \\frac{7}{16}$."
+   },
+   "setup": {
+    "answer": "1 - (3/4)*(3/4)",
+    "mistakes": [
+     {
+      "expr": "(1/4)*(1/4)",
+      "why": "That is <i>ccpp</i> alone. Plants that lack just one of the two are white as well."
+     },
+     {
+      "expr": "1/4 + 1/4",
+      "why": "That counts <i>ccpp</i> twice. Subtract the purple share from 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "complement",
+      "args": [
+       {
+        "fn": "product",
+        "args": [
+         0.75,
+         0.75
+        ]
+       }
+      ]
+     },
+     "prob": true,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-15",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each description with its term.",
+   "why": {
+    "correct": "Dominance works within a gene, epistasis between genes."
+   },
+   "specific": {
+    "frame": "Many genes add up to set height: ___. One gene hides the effect of another: ___. One gene affects many traits: ___.",
+    "slots": {
+     "a": {
+      "label": "Many genes, one trait",
+      "options": [
+       "polygenic inheritance",
+       "pleiotropy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one gene with many effects."
+      }
+     },
+     "b": {
+      "label": "A gene hides a gene",
+      "options": [
+       "epistasis",
+       "full dominance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dominance is about two alleles of the same gene."
+      }
+     },
+     "c": {
+      "label": "One gene, many traits",
+      "options": [
+       "pleiotropy",
+       "polygenic inheritance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is many genes acting on one trait."
+      }
+     }
+    },
+    "model": "Many genes add up to set height: polygenic inheritance. One gene hides the effect of another: epistasis. One gene affects many traits: pleiotropy."
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-16",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Type 2 diabetes depends on many genes and on the environment. Which statement fits? Select all that apply.",
+   "options": [
+    "A person with a parent who has it will get it",
+    "One recessive allele causes it",
+    "It follows a 3:1 ratio in families",
+    "Two people with the same alleles can differ in whether they have it"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "For a trait like this, genes change the chances. They do not decide alone.",
+    "options": [
+     "Not right: the risk is higher, but it is not certain.",
+     "Not right: many genes each have a small effect.",
+     "Not right: that would need a single gene.",
+     "Right: diet, activity and other conditions matter too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-polygenic-epistasis-17",
+   "unit": "meiosis-mendel",
+   "topic": "polygenic-epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two white lupins from different true-breeding lines are crossed, and all the offspring are purple. Purple needs at least one <i>C</i> and at least one <i>P</i>. What are the parents?",
+   "options": [
+    "<i>ccpp</i> × <i>ccpp</i>",
+    "<i>CCPP</i> × <i>ccpp</i>",
+    "<i>CCpp</i> × <i>ccPP</i>",
+    "<i>CCpp</i> × <i>CCpp</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two parents can look alike for different reasons. Each one makes good what the other lacks.",
+    "options": [
+     "All of the offspring would be <i>ccpp</i> and white.",
+     "The offspring would be purple, but the first parent would be purple too.",
+     "Right: each parent lacks one part, and the offspring <i>CcPp</i> have both.",
+     "Neither parent has a <i>P</i>, so the offspring would be white."
+    ]
+   }
+  }
+ ]
+}
