@@ -1,0 +1,55 @@
+<p>Take 28 hectares of woodland. Put it on a map as one block, or scatter it in small pieces over the same square kilometer. The amount of forest is the same. For an oak tree little has changed. For a bird that nests deep inside a forest, one map has a home and the other has none.</p>
+<p><b>Landscape ecology</b> studies the effect of such patterns. The German geographer Carl Troll coined the word in 1939, when photographs taken from airplanes first showed whole regions at a glance.</p>
+
+<h2>Patches in a matrix</h2>
+<p>A patch is a piece of land that differs from its surroundings: a wood, a pond, a burned area. The most widespread type of land is the <b>landscape matrix</b>. In much of Iowa it is corn and soybeans. In parts of Maine it is forest, and the fields are the patches.</p>
+<p>Two sets of numbers describe a landscape:</p>
+<table class="compare">
+<thead><tr><th></th><th>Landscape composition</th><th>Landscape configuration</th></tr></thead>
+<tbody>
+<tr><th>Question</th><td>What is there, and how much?</td><td>How is it arranged?</td></tr>
+<tr><th>Measures</th><td>Share of each type of land, number of types</td><td>Number and size of patches, length of borders, distance between patches</td></tr>
+<tr><th>Needs a map?</th><td>A list is enough</td><td>Yes</td></tr>
+</tbody>
+</table>
+<figure id="fig-same" data-fig="landscape-same-amount"><figcaption>Same composition, different configuration. One cell is 1 hectare.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: shape and border.</b> Two woods cover 36 ha each. One is a square, the other a strip 100 m wide. Compare their borders.</p>
+<p><b>1. Square:</b> 36 ha = 360,000 m². The side is $\sqrt{360{,}000} = 600$ m, and the border is $4 \times 600 = 2{,}400$ m.</p>
+<p><b>2. Strip:</b> the length is $\frac{360{,}000}{100} = 3{,}600$ m, and the border is $2 \times (3{,}600 + 100) = 7{,}400$ m.</p>
+<p><b>3. Compare:</b> $\frac{7{,}400}{2{,}400} = 3.1$. The strip has about three times as much border for the same area.</p>
+<p><b>4. Why it matters:</b> no point in the strip is more than 50 m from its border. In the square the center is 300 m away from it.</p>
+</div>
+
+<h2>What makes the pattern?</h2>
+<p>Rock, soil and slope come first. Disturbances such as fire add patches of different age. Beavers and elephants add their own. People now shape most landscapes, by farming, building and drawing straight lines.</p>
+<p>The past stays in the ground. In northeastern France, a forest that was farmed about AD 50 to 250 still shows where the fields lay, by its soil and by its plants (Jean-Luc Dupouey and others, 2002). Such a mark is a <b>landscape legacy</b>. If you look for the causes of a pattern just in the present, you may miss the main one.</p>
+
+<h2>Scale</h2>
+<p>Every map has two limits. The <b>spatial grain</b> is the smallest unit it shows, such as one pixel. The <b>spatial extent</b> is the whole area it covers. Together they set the scale. You see nothing smaller than the grain and nothing larger than the extent.</p>
+<figure id="fig-grain" data-fig="landscape-three-grains"><figcaption>An invented landscape. Each pixel is given the type of land that fills most of it.</figcaption></figure>
+<p>Patterns can change with scale, and so can conclusions. In one small plot two bird species may avoid each other, because they compete. Across a county the same two are found in the same woods, because both need old trees. Neither result is wrong. They answer different questions.</p>
+<p>So choose the scale to fit the organism. A beetle feels a gravel road as a barrier. A hawk does not notice it. If you do not know the right scale, measure at several and compare.</p>
+<p>A word of care: to a mapmaker, a large-scale map shows a small area in great detail. Ecologists often say "large scale" and mean a large area. Say "large extent" or "fine grain", and no one is confused.</p>
+
+<h2>Eyes in the sky</h2>
+<p><b>Remote sensing</b> measures the ground from satellites, planes or drones. The Landsat satellites have taken images since 1972. The land cover maps of the U.S. Geological Survey that are based on them divide the country into pixels of 30 m and 16 types of land, for each year from 1985 on (as of the 2024 release, through 2023).</p>
+<p>How does a satellite see a plant? Leaves absorb red light for photosynthesis and reflect near infrared light, which we cannot see. The index NDVI compares the two:</p>
+<p>$$\text{NDVI} = \frac{\text{NIR} - \text{red}}{\text{NIR} + \text{red}}$$</p>
+<p>NIR and red are the shares of light reflected. The value lies between −1 and 1. Dense leaves give about 0.6 to 0.9, bare soil 0.1 to 0.2, and water less than zero.</p>
+<div class="worked">
+<p><b>Worked problem: before and after.</b> A pixel of forest reflects 5% of the red and 45% of the near infrared light. After a storm it reflects 12% and 28%. What happened to the index?</p>
+<p><b>1. Before:</b> $\frac{0.45 - 0.05}{0.45 + 0.05} = 0.80$.</p>
+<p><b>2. After:</b> $\frac{0.28 - 0.12}{0.28 + 0.12} = 0.40$.</p>
+<p><b>3. Read it.</b> The index was cut in half. Many leaves are gone.</p>
+<p><b>4. Limits.</b> Drought, insects or logging give the same drop. The image shows that something happened. A visit shows what.</p>
+</div>
+<p>A <b>geographic information system</b>, or GIS, stores maps as layers and combines them. Lay the map of wetlands over the map of roads, and it lists all wetlands within a kilometer of a road. Add points where a species was found, and you have the raw material for a species distribution model.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up composition and configuration.</b> A list gives the first. The second needs a map.</li>
+<li><b>Mixing up grain and extent.</b> Smaller pixels are a finer grain. A bigger map is a larger extent.</li>
+<li><b>Scaling areas like lengths.</b> A pixel with sides 3 times as long covers 9 times the area.</li>
+<li><b>Trusting a map without checking.</b> Some pixels carry the wrong label.</li>
+</ul>
