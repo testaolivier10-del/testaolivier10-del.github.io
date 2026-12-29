@@ -1,0 +1,795 @@
+{
+ "stimuli": {
+  "diuretics-kidney-disease-s1": {
+   "kind": "quantitative",
+   "title": "Three drugs, one volunteer",
+   "text": "A volunteer takes three diuretics on three separate days. Urine is collected for 6 hours. GFR was 115 mL/min each time.",
+   "invented": true,
+   "table": {
+    "caption": "Three diuretics (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Filtered Na<sup>+</sup> excreted (%)",
+     "K<sup>+</sup> excretion",
+     "Ca<sup>2+</sup> excretion",
+     "Highest urine osmolality (mOsm/kg)"
+    ],
+    "rows": [
+     [
+      "None",
+      "0.7",
+      "Usual",
+      "Usual",
+      "1050"
+     ],
+     [
+      "D1",
+      "19",
+      "Up",
+      "Up",
+      "330"
+     ],
+     [
+      "D2",
+      "5.5",
+      "Up",
+      "Down",
+      "1020"
+     ],
+     [
+      "D3",
+      "2.2",
+      "Down",
+      "Usual",
+      "1040"
+     ]
+    ]
+   }
+  },
+  "diuretics-kidney-disease-s2": {
+   "kind": "quantitative",
+   "title": "Three sudden drops in GFR",
+   "text": "Three invented patients came to a hospital within a day of getting ill. Each has a plasma creatinine that was normal last week.",
+   "invented": true,
+   "table": {
+    "caption": "Blood, urine and ultrasound (invented data for practice)",
+    "cols": [
+     "",
+     "Lee",
+     "Mia",
+     "Noa"
+    ],
+    "rows": [
+     [
+      "Plasma Na<sup>+</sup> (mmol/L)",
+      "138",
+      "139",
+      "140"
+     ],
+     [
+      "Urine Na<sup>+</sup> (mmol/L)",
+      "9",
+      "72",
+      "65"
+     ],
+     [
+      "Plasma creatinine (mg/dL)",
+      "2.0",
+      "3.1",
+      "2.6"
+     ],
+     [
+      "Urine creatinine (mg/dL)",
+      "170",
+      "40",
+      "52"
+     ],
+     [
+      "Ultrasound",
+      "Normal",
+      "Normal",
+      "Wide ureters, very full bladder"
+     ]
+    ]
+   }
+  },
+  "diuretics-kidney-disease-s3": {
+   "kind": "quantitative",
+   "title": "Losing nephrons over the years",
+   "text": "A person with diabetes has eaten and excreted the same amounts for years: 140 mmol of sodium a day and a constant amount of creatinine. Plasma Na<sup>+</sup> is 140 mmol/L throughout.",
+   "invented": true,
+   "table": {
+    "caption": "A slow decline (invented data for practice)",
+    "cols": [
+     "Year",
+     "GFR (mL/min)",
+     "Plasma creatinine (mg/dL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "0.90"
+     ],
+     [
+      "6",
+      "50",
+      "1.8"
+     ],
+     [
+      "10",
+      "25",
+      "3.6"
+     ],
+     [
+      "12",
+      "12.5",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-diuretics-kidney-disease-1",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do most diuretics raise urine flow?",
+   "options": [
+    "They raise GFR, so that more fluid is filtered",
+    "They keep sodium in the tubule, with its water",
+    "They pump water from the blood into the tubule",
+    "They block water channels in the proximal tubule"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Block the salt, and the water follows the salt.",
+    "options": [
+     "Most leave GFR as it is or lower it slightly.",
+     "Right: each type blocks one sodium carrier or channel.",
+     "No water pump exists.",
+     "The usual ones act on the transport of salt."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-2",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug blocks NKCC2 in the thick ascending limb?",
+   "stimulus": "diuretics-kidney-disease-s1",
+   "options": [
+    "D1",
+    "D2",
+    "D3",
+    "D2 and D3 together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The loop builds the medullary gradient. Without it, ADH has nothing to work with.",
+    "options": [
+     "Right: nothing else can let a fifth of the filtered sodium go and also take away the power to concentrate urine.",
+     "The urine can still be concentrated, so the salty medulla is intact.",
+     "It acts at a place where little sodium is left.",
+     "Each of them leaves the loop alone."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-3",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does D1 raise the loss of potassium, although it does not act on principal cells?",
+   "stimulus": "diuretics-kidney-disease-s1",
+   "options": [
+    "It blocks the reabsorption of potassium in the proximal tubule",
+    "It lowers aldosterone, so more potassium is secreted",
+    "It sends more sodium and more flow to the principal cells",
+    "It raises GFR, so that more potassium is filtered"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Loop diuretics and thiazides both act upstream of the principal cells, so both can cause hypokalemia.",
+    "options": [
+     "D1 acts further on, in the loop.",
+     "Volume loss raises aldosterone. And low aldosterone would keep potassium in.",
+     "Right: more sodium enters them and pulls potassium out. NKCC2 also stops taking potassium back.",
+     "GFR was the same on all days."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-4",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person with kidney stones made of calcium should lose less calcium in the urine. Which drug fits?",
+   "stimulus": "diuretics-kidney-disease-s1",
+   "options": [
+    "D1",
+    "D2",
+    "D3",
+    "Any of the three, as long as urine flow is high"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same family of drugs, opposite effects on calcium.",
+    "options": [
+     "It raises calcium loss, since the positive voltage in the loop disappears.",
+     "Right: thiazides lower the loss of calcium.",
+     "It leaves calcium as it is.",
+     "D1 raises urine flow and calcium loss."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-5",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much sodium does the volunteer excrete per minute with D1, in mmol/min? Plasma Na<sup>+</sup> is 140 mmol/L.",
+   "stimulus": "diuretics-kidney-disease-s1",
+   "why": {
+    "correct": "Filtered: 0.115 L/min × 140 = 16.1 mmol/min. 19% of that is 3.1 mmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.19,
+      {
+       "fn": "filteredLoad",
+       "args": [
+        0.115,
+        140
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/min",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "filteredLoad",
+       "args": [
+        0.115,
+        140
+       ]
+      },
+      "why": "That is the filtered load. Take 19% of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.19,
+        {
+         "fn": "filteredLoad",
+         "args": [
+          115,
+          140
+         ]
+        }
+       ]
+      },
+      "why": "115 mL/min is 0.115 L/min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-6",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the fractional excretion of sodium in Lee, in percent?",
+   "stimulus": "diuretics-kidney-disease-s2",
+   "why": {
+    "correct": "$\\frac{9 \\times 2.0}{138 \\times 170} = 0.00077$, or 0.08%. The tubules take back nearly every sodium ion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fracExcretion",
+       "args": [
+        9,
+        138,
+        170,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          9,
+          138
+         ]
+        }
+       ]
+      },
+      "why": "That compares two concentrations. Creatinine is needed to allow for the water that was taken back."
+     },
+     {
+      "from": {
+       "fn": "fracExcretion",
+       "args": [
+        9,
+        138,
+        170,
+        2
+       ]
+      },
+      "why": "That is a fraction. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-7",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And in Mia, in percent?",
+   "stimulus": "diuretics-kidney-disease-s2",
+   "why": {
+    "correct": "$\\frac{72 \\times 3.1}{139 \\times 40} = 0.040$, or 4.0%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fracExcretion",
+       "args": [
+        72,
+        139,
+        40,
+        3.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          72,
+          139
+         ]
+        }
+       ]
+      },
+      "why": "That compares two concentrations. Creatinine is needed to allow for the water that was taken back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-8",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lee has had days of vomiting and Mia took a drug that poisons tubule cells. How do the numbers fit?",
+   "stimulus": "diuretics-kidney-disease-s2",
+   "options": [
+    "Lee has damaged tubules, and Mia has too little blood flow to the kidneys",
+    "Lee and Mia both have healthy tubules, since both make urine",
+    "Lee and Mia both have damaged tubules, since GFR fell in both",
+    "Lee has healthy tubules that save sodium, and Mia does not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rule fails when a person takes a diuretic, since the drug itself raises sodium loss.",
+    "options": [
+     "It is the other way round. Healthy tubules hold on to sodium when volume is low.",
+     "Making urine is not enough. Mia lets 4% of the sodium go although GFR is low.",
+     "GFR falls for different reasons.",
+     "Right: a value under 1% points to low flow, and one above about 2% to damaged tubules."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-9",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why has GFR fallen in Noa?",
+   "stimulus": "diuretics-kidney-disease-s2",
+   "options": [
+    "Glomerular pressure is low, since little blood arrives",
+    "The filter lets proteins through into the urine",
+    "Urine cannot leave, so pressure in Bowman's space rises",
+    "The macula densa has narrowed the efferent arteriole"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before, in or after the kidney: three places to look when GFR drops.",
+    "options": [
+     "Nothing suggests a loss of volume. The ultrasound shows a block.",
+     "That does not widen the ureters.",
+     "Right: it pushes against filtration. If the block is removed soon, GFR can recover.",
+     "A narrow efferent arteriole raises glomerular pressure."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-10",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the plasma creatinine in year 12, in mg/dL?",
+   "stimulus": "diuretics-kidney-disease-s3",
+   "why": {
+    "correct": "GFR is an eighth of the start, so creatinine is 8 times as high: 7.2 mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      {
+       "fn": "div",
+       "args": [
+        100,
+        12.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5.4,
+      "why": "The rise is not a fixed step. Each halving of GFR doubles creatinine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-11",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percentage of the filtered sodium has to be excreted in year 12 to stay in balance? (A day has 1440 minutes.)",
+   "stimulus": "diuretics-kidney-disease-s3",
+   "why": {
+    "correct": "Filtered: 0.0125 L/min × 1440 min × 140 mmol/L = 2520 mmol a day. 140/2520 = 5.6%. In year 0 it was 0.69%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        140,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.0125,
+            1440
+           ]
+          },
+          140
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          140,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.1,
+              1440
+             ]
+            },
+            140
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is year 0, with a GFR of 100 mL/min."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.0125,
+            1440
+           ]
+          },
+          140
+         ]
+        }
+       ]
+      },
+      "why": "That is a fraction. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-12",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second half of the table say about early detection?",
+   "stimulus": "diuretics-kidney-disease-s3",
+   "options": [
+    "Creatinine shows the loss of the first half of GFR best",
+    "Half of GFR can go while creatinine rises little",
+    "Creatinine is useless, since it depends on muscle as well",
+    "A person feels ill as soon as creatinine starts to rise"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protein in the urine is the other early sign.",
+    "options": [
+     "It went up by 0.9 for 50 mL/min and then by 5.4 for the next 37.5.",
+     "Right: the curve is flat at first. That is why labs turn creatinine into an estimated GFR.",
+     "It does depend on muscle, but in one person over time it shows the trend.",
+     "Most people feel nothing until GFR is very low."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-13",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood flows through a dialysis filter at 320 mL/min. Urea is 30 mmol/L where it enters and 12 mmol/L where it leaves. How much blood is cleared of urea each minute, in mL/min?",
+   "why": {
+    "correct": "Removed: 320 × (30 − 12) = 5760 µmol/min. Divided by 30 µmol/mL that is 192 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        320,
+        {
+         "fn": "sub",
+         "args": [
+          30,
+          12
+         ]
+        }
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        320,
+        0.4
+       ]
+      },
+      "why": "That is the share that is left in the blood. Use the share that was removed."
+     },
+     {
+      "value": 320,
+      "why": "All of the blood would be cleared only if no urea came out at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-14",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The dialysis fluid contains bicarbonate, glucose and a little potassium, but no urea. Why is some potassium in it?",
+   "options": [
+    "Without it, too much potassium would leave the blood",
+    "To bring potassium into the blood of the patient",
+    "To stop water from entering the blood",
+    "To push the urea through the membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What should leave is left out of the fluid. What should stay is put in at the level wanted.",
+    "options": [
+     "Right: diffusion runs until the gradient is gone. Some K<sup>+</sup> in the fluid sets a safe end point.",
+     "Plasma potassium is usually too high in these patients.",
+     "Glucose and pressure take care of the water. Potassium is too dilute for that.",
+     "Urea moves down its own gradient."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-15",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has a GFR of 9 mL/min. Which problems follow from the loss of kidney function? Select all that apply.",
+   "options": [
+    "Anemia, since little erythropoietin is made",
+    "Low plasma potassium, since little is filtered",
+    "Swelling and high blood pressure, since sodium is kept",
+    "A high blood pH, since acid is lost"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Kidneys control volume, ions and acid, and they make hormones. All of that fails together.",
+    "options": [
+     "Right: the kidneys release most of this hormone.",
+     "Not right: potassium builds up, because too little is secreted.",
+     "Right: volume rises if the person eats salt as before.",
+     "Not right: acid is kept, and pH falls."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-16",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding shows that kidney disease is chronic and not new? Select all that apply.",
+   "options": [
+    "A GFR of 38 mL/min today",
+    "A plasma creatinine of 2.0 mg/dL today",
+    "A urine flow of 1.5 L a day",
+    "A GFR near 40 mL/min on tests five months apart"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Compare with earlier values whenever they exist.",
+    "options": [
+     "Not right: it could have been 100 last week.",
+     "Not right: one value has no history.",
+     "Not right: urine flow can be normal in both.",
+     "Right: the definition asks for at least three months."
+    ]
+   }
+  },
+  {
+   "id": "hph-diuretics-kidney-disease-17",
+   "unit": "fluid-acid-base",
+   "topic": "diuretics-kidney-disease",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has taken the same dose of a thiazide for a month. Sodium intake has not changed. How does sodium excretion compare with intake now?",
+   "options": [
+    "It is higher, since the drug still blocks the carrier",
+    "It is lower, since the body has turned the drug off",
+    "It is zero, since no sodium is left to lose",
+    "It is equal, but the extracellular volume is smaller"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A new steady state: same flow through, smaller tank.",
+    "options": [
+     "If that went on, the person would run out of extracellular fluid.",
+     "The drug still works at its carrier.",
+     "Plasma sodium is still near normal, and salt is eaten every day.",
+     "Right: the smaller volume turned on renin and aldosterone, and these balance the drug."
+    ]
+   }
+  }
+ ]
+}
