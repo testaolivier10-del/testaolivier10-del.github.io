@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "conduction-velocity-myelin-s1": {
+   "kind": "quantitative",
+   "title": "A nerve test",
+   "text": "A nerve in the arm is stimulated at the wrist and then at the elbow. Each time, the delay until a hand muscle responds is measured, and the size of the response. The distance between the two points is 231 mm in person 1 and 240 mm in person 2.",
+   "invented": true,
+   "table": {
+    "caption": "Nerve conduction test (invented data for practice)",
+    "cols": [
+     "",
+     "Delay, wrist (ms)",
+     "Delay, elbow (ms)",
+     "Response, wrist (mV)",
+     "Response, elbow (mV)"
+    ],
+    "rows": [
+     [
+      "Person 1",
+      "3.2",
+      "7.4",
+      "9.5",
+      "9.3"
+     ],
+     [
+      "Person 2",
+      "3.3",
+      "12.9",
+      "8.9",
+      "4.1"
+     ]
+    ]
+   }
+  },
+  "conduction-velocity-myelin-s2": {
+   "kind": "quantitative",
+   "title": "Fast lanes and slow lanes",
+   "text": "Three kinds of axon run from the foot to the spinal cord, a distance of 1.0 m.",
+   "invented": true,
+   "table": {
+    "caption": "Three kinds of axon in a leg nerve (invented data for practice)",
+    "cols": [
+     "Axon",
+     "Diameter (μm)",
+     "Myelin",
+     "Velocity (m/s)",
+     "Carries"
+    ],
+    "rows": [
+     [
+      "Aβ",
+      "10",
+      "yes",
+      "60",
+      "touch"
+     ],
+     [
+      "Aδ",
+      "3",
+      "yes",
+      "18",
+      "sharp pain, cold"
+     ],
+     [
+      "C",
+      "1",
+      "no",
+      "1.0",
+      "dull pain, warmth"
+     ]
+    ]
+   }
+  },
+  "conduction-velocity-myelin-s3": {
+   "kind": "quantitative",
+   "title": "Through a damaged stretch",
+   "text": "In a model axon, the action potential is renewed at nodes 1.0 mm apart, and each step from node to node takes 0.020 ms. In a damaged stretch the myelin is gone, and the signal creeps through at 2.0 m/s.",
+   "invented": true,
+   "table": {
+    "caption": "A 100 mm axon (invented data for practice)",
+    "cols": [
+     "Stretch",
+     "Length (mm)",
+     "State"
+    ],
+    "rows": [
+     [
+      "First",
+      "48",
+      "myelin intact"
+     ],
+     [
+      "Second",
+      "4",
+      "no myelin"
+     ],
+     [
+      "Third",
+      "48",
+      "myelin intact"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-conduction-velocity-myelin-1",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the conduction velocity between elbow and wrist in person 1. Millimeters per millisecond are the same as m/s. Then give the number in m/s.",
+   "stimulus": "conduction-velocity-myelin-s1",
+   "why": {
+    "correct": "The extra distance took the extra time: 231 mm / 4.2 ms = 55 m/s."
+   },
+   "setup": {
+    "answer": "231 / (7.4 - 3.2)",
+    "mistakes": [
+     {
+      "expr": "231 / (7.4 + 3.2)",
+      "why": "Subtract the two delays. The wrist delay is already part of the elbow delay."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       231,
+       {
+        "fn": "sub",
+        "args": [
+         7.4,
+         3.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "askUnit": false,
+     "tol": 0.7
+    }
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-2",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the conduction velocity in person 2, in m/s?",
+   "stimulus": "conduction-velocity-myelin-s1",
+   "why": {
+    "correct": "240/(12.9 − 3.3) = 240/9.6 = 25 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      {
+       "fn": "sub",
+       "args": [
+        12.9,
+        3.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        12.9
+       ]
+      },
+      "why": "Subtract the delay from the wrist first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-3",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the nerve stimulated at two points instead of one?",
+   "stimulus": "conduction-velocity-myelin-s1",
+   "options": [
+    "One pulse is too weak to reach the hand",
+    "To see whether the axon conducts both ways",
+    "To take out the time spent at the muscle",
+    "To give the nerve time to recover"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two points and a subtraction leave the axon alone.",
+    "options": [
+     "An action potential does not fade on the way.",
+     "The test follows signals toward the hand both times.",
+     "Right: the delay from the wrist includes passing the signal to the muscle. Subtracting removes it.",
+     "The refractory period is only a few milliseconds."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-4",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What fits person 2 best?",
+   "stimulus": "conduction-velocity-myelin-s1",
+   "options": [
+    "Loss of many axons along the arm and hand",
+    "Loss of myelin between the elbow and the wrist",
+    "A muscle that no longer responds well",
+    "A nerve whose axons are too wide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow means myelin. Small means fewer axons getting through. Here the trouble lies between the two points.",
+    "options": [
+     "Then the response would be small from the wrist too, and the axons left would still be fast.",
+     "Right: conduction there is slow, and some signals do not get through.",
+     "The response from the wrist is close to normal.",
+     "Wider axons would conduct faster."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-5",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does a touch signal take to reach the spinal cord, in ms?",
+   "stimulus": "conduction-velocity-myelin-s2",
+   "why": {
+    "correct": "1.0 m / 60 m/s = 0.0167 s = 17 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.0167,
+      "why": "That is in seconds. Multiply by 1000."
+     },
+     {
+      "value": 60,
+      "why": "That is the velocity. Divide the distance by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-6",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You stub your toe. How long after the sharp pain signal does the dull one arrive at the spinal cord, in ms?",
+   "stimulus": "conduction-velocity-myelin-s2",
+   "why": {
+    "correct": "C fiber: 1.0/1.0 = 1000 ms. Aδ fiber: 1.0/18 = 56 ms. The gap is 944 ms, almost a second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          18
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is the arrival time of the slow signal. Subtract the time of the fast one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-7",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does velocity change with diameter in the two myelinated axons?",
+   "stimulus": "conduction-velocity-myelin-s2",
+   "options": [
+    "In proportion, 6 m/s for each μm",
+    "With the square root of the axon diameter",
+    "With the square of the diameter",
+    "It does not depend on diameter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Myelinated axons gain in proportion to width. Axons without myelin gain only with the square root.",
+    "options": [
+     "Right: 60/10 = 6 and 18/3 = 6.",
+     "Then 10 μm would be √(10/3) = 1.8 times as fast as 3 μm. It is 3.3 times.",
+     "Then it would be 11 times as fast.",
+     "The wider one is much faster."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-8",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An axon without myelin has to conduct at 60 m/s. Its velocity grows with the square root of its diameter, starting from the C fiber in the table. What diameter would it need, in μm?",
+   "stimulus": "conduction-velocity-myelin-s2",
+   "why": {
+    "correct": "It must be 60 times as fast, so the diameter must be 60² = 3600 times as large: 3600 μm, or 3.6 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          60,
+          1
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "askUnit": false,
+    "tol": 40,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That would be right for direct proportion. Here you have to square the 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-9",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the signal travel where the myelin is intact, in m/s?",
+   "stimulus": "conduction-velocity-myelin-s3",
+   "why": {
+    "correct": "1.0 mm in 0.020 ms is 50 mm/ms, or 50 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "You multiplied. Speed is distance divided by time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-10",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How long does the whole 100 mm take, in ms?",
+   "stimulus": "conduction-velocity-myelin-s3",
+   "why": {
+    "correct": "Intact: 96 mm at 50 mm/ms = 1.92 ms. Damaged: 4 mm at 2.0 mm/ms = 2.0 ms. Together 3.9 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        96,
+        50
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the healthy axon, or the damaged stretch alone. Add the parts."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        26
+       ]
+      },
+      "why": "Do not average the speeds. The slow stretch takes more time, so work out each part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-11",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this result show?",
+   "stimulus": "conduction-velocity-myelin-s3",
+   "options": [
+    "Losing 4% of the myelin slows the signal by 4%",
+    "A damaged stretch also slows the healthy parts after it",
+    "The signal gets smaller after the damage",
+    "A short damaged stretch can cost half the time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In real axons the current may also be too weak to reach threshold in the bare stretch, and then the signal stops there.",
+    "options": [
+     "The time goes from 2.0 to 3.9 ms, almost double.",
+     "The third stretch still takes 0.96 ms.",
+     "It is renewed at full size at each node.",
+     "Right: 4 mm took 2.0 ms, and the other 96 mm took 1.92 ms."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-12",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does an action potential not normally turn around and travel back?",
+   "options": [
+    "The pump pushes ions forward along the axon",
+    "The membrane behind it is refractory",
+    "The current spreads forward and not backward",
+    "The axon has channels on its forward side alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start an impulse in the middle of an axon and it does run both ways. In life it starts at one end.",
+    "options": [
+     "The pump moves ions across the membrane, not along it.",
+     "Right: its Na<sup>+</sup> channels are inactivated, so the current that spreads back cannot start anything.",
+     "It spreads both ways inside the axon.",
+     "The channels are all along the axon."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-13",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An action potential is 100 mV high at the wrist. How high is it at the spinal cord, 80 cm away, in a healthy axon?",
+   "options": [
+    "About 37 mV, after one length constant",
+    "Close to zero",
+    "About 100 mV",
+    "More than 100 mV, since it builds up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Passive spread links one patch to the next. Channels bring it back to full size each time.",
+    "options": [
+     "That is passive spread. An action potential is renewed on the way.",
+     "A graded potential would be. An action potential is made again and again.",
+     "Right: each patch or node makes a full-size one.",
+     "It is all-or-none, so the height stays the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-14",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two nerves have the same number of axons. Test A shows a small response at normal speed. Test B shows a slow response. What is the most likely cause in test A?",
+   "options": [
+    "Many axons have stopped working",
+    "Myelin has been lost all along the nerve",
+    "The axons have become thinner than before",
+    "The nodes have moved closer together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speed tells you about myelin and width. Size tells you how many axons got through.",
+    "options": [
+     "Right: fewer signals arrive, and those that do travel at normal speed.",
+     "Then the response would come late.",
+     "Thinner axons conduct more slowly.",
+     "More stops for each millimeter would slow the signal."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-15",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does myelin speed up conduction? Select all that apply.",
+   "options": [
+    "It raises membrane resistance, so less current leaks out",
+    "It adds more Na<sup>+</sup> channels under the wrap",
+    "It lowers membrane capacitance, so less charge is needed",
+    "It makes the axon wider on the inside"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "From \"Cable properties\": a longer reach and faster charging between the nodes.",
+    "options": [
+     "Right: the current reaches farther along the axon.",
+     "The channels are gathered at the nodes, with few under the myelin.",
+     "Right: the voltage changes sooner.",
+     "The wrap is on the outside. It does not widen the axon."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-16",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has lost myelin in parts of the brain and spinal cord. A hot bath raises body temperature a little, and the symptoms get worse for a while. Which explanation fits? Select all that apply.",
+   "options": [
+    "Warmth dissolves the myelin that is left",
+    "Warm Na<sup>+</sup> channels close sooner, so the weakened current fails at damaged spots",
+    "Warmth slows conduction in healthy axons too",
+    "Warmth uses up the K<sup>+</sup> inside the axons"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A healthy axon has several times the current it needs. A damaged one has little to spare.",
+    "options": [
+     "The symptoms go away after cooling, so nothing was lost.",
+     "Right: a shorter action potential brings less charge, and it was only just enough before.",
+     "In healthy axons warmth speeds it up.",
+     "The concentrations hardly change."
+    ]
+   }
+  },
+  {
+   "id": "hph-conduction-velocity-myelin-17",
+   "unit": "electrical-signals",
+   "topic": "conduction-velocity-myelin",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain in a myelinated axon.",
+   "why": {
+    "correct": "Fast passive spread between the gaps, full renewal at the gaps."
+   },
+   "specific": {
+    "frame": "Na⁺ enters at one ___. Current spreads quickly under the ___. At the next gap it brings the membrane to ___, and a new action potential forms.",
+    "slots": {
+     "a": {
+      "label": "Place",
+      "options": [
+       "node",
+       "dendrite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the axon the action potential forms at the gaps in the myelin."
+      }
+     },
+     "b": {
+      "label": "Cover",
+      "options": [
+       "myelin",
+       "cell body"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The current is already in the axon, past the cell body."
+      }
+     },
+     "c": {
+      "label": "Voltage",
+      "options": [
+       "threshold",
+       "its resting value",
+       "E for K⁺"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is at rest already. It has to be depolarized.",
+       "2": "That is more negative than rest."
+      }
+     }
+    },
+    "model": "Na⁺ enters at one node. Current spreads quickly under the myelin. At the next gap it brings the membrane to threshold, and a new action potential forms."
+   }
+  }
+ ]
+}

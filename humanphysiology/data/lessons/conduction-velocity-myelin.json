@@ -1,0 +1,72 @@
+{
+ "topic": "conduction-velocity-myelin",
+ "hook": "A squid escapes with an axon half a millimeter wide that conducts at about 25 m/s. Your leg has axons 25 times thinner that are several times faster. If yours had no myelin, the nerve to your leg would have to be as thick as a tree trunk.",
+ "prereq": [
+  {
+   "q": "What does a high membrane resistance do to the length constant?",
+   "options": [
+    "Makes it longer",
+    "Makes it shorter",
+    "Has no effect"
+   ],
+   "correct": 0,
+   "why": "Less charge leaks out, so the voltage change reaches farther.",
+   "review": "cable-properties"
+  },
+  {
+   "q": "Why can a patch of axon not fire again right after an action potential?",
+   "options": [
+    "Its Na<sup>+</sup> channels are inactivated",
+    "Its Na<sup>+</sup> has run out",
+    "Its membrane has lost its channels"
+   ],
+   "correct": 0,
+   "why": "This is the absolute refractory period.",
+   "review": "voltage-gated-channels"
+  }
+ ],
+ "figure": {
+  "figure": "conduction-velocity-myelin-myelin",
+  "caption": "The red arrows are the slow steps. Myelin puts them far apart."
+ },
+ "chain": [
+  {
+   "cause": "Na<sup>+</sup> enters at one patch",
+   "effect": "current runs along the inside of the axon"
+  },
+  {
+   "cause": "The current depolarizes the next patch to threshold",
+   "effect": "a new full-size action potential forms there"
+  },
+  {
+   "cause": "The patch behind is refractory",
+   "effect": "the signal moves on in one direction"
+  },
+  {
+   "cause": "Myelin cuts leak and capacitance",
+   "effect": "the current reaches much farther before it must be renewed"
+  }
+ ],
+ "ideas": [
+  "The action potential is renewed all along the axon, so it does not fade.",
+  "Two ways to be fast: a wider axon or myelin.",
+  "Without myelin velocity grows with the square root of the diameter. With myelin it grows in proportion, about 6 m/s for each μm.",
+  "At <b>nodes of Ranvier</b> the signal is renewed. This is saltatory conduction.",
+  "Demyelination slows signals or stops them. Lost axons make the response smaller."
+ ],
+ "misconception": {
+  "wrong": "In a myelinated axon the action potential leaps through the air from node to node.",
+  "right": "Current runs inside the axon, under the myelin. The action potential is renewed at each node, so it only seems to jump."
+ },
+ "check": [
+  "hph-conduction-velocity-myelin-1",
+  "hph-conduction-velocity-myelin-3",
+  "hph-conduction-velocity-myelin-4",
+  "hph-conduction-velocity-myelin-5",
+  "hph-conduction-velocity-myelin-7",
+  "hph-conduction-velocity-myelin-12",
+  "hph-conduction-velocity-myelin-13",
+  "hph-conduction-velocity-myelin-14"
+ ],
+ "summary": "An action potential moves because the current it brings in depolarizes the membrane ahead to threshold. The refractory membrane behind keeps it going one way. Wide axons are faster, and myelin is a far cheaper way to gain speed: it lets current run far under the insulation, and the signal is renewed only at the nodes. When myelin is lost, conduction slows or fails."
+}
