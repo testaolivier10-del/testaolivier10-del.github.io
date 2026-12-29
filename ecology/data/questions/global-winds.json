@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "global-winds-s1": {
+   "kind": "quantitative",
+   "title": "How much water can air hold?",
+   "text": "The table shows the most water vapor that a cubic meter of air can hold at each temperature. In these problems, ignore the change in the volume of the air.",
+   "source": "Standard physical values, rounded",
+   "table": {
+    "caption": "Water vapor in saturated air",
+    "cols": [
+     "Air temperature (°C)",
+     "0",
+     "10",
+     "20",
+     "30"
+    ],
+    "rows": [
+     [
+      "Most water vapor (g/m³)",
+      "4.8",
+      "9.4",
+      "17.3",
+      "30.4"
+     ]
+    ]
+   }
+  },
+  "global-winds-s2": {
+   "kind": "quantitative",
+   "title": "Four stations from the coast of Benin to the Mediterranean",
+   "text": "Rain at four weather stations in northern and western Africa, from south to north.",
+   "source": "Monthly normals, Japan Meteorological Agency (ClimatView), read December 2026",
+   "table": {
+    "caption": "Rain from the equator side to the Mediterranean",
+    "cols": [
+     "Station",
+     "Latitude",
+     "Rain in a year (mm)",
+     "Wettest time",
+     "Driest time"
+    ],
+    "rows": [
+     [
+      "Cotonou",
+      "6° N",
+      "1,365",
+      "May to June, and again in October",
+      "December and January"
+     ],
+     [
+      "Niamey",
+      "13° N",
+      "556",
+      "July to September (420 mm)",
+      "November to February (0 mm)"
+     ],
+     [
+      "Aswan",
+      "24° N",
+      "4",
+      "None",
+      "All year"
+     ],
+     [
+      "Tunis",
+      "37° N",
+      "472",
+      "October to March",
+      "June to August"
+     ]
+    ]
+   }
+  },
+  "global-winds-s3": {
+   "kind": "visual",
+   "title": "Winds on a globe",
+   "text": "The picture shows the main surface winds and the belts where air rises or sinks. It is an average over the year.",
+   "invented": true,
+   "figure": "global-circulation"
+  }
+ },
+ "items": [
+  {
+   "id": "eco-global-winds-1",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens to air when it rises?",
+   "options": [
+    "It expands and cools",
+    "It shrinks and warms",
+    "It expands and warms because it is closer to the sun",
+    "It keeps the temperature that it had at the ground"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cooling is what turns rising moist air into cloud and rain.",
+    "options": [
+     "Right: pressure is lower higher up, so the air spreads out and its temperature drops.",
+     "That happens to sinking air.",
+     "A few kilometers make no difference to the distance from the sun.",
+     "Pressure falls with height, so the air expands and cools."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-2",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Air at 30 °C holds 12.0 g of water vapor per cubic meter. What is its relative humidity, in percent?",
+   "stimulus": "global-winds-s1",
+   "why": {
+    "correct": "$\\frac{12.0}{30.4} = 0.395$, about 39%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      30.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        17.3
+       ]
+      },
+      "why": "You used the limit for 20 °C. The air is at 30 °C."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30.4,
+        12
+       ]
+      },
+      "why": "Turn the fraction over: the water present goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-3",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "That air rises and cools to 10 °C. How many grams of water from one cubic meter turn into cloud drops?",
+   "stimulus": "global-winds-s1",
+   "why": {
+    "correct": "At 10 °C the air can hold 9.4 g. The rest, $12.0 - 9.4 = 2.6$ g, condenses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      12,
+      9.4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9.4,
+      "why": "That is what stays as vapor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-4",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now air at 0 °C that is full of water vapor sinks and warms to 30 °C. No water is added. What is its relative humidity then?",
+   "stimulus": "global-winds-s1",
+   "options": [
+    "100%, because no water left the air",
+    "About 50%, because some of the vapor is lost",
+    "About 16%, because warm air can hold far more",
+    "More than 100%, because warm air has more water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sinking air dries out the ground below it. This is the key to the dry belts.",
+    "options": [
+     "The amount of water is the same, but warm air can hold far more.",
+     "No vapor is lost. Compare 4.8 g with the limit at 30 °C.",
+     "Right: 4.8 g out of a possible 30.4 g is 16%.",
+     "Warm air can hold more. That does not mean it has more."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-5",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The limit rises from 4.8 to 9.4 to 17.3 to 30.4 g/m³. Why does this make warm, moist air such a strong source of rain?",
+   "stimulus": "global-winds-s1",
+   "options": [
+    "Warm air rises faster when it holds less water",
+    "Warm air turns its water into rain without cooling",
+    "Cold air pushes the water out of warm air at the border",
+    "For equal cooling, warm full air drops more water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is one reason why the heaviest rains on Earth fall in the tropics.",
+    "options": [
+     "The table says nothing about speed, and warm air can hold more water.",
+     "Vapor condenses when the air cools below the point where it is full.",
+     "Nothing is pushed out. The air itself cools as it rises.",
+     "Right: from 30 to 20 °C it loses 13.1 g, and from 10 to 0 °C just 4.6 g."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-6",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of Niamey's yearly rain falls in July, August and September?",
+   "stimulus": "global-winds-s2",
+   "why": {
+    "correct": "$\\frac{420}{556} = 0.755$, about 76%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      420,
+      556
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Three months are 25% of the year, but the rain is not spread evenly."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-7",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cotonou has two rain peaks a year and Niamey has one. What explains this?",
+   "stimulus": "global-winds-s2",
+   "options": [
+    "Cotonou has two winters a year",
+    "The rain belt passes Cotonou going north and again going south",
+    "Niamey lies closer to the equator and gets steadier rain",
+    "Rain from the Mediterranean reaches Cotonou in summer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Near the equator side of its path the belt is met twice. At its northern turning point the two visits merge into one.",
+    "options": [
+     "A place at 6° N has no cold season. Its seasons are wet and dry.",
+     "Right: it moves north until about August, near Niamey, and then turns back.",
+     "Niamey lies farther north, and its rain comes in one short season.",
+     "Aswan lies between them and stays dry all year."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-8",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Aswan so dry?",
+   "stimulus": "global-winds-s2",
+   "options": [
+    "It is too hot for clouds to exist",
+    "It lies too far from any water to get rain",
+    "Air sinks there and warms",
+    "The rain belt drops its rain there and then moves on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sinking air is the common cause of dry lands near 20° to 30° latitude.",
+    "options": [
+     "Hot places near the equator have huge clouds.",
+     "Many places far inland get plenty of rain, and the Nile runs past the town.",
+     "Right: Aswan lies under the sinking side of the Hadley cell.",
+     "The belt does not reach that far north."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-9",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "Tunis gets its rain in the winter half of the year. Why then?",
+   "stimulus": "global-winds-s2",
+   "options": [
+    "The wind belts shift south, and westerly storms reach it",
+    "The equatorial rain belt reaches Tunis in December",
+    "Cold air can hold more water than warm air can",
+    "Winter days are shorter, so more water can collect in clouds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The whole pattern of belts follows the overhead sun north and south.",
+    "options": [
+     "Right: in winter the storm track comes south. In summer Tunis lies under sinking air.",
+     "In December that belt lies near or south of the equator.",
+     "It is the other way round.",
+     "Day length does not collect water."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-10",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sailor in 1700 wants to cross the Atlantic from Europe to the Caribbean. Which route uses the winds?",
+   "stimulus": "global-winds-s3",
+   "options": [
+    "Straight west along 50° N",
+    "South to about 20° N, then west with the trade winds",
+    "North past 60° N, then west along the ice",
+    "South to the equator, then west along the calm belt"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ships went out with the trades and came home farther north with the westerlies.",
+    "options": [
+     "The westerlies blow against the ship there.",
+     "Right: the trades blow from the northeast toward the southwest.",
+     "That is the long, cold way, and the winds are no help there.",
+     "Winds are weak and unsteady where the trades meet."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-11",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Air that flows toward the equator in the north does not arrive from straight north. Why does it come from the northeast?",
+   "stimulus": "global-winds-s3",
+   "options": [
+    "Mountains push it to the west",
+    "It is drawn toward the setting sun",
+    "Earth turns under it, so its path bends to the right",
+    "Warm air is heavier than cold air and slides off sideways"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is the Coriolis effect. In the south, paths bend to the left, so the trades there come from the southeast.",
+    "options": [
+     "Mountains steer winds locally. The trades blow over open ocean.",
+     "The sun's place in the sky does not steer the wind.",
+     "Right: seen from the ground, moving air in the north curves to the right.",
+     "Warm air is lighter, and weight does not bend a path sideways."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-12",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In July the overhead sun is north of the equator. What happens to the belts in the picture?",
+   "stimulus": "global-winds-s3",
+   "options": [
+    "They shift to the north",
+    "They shift to the south",
+    "They stay in place, and the rain in each of them gets heavier",
+    "They change places, so that 30° becomes wet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Over land the rain belt can move 10° to 20° of latitude or more. Over the ocean it moves less.",
+    "options": [
+     "Right: the belt of rising air follows the strongest heating, and the dry belts move with it.",
+     "They do that around January.",
+     "The belts move, and that is what makes wet and dry seasons.",
+     "The order of the belts stays the same."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-13",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A point on the equator travels 40,000 km in 24 hours as Earth turns. At 60° N the circle is half as long. How much faster does the equator move than a point at 60° N, in km/h?",
+   "why": {
+    "correct": "Equator: $\\frac{40{,}000}{24} = 1{,}667$ km/h. At 60° N: 833 km/h. The difference is 833 km/h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        40000,
+        24
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        20000,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km/h",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000,
+        24
+       ]
+      },
+      "why": "That is the speed of the equator. Subtract the speed at 60° N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-14",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dry air at 32 °C rises 1.5 km and cools by 10 °C for each kilometer. Write the setup for its new temperature. Then give it in °C.",
+   "why": {
+    "correct": "It cools by $10 \\times 1.5 = 15$ °C, so it is at $32 - 15 = 17$ °C."
+   },
+   "setup": {
+    "answer": "32 - 10 * 1.5",
+    "mistakes": [
+     {
+      "expr": "32 + 10 * 1.5",
+      "why": "Rising air expands and cools. Subtract."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       32,
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "eco-global-winds-15",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Over one region the belt of tropical rain stands at 15° N in August and at 5° S in January. One degree of latitude is 111 km. How many kilometers does the belt move?",
+   "why": {
+    "correct": "From 15° N to 5° S is $15 + 5 = 20$ degrees. $20 \\times 111 = 2{,}220$ km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      111
+     ]
+    },
+    "prob": false,
+    "unit": "km",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        111
+       ]
+      },
+      "why": "You subtracted the latitudes. They lie on opposite sides of the equator, so add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-16",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What belongs to a monsoon climate such as that of western India? Select all that apply.",
+   "options": [
+    "Rain spread evenly over the twelve months",
+    "Winds that reverse between summer and winter",
+    "A dry season caused by lower sunlight in the summer",
+    "Steady trade winds from the same direction in both seasons"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Land heats faster than ocean in summer. Air rises over it, and moist ocean air flows in.",
+    "options": [
+     "Not right: most of it falls in one season.",
+     "Right: they blow in from the ocean in summer and out from the land in winter.",
+     "Not right: summer is the wet season there.",
+     "Not right: the reversal is what defines a monsoon."
+    ]
+   }
+  },
+  {
+   "id": "eco-global-winds-17",
+   "unit": "climate-soils",
+   "topic": "global-winds",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain for the tropics.",
+   "why": {
+    "correct": "Rise, expand, cool, condense. Run it backward for the dry belts."
+   },
+   "specific": {
+    "frame": "Strong sun warms the ground, so the air ___. As it does, it ___, and its water vapor ___.",
+    "slots": {
+     "a": {
+      "label": "The air",
+      "options": [
+       "rises",
+       "sinks"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Warm air is lighter than the air around it, so it rises."
+      }
+     },
+     "b": {
+      "label": "Then it",
+      "options": [
+       "expands and cools",
+       "shrinks and warms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what sinking air does."
+      }
+     },
+     "c": {
+      "label": "The vapor",
+      "options": [
+       "condenses into cloud and rain",
+       "dries up and disappears"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cooler air can hold less vapor, so the extra turns to drops."
+      }
+     }
+    },
+    "model": "Strong sun warms the ground, so the air rises. As it does, it expands and cools, and its water vapor condenses into cloud and rain."
+   }
+  }
+ ]
+}
