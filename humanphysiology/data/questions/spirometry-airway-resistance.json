@@ -1,0 +1,810 @@
+{
+ "stimuli": {
+  "spirometry-airway-resistance-s1": {
+   "kind": "visual",
+   "title": "A spirogram",
+   "text": "The trace shows the air in the lungs of an invented adult: three quiet breaths, one breath in as deep as possible, one breath out as far as possible, and quiet breaths again.",
+   "invented": true,
+   "figure": "spirometry-airway-resistance-spirogram"
+  },
+  "spirometry-airway-resistance-s2": {
+   "kind": "quantitative",
+   "title": "Finding the hidden air",
+   "text": "An invented adult, at the end of a quiet breath out, is connected to a bag with 3.0 L of gas that contains 9.0% helium. Helium hardly enters the blood. After some minutes of breathing from the bag, the helium is 4.8% in both the bag and the lungs. The expiratory reserve volume is 1.3 L.",
+   "invented": true,
+   "table": {
+    "caption": "Helium dilution (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Volume with helium (L)",
+     "Helium (%)"
+    ],
+    "rows": [
+     [
+      "Start",
+      "3.0",
+      "9.0"
+     ],
+     [
+      "After mixing",
+      "3.0 + lungs",
+      "4.8"
+     ]
+    ]
+   }
+  },
+  "spirometry-airway-resistance-s3": {
+   "kind": "quantitative",
+   "title": "Blow as hard and as fast as you can",
+   "text": "Four invented adults of the same age, sex and height filled their lungs and blew out with full force. Total lung capacity is given as a percent of the value expected for them.",
+   "invented": true,
+   "table": {
+    "caption": "Forced breath out (invented data for practice)",
+    "cols": [
+     "Person",
+     "FEV<sub>1</sub> (L)",
+     "FVC (L)",
+     "Total lung capacity (% of expected)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "3.3",
+      "4.0",
+      "101"
+     ],
+     [
+      "Bo",
+      "1.2",
+      "3.0",
+      "122"
+     ],
+     [
+      "Cy",
+      "1.9",
+      "2.2",
+      "61"
+     ],
+     [
+      "Di",
+      "2.0",
+      "3.6",
+      "104"
+     ]
+    ]
+   }
+  },
+  "spirometry-airway-resistance-s4": {
+   "kind": "quantitative",
+   "title": "Where is the resistance?",
+   "text": "Three levels of the airways, with rounded values in a typical adult range. For tubes in parallel, the resistance of the level follows length/(number × radius<sup>4</sup>).",
+   "invented": true,
+   "table": {
+    "caption": "Airways at three levels (invented data for practice)",
+    "cols": [
+     "Level",
+     "Number of airways",
+     "Radius of each (mm)",
+     "Length of each (mm)"
+    ],
+    "rows": [
+     [
+      "Medium bronchi",
+      "16",
+      "2.2",
+      "13"
+     ],
+     [
+      "Small bronchi",
+      "1,000",
+      "0.65",
+      "4.5"
+     ],
+     [
+      "Smallest conducting bronchioles",
+      "65,000",
+      "0.30",
+      "1.7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-spirometry-airway-resistance-1",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the functional residual capacity?",
+   "options": [
+    "The air left in the lungs after a quiet breath out",
+    "The air left in the lungs after the hardest breath out",
+    "The air moved in and out by one ordinary breath",
+    "The air moved by the deepest breath in and out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A capacity is a sum of two or more volumes. This one is the expiratory reserve volume plus the residual volume.",
+    "options": [
+     "Right: it is where lung and chest wall balance, with the muscles relaxed.",
+     "That is the residual volume, which is smaller.",
+     "That is the tidal volume.",
+     "That is the vital capacity."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-2",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the vital capacity, in L?",
+   "stimulus": "spirometry-airway-resistance-s1",
+   "why": {
+    "correct": "From the top of the deepest breath in, 5.4 L, to the bottom of the deepest breath out, 1.0 L: 4.4 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5.4,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 5.4,
+      "why": "That is the total lung capacity. The last 1.0 L cannot be breathed out."
+     },
+     {
+      "value": 3.2,
+      "why": "That starts from the resting level. Vital capacity runs from the very top to the very bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-3",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the expiratory reserve volume, in L?",
+   "stimulus": "spirometry-airway-resistance-s1",
+   "why": {
+    "correct": "It is the extra air a person can push out after a quiet breath out: 2.2 − 1.0 = 1.2 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.2,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 2.2,
+      "why": "That is the functional residual capacity. Subtract the residual volume, 1.0 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-4",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A spirometer measures only air that passes the mouth. Which values on this graph can it not give?",
+   "stimulus": "spirometry-airway-resistance-s1",
+   "options": [
+    "The tidal volume and the two reserve volumes",
+    "The vital capacity and both of the reserve volumes",
+    "The residual volume and the capacities with it",
+    "The volumes of the quiet breaths before the deep breath"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A spirometer shows changes in volume. It does not know where zero is.",
+    "options": [
+     "This air passes the mouth, so the device records it.",
+     "The largest breath passes the mouth from start to finish.",
+     "Right: the last 1.0 L never leaves, so residual, functional residual and total capacity need another method.",
+     "These are the easiest of all to record."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-5",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Scar tissue makes these lungs stiffer. What happens to the level at which quiet breaths end?",
+   "stimulus": "spirometry-airway-resistance-s1",
+   "options": [
+    "It rises, because stiff lungs trap more air",
+    "It falls, because the lungs pull harder inward",
+    "It stays, because the resting level is set by the muscles",
+    "It stays, because the chest wall has not changed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Functional residual capacity is a tug of war between the lungs and the chest wall.",
+    "options": [
+     "Trapped air comes with narrow or floppy airways.",
+     "Right: the two springs now balance at a smaller volume.",
+     "The muscles are relaxed there. Two springs set it.",
+     "The balance shifts when either spring changes."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-6",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the functional residual capacity. Then give the number, in L.",
+   "stimulus": "spirometry-airway-resistance-s2",
+   "why": {
+    "correct": "The helium is all still there: 3.0 × 9.0 = 4.8 × (3.0 + V). So 3.0 + V = 5.6 L, and V = 2.6 L."
+   },
+   "setup": {
+    "answer": "3.0 * 9.0 / 4.8 - 3.0",
+    "mistakes": [
+     {
+      "expr": "3.0 * 9.0 / 4.8",
+      "why": "That is the volume of bag and lungs together. Subtract the 3.0 L of the bag."
+     },
+     {
+      "expr": "3.0 * 4.8 / 9.0",
+      "why": "Upside down. The helium got thinner, so the volume must have grown."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           9
+          ]
+         },
+         4.8
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "tol": 0.04
+    },
+    "units": [
+     "L"
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-7",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the residual volume, in L?",
+   "stimulus": "spirometry-airway-resistance-s2",
+   "why": {
+    "correct": "Functional residual capacity minus expiratory reserve volume: 2.6 − 1.3 = 1.3 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3,
+            9
+           ]
+          },
+          4.8
+         ]
+        },
+        3
+       ]
+      },
+      1.3
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              3,
+              9
+             ]
+            },
+            4.8
+           ]
+          },
+          3
+         ]
+        },
+        1.3
+       ]
+      },
+      "why": "Subtract. The residual volume is what is left after the reserve has also been blown out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-8",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some alveoli lie behind almost closed airways, and the test is stopped early. How does this change the result?",
+   "stimulus": "spirometry-airway-resistance-s2",
+   "options": [
+    "Too high, because less helium has left the bag",
+    "Too high, because the closed parts add volume",
+    "No change, because no helium has been lost",
+    "Too low, because some air never met the helium"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dilution measures only the space the marker reaches. With trapped air, labs prefer a sealed body box, which uses Boyle's law and finds all of the gas.",
+    "options": [
+     "More helium left in the bag looks like a small dilution, and so like small lungs.",
+     "They do hold air, but the helium has not reached it.",
+     "It is, but it has not yet spread into all of the air.",
+     "Right: air that was never mixed is not counted."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-9",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the FEV<sub>1</sub>/FVC of Bo, in percent?",
+   "stimulus": "spirometry-airway-resistance-s3",
+   "why": {
+    "correct": "1.2/3.0 = 0.40 = 40%. The usual value is about 80% in a young adult, and many classes call less than 70% low."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.2,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        1.2
+       ]
+      },
+      "why": "Upside down. The share blown out in the first second cannot be over 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-10",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern does Cy show?",
+   "stimulus": "spirometry-airway-resistance-s3",
+   "options": [
+    "Obstructive, because the FEV<sub>1</sub> is well below that of Ana",
+    "Obstructive, because the FVC is the lowest of the four",
+    "Restrictive, because the little air there is leaves fast",
+    "Healthy, because the ratio is higher than that of Ana"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the ratio first, then the total capacity. A low ratio means obstruction. A low total capacity means restriction.",
+    "options": [
+     "It is low, but so is the FVC. The ratio is 86%.",
+     "A small FVC with a high ratio is not a sign of narrow airways.",
+     "Right: total capacity is 61% of expected, and the ratio, 86%, is not low.",
+     "The ratio is fine, but the lungs hold far too little air."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-11",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the total lung capacity of Bo above the expected value?",
+   "stimulus": "spirometry-airway-resistance-s3",
+   "options": [
+    "Lost recoil lets the chest wall pull the lungs to a larger size",
+    "Slow blowing trains the chest muscles until the lungs have grown",
+    "Narrow airways hold more air than wide airways can",
+    "A low FEV<sub>1</sub> means that the lungs have to be larger than usual"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Obstruction often comes with too much air left in the lungs: a high residual volume, a high functional residual capacity and often a high total capacity.",
+    "options": [
+     "Right: this fits emphysema, and air trapped behind closed airways adds to it.",
+     "Muscle training does not add lung tissue.",
+     "The airways hold very little air. The extra air is in the alveoli.",
+     "Cy also has a low FEV<sub>1</sub>, with small lungs."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-12",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ten minutes after breathing in a drug that acts on β2 receptors, Di has an FEV<sub>1</sub> of 2.9 L and an FVC of 3.8 L. By how many percentage points did the ratio rise?",
+   "stimulus": "spirometry-airway-resistance-s3",
+   "why": {
+    "correct": "Before: 2.0/3.6 = 56%. After: 2.9/3.8 = 76%. The rise is 21 points (20.8 before rounding)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        2.9,
+        3.8
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        2,
+        3.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the percent rise in FEV1. Find the two ratios first and subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-13",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How did the drug speed up the flow of Di?",
+   "stimulus": "spirometry-airway-resistance-s3",
+   "options": [
+    "It made the breathing muscles contract with more force",
+    "It relaxed the smooth muscle around the airways",
+    "It dissolved the scar tissue that narrowed the airways",
+    "It made the elastic fibers in the lungs spring back harder"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A narrowing that opens up quickly is typical of asthma, where tight smooth muscle is much of the problem.",
+    "options": [
+     "The patients already blow with full force, and the receptors on airways are not in these muscles.",
+     "Right: β2 receptors raise cAMP, the muscle lets go, and the radius grows.",
+     "Scar tissue does not go away in ten minutes.",
+     "The fibers have no receptors for this drug."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-14",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times higher is the resistance of the whole level of medium bronchi than that of the smallest bronchioles?",
+   "stimulus": "spirometry-airway-resistance-s4",
+   "why": {
+    "correct": "Medium: 13/(16 × 23.4) = 0.0347. Smallest: 1.7/(65,000 × 0.0081) = 0.0032. The ratio is about 11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        13,
+        {
+         "fn": "mul",
+         "args": [
+          16,
+          {
+           "fn": "pow",
+           "args": [
+            2.2,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1.7,
+        {
+         "fn": "mul",
+         "args": [
+          65000,
+          {
+           "fn": "pow",
+           "args": [
+            0.3,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          13,
+          {
+           "fn": "pow",
+           "args": [
+            2.2,
+            4
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1.7,
+          {
+           "fn": "pow",
+           "args": [
+            0.3,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That compares one airway with one airway. The level has many in parallel, so divide by the number too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-15",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One small bronchiole has a very high resistance. Why does the whole level have so little?",
+   "stimulus": "spirometry-airway-resistance-s4",
+   "options": [
+    "Air moves faster in the smallest airways, so it meets less drag",
+    "The smallest airways are short, and length matters most",
+    "The smallest airways have no smooth muscle to narrow them",
+    "Tens of thousands lie side by side, and the air is shared"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same rule as in blood vessels: adding paths in parallel lowers the resistance.",
+    "options": [
+     "Air moves slowest there, because the total area is so large.",
+     "Radius matters far more, and it works the other way.",
+     "They do have it. The reason is their number.",
+     "Right: many paths in parallel give a low total resistance."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-16",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Smoke damages a third of the smallest bronchioles. Why may FEV<sub>1</sub> still look normal?",
+   "stimulus": "spirometry-airway-resistance-s4",
+   "options": [
+    "This level adds so little that its loss hardly shows",
+    "The other bronchioles grow in number to replace them",
+    "Air no longer needs to pass this level to leave the lung",
+    "Smoke relaxes the muscle around the medium bronchi"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doctors call the small airways a silent zone.",
+    "options": [
+     "Right: it is a small part of the total, so disease can go far here before the test changes.",
+     "New airways do not grow in an adult lung.",
+     "All air from the alveoli passes it.",
+     "Smoke tends to irritate and narrow them."
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-17",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "During an asthma attack an airway narrows to 80% of its radius. By what factor does its resistance rise?",
+   "why": {
+    "correct": "Resistance goes as 1/r<sup>4</sup>: 1/0.80<sup>4</sup> = 1/0.41 = 2.4 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "radiusFlow",
+       "args": [
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "That is 1/0.80. The radius counts to the fourth power."
+     },
+     {
+      "from": {
+       "fn": "radiusFlow",
+       "args": [
+        0.8
+       ]
+      },
+      "why": "That is the factor for flow. Resistance is the inverse, 1/0.41."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-spirometry-airway-resistance-18",
+   "unit": "breathing-mechanics",
+   "topic": "spirometry-airway-resistance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "During a forced breath out, a person with emphysema pushes harder and harder, but the flow stays the same. Which statements explain this? Select all that apply.",
+   "options": [
+    "The push raises the pressure around the airways as well as in the alveoli",
+    "The muscles are too weak to raise the pleural pressure above zero",
+    "Low recoil leaves little extra pressure inside to hold the airways open",
+    "The lung is too stiff to be squeezed any further"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The airways are pressed shut from outside. Breathing out slowly, with less push, can move more air.",
+    "options": [
+     "Right: extra effort drives and squeezes at the same time.",
+     "Not right: a forced breath out raises it well above zero in most people.",
+     "Right: alveolar pressure beats pleural pressure only by the recoil.",
+     "Not right: with emphysema the lung is floppy, not stiff."
+    ]
+   }
+  }
+ ]
+}
