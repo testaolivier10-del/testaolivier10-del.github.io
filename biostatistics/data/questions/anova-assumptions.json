@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "anova-assumptions-s1": {
+   "kind": "quantitative",
+   "title": "Webs at three heights",
+   "text": "A student measures the area of spider webs near the ground, at knee height and at head height in a wood, 12 webs at each height, all by different spiders.",
+   "invented": true,
+   "table": {
+    "caption": "Web area (invented data for practice)",
+    "cols": [
+     "Height",
+     "Webs",
+     "Mean area (cm²)",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Ground",
+      "12",
+      "310",
+      "40"
+     ],
+     [
+      "Knee",
+      "12",
+      "340",
+      "55"
+     ],
+     [
+      "Head",
+      "12",
+      "450",
+      "130"
+     ]
+    ]
+   }
+  },
+  "anova-assumptions-s2": {
+   "kind": "quantitative",
+   "title": "A reading study in 4,500 children",
+   "text": "A group of 4,500 children get one of three kinds of reading glasses at random, 1,500 children for each kind. A test gives each child a reading speed score. The means are 50.1, 51.0 and 50.4 points, with standard deviations near 8.",
+   "invented": true,
+   "table": {
+    "caption": "One-way ANOVA (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "Degrees of freedom",
+     "Mean square",
+     "F",
+     "p"
+    ],
+    "rows": [
+     [
+      "Glasses",
+      "630",
+      "2",
+      "315",
+      "4.88",
+      "0.008"
+     ],
+     [
+      "Within groups",
+      "290,281",
+      "4,497",
+      "64.55",
+      "",
+      ""
+     ],
+     [
+      "Total",
+      "290,911",
+      "4,499",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  "anova-assumptions-s3": {
+   "kind": "quantitative",
+   "title": "When spreads differ: a simulation",
+   "text": "A computer draws 40,000 studies for each row. In every study the three population means are equal, so each rejection at α = 0.05 is a false alarm. In the last three rows, one population has a standard deviation three times as large as the other two.",
+   "source": "LevlPrep simulation, 40,000 studies in each row, normal populations",
+   "table": {
+    "caption": "Ordinary one-way ANOVA with equal means",
+    "cols": [
+     "Group sizes",
+     "Which group has the large spread",
+     "False alarm rate"
+    ],
+    "rows": [
+     [
+      "20, 20, 20",
+      "none",
+      "0.050"
+     ],
+     [
+      "20, 20, 20",
+      "one of them",
+      "0.072"
+     ],
+     [
+      "25, 25, 10",
+      "the group of 10",
+      "0.21"
+     ],
+     [
+      "15, 15, 30",
+      "the group of 30",
+      "0.018"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-anova-assumptions-1",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Divide the largest standard deviation by the smallest. What do you get?",
+   "stimulus": "anova-assumptions-s1",
+   "why": {
+    "correct": "$\\frac{130}{40} = 3.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      130,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          130,
+          40
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the ratio of the variances. The question asks about standard deviations."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        450,
+        310
+       ]
+      },
+      "why": "That compares the means. Compare the spreads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-2",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A common rule of thumb is satisfied when the largest standard deviation is less than twice the smallest. Which test would a careful analyst pick here to compare the means?",
+   "stimulus": "anova-assumptions-s1",
+   "options": [
+    "Ordinary one-way ANOVA, since the design is balanced",
+    "Three pooled t-tests, one for each pair of heights",
+    "Welch's ANOVA, which does not pool the variances",
+    "A paired t-test, since the webs share one wood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With clearly unequal spreads, use Welch's ANOVA.",
+    "options": [
+     "Balance helps, but a ratio of 3.25 is well outside the rule.",
+     "These assume equal spreads too, and add chances for false alarms.",
+     "Right: it allows each group its own spread.",
+     "Each web is by a different spider, so nothing is paired."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-3",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The groups with larger means also have larger spreads. Which other step could make the spreads more alike?",
+   "stimulus": "anova-assumptions-s1",
+   "options": [
+    "Analyze the logarithm of the area",
+    "Change the areas from cm² to mm²",
+    "Subtract the group mean from each area",
+    "Leave out the webs at head height"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When spread grows with the mean, try a log transformation (from Transforming data).",
+    "options": [
+     "Right: a log often evens out spreads that grow with the mean.",
+     "All the standard deviations grow by the same factor, so their ratio stays the same.",
+     "That removes the differences you want to test and leaves the spreads as they are.",
+     "You would lose the very group that stands apart."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-4",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the variation in reading speed goes with the kind of glasses? Write the setup for eta squared, then give its value to at least four decimal places.",
+   "stimulus": "anova-assumptions-s2",
+   "why": {
+    "correct": "$\\eta^2 = \\frac{SS_{between}}{SS_{total}} = \\frac{630}{290911} = 0.0022$, or about 0.2%."
+   },
+   "setup": {
+    "answer": "630 / (630 + 290281)",
+    "mistakes": [
+     {
+      "expr": "290281 / (630 + 290281)",
+      "why": "That is the share <i>within</i> groups. The share between groups has 630 on top."
+     },
+     {
+      "expr": "(630 / 2) / 64.55",
+      "why": "That is F. Eta squared uses the sums of squares."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "anovaSummary",
+      "args": [
+       [
+        50.1,
+        51.0,
+        50.4
+       ],
+       [
+        8,
+        8.2,
+        7.9
+       ],
+       [
+        1500,
+        1500,
+        1500
+       ]
+      ],
+      "pick": "eta2"
+     },
+     "prob": false,
+     "tol": 4e-05
+    }
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-5",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best summary of this result?",
+   "stimulus": "anova-assumptions-s2",
+   "options": [
+    "The glasses matter a great deal, since p is far below 0.05",
+    "The glasses have no effect, since eta squared is close to 0",
+    "The test is not valid, since the group means are so similar",
+    "There is evidence of a difference, but it is a tiny one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Report both: how sure you are that there is a difference, and how large it is.",
+    "options": [
+     "The p-value speaks about evidence, not about size.",
+     "There is evidence of a difference. It is just small.",
+     "Similar means do not break any assumption.",
+     "Right: with 4,500 children even a gap of one point can be detected."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-6",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how large is the largest gap between two means, measured in standard deviations? Use 8 points for the standard deviation.",
+   "stimulus": "anova-assumptions-s2",
+   "why": {
+    "correct": "$\\frac{51.0 - 50.1}{8} = 0.11$ standard deviations. Most of the difference between two children has nothing to do with their glasses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        51.0,
+        50.1
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the gap in points. Divide by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-7",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 1,000 studies like those in the third row, about how many would raise a false alarm?",
+   "stimulus": "anova-assumptions-s3",
+   "why": {
+    "correct": "$1000 \\times 0.21 = 210$, when 50 were planned."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.21
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is what α = 0.05 promises. The third row shows what really happens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-8",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the third row so bad?",
+   "stimulus": "anova-assumptions-s3",
+   "options": [
+    "Three groups are too many when their sizes are not equal",
+    "The pooled variance leans on the calm groups, so it is too small",
+    "The group of 10 is too small for a mean to be worked out",
+    "The means of the three populations are far from each other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The large spread sits in the small group. Its mean jumps around a lot, but the pooled variance hardly shows that.",
+    "options": [
+     "The last row also has three unequal groups, and its rate is low.",
+     "Right: the wild group has few units, so pooling hides its spread, and F comes out too large.",
+     "A mean can be worked out from 10 values.",
+     "They are equal in every row."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-9",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which lesson for planning a study follows from the table?",
+   "stimulus": "anova-assumptions-s3",
+   "options": [
+    "Give the most units to the group with the smallest spread",
+    "Use groups of about 20, since larger ones do not help much",
+    "Keep group sizes equal, so unequal spreads do less harm",
+    "Raise α to 0.21, so the promised and real rates agree"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Balance is cheap protection.",
+    "options": [
+     "That is the third row, the worst one.",
+     "The table does not compare small and large studies.",
+     "Right: with equal sizes the rate rose from 5% to about 7%, not to 21%.",
+     "That accepts the false alarms in place of preventing them."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-10",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Three pots with different soils hold 10 seedlings each. An ANOVA uses n = 10 for each soil. Which assumption fails most clearly?",
+   "options": [
+    "Normal populations, because 10 is a small number",
+    "Independence, because each soil has one pot",
+    "Equal spreads, because the soils are not the same",
+    "Random sampling, because seedlings are not people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is pseudoreplication. No other test repairs it. The fix is more pots.",
+    "options": [
+     "Ten values without strong skew would be fine.",
+     "Right: seedlings in a pot share their water, light and luck. There is one real unit per soil.",
+     "Different soils can still give equal spreads.",
+     "The assumption is about units of any kind."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-11",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list names the assumptions of ordinary one-way ANOVA?",
+   "options": [
+    "Independent units, roughly normal groups, similar spreads",
+    "Independent units, equal means, skewed groups",
+    "Paired units, roughly normal groups, equal sizes",
+    "Large groups, equal sizes, a normal response overall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Independence matters most, then spreads, then the normal shape.",
+    "options": [
+     "Right: the same three as for the pooled t-test.",
+     "Equal means are the null hypothesis, not an assumption of the design.",
+     "Pairs would break independence, and sizes may differ.",
+     "The values must be roughly normal inside each group, not all together."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-12",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A paper reports F(3, 28) = 4.0 and no sums of squares. Since $F = \\frac{SS_{between}/3}{SS_{within}/28}$, the two sums are in the ratio 12 to 28. What is eta squared?",
+   "why": {
+    "correct": "$\\eta^2 = \\frac{12}{12 + 28} = 0.30$. In general, $\\eta^2 = \\frac{F \\times df_1}{F \\times df_1 + df_2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        28
+       ]
+      },
+      "why": "Divide by the total, 12 + 28, not by the part within groups."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        32
+       ]
+      },
+      "why": "Multiply F by its 3 degrees of freedom first: 4.0 × 3 = 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-13",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a study of 4 groups, SS between = 900, MS within = 81.5 and SS total = 3834. Omega squared is $\\frac{SS_{between} - (k - 1)MS_{within}}{SS_{total} + MS_{within}}$. Write the setup, then give its value.",
+   "why": {
+    "correct": "$\\frac{900 - 244.5}{3915.5} = 0.167$. Eta squared is $\\frac{900}{3834} = 0.235$, which is a bit too hopeful."
+   },
+   "setup": {
+    "answer": "(900 - 3 * 81.5) / (3834 + 81.5)",
+    "mistakes": [
+     {
+      "expr": "900 / (900 + 2934)",
+      "why": "That is eta squared. Omega squared takes off the part that chance would give."
+     },
+     {
+      "expr": "(900 - 4 * 81.5) / (3834 + 81.5)",
+      "why": "With 4 groups, k − 1 is 3."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         900,
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           81.5
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         3834,
+         81.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-14",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Eta squared is 0.40 in a study of hearing loss in three jobs. Which statements are correct? Select all that apply.",
+   "options": [
+    "In this sample, 40% of the variation in hearing loss lies between the jobs",
+    "In this sample, 40% of the workers have hearing loss because of their job",
+    "In this sample, 60% of the variation is among workers with the same job",
+    "There is a 40% chance that the three population means differ from each other"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Eta squared splits the variation in the sample. It counts neither people nor chances.",
+    "options": [
+     "Right: that is what the share means.",
+     "It is a share of variation, not a share of people, and it shows no cause.",
+     "Right: the rest of the total lies within the groups.",
+     "Eta squared is not a probability."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-15",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four groups of 6 fish each have standard deviations 3, 4, 3 and 5. One of 24 values is an extreme outlier with no recording error. What is a sensible next step?",
+   "options": [
+    "Delete the outlier and report the ANOVA of the other 23 fish",
+    "Report the ANOVA and leave out any mention of that fish",
+    "Give up, since ANOVA needs groups of 30 or more",
+    "Run the ANOVA with and without it, and report both results"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Another choice is a test based on ranks, which comes later in this chapter.",
+    "options": [
+     "A real value may not be dropped because it is awkward.",
+     "A reader needs to know about it.",
+     "Small groups are fine if they show no strong skew or outliers.",
+     "Right: if the conclusion changes, it rests on one fish, and readers should know."
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-16",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study has SS between = 60 and SS within = 140, so eta squared is 0.30. With a better instrument the same units would give the same means, but SS within would fall to 70. What would eta squared be?",
+   "why": {
+    "correct": "The total falls too: $\\frac{60}{60 + 70} = 0.46$. Less noise in the measurements means that the groups account for a larger share."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      130
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "The total is not fixed. It falls from 200 to 130."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        70
+       ]
+      },
+      "why": "Divide by the total, 60 + 70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-anova-assumptions-17",
+   "unit": "anova-one-way",
+   "topic": "anova-assumptions",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three clinics have group sizes 40, 12 and 11 and standard deviations 4, 9 and 10. Ordinary ANOVA gives p = 0.02 and Welch's ANOVA gives p = 0.11. Complete the report.",
+   "why": {
+    "correct": "Decide on the method from the design and the spreads, before you see which p-value you like."
+   },
+   "specific": {
+    "frame": "The better choice is {a}, because {b}.",
+    "slots": {
+     "a": {
+      "label": "The test to trust",
+      "options": [
+       "Welch's ANOVA, p = 0.11",
+       "ordinary ANOVA, p = 0.02",
+       "the average of the two p-values"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its pooled variance leans on the clinic with 40 patients and the smallest spread.",
+       "2": "Averages of p-values from two tests have no clear meaning."
+      }
+     },
+     "b": {
+      "label": "The reason",
+      "options": [
+       "the small groups have the large spreads",
+       "the larger p-value is safer to report",
+       "the groups have different means"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pick a method by its assumptions, not by its result.",
+       "2": "That is the question, not a reason to pick a test."
+      }
+     }
+    },
+    "model": "The better choice is Welch's ANOVA, p = 0.11, because the small groups have the large spreads."
+   }
+  }
+ ]
+}

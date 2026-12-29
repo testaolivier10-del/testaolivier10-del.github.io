@@ -1,0 +1,55 @@
+<p>An observer times bees on the flowers of three plants. On thyme, 30 visits last 12 seconds on average, with a standard deviation of 2. On clover, 24 visits average 13.5 seconds, with a standard deviation of 3. On foxglove there are just 8 visits, with a mean of 17 seconds and a standard deviation of 9 (invented data, each visit by a different bee). An ordinary ANOVA gives p = 0.007. Should you believe it?</p>
+
+<h2>What ANOVA assumes</h2>
+<p>One-way ANOVA is the pooled t-test for more groups, and it leans on the same three things.</p>
+<table class="compare">
+<thead><tr><th>Assumption</th><th>How to check</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Units are independent</th><td>Read the design: one value per unit, no shared pots, cages or families</td><td>Very serious. No other test on the same values fixes it. Average within each pot or cage, or use a design from the next chapter.</td></tr>
+<tr><th>Spreads are similar</th><td>Compare the standard deviations. Look at box plots.</td><td>Serious if group sizes differ. Use Welch's ANOVA or a transformation.</td></tr>
+<tr><th>Values are roughly normal inside each group</th><td>Look for strong skew and outliers in each group</td><td>Mild in larger groups. In small groups use a transformation or ranks.</td></tr>
+</tbody>
+</table>
+<p>The values must be roughly normal <i>inside</i> each group. All the values together may well have two or three peaks, if the means differ. So subtract the group mean from each value first, and then draw one graph of what is left.</p>
+
+<h2>Unequal spreads: when do they matter?</h2>
+<p>A common rule of thumb says that spreads are similar enough if the largest standard deviation is less than twice the smallest. Other books compare variances, for example with a limit of 3. Small samples make either rule shaky, because their standard deviations jump around by chance. There are also tests for equal variances, such as Levene's test, but many statisticians prefer to look at the numbers and choose a safe method.</p>
+<figure id="fig-false" data-fig="anova-assumptions-false-alarms"><figcaption>Our simulation: 40,000 studies for each bar, with equal means every time. The large spread is three times the others.</figcaption></figure>
+<p>In a <b>balanced design</b>, where all groups have the same size, unequal spreads do little harm. The danger is a small group with a large spread. The pooled variance is then dominated by the big, calm groups. It is too small for the wild one, F comes out too large, and false alarms multiply. If the large spread sits in the largest group, the error goes the other way, and real differences are missed.</p>
+<p><b>Welch's ANOVA</b> does for several groups what Welch's t-test does for two. It does not pool, and gives more weight to the means that are known more precisely. Programs work out its F and its second number of degrees of freedom, which is often a decimal. When the spreads happen to be equal, you lose very little by using it.</p>
+
+<div class="worked">
+<p><b>Worked problem: the bees.</b> Which analysis fits, and what does it say?</p>
+<p><b>1. Independence.</b> Each visit is by a different bee. Fine.</p>
+<p><b>2. Spreads.</b> $\frac{9}{2} = 4.5$, far more than 2.</p>
+<p><b>3. Sizes.</b> 30, 24 and 8. The smallest group has the largest spread, which is the dangerous pattern.</p>
+<p><b>4. Choice.</b> Welch's ANOVA. A program gives F = 3.12 with 2 and 16.0 degrees of freedom, and p = 0.072.</p>
+<p><b>5. Conclude.</b> At α = 0.05 these data do not show that mean visit time differs among the plants. The p = 0.007 from the ordinary ANOVA rested on a pooled standard deviation of 3.9 seconds, which is much too small for foxglove. More visits to foxglove would help.</p>
+</div>
+
+<h2>How much is explained?</h2>
+<p>F and p tell you how strong the evidence is. They do not tell you how large the differences are. For that, go back to the sums of squares. <b>Eta squared</b> is the share of the total variation that lies between the groups:</p>
+<p>$$\eta^2 = \frac{SS_{between}}{SS_{total}}$$</p>
+<p>It runs from 0 (all group means equal) to 1 (no scatter inside the groups).</p>
+<aside class="bst-preview"><p>Preview: many programs print this share under the name R². It comes back, with the same meaning, in the chapter on regression.</p></aside>
+<figure id="fig-share" data-fig="anova-assumptions-share"><figcaption>All three studies have p below 0.05. The groups explain very different shares of the variation.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: the balance study.</b> Its table had SS between = 900, SS within = 2934 and MS within = 81.5, with 4 groups. How much did the warm-ups explain?</p>
+<p><b>1. Total.</b> $900 + 2934 = 3834$.</p>
+<p><b>2. Eta squared.</b> $\frac{900}{3834} = 0.23$.</p>
+<p><b>3. Reading.</b> About 23% of the variation in balance time in this sample lies between the warm-ups. The other 77% lies among people who did the same warm-up.</p>
+<p><b>4. Correct for chance.</b> Sample means differ a little even when a treatment does nothing, so eta squared runs too high, above all in small studies. <b>Omega squared</b> takes that part away: $\omega^2 = \frac{SS_{between} - (k - 1)MS_{within}}{SS_{total} + MS_{within}} = \frac{900 - 3 \times 81.5}{3834 + 81.5} = 0.17$.</p>
+</div>
+<p>Is 0.23 a lot? It depends on the question. Rough labels exist (0.01 small, 0.06 medium, 0.14 large), but they come from psychology and know nothing about your subject. The means in their own units say more: 57 seconds after balance drills and 45 after jogging.</p>
+<p>Eta squared also depends on the study. Pick very different doses, or very similar animals, and it goes up. So compare it between studies with care.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Checking all the values together for a normal shape.</b> Check them inside the groups.</li>
+<li><b>Worrying about shape and forgetting the design.</b> Seedlings that share a pot do far more damage than a little skew.</li>
+<li><b>Calling an effect large because p is small.</b> Look at eta squared and at the means.</li>
+<li><b>Reading eta squared as a share of people.</b> It is a share of variation.</li>
+<li><b>Dividing by SS within.</b> Eta squared divides by the total.</li>
+<li><b>Trying several tests and keeping the best p-value.</b> Choose from the design and the spreads.</li>
+</ul>

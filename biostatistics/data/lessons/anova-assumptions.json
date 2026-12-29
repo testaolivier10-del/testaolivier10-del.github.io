@@ -1,0 +1,71 @@
+{
+ "topic": "anova-assumptions",
+ "hook": "Two studies report the same small p-value. In one, the treatment explains most of the differences between animals. In the other it explains two parts in a thousand. And a third small p-value may be a false alarm that the test itself produced. How do you tell them apart?",
+ "prereq": [
+  {
+   "q": "When is Welch's t-test a better choice than the pooled one?",
+   "options": [
+    "When the two spreads differ",
+    "When the two means differ",
+    "When the data are paired"
+   ],
+   "correct": 0,
+   "why": "Pooling assumes one common variance.",
+   "review": "welch-t"
+  },
+  {
+   "q": "Which two parts make up the total sum of squares?",
+   "options": [
+    "Between groups and within groups",
+    "F and the p-value",
+    "The mean and the variance"
+   ],
+   "correct": 0,
+   "why": "They add up exactly.",
+   "review": "anova-table-f"
+  }
+ ],
+ "figure": {
+  "figure": "anova-assumptions-false-alarms",
+  "caption": "Unequal spreads do little harm in equal groups, and a lot when the small group has the large spread."
+ },
+ "chain": [
+  {
+   "cause": "ANOVA pools the variances of all groups",
+   "effect": "it assumes that the spreads are about equal"
+  },
+  {
+   "cause": "A small group has a much larger spread than the big ones",
+   "effect": "the pooled variance is too small for it, and false alarms multiply"
+  },
+  {
+   "cause": "Welch's ANOVA gives each group its own variance",
+   "effect": "the false alarm rate stays close to α"
+  },
+  {
+   "cause": "The test says that means differ",
+   "effect": "eta squared says what share of the variation the groups account for"
+  }
+ ],
+ "ideas": [
+  "Assumptions: independent units, roughly normal values inside each group, similar spreads.",
+  "Rule of thumb: largest <i>s</i> less than twice the smallest. Some classes use a variance ratio of 3.",
+  "Unequal spreads: Welch's ANOVA or a transformation. No test repairs units that are not independent.",
+  "$\\eta^2 = \\frac{SS_{between}}{SS_{total}}$: the share of the variation that lies between groups."
+ ],
+ "misconception": {
+  "wrong": "A small p-value means that the groups explain a lot.",
+  "right": "With enough units, a tiny difference gives a tiny p-value. Read eta squared and the means for the size."
+ },
+ "check": [
+  "bst-anova-assumptions-1",
+  "bst-anova-assumptions-2",
+  "bst-anova-assumptions-3",
+  "bst-anova-assumptions-4",
+  "bst-anova-assumptions-5",
+  "bst-anova-assumptions-10",
+  "bst-anova-assumptions-12",
+  "bst-anova-assumptions-15"
+ ],
+ "summary": "Before you trust an ANOVA, ask whether the units are independent, whether each group is roughly normal and whether the spreads are alike. Equal group sizes protect you, and Welch's ANOVA handles unequal spreads. After the test, eta squared tells you how much of the variation the groups account for."
+}
