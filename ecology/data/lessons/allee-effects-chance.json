@@ -1,0 +1,71 @@
+{
+ "topic": "allee-effects-chance",
+ "hook": "In 1916 nearly 2,000 heath hens lived on Martha's Vineyard. It was their last island, and the birds were protected. Then came one fire and one hard winter, and fewer than 100 were left. They recovered a little, but by 1928 there was a single male. He called on the breeding ground, and no other bird was there to answer.",
+ "prereq": [
+  {
+   "q": "In the logistic model, when is growth per head highest?",
+   "options": [
+    "When <i>N</i> is close to 0",
+    "At half of <i>K</i>",
+    "At <i>K</i>"
+   ],
+   "correct": 0,
+   "why": "The line starts at <i>r</i> and falls to 0 at <i>K</i>.",
+   "review": "logistic-growth"
+  },
+  {
+   "q": "What sets a stochastic model apart?",
+   "options": [
+    "It includes chance, so runs differ",
+    "It has more than two parameters",
+    "It gives the same result each time"
+   ],
+   "correct": 0,
+   "why": "With chance in the model, the same start can end in many ways.",
+   "review": "ecological-models"
+  }
+ ],
+ "figure": {
+  "figure": "allee-effects-chance-curve",
+  "caption": "With an Allee effect, growth per head is low or negative when numbers are small."
+ },
+ "chain": [
+  {
+   "cause": "A population becomes small",
+   "effect": "mates and helpers are hard to find, so each member does worse"
+  },
+  {
+   "cause": "Growth per head falls below zero",
+   "effect": "numbers drop further: the population is under its Allee threshold"
+  },
+  {
+   "cause": "Few individuals are left",
+   "effect": "the luck of each one, and the sex of each young, can decide the end"
+  },
+  {
+   "cause": "A bad year hits all of them at once",
+   "effect": "a population that was hanging on may disappear"
+  }
+ ],
+ "ideas": [
+  "Allee effect: at low numbers, growth per head <i>rises</i> with numbers.",
+  "Strong Allee effect: there is a threshold with decline below it. Weak: growth is slower when numbers are low, but still positive.",
+  "Demographic stochasticity is luck of single lives. It fades as <i>N</i> grows.",
+  "Environmental stochasticity is luck of whole years. More individuals in one place do not remove it."
+ ],
+ "misconception": {
+  "wrong": "If a rare species stops being hunted, its numbers are sure to recover.",
+  "right": "Below an Allee threshold they may keep falling, and chance alone can end a very small population."
+ },
+ "check": [
+  "eco-allee-effects-chance-2",
+  "eco-allee-effects-chance-3",
+  "eco-allee-effects-chance-4",
+  "eco-allee-effects-chance-6",
+  "eco-allee-effects-chance-7",
+  "eco-allee-effects-chance-8",
+  "eco-allee-effects-chance-12",
+  "eco-allee-effects-chance-14"
+ ],
+ "summary": "Small populations face dangers that large ones do not. With an Allee effect each member does worse when there are few, and below a threshold the population shrinks away. Chance adds to this. The luck of single lives (demographic stochasticity) matters most in small groups. Good and bad years (environmental stochasticity) strike groups of any size, so several separate populations are safer than one."
+}

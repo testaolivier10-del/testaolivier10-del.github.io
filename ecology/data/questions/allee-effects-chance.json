@@ -1,0 +1,797 @@
+{
+ "stimuli": {
+  "allee-effects-chance-s1": {
+   "kind": "quantitative",
+   "title": "Terns on a sandbar",
+   "text": "Terns nest close together and chase off gulls as a group. Growth per bird was estimated for colonies of six sizes. Conditions stay the same from year to year.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in tern colonies (invented data for practice)",
+    "cols": [
+     "Birds in the colony",
+     "Growth per bird per year"
+    ],
+    "rows": [
+     [
+      "10",
+      "−0.20"
+     ],
+     [
+      "20",
+      "0.00"
+     ],
+     [
+      "50",
+      "0.14"
+     ],
+     [
+      "100",
+      "0.20"
+     ],
+     [
+      "200",
+      "0.10"
+     ],
+     [
+      "300",
+      "0.00"
+     ]
+    ]
+   }
+  },
+  "allee-effects-chance-s2": {
+   "kind": "quantitative",
+   "title": "Tree frogs in winter",
+   "text": "Three ponds hold 2, 4 and 10 tree frogs. In a usual winter each frog has a chance of 0.5 to live until spring, and the fate of one frog does not depend on the others. Once in 20 winters, on average, a deep freeze kills all frogs in all ponds.",
+   "invented": true,
+   "table": {
+    "caption": "Three frog ponds (invented data for practice)",
+    "cols": [
+     "Pond",
+     "Frogs in fall",
+     "Expected to live, usual winter"
+    ],
+    "rows": [
+     [
+      "First",
+      "2",
+      "1"
+     ],
+     [
+      "Second",
+      "4",
+      "2"
+     ],
+     [
+      "Third",
+      "10",
+      "5"
+     ]
+    ]
+   }
+  },
+  "allee-effects-chance-s3": {
+   "kind": "quantitative",
+   "title": "The last heath hens",
+   "text": "Heath hens once lived along the east coast of the United States. By 1907 they were left on one island, Martha's Vineyard, where a reserve was set up. In May 1916 a fire crossed the breeding grounds. A winter with many hawks followed.",
+   "source": "Bird Observer magazine, February 2015, \"The Life and Death of the Heath Hen\"",
+   "table": {
+    "caption": "Heath hens on Martha's Vineyard",
+    "cols": [
+     "Year",
+     "Birds (estimates)"
+    ],
+    "rows": [
+     [
+      "1907",
+      "77"
+     ],
+     [
+      "1910",
+      "300"
+     ],
+     [
+      "Early 1916",
+      "nearly 2,000"
+     ],
+     [
+      "1917",
+      "fewer than 100"
+     ],
+     [
+      "1920",
+      "over 400"
+     ],
+     [
+      "1928",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-allee-effects-chance-1",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which observation describes an Allee effect?",
+   "options": [
+    "Each animal has more young as the crowd around it thins out",
+    "A frost kills the same share of a small and a large group",
+    "Each animal has more young when a small group gets larger",
+    "A large group grows by more animals than a small group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At low numbers the usual rule is turned around: fewer is worse for each one.",
+    "options": [
+     "That is ordinary density dependence, as in the logistic model.",
+     "That is density independence.",
+     "Right: at low numbers, company helps.",
+     "Totals do not tell you. Compare growth per head."
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-2",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many birds per year does a colony of 50 add?",
+   "stimulus": "allee-effects-chance-s1",
+   "why": {
+    "correct": "$50 \\times 0.14 = 7$ birds per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.14
+     ]
+    },
+    "prob": false,
+    "unit": "birds/year",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.14,
+      "why": "That is the growth per bird. Multiply by the 50 birds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-3",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A storm leaves 15 birds on the sandbar. What does the table predict?",
+   "stimulus": "allee-effects-chance-s1",
+   "options": [
+    "Fast recovery, since there is now plenty of room",
+    "A slow slide toward zero",
+    "A steady colony of 15",
+    "Growth back to 20, and then a stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Under the Allee threshold, a decline feeds itself.",
+    "options": [
+     "Room does not help if the few birds cannot keep the gulls away.",
+     "Right: below 20 birds the growth per bird is negative, and it gets worse as they become fewer.",
+     "Growth is zero at 20 and at 300, not at 15.",
+     "From 15 the number moves down, away from 20."
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-4",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The colony is in balance at 20 birds and at 300. How do these two points differ?",
+   "stimulus": "allee-effects-chance-s1",
+   "options": [
+    "Both pull the number back after a small push",
+    "Growth per bird is highest at both",
+    "Numbers move toward 20 and away from 300",
+    "Numbers move away from 20 and toward 300"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The lower point is a tipping point. The upper one is the carrying capacity.",
+    "options": [
+     "That holds at 300. At 20 a push is made larger.",
+     "It is zero at both. The highest value is at 100.",
+     "It is the other way round. Check the signs on each side.",
+     "Right: at 20 a small push grows, and at 300 it is corrected."
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-5",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Managers start a new colony with young terns on a like sandbar. One in four leaves in the first week. What is the smallest number to release so that more than 20 stay?",
+   "stimulus": "allee-effects-chance-s1",
+   "why": {
+    "correct": "$20/0.75 = 26.7$, so release at least 27 birds. Then $27 \\times 0.75 = 20.25$, just over 20. Any careful plan would add a wide margin."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        20,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "birds",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Five of the 20 would leave. Then 15 are left, too few."
+     },
+     {
+      "value": 25,
+      "why": "Adding a quarter of 20 is not enough: 25 × 0.75 = 18.75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-6",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a usual winter, what is the chance that all 4 frogs of the second pond die?",
+   "stimulus": "allee-effects-chance-s2",
+   "why": {
+    "correct": "$0.5^4 = 0.0625$, about 1 in 16."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance for one frog. All four must die: multiply."
+     },
+     {
+      "value": 2,
+      "why": "Multiply the chances. Adding them gives a number above 1, which no chance can be."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-7",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "And all 10 frogs of the third pond, in a usual winter?",
+   "stimulus": "allee-effects-chance-s2",
+   "why": {
+    "correct": "$0.5^{10} = 0.00098$, about 1 in 1,000. A few more frogs cut this risk a lot."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 3e-05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      "why": "That is the pond with 4 frogs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-8",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now count the deep freeze too. Write the setup for the chance that the pond with 10 frogs is empty after one winter. Then give the number.",
+   "stimulus": "allee-effects-chance-s2",
+   "why": {
+    "correct": "Either the freeze comes (0.05), or it does not (0.95) and all ten die anyway (0.00098). $0.05 + 0.95 \\times 0.00098 = 0.051$."
+   },
+   "setup": {
+    "answer": "1/20+(19/20)*0.5^10",
+    "mistakes": [
+     {
+      "expr": "(1/20)*0.5^10",
+      "why": "That needs both to happen. One of them is enough to empty the pond."
+     },
+     {
+      "expr": "0.5^10",
+      "why": "That leaves out the freeze."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       0.05,
+       {
+        "fn": "mul",
+        "args": [
+         0.95,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           10
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.0005
+    }
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-9",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A land trust can either raise the third pond to 100 frogs or bring 10 frogs to a far valley that has its own weather. Which plan does more against total loss?",
+   "stimulus": "allee-effects-chance-s2",
+   "options": [
+    "The far valley, since its winters differ",
+    "More frogs, since 100 separate deaths are close to impossible",
+    "Both do the same, since the risk is 0.05 in each case",
+    "Neither, since a freeze is a matter of chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Numbers protect against individual bad luck. Separate places protect against bad years.",
+    "options": [
+     "Right: the main risk left is bad weather, and more frogs in one place share the same weather.",
+     "The chance of ten separate deaths is already tiny. The freeze kills 100 as surely as 10.",
+     "Two valleys with separate weather would rarely freeze in the same winter.",
+     "The chance of losing the last frog can be changed a great deal."
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-10",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the birds multiply per year, on average, from 1907 to 1910?",
+   "stimulus": "allee-effects-chance-s3",
+   "why": {
+    "correct": "$\\left(\\frac{300}{77}\\right)^{1/3} = 3.90^{1/3} = 1.57$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        300,
+        77
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        77
+       ]
+      },
+      "why": "That is the factor for all three years. Take the cube root."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          300,
+          77
+         ]
+        },
+        3
+       ]
+      },
+      "why": "Growth multiplies. Take the cube root, do not divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-11",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Take 2,000 birds before the fire and 100 after the winter. What percent were lost?",
+   "stimulus": "allee-effects-chance-s3",
+   "why": {
+    "correct": "$\\frac{2000 - 100}{2000} = 95\\%$. Since fewer than 100 were left, the true loss was a little larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1900,
+        2000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the share left. The question asks for the share lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-12",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the last years there were too few females. Which pair of labels fits the fire of 1916 and a chance surplus of male chicks?",
+   "stimulus": "allee-effects-chance-s3",
+   "options": [
+    "Demographic, then environmental",
+    "Environmental for the two of them",
+    "Environmental, then demographic",
+    "Demographic for the two of them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask whether one event hit all of them, or whether each had its own luck.",
+    "options": [
+     "The two are swapped.",
+     "The sex of each chick is settled one bird at a time.",
+     "Right: the fire hit the whole flock. The surplus came from the luck of single birds.",
+     "A fire changes the chances of all birds at once."
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-13",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about chance.",
+   "why": {
+    "correct": "The first kind of chance is demographic stochasticity, the second is environmental stochasticity."
+   },
+   "specific": {
+    "frame": "Chance in who lives and dies averages out in ___ populations. A drought year hits ___. To guard against drought, it helps to have several populations in ___.",
+    "slots": {
+     "a": {
+      "label": "Averages out in",
+      "options": [
+       "large",
+       "small"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With few individuals, one bad break counts for much."
+      }
+     },
+     "b": {
+      "label": "A drought hits",
+      "options": [
+       "small and large populations alike",
+       "small populations alone",
+       "large populations alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The weather changes the chances of each individual, however many there are.",
+       "2": "It reaches the small ones too."
+      }
+     },
+     "c": {
+      "label": "Populations in",
+      "options": [
+       "different places",
+       "one place"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They would share the same drought."
+      }
+     }
+    },
+    "model": "Chance in who lives and dies averages out in large populations. A drought year hits small and large populations alike. To guard against drought, it helps to have several populations in different places."
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-14",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Smooth cordgrass is pollinated by wind. In Willapa Bay, Washington, flowers in thick meadows had 6.31 pollen grains per stigma lobe, and flowers of plants standing alone had 0.69 (Davis and others, 2004). How many times as much pollen did meadow flowers get?",
+   "why": {
+    "correct": "$6.31/0.69 = 9.1$ times. Lone plants set far fewer seeds, which slowed the spread of this invading grass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.31,
+      0.69
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.31,
+        0.69
+       ]
+      },
+      "why": "That is the difference. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-15",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A model with an Allee threshold <i>A</i> is $\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)\\left(\\frac{N}{A} - 1\\right)$. For a goose, <i>r</i> = 0.30 per year, <i>K</i> = 500 and <i>A</i> = 50. Write the setup for the growth of a flock of 25, in geese per year. Then give the number, with its sign.",
+   "why": {
+    "correct": "$0.30 \\times 25 \\times 0.95 \\times (0.5 - 1) = 7.125 \\times (-0.5) = -3.6$ geese per year. The flock shrinks, since 25 is below 50."
+   },
+   "setup": {
+    "answer": "0.30*25*(1-25/500)*(25/50-1)",
+    "mistakes": [
+     {
+      "expr": "0.30*25*(1-25/500)",
+      "why": "That is the logistic part. The last bracket is missing, and it makes the answer negative."
+     },
+     {
+      "expr": "0.30*25*(1-25/500)*(25/50)",
+      "why": "Subtract 1 in the last bracket: 25/50 − 1 = −0.5."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "logisticRate",
+        "args": [
+         0.3,
+         25,
+         500
+        ]
+       },
+       -0.5
+      ]
+     },
+     "prob": false,
+     "unit": "geese/year",
+     "askUnit": false,
+     "tol": 0.06
+    },
+    "units": [
+     "geese",
+     "year"
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-16",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chance in single lives makes growth per head jump about from year to year. The size of these jumps falls with $1/\\sqrt{N}$. In a herd of 16 deer the typical jump is 0.20. What is it in a herd of 400?",
+   "why": {
+    "correct": "$400/16 = 25$ times as many deer, so the jump is $\\sqrt{25} = 5$ times smaller: $0.20/5 = 0.04$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          16,
+          400
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.2,
+        25
+       ]
+      },
+      "why": "The jump falls with the square root of <i>N</i>, not with <i>N</i>."
+     },
+     {
+      "value": 1,
+      "why": "More deer make chance count less, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-17",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts about a species make an Allee effect likely? Select all that apply.",
+   "options": [
+    "Its young compete hard for food in crowded years",
+    "Its hunters bring down large prey as a pack",
+    "Its eggs hatch in any soil and need no care",
+    "Its females can produce young without mating"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Look for something that several do better than one: finding mates, defense, hunting, keeping warm.",
+    "options": [
+     "That makes crowding harmful, the usual kind of density dependence.",
+     "Right: a pack that is too small fails at this, so each member does worse.",
+     "Nothing here depends on company.",
+     "That removes the most common cause, trouble in finding a mate."
+    ]
+   }
+  },
+  {
+   "id": "eco-allee-effects-chance-18",
+   "unit": "populations-space-risk",
+   "topic": "allee-effects-chance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On Vancouver Island, marmots studied in 2002 to 2005, when few were left, had home ranges 10 to 60 times as large as in 1973 to 1975 and fed much less (Brashares and others, 2010). Few animals and other changes came together. What would test best whether small numbers were the cause?",
+   "options": [
+    "Count the marmots each year and see if numbers go on falling",
+    "Add animals to some small colonies, chosen by lot",
+    "Compare them with marmots of another species elsewhere",
+    "Ask whether large colonies have more pups in total"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change the number itself and keep the rest alike.",
+    "options": [
+     "This repeats the pattern and leaves the cause open.",
+     "Right: numbers then differ on purpose, while the mountains and the years are the same.",
+     "The species and the place differ as well.",
+     "A total rises with numbers in any case. Pups per female is what counts."
+    ]
+   }
+  }
+ ]
+}
