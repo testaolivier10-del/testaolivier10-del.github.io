@@ -1,0 +1,222 @@
+{
+ "id": "frq-beaver-valley",
+ "type": "problem",
+ "points": 10,
+ "title": "Beavers return to a valley",
+ "units": [
+  "nutrient-cycles"
+ ],
+ "topics": [
+  "pools-fluxes-water-cycle",
+  "nitrogen-cycle-ecology",
+  "nutrient-retention-watersheds",
+  "carbon-cycle-ecology"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two reaches of the same size",
+  "invented": true,
+  "text": "Beavers have built dams along one stream. A similar stream in the next valley has no beavers. The same amount of water, 2.0 million m³ a year, flows through each reach, and it stays level in the ponds. Nitrate is given as mg of nitrogen (N) per liter, which equals g per m³. The mud of the beaver ponds gains 300 kg of N a year.",
+  "table": {
+   "caption": "A stream with and without dams (invented data for practice)",
+   "cols": [
+    "",
+    "Beaver reach",
+    "Free reach"
+   ],
+   "rows": [
+    [
+     "Water held in the reach (m³)",
+     "40,000",
+     "1,000"
+    ],
+    [
+     "Nitrate N flowing in (mg per liter)",
+     "1.5",
+     "1.5"
+    ],
+    [
+     "Nitrate N flowing out (mg per liter)",
+     "0.9",
+     "1.4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the residence time of water in both reaches, in days. (The number checked here is the one for the beaver reach. 1 year = 365 days.)",
+   "rubric": [
+    {
+     "point": "Beaver reach: 40,000/2,000,000 = 0.020 years = 7.3 days.",
+     "accept": [
+      "7 to 7.5 days"
+     ]
+    },
+    {
+     "point": "Free reach: 1,000/2,000,000 = 0.0005 years = 0.18 days, or about 4 hours.",
+     "accept": [
+      "4.4 hours",
+      "0.18 days"
+     ]
+    }
+   ],
+   "sample": "Residence time is pool divided by flux. Beaver reach: 40,000/2,000,000 = 0.020 years, times 365 = 7.3 days. Free reach: 1,000/2,000,000 = 0.0005 years = 0.18 days, a little over 4 hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       365,
+       {
+        "fn": "residence",
+        "args": [
+         40000,
+         2000000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 50,
+       "why": "You divided the flux by the pool. Turn the fraction around."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many kg of nitrate N does the beaver reach take out of the water in a year? What share of the inflow is that? (The kg are checked here.)",
+   "rubric": [
+    {
+     "point": "(1.5 − 0.9) g per m³ × 2,000,000 m³ = 1,200,000 g = 1,200 kg.",
+     "accept": [
+      "1200 kg"
+     ]
+    },
+    {
+     "point": "Share: 0.6/1.5 = 40%.",
+     "accept": [
+      "40 percent"
+     ]
+    }
+   ],
+   "sample": "Each m³ loses 1.5 − 0.9 = 0.6 g. Times 2,000,000 m³ this is 1,200,000 g, or 1,200 kg. The inflow is 3,000 kg, so the share is 40%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1.5,
+           0.9
+          ]
+         },
+         2000000
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 15,
+     "mistakes": [
+      {
+       "value": 3000,
+       "why": "That is all the nitrate N that flows in. Take off what flows out."
+      },
+      {
+       "value": 1800,
+       "why": "That is what flows out."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Of this nitrogen, 300 kg end up in the mud. Name the process that most likely accounts for the rest. Give the number of kg, and two conditions in the ponds that favor the process.",
+   "rubric": [
+    {
+     "point": "Denitrification: microbes turn nitrate into N₂ and some N₂O.",
+     "accept": [
+      "nitrate is turned into nitrogen gas"
+     ]
+    },
+    {
+     "point": "1,200 − 300 = 900 kg.",
+     "accept": [
+      "900 kg"
+     ]
+    },
+    {
+     "point": "Two conditions: little or no oxygen in the mud, and plenty of dead plants as a source of carbon. The long contact of water and mud also counts.",
+     "accept": [
+      "no oxygen",
+      "organic matter",
+      "slow water that stays longer"
+     ]
+    }
+   ],
+   "sample": "The rest, 1,200 − 300 = 900 kg, most likely left as gas by denitrification. Microbes in the mud use nitrate in place of oxygen. The mud of a pond holds hardly any oxygen, and drowned plants give the microbes carbon to live on. The water also stays for a week and not for hours."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "A friend says: \"The ponds bury dead wood and leaves, so they must help the climate.\" Give one reason why the measured carbon in the mud is not enough to judge this.",
+   "rubric": [
+    {
+     "point": "Mud without oxygen gives off methane (and N₂O can escape too), which warms the climate and is not seen in the carbon store of the mud.",
+     "accept": [
+      "methane is released",
+      "other greenhouse gases have to be counted",
+      "carbon lost elsewhere, such as drowned trees, has to be counted"
+     ]
+    }
+   ],
+   "sample": "The mud stores carbon because decay is slow without oxygen. But the same mud gives off methane, a gas that warms strongly. You would have to measure the gases as well as the store."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "One valley has beavers and one has none. Explain why this comparison is weak, and describe a better study.",
+   "rubric": [
+    {
+     "point": "With one valley of each kind, another difference between the valleys (soil, farms, slope) could cause the result.",
+     "accept": [
+      "no replicates",
+      "confounding"
+     ]
+    },
+    {
+     "point": "Measure several streams before and after beavers arrive, together with similar streams that stay free of them.",
+     "accept": [
+      "several reaches with and without beavers",
+      "before-after-control-impact design"
+     ]
+    }
+   ],
+   "sample": "There are no replicates, so any other difference between the two valleys could explain the lower nitrate. A better study follows several streams before and after beavers settle and compares them with similar streams where none settle over the same years."
+  }
+ ]
+}
