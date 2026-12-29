@@ -1,0 +1,185 @@
+{
+ "id": "frq-new-blood-new-enemies",
+ "type": "problem",
+ "points": 9,
+ "title": "New blood, new enemies",
+ "units": [
+  "transplant-immunology"
+ ],
+ "topics": [
+  "graft-versus-host",
+  "immunosuppressive-drugs"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Stem cells for leukemia",
+  "invented": true,
+  "text": "A center compares three ways to treat a certain leukemia with stem cells from a matched sibling. All patients get the same conditioning. Group 1 gets the graft and tacrolimus. Group 2 gets a graft from which T cells were removed. Group 3 gets the graft, tacrolimus, and cyclophosphamide on days 3 and 4. Each group has 120 patients.",
+  "table": {
+   "caption": "Results after two years (invented data for practice)",
+   "cols": [
+    "Group",
+    "Severe graft-versus-host disease (%)",
+    "Leukemia came back (%)",
+    "Graft rejected (%)"
+   ],
+   "rows": [
+    [
+     "1",
+     "30",
+     "20",
+     "2"
+    ],
+    [
+     "2",
+     "5",
+     "45",
+     "12"
+    ],
+    [
+     "3",
+     "10",
+     "22",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why removing T cells from the graft lowers graft-versus-host disease, although donor and patient have the same HLA types.",
+   "rubric": [
+    {
+     "point": "T cells of the donor cause the disease, so without them there is little attack.",
+     "accept": [
+      "mature donor T cells are the attackers"
+     ]
+    },
+    {
+     "point": "Matched siblings still differ in minor histocompatibility antigens.",
+     "accept": [
+      "peptides of other proteins that differ"
+     ]
+    }
+   ],
+   "sample": "The disease is caused by mature T cells in the graft. Matched siblings share HLA types but differ in other proteins. Peptides of these proteins are minor histocompatibility antigens, and donor T cells attack cells that show them. If the T cells are removed, the attackers are missing."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Leukemia came back in 45% of group 2 and in 20% of group 1. Name the effect that is lost in group 2, and explain it.",
+   "rubric": [
+    {
+     "point": "The graft-versus-leukemia effect.",
+     "accept": [
+      "graft-versus-tumor effect"
+     ]
+    },
+    {
+     "point": "Donor T cells recognize antigens on leukemia cells that survived the conditioning and kill them.",
+     "accept": [
+      "T cells kill remaining leukemia cells"
+     ]
+    }
+   ],
+   "sample": "The graft-versus-leukemia effect is lost. Some leukemia cells survive the conditioning. T cells of the donor see foreign antigens on them and kill them. Without these T cells the survivors can grow."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "How many more patients had a relapse in group 2 than in group 1?",
+   "rubric": [
+    {
+     "point": "30 patients (54 against 24).",
+     "accept": [
+      "30"
+     ]
+    }
+   ],
+   "sample": "45% of 120 is 54, and 20% of 120 is 24. The difference is 30 patients.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       120,
+       {
+        "fn": "sub",
+        "args": [
+         0.45,
+         0.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "unit": "patients",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "That is the difference in percentage points. Take 25% of 120."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe how tacrolimus stops a donor T cell. Start at calcineurin and end at division.",
+   "rubric": [
+    {
+     "point": "It blocks calcineurin, so NFAT does not enter the nucleus.",
+     "accept": [
+      "NFAT keeps its phosphate"
+     ]
+    },
+    {
+     "point": "The IL-2 gene is not switched on, so the cell does not divide.",
+     "accept": [
+      "no IL-2, no clonal expansion"
+     ]
+    }
+   ],
+   "sample": "Tacrolimus, bound to a helper protein, blocks calcineurin. NFAT keeps its phosphate groups and stays in the cytoplasm. The gene for IL-2 is not switched on. Without IL-2 the T cell hardly divides, so no large clone forms."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Why does cyclophosphamide on days 3 and 4 spare most T cells that could later fight infections?",
+   "rubric": [
+    {
+     "point": "They are resting at that time, and the drug kills mainly dividing cells, which are those that met foreign antigen.",
+     "accept": [
+      "resting cells are spared"
+     ]
+    }
+   ],
+   "sample": "In these days the T cells that recognized antigens of the patient are dividing. The drug kills dividing cells. T cells with other receptors are at rest and mostly survive."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "Which group had the best balance? Support your choice with two numbers.",
+   "rubric": [
+    {
+     "point": "Group 3: 10% severe disease (against 30%) with 22% relapse (close to 20%).",
+     "accept": [
+      "group 3, low on both"
+     ]
+    }
+   ],
+   "sample": "Group 3. Severe graft-versus-host disease fell to 10%, against 30% in group 1, and relapse stayed at 22%, far below the 45% of group 2."
+  }
+ ]
+}
