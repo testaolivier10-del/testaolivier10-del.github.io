@@ -1,0 +1,63 @@
+<p>A hospital fits six steel and six brass door handles, assigned to doors at random. After a week it counts the bacteria on each (invented data):</p>
+<table class="compare">
+<thead><tr><th>Handle</th><th colspan="6">Bacteria</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><th>Steel</th><td>100</td><td>251</td><td>398</td><td>1,000</td><td>2,512</td><td>10,000</td><td>2,377</td></tr>
+<tr><th>Brass</th><td>8</td><td>25</td><td>40</td><td>100</td><td>200</td><td>398</td><td>128</td></tr>
+</tbody>
+</table>
+<p>One steel handle outweighs the other five together. The data are strongly skewed, and the spreads differ by a factor of 25. A t-test on these numbers gives p = 0.21 (Welch), although each steel handle beats the brass handle below it by far. What now?</p>
+
+<h2>A better ruler</h2>
+<p>Bacteria grow by doubling. For them, going from 100 to 1,000 is the same kind of step as going from 1,000 to 10,000. An ordinary scale hides that. A logarithm shows it: the logs (base 10) of 100, 1,000 and 10,000 are 2, 3 and 4.</p>
+<p>A <b>data transformation</b> applies one formula to every value before the analysis. Here it is the <b>log transformation</b>.</p>
+<figure id="fig-handles" data-fig="transform-door-handles"><figcaption>On the log scale the skew is gone, and the two spreads are alike.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: steel and brass.</b> Compare the two metals on the log scale and report the result in plain numbers.</p>
+<p><b>1. Take logs.</b> Steel: 2.0, 2.4, 2.6, 3.0, 3.4, 4.0. Brass: 0.9, 1.4, 1.6, 2.0, 2.3, 2.6.</p>
+<p><b>2. Summaries.</b> Steel: mean 2.90, <i>s</i> = 0.72. Brass: mean 1.80, <i>s</i> = 0.62.</p>
+<p><b>3. Test the logs.</b> The standard error is $\sqrt{\frac{0.72^2}{6} + \frac{0.62^2}{6}} = 0.39$, so $t = \frac{2.90 - 1.80}{0.39} = 2.82$ with about 10 degrees of freedom. p = 0.018.</p>
+<p><b>4. Interval on the log scale.</b> $1.10 \pm 0.87$, or 0.23 to 1.97.</p>
+<p><b>5. Turn back.</b> $10^{1.10} = 12.6$, $10^{0.23} = 1.7$ and $10^{1.97} = 93$.</p>
+<p><b>6. Conclusion.</b> A typical steel handle carries about 13 times as many bacteria as a typical brass one (95% interval 1.7 to 93 times). The direction is clear, but the size is very uncertain.</p>
+</div>
+
+<h2>Turning the result back</h2>
+<p>Step 5 is the <b>back-transformation</b>. Two rules make sense of it:</p>
+<ul>
+<li>The mean of the logs turns back into the <b>geometric mean</b>. For steel, $10^{2.90} = 794$ bacteria, not 2,377.</li>
+<li>A <i>difference</i> between logs turns back into a <i>ratio</i>, because $\log a - \log b = \log \frac{a}{b}$. "No difference" is 0 on the log scale and 1 as a ratio.</li>
+</ul>
+<p>Base 10 and the natural logarithm (ln, base e) lead to the same <i>t</i>, the same p-value and the same ratios. Just undo the one that you used: $10^x$ or $e^x$.</p>
+<div class="worked">
+<p><b>Worked problem: an interval for one group.</b> The ln of a blood fat in 25 people has a mean of 4.60 and a standard deviation of 0.50 (the raw values are in mg/dL). Find a 95% interval in mg/dL.</p>
+<p><b>1. Standard error.</b> $\frac{0.50}{\sqrt{25}} = 0.10$.</p>
+<p><b>2. Interval for the mean of the logs.</b> $4.60 \pm 2.064 \times 0.10$ gives 4.394 to 4.806.</p>
+<p><b>3. Turn back the ends.</b> $e^{4.394} = 81$ and $e^{4.806} = 122$. The middle is $e^{4.60} = 99$.</p>
+<p><b>4. Read it.</b> The geometric mean lies between 81 and 122 mg/dL. The interval is not symmetric around 99, and it should not be.</p>
+</div>
+<p>Turn back the two <i>ends</i>. Never turn back a standard deviation or a margin and then add it to the center.</p>
+
+<h2>Which transformation?</h2>
+<table class="compare">
+<thead><tr><th>Data</th><th>Sign to look for</th><th>Try</th></tr></thead>
+<tbody>
+<tr><th>Concentrations, sizes, times, incomes</th><td>Right skew; the standard deviation grows in step with the mean</td><td>log x</td></tr>
+<tr><th>Counts per plot or per minute</th><td>The variance is about as large as the mean</td><td>√x, or log(x + 1) if the skew is stronger</td></tr>
+<tr><th>Proportions near 0 or 1</th><td>The spread shrinks near the limits</td><td>arcsine of √p (older books), or a method made for proportions</td></tr>
+<tr><th>Rates and speeds</th><td>Very strong right skew</td><td>1/x, which reverses the order</td></tr>
+<tr><th>Left skew</th><td>A long tail of small values</td><td>x²</td></tr>
+</tbody>
+</table>
+<p>Log 0 does not exist. If the data hold zeros, many people add 1 to every value first. The result can depend on that choice, so say what you did. The <b>arcsine transformation</b> is common in older biology papers. Many statisticians now prefer methods built for proportions and for counts, which come later in this course.</p>
+
+<h2>What a transformation cannot do</h2>
+<p>It does not make dependent values independent. It does not repair two separate humps or a typing error. And it changes the question a little: after logs you compare geometric means, not ordinary ones. If you need the total, such as the cost of care for a whole hospital, the ordinary mean is the right target, and a log is the wrong tool.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Transforming one group.</b> Every value in every group gets the same formula.</li>
+<li><b>Reporting logs.</b> "The mean was 2.9" tells the reader nothing. Write 794 bacteria.</li>
+<li><b>Calling the result a difference.</b> After logs it is a ratio: "13 times as many".</li>
+<li><b>Choosing by p-value.</b> Choose from the kind of data and the plots, before the test.</li>
+</ul>

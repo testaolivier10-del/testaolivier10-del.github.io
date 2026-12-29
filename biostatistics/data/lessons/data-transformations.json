@@ -1,0 +1,71 @@
+{
+ "topic": "data-transformations",
+ "hook": "Six steel door handles carry between 100 and 10,000 bacteria each. One of them holds more than the other five together. The mean says little about a typical handle, and the t-test hates it. A single key on your calculator helps.",
+ "prereq": [
+  {
+   "q": "What is the geometric mean of 10 and 1,000?",
+   "options": [
+    "100",
+    "505",
+    "10"
+   ],
+   "correct": 0,
+   "why": "It lies halfway in steps of multiplication: 10 × 10 = 100, 100 × 10 = 1,000.",
+   "review": "mean-median-mode"
+  },
+  {
+   "q": "A normal quantile plot bends upward at both ends. What does that show?",
+   "options": [
+    "Right skew",
+    "A normal shape",
+    "Two outliers on the left"
+   ],
+   "correct": 0,
+   "why": "The largest values lie further out than normal data would.",
+   "review": "checking-assumptions"
+  }
+ ],
+ "figure": {
+  "figure": "transform-door-handles",
+  "caption": "Nothing was removed. The logs just give each factor of 10 the same room."
+ },
+ "chain": [
+  {
+   "cause": "Many biological quantities grow by multiplying",
+   "effect": "their values are skewed, and larger groups vary more"
+  },
+  {
+   "cause": "The logarithm turns multiplying into adding",
+   "effect": "the skew shrinks and the spreads even out"
+  },
+  {
+   "cause": "Now the t-test fits",
+   "effect": "it compares the means of the logs"
+  },
+  {
+   "cause": "You turn the result back",
+   "effect": "a difference between logs becomes a ratio"
+  }
+ ],
+ "ideas": [
+  "Use logs for right-skewed positive values, above all if the standard deviation grows with the mean.",
+  "Use square roots for counts.",
+  "Do the whole analysis on the new scale: means, test and interval. Turn back at the very end.",
+  "A mean of logs turns back into a geometric mean, and a difference between logs into a ratio."
+ ],
+ "misconception": {
+  "wrong": "Transforming the data is a trick to get a better p-value.",
+  "right": "You choose a scale on which the method works and the values compare fairly. Acidity (pH) and earthquakes are reported on log scales every day. It becomes a trick only if you shop for the smallest p-value."
+ },
+ "check": [
+  "bst-data-transformations-1",
+  "bst-data-transformations-2",
+  "bst-data-transformations-4",
+  "bst-data-transformations-5",
+  "bst-data-transformations-6",
+  "bst-data-transformations-8",
+  "bst-data-transformations-11",
+  "bst-data-transformations-14"
+ ],
+ "summary": "A transformation applies one formula to every value. Logs suit skewed positive values and spreads that grow with the mean, and square roots suit counts. Analyze on the new scale, then turn the mean and the ends of the interval back. After logs, report geometric means and ratios."
+}
