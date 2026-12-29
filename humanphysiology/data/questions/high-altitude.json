@@ -44,7 +44,7 @@
   "high-altitude-s2": {
    "kind": "quantitative",
    "title": "Three weeks at 3,800 m",
-   "text": "An invented field worker flies from sea level to a station at 3,800 m, where barometric pressure is 475 mmHg.",
+   "text": "An invented teacher moves from the coast to a town at 3,800 m, where barometric pressure is 475 mmHg.",
    "invented": true,
    "table": {
     "caption": "The same person over three weeks (invented data for practice)",
@@ -213,34 +213,42 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Suppose a climber on the summit breathed no more than at sea level, so that alveolar P<sub>CO2</sub> stayed at 40 mmHg. What alveolar P<sub>O2</sub> does the alveolar gas equation give, in mmHg? Take 0.8 for the respiratory quotient. (The answer can be a number that is impossible in life.)",
+   "q": "Suppose that a climber at rest on the summit makes as much carbon dioxide as at sea level. By what factor must alveolar ventilation be higher to hold alveolar P<sub>CO2</sub> at 7.5 mmHg?",
    "stimulus": "high-altitude-s1",
    "why": {
-    "correct": "43.3 − 40/0.8 = −6.7 mmHg. A negative pressure cannot exist, so nobody could stay alive up there without breathing far more."
+    "correct": "At a steady carbon dioxide output, P<sub>CO2</sub> and alveolar ventilation are inversely related: 40/7.5 = 5.3 times."
    },
    "numeric": {
     "from": {
-     "fn": "alveolarO2",
+     "fn": "div",
      "args": [
-      0.21,
-      253,
-      40
+      40,
+      7.5
      ]
     },
     "prob": false,
-    "unit": "mmHg",
-    "tol": 0.6,
+    "askUnit": false,
+    "tol": 0.1,
     "mistakes": [
      {
       "from": {
-       "fn": "alveolarO2",
+       "fn": "div",
        "args": [
-        0.21,
-        253,
+        7.5,
+        40
+       ]
+      },
+      "why": "That is upside down. A lower P<sub>CO2</sub> needs more ventilation."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40,
         7.5
        ]
       },
-      "why": "That uses the measured value of 7.5. The question asks about 40."
+      "why": "That is the difference in mmHg. A factor is a ratio."
      }
     ]
    }
@@ -395,7 +403,7 @@
    "why": {
     "correct": "On day 1 low oxygen pushes and low carbon dioxide holds back. The kidneys and the brain remove the second.",
     "options": [
-     "The station stays at the same height.",
+     "The town stays at the same height.",
      "They answer to H<sup>+</sup> from carbon dioxide, at altitude too.",
      "Air in the alveoli does not depend on the number of red cells.",
      "Right: with less bicarbonate the low P<sub>CO2</sub> no longer makes the brain fluid too alkaline. The carotid bodies also become more sensitive."

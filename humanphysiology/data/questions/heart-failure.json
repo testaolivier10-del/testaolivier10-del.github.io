@@ -11,19 +11,19 @@
      "",
      "Ivo",
      "Jun",
-     "Kim"
+     "Liv"
     ],
     "rows": [
      [
       "End-diastolic volume (mL)",
       "120",
-      "220",
+      "230",
       "100"
      ],
      [
       "End-systolic volume (mL)",
       "50",
-      "160",
+      "170",
       "38"
      ],
      [
@@ -151,41 +151,38 @@
    "topic": "heart-failure",
    "type": "numeric",
    "practice": "4",
-   "level": "apply",
-   "diff": 1,
-   "q": "What is Jun's ejection fraction, in %?",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose Jun's ventricle ejected the same share of its filling as Ivo's does. How many mL would leave with each beat?",
    "stimulus": "heart-failure-s1",
    "why": {
-    "correct": "(220 − 160)/220 = 27%."
+    "correct": "Ivo ejects 70/120 = 58%. Of 230 mL that would be 134 mL. In fact 60 mL leave, an ejection fraction of 26%."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      100,
+      230,
       {
-       "fn": "ejectionFraction",
+       "fn": "div",
        "args": [
-        220,
-        160
+        70,
+        120
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.6,
+    "unit": "mL",
+    "tol": 2,
     "mistakes": [
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        160,
-        220
-       ]
-      },
-      "why": "That is the share that stays behind. Use the 60 mL that leave."
+      "value": 60,
+      "why": "That is what leaves now. Take Ivo's share, 70/120, of Jun's 230 mL."
+     },
+     {
+      "value": 70,
+      "why": "That is Ivo's stroke volume. Take the share, not the volume."
      }
     ]
    }
@@ -198,7 +195,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is Kim's cardiac output, in L/min?",
+   "q": "What is Liv's cardiac output, in L/min?",
    "stimulus": "heart-failure-s1",
    "why": {
     "correct": "80 × 62 mL = 4960 mL/min, or 5.0 L/min. Ivo has 4.9 and Jun 5.0."
@@ -243,7 +240,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Kim has an ejection fraction of 62% and gets short of breath on stairs. What is the best explanation?",
+   "q": "Liv has an ejection fraction of 62% and gets short of breath on stairs. What is the best explanation?",
    "stimulus": "heart-failure-s1",
    "options": [
     "The left ventricle squeezes too weakly to empty itself as it should",

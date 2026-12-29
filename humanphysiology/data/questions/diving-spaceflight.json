@@ -2,36 +2,35 @@
  "stimuli": {
   "diving-spaceflight-s1": {
    "kind": "quantitative",
-   "title": "One breath down",
-   "text": "An invented diver fills the lungs to 6.6 L at the surface and swims down without breathing. After breathing out as far as possible, 1.5 L stay in the lungs. Ignore the oxygen that is used up.",
+   "title": "Three breath-hold divers",
+   "text": "Three invented divers fill their lungs at the surface and swim down without breathing. The table also gives the air that stays in the lungs after breathing out as far as possible. Ignore the oxygen that is used up.",
    "invented": true,
    "table": {
-    "caption": "Lungs under pressure (invented data for practice)",
+    "caption": "Lungs and depth (invented data for practice)",
     "cols": [
-     "Depth (m)",
-     "Total pressure (atm)",
-     "Lung volume (L)"
+     "Diver",
+     "Full lungs (L)",
+     "Left after breathing out (L)",
+     "Deepest dive (m)"
     ],
     "rows": [
      [
-      "0",
-      "1.0",
-      "6.6"
+      "Mia",
+      "6.6",
+      "1.5",
+      "40"
      ],
      [
-      "10",
-      "2.0",
-      "3.3"
+      "Noa",
+      "5.4",
+      "1.8",
+      "14"
      ],
      [
-      "24",
-      "3.4",
-      "?"
-     ],
-     [
-      "40",
-      "5.0",
-      "1.32"
+      "Oki",
+      "7.2",
+      "1.6",
+      "28"
      ]
     ]
    }
@@ -192,17 +191,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What is the lung volume at 24 m, in liters?",
+   "q": "What is Noa's lung volume at the deepest point, in liters?",
    "stimulus": "diving-spaceflight-s1",
    "why": {
-    "correct": "Boyle: 6.6 × 1.0 = <i>V</i> × 3.4, so <i>V</i> = 1.94 L."
+    "correct": "The pressure at 14 m is 1 + 1.4 = 2.4 atm. Boyle: 5.4 × 1.0 = <i>V</i> × 2.4, so <i>V</i> = 2.25 L."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      6.6,
-      3.4
+      5.4,
+      2.4
      ]
     },
     "prob": false,
@@ -213,11 +212,11 @@
       "from": {
        "fn": "div",
        "args": [
-        6.6,
-        2.4
+        5.4,
+        1.4
        ]
       },
-      "why": "Count the 1 atmosphere of air above the water as well: 3.4 in total."
+      "why": "Count the 1 atmosphere of air above the water as well: 2.4 in total."
      }
     ]
    }
@@ -230,7 +229,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "At what depth do the lungs shrink to 1.5 L, in meters?",
+   "q": "At what depth do Mia's lungs shrink to 1.5 L, in meters?",
    "stimulus": "diving-spaceflight-s1",
    "why": {
     "correct": "The pressure must be 6.6/1.5 = 4.4 atm. That is 3.4 atm of water, or 34 m."
@@ -274,7 +273,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "The chest wall cannot shrink much below 1.5 L, yet the diver reaches 40 m unhurt. What fills the gap?",
+   "q": "Mia's chest wall cannot shrink much below 1.5 L, yet Mia reaches 40 m unhurt. What fills the gap?",
    "stimulus": "diving-spaceflight-s1",
    "options": [
     "Water that seeps into the alveoli and back out",
@@ -287,7 +286,7 @@
     "correct": "This thoracic blood shift is why the old limit of about 30 m, taken from lung volumes alone, was wrong.",
     "options": [
      "Healthy lungs stay dry in a dive like this.",
-     "Right: liquid does not shrink under pressure. About 0.2 L more blood in the chest is enough here.",
+     "Right: liquid does not shrink under pressure. At 40 m the air takes up 1.3 L, so about 0.2 L more blood in the chest is enough here.",
      "Pressure drives gas into the blood, not out of it.",
      "There is no way from the gut into the alveoli."
     ]
@@ -301,7 +300,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the alveolar P<sub>O2</sub> at the surface after the second dive, in mmHg? Assume a fast ascent, so that hardly any oxygen is used on the way.",
+   "q": "What is the alveolar P<sub>O2</sub> at the surface after the second dive, in mmHg? Assume a fast ascent, so that hardly any oxygen is used on the way, and ignore water vapor.",
    "stimulus": "diving-spaceflight-s2",
    "why": {
     "correct": "Total pressure goes from 2 atm to 1 atm, so each partial pressure halves: 27 mmHg. After the usual dive it is 48."
@@ -343,22 +342,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why did the urge to breathe come so late in the second dive?",
+   "q": "The two dives end with nearly the same P<sub>CO2</sub>, but with very different P<sub>O2</sub>. What does this say about the urge to breathe?",
    "stimulus": "diving-spaceflight-s2",
    "options": [
-    "Fast breathing stored a lot of extra oxygen in the blood and tissues",
-    "Fast breathing made the muscles need less oxygen",
-    "The water pressed on the carotid bodies and silenced them",
-    "It started with less carbon dioxide, which is the main alarm"
+    "It follows oxygen much more closely than carbon dioxide",
+    "It is set by the pressure of the water on the chest",
+    "It comes after a fixed time without a breath",
+    "It follows carbon dioxide and hardly warns of low oxygen"
    ],
    "correct": 3,
    "why": {
     "correct": "The alarm was moved, not the danger.",
     "options": [
-     "Arterial blood is nearly saturated already. It gains very little.",
-     "The muscles need as much as before.",
-     "Pressure of this size does not stop them.",
-     "Right: carbon dioxide had farther to climb, while oxygen went on falling."
+     "Oxygen was at 96 mmHg in one dive and at 54 in the other when the swimmer turned.",
+     "Both dives went to the same depth.",
+     "75 and 150 seconds are far apart.",
+     "Right: it got strong near 45 to 47 mmHg both times. Fast breathing just made the way there longer."
     ]
    }
   },
