@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "nondisjunction-chromosome-changes-s1": {
+   "kind": "quantitative",
+   "title": "Two meioses that went wrong",
+   "text": "A plant has 2<i>n</i> = 10. In two of its pollen-making cells one pair of chromosomes did not separate properly. The table gives the number of chromosomes in the four products of each cell.",
+   "invented": true,
+   "table": {
+    "caption": "Chromosomes per product (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Product 1",
+     "Product 2",
+     "Product 3",
+     "Product 4"
+    ],
+    "rows": [
+     [
+      "A",
+      "6",
+      "6",
+      "4",
+      "4"
+     ],
+     [
+      "B",
+      "6",
+      "4",
+      "5",
+      "5"
+     ]
+    ]
+   }
+  },
+  "nondisjunction-chromosome-changes-s2": {
+   "kind": "quantitative",
+   "title": "Four karyotypes",
+   "text": "A lab counted the chromosomes of four people.",
+   "invented": true,
+   "table": {
+    "caption": "Results (invented data for practice)",
+    "cols": [
+     "Person",
+     "Chromosomes in all",
+     "What stands out"
+    ],
+    "rows": [
+     [
+      "1",
+      "47",
+      "three copies of chromosome 21"
+     ],
+     [
+      "2",
+      "45",
+      "one X and no Y"
+     ],
+     [
+      "3",
+      "47",
+      "two X chromosomes and one Y"
+     ],
+     [
+      "4",
+      "46",
+      "a piece of chromosome 8 on chromosome 14, and a piece of 14 on chromosome 8"
+     ]
+    ]
+   }
+  },
+  "nondisjunction-chromosome-changes-s3": {
+   "kind": "quantitative",
+   "title": "One chromosome and four changes",
+   "text": "A chromosome of a beetle carries the genes J K L M • N P Q R in this order. The dot is the centromere. Four beetles have changed versions.",
+   "invented": true,
+   "table": {
+    "caption": "Versions of one chromosome (invented data for practice)",
+    "cols": [
+     "Version",
+     "Order of genes"
+    ],
+    "rows": [
+     [
+      "W",
+      "J K M • N P Q R"
+     ],
+     [
+      "X",
+      "J K L K L M • N P Q R"
+     ],
+     [
+      "Y",
+      "J M L K • N P Q R"
+     ],
+     [
+      "Z",
+      "J K L M • N P U V (another chromosome now ends in Q R)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-1",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A person has 47 chromosomes, with three copies of chromosome 13. What is this called?",
+   "options": [
+    "Monosomy 13",
+    "Triploidy",
+    "A translocation of chromosome 13",
+    "Trisomy 13"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>Tri</i> with <i>somy</i> is about one chromosome. <i>Ploidy</i> is about whole sets.",
+    "options": [
+     "That is one copy of chromosome 13, with 45 in all.",
+     "That is a third copy of <i>every</i> chromosome, 69 in people.",
+     "That is a piece joined to a different chromosome.",
+     "Right: three copies of one chromosome, two of the rest."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-2",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What went wrong in cell A?",
+   "stimulus": "nondisjunction-chromosome-changes-s1",
+   "options": [
+    "Sister chromatids stayed together in one cell in meiosis II",
+    "One pair of homologs went to the same pole in meiosis I",
+    "The DNA of one chromosome was copied twice",
+    "One homologous pair crossed over twice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No normal products: the error came first, in meiosis I.",
+    "options": [
+     "That affects two of the four products. The other two would have 5.",
+     "Right: one cell got 6 and the other 4, and both then divided evenly.",
+     "That would not leave two products with one chromosome too few.",
+     "Crossing over does not change the numbers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-3",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What went wrong in cell B?",
+   "stimulus": "nondisjunction-chromosome-changes-s1",
+   "options": [
+    "One pair of homologs went to the same pole in meiosis I",
+    "The spindle did not form in meiosis I",
+    "One pair of sister chromatids went to the same pole in meiosis II",
+    "The cell skipped the second division"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two normal products next to 6 and 4: the error came in one cell of meiosis II.",
+    "options": [
+     "Then no product would have 5.",
+     "Then no chromosomes would have separated.",
+     "Right: one of the two second divisions failed, and the other worked.",
+     "Then there would be two products, not four."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-4",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Pollen from product 1 of cell A fertilizes a usual egg of the same species. How many chromosomes does the young plant have?",
+   "stimulus": "nondisjunction-chromosome-changes-s1",
+   "why": {
+    "correct": "The pollen brings 6 and the egg brings 5: 11, which is 2<i>n</i> + 1, a trisomy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "A usual egg has 5 chromosomes, not 6."
+     },
+     {
+      "value": 16,
+      "why": "The egg is haploid. It has 5, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-5",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the products of cell B has the usual number of chromosomes?",
+   "stimulus": "nondisjunction-chromosome-changes-s1",
+   "why": {
+    "correct": "Products 3 and 4 have 5 each, the haploid number: 2 of 4, or 1/2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "Two products have 5."
+     },
+     {
+      "value": 0,
+      "why": "That is right for cell A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-6",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many autosomes does person 2 have in each cell?",
+   "stimulus": "nondisjunction-chromosome-changes-s2",
+   "why": {
+    "correct": "One of the 45 is the X. The other 44 are 22 pairs of autosomes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      45,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "The X is not an autosome."
+     },
+     {
+      "value": 43,
+      "why": "Just one sex chromosome is present. Subtract 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-7",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which pair of gametes could have led to person 3?",
+   "stimulus": "nondisjunction-chromosome-changes-s2",
+   "options": [
+    "An egg with two X chromosomes and a sperm with a Y",
+    "An egg with one X and a sperm with two Y chromosomes",
+    "An egg with no X and a sperm with an X",
+    "An egg with one X and a sperm with one Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A usual egg and a sperm with both X and Y would give the same result, if the error is in meiosis I of the father.",
+    "options": [
+     "Right: XX from the egg and Y from the sperm give XXY.",
+     "That gives XYY.",
+     "That gives a single X, as in person 2.",
+     "That gives XY and 46 chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-8",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person 4 is healthy, but this person and a partner have had several miscarriages. What explains both facts?",
+   "stimulus": "nondisjunction-chromosome-changes-s2",
+   "options": [
+    "A gene on chromosome 8 is missing in this person",
+    "The person has too many chromosomes to be healthy",
+    "The moved pieces are not copied before a cell divides",
+    "All genes are present, but some gametes get too much or too little"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A balanced exchange often has no effect on the person. It shows up in the gametes.",
+    "options": [
+     "All the genes are there. They have moved.",
+     "There are 46, and nothing is missing.",
+     "They are copied like the rest of the chromosome.",
+     "Right: the person has a full set, but pieces can part unevenly in meiosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-9",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about these four people are right? Select all that apply.",
+   "stimulus": "nondisjunction-chromosome-changes-s2",
+   "options": [
+    "Person 1 has a trisomy of an autosome",
+    "Person 4 has a chromosome too many",
+    "Person 3 has the usual 44 autosomes",
+    "Person 2 has a missing autosome"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Subtract the sex chromosomes from the total to check the autosomes.",
+    "options": [
+     "Right: chromosome 21 is an autosome, and there are three copies.",
+     "Not right: pieces have moved, but the number is 46.",
+     "Right: 47 minus three sex chromosomes is 44.",
+     "Not right: the missing one is a sex chromosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-10",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which change made version Y?",
+   "stimulus": "nondisjunction-chromosome-changes-s3",
+   "options": [
+    "A deletion of K and L",
+    "A duplication of K and L",
+    "An inversion of the stretch K L M",
+    "A translocation of the stretch K L M"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same genes, turned around: an inversion.",
+    "options": [
+     "All eight genes are present.",
+     "No gene is there twice.",
+     "Right: the stretch is there, but in the order M L K.",
+     "The stretch is still on the same chromosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-11",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A beetle has one version X and one usual chromosome. How many copies of gene K does it have in a body cell before the DNA is copied?",
+   "stimulus": "nondisjunction-chromosome-changes-s3",
+   "why": {
+    "correct": "Two on version X and one on the usual chromosome: 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is on version X alone. Add the copy on the homolog."
+     },
+     {
+      "value": 4,
+      "why": "The usual chromosome carries one copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-12",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which version is most likely to harm a beetle that has it on both homologs?",
+   "stimulus": "nondisjunction-chromosome-changes-s3",
+   "options": [
+    "Version W",
+    "Version Y",
+    "Version X",
+    "Version Z, with its partner chromosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing a gene fully is usually worse than having it in a new place.",
+    "options": [
+     "Right: the beetle would have no copy of gene L at all.",
+     "All of the genes are present, though a gene at a break point may be damaged.",
+     "There are extra copies, but nothing is missing.",
+     "All of the genes are present, in new places."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-13",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most bananas sold in stores are triploid and have 33 chromosomes in each cell. How many chromosomes are in one set?",
+   "why": {
+    "correct": "Three sets make 33, so one set has 11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      33,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 16.5,
+      "why": "Triploid means three sets, not two."
+     },
+     {
+      "value": 99,
+      "why": "You multiplied. The 33 already include all three sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-14",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do these bananas have no real seeds?",
+   "options": [
+    "Triploid plants do not make flowers",
+    "Three homologs cannot pair and separate evenly in meiosis",
+    "The cells of triploid plants do not divide by mitosis",
+    "Triploid plants have lost the genes for seeds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mitosis copies any number of chromosomes. Meiosis needs pairs.",
+    "options": [
+     "They do flower. The fruit forms from the flower.",
+     "Right: gametes get odd mixes of chromosomes, and most do not work.",
+     "They grow well, so mitosis works.",
+     "They have three copies of the genes. The trouble is with meiosis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-15",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A plant with 2<i>n</i> = 18 gives rise to a tetraploid plant. Write the setup for the number of chromosomes in a gamete of the tetraploid plant, if its meiosis goes well. Then give the number.",
+   "why": {
+    "correct": "One set is $\\frac{18}{2} = 9$. Four sets are 36, and meiosis halves that: 18."
+   },
+   "setup": {
+    "answer": "(18 / 2) * 4 / 2",
+    "mistakes": [
+     {
+      "expr": "(18 / 2) * 4",
+      "why": "That is a body cell of the tetraploid plant. A gamete gets half."
+     },
+     {
+      "expr": "(18 / 2) * 4 / 4",
+      "why": "Meiosis halves the number of sets, from 4 to 2. It does not cut it to one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           18,
+           2
+          ]
+         },
+         4
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-16",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about trisomy 21 is right? Select all that apply.",
+   "options": [
+    "It is caused by something that a parent did during pregnancy",
+    "The chance of it rises with the age of the mother",
+    "It is passed on as a recessive allele",
+    "Each cell has 23 extra chromosomes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Down syndrome comes from an extra copy of the genes on chromosome 21.",
+    "options": [
+     "Not right: the error is nearly always in a meiosis before fertilization.",
+     "Right: errors in the meiosis of eggs become more frequent with age.",
+     "Not right: it is an extra chromosome, not an allele.",
+     "Not right: that would be a third set. Here there is one more, 47 in all."
+    ]
+   }
+  },
+  {
+   "id": "gbi-nondisjunction-chromosome-changes-17",
+   "unit": "chromosome-inheritance",
+   "topic": "nondisjunction-chromosome-changes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A few people have the sex chromosomes XXXY. How many Barr bodies do you expect in each of their body cells?",
+   "why": {
+    "correct": "All X chromosomes but one are packed away: $3 - 1 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You counted all three X chromosomes. One of them stays in use, so subtract 1."
+     },
+     {
+      "value": 1,
+      "why": "That is right for XX and for XXY. Here there are three X chromosomes."
+     },
+     {
+      "value": 0,
+      "why": "Having a Y does not stop X inactivation. The number of X chromosomes counts."
+     }
+    ]
+   }
+  }
+ ]
+}
