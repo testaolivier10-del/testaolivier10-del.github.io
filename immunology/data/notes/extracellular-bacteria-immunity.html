@@ -1,0 +1,63 @@
+<p>Step on a nail and a few hundred bacteria go in with it. Most of them never enter one of your cells. They divide in the fluid between cells, and some reach the blood. This is the home of the <b>extracellular bacterium</b>, and the defense against it has three parts: antibody, complement and phagocytes, mostly neutrophils. Infections that fill with pus come from this group, which is why these species are called <b>pyogenic bacteria</b>. Pus is mostly dead neutrophils.</p>
+
+<h2>The first hours</h2>
+<p>Within minutes the alternative pathway of complement puts C3b on the bacterial surface, and C5a draws neutrophils out of the nearest vessel. This works on a first meeting, with no antibody at all. Phagocytes also read the surface directly, with the receptors from Chapter 2.</p>
+<p>Many of these species answer with a <b>capsule</b>: a loose layer of sugars that covers the surface proteins. A phagocyte that touches a capsule finds nothing to hold. Complement proteins that land on it are far from the membrane. So a capsule turns a bacterium that neutrophils eat in seconds into one that grows in the blood.</p>
+<figure id="fig-opsonins" data-fig="extracellular-bacteria-capsule-opsonins"><figcaption>IgG and C3b are handles. The capsule is what they are added to.</figcaption></figure>
+
+<h2>What antibody adds</h2>
+<p>Antibody against the capsule changes everything, because the Fc region sticks out of the sugar layer and C1q can start the classical pathway on it. A coated bacterium carries two kinds of handle at once, and phagocytes swallow it far faster.</p>
+<table class="compare">
+<thead><tr><th>Gap in a person</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><th>Very little IgG</th><td>repeated infections of lung, sinuses and ear with encapsulated bacteria</td></tr>
+<tr><th>No C3</th><td>the same picture, because the main opsonin is missing</td></tr>
+<tr><th>No C7 (late complement)</th><td>mostly one problem: <i>Neisseria</i> infections</td></tr>
+<tr><th>No spleen</th><td>sudden severe infections in the blood with encapsulated bacteria</td></tr>
+</tbody>
+</table>
+<p>The pattern says what matters most. Coating for phagocytes beats punching holes, because few bacteria are killed by the membrane attack complex alone. <i>Neisseria</i> species are the exception, and the spleen is where blood is filtered and where the B cells that answer sugars sit.</p>
+<p>Sugars alone are poor at raising T cell help, so plain capsule vaccines work badly in small children. Linking the sugar to a protein solves that, which is the idea behind the conjugate vaccines given in the first year of life.</p>
+<div class="worked">
+<p><b>Worked problem: how much is the coat worth?</b> In one hour a neutrophil swallows about 1 bare encapsulated bacterium, 6 after complement alone and 20 after antibody plus complement. In a wound there are 2,000 such bacteria and 500 neutrophils, and the bacteria double every 40 minutes. Can the neutrophils keep up in each case?</p>
+<p><b>1. Growth:</b> in one hour the 2,000 bacteria become about $2{,}000 \times 2^{60/40} = 2{,}000 \times 2.83 \approx 5{,}660$, which is 3,660 new bacteria.</p>
+<p><b>2. Bare:</b> 500 neutrophils remove about 500 bacteria in that hour. The infection grows.</p>
+<p><b>3. Complement alone:</b> $500 \times 6 = 3{,}000$. Still short, but close.</p>
+<p><b>4. Antibody and complement:</b> $500 \times 20 = 10{,}000$. The numbers fall.</p>
+<p>This is why the same bacterium is harmless to one person and dangerous to another. Nothing about the microbe changed.</p>
+</div>
+
+<h2>Poisons: two different things</h2>
+<p>An <b>exotoxin</b> is a protein that the bacterium releases. Some cut proteins inside nerve cells, some punch holes in membranes, some add a chemical group to a protein of the host so that it stops working. Because an exotoxin is a protein with a few important surfaces, antibody can cover it. That is neutralization, and it is all the protection needed against the diseases that a toxin alone causes.</p>
+<p>A <b>toxoid</b> is such a toxin that has been changed so that it no longer harms. The immune system still recognizes its shape, so the body makes antibody that fits the real toxin. Protection against tetanus and diphtheria is built this way. When a wound is dirty and a person has no memory of the toxoid, ready-made antibody from a donor can be given, which acts at once but fades in weeks.</p>
+<p><b>Endotoxin</b> is a different thing with a similar name. It is the lipid A part of lipopolysaccharide in the outer membrane of many bacteria, and from Chapter 2 you know that TLR4 reads it. It is not released as a neat protein, antibody against it protects poorly, and it cannot be made into a toxoid, because it is not a protein. In the blood it drives fever, low blood pressure and, in large amounts, shock.</p>
+<table class="compare">
+<thead><tr><th></th><th>Exotoxin</th><th>Endotoxin</th></tr></thead>
+<tbody>
+<tr><th>What it is</th><td>a released protein</td><td>a lipid and sugar of the outer membrane</td></tr>
+<tr><th>Read by</th><td>antibody, after an immune response</td><td>TLR4, at once, on everyone</td></tr>
+<tr><th>Heat</th><td>mostly destroyed by boiling</td><td>survives boiling</td></tr>
+<tr><th>Can be made into a toxoid</th><td>yes</td><td>no</td></tr>
+</tbody>
+</table>
+
+<h2>Superantigens: the groove skipped</h2>
+<p>A normal response is small at first. One peptide on MHC class II is recognized by something like one naive T cell in a hundred thousand, and the first job of that cell is to divide. A <b>superantigen</b> breaks this rule. It is a bacterial protein that clamps the outside of a class II molecule to the outside of a T cell receptor beta chain. Neither the peptide in the groove nor the fine shape of the receptor matters. What matters is which Vβ segment the receptor was built from, and each superantigen fits a few of them.</p>
+<figure id="fig-superantigen" data-fig="extracellular-bacteria-superantigen"><figcaption>The clamp sits outside the groove, so the peptide is beside the point.</figcaption></figure>
+<p>Because one Vβ segment can be used by a few percent of all T cells, a superantigen activates a large share of the whole repertoire at once. Textbook figures run from a few percent to 20% or more, against something near 0.001% for one peptide. The cells pour out IL-2, TNF and interferon gamma. Those cytokines, not the bacterium, make the person ill: fever, a rash, falling blood pressure. That picture is <b>toxic shock syndrome</b>. It can follow a wound infection or a growth of bacteria with no wound at all. Treatment removes the source, supports the circulation and uses antibiotics; pooled human antibody is sometimes added.</p>
+<div class="worked">
+<p><b>Worked problem: how many T cells answer?</b> A superantigen binds receptors built from Vβ8, which 6% of T cells use, and from Vβ3, which 4% use. An ordinary peptide is recognized by 1 T cell in 100,000. How much larger is the superantigen response, and what does it mean for a person with 2 × 10<sup>11</sup> T cells?</p>
+<p><b>1. Share for the superantigen:</b> $6\% + 4\% = 10\%$, or 0.10.</p>
+<p><b>2. Share for the peptide:</b> $\frac{1}{100{,}000} = 0.00001$.</p>
+<p><b>3. Factor:</b> $\frac{0.10}{0.00001} = 10{,}000$ times as many cells.</p>
+<p><b>4. Numbers:</b> $0.10 \times 2 \times 10^{11} = 2 \times 10^{10}$ T cells activated in a day or two, against $2 \times 10^{6}$ for the peptide.</p>
+<p>Ten billion activated T cells is more cytokine than the body can take, which is the whole story of the illness.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Treating endotoxin as a released poison.</b> It is part of the membrane, and its name is a historical accident.</li>
+<li><b>Saying that the membrane attack complex is the main weapon.</b> For most extracellular bacteria, opsonization is.</li>
+<li><b>Giving a superantigen a peptide.</b> It works outside the groove, which is why so many T cells answer.</li>
+<li><b>Expecting a plain sugar vaccine to work in a baby.</b> Without a linked protein there is little T cell help and little memory.</li>
+</ul>

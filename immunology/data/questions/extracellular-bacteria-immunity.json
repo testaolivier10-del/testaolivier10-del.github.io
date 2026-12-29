@@ -1,0 +1,733 @@
+{
+ "stimuli": {
+  "extracellular-bacteria-immunity-s1": {
+   "kind": "quantitative",
+   "title": "How much does a coat help?",
+   "text": "Human neutrophils are mixed with a bacterium that carries a thick capsule. Before the mixing, the bacteria sit for 30 minutes in one of four fluids. The lab then counts how many neutrophils have swallowed at least one bacterium.",
+   "invented": true,
+   "table": {
+    "caption": "Swallowing after four pretreatments (invented data for practice)",
+    "cols": [
+     "Fluid the bacteria sat in",
+     "Neutrophils with bacteria inside (%)"
+    ],
+    "rows": [
+     [
+      "salt solution",
+      "6"
+     ],
+     [
+      "serum from a person with no antibody to this bacterium",
+      "34"
+     ],
+     [
+      "serum from a person with antibody to the capsule",
+      "81"
+     ],
+     [
+      "serum with antibody, heated to destroy complement",
+      "52"
+     ]
+    ]
+   }
+  },
+  "extracellular-bacteria-immunity-s2": {
+   "kind": "quantitative",
+   "title": "Three parts of one defense",
+   "text": "Four people each lack one piece of the defense against bacteria that live outside cells. The table shows how often each has had a serious infection with bacteria that carry a capsule, in episodes per year, and how a laboratory test turns out.",
+   "invented": true,
+   "table": {
+    "caption": "Four gaps in one defense (invented data for practice)",
+    "cols": [
+     "Person",
+     "What is missing",
+     "Serious infections per year",
+     "Blood test"
+    ],
+    "rows": [
+     [
+      "A",
+      "IgG (very little of any class)",
+      "4.5",
+      "no antibody to any capsule"
+     ],
+     [
+      "B",
+      "C3",
+      "3.8",
+      "no opsonization by serum"
+     ],
+     [
+      "C",
+      "the late complement proteins C7",
+      "0.2",
+      "membrane attack complex missing"
+     ],
+     [
+      "D",
+      "the spleen (removed after an accident)",
+      "1.1",
+      "antibody present, normal complement"
+     ]
+    ]
+   }
+  },
+  "extracellular-bacteria-immunity-s3": {
+   "kind": "quantitative",
+   "title": "Blocking a poison",
+   "text": "A bacterium releases a protein toxin that kills heart muscle cells in a dish. Serum from four people is added before the toxin.",
+   "invented": true,
+   "table": {
+    "caption": "Protection of cells against a toxin (invented data for practice)",
+    "cols": [
+     "Serum",
+     "Antitoxin titer",
+     "Heart muscle cells alive after the toxin (%)"
+    ],
+    "rows": [
+     [
+      "person 1, never vaccinated",
+      "under 1:4",
+      "8"
+     ],
+     [
+      "person 2, vaccinated 12 years ago",
+      "1:64",
+      "72"
+     ],
+     [
+      "person 3, vaccinated last month",
+      "1:1024",
+      "97"
+     ],
+     [
+      "person 4, vaccinated last month, serum treated with an enzyme that cuts off Fc regions",
+      "1:1024 by binding",
+      "95"
+     ]
+    ]
+   }
+  },
+  "extracellular-bacteria-immunity-s4": {
+   "kind": "quantitative",
+   "title": "Two ways to wake T cells",
+   "text": "Human T cells are mixed with antigen-presenting cells and one of two proteins. Protein 1 is a bacterial protein that has to be cut up first. Protein 2 is a superantigen from the same bacterium. The lab counts the share of all T cells that start to divide.",
+   "invented": true,
+   "table": {
+    "caption": "T cell responses to an ordinary protein and to a superantigen (invented data for practice)",
+    "cols": [
+     "Added",
+     "T cells dividing (%)",
+     "Vβ2 T cells dividing (%)",
+     "IL-2 and TNF in the fluid"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "0.001",
+      "0.002",
+      "none"
+     ],
+     [
+      "protein 1",
+      "0.009",
+      "0.01",
+      "low"
+     ],
+     [
+      "protein 2",
+      "11",
+      "78",
+      "very high"
+     ],
+     [
+      "protein 2, with class II blocked",
+      "0.4",
+      "0.6",
+      "low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-extracellular-bacteria-immunity-1",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does plain serum from a person without antibody already help?",
+   "stimulus": "extracellular-bacteria-immunity-s1",
+   "options": [
+    "Neutrophils kept in serum divide and so there are more of them",
+    "Serum dries out the capsule and leaves the surface bare",
+    "The alternative pathway of complement lays C3b on it",
+    "Antibody to this capsule is carried by most healthy donors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Complement works on a first meeting. Antibody makes the same surface far more sticky.",
+    "options": [
+     "Neutrophils do not divide, and the count is a share of the cells present.",
+     "A capsule is a layer of sugars on a living cell in fluid, so it does not dry.",
+     "Right: C3b is an opsonin and needs no antibody.",
+     "This donor has none to this bacterium, which is why the serum was chosen."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-2",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the heated serum tell you?",
+   "stimulus": "extracellular-bacteria-immunity-s1",
+   "options": [
+    "Antibody and complement work better together",
+    "Complement by itself does more for swallowing than antibody does",
+    "Antibody is idle unless complement is there as well",
+    "Heating the serum destroys the antibody along with the complement"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "IgG is held by Fc receptors and C3b by complement receptors. Two handles beat one.",
+    "options": [
+     "Right: 52% with antibody alone, 81% when complement is active too.",
+     "Plain serum with complement gives 34% and antibody alone gives 52%.",
+     "Heated serum with antibody still gives 52%, far above plain serum.",
+     "Then the result would drop to the 6% of the salt solution."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-3",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does serum with antibody raise swallowing compared with salt solution?",
+   "stimulus": "extracellular-bacteria-immunity-s1",
+   "why": {
+    "correct": "$\\frac{81}{6} = 13.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      81,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the difference in percentage points. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-4",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same test is run with a strain of this bacterium that makes no capsule. What changes most?",
+   "stimulus": "extracellular-bacteria-immunity-s1",
+   "options": [
+    "The value for antibody serum falls to zero",
+    "The value for salt solution rises a lot",
+    "The heated serum becomes the best fluid",
+    "Nothing changes, since serum decides everything"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A capsule hides the surface that phagocytes grip. Take it away and the bacterium is caught without help.",
+    "options": [
+     "Other surface proteins are still coated by antibody and complement.",
+     "Right: the capsule is what keeps phagocytes off a bare surface.",
+     "Heating removes help; it does not add any.",
+     "The capsule is the reason serum was needed in the first place."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-5",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do the person without IgG and the person without C3 have so many more of these infections than the person without C7?",
+   "stimulus": "extracellular-bacteria-immunity-s2",
+   "options": [
+    "Opsonization matters more here than the membrane attack complex",
+    "The other two people also have no neutrophils to do the swallowing",
+    "The person without C7 is younger and meets fewer of these bacteria",
+    "C7 works inside the cell, so losing it is noticed in few places"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A missing membrane attack complex leaves one weak spot: infections with <i>Neisseria</i>.",
+    "options": [
+     "Right: without IgG or C3 a bacterium cannot be coated for phagocytes.",
+     "One piece is missing in each person, and neutrophils are not that piece.",
+     "Nothing in the table gives an age, and the blood test shows a real gap.",
+     "C7 works on the outer surface of a cell, as part of the membrane attack complex."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-6",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does losing the spleen matter for bacteria with a capsule?",
+   "stimulus": "extracellular-bacteria-immunity-s2",
+   "options": [
+    "Neutrophils are made in the spleen and nowhere else in the body",
+    "The thymus sits inside the spleen, so T cells can no longer mature",
+    "The complement proteins of the blood are made in the spleen",
+    "It filters blood and holds B cells that answer capsule sugars"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People without a spleen are vaccinated against these bacteria and often carry antibiotics.",
+    "options": [
+     "Neutrophils are made in the bone marrow, which this person still has.",
+     "The thymus is a separate organ above the heart, and it is untouched here.",
+     "Most of them are made in the liver, and this person has normal complement.",
+     "Right: both the filter and the fast antibody response are lost."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-7",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Over 8 years, how many more serious infections would you expect in person A than in person D?",
+   "stimulus": "extracellular-bacteria-immunity-s2",
+   "why": {
+    "correct": "The difference per year is $4.5 - 1.1 = 3.4$, and $3.4 \\times 8 = 27.2$ episodes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.5,
+        1.1
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 44.8,
+      "why": "You multiplied the rate of A by 8 and forgot to subtract D."
+     },
+     {
+      "value": 3.4,
+      "why": "That is the difference for one year. The question asks about 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-8",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measures would you expect to help person B? Select all that apply.",
+   "stimulus": "extracellular-bacteria-immunity-s2",
+   "options": [
+    "Removing the spleen to lower the load on complement",
+    "Giving extra C7 by infusion",
+    "Giving iron to raise the number of red blood cells",
+    "Vaccination against bacteria with capsules",
+    "Antibiotics started early in any fever"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Fill the gap you can fill, and lower the load on the part that is missing.",
+    "options": [
+     "The spleen helps this defense, so taking it out makes matters worse.",
+     "The gap sits at C3, which comes before C7 in the cascade.",
+     "Red blood cells take no part in this defense.",
+     "Antibody still works through Fc receptors on phagocytes without C3.",
+     "Fewer bacteria give the weakened defense less work to do."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-9",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does person 4 show about how antitoxin protects?",
+   "stimulus": "extracellular-bacteria-immunity-s3",
+   "options": [
+    "Complement in the serum destroys the toxin before it acts",
+    "Binding is enough here, and the Fc region is not needed",
+    "The Fc region is the part that blocks the toxin from entering",
+    "Phagocytes swallow the toxin once antibody has coated it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is neutralization: the antibody covers the part of the toxin that would enter a cell.",
+    "options": [
+     "No complement step is tested here, and cut pieces cannot start the classical pathway.",
+     "Right: pieces with the binding arms alone protect almost as well.",
+     "Cutting the Fc regions off left protection at 95% instead of 97%.",
+     "There are no phagocytes in this dish, only heart muscle cells and serum."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-10",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more dilute is the antitoxin of person 3 at its last protecting step than that of person 2?",
+   "stimulus": "extracellular-bacteria-immunity-s3",
+   "why": {
+    "correct": "$\\frac{1024}{64} = 16$ times. Each step in a doubling series is one twofold dilution."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1024,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 960,
+      "why": "That is the difference between the two denominators. A titer is compared as a ratio."
+     },
+     {
+      "value": 4,
+      "why": "Four doubling steps lie between them, and each doubles the dilution: $2^4 = 16$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-11",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Person 2 steps on a nail. A clinic gives a dose of toxoid. Why does that work faster than it did the first time?",
+   "stimulus": "extracellular-bacteria-immunity-s3",
+   "options": [
+    "The toxoid blocks the receptor for the toxin on nerves",
+    "The toxoid kills the bacterium in the wound",
+    "Memory B cells answer within days with IgG",
+    "The toxoid itself neutralizes the toxin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When a wound is dirty and the person has no memory, antitoxin from a donor may be given as well, which acts at once.",
+    "options": [
+     "It is given into a muscle to be recognized, not to sit on receptors.",
+     "It is a changed toxin and does not kill bacteria.",
+     "Right: the first course left memory, which a booster wakes up.",
+     "A toxoid is the antigen, not an antibody."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-12",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about exotoxins and endotoxin are right? Select all that apply.",
+   "stimulus": "extracellular-bacteria-immunity-s3",
+   "options": [
+    "An exotoxin is recognized by TLR4",
+    "Endotoxin is part of the outer membrane of many bacteria",
+    "Endotoxin can be made into a toxoid in the same way",
+    "An exotoxin is a protein and can be turned into a toxoid"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Protein poisons can be changed and taught to the immune system. The lipid of the membrane cannot.",
+    "options": [
+     "TLR4 reads lipopolysaccharide. Exotoxins are blocked by antibody.",
+     "It is the lipid A part of lipopolysaccharide.",
+     "It is a lipid and sugar, not a protein, so this approach does not work on it.",
+     "Changing a few amino acids can remove the harm and keep the shape."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-13",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading shows that protein 2 does not work through a peptide in the groove?",
+   "stimulus": "extracellular-bacteria-immunity-s4",
+   "options": [
+    "Blocking class II lowers the response to protein 2 sharply",
+    "The fluid holds a great deal of IL-2 and TNF after protein 2",
+    "Protein 1 gives a response of 0.009% of the T cells",
+    "78% of Vβ2 cells answer, whatever peptide they read"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A superantigen clamps class II and the receptor together from the outside, away from the groove.",
+    "options": [
+     "A superantigen holds class II as well, so this reading fits either way.",
+     "A very strong answer to one peptide would raise these cytokines too.",
+     "That is the usual size of an answer to a single peptide.",
+     "Right: a shared receptor part, not a shared peptide, decides who answers."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-14",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does protein 2 raise the share of dividing T cells compared with protein 1?",
+   "stimulus": "extracellular-bacteria-immunity-s4",
+   "why": {
+    "correct": "$\\frac{11}{0.009} \\approx 1{,}222$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      11,
+      0.009
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 10.991,
+      "why": "That is the difference in percentage points, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-15",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein 2 has one amino acid changed and now holds class II but not the receptor. What should the table look like?",
+   "stimulus": "extracellular-bacteria-immunity-s4",
+   "options": [
+    "T cells dividing near 0.001%, little IL-2 and TNF",
+    "Vβ2 cells dividing near 78%, as before",
+    "Most T cells dividing, since class II is still held",
+    "A response like protein 1, since the protein can still be cut up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A bridge needs both banks. This is how such proteins are changed for study.",
+    "options": [
+     "Right: without the grip on the receptor there is no signal to the T cell.",
+     "That needs the grip on the receptor.",
+     "Holding class II by itself gives the T cell no signal.",
+     "Pieces of it could be shown, but to the few T cells that fit, not to 0.001% of all. The low value is the background."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-16",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a superantigen make a person very ill within hours, while the same bacterium growing in a wound may not?",
+   "stimulus": "extracellular-bacteria-immunity-s4",
+   "options": [
+    "Cytokines from a huge number of T cells reach the whole body",
+    "A superantigen kills T cells wherever it reaches them",
+    "Endotoxin is released from a growth of bacteria but not from a wound",
+    "A superantigen dissolves the wall of a blood vessel where it touches it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The illness comes from our own answer, in the wrong size and the wrong place.",
+    "options": [
+     "Right: TNF and its partners drop the blood pressure everywhere at once.",
+     "The T cells are activated rather than killed, and their cytokines do the harm.",
+     "Many of these species have no lipopolysaccharide at all, and a wound holds the same bacteria.",
+     "It holds two immune receptors together and does not digest tissue."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-17",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does an extracellular bacterium spend its time in the body?",
+   "options": [
+    "In the cytosol of our cells, beyond the reach of antibody",
+    "In tissue fluid, blood or the space inside the gut",
+    "In the nucleus, among the chromosomes of the host cell",
+    "On the dry surface of the skin and nowhere deeper"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where a microbe lives decides which part of the immune system can reach it.",
+    "options": [
+     "That is the home of a different group, which the next topic covers.",
+     "Right: outside our cells, where antibody and complement reach it.",
+     "No bacterium of medical importance lives in the nucleus of a human cell.",
+     "Skin is a barrier these bacteria cross, and the trouble starts underneath it."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-18",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can a bound antibody do to a bacterium outside cells? Select all that apply.",
+   "options": [
+    "Shut down the ribosomes of the bacterium",
+    "Coat the surface so that phagocytes can grip it",
+    "Enter the bacterium and cut up its DNA",
+    "Pump antibiotics into the bacterial cytoplasm"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Antibody acts on the outside: it coats, it calls complement and it blocks toxins. It never gets inside.",
+    "options": [
+     "Nothing about a bound antibody reaches the inside of the cell.",
+     "This is opsonization, through Fc receptors on the phagocyte.",
+     "Antibody works on surfaces and in fluid, not inside a bacterium.",
+     "Antibody carries no drug and does not cross a bacterial membrane."
+    ]
+   }
+  },
+  {
+   "id": "imm-extracellular-bacteria-immunity-19",
+   "unit": "infection-evolution",
+   "topic": "extracellular-bacteria-immunity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Fill in how a capsule and a vaccine against it work.",
+   "why": {
+    "correct": "The protein brings T cell help to an answer that sugars alone cannot get."
+   },
+   "specific": {
+    "frame": "A capsule is made of ___, which few antibodies in a first response bind well. Against children a vaccine links the sugar to a ___ so that helper T cells join in. The antibody that comes out protects mainly by ___.",
+    "slots": {
+     "a": {
+      "label": "What a capsule is made of",
+      "options": [
+       "sugars",
+       "lipids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Capsules are built from sugar chains, not from fat."
+      }
+     },
+     "b": {
+      "label": "What the sugar is linked to",
+      "options": [
+       "protein",
+       "a second sugar",
+       "an antibiotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Helper T cells recognize peptides, so a protein is needed.",
+       "2": "An antibiotic kills bacteria and has nothing to teach the immune system."
+      }
+     },
+     "c": {
+      "label": "How the antibody protects",
+      "options": [
+       "opsonization, so phagocytes swallow the bacterium",
+       "blocking the ribosomes of the bacterium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antibody does not get inside a bacterium."
+      }
+     }
+    },
+    "model": "Sugars; a protein; opsonization."
+   }
+  }
+ ]
+}
