@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "redox-respiration-overview-s1": {
+   "kind": "quantitative",
+   "title": "Four reactions in cells",
+   "text": "Each row shows one change to an organic molecule. The electrons travel together with hydrogen, so counting H atoms shows who gained and who lost.",
+   "source": "Standard molecular formulas, written in their uncharged forms",
+   "table": {
+    "caption": "Formulas before and after",
+    "cols": [
+     "Reaction",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Pyruvate to lactate",
+      "C₃H₄O₃",
+      "C₃H₆O₃"
+     ],
+     [
+      "Succinate to fumarate",
+      "C₄H₆O₄",
+      "C₄H₄O₄"
+     ],
+     [
+      "Malate to oxaloacetate",
+      "C₄H₆O₅",
+      "C₄H₄O₅"
+     ],
+     [
+      "Glucose to fructose",
+      "C₆H₁₂O₆",
+      "C₆H₁₂O₆"
+     ]
+    ]
+   }
+  },
+  "redox-respiration-overview-s2": {
+   "kind": "quantitative",
+   "title": "A hard hour of rowing",
+   "text": "A rower burns 171.5 kcal of glucose in part of a training session. Complete respiration of 1 mole of glucose releases 686 kcal. The reaction is C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O.",
+   "invented": true,
+   "table": {
+    "caption": "Molar masses (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Mass of 1 mole (g)"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "180"
+     ],
+     [
+      "Oxygen, O₂",
+      "32"
+     ],
+     [
+      "Carbon dioxide, CO₂",
+      "44"
+     ],
+     [
+      "Water",
+      "18"
+     ]
+    ]
+   }
+  },
+  "redox-respiration-overview-s3": {
+   "kind": "quantitative",
+   "title": "A kidney cell taken apart",
+   "text": "Kidney cells are gently broken, and the cytosol is separated from the mitochondria. Each sample gets one fuel and plenty of oxygen, ADP, phosphate and NAD<sup>+</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "Gas used and made in one hour (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Fuel given",
+     "O₂ used (units)",
+     "CO₂ made (units)"
+    ],
+    "rows": [
+     [
+      "Cytosol",
+      "Glucose",
+      "0",
+      "0"
+     ],
+     [
+      "Mitochondria",
+      "Glucose",
+      "0",
+      "0"
+     ],
+     [
+      "Mitochondria",
+      "Pyruvate",
+      "50",
+      "60"
+     ],
+     [
+      "Both together",
+      "Glucose",
+      "60",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-redox-respiration-overview-1",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A molecule is reduced in a reaction. What has happened to it?",
+   "options": [
+    "It has lost electrons",
+    "It has lost mass and become smaller",
+    "It has gained electrons",
+    "It has been broken by water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Electrons carry negative charge, so gaining them reduces the charge. That is an easy way to remember the word.",
+    "options": [
+     "That is oxidation.",
+     "The word is about electrons here. A reduced molecule is often a little heavier, since hydrogen comes too.",
+     "Right: reduction is a gain of electrons.",
+     "That is hydrolysis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-2",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "At the end of cellular respiration, what do the electrons from glucose join to form?",
+   "options": [
+    "Carbon dioxide, together with carbon and oxygen",
+    "Water, together with oxygen and H<sup>+</sup>",
+    "ATP, together with ADP and phosphate",
+    "Glucose, together with carbon dioxide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Oxygen ends up in the water. The carbon of the glucose ends up in the carbon dioxide.",
+    "options": [
+     "CO<sub>2</sub> forms earlier, from the carbon of the fuel.",
+     "Right: oxygen takes the electrons and H<sup>+</sup> and becomes water.",
+     "ATP is made by joining phosphate to ADP. The electrons are not built into it.",
+     "That would run the process backward."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-3",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which reactions is the organic molecule oxidized? Select all that apply.",
+   "stimulus": "redox-respiration-overview-s1",
+   "options": [
+    "Pyruvate to lactate",
+    "Succinate to fumarate",
+    "Malate to oxaloacetate",
+    "Glucose to fructose"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Loss of H from an organic molecule is the usual sign of oxidation in cells.",
+    "options": [
+     "Not this one. It gains two H atoms, so it is reduced.",
+     "Right: it loses two H atoms, and two electrons go with them.",
+     "Right: six H atoms become four.",
+     "Not this one. No atoms are gained or lost, so the two are isomers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-4",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many electrons does one succinate lose as it becomes fumarate?",
+   "stimulus": "redox-respiration-overview-s1",
+   "why": {
+    "correct": "It loses two H atoms. Each H atom is one proton and one electron, so two electrons leave."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Fumarate still has four H atoms. Count the ones that left."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of H atoms at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-5",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which molecule would a cell use to turn pyruvate into lactate?",
+   "stimulus": "redox-respiration-overview-s1",
+   "options": [
+    "NAD<sup>+</sup>, because pyruvate needs to give up electrons",
+    "Oxygen, because lactate has more oxygen than pyruvate",
+    "Water, because two H atoms are added to pyruvate",
+    "NADH, because pyruvate needs to be given electrons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Something is oxidized whenever something else is reduced. Here NADH is the one that loses electrons.",
+    "options": [
+     "Pyruvate gains hydrogen here, so it needs electrons.",
+     "Both have three O atoms.",
+     "Water adds an H and an OH. The number of O atoms would change.",
+     "Right: NADH hands over electrons and becomes NAD<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-6",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "NAD<sup>+</sup> takes the electrons in the malate reaction. What is the oxidizing agent?",
+   "stimulus": "redox-respiration-overview-s1",
+   "options": [
+    "NAD<sup>+</sup>, because it accepts the electrons",
+    "NADH, because it carries the electrons away",
+    "Malate, because it is the one that is oxidized",
+    "Oxaloacetate, because it has lost hydrogen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An agent does something to the other molecule. An oxidizing agent oxidizes the other one by taking its electrons.",
+    "options": [
+     "Right: the oxidizing agent takes electrons and is itself reduced.",
+     "NADH is what NAD<sup>+</sup> turns into. It is a product.",
+     "What is oxidized is the reducing agent. It gives electrons.",
+     "That is the product left when malate has given up its electrons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-7",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moles of glucose did the rower use?",
+   "stimulus": "redox-respiration-overview-s2",
+   "why": {
+    "correct": "$\\frac{171.5}{686} = 0.250$ mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      171.5,
+      686
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is upside down. Less than 686 kcal means less than one mole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-8",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of oxygen did this take?",
+   "stimulus": "redox-respiration-overview-s2",
+   "why": {
+    "correct": "0.250 mol of glucose needs 6 × 0.250 = 1.50 mol of O<sub>2</sub>. That is 1.50 × 32 = 48 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        6
+       ]
+      },
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Each glucose needs six O<sub>2</sub>, not one."
+     },
+     {
+      "value": 1.5,
+      "why": "That is in moles. Multiply by 32 g per mole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-9",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of carbon dioxide did the rower breathe out from this glucose?",
+   "stimulus": "redox-respiration-overview-s2",
+   "why": {
+    "correct": "0.250 mol of glucose gives 1.50 mol of CO<sub>2</sub>, and 1.50 × 44 = 66 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        6
+       ]
+      },
+      44
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "One glucose has six carbons, so it gives six CO<sub>2</sub>."
+     },
+     {
+      "value": 48,
+      "why": "That is the mass of the oxygen taken in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-10",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 45 g of glucose is gone at the end. Where is most of its mass now?",
+   "stimulus": "redox-respiration-overview-s2",
+   "options": [
+    "It has turned into energy, which warmed the rower and moved the boat",
+    "It has left the body as carbon dioxide, and some is now water",
+    "It has been built into the ATP that the muscles use",
+    "It has been stored in the mitochondria as heat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Atoms are rearranged, never used up. When people lose weight, most of it leaves through the lungs.",
+    "options": [
+     "Mass does not turn into energy in chemical reactions. The atoms are all still there.",
+     "Right: the carbon and oxygen of glucose leave in CO<sub>2</sub>, and its hydrogen ends in water.",
+     "ATP is made from ADP and phosphate that are already in the cell and are used again and again.",
+     "Heat has no atoms and is not a store of mass."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-11",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Mitochondria used no oxygen when the fuel was glucose. What is the best explanation?",
+   "stimulus": "redox-respiration-overview-s3",
+   "options": [
+    "The mitochondria had been damaged and were not working",
+    "The sample had no oxygen left to use",
+    "Glucose is a fuel that kidney cells are unable to use",
+    "Mitochondria cannot carry out the first stage, which splits glucose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The stages are in different places. Each place needs the product of the one before.",
+    "options": [
+     "They used oxygen well with pyruvate.",
+     "Every sample had plenty of oxygen.",
+     "They used it when the cytosol was there too.",
+     "Right: glycolysis happens in the cytosol, and mitochondria start from pyruvate."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-12",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucose did disappear from the sample with cytosol alone, although no gas changed. What had it most likely become?",
+   "stimulus": "redox-respiration-overview-s3",
+   "options": [
+    "Pyruvate, which stayed in the tube",
+    "Carbon dioxide, which left the tube as a gas",
+    "Water, formed with the oxygen in the tube",
+    "Starch, which settled at the bottom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No CO<sub>2</sub> means that all six carbons are still in organic molecules.",
+    "options": [
+     "Right: glycolysis runs without O<sub>2</sub> and releases no CO<sub>2</sub>.",
+     "The table shows no CO<sub>2</sub>.",
+     "No O<sub>2</sub> was used.",
+     "Animal cells do not make starch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-13",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect in a sample of cytosol alone with pyruvate as the fuel?",
+   "stimulus": "redox-respiration-overview-s3",
+   "options": [
+    "About 60 units of O<sub>2</sub> used and 60 units of CO<sub>2</sub> made",
+    "No O<sub>2</sub> used, but about 60 units of CO<sub>2</sub> made",
+    "No O<sub>2</sub> used and no CO<sub>2</sub> made",
+    "About 50 units of O<sub>2</sub> used, but no CO<sub>2</sub> made"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pyruvate is the end of the line for the stage in the cytosol.",
+    "options": [
+     "That needs mitochondria as well.",
+     "The steps that release this CO<sub>2</sub> are inside mitochondria.",
+     "Right: the stages that handle pyruvate this way are in the mitochondria.",
+     "The oxygen is used in the mitochondria too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-14",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With glucose as the fuel, how many O<sub>2</sub> are used for each CO<sub>2</sub> made? Use the last row.",
+   "stimulus": "redox-respiration-overview-s3",
+   "why": {
+    "correct": "$\\frac{60}{60} = 1$. The equation says the same: 6 O<sub>2</sub> in and 6 CO<sub>2</sub> out for each glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Six is the number for one glucose. Compare O<sub>2</sub> with CO<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-15",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events in the order in which they happen to the energy in one glucose.",
+   "options": [
+    "Glucose is split into two pyruvates in the cytosol",
+    "The carbon of pyruvate is released as CO<sub>2</sub> in the mitochondrion",
+    "Loaded carriers drop their electrons at the electron transport chain",
+    "Oxygen takes the electrons and water forms"
+   ],
+   "why": {
+    "correct": "Split the fuel, strip its carbons and electrons, send the electrons down the chain, and hand them to oxygen."
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-16",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about NADH is true? Select all that apply.",
+   "options": [
+    "It holds more electrons than NAD<sup>+</sup> does",
+    "It is the oxidized form of the carrier",
+    "It pays directly for most of the work of the cell",
+    "It is thrown away once its electrons are delivered"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Think of a shuttle bus. It fills up, empties, and goes back.",
+    "options": [
+     "Right: NAD<sup>+</sup> takes two electrons and one H<sup>+</sup> to become NADH.",
+     "Not true. NAD<sup>+</sup> is the oxidized form.",
+     "Not true. ATP does that. NADH carries electrons to the place where ATP is made.",
+     "Not true. It becomes NAD<sup>+</sup> again and goes back for more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-17",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Paper burns in a flash, yet a cell releases the energy of glucose bit by bit. What does the cell gain from many small steps?",
+   "options": [
+    "The total energy released from each glucose is larger than in a fire",
+    "Some of the energy can be caught at each step",
+    "The steps let the cell break down glucose without using enzymes",
+    "The steps keep any energy from being lost as heat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One big release would be nearly all heat. Small releases can be matched to small jobs.",
+    "options": [
+     "The start and end are the same, so the total is the same.",
+     "Right: each step releases an amount that the cell can put to use.",
+     "Nearly every step has its own enzyme.",
+     "A good part still leaves as heat. That is what keeps you warm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-redox-respiration-overview-18",
+   "unit": "cellular-respiration",
+   "topic": "redox-respiration-overview",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the whole reaction of cellular respiration.",
+   "why": {
+    "correct": "Follow the electrons: out of glucose, onto carriers, and at last onto oxygen."
+   },
+   "specific": {
+    "frame": "Glucose is ___ and ends as ___. Oxygen is ___ and ends as ___.",
+    "slots": {
+     "a": {
+      "label": "What happens to glucose",
+      "options": [
+       "oxidized",
+       "reduced"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose loses electrons, which is oxidation."
+      }
+     },
+     "b": {
+      "label": "Glucose ends as",
+      "options": [
+       "carbon dioxide",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The carbon of glucose cannot end in water, which has no carbon."
+      }
+     },
+     "c": {
+      "label": "What happens to oxygen",
+      "options": [
+       "reduced",
+       "oxidized"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxygen gains electrons, which is reduction."
+      }
+     },
+     "d": {
+      "label": "Oxygen ends as",
+      "options": [
+       "water",
+       "carbon dioxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The O in the CO₂ comes from the fuel and from water. Oxygen gas ends up in water."
+      }
+     }
+    },
+    "model": "Glucose is oxidized and ends as carbon dioxide. Oxygen is reduced and ends as water."
+   }
+  }
+ ]
+}
