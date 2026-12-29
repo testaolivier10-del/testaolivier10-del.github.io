@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "cable-properties-s1": {
+   "kind": "quantitative",
+   "title": "Three thin branches",
+   "text": "Steady current is injected at one point of three nerve cell branches. The voltage change is measured at that point and farther along.",
+   "invented": true,
+   "table": {
+    "caption": "Steady voltage changes (invented data for practice)",
+    "cols": [
+     "Branch",
+     "At 0 mm (mV)",
+     "At 1.0 mm (mV)",
+     "Length constant (mm)"
+    ],
+    "rows": [
+     [
+      "Branch 1",
+      "20",
+      "7.4",
+      "1.0"
+     ],
+     [
+      "Branch 2",
+      "20",
+      "12.1",
+      "2.0"
+     ],
+     [
+      "Branch 3",
+      "20",
+      "?",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "cable-properties-s2": {
+   "kind": "quantitative",
+   "title": "Charging a cell",
+   "text": "A steady current is switched on in a small round cell. The depolarization is read at several times. In the end it settles at 10.0 mV.",
+   "invented": true,
+   "table": {
+    "caption": "Voltage after the current is switched on (invented data for practice)",
+    "cols": [
+     "Time (ms)",
+     "Depolarization (mV)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "2.2"
+     ],
+     [
+      "10",
+      "3.9"
+     ],
+     [
+      "20",
+      "6.3"
+     ],
+     [
+      "40",
+      "8.6"
+     ],
+     [
+      "100",
+      "9.9"
+     ]
+    ]
+   }
+  },
+  "cable-properties-s3": {
+   "kind": "quantitative",
+   "title": "Two neurons, same input",
+   "text": "Two neurons get the same brief pulses of current, one every 10 ms. After each pulse the voltage decays with the time constant of the cell. In this model each pulse adds 5.0 mV at once.",
+   "invented": true,
+   "table": {
+    "caption": "Decay between pulses (invented data for practice)",
+    "cols": [
+     "Neuron",
+     "Time constant (ms)",
+     "Left of the first pulse after 10 ms (mV)"
+    ],
+    "rows": [
+     [
+      "Neuron 1",
+      "5",
+      "0.68"
+     ],
+     [
+      "Neuron 2",
+      "30",
+      "3.58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cable-properties-1",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the voltage change in branch 1 at 2.0 mm, in mV?",
+   "stimulus": "cable-properties-s1",
+   "why": {
+    "correct": "2.0 mm is two length constants: $20 \\times e^{-2} = 20 \\times 0.135 = 2.7$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "spread",
+     "args": [
+      20,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The voltage falls to 37% in each length constant. It does not reach zero after two."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7.4,
+        0.5
+       ]
+      },
+      "why": "Twice the distance does not halve it. Multiply by 0.37 again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-2",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing value for branch 3, in mV?",
+   "stimulus": "cable-properties-s1",
+   "why": {
+    "correct": "$20 \\times e^{-1.0/0.40} = 20 \\times e^{-2.5} = 20 \\times 0.082 = 1.6$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "spread",
+     "args": [
+      20,
+      1,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "spread",
+       "args": [
+        20,
+        0.4,
+        1
+       ]
+      },
+      "why": "The exponent is distance over length constant, 1.0/0.40, not the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-3",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Branches 1 and 2 have the same membrane and the same fluid inside. What most likely makes the length constant of branch 2 longer?",
+   "stimulus": "cable-properties-s1",
+   "options": [
+    "It holds more open leak channels",
+    "It is wider",
+    "It got a larger current at 0 mm",
+    "It is longer from end to end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Charge at each point can go on along the inside or leak out. A wide branch makes going on easier.",
+    "options": [
+     "More leaks would shorten it.",
+     "Right: a wide branch lets charge run along the inside more easily. Four times the width doubles λ.",
+     "Both start at 20 mV. The length constant does not depend on the current.",
+     "The length of the branch is not the length constant."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-4",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug opens extra K<sup>+</sup> leak channels all along branch 2. What happens to the value at 1.0 mm?",
+   "stimulus": "cable-properties-s1",
+   "options": [
+    "It rises, as K<sup>+</sup> adds charge",
+    "It stays the same, as λ is fixed by width",
+    "It falls, as more charge leaks out on the way",
+    "It falls, as the inside resists the current more"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A leaky hose delivers less at its far end.",
+    "options": [
+     "K<sup>+</sup> leaves the cell and takes charge away.",
+     "λ depends on the leaks as well.",
+     "Right: lower membrane resistance means a shorter length constant.",
+     "The fluid inside is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-5",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the time constant of this cell?",
+   "stimulus": "cable-properties-s2",
+   "options": [
+    "5 ms",
+    "10 ms",
+    "20 ms",
+    "100 ms"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One time constant is the time to 63% of the final change.",
+    "options": [
+     "At 5 ms only 22% of the change has happened.",
+     "At 10 ms it is 39%.",
+     "Right: 6.3 mV is 63% of the final 10.0 mV.",
+     "By then the change is almost complete."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-6",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the depolarization at 60 ms, in mV?",
+   "stimulus": "cable-properties-s2",
+   "why": {
+    "correct": "60 ms is three time constants: $10.0 \\times (1 - e^{-3}) = 10.0 \\times 0.950 = 9.5$ mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "charge",
+     "args": [
+      10,
+      60,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "exp",
+         "args": [
+          -3
+         ]
+        }
+       ]
+      },
+      "why": "That is what is still missing. Subtract it from the final 10.0 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-7",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The membrane resistance of the whole cell is 200 megaohms. What is its capacitance, in pF? (1 megaohm × 1 pF = 0.001 ms.)",
+   "stimulus": "cable-properties-s2",
+   "why": {
+    "correct": "$\\tau = R \\times C$, so $C = \\frac{\\tau}{R}$. 20 ms / (200 × 0.001 ms) = 100 pF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        0.001
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pF",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You multiplied. The time constant is resistance times capacitance, so divide the time constant by the resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-8",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The current is switched off after only 5 ms. What does this show about short signals in this cell?",
+   "stimulus": "cable-properties-s2",
+   "options": [
+    "They end before the voltage can reach its full size",
+    "They pass more current than long ones do",
+    "They change the membrane resistance of the cell",
+    "They reach the full 10.0 mV a little later on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The membrane has to be charged first, and that takes time.",
+    "options": [
+     "Right: at 5 ms it had 2.2 of a possible 10.0 mV.",
+     "The current is the same. It just lasts for less time.",
+     "No channel opens or closes here.",
+     "Once the current stops, the voltage falls back."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-9",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage change in neuron 2 just after the second pulse, in mV?",
+   "stimulus": "cable-properties-s3",
+   "why": {
+    "correct": "3.58 mV is left of the first pulse, and the second adds 5.0: 8.6 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      {
+       "fn": "spread",
+       "args": [
+        5,
+        10,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The first pulse has faded to 3.58 mV by then."
+     },
+     {
+      "value": 3.58,
+      "why": "That is what is left of the first pulse. The second one has just added 5.0 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-10",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is it in neuron 2 just after the third pulse, in mV?",
+   "stimulus": "cable-properties-s3",
+   "why": {
+    "correct": "Just before it, 8.58 × 0.717 = 6.15 mV is left. Add 5.0: 11.1 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      {
+       "fn": "spread",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          5,
+          {
+           "fn": "spread",
+           "args": [
+            5,
+            10,
+            30
+           ]
+          }
+         ]
+        },
+        10,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        5,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "spread",
+           "args": [
+            5,
+            10,
+            30
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The first pulse has been fading for 20 ms by now, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-11",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both neurons fire when the change reaches 8 mV. What follows?",
+   "stimulus": "cable-properties-s3",
+   "options": [
+    "Both fire on the second pulse",
+    "Neuron 1 fires first, because it reacts faster",
+    "Neither one ever fires",
+    "Neuron 2 fires and neuron 1 stays silent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A slow membrane adds up inputs over time. A fast one picks out inputs that arrive together.",
+    "options": [
+     "Neuron 1 reaches only 5.0 + 0.68 = 5.7 mV.",
+     "It reacts fast and forgets fast, so its pulses do not add up.",
+     "Neuron 2 reaches 8.6 mV on the second pulse.",
+     "Right: a long time constant lets the pulses add up."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-12",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a length constant of 1.5 mm tell you?",
+   "options": [
+    "A steady signal falls to 37% of its size in 1.5 mm",
+    "A steady signal has disappeared after 1.5 mm",
+    "A steady signal falls to half of its size in 1.5 mm",
+    "A steady signal needs 1.5 ms to travel 1 mm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It measures reach.",
+    "options": [
+     "Right: 37% is 1/<i>e</i>, about one third.",
+     "37% is left. After 5 length constants it is under 1%.",
+     "Half is reached earlier, at about 0.7 length constants.",
+     "That would be a time. The length constant is a distance."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-13",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a thin axon, λ grows with the square root of the diameter. An axon of 1 μm has λ = 0.5 mm. Write the setup for λ in a similar axon of 9 μm. Then give the number in mm.",
+   "why": {
+    "correct": "0.5 × √9 = 0.5 × 3 = 1.5 mm."
+   },
+   "setup": {
+    "answer": "0.5 * sqrt(9 / 1)",
+    "mistakes": [
+     {
+      "expr": "0.5 * 9 / 1",
+      "why": "The length constant grows with the square root of the diameter, not with the diameter."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.5,
+       {
+        "fn": "sqrt",
+        "args": [
+         9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "askUnit": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "hph-cable-properties-14",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make a voltage change reach farther along an axon? Select all that apply.",
+   "options": [
+    "A larger diameter",
+    "More open leak channels",
+    "A lower membrane resistance",
+    "Wrapping the axon in insulation"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Make it easy to go along and hard to leak out.",
+    "options": [
+     "Right: axial resistance falls.",
+     "Charge leaks out sooner, so it reaches less far.",
+     "That is the same as more leaks.",
+     "Right: membrane resistance rises."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-15",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The membrane capacitance of an axon falls, and nothing else changes. What follows? Select all that apply.",
+   "options": [
+    "The length constant gets longer",
+    "The voltage changes faster",
+    "The final size of a steady voltage change grows",
+    "The resting potential becomes more negative"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Capacitance is about time. It decides how fast, not how far or how much.",
+    "options": [
+     "A steady signal does not depend on capacitance.",
+     "Right: τ = <i>R</i> × <i>C</i> is smaller, so less charge is needed for each millivolt.",
+     "That depends on the resistance.",
+     "That depends on the leaks."
+    ]
+   }
+  },
+  {
+   "id": "hph-cable-properties-16",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a branch with many open leak channels.",
+   "why": {
+    "correct": "Leaks shorten both the reach and the memory of a signal."
+   },
+   "specific": {
+    "frame": "Its membrane resistance is ___. So its length constant is ___, and its time constant is ___.",
+    "slots": {
+     "a": {
+      "label": "Membrane resistance",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Open channels are easy paths, so resistance falls."
+      }
+     },
+     "b": {
+      "label": "Length constant",
+      "options": [
+       "short",
+       "long"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Charge leaks out early, so the signal does not reach far."
+      }
+     },
+     "c": {
+      "label": "Time constant",
+      "options": [
+       "short",
+       "long"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The time constant is resistance times capacitance, and the resistance is low."
+      }
+     }
+    },
+    "model": "Its membrane resistance is low. So its length constant is short, and its time constant is short."
+   }
+  },
+  {
+   "id": "hph-cable-properties-17",
+   "unit": "electrical-signals",
+   "topic": "cable-properties",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a signal arrive at the cell body smaller and more rounded than it began?",
+   "options": [
+    "Channels close behind it and pull it back",
+    "Charge leaks out, and the membrane must be charged on the way",
+    "The cytoplasm uses some of the charge as energy",
+    "The ions turn around before they reach the cell body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Membrane resistance and axial resistance set the shrinking. Capacitance does the rounding.",
+    "options": [
+     "No channels need to act. This is passive spread.",
+     "Right: the leak shrinks it, and the charging smooths it.",
+     "Charge is not used up. It leaks out.",
+     "Some charge leaves through the membrane. The rest moves on."
+    ]
+   }
+  }
+ ]
+}

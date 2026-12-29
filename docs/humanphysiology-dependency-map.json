@@ -3893,6 +3893,74 @@
    ]
   },
   {
+   "id": "membrane-resistance",
+   "term": "membrane resistance",
+   "aliases": [],
+   "taughtIn": "cable-properties",
+   "dependsOn": [
+    "conductance"
+   ]
+  },
+  {
+   "id": "axial-resistance",
+   "term": "axial resistance",
+   "aliases": [
+    "internal resistance"
+   ],
+   "taughtIn": "cable-properties",
+   "dependsOn": [
+    "resistance"
+   ]
+  },
+  {
+   "id": "membrane-capacitance",
+   "term": "membrane capacitance",
+   "aliases": [
+    "capacitance"
+   ],
+   "taughtIn": "cable-properties",
+   "dependsOn": [
+    "membrane-potential"
+   ]
+  },
+  {
+   "id": "length-constant",
+   "term": "length constant",
+   "aliases": [
+    "space constant"
+   ],
+   "taughtIn": "cable-properties",
+   "dependsOn": [
+    "membrane-resistance",
+    "axial-resistance",
+    "graded-potential"
+   ]
+  },
+  {
+   "id": "time-constant",
+   "term": "time constant",
+   "aliases": [
+    "time constants"
+   ],
+   "taughtIn": "cable-properties",
+   "dependsOn": [
+    "membrane-resistance",
+    "membrane-capacitance"
+   ]
+  },
+  {
+   "id": "electrotonic-spread",
+   "term": "electrotonic spread",
+   "aliases": [
+    "passive spread",
+    "local current"
+   ],
+   "taughtIn": "cable-properties",
+   "dependsOn": [
+    "length-constant"
+   ]
+  },
+  {
    "id": "systemic-circulation",
    "term": "systemic circulation",
    "aliases": [

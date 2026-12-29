@@ -1,0 +1,58 @@
+<p>Water in a garden hose with holes has two ways to go at each hole: on along the hose, or out. With big holes and a narrow hose, little reaches the end. Current inside a dendrite or an axon behaves in the same way, and this decides how far a signal can travel without help.</p>
+
+<h2>Three electrical parts</h2>
+<ul>
+<li><b>Membrane resistance</b> is the resistance to leaking out. Many open leak channels make it low.</li>
+<li><b>Axial resistance</b> (or internal resistance) is the resistance to flowing along the inside. A wide axon has a low one.</li>
+<li><b>Membrane capacitance</b> is the ability to hold charge on the two faces of the membrane. The thin layer of lipid keeps the charges close but apart. Before the voltage can change, charge has to be added.</li>
+</ul>
+<p>When a voltage change spreads through these parts with no channels opening to boost it, we call it <b>electrotonic spread</b>, or passive spread.</p>
+
+<h2>How far? The length constant</h2>
+<figure id="fig-leaky" data-fig="cable-properties-leaky"><figcaption>The width of a red arrow stands for the current that is still inside.</figcaption></figure>
+<p>In equal steps of distance the voltage change loses an equal <i>fraction</i>. That gives an exponential curve:</p>
+<p>$$V_x = V_0 \times e^{-x/\lambda}$$</p>
+<p><i>V</i><sub>0</sub> is the change where the current enters, <i>x</i> is the distance, and λ (lambda) is the <b>length constant</b>. At <i>x</i> = λ the change has fallen to $e^{-1}$, or 37%. In neurons λ is usually between about 0.1 and a few millimeters.</p>
+<p>What makes λ long? A high membrane resistance and a low axial resistance. For a cylinder with a given membrane, λ grows with the <b>square root of the diameter</b>.</p>
+<div class="worked">
+<p><b>Worked problem: find λ from two readings.</b> A steady voltage change is 24 mV at the electrode and 9.0 mV at a point 0.80 mm away. What is λ, and what would you read at 2.0 mm?</p>
+<p><b>1. Fraction left.</b> 9.0/24 = 0.375.</p>
+<p><b>2. Undo the exponential.</b> ln 0.375 = −0.98, so 0.80/λ = 0.98 and λ = 0.82 mm.</p>
+<p><b>3. Check.</b> 0.375 is close to 37%, so 0.80 mm has to be about one length constant. Good.</p>
+<p><b>4. At 2.0 mm.</b> 24 × e<sup>−2.0/0.82</sup> = 24 × 0.087 = 2.1 mV.</p>
+</div>
+
+<h2>How fast? The time constant</h2>
+<p>Switch on a steady current and the voltage does not jump. It rises quickly at first and then levels off as the membrane fills with charge:</p>
+<p>$$V_t = V_{max} \times (1 - e^{-t/\tau}) \qquad \tau = R_m \times C_m$$</p>
+<p>τ (tau) is the <b>time constant</b>. After one τ, 63% of the change is done. After three, 95%. When the current stops, the voltage falls back with the same time constant. In neurons τ is often 5 to 50 ms.</p>
+<figure id="fig-curves" data-fig="cable-properties-curves"><figcaption>The two constants are read at 37% left and at 63% done. These are the same number seen from two sides.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: does a short pulse get there?</b> A current would depolarize a cell by 18 mV if it lasted. The cell has τ = 12 ms and fires after a depolarization of 10 mV. Is a pulse of 6 ms enough? What about 12 ms?</p>
+<p><b>1. At 6 ms.</b> 18 × (1 − e<sup>−0.5</sup>) = 18 × 0.393 = 7.1 mV. Not enough.</p>
+<p><b>2. At 12 ms.</b> 18 × (1 − e<sup>−1</sup>) = 18 × 0.632 = 11.4 mV. Enough.</p>
+<p><b>3. Meaning.</b> A weak current has to last longer. The strength of a stimulus and its duration trade against each other.</p>
+</div>
+
+<h2>What this means for neurons</h2>
+<table class="compare">
+<thead><tr><th>Change</th><th>Length constant</th><th>Time constant</th></tr></thead>
+<tbody>
+<tr><th>Wider axon</th><td>Longer</td><td>About the same</td></tr>
+<tr><th>More open leak channels</th><td>Shorter</td><td>Shorter</td></tr>
+<tr><th>Insulation around the axon</th><td>Longer</td><td>About the same, since resistance goes up and capacitance goes down</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>Inputs far out count for less</b> when they arrive at the cell body, unless the dendrite is wide or the input is strong.</li>
+<li><b>A long τ helps inputs add up over time.</b> A short τ picks out inputs that arrive at the same instant. Neurons that compare the timing of sounds at the two ears have a very short τ.</li>
+<li><b>Passive spread is too weak for long distances.</b> With λ = 1 mm, a 100 mV signal would shrink to less than 0.005 mV after 1 cm. A meter of axon needs a booster along the way. That is what the nerve impulse does, and it comes next.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping 37% and 63%.</b> Fading leaves 37%. Charging completes 63%. Both are one constant.</li>
+<li><b>Turning <i>x</i>/λ over.</b> If the distance is longer than λ, less than 37% must be left. Use that to check.</li>
+<li><b>Thinking that a stronger current reaches a larger <i>fraction</i>.</b> It gives a larger voltage at each point, and the fraction left is the same.</li>
+<li><b>Using diameter where the square root belongs.</b> Four times the diameter gives twice the λ.</li>
+</ul>
