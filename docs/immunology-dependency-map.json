@@ -3118,6 +3118,80 @@
    ]
   },
   {
+   "id": "acute-inflammation-term",
+   "term": "acute inflammation",
+   "aliases": [],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": []
+  },
+  {
+   "id": "vascular-permeability",
+   "term": "vascular permeability",
+   "aliases": [
+    "permeability"
+   ],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": []
+  },
+  {
+   "id": "edema",
+   "term": "edema",
+   "aliases": [
+    "exudate"
+   ],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": [
+    "vascular-permeability"
+   ]
+  },
+  {
+   "id": "prostaglandin",
+   "term": "prostaglandin",
+   "aliases": [
+    "cyclooxygenase",
+    "COX"
+   ],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": []
+  },
+  {
+   "id": "leukotriene",
+   "term": "leukotriene",
+   "aliases": [],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": [
+    "prostaglandin"
+   ]
+  },
+  {
+   "id": "bradykinin",
+   "term": "bradykinin",
+   "aliases": [],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": []
+  },
+  {
+   "id": "resolution-of-inflammation",
+   "term": "resolution of inflammation",
+   "aliases": [
+    "resolvin",
+    "lipoxin"
+   ],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": [
+    "acute-inflammation-term"
+   ]
+  },
+  {
+   "id": "chronic-inflammation",
+   "term": "chronic inflammation",
+   "aliases": [],
+   "taughtIn": "acute-inflammation",
+   "dependsOn": [
+    "acute-inflammation-term"
+   ]
+  },
+  {
    "id": "gene-segment",
    "term": "gene segment",
    "aliases": [
@@ -3650,6 +3724,74 @@
    "taughtIn": "class-i-presentation",
    "dependsOn": [
     "tap-transporter"
+   ]
+  },
+  {
+   "id": "invariant-chain",
+   "term": "invariant chain",
+   "aliases": [
+    "CD74"
+   ],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": [
+    "mhc-class-ii"
+   ]
+  },
+  {
+   "id": "clip-peptide",
+   "term": "CLIP",
+   "aliases": [],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": [
+    "invariant-chain"
+   ]
+  },
+  {
+   "id": "hla-dm",
+   "term": "HLA-DM",
+   "aliases": [],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": [
+    "clip-peptide"
+   ]
+  },
+  {
+   "id": "cathepsin",
+   "term": "cathepsin",
+   "aliases": [],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": []
+  },
+  {
+   "id": "late-endosome",
+   "term": "late endosome",
+   "aliases": [
+    "class II compartment",
+    "MIIC"
+   ],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": [
+    "antigen-processing"
+   ]
+  },
+  {
+   "id": "ciita",
+   "term": "CIITA",
+   "aliases": [],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": [
+    "mhc-class-ii"
+   ]
+  },
+  {
+   "id": "bare-lymphocyte-syndrome",
+   "term": "bare lymphocyte syndrome",
+   "aliases": [
+    "MHC class II deficiency"
+   ],
+   "taughtIn": "class-ii-presentation",
+   "dependsOn": [
+    "ciita"
    ]
   }
  ],

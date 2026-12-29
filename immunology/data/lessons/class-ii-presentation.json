@@ -1,0 +1,72 @@
+{
+ "topic": "class-ii-presentation",
+ "hook": "A macrophage has just eaten a bacterium. It could simply digest its meal and move on. Instead it saves some of the scraps, lays them in MHC class II molecules and shows them to CD4 T cells: look what I found.",
+ "prereq": [
+  {
+   "q": "Which cells normally carry MHC class II?",
+   "options": [
+    "Dendritic cells, macrophages and B cells",
+    "Nearly all cells with a nucleus",
+    "Red blood cells"
+   ],
+   "correct": 0,
+   "why": "Class II is for antigen-presenting cells.",
+   "review": "mhc-class-i-ii-structure"
+  },
+  {
+   "q": "Where does class I pick up its peptide?",
+   "options": [
+    "In the ER",
+    "In the phagosome",
+    "At the cell surface"
+   ],
+   "correct": 0,
+   "why": "TAP delivers the peptides there.",
+   "review": "class-i-presentation"
+  }
+ ],
+ "figure": {
+  "figure": "class-ii-presentation-route",
+  "caption": "The black bar is the invariant chain, cut down to CLIP on the way."
+ },
+ "chain": [
+  {
+   "cause": "The cell takes in protein from outside",
+   "effect": "it lands in endosomes that grow more acidic"
+  },
+  {
+   "cause": "Acid switches on cathepsins",
+   "effect": "the protein is cut into peptides, and so is the invariant chain"
+  },
+  {
+   "cause": "CLIP is left in the groove, and HLA-DM pulls it out",
+   "effect": "a peptide that fits well can bind"
+  },
+  {
+   "cause": "Loaded class II goes to the surface",
+   "effect": "CD4 T cells can read what the cell has taken in"
+  }
+ ],
+ "ideas": [
+  "Source: proteins taken in from outside, or from vesicles inside the cell.",
+  "Order: endosome, cutting, CLIP out, peptide in, surface.",
+  "The invariant chain keeps class II closed in the ER, so the two routes stay apart.",
+  "HLA-DM edits for class II. Tapasin edits for class I.",
+  "A B cell shows best what its own receptor catches."
+ ],
+ "misconception": {
+  "wrong": "Class II molecules are made in the endosomes.",
+  "right": "They are made in the ER, like class I. The invariant chain blocks the groove and brings them to the endosomes."
+ },
+ "check": [
+  "imm-class-ii-presentation-1",
+  "imm-class-ii-presentation-2",
+  "imm-class-ii-presentation-3",
+  "imm-class-ii-presentation-5",
+  "imm-class-ii-presentation-8",
+  "imm-class-ii-presentation-9",
+  "imm-class-ii-presentation-11",
+  "imm-class-ii-presentation-15"
+ ],
+ "summary": "Class II shows what a cell has taken in. Swallowed proteins are cut in acidic endosomes. New class II molecules arrive from the ER with the invariant chain in the groove. It is cut down to CLIP, and HLA-DM exchanges CLIP for a peptide that fits. The complex goes to the surface for CD4 T cells. Cells that catch an antigen with a receptor show it best."
+}
