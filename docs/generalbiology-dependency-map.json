@@ -4353,6 +4353,83 @@
    ]
   },
   {
+   "id": "cellular-respiration",
+   "term": "cellular respiration (aerobic)",
+   "aliases": [],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "redox-reaction"
+   ]
+  },
+  {
+   "id": "redox-reaction",
+   "term": "redox reaction",
+   "aliases": [
+    "oxidation",
+    "redox"
+   ],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "electron"
+   ]
+  },
+  {
+   "id": "oxidizing-agent",
+   "term": "oxidizing agent",
+   "aliases": [
+    "reducing agent"
+   ],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "redox-reaction"
+   ]
+  },
+  {
+   "id": "electron-carrier",
+   "term": "electron carrier",
+   "aliases": [
+    "NAD+",
+    "NADH",
+    "FADH2"
+   ],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "redox-reaction"
+   ]
+  },
+  {
+   "id": "glycolysis",
+   "term": "glycolysis",
+   "aliases": [],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "cellular-respiration"
+   ]
+  },
+  {
+   "id": "citric-acid-cycle",
+   "term": "citric acid cycle",
+   "aliases": [
+    "Krebs cycle",
+    "TCA cycle"
+   ],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "cellular-respiration"
+   ]
+  },
+  {
+   "id": "electron-transport-chain",
+   "term": "electron transport chain",
+   "aliases": [
+    "electron transport"
+   ],
+   "taughtIn": "redox-respiration-overview",
+   "dependsOn": [
+    "electron-carrier"
+   ]
+  },
+  {
    "id": "ligand",
    "term": "ligand",
    "aliases": [
@@ -4366,10 +4443,10 @@
    ]
   },
   {
-   "id": "receptor",
-   "term": "receptor",
+   "id": "cell-receptor",
+   "term": "cell receptor",
    "aliases": [
-    "cell receptor"
+    "membrane receptor"
    ],
    "taughtIn": "signals-receptors",
    "dependsOn": [
@@ -4389,10 +4466,9 @@
    ]
   },
   {
-   "id": "hormone",
-   "term": "hormone",
+   "id": "endocrine-signaling",
+   "term": "endocrine signaling",
    "aliases": [
-    "endocrine signaling",
     "endocrine"
    ],
    "taughtIn": "signals-receptors",
@@ -4408,7 +4484,7 @@
    ],
    "taughtIn": "signals-receptors",
    "dependsOn": [
-    "receptor",
+    "cell-receptor",
     "hydrophobic"
    ]
   },
@@ -4420,7 +4496,7 @@
    ],
    "taughtIn": "signals-receptors",
    "dependsOn": [
-    "receptor",
+    "cell-receptor",
     "ion"
    ]
   },
@@ -4433,7 +4509,7 @@
    ],
    "taughtIn": "signals-receptors",
    "dependsOn": [
-    "receptor"
+    "cell-receptor"
    ]
   },
   {
@@ -4444,7 +4520,7 @@
    ],
    "taughtIn": "signals-receptors",
    "dependsOn": [
-    "receptor"
+    "cell-receptor"
    ]
   },
   {
@@ -4819,6 +4895,64 @@
    "dependsOn": [
     "chi-square-test",
     "null-hypothesis"
+   ]
+  },
+  {
+   "id": "incomplete-dominance",
+   "term": "incomplete dominance",
+   "aliases": [
+    "incompletely dominant"
+   ],
+   "taughtIn": "incomplete-codominance",
+   "dependsOn": [
+    "dominant-recessive",
+    "heterozygous"
+   ]
+  },
+  {
+   "id": "codominance",
+   "term": "codominance",
+   "aliases": [
+    "codominant"
+   ],
+   "taughtIn": "incomplete-codominance",
+   "dependsOn": [
+    "dominant-recessive",
+    "heterozygous"
+   ]
+  },
+  {
+   "id": "multiple-alleles",
+   "term": "multiple alleles",
+   "aliases": [],
+   "taughtIn": "incomplete-codominance",
+   "dependsOn": [
+    "allele"
+   ]
+  },
+  {
+   "id": "abo-blood-group",
+   "term": "ABO blood group",
+   "aliases": [
+    "ABO blood type",
+    "ABO blood types",
+    "ABO blood groups"
+   ],
+   "taughtIn": "incomplete-codominance",
+   "dependsOn": [
+    "codominance",
+    "multiple-alleles"
+   ]
+  },
+  {
+   "id": "lethal-allele",
+   "term": "lethal allele",
+   "aliases": [
+    "lethal alleles"
+   ],
+   "taughtIn": "incomplete-codominance",
+   "dependsOn": [
+    "homozygous"
    ]
   }
  ],
