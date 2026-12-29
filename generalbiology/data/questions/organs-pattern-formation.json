@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "organs-pattern-formation-s1": {
+   "kind": "quantitative",
+   "title": "A signal that fades",
+   "text": "Cells at one end of a strip of tissue release a protein. Its concentration halves every 50 µm. Cells become type A at 40 units or more, type B from 10 up to 40, and type C below 10.",
+   "invented": true,
+   "table": {
+    "caption": "A gradient (invented data for practice)",
+    "cols": [
+     "Distance from the source (µm)",
+     "Concentration (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "160"
+     ],
+     [
+      "50",
+      "80"
+     ],
+     [
+      "100",
+      "40"
+     ],
+     [
+      "150",
+      "20"
+     ],
+     [
+      "200",
+      "10"
+     ]
+    ]
+   }
+  },
+  "organs-pattern-formation-s2": {
+   "kind": "quantitative",
+   "title": "Operations on a wing bud",
+   "text": "Wing buds of quail embryos are operated on, and the wings are examined after hatching (a simplified version of classic experiments on chicks). A bird’s wing has one bone in the upper arm, two in the lower arm, and three digits, here called 1, 2 and 3 from front to back.",
+   "invented": true,
+   "table": {
+    "caption": "Wings after an operation (invented data for practice)",
+    "cols": [
+     "Operation",
+     "Result"
+    ],
+    "rows": [
+     [
+      "None",
+      "upper arm, lower arm, digits 1 2 3"
+     ],
+     [
+      "Ridge at the tip removed on day 3",
+      "upper arm, and nothing beyond it"
+     ],
+     [
+      "Ridge at the tip removed on day 4",
+      "upper arm and lower arm, no digits"
+     ],
+     [
+      "Tissue from the back edge added at the front edge",
+      "upper arm, lower arm, digits 3 2 1 1 2 3"
+     ]
+    ]
+   }
+  },
+  "organs-pattern-formation-s3": {
+   "kind": "quantitative",
+   "title": "Feet with and without webs",
+   "text": "During development cells between the toes may die by apoptosis. Researchers count dying cells and measure the web on the finished foot. A protein called BMP is present between the toes in both birds. The duck foot also makes a protein that blocks BMP.",
+   "invented": true,
+   "table": {
+    "caption": "Cells between the toes (invented data for practice)",
+    "cols": [
+     "Foot",
+     "Dying cells between the toes (%)",
+     "Web left (% of full length)"
+    ],
+    "rows": [
+     [
+      "Chick",
+      "42",
+      "5"
+     ],
+     [
+      "Duck",
+      "4",
+      "95"
+     ],
+     [
+      "Chick with a bead of BMP blocker",
+      "6",
+      "88"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-organs-pattern-formation-1",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the concentration at 250 µm?",
+   "stimulus": "organs-pattern-formation-s1",
+   "why": {
+    "correct": "Five halvings: $\\frac{160}{2^5} = 5$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      160,
+      32
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "It halves each time. It does not drop by 10 each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-2",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What type are the cells at 150 µm?",
+   "stimulus": "organs-pattern-formation-s1",
+   "options": [
+    "Type A",
+    "Type B",
+    "Type C",
+    "Both A and C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cells read a number and choose a fate.",
+    "options": [
+     "That needs 40 units or more.",
+     "Right: 20 units lie between 10 and 40.",
+     "That is below 10 units.",
+     "One concentration gives one type here."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-3",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation doubles the amount that the source releases, so each value in the table doubles. How far from the source, in µm, does type A now reach?",
+   "stimulus": "organs-pattern-formation-s1",
+   "why": {
+    "correct": "The source has 320 units. $\\frac{320}{40} = 8 = 2^3$, so 40 units are reached after 3 halvings: $3 \\times 50 = 150$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            320,
+            40
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "log10",
+         "args": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Doubling the amount does not double the distance. It adds one halving distance, 50 µm."
+     },
+     {
+      "value": 100,
+      "why": "That is the limit without the mutation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-4",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best name for this protein?",
+   "stimulus": "organs-pattern-formation-s1",
+   "options": [
+    "An enzyme",
+    "An antibody",
+    "A morphogen",
+    "An antigen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bicoid in fly embryos and Sonic hedgehog in limbs work in this way.",
+    "options": [
+     "It is described as a signal, and it speeds up no reaction here.",
+     "That is a protein of the immune system.",
+     "Right: one signal, several fates, set by concentration.",
+     "That is a target of the immune system."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-5",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two ridge operations show together?",
+   "stimulus": "organs-pattern-formation-s2",
+   "options": [
+    "The ridge makes the bones itself",
+    "The ridge sets the order of the digits",
+    "The ridge is needed at first but not later",
+    "It lets the wing grow outward"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without the ridge, growth at the tip stops.",
+    "options": [
+     "Bones come from mesoderm, and the upper arm forms without the ridge.",
+     "The order changed in the last row, where the ridge was left alone.",
+     "On day 4 its loss still costs the digits.",
+     "Right: parts are laid down from the shoulder outward."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-6",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show about the tissue from the back edge?",
+   "stimulus": "organs-pattern-formation-s2",
+   "options": [
+    "It signals the order of digits",
+    "It becomes the extra digits by itself",
+    "It stops the signals of the ridge at the tip",
+    "It turns front cells into ectoderm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This tissue is the zone of polarizing activity. Its signal is Sonic hedgehog.",
+    "options": [
+     "Right: cells near it form digit 3. With a source at each edge there are two mirror images.",
+     "Mostly the cells of the host form them, and one source gives the full order.",
+     "Growth went on, and all parts of the wing formed.",
+     "The new digits have bones, which come from mesoderm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-7",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bead soaked in Sonic hedgehog is placed at the front edge of a normal bud. What do you expect?",
+   "stimulus": "organs-pattern-formation-s2",
+   "options": [
+    "A wing without digits",
+    "Extra digits in mirror order",
+    "A wing without an upper arm",
+    "A normal wing with digits 1 2 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If one protein can replace the tissue, the protein is likely to be its signal.",
+    "options": [
+     "Loss of the ridge does that.",
+     "Right: the bead stands in for the back edge tissue.",
+     "The upper arm was laid down earlier.",
+     "The added tissue changed the order, and its signal should too."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-8",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "organs-pattern-formation-s3",
+   "options": [
+    "The blocker makes toes grow longer",
+    "A chick can turn into a duck",
+    "Blocking BMP keeps the web",
+    "BMP makes toes grow together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first two rows are a pattern. The third is an experiment.",
+    "options": [
+     "The length of the toes was not measured.",
+     "One tissue changed, not the species.",
+     "Right: this tests the cause, which a comparison of two species cannot.",
+     "With BMP at work the web goes away."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-9",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the normal role of apoptosis here?",
+   "stimulus": "organs-pattern-formation-s3",
+   "options": [
+    "It removes tissue to free the toes",
+    "It repairs toes damaged by the egg shell",
+    "It makes new cells for the toes",
+    "It shows that the embryo is sick"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Development builds by adding and by taking away.",
+    "options": [
+     "Right: your own fingers were freed from a paddle in the same way.",
+     "Nothing was damaged.",
+     "Apoptosis is the death of cells.",
+     "It is a regular part of healthy development."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-10",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison suggest about how webbed feet evolved in ducks?",
+   "stimulus": "organs-pattern-formation-s3",
+   "options": [
+    "Ducks gained webs because they needed to swim",
+    "Ducks swam a lot, and skin grew between the toes",
+    "Ducks lost the gene for BMP",
+    "A change in where a blocker is made kept the web"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changes in when and where a gene is used are a common path to new forms.",
+    "options": [
+     "Need does not cause a change. Variants that swim better leave more young.",
+     "What a parent does with its feet is not inherited.",
+     "The protein is present in the duck foot too.",
+     "Right: a change in the control of one gene can alter a body part."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-11",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the neural tube become?",
+   "options": [
+    "The gut and the lungs",
+    "The brain and spinal cord",
+    "The backbone",
+    "The heart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The tube is hollow, and fluid still fills the spaces in your brain.",
+    "options": [
+     "Their lining comes from the endoderm.",
+     "Right: it forms from ectoderm along the back.",
+     "Vertebrae come from the somites.",
+     "It forms from mesoderm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-12",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "The first organs of a vertebrate.",
+   "why": {
+    "correct": "One tissue tells the next what to do. This is induction."
+   },
+   "specific": {
+    "frame": "A stiff rod, the ___, forms from mesoderm. It signals to the ectoderm above it, which folds up into the ___. On both sides blocks of mesoderm, the ___, form.",
+    "slots": {
+     "a": {
+      "label": "Stiff rod",
+      "options": [
+       "notochord",
+       "archenteron"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the first gut."
+      }
+     },
+     "b": {
+      "label": "Folds up into",
+      "options": [
+       "neural tube",
+       "umbilical cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That links a fetus to the placenta."
+      }
+     },
+     "c": {
+      "label": "Blocks",
+      "options": [
+       "somites",
+       "blastomeres"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the cells of a cleaving embryo."
+      }
+     }
+    },
+    "model": "The notochord signals to the ectoderm above it, which folds into the neural tube. Beside it lie the somites."
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-13",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a large trial published in 1991, women who had already had a pregnancy with a neural tube defect took folic acid (4 mg a day) or not. The defect came back in 6 of 593 pregnancies with folic acid and in 21 of 602 without. By what percent did folic acid lower the risk?",
+   "why": {
+    "correct": "Risks: $\\frac{6}{593} = 0.0101$ and $\\frac{21}{602} = 0.0349$. The fall is $\\frac{0.0349 - 0.0101}{0.0349} = 0.71$, or 71%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            6,
+            593
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            21,
+            602
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.6,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "That is the share of the risk that is left."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the difference in percentage points. Divide it by the risk without folic acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-14",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The neural tube closes in the fourth week after fertilization. Why do doctors advise folic acid before a pregnancy begins?",
+   "options": [
+    "Folic acid works just in unfertilized eggs",
+    "By the time a test is positive, closure may be near",
+    "The tube closes in the first week",
+    "The placenta blocks folic acid later on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The earliest organs form before many people know that they are pregnant.",
+    "options": [
+     "It is used in making DNA in dividing cells.",
+     "Right: the fourth week after fertilization is about week 6 of the pregnancy, and many people find out around then.",
+     "In the first week the embryo is a ball of cells.",
+     "Folic acid passes the placenta."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-15",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A piece of the upper lip of the blastopore is moved from one newt embryo to the belly side of another. A second body axis forms there, with a neural tube made mostly of host cells. What follows? Select all that apply.",
+   "options": [
+    "The moved cells directed their new neighbors",
+    "The host cells were determined as belly skin",
+    "A small group of cells can start a whole program",
+    "The moved cells carried genes that the host lacks"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The host cells had the genes. What they lacked was the signal.",
+    "options": [
+     "Right: this is the organizer that Hilde Mangold and Hans Spemann described in 1924.",
+     "Not right: they changed their fate.",
+     "Right: from a few cells came a second axis.",
+     "Not right: cells of both embryos have the genes for a neural tube."
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-16",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a chick embryo a new pair of somites forms about every 90 minutes. An embryo has 8 pairs. How many hours pass until it has 26?",
+   "why": {
+    "correct": "18 more pairs: $18 \\times 90 = 1{,}620$ minutes, or 27 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          26,
+          8
+         ]
+        },
+        90
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "That is the time for all 26 pairs. Eight are there already."
+     },
+     {
+      "value": 1620,
+      "why": "That is in minutes. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-organs-pattern-formation-17",
+   "unit": "reproduction-development",
+   "topic": "organs-pattern-formation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a normal fly egg the mRNA for Bicoid lies at the front end, where the head forms. Researchers inject it into the rear end of an egg that also has its own. What do you expect?",
+   "options": [
+    "A larva with a tail at both ends",
+    "A larva with a head at both ends",
+    "A normal larva, since the front is unchanged",
+    "A larva with a head in the middle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells respond to the level that they find, not to where the experimenter thinks they are.",
+    "options": [
+     "That happens when Bicoid is missing.",
+     "Right: high Bicoid means head, wherever it is.",
+     "The rear now has high Bicoid, which the cells there will read.",
+     "The two sources are at the ends, so the middle has less."
+    ]
+   }
+  }
+ ]
+}

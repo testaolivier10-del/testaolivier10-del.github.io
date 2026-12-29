@@ -1,0 +1,190 @@
+{
+ "id": "frq-reproduction-development-goat-herd-timing",
+ "type": "problem",
+ "points": 10,
+ "title": "Timing a herd of goats",
+ "units": [
+  "reproduction-development"
+ ],
+ "topics": [
+  "gametes-reproductive-anatomy",
+  "menstrual-cycle",
+  "pregnancy-birth-control"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Progesterone in three goats",
+  "text": "A goat has an estrous cycle of 21 days. She ovulates on day 0, and her corpus luteum works for about 17 days if she is not pregnant. On day 0 three goats mate. A farmer has their progesterone measured during the next weeks. An embryo of a goat releases a signal at about day 15 that keeps the corpus luteum alive.",
+  "table": {
+   "caption": "Progesterone in the blood (ng/mL) (invented data for practice)",
+   "cols": [
+    "Goat",
+    "Day 0",
+    "Day 10",
+    "Day 21",
+    "Day 40"
+   ],
+   "rows": [
+    [
+     "Alma",
+     "0.2",
+     "6.0",
+     "0.3",
+     "5.8"
+    ],
+    [
+     "Bee",
+     "0.2",
+     "6.4",
+     "6.6",
+     "7.0"
+    ],
+    [
+     "Clover",
+     "0.2",
+     "0.2",
+     "0.2",
+     "0.2"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which structure makes the progesterone on day 10, and what did it form from?",
+   "rubric": [
+    {
+     "point": "The corpus luteum.",
+     "accept": [
+      "corpus luteum in the ovary"
+     ]
+    },
+    {
+     "point": "It formed from the follicle that released its oocyte.",
+     "accept": [
+      "the opened follicle",
+      "from the follicle after ovulation"
+     ]
+    }
+   ],
+   "sample": "The corpus luteum makes it. It formed from the ovarian follicle after the oocyte had been released."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which goat is most likely pregnant? Use two of the numbers to explain.",
+   "rubric": [
+    {
+     "point": "Bee.",
+     "accept": [
+      "goat Bee"
+     ]
+    },
+    {
+     "point": "Her progesterone is still high on day 21 (6.6) and on day 40 (7.0), so the corpus luteum did not break down.",
+     "accept": [
+      "high on day 21 while that of Alma has fallen",
+      "no drop at the end of the cycle"
+     ]
+    }
+   ],
+   "sample": "Bee. On day 21 her progesterone is 6.6 ng/mL, when that of a goat that is not pregnant has dropped, as in Alma (0.3). It is still 7.0 on day 40. Her corpus luteum was kept alive by the signal of an embryo."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Alma was not pregnant and came into heat again. On which day did she ovulate the second time, and how old was her new corpus luteum on day 40? Show your work.",
+   "rubric": [
+    {
+     "point": "Second ovulation at about day 21, one cycle after day 0.",
+     "accept": [
+      "day 21"
+     ]
+    },
+    {
+     "point": "40 − 21 = 19 days after the second ovulation.",
+     "accept": [
+      "19 days"
+     ]
+    }
+   ],
+   "sample": "The cycle lasts 21 days, so she ovulated again on about day 21. On day 40 that was 40 − 21 = 19 days ago. (The value of 5.8 is still high, so this corpus luteum lasted a little longer than average, or she became pregnant after a second mating.)",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       40,
+       21
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 40,
+       "why": "That counts from the first ovulation. The second was on day 21."
+      },
+      {
+       "value": 17,
+       "why": "That is the usual life of a corpus luteum. The question asks for the time since day 21."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Clover’s progesterone stays low the whole time. What does this say about ovulation in Clover? Name one hormone of the pituitary gland whose surge may have been missing.",
+   "rubric": [
+    {
+     "point": "She did not ovulate, since no corpus luteum formed.",
+     "accept": [
+      "no ovulation"
+     ]
+    },
+    {
+     "point": "LH (luteinizing hormone).",
+     "accept": [
+      "luteinizing hormone"
+     ]
+    }
+   ],
+   "sample": "Without ovulation no corpus luteum forms, so progesterone stays low. Clover probably did not ovulate. The surge of LH that triggers ovulation may have been missing."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The farmer gives other goats a device that releases progesterone for 12 days and then takes it out of all of them on the same day. Predict what progesterone does to LH during these days, and why the goats then ovulate at about the same time.",
+   "rubric": [
+    {
+     "point": "Progesterone holds LH (and GnRH) down by negative feedback, so no surge and no ovulation take place.",
+     "accept": [
+      "negative feedback on the hypothalamus and pituitary"
+     ]
+    },
+    {
+     "point": "When it is removed, the brake is gone in all goats at once, follicles grow, estrogen rises and the LH surge follows at a similar time.",
+     "accept": [
+      "LH rises again in all goats together"
+     ]
+    }
+   ],
+   "sample": "Progesterone keeps GnRH and LH low through negative feedback, so none of the goats ovulates. When the device is taken out, the brake is lifted in all of them on the same day. Follicles grow, estrogen rises, and the LH surge and ovulation follow within a few days in the whole herd."
+  }
+ ]
+}
