@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "chromatin-epigenetics-s1": {
+   "kind": "quantitative",
+   "title": "Packing a fern chromosome",
+   "text": "One chromosome of a fern has 90 million base pairs. Use these typical values.",
+   "invented": true,
+   "table": {
+    "caption": "Values for the packing problem (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Base pairs per nucleosome, with the piece up to the next one",
+      "200"
+     ],
+     [
+      "Length of DNA per base pair",
+      "0.34 nm"
+     ],
+     [
+      "Length of the chromosome in metaphase",
+      "6 µm"
+     ]
+    ]
+   }
+  },
+  "chromatin-epigenetics-s2": {
+   "kind": "quantitative",
+   "title": "Remembering winter",
+   "text": "A relative of cabbage flowers only after a winter. A gene called <i>STOP1</i> (a made-up name) holds back its flowers. Plants get some weeks of cold and then grow in the warm. The mRNA of the gene is measured in new leaves three weeks after the cold.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA in percent of plants that had no cold (invented data for practice)",
+    "cols": [
+     "Weeks of cold",
+     "STOP1 mRNA at the end of the cold",
+     "STOP1 mRNA three weeks later",
+     "Days until flowers"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "100",
+      "none by day 120"
+     ],
+     [
+      "2",
+      "60",
+      "70",
+      "96"
+     ],
+     [
+      "4",
+      "25",
+      "27",
+      "51"
+     ],
+     [
+      "6",
+      "6",
+      "6",
+      "33"
+     ]
+    ]
+   }
+  },
+  "chromatin-epigenetics-s3": {
+   "kind": "quantitative",
+   "title": "Two treatments on a quiet gene",
+   "text": "Cells in a dish have a gene that is silent, with many methyl groups on its DNA and few acetyl groups on its histones. Substance D blocks the enzyme that adds methyl groups to new DNA. Substance H blocks the enzymes that remove acetyl groups from histones.",
+   "invented": true,
+   "table": {
+    "caption": "mRNA of the gene (units) (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "mRNA after 1 day",
+     "mRNA after 6 days"
+    ],
+    "rows": [
+     [
+      "None",
+      "1",
+      "1"
+     ],
+     [
+      "D",
+      "2",
+      "30"
+     ],
+     [
+      "H",
+      "4",
+      "5"
+     ],
+     [
+      "D and H",
+      "9",
+      "85"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-chromatin-epigenetics-1",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a nucleosome?",
+   "options": [
+    "A pore through which mRNA leaves the nucleus",
+    "A chain of nucleotides that is copied from a gene",
+    "A stretch of DNA wound around eight histones",
+    "A machine that cuts introns out of an RNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Eight histones form the core. One more kind, H1, often sits where the DNA enters and leaves.",
+    "options": [
+     "Those are nuclear pores.",
+     "That is an RNA.",
+     "Right: it goes around a little less than two times. Many of them in a row look like beads on a string.",
+     "That is the spliceosome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-2",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many nucleosomes does the chromosome have before it is copied?",
+   "stimulus": "chromatin-epigenetics-s1",
+   "why": {
+    "correct": "90,000,000 ÷ 200 = 450,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90000000,
+      200
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "unit": "nucleosomes",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90000000,
+        147
+       ]
+      },
+      "why": "147 is the part around the histones. Use 200, which includes the piece to the next one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-3",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is its DNA when it is stretched out, in millimeters? (1 mm = 1,000,000 nm)",
+   "stimulus": "chromatin-epigenetics-s1",
+   "why": {
+    "correct": "90,000,000 × 0.34 nm = 30,600,000 nm = 30.6 mm. That is longer than a thumbnail, from a single chromosome."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        90000000,
+        0.34
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "rel": 0.015,
+    "mistakes": [
+     {
+      "value": 30600000,
+      "why": "That is in nanometers. Divide by 1,000,000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        0.34
+       ]
+      },
+      "why": "Multiply the number of base pairs by the length of each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-4",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for how many times shorter the chromosome is in metaphase than its stretched DNA (30.6 mm). Put both lengths in micrometers. Then give the number.",
+   "stimulus": "chromatin-epigenetics-s1",
+   "why": {
+    "correct": "30.6 mm = 30,600 µm. 30,600 ÷ 6 = 5,100 times."
+   },
+   "setup": {
+    "answer": "(30.6 * 1000) / 6",
+    "mistakes": [
+     {
+      "expr": "30.6 / (6 * 1)",
+      "why": "The units differ. Turn 30.6 mm into micrometers first."
+     },
+     {
+      "expr": "6 / (30.6 * 1000)",
+      "why": "That is upside down. Divide the long one by the short one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30.6,
+         1000
+        ]
+       },
+       6
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-5",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What shows that the plants “remember” six weeks of cold?",
+   "stimulus": "chromatin-epigenetics-s2",
+   "options": [
+    "The gene has a lower level of mRNA during the cold",
+    "The gene stays off in new leaves that grew in the warm",
+    "The plants without cold have not flowered by day 120",
+    "The plants with two weeks of cold flower on day 96"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A state that is passed on through cell division, after the cause is gone, is the mark of epigenetic control.",
+    "options": [
+     "That could be a direct effect of cold, with no memory.",
+     "Right: these cells were never cold. They got the “off” state from the cells that they came from.",
+     "That shows what happens without cold, not that a state is kept.",
+     "This group turned the gene back up a little."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-6",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Seeds from the plants that had six weeks of cold are sown in the warm. They have plenty of <i>STOP1</i> mRNA and do not flower. What does this tell you?",
+   "stimulus": "chromatin-epigenetics-s2",
+   "options": [
+    "The cold had deleted the gene in the parent plants",
+    "The cold had changed the bases of the gene for good, in all cells",
+    "The seedlings remember the winter of their parents",
+    "The “off” state was erased before the seeds formed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most epigenetic marks are reset between generations. For the plant this is useful, because each new plant has to live through its own winter.",
+    "options": [
+     "Then the seedlings would have no mRNA of the gene.",
+     "Then the change would be passed on to the seeds.",
+     "They behave like plants that never had one.",
+     "Right: the DNA is the same. The marks were removed when gametes or embryos formed."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-7",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which kind of change would you look for at the silent <i>STOP1</i> gene?",
+   "stimulus": "chromatin-epigenetics-s2",
+   "options": [
+    "Histones with marks that go with tight packing",
+    "Histones with many more acetyl groups than before",
+    "A stop codon near the start of the gene",
+    "A ribosome that is stuck on the gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A real plant gene, <i>FLC</i> in thale cress, works much like this. Cold leads to methyl groups on its histones, and the gene is packed away.",
+    "options": [
+     "Right: that can keep RNA polymerase out and can be copied when the cell divides.",
+     "Acetyl groups go with open chromatin and active genes.",
+     "That would change the bases, and the seeds would have it too.",
+     "Ribosomes attach to RNA, not to DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-8",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells divide about once a day here. Why does D need days to work?",
+   "stimulus": "chromatin-epigenetics-s3",
+   "options": [
+    "It is a large molecule that takes days to enter the nucleus of a cell",
+    "It removes one gene at a time from the chromosome",
+    "It keeps new strands from being marked, round after round",
+    "It breaks down old mRNA, which is made very slowly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After DNA is copied, an enzyme reads the marks on the old strand and puts matching ones on the new strand. That is how methylation is inherited by daughter cells.",
+    "options": [
+     "Then an effect would start late but would not depend on cell division.",
+     "It does not touch the gene itself.",
+     "Right: the old strand keeps its marks. After several rounds of copying few helices still have them.",
+     "It blocks an enzyme that works on DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-9",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Alone, D adds 29 units by day 6 and H adds 4. How many units above the untreated level would you expect with both, if their effects simply added up?",
+   "stimulus": "chromatin-epigenetics-s3",
+   "why": {
+    "correct": "29 + 4 = 33 above the untreated level. The cells show 85 − 1 = 84, far more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "unit": "units",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That adds the two totals. Subtract the untreated level from each first."
+     },
+     {
+      "value": 84,
+      "why": "That is what was measured. The question asks for the sum of the single effects."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-10",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the results with both substances suggest?",
+   "stimulus": "chromatin-epigenetics-s3",
+   "options": [
+    "DNA methylation and histones act on different genes in these cells",
+    "The two kinds of marks work together to keep it silent",
+    "DNA methylation matters, and histones play no part",
+    "DNA methylation turns the gene on, and histones turn it off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Proteins that recognize methyl groups on DNA bring in enzymes that take acetyl groups off histones. The two kinds of marks support each other.",
+    "options": [
+     "Both affect this one gene.",
+     "Right: removing one lock helps a little, and removing both helps much more than the sum.",
+     "H raises the mRNA by itself, and much more so with D.",
+     "Losing methyl groups raised the mRNA. So they go with silence."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-11",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Histones have many positive side chains, mostly lysine. What does an acetyl group on a lysine do?",
+   "options": [
+    "It adds a positive charge, so DNA is held more tightly",
+    "It adds a negative charge, so the histones break apart",
+    "It cuts the DNA, so that RNA polymerase can enter",
+    "It removes a positive charge, so DNA is held less tightly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acetyl groups also serve as a sign that other proteins recognize. Acetylated histones usually mark active genes.",
+    "options": [
+     "An acetyl group takes away the charge of lysine.",
+     "The side chain becomes neutral, and the histones stay whole.",
+     "It is attached to the protein and does not cut anything.",
+     "Right: DNA is negative because of its phosphate groups. Less attraction means looser packing."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-12",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where are you most likely to find a gene that a cell is using a lot?",
+   "options": [
+    "In euchromatin, with acetyl groups on its histones",
+    "In heterochromatin, with acetyl groups on its histones",
+    "In euchromatin, with many methyl groups on its promoter",
+    "In a Barr body, near the edge of the nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Eu- means true or good, hetero- means different. Under the microscope heterochromatin is the darker part.",
+    "options": [
+     "Right: loosely packed DNA can be reached by RNA polymerase.",
+     "Heterochromatin is packed tightly and has few acetyl groups.",
+     "Methyl groups on a promoter go with silence.",
+     "A Barr body is an X chromosome that is mostly silent."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-13",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An enzyme that cuts exposed DNA is added to nuclei from a silkworm. It cuts the silk gene quickly in nuclei of the silk gland, but hardly at all in nuclei of the gut. What is the best explanation?",
+   "options": [
+    "Gut cells have lost the silk gene and kept the other genes",
+    "Gut cells have a different order of bases in the silk gene",
+    "The silk gene lies in open chromatin in the silk gland",
+    "The silk gene is copied by ribosomes in the silk gland"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a cutting enzyme can reach, RNA polymerase can usually reach too. Labs use this to find the genes that are open in a tissue.",
+    "options": [
+     "With few exceptions, body cells keep all genes. The gene is there but packed away.",
+     "The two tissues come from one fertilized egg and have the same bases.",
+     "Right: the enzyme reaches it there. In the gut the gene is wound up tightly.",
+     "Ribosomes translate mRNA. They do not touch the gene."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-14",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stretch of DNA has methyl groups on both strands. Then a cell and its descendants stop marking new strands. What percent of the strands are still marked after 4 divisions?",
+   "why": {
+    "correct": "The old marked strands stay, and the total doubles each time: 100 → 50 → 25 → 12.5 → 6.25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is after two divisions."
+     },
+     {
+      "value": 0,
+      "why": "The old strands keep their marks. They become a smaller and smaller share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-15",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison of two marks.",
+   "why": {
+    "correct": "Methyl groups on histones are less simple. Depending on the place, they go with active or with silent genes."
+   },
+   "specific": {
+    "frame": "Adding ___ groups to histones usually turns genes on. Adding ___ groups to the DNA of a promoter usually turns them off. In both cases the order of bases ___.",
+    "slots": {
+     "a": {
+      "label": "On histones",
+      "options": [
+       "acetyl",
+       "phosphate",
+       "hydroxyl"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Histones can carry phosphate groups too, but acetyl groups are the usual sign of an active gene.",
+       "2": "Hydroxyl groups are not used as a mark on histones in this way."
+      }
+     },
+     "b": {
+      "label": "On DNA",
+      "options": [
+       "methyl",
+       "acetyl",
+       "amino"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acetyl groups go on histones, not on DNA.",
+       "2": "Bases already have amino groups. The mark is a methyl group."
+      }
+     },
+     "c": {
+      "label": "Sequence",
+      "options": [
+       "stays the same",
+       "changes by one base",
+       "is read backward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a mutation.",
+       "2": "The direction of reading is set by the promoter."
+      }
+     }
+    },
+    "model": "Adding acetyl groups to histones usually turns genes on. Adding methyl groups to the DNA of a promoter usually turns them off. In both cases the order of bases stays the same."
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-16",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are epigenetic? Select all that apply.",
+   "options": [
+    "One X chromosome stays packed in all descendants of a cell",
+    "A base in a skin cell changes after a day in the sun",
+    "A gene from the father is silent because of methyl groups",
+    "A child inherits two recessive alleles for a disorder"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask two questions. Did the order of bases stay the same? Is the state passed on when the cell divides?",
+    "options": [
+     "Right: the choice is passed on, and the bases do not change.",
+     "Not right: that is a mutation.",
+     "Right: this is genomic imprinting.",
+     "Not right: that is inheritance of the bases themselves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-chromatin-epigenetics-17",
+   "unit": "gene-regulation",
+   "topic": "chromatin-epigenetics",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper writes: “Your lifestyle rewrites your genes.” Which correction is right? Select all that apply.",
+   "options": [
+    "Nothing in the environment affects how genes are used",
+    "Marks on DNA and histones may change, but not the genes’ bases",
+    "Marks that are gained in life are passed on to each later generation",
+    "Marks are found in plants and bees but not in people"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Whether such marks pass from human parents to children in a way that matters is still being studied. The evidence is much stronger in plants and worms.",
+    "options": [
+     "Not right: food, stress, smoke and temperature can change marks and gene use.",
+     "Right: “rewrites” would be a mutation. Epigenetic marks change how genes are used.",
+     "Not right: in mammals most marks are erased in germ cells and early embryos.",
+     "Not right: they are found in people as well."
+    ]
+   }
+  }
+ ]
+}

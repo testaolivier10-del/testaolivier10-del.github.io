@@ -8010,6 +8010,85 @@
    ]
   },
   {
+   "id": "histone",
+   "term": "histone",
+   "aliases": [],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "dna"
+   ]
+  },
+  {
+   "id": "nucleosome",
+   "term": "nucleosome",
+   "aliases": [],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "histone"
+   ]
+  },
+  {
+   "id": "chromatin",
+   "term": "chromatin",
+   "aliases": [],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "nucleosome"
+   ]
+  },
+  {
+   "id": "euchromatin",
+   "term": "euchromatin",
+   "aliases": [],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "chromatin"
+   ]
+  },
+  {
+   "id": "heterochromatin",
+   "term": "heterochromatin",
+   "aliases": [],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "chromatin"
+   ]
+  },
+  {
+   "id": "histone-acetylation",
+   "term": "histone acetylation",
+   "aliases": [
+    "acetylation",
+    "histone modification"
+   ],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "histone"
+   ]
+  },
+  {
+   "id": "dna-methylation",
+   "term": "DNA methylation",
+   "aliases": [],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "dna"
+   ]
+  },
+  {
+   "id": "epigenetic-inheritance",
+   "term": "epigenetics",
+   "aliases": [
+    "epigenetic",
+    "epigenetic inheritance"
+   ],
+   "taughtIn": "chromatin-epigenetics",
+   "dependsOn": [
+    "dna-methylation",
+    "histone-acetylation"
+   ]
+  },
+  {
    "id": "recombinant-dna",
    "term": "recombinant DNA",
    "aliases": [],
@@ -8075,15 +8154,6 @@
    "dependsOn": [
     "cloning-vector"
    ]
-  },
-  {
-   "id": "antibiotic",
-   "term": "antibiotic",
-   "aliases": [
-    "antibiotics"
-   ],
-   "taughtIn": "recombinant-dna",
-   "dependsOn": []
   },
   {
    "id": "complementary-dna",
@@ -8830,6 +8900,83 @@
    ],
    "taughtIn": "origin-of-first-life",
    "dependsOn": []
+  },
+  {
+   "id": "fossil-record",
+   "term": "fossil record",
+   "aliases": [
+    "fossil records"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": []
+  },
+  {
+   "id": "sedimentary-rock",
+   "term": "sedimentary rock",
+   "aliases": [
+    "sedimentary rocks"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": []
+  },
+  {
+   "id": "rock-stratum",
+   "term": "stratum",
+   "aliases": [
+    "strata"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": [
+    "sedimentary-rock"
+   ]
+  },
+  {
+   "id": "relative-dating",
+   "term": "relative dating",
+   "aliases": [
+    "relative age"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": [
+    "rock-stratum"
+   ]
+  },
+  {
+   "id": "radiometric-dating",
+   "term": "radiometric dating",
+   "aliases": [
+    "absolute dating",
+    "radiocarbon dating"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": [
+    "radioactive-isotope",
+    "half-life"
+   ]
+  },
+  {
+   "id": "index-fossil",
+   "term": "index fossil",
+   "aliases": [
+    "index fossils"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": [
+    "relative-dating"
+   ]
+  },
+  {
+   "id": "geologic-time-scale",
+   "term": "geologic time scale",
+   "aliases": [
+    "geologic record",
+    "geological time scale"
+   ],
+   "taughtIn": "fossils-dating",
+   "dependsOn": [
+    "relative-dating",
+    "radiometric-dating"
+   ]
   },
   {
    "id": "capsid",
