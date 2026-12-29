@@ -1,0 +1,71 @@
+{
+ "topic": "light-oxygen-salinity",
+ "hook": "Most of the space on Earth where something can live is water, and nearly all of it is pitch dark. In the clearest sea, light for plants ends at about 200 m. In a green pond it ends a few arm lengths down.",
+ "prereq": [
+  {
+   "q": "Warm air takes up more water. What does this do to a place with 300 mm of rain?",
+   "options": [
+    "it is drier for plants if it is hot",
+    "it is wetter for plants if it is hot",
+    "heat makes no difference"
+   ],
+   "correct": 0,
+   "why": "The same rain goes less far where it is warm.",
+   "review": "climate-diagrams"
+  },
+  {
+   "q": "What becomes scarce near the ground of a rainforest?",
+   "options": [
+    "light",
+    "heat",
+    "rain"
+   ],
+   "correct": 0,
+   "why": "Leaves above take most of it. Water does the same with depth.",
+   "review": "tropical-biomes"
+  }
+ ],
+ "figure": {
+  "figure": "light-fades-with-depth",
+  "caption": "Three waters, one rule: each meter takes the same share."
+ },
+ "chain": [
+  {
+   "cause": "Water and the things in it take up light",
+   "effect": "each meter leaves the same share, so light fades fast"
+  },
+  {
+   "cause": "Below the photic zone photosynthesis cannot pay",
+   "effect": "life there depends on food from above"
+  },
+  {
+   "cause": "Plants and algae make oxygen by day, and everything uses it day and night",
+   "effect": "oxygen peaks in late afternoon and is lowest at dawn"
+  },
+  {
+   "cause": "Water warms",
+   "effect": "it holds less oxygen, just when animals need more"
+  }
+ ],
+ "ideas": [
+  "Light: $I_z = I_0 e^{-kz}$. The 1% depth is $4.6/k$.",
+  "Cold, fresh, moving water is rich in oxygen. Warm, salty, still water is poor.",
+  "A liter of water holds about 30 times less oxygen than a liter of air.",
+  "Fresh water has less than 0.5 g of salt per kg, the sea about 35. Brackish lies between."
+ ],
+ "misconception": {
+  "wrong": "Twice as deep means half the light.",
+  "right": "Light falls by a constant share per meter. If 1 m leaves half, 2 m leave a quarter and 10 m leave a thousandth."
+ },
+ "check": [
+  "eco-light-oxygen-salinity-1",
+  "eco-light-oxygen-salinity-2",
+  "eco-light-oxygen-salinity-3",
+  "eco-light-oxygen-salinity-4",
+  "eco-light-oxygen-salinity-5",
+  "eco-light-oxygen-salinity-6",
+  "eco-light-oxygen-salinity-14",
+  "eco-light-oxygen-salinity-15"
+ ],
+ "summary": "Under water, three things sort life: light, oxygen and salt. Light fades by a constant share per meter, so plants live in the photic zone. Cold and moving water holds the most oxygen, and still, warm water can run out at night. Salinity runs from fresh through brackish to the sea, at about 35 g/kg."
+}

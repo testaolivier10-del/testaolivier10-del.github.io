@@ -1,0 +1,793 @@
+{
+ "stimuli": {
+  "light-oxygen-salinity-s1": {
+   "kind": "quantitative",
+   "title": "Two lakes, one sun",
+   "text": "Light falls off with depth as $I_z = I_0 e^{-kz}$, where $I_0$ is the light just under the surface, $z$ the depth in m and $k$ the attenuation coefficient. At noon $I_0$ is 1,500 units in both lakes.",
+   "invented": true,
+   "table": {
+    "caption": "Light in two lakes (invented data for practice)",
+    "cols": [
+     "Lake",
+     "<i>k</i> (per m)",
+     "Bottom depth (m)"
+    ],
+    "rows": [
+     [
+      "Lake Granit",
+      "0.25",
+      "30"
+     ],
+     [
+      "Lake Moor",
+      "1.15",
+      "6"
+     ]
+    ]
+   }
+  },
+  "light-oxygen-salinity-s2": {
+   "kind": "quantitative",
+   "title": "How much oxygen can water hold?",
+   "text": "The table gives the most oxygen that water holds when it is in balance with the air at sea level.",
+   "source": "The Engineering ToolBox, oxygen solubility in fresh and sea water; values agree with USGS tables",
+   "table": {
+    "caption": "Oxygen in water in balance with air",
+    "cols": [
+     "Temperature (°C)",
+     "Fresh water (mg/L)",
+     "Sea water, 35 g/kg (mg/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "14.6",
+      "11.2"
+     ],
+     [
+      "10",
+      "11.3",
+      "8.8"
+     ],
+     [
+      "20",
+      "9.1",
+      "7.2"
+     ],
+     [
+      "30",
+      "7.6",
+      "6.1"
+     ]
+    ]
+   }
+  },
+  "light-oxygen-salinity-s3": {
+   "kind": "quantitative",
+   "title": "A pond through one day",
+   "text": "A shallow pond is full of water plants. Its oxygen is measured on a still summer day.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen in a weedy pond (invented data for practice)",
+    "cols": [
+     "Time",
+     "Oxygen (mg/L)"
+    ],
+    "rows": [
+     [
+      "6 a.m.",
+      "3.0"
+     ],
+     [
+      "10 a.m.",
+      "6.2"
+     ],
+     [
+      "2 p.m.",
+      "10.6"
+     ],
+     [
+      "6 p.m.",
+      "11.4"
+     ],
+     [
+      "10 p.m.",
+      "8.6"
+     ],
+     [
+      "2 a.m.",
+      "5.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-light-oxygen-salinity-1",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What marks the bottom of the photic zone?",
+   "options": [
+    "The place where the water reaches the bottom of the lake or sea",
+    "The depth where light is too weak for photosynthesis to pay",
+    "The depth where fish can no longer find any oxygen to breathe",
+    "The depth where the temperature falls to 4 °C or below"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Below it, life depends on food that sinks or swims down from above.",
+    "options": [
+     "In deep water the photic zone ends far above the bottom.",
+     "Right: a common working value is 1% of the light at the surface.",
+     "That depends on oxygen. It can lie above or below this depth.",
+     "Temperature does not define this zone."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-2",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much light is left at 4 m in Lake Granit, in the same units?",
+   "stimulus": "light-oxygen-salinity-s1",
+   "why": {
+    "correct": "$1500 \\times e^{-0.25 \\times 4} = 1500 \\times e^{-1} = 552$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "beer",
+     "args": [
+      1500,
+      0.25,
+      4
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "You took off a quarter once. The factor has to act over all 4 m, as an exponent."
+     },
+     {
+      "from": {
+       "fn": "beer",
+       "args": [
+        1500,
+        1.15,
+        4
+       ]
+      },
+      "why": "That is Lake Moor. Use the coefficient of Lake Granit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-3",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what depth is 1% of the surface light left in Lake Moor? Answer in m.",
+   "stimulus": "light-oxygen-salinity-s1",
+   "why": {
+    "correct": "$e^{-kz} = 0.01$, so $z = \\frac{\\ln 100}{k} = \\frac{4.61}{1.15} = 4.0$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        100
+       ]
+      },
+      1.15
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          100
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "That is Lake Granit, the clearer one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        1.15
+       ]
+      },
+      "why": "Take the natural logarithm of 100 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-4",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Could rooted plants cover the whole bottom of the two lakes, if they need at least 1% of the light?",
+   "stimulus": "light-oxygen-salinity-s1",
+   "options": [
+    "Yes, in Lake Granit and in Lake Moor",
+    "Yes in Lake Granit, but not in Lake Moor",
+    "Yes in Lake Moor, because it is shallow",
+    "No, in either lake"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the depth of 1% light with the depth of the bottom.",
+    "options": [
+     "Lake Granit has 1% at 18 m, and its bottom goes down to 30 m.",
+     "It is no in both. Neither has 1% of the light at its deepest point.",
+     "It is 6 m deep, but light for plants ends at 4 m.",
+     "Right: 18 m is less than 30 m, and 4 m is less than 6 m."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-5",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which water can hold the most oxygen?",
+   "stimulus": "light-oxygen-salinity-s2",
+   "options": [
+    "Cold fresh water",
+    "Cold sea water",
+    "Warm fresh water",
+    "Warm sea water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trout streams are cold for a good reason.",
+    "options": [
+     "Right: both cold and a lack of salt leave more room for the gas.",
+     "Salt lowers the amount: 11.2 against 14.6 mg/L at 0 °C.",
+     "Gases dissolve less well in warm water.",
+     "It has both disadvantages, warmth and salt."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-6",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A river at 20 °C holds 6.4 mg/L of oxygen. What percent of full saturation is that?",
+   "stimulus": "light-oxygen-salinity-s2",
+   "why": {
+    "correct": "$\\frac{6.4}{9.1} = 0.703$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6.4,
+      9.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6.4,
+        7.2
+       ]
+      },
+      "why": "You used sea water. A river is fresh."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6.4,
+        14.6
+       ]
+      },
+      "why": "That is the value at 0 °C. Use the row for 20 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-7",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the most that fresh water can hold drop from 10 °C to 30 °C?",
+   "stimulus": "light-oxygen-salinity-s2",
+   "why": {
+    "correct": "$\\frac{11.3 - 7.6}{11.3} = 0.327$, about 33%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11.3,
+        7.6
+       ]
+      },
+      11.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          11.3,
+          7.6
+         ]
+        },
+        7.6
+       ]
+      },
+      "why": "Divide by the starting value, 11.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-8",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A power plant warms a river from 20 to 30 °C. Why are fish hit twice?",
+   "stimulus": "light-oxygen-salinity-s2",
+   "options": [
+    "Their blood takes up salt, and the river gets darker",
+    "Warm water sinks, and the cold water above it freezes",
+    "They need more oxygen, and the water holds less",
+    "They need less food, while the water holds more of it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Supply falls by about 16% while demand can double.",
+    "options": [
+     "Neither follows from warming.",
+     "A river mixes, and nothing freezes at these temperatures.",
+     "Right: warmth speeds up the metabolism of a fish and lowers the oxygen supply.",
+     "A warmer fish uses more energy, so it needs more food."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-9",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is oxygen lowest around sunrise?",
+   "stimulus": "light-oxygen-salinity-s3",
+   "options": [
+    "The water is warmest at that time of day",
+    "Living things used it all night with no light to make more",
+    "Plants take up oxygen in the light and give it off in the dark",
+    "Oxygen turns into ice in the cold hours before dawn"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fish that gasp at the surface at dawn are a sign of this low point.",
+    "options": [
+     "It is coolest then, and cool water can hold more oxygen.",
+     "Right: respiration runs day and night, photosynthesis needs light.",
+     "It is the other way around on balance: by day they make more than they use.",
+     "Oxygen does not freeze at such temperatures."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-10",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does oxygen fall in the dark, in mg/L per hour? Use the readings at 10 p.m. and 2 a.m.",
+   "stimulus": "light-oxygen-salinity-s3",
+   "why": {
+    "correct": "It falls by 2.8 mg/L in 4 hours: $\\frac{2.8}{4} = 0.70$ mg/L per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8.6,
+        5.8
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L per hour",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.6,
+        5.8
+       ]
+      },
+      "why": "That is the drop in 4 hours. Divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-11",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Three cloudy, still days follow. What is the greatest danger for fish?",
+   "stimulus": "light-oxygen-salinity-s3",
+   "options": [
+    "Too much light for the plants near the surface",
+    "Salt that builds up as the pond water evaporates",
+    "Oxygen that bubbles out of the water at noon",
+    "Oxygen that runs out before one of the mornings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each night starts from a lower level, so the morning low sinks further.",
+    "options": [
+     "Clouds cut the light.",
+     "Three cloudy days evaporate little.",
+     "That happens on bright days, when plants make more than the water can hold.",
+     "Right: plants add less by day, respiration goes on, and still air mixes little oxygen in."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-12",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At high tide 2 parts of sea water (35 g/kg) mix with 5 parts of river water (0 g/kg) in a creek. Write the setup for the salinity of the mix. Then give it in g/kg.",
+   "why": {
+    "correct": "$\\frac{2 \\times 35 + 5 \\times 0}{2 + 5} = \\frac{70}{7} = 10$ g/kg. This is brackish water."
+   },
+   "setup": {
+    "answer": "(2 * 35 + 5 * 0) / 7",
+    "mistakes": [
+     {
+      "expr": "2 * 35 / 5",
+      "why": "Divide by all the parts, 2 + 5, not by the river water alone."
+     },
+     {
+      "expr": "(35 + 0) / 2",
+      "why": "That would be right for equal parts. Here there is more river water."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         35
+        ]
+       },
+       7
+      ]
+     },
+     "prob": false,
+     "unit": "g/kg",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-13",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compared with air, what is hard about breathing water? Select all that apply.",
+   "options": [
+    "A liter of water holds far less oxygen than a liter of air",
+    "Water holds no oxygen unless plants grow in it",
+    "Water is heavy, so moving it over gills costs energy",
+    "Oxygen in water is a different molecule, which gills have to change"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many fish let water flow over their gills in one direction, which saves the cost of pumping it in and out.",
+    "options": [
+     "Right: about 9 mg against about 280 mg at 20 °C.",
+     "Oxygen also enters from the air, with waves and falls helping.",
+     "Right: a liter weighs about 1 kg, against about 1.2 g for air.",
+     "It is the same O<sub>2</sub>, dissolved."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-14",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Secchi disk vanishes at 1.2 m in May and at 4.5 m in June in the same lake. Which statement is supported? Select all that apply.",
+   "options": [
+    "The lake became deeper between May and June",
+    "The water became clearer between May and June",
+    "The lake has more algae in June than in May",
+    "Light for plants ended at a greater depth in May"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A simple disk on a rope has given some lakes a record of more than a hundred years.",
+    "options": [
+     "The disk shows how clear the water is, not how deep the lake is.",
+     "Right: the disk could be seen at a greater depth.",
+     "More algae would hide the disk sooner.",
+     "The clearer month lets light reach farther, and that is June."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-15",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does deep, clear sea water look blue?",
+   "options": [
+    "It reflects the color of the sky and has no color of its own",
+    "Red light travels deepest and is seen as blue",
+    "Blue light is absorbed least, so some comes back up",
+    "Tiny blue algae live in the clearest parts of the sea"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Coastal water looks green or brown, because algae, mud and stained water change which colors are left.",
+    "options": [
+     "Reflection plays a part at the surface, but a diver sees blue below it as well.",
+     "Red light fades first, within the top meters.",
+     "Right: red is taken up fast, and blue goes deepest and is scattered back.",
+     "The clearest water has the fewest algae."
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-16",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of three kinds of water.",
+   "why": {
+    "correct": "Classes also write 35 ppt (parts per thousand), ‰ or PSU. The number is the same."
+   },
+   "specific": {
+    "frame": "Water with 0.2 g of salt per kg is ___. With 12 g/kg it is ___. The open sea has about ___.",
+    "slots": {
+     "a": {
+      "label": "Very little salt",
+      "options": [
+       "fresh",
+       "brackish"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Brackish water begins at about 0.5 g/kg."
+      }
+     },
+     "b": {
+      "label": "Some salt",
+      "options": [
+       "brackish",
+       "fresh",
+       "as salty as the sea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fresh water has less than about 0.5 g/kg.",
+       "2": "The sea has about three times as much."
+      }
+     },
+     "c": {
+      "label": "The sea",
+      "options": [
+       "35 g/kg",
+       "3.5 g/kg",
+       "350 g/kg"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one tenth. Sea water is 3.5 <i>percent</i> salt.",
+       "2": "That much salt would hardly dissolve."
+      }
+     }
+    },
+    "model": "Water with 0.2 g of salt per kg is fresh. With 12 g/kg it is brackish. The open sea has about 35 g/kg."
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-17",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rule of thumb says $k = 1.7 / S$, where $S$ is the Secchi depth in m. A lake has a Secchi depth of 3.4 m. At what depth, in m, is 1% of the surface light left?",
+   "why": {
+    "correct": "$k = \\frac{1.7}{3.4} = 0.50$ per m. Then $z = \\frac{4.61}{0.50} = 9.2$ m. That is 2.7 times the Secchi depth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        100
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1.7,
+        3.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 3.4,
+      "why": "At the Secchi depth about 18% of the light is left. The 1% level lies deeper."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          100
+         ]
+        },
+        3.4
+       ]
+      },
+      "why": "You used the Secchi depth as <i>k</i>. First find $k = 1.7/S$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-light-oxygen-salinity-18",
+   "unit": "biomes-waters",
+   "topic": "light-oxygen-salinity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish farmer wants more oxygen in a warm, still pond at night. Which step helps at once?",
+   "options": [
+    "Spraying the water into the air",
+    "Adding more water plants to the pond",
+    "Feeding the fish more in the evening",
+    "Adding salt to the water of the pond"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Paddle wheels and air pumps on fish farms do this job.",
+    "options": [
+     "Right: drops and ripples give more surface, so oxygen enters from the air.",
+     "At night plants use oxygen. They would add to the problem before dawn.",
+     "Fish use more oxygen after a meal, and leftovers rot.",
+     "Salty water holds less oxygen."
+    ]
+   }
+  }
+ ]
+}
