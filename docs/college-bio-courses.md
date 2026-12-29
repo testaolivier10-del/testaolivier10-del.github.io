@@ -7,7 +7,8 @@ The status file for all three. A fresh session reads this, `CLAUDE.md` and the G
 - Asked for the courses every biology major takes that LevlPrep lacks; from the list given, chose 1, 2, 3 ("start building
   1,2,3"): Biochemistry, Microbiology, Cell and Molecular Biology. Physics 2 was fourth and was not chosen.
 - Not school specific. College courses beside Organic Chemistry, A&P and Genetics.
-- Live and on sale since 2026-12-27, on his word ("Make all courses live", "Make premium work as well"). The sitemap still waits for his word.
+- Live and on sale since 2026-12-27, on his word ("Make all courses live", "Make premium work as well"). In the sitemap since
+  2026-12-28, on his word ("add them"): 498 new URLs, 2616 in all.
 - The outlines and identities below are Claude's proposals. He has not reviewed them yet.
 
 ## Status
@@ -65,7 +66,8 @@ No text, figure or question comes from any of them or from a textbook.
 - Free: Chapters 1 and 2, all notes, 15 questions a day, one exam, two tools (one in Cell and Molecular Biology).
 - Found and fixed right after launch by the browser check: the practice panel of all three read Genetics' data (`glob: 'Gen'`),
   so it listed no chapters and ignored `?topic=`. `college-launch.test.mjs` now checks this for every course.
-- Still held back: the sitemap (`scripts/sitemap-hold.json`, as Genetics) and the ChatGPT app (`build-chatgpt-app.mjs`).
+- Still held back: the ChatGPT app (`build-chatgpt-app.mjs`). The sitemap hold was lifted 2026-12-28 (Genetics and the three
+  college science courses are still held).
 
 `scripts/college_author.py` is the authoring helper: a topic is one short Python script, and it writes the JSON, HTML and SVG.
 Checks that catch most drafts: correct option longest too often; "always/never/only/every" in wrong options; an option named by

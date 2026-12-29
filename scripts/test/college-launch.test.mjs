@@ -7,14 +7,19 @@ import { byKey, isOpen } from '../lib/courses.mjs';
 import { premiumData } from '../lib/premium-data.mjs';
 import { premiumCourse } from '../vault/rules.mjs';
 
+const HELD = new Set(JSON.parse(readFileSync('scripts/sitemap-hold.json', 'utf8')).hold);
+
 for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology', 14, 77], ['cellbiology', 16, 88],
   ['generalchemistry', 22, 120], ['collegephysics', 26, 127], ['evolution', 15, 83]]) {
-  test(`${key}: every chapter published, live, linked from the site's lists, out of the sitemap`, () => {
+  test(`${key}: every chapter published, live, linked from the site's lists, and in the sitemap unless held`, () => {
     assert.equal(byKey(key).status, 'live'); assert.equal(isOpen(byKey(key)), true); assert.equal(byKey(key).paid, true);
     assert.equal(JSON.parse(readFileSync(`${key}/data/published.json`, 'utf8')).chapters.length, chapters);
     assert.equal(JSON.parse(readFileSync(`${key}/assets/notes-index.json`, 'utf8')).length, topics);
     for (const f of ['index.html', '404.html', 'search.html', 'llms.txt']) assert.match(readFileSync(f, 'utf8'), new RegExp(`["'/]${key}/`), `${f} links the course`);
-    assert.doesNotMatch(readFileSync('sitemap.xml', 'utf8'), new RegExp(`levlprep\\.com/${key}/`));
+    // The three college biology courses joined the sitemap on 2026-12-28, on the owner's word; a course still listed
+    // in scripts/sitemap-hold.json stays out of it (docs/site-health.md, 'New courses and the sitemap').
+    const inSitemap = new RegExp(`levlprep\\.com/${key}/`), sitemap = readFileSync('sitemap.xml', 'utf8');
+    if (HELD.has(key)) assert.doesNotMatch(sitemap, inSitemap); else assert.match(sitemap, inSitemap);
   });
   test(`${key}: on sale, the free chapters match, and later lessons are vaulted`, async () => {
     const { FREE_CHAPTERS } = await import(`../lib/${key}-build.mjs`);
