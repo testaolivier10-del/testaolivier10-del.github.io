@@ -1,0 +1,17 @@
+{
+ "slug": "food-label-lab",
+ "kind": "simulator",
+ "topic": "nutrition-facts-label",
+ "intro": "<p>An invented package stands on a kitchen counter with its Nutrition Facts label beside it. Serve some of the food and watch. The label never changes, because its numbers belong to one serving. The slip next to it says what is in the dish.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>In the dish.</b> Servings × the number on the label. The percent is that amount ÷ the Daily Value × 100.</p><p><b>Two foods.</b> Serving sizes differ, so numbers per serving cannot be compared as they stand. Bring both foods to the same weight first.</p>",
+ "contexts": [
+  { "id": "amount", "types": ["amount"], "topic": "nutrition-facts-label" },
+  { "id": "dv", "types": ["dv"], "topic": "nutrition-facts-label" },
+  { "id": "reach", "types": ["reach"], "topic": "nutrition-facts-label" },
+  { "id": "back", "types": ["back"], "topic": "nutrition-facts-label" },
+  { "id": "compare", "types": ["compare"], "topic": "nutrition-facts-label" },
+  { "id": "claim", "types": ["claim"], "topic": "label-claims" },
+  { "id": "make", "types": ["make"], "topic": "nutrition-facts-label" }
+ ]
+}

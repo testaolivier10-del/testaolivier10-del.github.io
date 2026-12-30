@@ -4,6 +4,15 @@ Planned 2026-12-30 under "Planner" in `docs/college-courses-4-tools.md`. Seven p
 Every person, food brand and study in these tools is invented and says so. No tool asks the reader for anything about their own body or diet,
 sets a target, ranks bodies, or counts calories.
 
+## Status (builder and reviewer: one line per tool)
+| Tool | State |
+| --- | --- |
+| `food-label-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-food-label-lab-brief.md`) |
+
+**For the next builder.** `ntr-tools.js`, `ntr-tool-math.js`, `ntr-plot.js` and the validator frame were compared with Evolution's line by line: they work as forked and needed no change. Fixed:
+`scripts/preview-nutrition.sh` (its default chapter was one of Genetics, and it stopped because an unpublished course has no path file). `food-label-lab.js` has code to copy: vessels that tilt and pour with a level
+surface (`VES`, `level`, `tiltFor`, `frameOf`), jars that fill (`jar`, `grain`), the balance, the kitchen (`drawBg`), and a printed label in HTML (`paperHtml`). The site keeps text on phones at 12 px or more, so shrinking a font further does nothing.
+
 ## The picks, in build order
 
 | # | Slug | Topic (also) | The one idea | Students struggle? | Teaches by doing? |

@@ -1,0 +1,75 @@
+/* Food Label Lab (nutrition/assets/tools/food-label-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per nutrient: blue sodium, brown fiber, raspberry added sugars, green calcium. The printed label stays black on
+   white paper in both themes; the yellow slip is what is in the dish. */
+.fl-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .fl-stage{flex:1;}
+.fl-stage [hidden]{display:none !important;}
+.fl-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#E6BC80;font-family:var(--font-ui);}
+.fl-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.fl-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.fl-bar{position:absolute;top:7px;left:12px;display:flex;gap:7px;z-index:3;} .fl-bar[hidden]{display:none;}
+.fl-chip{min-height:44px;min-width:44px;padding:0 15px;margin:0;border:2px solid #5A6B62;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(40,25,8,.2);touch-action:manipulation;}
+.fl-chip:hover{background:#EDF4F0;} .fl-chip[aria-pressed="true"]{background:#1F4D3A;border-color:#1F4D3A;color:#fff;} .fl-chip:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.fl-scene .tk2-drag{--white:#fff;--card:#fff;--cink:#1F4D3A;} :root[data-theme="dark"] .fl-scene .tk2-dot{background:#fff;}
+.fl-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(70,45,12,.62) 0 6px,transparent 6px 10px);}
+/* paper */
+.fl-papers *{transition:none !important;/* its font is fitted by measuring, and a changed size must count at once */}
+.fl-papers{position:absolute;inset:0;pointer-events:none;}
+.fl-lab{--fs:12.5px;position:absolute;display:grid;grid-template-columns:minmax(0,1fr) auto 0;align-items:center;color:#111;font:600 var(--fs)/1.25 var(--font-ui);filter:drop-shadow(0 4px 7px rgba(60,32,8,.34));}
+.fl-lab.has-slip{grid-template-columns:minmax(0,1fr) auto 7px max(5.4em,63px) max(4.1em,46px) 0;}
+.fl-lab.is-dual{grid-template-columns:minmax(0,1fr) auto auto auto auto 0;} .fl-lab.is-dual.has-slip{grid-template-columns:minmax(0,1fr) auto auto auto auto 7px max(5em,58px) max(4em,46px);}
+.fl-back{align-self:stretch;background:#fff;border:2px solid #111;border-radius:3px;}
+.fl-slip{align-self:stretch;background:#FFF3B8;border:2px solid #8A6A12;border-radius:3px;}
+.fl-top,.fl-stop,.fl-c,.fl-hd{position:relative;min-width:0;}
+.fl-top{display:flex;flex-direction:column;padding:.35em .55em .2em;}
+.fl-nf-t{font:900 1.75em/1.05 var(--font-ui);letter-spacing:-.02em;color:#111;white-space:nowrap;}
+.fl-nf-s,.fl-row{white-space:nowrap;} .fl-card .fl-row{white-space:normal;}
+.fl-nf-s,.fl-top .fl-row{overflow:hidden;}
+.fl-nf-s{border-top:1px solid #111;padding-top:.15em;margin-top:.1em;}
+.fl-row{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:.6em;}
+.fl-stop{align-self:end;padding:.2em .6em;text-align:center;font-weight:800;color:#4A3700;line-height:1.15;} .fl-stop b{display:block;font-size:1.12em;font-weight:900;color:#2B2000;white-space:nowrap;}
+.fl-hd{border-top:.45em solid #111;margin:0 2px;padding:.1em .45em;text-align:right;font-size:.82em;font-weight:900;} .fl-hd.is-s{border-top-color:#8A6A12;color:#4A3700;}
+.fl-c{align-self:stretch;margin-left:2px;padding:.2em .15em .2em .45em;border-top:1px solid #111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .fl-c b{font-weight:800;}
+.fl-c.is-cal{font-weight:900;border-top-width:1px;} .fl-c.is-cal b{font-weight:900;font-size:1.12em;}
+.fl-c.is-r{text-align:right;margin-left:0;} .fl-c.is-cal.is-r{padding-right:.45em;margin-right:2px;} .fl-c.is-p{font-weight:900;margin-right:2px;padding-right:.45em;}
+.fl-c.is-sl{border-top-color:#C4A13A;font-weight:900;} .fl-c.is-sl.is-cal{color:#4A3700;text-align:center;margin-right:2px;} .fl-c.is-d{border-left:1px solid #999;}
+/* the slip's columns have a fixed width, so the printed label beside it never changes its own */
+.fl-c.is-ask{background:#E2EDFA;} .fl-c.is-last{margin-bottom:2px;}
+.fl-smudge{display:inline-block;width:2.9em;height:1em;vertical-align:-.12em;border-radius:45% 55% 50% 60%/60% 45% 55% 40%;background:radial-gradient(closest-side at 32% 55%,#4a3a2c,rgba(74,58,44,.85) 60%,rgba(74,58,44,0) 100%),radial-gradient(closest-side at 68% 45%,#5b4836,rgba(91,72,54,.85) 62%,rgba(91,72,54,0) 100%);}
+.fl-lab.is-ph{font-size:12.5px;line-height:1.15;} .fl-lab.is-ph .fl-c{padding-top:.12em;padding-bottom:.1em;} .fl-lab.is-ph .fl-top{padding:.15em .45em .1em;} .fl-lab.is-ph .fl-hd{border-top-width:.35em;padding-top:0;padding-bottom:0;} .fl-lab.is-ph .fl-nf-t{font-size:1.45em;} .fl-lab.is-dual.is-ph{font-size:11.5px;} .fl-lab.is-dual.is-ph .fl-c{padding-left:.25em;padding-right:.1em;} .fl-lab.is-dual.is-ph .fl-c.is-p{padding-right:.25em;}
+.fl-card{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:9px 11px;background:#fff;border:2px solid #111;border-radius:3px;color:#111;font:600 14.5px/1.3 var(--font-ui);box-shadow:0 4px 9px rgba(60,32,8,.3);}
+.fl-card .fl-nf-t{font-size:1.25em;} .fl-card-n{font-weight:900;font-size:1.06em;color:#1F4D3A;} .fl-card .fl-row{border-top:1px solid #111;padding-top:2px;flex-wrap:wrap;} .fl-card .is-thick{border-top-width:5px;font-weight:800;} .fl-card .is-thick b{font-weight:900;}
+.fl-card.is-ph{padding:6px 7px;font-size:12.5px;} .fl-card.is-ph .fl-nf-t{font-size:1.08em;white-space:normal;}
+.fl-lab.is-tight .fl-c,.fl-lab.is-tight .fl-hd{padding-left:.2em;padding-right:.15em;} .fl-lab.is-dual.has-slip.is-tight{grid-template-columns:minmax(0,1fr) auto auto auto auto 5px 53px 41px;} .fl-lab.is-tight .fl-c.is-d{padding-right:.4em;margin-right:2px;} .fl-lab.is-tight .fl-hd.is-s{font-size:.75em;}
+.fl-lab.is-xs .fl-top .fl-row{flex-wrap:wrap;column-gap:.6em;row-gap:0;}
+/* what the numbers say */
+.fl-why{flex:none;min-height:43px;}
+.fl-why .is-sodium{--cz-ink:#1D4E89;} .fl-why .is-sugar{--cz-ink:#9C1B54;} .fl-why .is-fiber{--cz-ink:#6B4410;} .fl-why .is-calcium{--cz-ink:#0A5F55;}
+:root[data-theme="dark"] .fl-why .is-sodium{--cz-ink:#B8D4F5;} :root[data-theme="dark"] .fl-why .is-sugar{--cz-ink:#FFBAD6;} :root[data-theme="dark"] .fl-why .is-fiber{--cz-ink:#F0CE9A;} :root[data-theme="dark"] .fl-why .is-calcium{--cz-ink:#A5E4D5;}
+/* Test yourself */
+.fl-num{display:flex;flex-direction:column;gap:5px;} .fl-l{font:800 14px var(--font-ui);color:var(--ink);}
+.fl-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.fl-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.fl-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .fl-num.is-no input{border-color:var(--bad);} .fl-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.fl-q,.fl-form,.fl-msg,.fl-act{display:flex;flex-direction:column;gap:12px;}
+.fl-msg:empty,.fl-act:empty,.fl-sol:empty,.fl-q:empty,.fl-below:empty{display:none;}
+.fl-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.fl-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.fl-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.fl-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.fl-op:hover{border-color:var(--cink);} .fl-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .fl-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.fl-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .fl-op input{color-scheme:dark;}
+.fl-op.is-no{border-color:var(--bad);} .fl-op.is-ok{border-color:var(--good);} .fl-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.fl-below .tk2-ok-t{margin-top:4px;} .fl-below .fl-msg:has(.tk2-ok-t) ~ .fl-form .fl-ops{display:none;}
+.fl-check{align-self:flex-start;min-width:130px;} .fl-check[hidden]{display:none;}
+.fl-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .fl-msg .tk2-ok-t{margin:0;}
+.fl-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.fl-act .tk2-btn{align-self:stretch;} .fl-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.fl-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.fl-ref p{margin:0 0 10px;} .fl-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .fl-scene{min-height:430px;} }
+@media (max-width:640px){ .fl-scene{border-radius:14px;min-height:0;} .fl-bar{left:5px;right:5px;gap:5px;} .fl-chip{flex:1 1 auto;padding:0 8px;font-size:14px;} }
+@media (max-width:379px){ .fl-chip{font-size:13px;padding:0 5px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .fl-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

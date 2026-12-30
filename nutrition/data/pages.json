@@ -1,5 +1,5 @@
 {
- "about": "The app pages of nutrition/. scripts/build-nutrition.mjs writes each page's shell from this file; the page's behavior is its script in nutrition/assets/<script>, mounted into #app. premium names the Premium feature. tools[] is empty until the course has tools: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "about": "The app pages of nutrition/. scripts/build-nutrition.mjs writes each page's shell from this file; the page's behavior is its script in nutrition/assets/<script>, mounted into #app. premium names the Premium feature. In tools[] a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,18 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "food-label-lab",
+   "kind": "simulator",
+   "name": "Food Label Lab",
+   "title": "Food Label Lab",
+   "topic": "nutrition-facts-label",
+   "blurb": "Serve food out of the package and see what its label does and does not tell you.",
+   "lede": "Serve food out of the package and see what its label does and does not tell you.",
+   "desc": "Learn to read a Nutrition Facts label: serve the food, watch the amounts and percent Daily Values change, compare two foods, then practice label problems.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
 }
