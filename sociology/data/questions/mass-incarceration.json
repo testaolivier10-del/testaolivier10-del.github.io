@@ -1,0 +1,585 @@
+{
+ "stimuli": {
+  "mass-incarceration-s1": {
+   "kind": "text",
+   "title": "Four judges at lunch",
+   "text": "Four judges talk about the same case, a man who burned down an empty barn for the insurance. Read what each says.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Judge Abara:</b> ‘Five years. If people see that this costs five years, the next one will think twice.'<br><b>Judge Bell:</b> ‘He gambles, that is the root of it. Send him to the treatment program and check on him for three years.'<br><b>Judge Cruz:</b> ‘He burned a man's barn. He should pay for it, no more and no less. What others learn from it is not my concern.'<br><b>Judge Dahl:</b> ‘He has done it three times now. While he is inside, no barn will burn.'"
+  },
+  "mass-incarceration-s2": {
+   "kind": "quantitative",
+   "title": "Who is in prison?",
+   "text": "The Bureau of Justice Statistics gives the number of adults in state and federal prison, with a sentence, for every 100,000 adults of each group.",
+   "source": "Bureau of Justice Statistics, Prisoners in 2022, statistical tables",
+   "table": {
+    "caption": "Imprisonment rates, United States, end of 2022",
+    "cols": [
+     "Group",
+     "Per 100,000 adults"
+    ],
+    "rows": [
+     [
+      "White",
+      "229"
+     ],
+     [
+      "Hispanic",
+      "603"
+     ],
+     [
+      "Black",
+      "1,196"
+     ]
+    ]
+   }
+  },
+  "mass-incarceration-s3": {
+   "kind": "quantitative",
+   "title": "The prison bakery",
+   "text": "A prison offers a one-year bakery course. People may sign up. A report compares those who finished with those who did not sign up, two years after release.",
+   "invented": true,
+   "table": {
+    "caption": "Baking and coming back (invented data for practice)",
+    "cols": [
+     "",
+     "Released",
+     "Back in prison within two years"
+    ],
+    "rows": [
+     [
+      "Finished the course",
+      "150",
+      "30"
+     ],
+     [
+      "Did not sign up",
+      "450",
+      "180"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-mass-incarceration-1",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which purpose of punishment looks back at the act and not forward to its effects?",
+   "options": [
+    "Deterrence",
+    "Incapacitation",
+    "Retribution",
+    "Rehabilitation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The other three can be tested by asking whether crime goes down. This one cannot.",
+    "options": [
+     "It looks ahead: fear should prevent the next crime.",
+     "It looks ahead: a person in a cell cannot offend outside.",
+     "Right: it says that a wrong deserves an answer, whatever comes of it.",
+     "It looks ahead: a changed person will not offend again."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-2",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose view is incapacitation?",
+   "stimulus": "mass-incarceration-s1",
+   "options": [
+    "Judge Abara's",
+    "Judge Dahl's",
+    "Judge Bell's",
+    "Judge Cruz's"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"While he is inside\" gives it away.",
+    "options": [
+     "Abara counts on fear in others. That is deterrence.",
+     "Right: the wall itself prevents the crime, whatever the man thinks.",
+     "Bell wants to change what drives him. That is rehabilitation.",
+     "Cruz speaks of what he deserves. That is retribution."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-3",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Research finds that the chance of being caught deters more than the length of the sentence. Whose plan does this weaken most?",
+   "stimulus": "mass-incarceration-s1",
+   "options": [
+    "Judge Abara's",
+    "Judge Dahl's",
+    "Judge Cruz's",
+    "Judge Bell's"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many people who break the law do not expect to be caught, so they do not weigh the years.",
+    "options": [
+     "Right: Abara relies on five years to frighten others.",
+     "Dahl does not count on fear.",
+     "Cruz does not claim that the sentence prevents anything.",
+     "Bell relies on treatment."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-4",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which question would a labeling theorist ask all four judges?",
+   "stimulus": "mass-incarceration-s1",
+   "options": [
+    "\"What does his punishment do for the unity of the town?\"",
+    "\"How does the barn owner gain from the law?\"",
+    "\"Has he learned the skill from close friends?\"",
+    "\"What will the word arsonist do to him afterward?\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each purpose assumes something about what punishment does. Theories help you to spot the assumption.",
+    "options": [
+     "That is Durkheim's question.",
+     "That is closer to the conflict view.",
+     "That is Sutherland's question.",
+     "Right: the label can close the very doors that keep a person out of trouble."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-5",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the rate for Black adults as for white adults?",
+   "stimulus": "mass-incarceration-s2",
+   "why": {
+    "correct": "$\\frac{1196}{229} = 5.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1196,
+      229
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 967,
+      "why": "That is the difference per 100,000 adults. The question asks how many times as high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-6",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of Black adults were in prison under a sentence at the end of 2022?",
+   "stimulus": "mass-incarceration-s2",
+   "why": {
+    "correct": "$\\frac{1196}{100000} = 1.196\\%$, or about 1 in 84."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1196,
+        100
+       ]
+      },
+      100000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1196,
+      "why": "That is the number per 100,000. A percent is per 100."
+     },
+     {
+      "value": 11.96,
+      "why": "Check the zeros: divide 1,196 by 1,000 to go from per 100,000 to per 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-7",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do these rates alone fail to tell you?",
+   "stimulus": "mass-incarceration-s2",
+   "options": [
+    "Why the rates differ",
+    "Which group has the higher rate",
+    "Whether the groups differ in size",
+    "Which year the figures are from"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rate for Black adults has fallen by almost half since the middle of the 2000s. The gap is smaller than it was and still large.",
+    "options": [
+     "Right: unequal offending, policing, charging, sentencing and poverty could each play a part, and the table does not separate them.",
+     "The table shows that directly.",
+     "Rates already take size into account.",
+     "The caption says: the end of 2022."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-8",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of those who finished the course came back?",
+   "stimulus": "mass-incarceration-s3",
+   "why": {
+    "correct": "$\\frac{30}{150} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the number of people. Divide it by the 150 who finished."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-9",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The others came back at a rate of 40%. The report says: \"The course cuts recidivism in half.\" What is the main doubt?",
+   "stimulus": "mass-incarceration-s3",
+   "options": [
+    "The two groups are not of equal size",
+    "The report measured the wrong thing, since baking is a skill",
+    "People who sign up may differ from the start",
+    "The course was too long to have an effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fair test would draw lots among those who want a place. Reviews of many studies still find that education in prison helps.",
+    "options": [
+     "Percents take care of that.",
+     "Returning to prison is one of the usual measures of recidivism.",
+     "Right: they may be more motivated, or closer to their families.",
+     "The length does not explain the doubt about the comparison."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-10",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The report leaves out 50 people who started the course and dropped out. Why does this matter?",
+   "stimulus": "mass-incarceration-s3",
+   "options": [
+    "Dropouts are not allowed to take part in studies",
+    "Leaving out dropouts can flatter the course",
+    "It makes the course look worse than it is",
+    "It changes the number of people who did not sign up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare all who started with all who did not.",
+    "options": [
+     "Nothing forbids it. They should be followed too.",
+     "Right: those who gave up may have done worse, and they were part of the course.",
+     "It is more likely to do the reverse.",
+     "That group is not affected."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-11",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the United States crime fell from about 1991, and the imprisonment rate kept rising until about 2008. What follows?",
+   "options": [
+    "The prison rate does not simply follow crime",
+    "More prison had no effect on crime",
+    "Crime and prison are not connected in any way",
+    "The figures for crime are likely to be wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Longer terms and more drug cases filled prisons in years when fewer crimes were reported.",
+    "options": [
+     "Right: laws and choices about sentencing shape it too.",
+     "It may have had some. Most researchers think that it was limited.",
+     "The timing shows a loose link, not the absence of one.",
+     "Two separate sources show the fall."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-12",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are collateral consequences? Select all that apply.",
+   "options": [
+    "A barber with an old drug conviction is refused a license",
+    "A mother with a record cannot move into public housing with her children",
+    "A judge sets a term of three years",
+    "A prisoner gets a work shift in the kitchen"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Some of these are written in law. Others come from bosses and landlords.",
+    "options": [
+     "Right: it goes beyond the sentence of the court.",
+     "Right: it reaches the family too.",
+     "Not right: that is the sentence itself.",
+     "Not right: that is part of life inside."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-13",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of restorative justice? Select all that apply.",
+   "options": [
+    "A teenager who wrecked a garden meets the owner, hears what it meant, and helps to plant it again",
+    "A court sends a thief to prison for a year",
+    "A town puts up cameras",
+    "A judge drops the case for lack of proof"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It asks who was hurt and what they need, before it asks which law was broken.",
+    "options": [
+     "Right: those involved agree on how to repair the harm.",
+     "Not right: the state punishes. Nobody repairs anything.",
+     "Not right: this is about preventing crime.",
+     "Not right: then no harm has been faced."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-14",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On some city blocks a large share of young men have been to prison. Which effect would social disorganization theory predict?",
+   "options": [
+    "The block becomes safer the more people are taken away",
+    "Ties and informal control on the block weaken",
+    "The norms of the block disappear within weeks",
+    "The people who stay behind will earn higher wages"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Prison takes away offenders and also fathers, mothers, neighbors and customers.",
+    "options": [
+     "A few may bring that. Past some point the loss of parents and workers counts more, the theory says.",
+     "Right: people keep leaving and returning, and families are stretched.",
+     "Norms last. It is the means to uphold them that grow thin.",
+     "The theory is about ties and control, not about wages."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-15",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Program X reports that 15% of its people \"reoffended\". Program Y reports 45%. X counted new prison terms within one year. Y counted new arrests within five years. Which is better?",
+   "options": [
+    "The two numbers cannot be compared",
+    "X, since 15% is a third of 45%",
+    "Y, since it followed people for longer",
+    "Neither, since both have people who reoffend"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what was counted, for how long and for whom.",
+    "options": [
+     "Right: they use different events and different lengths of time.",
+     "A year of prison terms will be lower than five years of arrests for nearly any group.",
+     "Following longer makes a better study, not a better program.",
+     "A program can help without reaching zero."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-16",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people agree that long terms keep some offenders off the street. One favors them and the other does not. How can that be?",
+   "options": [
+    "One of them has the facts wrong",
+    "One of them does not know what incapacitation is",
+    "Facts have no place in a debate on punishment",
+    "They weigh safety, desert and cost in different ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sociology can inform the choice. It cannot make it.",
+    "options": [
+     "They agree on the fact in question.",
+     "Both have just described it.",
+     "Facts tell each side what its choice would do.",
+     "Right: the fact is shared, and the values are not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mass-incarceration-17",
+   "unit": "deviance-crime",
+   "topic": "mass-incarceration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the purpose behind each reason.",
+   "why": {
+    "correct": "One sentence can serve several purposes, and they can pull against each other."
+   },
+   "specific": {
+    "frame": "\"He deserves it\" is ___. \"Others will think twice\" is ___. \"He can learn a trade\" is ___. \"He can't do it from a cell\" is ___.",
+    "slots": {
+     "a": {
+      "label": "Deserves it",
+      "options": [
+       "retribution",
+       "rehabilitation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That aims at change, not at desert."
+      }
+     },
+     "b": {
+      "label": "Think twice",
+      "options": [
+       "deterrence",
+       "incapacitation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That works by walls and not by fear."
+      }
+     },
+     "c": {
+      "label": "Learn a trade",
+      "options": [
+       "rehabilitation",
+       "retribution"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That looks back at the wrong."
+      }
+     },
+     "d": {
+      "label": "From a cell",
+      "options": [
+       "incapacitation",
+       "deterrence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That works through fear."
+      }
+     }
+    },
+    "model": "He deserves it is retribution. Others will think twice is deterrence. He can learn a trade is rehabilitation. He can't do it from a cell is incapacitation."
+   }
+  }
+ ]
+}
