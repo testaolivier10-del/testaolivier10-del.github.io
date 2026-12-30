@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "gender-inequality-s1": {
+   "kind": "quantitative",
+   "title": "Five jobs, one pattern",
+   "text": "The table shows full-time workers in the United States in 2025. The pay figures are medians for a week.",
+   "source": "Bureau of Labor Statistics data for 2025, as given by the Institute for Women's Policy Research, fact sheet C539 (March 2026)",
+   "table": {
+    "caption": "Women's share and pay in five jobs, 2025",
+    "cols": [
+     "Job",
+     "Share of workers who are women",
+     "Women's pay",
+     "Men's pay",
+     "Women's pay as % of men's"
+    ],
+    "rows": [
+     [
+      "Secretaries (general)",
+      "91.2%",
+      "\\$940",
+      "\\$1,298",
+      "72.4%"
+     ],
+     [
+      "Registered nurses",
+      "86.1%",
+      "\\$1,517",
+      "\\$1,900",
+      "79.8%"
+     ],
+     [
+      "Elementary and middle school teachers",
+      "78.6%",
+      "\\$1,259",
+      "\\$1,386",
+      "90.8%"
+     ],
+     [
+      "Software developers",
+      "20.5%",
+      "\\$2,383",
+      "\\$2,523",
+      "94.5%"
+     ],
+     [
+      "Truck and delivery drivers",
+      "6.2%",
+      "\\$795",
+      "\\$1,076",
+      "73.9%"
+     ]
+    ]
+   }
+  },
+  "gender-inequality-s2": {
+   "kind": "quantitative",
+   "title": "An average day at home",
+   "text": "In the American Time Use Survey people report what they did on one day. The figures are averages over all days of the week in 2025. \"Hours\" counts just those who did the activity that day.",
+   "source": "Bureau of Labor Statistics, American Time Use Survey, 2025 results (June 25, 2026), table 1",
+   "table": {
+    "caption": "Time use by gender, people aged 15 and over, 2025",
+    "cols": [
+     "Activity",
+     "Men who did it",
+     "Hours, those men",
+     "Women who did it",
+     "Hours, those women"
+    ],
+    "rows": [
+     [
+      "Housework, such as cleaning and laundry",
+      "23.8%",
+      "1.25",
+      "47.9%",
+      "1.69"
+     ],
+     [
+      "Cooking and cleaning up",
+      "57.9%",
+      "0.88",
+      "72.2%",
+      "1.26"
+     ],
+     [
+      "Leisure and sports",
+      "95.8%",
+      "5.83",
+      "94.4%",
+      "5.04"
+     ]
+    ]
+   }
+  },
+  "gender-inequality-s3": {
+   "kind": "text",
+   "title": "Two parents in one office",
+   "text": "Priya and Colin are both architects, 36 years old, with the same degree. Each has just had a first child. These are notes from their firm.",
+   "source": "Invented passage for practice",
+   "passage": "<b>March.</b> Colin gets cards and a raise. ‘He has a family to think of now,’ says a partner.<br><b>April.</b> Priya comes back after ten weeks. The museum project, which she had led, has a new leader. ‘We did not want to put you under pressure.’<br><b>June.</b> A meeting is moved to 6 p.m. Colin goes. Priya leaves for the day care center, which closes at 6. Colin's wife picks up their baby.<br><b>December.</b> Rating for commitment: Colin 9 of 10, Priya 6."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-gender-inequality-1",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does occupational segregation by gender mean?",
+   "options": [
+    "Women and men sit in separate rooms at the same workplace",
+    "Women and men are concentrated in different jobs",
+    "Women are paid less than men for the same job in the same firm",
+    "Women give up paid work when they marry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is one of the main reasons for the overall gap in pay, though not the whole of it.",
+    "options": [
+     "That is separation in space. The term is about kinds of jobs.",
+     "Right: such as nursing on one side and truck driving on the other.",
+     "That is unequal pay within a job, which is a different part of the gap.",
+     "That would be about who has paid work at all."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-2",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In all full-time jobs together the medians were \\$1,089 a week for women and \\$1,326 for men. What percent of men's pay did women receive?",
+   "stimulus": "gender-inequality-s1",
+   "why": {
+    "correct": "$\\frac{1{,}089}{1{,}326} = 82.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1089,
+      1326
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1326,
+          1089
+         ]
+        },
+        1326
+       ]
+      },
+      "why": "That is the gap, about 18%. The question asks what share women received."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1326,
+        1089
+       ]
+      },
+      "why": "You divided men's pay by women's. Put women's pay on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-3",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first two columns of numbers show about nursing?",
+   "stimulus": "gender-inequality-s1",
+   "options": [
+    "Men are few, so their pay is unknown",
+    "Women earn more, as they are the large majority of nurses",
+    "Women and men are paid alike, since the job is the same",
+    "Men are few and earn more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The table does not say why. Specialty, hours, nights, years in the job and unequal treatment are all candidates.",
+    "options": [
+     "The table gives a median for them, \\$1,900.",
+     "Being the majority has not brought higher pay here.",
+     "The ratio is 79.8%, so the medians differ within the job.",
+     "Right: about one nurse in seven is a man, and the men's median is \\$383 a week higher."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-4",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student concludes, \"A female nurse gets 20% less than the man beside her on the same ward for the same shift.\" What is the problem?",
+   "stimulus": "gender-inequality-s1",
+   "options": [
+    "The table covers part-time nurses, who earn less by the week",
+    "The pay gap in nursing is 80% and not 20%",
+    "The table compares medians of all nurses, not pairs",
+    "Nurses are too few to give a useful median"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gap within a job is a starting point for questions. It can include unequal pay for equal work, but it does not measure that alone.",
+    "options": [
+     "It covers full-time workers.",
+     "The ratio is about 80%, so the gap is about 20%.",
+     "Right: the men may work in other wards, shifts or cities.",
+     "Nursing is one of the largest jobs in the country."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-5",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose women and men had the same pay in each single job. Would the overall gap of 18% be gone?",
+   "stimulus": "gender-inequality-s1",
+   "options": [
+    "Yes, since the overall gap is the sum of the gaps in each job",
+    "No, since more women work in the lower-paid jobs",
+    "Yes, since occupational segregation has no link with pay",
+    "No, since women work more hours than men in full-time jobs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two parts: different pay in the same job, and different jobs. A remedy for one does not remove the other.",
+    "options": [
+     "The mix of jobs matters as well. Equal pay within jobs leaves that untouched.",
+     "Right: secretaries and teachers earn far less than software developers.",
+     "The table shows large differences in pay between the jobs.",
+     "On average they work slightly fewer paid hours, and this is not why the mix matters."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-6",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Averaged over all women, whether they cooked that day or not, how many minutes a day went to cooking and cleaning up?",
+   "stimulus": "gender-inequality-s2",
+   "why": {
+    "correct": "$0.722 \\times 1.26 = 0.91$ hours, and $0.91 \\times 60 \\approx 55$ minutes. For men it is $0.579 \\times 0.88 \\times 60 \\approx 31$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.722,
+        1.26
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "tol": 0.8,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.26,
+        60
+       ]
+      },
+      "why": "That is the time of women who did cook. Multiply by the share who did, 0.722."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.579,
+          0.88
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That is the figure for men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-7",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two things make up the difference in housework. Which reading of the first row is right?",
+   "stimulus": "gender-inequality-s2",
+   "options": [
+    "As many men do it, but they are faster",
+    "More women do it, and for those who do it the time is the same",
+    "The men who do housework spend more time on it than the women who do",
+    "More women do it, and those who do spend longer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Always ask of an average: is it over everyone, or over those who took part?",
+    "options": [
+     "Half as many men do it on a given day, and time spent does not show speed.",
+     "The hours differ too: 1.69 and 1.25.",
+     "It is the other way around.",
+     "Right: about twice the share, and 1.69 hours against 1.25."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-8",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which further fact would you most want before you call the split at home unfair?",
+   "stimulus": "gender-inequality-s2",
+   "options": [
+    "How large the kitchen is in an average American home",
+    "Whether the people in the survey enjoy cooking more than cleaning",
+    "How many paid hours each partner works",
+    "How the same people voted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hochschild looked at couples in which both had jobs. There the wives still did more at home. Whether a split is fair is a judgment. The hours are evidence for it.",
+    "options": [
+     "Size may change the total work. It does not say who does it.",
+     "Liking a task does not settle who carries the load.",
+     "Right: couples may divide paid and unpaid work in different ways.",
+     "It has no bearing on the hours."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-9",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea describes the difference between Colin's March and Priya's April?",
+   "stimulus": "gender-inequality-s3",
+   "options": [
+    "The glass escalator",
+    "The motherhood penalty and the fatherhood bonus",
+    "Comparable worth",
+    "Occupational segregation, since each now has a separate project"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shelley Correll and coworkers sent employers pairs of equal applications. Women without children were called back 2.1 times as often as mothers.",
+    "options": [
+     "That is about men in jobs held mostly by women, and nothing says so here.",
+     "Right: the same event, a first child, raised one and set back the other.",
+     "That is about equal pay for different jobs of similar value.",
+     "Both are architects in one firm. Projects are not occupations."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-10",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 6 p.m. meeting is open to all. How can it still hold Priya back?",
+   "stimulus": "gender-inequality-s3",
+   "options": [
+    "It suits someone who has a partner at the day care",
+    "It breaks a rule that meetings end by five",
+    "Priya is less interested in the museum than Colin is",
+    "It is held in a room that she is not allowed to enter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Joan Acker described how jobs are designed for an \"ideal worker\" with nobody to look after. The design looks neutral, and its effects are not.",
+    "options": [
+     "Right: Colin is free at 6 because his wife is not.",
+     "No such rule is mentioned.",
+     "She led the project. She leaves because of a closing time.",
+     "She is free to come. The hour is the obstacle."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-11",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In December the partners say, \"We rate what we see.\" What did the commitment rating measure?",
+   "stimulus": "gender-inequality-s3",
+   "options": [
+    "The number of years since each one took a degree",
+    "The value of each building that was finished during the year",
+    "How much each of the two loves being a parent of a small child",
+    "Presence at late hours more than quality of work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An indicator can be weak even when the raters are sincere. This is a problem of validity, from Research process.",
+    "options": [
+     "They have the same degree and age, and this would give equal ratings.",
+     "The notes do not mention finished buildings.",
+     "No one asked them about it.",
+     "Right: nothing in the notes shows that Priya's designs were worse."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-12",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Men are 12% of the staff at a chain of preschools and 45% of its directors. Several say that they were urged to apply for the top post. Which idea fits?",
+   "options": [
+    "The glass ceiling",
+    "The second shift",
+    "The glass escalator",
+    "The motherhood penalty, seen from the side of the fathers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Christine Williams described this in 1992. Later work found that Black men in nursing often do not get the same ride, so race matters too.",
+    "options": [
+     "That describes women who are blocked. Here a small group of men rises.",
+     "That is unpaid work at home after a paid job.",
+     "Right: men in a job held mostly by women are carried upward.",
+     "Nothing is said about who has children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-13",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town pays its parks crew, all men, \\$24 an hour and its library aides, all women, \\$19. A study scores both jobs at 310 points for skill, effort and responsibility. How many dollars more a year would an aide who works 2,000 hours earn under comparable worth?",
+   "why": {
+    "correct": "Equal points mean equal pay: $(24 - 19) \\times 2{,}000 = \\$10{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        19
+       ]
+      },
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 48000,
+      "why": "That is the full pay of a parks worker. Take the difference between the two."
+     },
+     {
+      "value": 5,
+      "why": "That is the difference for one hour. Multiply by 2,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-14",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Critics of comparable worth say that pay should follow supply and demand. What do its supporters answer?",
+   "options": [
+    "Markets carry old ideas about what women's work is worth",
+    "Supply and demand have no effect on any wage",
+    "Jobs held by women need more skill than jobs held by men do",
+    "Pay should be the same for each job in the country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Critics add that scoring jobs is itself a matter of opinion. Some states used such studies for public workers in the 1980s. Few private firms did.",
+    "options": [
+     "Right: so the going rate can pass on past discrimination.",
+     "Most supporters accept that they matter. They say that something else matters too.",
+     "The claim is about equal scores, not higher ones.",
+     "They ask for like pay for jobs of like value."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-15",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ana earns \\$31 an hour and her husband Ben \\$38. Their son is often ill, and one of them has to work fewer hours. \"It simply makes sense that I do it,\" says Ana. What would a sociologist add?",
+   "options": [
+    "Ana is mistaken about which of the two wages is higher",
+    "Ben ought to do it, since fathers lose no pay for time away from work",
+    "The choice says something about Ana's love of her job",
+    "The sum looks private, but the wages behind it are not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One home's choice then feeds the next gap: with fewer hours, Ana's pay will lag further behind. This is a loop from personal trouble to public issue and back.",
+    "options": [
+     "She has it right: 31 is less than 38.",
+     "He would lose more per hour. What they ought to do is for them to judge.",
+     "She gives a money reason and says nothing about love.",
+     "Right: if women's pay is lower across a society, the same choice is made in many homes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-16",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which would shrink the pay gap that remains inside one job in one firm? Select all that apply.",
+   "options": [
+    "Publishing the pay range for each position",
+    "Teaching more girls to weld",
+    "Checking raises for differences that experience does not explain",
+    "Opening a second office in another city"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Match the remedy to the part of the gap that it can reach.",
+    "options": [
+     "Right: people can see and question differences between equal workers.",
+     "Not right: this may change who enters which job. It does not change pay inside one job.",
+     "Right: this looks directly at pay inside the job.",
+     "Not right: it has no direct link with equal pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-inequality-17",
+   "unit": "gender-sexuality",
+   "topic": "gender-inequality",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Three places to look: the top, the home, and the line between jobs."
+   },
+   "specific": {
+    "frame": "Unseen barriers below the top are called the glass ___. Unpaid work after paid work is the second ___. Women and men being sorted into different jobs is occupational ___.",
+    "slots": {
+     "a": {
+      "label": "Barriers",
+      "options": [
+       "ceiling",
+       "escalator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That carries men upward in jobs held mostly by women."
+      }
+     },
+     "b": {
+      "label": "Unpaid work",
+      "options": [
+       "shift",
+       "status",
+       "sector"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The phrase is about hours, as in a factory day.",
+       "2": "The word names a part of the economy."
+      }
+     },
+     "c": {
+      "label": "Sorting",
+      "options": [
+       "segregation",
+       "prestige",
+       "socialization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the respect a job carries.",
+       "2": "That is learning the ways of a job."
+      }
+     }
+    },
+    "model": "Unseen barriers below the top are called the glass ceiling. Unpaid work after paid work is the second shift. Women and men being sorted into different jobs is occupational segregation."
+   }
+  }
+ ]
+}
