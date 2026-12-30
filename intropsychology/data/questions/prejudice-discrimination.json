@@ -1,0 +1,580 @@
+{
+ "stimuli": {
+  "prejudice-discrimination-s1": {
+   "kind": "quantitative",
+   "title": "Same resume, other name",
+   "text": "Economists sent more than 83,000 made-up applications to about 108 of the largest employers in the United States. The resumes were alike in quality. Chance decided whether the name was one that is more common among Black or among White Americans. Then they counted which applications were answered within 30 days.",
+   "source": "Kline, Rose and Walters (2021), working paper, University of California, Berkeley",
+   "table": {
+    "caption": "A study of hiring by mail",
+    "cols": [
+     "What was measured",
+     "Result"
+    ],
+    "rows": [
+     [
+      "All applications that got an answer",
+      "about 24%"
+     ],
+     [
+      "Fewer answers for the names more common among Black Americans",
+      "2.1 percentage points"
+     ],
+     [
+      "Share of the lost answers that came from one fifth of the firms",
+      "46%"
+     ]
+    ]
+   }
+  },
+  "prejudice-discrimination-s2": {
+   "kind": "text",
+   "title": "Two camps on an island",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Forty adults spend a week on an island. Chance divides them into Gulls and Terns. By the second day each camp has a flag and a song. On the third day they play for a prize that just one camp can win.</p><p>\"Terns are bad sports,\" say the Gulls. \"They are all the same. We have all kinds of people here.\" In the evening the Terns’ flag is gone. A shared dinner ends in a quarrel.</p><p>On the fifth day the water pipe breaks. It takes forty people to carry it. By evening they sit around one fire.</p>"
+  },
+  "prejudice-discrimination-s3": {
+   "kind": "quantitative",
+   "title": "How quick is the link?",
+   "text": "In a sorting task on a computer, people press one of two keys for words and faces. In one round, \"young\" and \"good\" share a key. In the other round, \"old\" and \"good\" share it. The table shows three people.",
+   "invented": true,
+   "table": {
+    "caption": "Average time per item (invented data for practice)",
+    "cols": [
+     "Person",
+     "Young with good (ms per item)",
+     "Old with good (ms per item)"
+    ],
+    "rows": [
+     [
+      "Gerda, 71",
+      "720",
+      "860"
+     ],
+     [
+      "Hamid, 24",
+      "640",
+      "790"
+     ],
+     [
+      "Ines, 45",
+      "700",
+      "705"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-prejudice-discrimination-1",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does this study measure?",
+   "stimulus": "prejudice-discrimination-s1",
+   "options": [
+    "Discrimination",
+    "The skills of the applicants",
+    "Stereotypes",
+    "Prejudice as a feeling"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Thought, feeling and act are three things. This study catches the act.",
+    "options": [
+     "Right: it counts what employers do when nothing but the name differs.",
+     "The applicants do not exist, and the resumes were equal.",
+     "What employers believe was not asked.",
+     "Feelings were not measured. A manager may act unfairly out of habit."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-2",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the names given out by chance?",
+   "stimulus": "prejudice-discrimination-s1",
+   "options": [
+    "So that both groups would get the same number of answers",
+    "So that employers would not notice that the names were invented",
+    "So that the sample stands for workers in general",
+    "So that nothing else differs between the two sets of resumes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is an experiment in the field: real employers, real decisions.",
+    "options": [
+     "That would be a result. It cannot be arranged.",
+     "Chance does not hide this. Good made-up resumes do.",
+     "Random assignment serves the comparison and not the sample.",
+     "Right: then the name must be the cause of the gap."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-3",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 10,000 applications with names more common among Black Americans, about how many answers are lost, compared with the other names?",
+   "stimulus": "prejudice-discrimination-s1",
+   "why": {
+    "correct": "$10{,}000 \\times 0.021 = 210$ answers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10000,
+      {
+       "fn": "div",
+       "args": [
+        2.1,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "You took 0.21 percent. 2.1 percentage points means 2.1 of each 100."
+     },
+     {
+      "value": 2400,
+      "why": "That is about the number that get an answer at all, 24 percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-4",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "prejudice-discrimination-s1",
+   "options": [
+    "The gap is not spread evenly, so firms can do better",
+    "The gap is due to chance",
+    "Nearly half of the firms discriminate and the other half favor Black applicants",
+    "Discrimination has ended at most firms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A gap of 2 points looks small. For someone who sends out many applications, and over a working life, it adds up.",
+    "options": [
+     "Right: many of the lost answers come from a small part of the firms.",
+     "With 83,000 applications this is very unlikely.",
+     "The row is about shares of the lost answers, not about half of the firms.",
+     "A small gap can remain at the others."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-5",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "\"They are all the same. We have all kinds of people here.\" Which effect is this?",
+   "stimulus": "prejudice-discrimination-s2",
+   "options": [
+    "Deindividuation",
+    "Out-group homogeneity",
+    "A superordinate goal",
+    "A self-serving bias"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The camps were formed by chance, so on average they were alike.",
+    "options": [
+     "The speakers have not lost their sense of self. They deny it to others.",
+     "Right: we know many of our own people and few of the others.",
+     "That comes with the broken pipe.",
+     "No success or failure is explained."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-6",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which day shows best that competition for something scarce can breed hostility?",
+   "stimulus": "prejudice-discrimination-s2",
+   "options": [
+    "The fifth",
+    "The second",
+    "The first",
+    "The third"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Muzafer Sherif showed a similar course with boys at a summer camp in Oklahoma in 1954. Critics note that the staff pushed the groups into conflict.",
+    "options": [
+     "Here a shared task brings them together.",
+     "There is a \"we\" already, with flag and song, but no conflict yet.",
+     "They have just arrived.",
+     "Right: one prize and two camps. This is the idea of realistic conflict theory."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-7",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the pipe work where the dinner had failed?",
+   "stimulus": "prejudice-discrimination-s2",
+   "options": [
+    "The leaders forbade quarrels on the fifth day",
+    "The pipe took longer than the dinner",
+    "Both camps needed the water and could get it just together",
+    "The Terns had given back the flag"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shared goals, equal status, cooperation and support from those in charge: these make contact work best.",
+    "options": [
+     "The passage says nothing about this.",
+     "Time was not the point.",
+     "Right: a superordinate goal. Contact alone was not enough.",
+     "This is not mentioned."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-8",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many milliseconds is Hamid slower when \"old\" and \"good\" share a key?",
+   "stimulus": "prejudice-discrimination-s3",
+   "why": {
+    "correct": "$790 - 640 = 150$ milliseconds. Gerda is slower by 140."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      790,
+      640
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is the difference for Gerda, $860 - 720$."
+     },
+     {
+      "value": 5,
+      "why": "That is the difference for Ines, $705 - 700$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-9",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the usual reading of such a difference?",
+   "stimulus": "prejudice-discrimination-s3",
+   "options": [
+    "The person hates old people and is hiding it",
+    "The person treats old people badly",
+    "The person has a slow memory",
+    "\"Young\" and \"good\" are more closely linked in the person’s mind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gerda is 71 and shows the link too. People pick up the views of their culture, even about their own group.",
+    "options": [
+     "A quick link can come from what one hears all day, not from hate.",
+     "The task does not observe how anyone is treated.",
+     "Then both rounds would be slow.",
+     "Right: what goes together is sorted faster. It shows a link and not a decision to discriminate."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-10",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A firm wants to use this test to reject biased applicants. What does research say?",
+   "stimulus": "prejudice-discrimination-s3",
+   "options": [
+    "It measures nothing",
+    "It is as exact as a blood test, so the firm may use it",
+    "It is too unreliable for judging single people",
+    "It is valid for people under the age of 30"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The makers of the test themselves advise against using it to select people.",
+    "options": [
+     "Averages of large groups show stable patterns.",
+     "Far from it. One person’s score changes a good deal.",
+     "Right: scores shift from one day to the next, and links with behavior are weak on average.",
+     "Age does not solve the problem."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-11",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between prejudice and discrimination?",
+   "options": [
+    "Prejudice is learned, and discrimination is inborn",
+    "Prejudice is an attitude, and discrimination is an act",
+    "Prejudice is unconscious, and discrimination is planned",
+    "Prejudice is about race, and discrimination is about sex"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A landlord may dislike a group and rent to them because the law demands it. Another has no ill will and follows an unfair rule.",
+    "options": [
+     "Both are shaped by learning and by the setting.",
+     "Right: one can exist without the other.",
+     "Each can be open or hidden.",
+     "Both can concern any group."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-12",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Prices rise and jobs are lost in a region. Some people begin to attack a small group of newcomers as the cause. Which idea fits?",
+   "options": [
+    "Informational influence from an expert",
+    "The contact hypothesis",
+    "Scapegoating",
+    "Social facilitation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blaming a weak group is an old political tool. Ask who gains from it.",
+    "options": [
+     "No expert is mentioned, and the claim is false.",
+     "That is about lowering prejudice by contact.",
+     "Right: anger looks for a target that is easy to reach and cannot hit back.",
+     "No performance before an audience is involved."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-13",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A review of 27 experiments put people into contact with another group by chance. On average prejudice fell by about 0.4 standard deviations. Effects for race and ethnicity were weaker, and no study looked at contact between racial groups among adults over 25. What is fair to say?",
+   "options": [
+    "Contact does not work",
+    "Contact works equally well for everyone",
+    "Contact tends to help, and we know less about adults and race",
+    "Contact ends prejudice within a few weeks if people are honest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The review is by Elizabeth Levy Paluck and colleagues.",
+    "options": [
+     "24 of the 27 results pointed to less prejudice.",
+     "The review says that it does not, and that some groups were not studied.",
+     "Right: the average is good news, and the gaps in the evidence are real.",
+     "A change of 0.4 standard deviations is moderate. It is no end."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-14",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A city hires bus drivers and demands that they are at least 1.75 meters tall. The rule names no group. How can we find out whether it discriminates?",
+   "options": [
+    "Check whom it excludes and whether height matters for the job",
+    "Ask the author of the rule whether he likes women and newcomers",
+    "Give the author an Implicit Association Test",
+    "Wait until a tall woman applies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met this as adverse impact in the topic on work.",
+    "options": [
+     "Right: a neutral rule can shut out most women and some ethnic groups without need.",
+     "His feelings do not settle what the rule does.",
+     "It would tell us little about him and nothing about the rule.",
+     "One case shows nothing about the pattern."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-15",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chance puts people into a red and a blue team, and they never meet. Still, each gives a bit more money to its own color. Which explanation does this rule out?",
+   "options": [
+    "That bias needs a history of conflict",
+    "That part of our self-esteem comes from our groups",
+    "That people prefer their own side a little",
+    "That people like to belong to a group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most of the bias here is extra kindness to \"us\" more than harm to \"them\".",
+    "options": [
+     "Right: these teams have no history at all.",
+     "The result fits this idea well.",
+     "This is what was found.",
+     "This may be the very reason."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-16",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are stereotypes? Select all that apply.",
+   "options": [
+    "\"Grandmothers love to bake\"",
+    "\"I will not rent to students\"",
+    "\"Engineers are bad at talking about feelings\"",
+    "\"My neighbor Karl is bad at parking\""
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Even where a group difference exists on average, it does not tell you about the next person.",
+    "options": [
+     "Right: friendly beliefs are stereotypes too, and they can be a burden.",
+     "This is an act: discrimination.",
+     "Right: a belief about a group. It says little about the engineer you meet.",
+     "This is about one person."
+    ]
+   }
+  },
+  {
+   "id": "ips-prejudice-discrimination-17",
+   "unit": "social-psychology",
+   "topic": "prejudice-discrimination",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about a manager and an applicant who uses a wheelchair.",
+   "why": {
+    "correct": "In many countries, this act is against the law."
+   },
+   "specific": {
+    "frame": "He thinks, \"People in wheelchairs are often ill.\" This is a {a}. He feels uneasy and wants to end the talk. This is {b}. He does not invite the applicant back, although she is the best. This is {c}.",
+    "slots": {
+     "a": {
+      "label": "What he thinks",
+      "options": [
+       "stereotype",
+       "scapegoat",
+       "superordinate goal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A scapegoat is a person or group that gets the blame.",
+       "2": "No goal is shared here."
+      }
+     },
+     "b": {
+      "label": "What he feels",
+      "options": [
+       "prejudice",
+       "discrimination",
+       "groupthink"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He has not done anything yet.",
+       "2": "He is alone, and no group decides."
+      }
+     },
+     "c": {
+      "label": "What he does",
+      "options": [
+       "discrimination",
+       "a stereotype",
+       "an in-group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stereotype is a belief. This is an act.",
+       "2": "That is a group and not an act."
+      }
+     }
+    },
+    "model": "The thought is a stereotype, the feeling is prejudice, and the act is discrimination."
+   }
+  }
+ ]
+}
