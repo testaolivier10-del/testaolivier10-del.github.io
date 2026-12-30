@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "b6-pantothenic-biotin-s1": {
+   "kind": "quantitative",
+   "title": "Raw or cooked egg white",
+   "text": "A student puts 100 ng of biotin into each of four tubes. After an hour the student measures how much biotin is still free.",
+   "invented": true,
+   "table": {
+    "caption": "Free biotin in four tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Added",
+     "Free biotin after an hour (ng)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Water",
+      "100"
+     ],
+     [
+      "2",
+      "Raw egg white",
+      "4"
+     ],
+     [
+      "3",
+      "Boiled egg white",
+      "96"
+     ],
+     [
+      "4",
+      "Raw egg white and a large extra dose of biotin (1,000 ng)",
+      "1,004"
+     ]
+    ]
+   }
+  },
+  "b6-pantothenic-biotin-s2": {
+   "kind": "quantitative",
+   "title": "How much vitamin B6?",
+   "text": "The RDA for adults up to 50 is 1.3 mg a day. The UL is 100 mg. The people are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Vitamin B6 in four adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "From food (mg)",
+     "From pills (mg)",
+     "Complaint"
+    ],
+    "rows": [
+     [
+      "Lucia, 34",
+      "1.6",
+      "0",
+      "None"
+     ],
+     [
+      "Gerd, 45",
+      "2.0",
+      "300, for two years",
+      "Numb feet, unsteady in the dark"
+     ],
+     [
+      "Imani, 27",
+      "0.6",
+      "0",
+      "Sore tongue, tiredness"
+     ],
+     [
+      "Paul, 50",
+      "1.8",
+      "2",
+      "None"
+     ]
+    ]
+   }
+  },
+  "b6-pantothenic-biotin-s3": {
+   "kind": "quantitative",
+   "title": "A blood test that does not fit",
+   "text": "An invented patient feels well. A routine test shows thyroid hormones far outside the usual range. The patient takes 10 mg of biotin a day for hair and nails. The test is repeated after a few days without the pill.",
+   "invented": true,
+   "table": {
+    "caption": "Thyroid tests before and after a pause (invented data for practice)",
+    "cols": [
+     "Test",
+     "With the pill",
+     "After a pause",
+     "Usual range"
+    ],
+    "rows": [
+     [
+      "Thyroid hormone (free T4, ng/dL)",
+      "4.1",
+      "1.2",
+      "0.8 to 1.8"
+     ],
+     [
+      "TSH (mIU/L)",
+      "0.05",
+      "1.9",
+      "0.4 to 4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-b6-pantothenic-biotin-1",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which vitamin is a part of coenzyme A?",
+   "options": [
+    "Vitamin B6",
+    "Biotin",
+    "Pantothenic acid",
+    "Vitamin C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Its name comes from a Greek word for \"from everywhere\", because it is in nearly all foods.",
+    "options": [
+     "Its coenzyme is PLP.",
+     "It works in enzymes that attach carbon dioxide.",
+     "Right: without it there is no acetyl-CoA.",
+     "It is not a part of coenzyme A."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-2",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the biotin was bound in tube 2?",
+   "stimulus": "b6-pantothenic-biotin-s1",
+   "why": {
+    "correct": "$100 - 4 = 96$ ng were bound, which is 96%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        4
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the part that is still free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-3",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did boiled egg white bind so little?",
+   "stimulus": "b6-pantothenic-biotin-s1",
+   "options": [
+    "Boiling destroyed the biotin",
+    "Heat unfolded the protein that binds biotin",
+    "Boiled egg white holds no protein",
+    "Boiling took away the water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met this under the name denaturation.",
+    "options": [
+     "The biotin was added afterward, and it was still there.",
+     "Right: avidin lost its shape, and so its grip.",
+     "It is still full of protein.",
+     "The amount of water is not what binds biotin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-4",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Tube 4 had 1,100 ng in all. How much did the egg white bind there, and what does it show?",
+   "stimulus": "b6-pantothenic-biotin-s1",
+   "options": [
+    "96 ng: its binding sites were full",
+    "1,004 ng: it binds more if there is more",
+    "0 ng: a large dose stops the binding",
+    "100 ng: it binds the first dose exactly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A protein has a fixed number of places to hold on to.",
+    "options": [
+     "Right: 1,100 − 1,004 = 96, the same as in tube 2.",
+     "1,004 ng is what stayed free.",
+     "96 ng are missing from the free part.",
+     "The numbers give 96."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-5",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this mean for people who eat eggs?",
+   "stimulus": "b6-pantothenic-biotin-s1",
+   "options": [
+    "Eggs cause a lack of biotin in most people",
+    "Egg yolk should be avoided",
+    "One raw egg white uses up the biotin of a year",
+    "Cooked eggs are no problem for biotin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Raw eggs also carry a risk of Salmonella.",
+    "options": [
+     "Lack of biotin is rare, and cooked eggs supply it.",
+     "The yolk is a good source of biotin.",
+     "The effect needs many raw egg whites for a long time.",
+     "Right: a whole cooked egg even brings 10 mcg, a third of the AI."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-6",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times the UL is Gerd's total intake?",
+   "stimulus": "b6-pantothenic-biotin-s2",
+   "why": {
+    "correct": "$\\frac{300 + 2}{100} = 3.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      302,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        302,
+        1.3
+       ]
+      },
+      "why": "That compares it with the RDA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-7",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for Gerd's complaint?",
+   "stimulus": "b6-pantothenic-biotin-s2",
+   "options": [
+    "A lack of vitamin B6, since both can harm nerves",
+    "Nerve damage from long use of a high dose",
+    "Normal aging at 45",
+    "Too much vitamin B6 from his food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In most people the feeling comes back slowly after stopping.",
+    "options": [
+     "He takes in more than 200 times the RDA.",
+     "Right: the first step is to stop the pills, and to see a doctor.",
+     "Numb feet at this age need an explanation.",
+     "2 mg from food is harmless."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-8",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RDA does Imani get?",
+   "stimulus": "b6-pantothenic-biotin-s2",
+   "why": {
+    "correct": "$\\frac{0.6}{1.3} \\times 100 = 46\\%$. Her sore tongue fits this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.6,
+      1.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.6,
+        100
+       ]
+      },
+      "why": "100 mg is the UL. Compare with the RDA of 1.3 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-9",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Imani doubles her intake with chickpeas, potatoes and poultry. Is she then above the RDA?",
+   "stimulus": "b6-pantothenic-biotin-s2",
+   "options": [
+    "Yes, far above it",
+    "No, she is still at half of it",
+    "No, but she is close to it",
+    "Yes, exactly at the UL"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cup of canned chickpeas alone has about 1.1 mg.",
+    "options": [
+     "1.2 is just below 1.3.",
+     "1.2 of 1.3 is about 92%.",
+     "Right: 2 × 0.6 = 1.2 mg, next to 1.3.",
+     "The UL is 100 mg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-10",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The AI for biotin is 30 mcg a day. How many times the AI is a 10 mg pill?",
+   "stimulus": "b6-pantothenic-biotin-s3",
+   "why": {
+    "correct": "10 mg is 10,000 mcg, and $\\frac{10000}{30} = 333$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10000,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        10
+       ]
+      },
+      "why": "The units differ. Change 10 mg to 10,000 mcg first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-11",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the first result best?",
+   "stimulus": "b6-pantothenic-biotin-s3",
+   "options": [
+    "The pill disturbed the test",
+    "The pill damaged the thyroid gland for good",
+    "The patient had a thyroid disease that healed in a few days",
+    "Biotin is turned into thyroid hormone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The FDA warns that tests for heart attacks can be falsely low in the same way.",
+    "options": [
+     "Right: many lab tests use biotin as a kind of glue, and extra biotin gets in the way.",
+     "Then the values would not be normal days later.",
+     "Such diseases do not vanish in days.",
+     "It is a different molecule."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-12",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The label says \"For healthy hair\". What is the evidence in people who are not low in biotin?",
+   "stimulus": "b6-pantothenic-biotin-s3",
+   "options": [
+    "Several large trials show thicker hair",
+    "It is proven for hair and disproved for nails",
+    "It is proven, since hair falls out in a biotin lack",
+    "A few small studies without good control groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sign of a lack is not proof that more helps everyone.",
+    "options": [
+     "No such trials are known.",
+     "Neither has been tested well.",
+     "That shows what a lack does, not what extra does.",
+     "Right: this is how the NIH fact sheet describes it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-13",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three vitamins, three jobs.",
+   "why": {
+    "correct": "All three work far from the spotlight in nearly every cell."
+   },
+   "specific": {
+    "frame": "To move an amino group from one molecule to another, enzymes need vitamin ___. To carry a two-carbon piece into the citric acid cycle, a cell needs coenzyme A, made from ___. To attach carbon dioxide to a molecule, enzymes need ___.",
+    "slots": {
+     "a": {
+      "label": "Amino groups",
+      "options": [
+       "B6",
+       "K"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin K helps blood to clot."
+      }
+     },
+     "b": {
+      "label": "Coenzyme A",
+      "options": [
+       "pantothenic acid",
+       "niacin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Niacin makes NAD."
+      }
+     },
+     "c": {
+      "label": "Carbon dioxide",
+      "options": [
+       "biotin",
+       "thiamin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Thiamin helps to remove carbon dioxide from pyruvate."
+      }
+     }
+    },
+    "model": "To move an amino group from one molecule to another, enzymes need vitamin B6. To carry a two-carbon piece into the citric acid cycle, a cell needs coenzyme A, made from pantothenic acid. To attach carbon dioxide to a molecule, enzymes need biotin."
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-14",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A severe lack of vitamin B6 can cause anemia with small, pale red blood cells. Why?",
+   "options": [
+    "The body needs B6 to build the heme in hemoglobin",
+    "B6 is the iron in the blood",
+    "Without B6 the blood does not clot",
+    "Without B6 the spleen makes too many cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first step in making heme starts from an amino acid, so it needs PLP.",
+    "options": [
+     "Right: with too little hemoglobin the cells stay small and pale.",
+     "Iron is a mineral and not a vitamin.",
+     "Clotting needs vitamin K.",
+     "Anemia means too few cells or too little hemoglobin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-15",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lunch has a cup of canned chickpeas (1.1 mg of vitamin B6), 3 ounces of chicken breast (0.5 mg) and a banana (0.4 mg). What percent of the RDA of 1.3 mg is this? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{1.1 + 0.5 + 0.4}{1.3} \\times 100 = 154\\%$."
+   },
+   "setup": {
+    "answer": "(1.1 + 0.5 + 0.4) / 1.3 * 100",
+    "mistakes": [
+     {
+      "expr": "1.3 / (1.1 + 0.5 + 0.4) * 100",
+      "why": "Turned around. The amount eaten goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       2.0,
+       1.3
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-16",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about pantothenic acid are right? Select all that apply.",
+   "options": [
+    "A lack of it is common in the US",
+    "It takes part in breaking down fat, carbohydrate and protein",
+    "It has an upper limit of 100 mg",
+    "Processing food can remove a good part of it"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The Adequate Intake for adults is 5 mg a day.",
+    "options": [
+     "Not right: a lack is hardly seen except in severe malnutrition.",
+     "Right: all three pass through acetyl-CoA.",
+     "Not right: none has been set. That is the UL for vitamin B6.",
+     "Right: losses run from about 20% to almost 80%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-b6-pantothenic-biotin-17",
+   "unit": "vitamins-overview",
+   "topic": "b6-pantothenic-biotin",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a higher risk of a biotin lack? Select all that apply.",
+   "options": [
+    "A person who eats two boiled eggs a week",
+    "A person who eats bread at each meal",
+    "A baby born without the enzyme that recycles biotin",
+    "An athlete who eats much cooked meat"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Long, heavy drinking and years of many raw egg whites are other causes.",
+    "options": [
+     "Not right: cooked eggs supply biotin.",
+     "Not right: that does not lower biotin.",
+     "Right: all newborns in the US are tested for this, and biotin treats it.",
+     "Not right: meat brings biotin."
+    ]
+   }
+  }
+ ]
+}
