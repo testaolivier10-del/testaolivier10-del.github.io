@@ -198,14 +198,14 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "Which lower bound for $I$ does the small box give?",
+   "q": "Cut the interval at 1 and use a small box on each half. Which lower bound for $I$ do you get? Round to two decimals.",
    "stimulus": "integral-properties-s2",
    "why": {
-    "correct": "On $[0, 2]$ the smallest output is $f(0) = 1$. So $I \\ge 1 \\cdot 2 = 2$."
+    "correct": "$f$ increases, so the smallest heights are $f(0) = 1$ and $f(1) = \\sqrt{2}$. Both widths are 1. So $I \\ge 1 + \\sqrt{2} \\approx 2.41$."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "add",
      "args": [
       {
        "fn": "value",
@@ -214,19 +214,25 @@
         0
        ]
       },
-      2
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(1+x^3)",
+        1
+       ]
+      }
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 1,
-      "why": "That is the smallest height. Multiply by the width 2."
+      "value": 2,
+      "why": "That is one small box for the whole interval. Cut it at 1 first."
      },
      {
-      "value": 6,
-      "why": "That is the large box, an upper bound."
+      "value": 4.41,
+      "why": "Those are the large boxes. For a lower bound use the smallest height on each half."
      }
     ]
    }
@@ -239,7 +245,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Now cut the interval at 1 and use a large box on each half. Which upper bound do you get? Round to two decimals.",
+   "q": "Now use a large box on each half. Which upper bound do you get? Round to two decimals.",
    "stimulus": "integral-properties-s2",
    "why": {
     "correct": "$f$ increases, so the largest heights are $f(1) = \\sqrt{2}$ and $f(2) = 3$. Both widths are 1. So $I \\le \\sqrt{2} + 3 \\approx 4.41$."
@@ -333,7 +339,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which of these values for $I$ is possible, given the bounds $2 \\le I \\le 4$ and the picture?",
+   "q": "Which of these values for $I$ is possible? Use the picture and the bounds that you found.",
    "stimulus": "integral-properties-s2",
    "options": [
     "4.4, since the curve ends at height 3",

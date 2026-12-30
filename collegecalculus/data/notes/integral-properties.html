@@ -1,4 +1,4 @@
-<p>Suppose a friend tells you two facts: the integral of $f$ from 0 to 5 is 8, and the integral from 0 to 2 is 11. You do not know $f$ at all. But you can already answer dozens of other questions about it. The rules on this page are the reason. None of them needs a long proof, because each is a rule about sums that survives the limit.</p>
+<p>Suppose a friend tells you two facts: the integral of $f$ from 0 to 9 is 5, and the integral from 0 to 4 is 12. You do not know $f$ at all. But you can already answer dozens of other questions about it. The rules on this page are the reason. None of them needs a long proof, because each is a rule about sums that survives the limit.</p>
 
 <h2>Rules for the integrand</h2>
 <p>In a Riemann sum you can take out a common factor and split a sum of terms. So the same holds for integrals:</p>
@@ -27,7 +27,7 @@
 <p>The most useful case compares $f$ with constants. If $m$ is the smallest output on $[a, b]$ and $M$ the largest, then</p>
 <p>$$m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)$$</p>
 <p>In the picture, a small box fits into the region, and a large box contains it.</p>
-<figure id="fig-boxes" data-fig="integral-properties-boxes"><figcaption>The true value is about 3.24. The boxes say: between 2 and 6.</figcaption></figure>
+<figure id="fig-boxes" data-fig="integral-properties-boxes"><figcaption>The area of the small box is a lower bound for the integral, and the area of the large box is an upper bound.</figcaption></figure>
 <div class="worked">
 <p><b>Worked problem: an estimate you can prove.</b> Show that $\int_0^1 e^{-x^2}\,dx$ lies between 0.36 and 1, and then improve the bounds.</p>
 <p><b>1. Extremes:</b> $e^{-x^2}$ falls on $[0, 1]$, from 1 to $e^{-1} \approx 0.368$. The width is 1, so the integral lies between 0.368 and 1.</p>
