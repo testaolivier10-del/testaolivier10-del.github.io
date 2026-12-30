@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "global-malnutrition-s1": {
+   "kind": "quantitative",
+   "title": "Hunger in one report",
+   "text": "Five UN agencies publish a yearly report. Here are some of its numbers.",
+   "source": "The State of Food Security and Nutrition in the World 2026 (FAO, IFAD, UNICEF, WFP, WHO), as reported in the UN news release of July 2026",
+   "table": {
+    "caption": "Estimates for 2025",
+    "cols": [
+     "",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Undernourished, world",
+      "645 million (7.8%)"
+     ],
+     [
+      "Undernourished, Africa",
+      "309 million (20.0%)"
+     ],
+     [
+      "Undernourished, Asia",
+      "292 million"
+     ],
+     [
+      "Moderately or severely food insecure, world",
+      "about 2.1 billion (25.8%)"
+     ],
+     [
+      "Cannot afford a healthy diet, world",
+      "2.69 billion (32.7%)"
+     ]
+    ]
+   }
+  },
+  "global-malnutrition-s2": {
+   "kind": "quantitative",
+   "title": "Two districts",
+   "text": "A health worker compares children under five in two districts of one country.",
+   "invented": true,
+   "table": {
+    "caption": "A survey (invented data for practice) (invented data for practice)",
+    "cols": [
+     "",
+     "River district",
+     "Hill district"
+    ],
+    "rows": [
+     [
+      "Children with stunting",
+      "18%",
+      "41%"
+     ],
+     [
+      "Families with safe water",
+      "86%",
+      "34%"
+     ],
+     [
+      "Children with diarrhea in the past two weeks",
+      "9%",
+      "27%"
+     ],
+     [
+      "Energy in the food of a family (kcal for each person a day)",
+      "2,310",
+      "2,260"
+     ],
+     [
+      "Mothers who finished primary school",
+      "78%",
+      "39%"
+     ]
+    ]
+   }
+  },
+  "global-malnutrition-s3": {
+   "kind": "quantitative",
+   "title": "Three households",
+   "text": "A nurse visits three homes in one city.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from home visits (invented cases for practice) (invented data for practice)",
+    "cols": [
+     "Home",
+     "What the nurse finds"
+    ],
+    "rows": [
+     [
+      "1",
+      "Grandmother with obesity and type 2 diabetes, grandson of 3 with stunting"
+     ],
+     [
+      "2",
+      "Teenager with obesity and iron-deficiency anemia"
+     ],
+     [
+      "3",
+      "Baby of 10 months with wasting, twin brother healthy"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-global-malnutrition-1",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the undernourished people of the world lives in Africa?",
+   "stimulus": "global-malnutrition-s1",
+   "why": {
+    "correct": "$\\frac{309}{645} \\times 100 = 48\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      309,
+      645
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share of Africans who are undernourished. Here the whole is the hungry people of the world."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-2",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the first row to estimate the population of the world in billions.",
+   "stimulus": "global-malnutrition-s1",
+   "why": {
+    "correct": "645 million are 7.8% of all people. $\\frac{0.645}{0.078} = 8.3$ billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.645,
+      0.078
+     ]
+    },
+    "prob": false,
+    "unit": "billion",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.645,
+        0.078
+       ]
+      },
+      "why": "You know the part and the percent. Divide in order to get the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-3",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Asia and Africa have similar numbers of undernourished people. Why is the share in Africa much higher?",
+   "stimulus": "global-malnutrition-s1",
+   "options": [
+    "The numbers for Asia are older",
+    "Asia has about three times as many people",
+    "People in Africa need more food",
+    "Africa has fewer farms than Asia, and hunger is counted by the number of farms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Counts tell where help is needed in tons. Shares tell how hard a region is hit.",
+    "options": [
+     "Both are for 2025.",
+     "Right: a similar count is spread over a larger population.",
+     "Needs do not differ by continent.",
+     "It is counted by people."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-4",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Four times as many people cannot afford a healthy diet as are undernourished. How can that be?",
+   "stimulus": "global-malnutrition-s1",
+   "options": [
+    "One of the two numbers is an error, since both are about food",
+    "Many people choose to eat little",
+    "Healthy food is not sold in most countries",
+    "Enough calories cost far less than a healthy variety"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That gap is where a lack of vitamins and minerals grows.",
+    "options": [
+     "They measure different things.",
+     "The measure is about price and income.",
+     "It is sold, but costs more.",
+     "Right: grain and oil fill the stomach cheaply."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-5",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the difference in stunting best?",
+   "stimulus": "global-malnutrition-s2",
+   "options": [
+    "Dirty water and repeated illness",
+    "A lack of calories in the hills",
+    "Children in the hills are born to be short",
+    "Too much food in the river district"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Food that runs out as diarrhea, or is burned by fever, does not build a child.",
+    "options": [
+     "Right: the energy in the food is nearly the same.",
+     "The difference is 50 kcal.",
+     "Well fed children grow alike in most regions of the world.",
+     "2,310 kcal is no excess."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-6",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which program would you expect to do most in the hill district?",
+   "stimulus": "global-malnutrition-s2",
+   "options": [
+    "More rice for each family",
+    "A class for mothers on counting calories",
+    "Wells, toilets, soap and a clinic",
+    "A weighing day once a year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Programs that combine several steps tend to do better than single ones.",
+    "options": [
+     "Energy is not what differs.",
+     "The gap in energy is small.",
+     "Right: they act on the cause that differs most.",
+     "Weighing finds children and treats none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-7",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hill district has 12,000 children under five. How many more of them have stunting than if the rate were as in the river district?",
+   "stimulus": "global-malnutrition-s2",
+   "why": {
+    "correct": "$41 - 18 = 23$ percentage points. $12{,}000 \\times 0.23 = 2{,}760$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12000,
+      {
+       "fn": "sub",
+       "args": [
+        0.41,
+        0.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12000,
+        0.41
+       ]
+      },
+      "why": "That is the number with stunting. The question asks for the extra cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-8",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which homes does the nurse see the double burden of malnutrition?",
+   "stimulus": "global-malnutrition-s3",
+   "options": [
+    "Home 1 alone",
+    "Home 3",
+    "Homes 1 and 2",
+    "Homes 2 and 3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Refined flour, oil and sugar are cheap: enough energy for weight gain, too few nutrients for growth and blood.",
+    "options": [
+     "Home 2 shows it too, within one person.",
+     "There is undernutrition, and no sign of too much.",
+     "Right: once within a family, once within a person.",
+     "The third shows undernutrition in one twin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-9",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child needs help most urgently?",
+   "stimulus": "global-malnutrition-s3",
+   "options": [
+    "The grandson, since stunting is the most dangerous form",
+    "The baby with wasting",
+    "The teenager",
+    "The healthy twin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Acute and long-term problems need different speeds.",
+    "options": [
+     "Stunting has built up over years.",
+     "Right: wasting means a high risk of death within weeks.",
+     "The anemia needs treatment, but not on the same day.",
+     "He needs none, though he should be checked."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-10",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The twins get the same food. What should the nurse look for first?",
+   "stimulus": "global-malnutrition-s3",
+   "options": [
+    "A poor memory of the mother, who may have mixed up the two boys at meals",
+    "A gene for thinness in one twin",
+    "A fault in the scale",
+    "An illness, such as an infection or trouble with feeding"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two direct causes are too little food and illness. They feed each other.",
+    "options": [
+     "Blame does not help and is not likely.",
+     "Possible, but rare.",
+     "Both were weighed on it.",
+     "Right: illness is a direct cause of malnutrition too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-11",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the first 1,000 days?",
+   "options": [
+    "Pregnancy and the first two years of life",
+    "The first three years after a famine",
+    "The school years",
+    "The time from birth to the first day of school, in which children learn to eat alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Harm in this window is hard to undo, and help in it brings the most.",
+    "options": [
+     "Right: 270 and 730 days.",
+     "It is about the age of a child.",
+     "They come later.",
+     "That is about twice as long."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-12",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"There is not enough food in the world. That is why people starve.\" What does the evidence say?",
+   "options": [
+    "That is right, since harvests fall each year while the number of people goes up",
+    "Enough is grown; war, poverty and unequal access keep it from people",
+    "That is right for Asia, where rice is running out",
+    "Nobody starves today, since aid reaches each region in time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The world grows about 3,000 kcal a day for each person, before losses.",
+    "options": [
+     "World harvests have grown for decades.",
+     "Right: supply for each person is above the average need.",
+     "It is not.",
+     "Famine still happens."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-13",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are underlying causes, behind the direct ones? Select all that apply.",
+   "options": [
+    "Poverty",
+    "Diarrhea",
+    "Too little food at dinner",
+    "War"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Treating only the direct cause helps one child today. Acting on the deeper ones helps the next.",
+    "options": [
+     "Right: it limits food, housing and care.",
+     "That is a direct cause.",
+     "That is a direct cause.",
+     "Right: it destroys farms, roads, clinics and incomes."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-14",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the definition of a famine.",
+   "why": {
+    "correct": "These limits come late. Aid has to start well before they are met."
+   },
+   "specific": {
+    "frame": "Agencies speak of famine when at least ___ of households face an extreme lack of food, at least 30% of young children suffer from ___, and each day two or more in 10,000 people ___.",
+    "slots": {
+     "a": {
+      "label": "Share",
+      "options": [
+       "20%",
+       "2%",
+       "90%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be far fewer.",
+       "2": "The line is reached long before."
+      }
+     },
+     "b": {
+      "label": "Condition",
+      "options": [
+       "wasting",
+       "obesity",
+       "stunting"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is the opposite.",
+       "2": "It takes years to appear."
+      }
+     },
+     "c": {
+      "label": "Event",
+      "options": [
+       "die",
+       "leave the country",
+       "lose their work"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Flight is common but not part of the limits.",
+       "2": "Not part of the limits."
+      }
+     }
+    },
+    "model": "Famine means an extreme lack of food in 20% of households, wasting in 30% of children, and two deaths a day in 10,000 people."
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-15",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a flood, shops in a town are open and full, but families have lost their income. Which help fits best?",
+   "options": [
+    "Sacks of rice flown in from abroad",
+    "A lecture on vitamins",
+    "Cash for the families",
+    "No help, since the shops are full"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where the shops are empty or the roads are cut, food itself has to come.",
+    "options": [
+     "It is slow and costly, and can ruin local sellers.",
+     "It adds no food.",
+     "Right: markets work, so money becomes food within a day.",
+     "Full shops do not feed people without money."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-16",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a country with rising incomes, stunting falls from 30% to 22%, while obesity in adults rises from 9% to 21%. What is happening?",
+   "options": [
+    "The survey has mixed up the two measures",
+    "Children with stunting have grown into adults with obesity within a few years",
+    "Malnutrition has been solved",
+    "One form of malnutrition falls and another rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Plans for schools and shops have to act on both ends: more variety, and fewer empty calories.",
+    "options": [
+     "Both can change at once.",
+     "They are other people, measured at the same time.",
+     "One form replaces another.",
+     "Right: it is the nutrition transition."
+    ]
+   }
+  },
+  {
+   "id": "ntr-global-malnutrition-17",
+   "unit": "food-systems",
+   "topic": "global-malnutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A district has 85,000 people. In one month of 30 days 561 of them die from hunger and disease. How many deaths is that for each 10,000 people a day? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{561}{30} = 18.7$ deaths a day. $\\frac{18.7}{85{,}000} \\times 10{,}000 = 2.2$."
+   },
+   "setup": {
+    "answer": "561 / 30 / 85000 * 10000",
+    "mistakes": [
+     {
+      "expr": "561 / 85000 * 10000",
+      "why": "That is the rate for a month. Divide by 30 days."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           561,
+           30
+          ]
+         },
+         85000
+        ]
+       },
+       10000
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  }
+ ]
+}
