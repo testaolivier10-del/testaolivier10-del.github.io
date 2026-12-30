@@ -1,0 +1,65 @@
+<p>Up to now every function came with $y$ alone on one side. Nature is not always so tidy. A price and the demand for tickets, or the pressure and the volume of a gas, may be tied together in one equation that is hard or impossible to solve. You can still find the slope, and it takes a single new habit.</p>
+
+<h2>Two ways to give a curve</h2>
+<p>An <b>explicit equation</b> has $y$ alone, as in $y = 3x^2 + 1$. An <b>implicit equation</b> just links the two letters, as in</p>
+<p>$$x^3 + y^3 = 3xy + 3$$</p>
+<p>Try to solve that for $y$ and you will soon give up. Yet it has a perfectly smooth graph. The dashed line $x = 1.5$ in the picture meets it three times, so the whole curve is not the graph of one function. But look at a short piece near $(1, 2)$. That piece passes the vertical line test. On it, $y$ is a function of $x$, even though we have no formula for it.</p>
+<figure id="fig-curve" data-fig="implicit-differentiation-curve"><figcaption>Near $(1, 2)$ the curve is the graph of some function. The orange line has its slope there.</figcaption></figure>
+
+<h2>The one new habit</h2>
+<p>Treat $y$ as a function of $x$ that you do not know. Then $y^3$ is a composite function: $y$ is inside and the cube is outside. The chain rule gives</p>
+<p>$$\frac{d}{dx}\left(y^3\right) = 3y^2 \cdot \frac{dy}{dx}$$</p>
+<p>Compare this with $\frac{d}{dx}\left(x^3\right) = 3x^2$. Really the same thing happens there, but the derivative of the inside is $\frac{dx}{dx} = 1$ and you do not see it. For $y$ the inside derivative is the very thing we want, so it stays.</p>
+<table class="compare">
+<thead><tr><th>Term</th><th>Derivative with respect to $x$</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><th>$x^5$</th><td>$5x^4$</td><td>power rule</td></tr>
+<tr><th>$y^5$</th><td>$5y^4\frac{dy}{dx}$</td><td>chain rule</td></tr>
+<tr><th>$\sin y$</th><td>$\cos y\,\frac{dy}{dx}$</td><td>chain rule</td></tr>
+<tr><th>$xy$</th><td>$y + x\frac{dy}{dx}$</td><td>product rule</td></tr>
+<tr><th>$12$</th><td>$0$</td><td>constant</td></tr>
+</tbody>
+</table>
+
+<h2>The method</h2>
+<p><b>Implicit differentiation</b> has four steps.</p>
+<ol>
+<li>Differentiate both sides with respect to $x$. Each term with a $y$ in it gets a factor $\frac{dy}{dx}$.</li>
+<li>Bring the terms with $\frac{dy}{dx}$ to one side and the rest to the other.</li>
+<li>Factor out $\frac{dy}{dx}$.</li>
+<li>Divide.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: the curve in the picture.</b> Find the slope of $x^3 + y^3 = 3xy + 3$ at $(1, 2)$.</p>
+<p><b>0. Is the point on the curve?</b> $1 + 8 = 9$ and $3 \cdot 2 + 3 = 9$. Yes.</p>
+<p><b>1. Differentiate:</b> $3x^2 + 3y^2\frac{dy}{dx} = 3y + 3x\frac{dy}{dx}$. The product $3xy$ gave two terms, and the 3 at the end gave 0.</p>
+<p><b>2. Collect:</b> $3y^2\frac{dy}{dx} - 3x\frac{dy}{dx} = 3y - 3x^2$.</p>
+<p><b>3. Factor and divide:</b> $\frac{dy}{dx} = \frac{y - x^2}{y^2 - x}$.</p>
+<p><b>4. Put in the point:</b> $\frac{2 - 1}{4 - 1} = \frac{1}{3}$. The orange line does climb one unit for every three.</p>
+</div>
+<p>The answer holds both $x$ and $y$. That is normal. For one $x$ the curve may have several points, and you need $y$ to say which one you mean. If you want just the slope at a point, you may put the numbers in right after step 1. That saves algebra.</p>
+<p><b>Conditions:</b> the method takes for granted that near the point $y$ really is a differentiable function of $x$. A theorem from more advanced courses says that this is so for the usual equations, as long as the bottom of the slope formula is not 0. Where the bottom is 0 and the top is not, the tangent line is vertical. Where both are 0, the formula says nothing, and the curve may cross itself or have a sharp point there.</p>
+
+<h2>Horizontal and vertical tangent lines</h2>
+<figure id="fig-oval" data-fig="implicit-differentiation-oval"><figcaption>For this oval $\frac{dy}{dx} = \frac{y - 2x}{y - x}$. The top decides where it is level, the bottom where it is vertical.</figcaption></figure>
+<p>Set the top of the formula to 0 for a level tangent line. You get a condition such as $y = 2x$, which is not yet a point. Put it back into the equation of the curve to find the points.</p>
+
+<h2>Second derivatives</h2>
+<p>Differentiate the formula for $\frac{dy}{dx}$ once more. Again $y$ depends on $x$, so $\frac{dy}{dx}$ shows up again, and you can replace it by the formula you have.</p>
+<div class="worked">
+<p><b>Worked problem: twice around an oval.</b> Find $\frac{d^2y}{dx^2}$ for $x^2 + 4y^2 = 40$.</p>
+<p><b>1. First derivative:</b> $2x + 8y\frac{dy}{dx} = 0$, so $\frac{dy}{dx} = -\frac{x}{4y}$.</p>
+<p><b>2. Quotient rule:</b> $\frac{d^2y}{dx^2} = -\frac{1 \cdot 4y - x \cdot 4\frac{dy}{dx}}{16y^2}$.</p>
+<p><b>3. Replace the slope:</b> $-\frac{4y + \frac{x^2}{y}}{16y^2} = -\frac{4y^2 + x^2}{16y^3}$.</p>
+<p><b>4. Use the curve:</b> on it $x^2 + 4y^2 = 40$, so the answer is $-\frac{40}{16y^3} = -\frac{5}{2y^3}$.</p>
+</div>
+<p>Step 4 is worth looking for. The top often turns out to be the left side of the equation you started with.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out $\frac{dy}{dx}$.</b> Every term with a $y$ needs it.</li>
+<li><b>Treating $xy$ as one letter.</b> It is a product, so it gives two terms.</li>
+<li><b>Forgetting the right side.</b> A constant there turns into 0. If it stays 40, all that follows is wrong.</li>
+<li><b>Putting numbers in too early.</b> Differentiate first. A curve with $x = 1$ filled in is no longer a curve.</li>
+<li><b>Using a point that is not on the curve.</b> The formula will not complain.</li>
+</ul>

@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "implicit-differentiation-s1": {
+   "kind": "visual",
+   "title": "A leaning oval",
+   "text": "The oval has the equation $2x^2 - 2xy + y^2 = 5$. The points $P(2, 1)$, $Q(2, 3)$, $R(1, 3)$ and $S(1, -1)$ lie on it.",
+   "invented": true,
+   "figure": "implicit-differentiation-oval"
+  },
+  "implicit-differentiation-s2": {
+   "kind": "quantitative",
+   "title": "Price and demand",
+   "text": "A small cinema sells $q$ hundred tickets a week at a price of $p$ dollars. For its films, $p$ and $q$ are linked by $p^2 + pq + 4q^2 = 166$, with $p$ and $q$ positive.",
+   "invented": true,
+   "table": {
+    "caption": "Price and demand (invented data for practice)",
+    "cols": [
+     "Price $p$ (dollars)",
+     "Tickets $q$ (hundreds a week)"
+    ],
+    "rows": [
+     [
+      "6.00",
+      "5"
+     ],
+     [
+      "4.50",
+      "5.5"
+     ],
+     [
+      "about 7.24",
+      "4.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-implicit-differentiation-1",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ in terms of $x$ and $y$.",
+   "stimulus": "implicit-differentiation-s1",
+   "why": {
+    "correct": "$4x - 2y - 2x\\frac{dy}{dx} + 2y\\frac{dy}{dx} = 0$. Collect: $(2y - 2x)\\frac{dy}{dx} = 2y - 4x$. Divide by $2y - 2x$ and cancel the 2."
+   },
+   "expr": {
+    "answer": "(y-2x)/(y-x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": {
+     "x": [
+      -2,
+      0
+     ],
+     "y": [
+      0.3,
+      2
+     ]
+    },
+    "vars": [
+     "x",
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "-2x/(y-x)",
+      "why": "The product $-2xy$ gives two terms: $-2y$ and $-2x\\frac{dy}{dx}$. The first is missing."
+     },
+     {
+      "expr": "(y-2x)/y",
+      "why": "The product $-2xy$ gives two terms: $-2y$ and $-2x\\frac{dy}{dx}$. The second is missing."
+     },
+     {
+      "expr": "(2x-y)/(y-x)",
+      "why": "The terms without the derivative change sign when they cross to the other side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-2",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The four tangent lines have different slopes. Where is the graph falling?",
+   "stimulus": "implicit-differentiation-s1",
+   "options": [
+    "At $P$",
+    "At $Q$",
+    "At $R$",
+    "At $S$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put both coordinates of each point into the slope formula.",
+    "options": [
+     "The slope there is $\\frac{1 - 4}{1 - 2} = 3$. The curve climbs steeply.",
+     "Right: $\\frac{3 - 4}{3 - 2} = -1$.",
+     "The slope there is $\\frac{3 - 2}{3 - 1} = \\frac{1}{2}$, still climbing toward the top.",
+     "The slope there is $\\frac{-1 - 2}{-1 - 1} = \\frac{3}{2}$, and two minus signs make a plus."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-3",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At which points of the oval is the tangent line vertical?",
+   "stimulus": "implicit-differentiation-s1",
+   "options": [
+    "Where $y = 2x$",
+    "Where $y = 0$",
+    "Where $x = 0$",
+    "Where $y = x$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fraction whose bottom goes to 0 while its top does not grows without bound. On the graph that is a vertical tangent line.",
+    "options": [
+     "There the top of the slope formula is 0, so the tangent line is horizontal.",
+     "The curve crosses the horizontal axis there. That says nothing about its slope.",
+     "There the slope is $\\frac{y}{y} = 1$.",
+     "Right: the bottom is 0 and the top, $-x$, is not. That happens at $x = \\pm\\sqrt{5}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-4",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The highest point of the oval has a horizontal tangent line. Give the exact $x$-coordinate of that point.",
+   "stimulus": "implicit-differentiation-s1",
+   "why": {
+    "correct": "The top of the slope formula is 0 when $y = 2x$. Put this into the equation: $2x^2 - 4x^2 + 4x^2 = 2x^2 = 5$. The highest point has the positive $x$, $\\sqrt{\\frac{5}{2}} = \\frac{\\sqrt{10}}{2} \\approx 1.58$."
+   },
+   "expr": {
+    "answer": "sqrt(5/2)",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "-sqrt(5/2)",
+      "why": "That is the lowest point. With $y = 2x$, a higher point needs a positive $x$."
+     },
+     {
+      "expr": "sqrt(5)",
+      "why": "With $y = 2x$ the equation is $2x^2 = 5$, not $x^2 = 5$."
+     },
+     {
+      "expr": "2sqrt(5/2)",
+      "why": "That is the height. The question asks for $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-5",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dq}{dp}$ at $p = 6$, $q = 5$. Give three decimals.",
+   "stimulus": "implicit-differentiation-s2",
+   "why": {
+    "correct": "$2p + q + p\\frac{dq}{dp} + 8q\\frac{dq}{dp} = 0$, so $\\frac{dq}{dp} = -\\frac{2p + q}{p + 8q} = -\\frac{17}{46} \\approx -0.370$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            6
+           ]
+          },
+          5
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          6,
+          {
+           "fn": "mul",
+           "args": [
+            8,
+            5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.3695652,
+      "why": "The terms without the derivative change sign when they cross to the other side."
+     },
+     {
+      "value": -2.7058823,
+      "why": "That is $\\frac{dp}{dq}$, the change of the price for each extra hundred tickets."
+     },
+     {
+      "value": -0.3,
+      "why": "The product $pq$ gives $q + p\\frac{dq}{dp}$. One of the two terms is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-6",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does that number mean?",
+   "stimulus": "implicit-differentiation-s2",
+   "options": [
+    "At 6 dollars, one more dollar costs about 37 tickets a week",
+    "At 6 dollars, 0.37 tickets a week are sold for each dollar",
+    "Each extra ticket lowers the price by 37 cents, whatever the price is now",
+    "Sales fall by 37 percent for each extra dollar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the unit of a derivative as \"unit of the output per unit of the input\".",
+    "options": [
+     "Right: $-0.37$ hundred tickets per dollar.",
+     "It is a rate of change, not a ratio, and $q$ counts hundreds.",
+     "That would be a value of $\\frac{dp}{dq}$, and the rate changes from point to point.",
+     "The unit is hundreds of tickets per dollar, not percent. The fall is $\\frac{0.37}{5}$, near 7 percent."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-7",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The weekly income is $I = pq$, in hundreds of dollars. Find $\\frac{dI}{dp}$ at $p = 6$, $q = 5$. Give two decimals.",
+   "stimulus": "implicit-differentiation-s2",
+   "why": {
+    "correct": "By the product rule $\\frac{dI}{dp} = q + p\\frac{dq}{dp} = 5 - 6 \\cdot \\frac{17}{46} \\approx 2.78$ hundred dollars for each dollar of price."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "div",
+         "args": [
+          17,
+          46
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That treats $q$ as fixed. Add the term $p\\frac{dq}{dp}$."
+     },
+     {
+      "value": -0.37,
+      "why": "Differentiate the product: $q \\cdot 1 + p \\cdot \\frac{dq}{dp}$."
+     },
+     {
+      "value": -2.2173913,
+      "why": "That is $p\\frac{dq}{dp}$ alone. The term $q$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-8",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the sign of this result tell the cinema?",
+   "stimulus": "implicit-differentiation-s2",
+   "options": [
+    "Fewer people come when the price goes up",
+    "The highest income is reached at 6 dollars",
+    "A slightly higher price would bring in more",
+    "The profit grows when the price goes up a little"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A positive rate of the income means that income rises with the price, near this point.",
+    "options": [
+     "That is true, but it is the sign of $\\frac{dq}{dp}$.",
+     "At a highest point the rate would be 0, not 2.78.",
+     "Right: the lost tickets cost less than the extra dollar per ticket brings.",
+     "Income is not profit. We know nothing about the costs here."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-9",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$y$ is an unknown function of $x$. What is $\\frac{d}{dx}\\left(y^4\\right)$?",
+   "options": [
+    "$4y^3$",
+    "$4x^3\\frac{dy}{dx}$",
+    "$4y^3\\frac{dy}{dx}$",
+    "$\\left(\\frac{dy}{dx}\\right)^4$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$y^4$ is a composite function: the inner function is $y$, the outer one is the fourth power.",
+    "options": [
+     "This is the rate for each unit of $y$. The question asks for the rate for each unit of $x$.",
+     "The base stays $y$. Nothing turns it into $x$.",
+     "Right: outside derivative times the derivative of the inside, $y$.",
+     "A power of a function follows the chain rule. You do not take the power of the derivative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-10",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You differentiate both sides of an equation with respect to $x$. Which terms produce a factor $\\frac{dy}{dx}$? Select all that apply.",
+   "options": [
+    "$7x^3$",
+    "$x^2y$",
+    "$\\cos y$",
+    "$e^5$",
+    "$\\frac{x}{y}$",
+    "$\\pi^2$"
+   ],
+   "correct": [
+    1,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "A term gets the factor whenever it holds $y$, because $y$ changes with $x$.",
+    "options": [
+     "It holds only $x$, so its derivative is $21x^2$.",
+     "Right: the product rule gives $2xy + x^2\\frac{dy}{dx}$.",
+     "Right: $-\\sin y \\cdot \\frac{dy}{dx}$.",
+     "This is a number. Its derivative is 0.",
+     "Right: $\\frac{1}{y} - \\frac{x}{y^2}\\frac{dy}{dx}$.",
+     "This is a number. Its derivative is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-11",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$ for $x^2 + 3y^3 = 10x$.",
+   "why": {
+    "correct": "$2x + 9y^2\\frac{dy}{dx} = 10$, so $\\frac{dy}{dx} = \\frac{10 - 2x}{9y^2}$."
+   },
+   "expr": {
+    "answer": "(10-2x)/(9y^2)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": {
+     "x": [
+      1,
+      8
+     ],
+     "y": [
+      0.5,
+      2
+     ]
+    },
+    "vars": [
+     "x",
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "10-2x-9y^2",
+      "why": "$9y^2$ is a factor of $\\frac{dy}{dx}$. Divide by it instead of subtracting it."
+     },
+     {
+      "expr": "-2x/(9y^2)",
+      "why": "The right side is not a constant. Its derivative is 10."
+     },
+     {
+      "expr": "(10-2x)/(3y^2)",
+      "why": "The derivative of $3y^3$ is $9y^2\\frac{dy}{dx}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-12",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $e^y + xy = 4x$.",
+   "why": {
+    "correct": "$e^y\\frac{dy}{dx} + y + x\\frac{dy}{dx} = 4$. Collect the terms with the derivative: $(e^y + x)\\frac{dy}{dx} = 4 - y$."
+   },
+   "expr": {
+    "answer": "(4-y)/(e^y+x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": {
+     "x": [
+      0.2,
+      3
+     ],
+     "y": [
+      0,
+      2
+     ]
+    },
+    "vars": [
+     "x",
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "(4-y)/(y*e^(y-1)+x)",
+      "why": "$e^y$ is not a power of $y$. Its derivative is $e^y\\frac{dy}{dx}$."
+     },
+     {
+      "expr": "4/(e^y+x)",
+      "why": "The product $xy$ gives two terms. The $y$ is missing."
+     },
+     {
+      "expr": "4-y-e^y-x",
+      "why": "You did not divide. Factor out $\\frac{dy}{dx}$ first, then divide by the bracket."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-13",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\frac{dy}{dx}$ for $\\cos y = x^2y$.",
+   "why": {
+    "correct": "$-\\sin y\\frac{dy}{dx} = 2xy + x^2\\frac{dy}{dx}$. Then $-2xy = (x^2 + \\sin y)\\frac{dy}{dx}$."
+   },
+   "expr": {
+    "answer": "-2x*y/(sin(y)+x^2)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": {
+     "x": [
+      0.3,
+      2
+     ],
+     "y": [
+      0.2,
+      1.4
+     ]
+    },
+    "vars": [
+     "x",
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "2x*y/(sin(y)+x^2)",
+      "why": "Check the sign when you collect terms: both terms with the derivative end up on the same side."
+     },
+     {
+      "expr": "-2x*y/sin(y)",
+      "why": "The product $x^2y$ also gives $x^2\\frac{dy}{dx}$. That term is missing."
+     },
+     {
+      "expr": "-2x/sin(y)",
+      "why": "$x^2y$ is a product, so it needs the product rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-14",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The point $(2, 2)$ is on the curve $xy^2 + y = 10$. Find the slope there. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$y^2 + 2xy\\frac{dy}{dx} + \\frac{dy}{dx} = 0$. At $(2, 2)$: $4 + 8\\frac{dy}{dx} + \\frac{dy}{dx} = 0$, so $\\frac{dy}{dx} = -\\frac{4}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -4,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        9
+       ]
+      },
+      "why": "The 4 changes its sign when it goes to the other side."
+     },
+     {
+      "value": -0.5,
+      "why": "The lone $y$ on the left also has a derivative, $\\frac{dy}{dx}$."
+     },
+     {
+      "value": -0.8,
+      "why": "The derivative of $y^2$ is $2y\\frac{dy}{dx}$. A factor 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-15",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On the curve $x^2 - 2y^2 = 7$, $y' = \\frac{x}{2y}$. Find $y''$ at the point $(3, 1)$.",
+   "why": {
+    "correct": "$y'' = \\frac{1 \\cdot 2y - x \\cdot 2y'}{4y^2}$. At $(3, 1)$ the slope is $y' = \\frac{3}{2}$, so $y'' = \\frac{2 - 9}{4} = -\\frac{7}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3
+           ]
+          },
+          1.5
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "When you differentiate $\\frac{x}{2y}$, the $y$ below also changes. Use the quotient rule."
+     },
+     {
+      "value": -1,
+      "why": "The derivative of $2y$ is $2y'$, and here $y' = \\frac{3}{2}$, not 1."
+     },
+     {
+      "value": 1.5,
+      "why": "That is the first derivative at the point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-16",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which line is tangent to $x^2 + 4y^2 = 40$ at $(2, 3)$?",
+   "options": [
+    "$y = 3 - \\frac{1}{6}(x - 2)$",
+    "$y = 3 + 6(x - 2)$",
+    "$y = 3 - \\frac{x}{4y}(x - 2)$",
+    "$y = 3 - \\frac{2}{3}(x - 2)$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the slope at the point first, then use the point and the slope.",
+    "options": [
+     "Right: $y' = -\\frac{x}{4y} = -\\frac{1}{6}$.",
+     "This is the normal line. Its slope is the negative reciprocal.",
+     "Put the numbers in before you write the line. A line has one fixed slope.",
+     "The derivative of $4y^2$ is $8y\\frac{dy}{dx}$, so the 4 ends up in the bottom."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-17",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student uses $\\frac{dy}{dx} = -\\frac{x}{4y}$ for $x^2 + 4y^2 = 40$ at the point $(4, 2)$ and gets $-\\frac{1}{2}$. What is wrong?",
+   "options": [
+    "The formula gives the slope of the normal line",
+    "The formula works at $x = 0$ and nowhere else",
+    "The slope should be positive, since both numbers are",
+    "The point is not on the curve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The formula takes any two numbers, but it means something at points of the curve alone. Check the point first.",
+    "options": [
+     "It comes straight from differentiating the equation, so it is the slope of the curve.",
+     "It works at each point of the curve where $y \\ne 0$.",
+     "In the upper right part this oval falls, so a negative slope would fit.",
+     "Right: $16 + 16 = 32$, not 40."
+    ]
+   }
+  },
+  {
+   "id": "ccl-implicit-differentiation-18",
+   "unit": "more-derivatives",
+   "topic": "implicit-differentiation",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show that the power rule also holds for $y = x^{2/3}$, using whole number powers and nothing more. Take $x \\gt 0$.",
+   "why": {
+    "correct": "The same steps work for each fraction $\\frac{p}{q}$ in the exponent. This assumes that $y$ has a derivative, which it does for $x \\gt 0$."
+   },
+   "specific": {
+    "frame": "Cube both sides: {a}. Differentiate both sides: {b}. Solve and put $y = x^{2/3}$ back in: {c}.",
+    "slots": {
+     "a": {
+      "label": "The equation",
+      "options": [
+       "$y^3 = x^2$",
+       "$y^2 = x^3$",
+       "$3y = 2x$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$\\left(x^{2/3}\\right)^3 = x^2$, so the cube goes with $y$.",
+       "2": "Raise both sides to the third power. Do not multiply by 3."
+      }
+     },
+     "b": {
+      "label": "The derivative",
+      "options": [
+       "$3y^2\\frac{dy}{dx} = 2x$",
+       "$3y^2 = 2x$",
+       "$3y^2 = 2x\\frac{dy}{dx}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The left side holds $y$, so the factor $\\frac{dy}{dx}$ belongs there.",
+       "2": "The factor $\\frac{dy}{dx}$ goes with the term that holds $y$."
+      }
+     },
+     "c": {
+      "label": "The result",
+      "options": [
+       "$\\frac{2x}{3x^{4/3}} = \\frac{2}{3}x^{-1/3}$",
+       "$\\frac{2x}{3x^{2/3}} = \\frac{2}{3}x^{1/3}$",
+       "$\\frac{3x^{4/3}}{2x} = \\frac{3}{2}x^{1/3}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$y^2$ is $\\left(x^{2/3}\\right)^2 = x^{4/3}$, not $x^{2/3}$.",
+       "2": "Divide $2x$ by $3y^2$, not the other way round."
+      }
+     }
+    },
+    "model": "$y^3 = x^2$ gives $3y^2\\frac{dy}{dx} = 2x$, so $\\frac{dy}{dx} = \\frac{2x}{3x^{4/3}} = \\frac{2}{3}x^{-1/3}$."
+   }
+  }
+ ]
+}
