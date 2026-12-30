@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "higher-education-s1": {
+   "kind": "quantitative",
+   "title": "Schooling and pay",
+   "text": "The Bureau of Labor Statistics compares people by the highest level of schooling they completed.",
+   "source": "U.S. Bureau of Labor Statistics, Education pays, 2025 (people of 25 and over; earnings of full-time workers; averages without October)",
+   "table": {
+    "caption": "Schooling, pay and unemployment in the United States, 2025",
+    "cols": [
+     "Highest level",
+     "Median weekly pay",
+     "Unemployment"
+    ],
+    "rows": [
+     [
+      "No high school diploma",
+      "\\$770",
+      "6.1%"
+     ],
+     [
+      "High school diploma",
+      "\\$966",
+      "4.3%"
+     ],
+     [
+      "Some college, no degree",
+      "\\$1,062",
+      "3.8%"
+     ],
+     [
+      "Bachelor's degree",
+      "\\$1,578",
+      "2.8%"
+     ],
+     [
+      "Master's degree",
+      "\\$1,876",
+      "2.6%"
+     ]
+    ]
+   }
+  },
+  "higher-education-s2": {
+   "kind": "quantitative",
+   "title": "Who struggles with the loan?",
+   "text": "In an invented state, researchers followed 4,000 people who had borrowed for college.",
+   "invented": true,
+   "table": {
+    "caption": "College loans, with and without a degree (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Average debt",
+     "Could not pay within five years"
+    ],
+    "rows": [
+     [
+      "Finished the degree",
+      "2,500",
+      "\\$28,000",
+      "150"
+     ],
+     [
+      "Left without a degree",
+      "1,500",
+      "\\$11,000",
+      "330"
+     ]
+    ]
+   }
+  },
+  "higher-education-s3": {
+   "kind": "text",
+   "title": "Two ads for one desk",
+   "text": "Both ads are for a front desk in the same insurance office.",
+   "source": "Invented passage for practice",
+   "passage": "<b>1989.</b> Receptionist. Friendly voice, neat typing. High school diploma. We will train you.<br><b>2024.</b> Client Experience Associate. Bachelor's degree required, any field. Two years of experience preferred. Duties: greet visitors, answer calls, schedule appointments."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-higher-education-1",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An office asks for a bachelor's degree for a job that people without one did well for thirty years. What is this called?",
+   "options": [
+    "Credentialism",
+    "Human capital",
+    "Undermatching",
+    "Occupational segregation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Randall Collins wrote about it in <i>The Credential Society</i> (1979).",
+    "options": [
+     "Right: the certificate counts, whether or not the work needs it.",
+     "That is skill which makes people more productive.",
+     "That is about students and the college they choose.",
+     "That is the sorting of women and men into different jobs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-2",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the median pay with a bachelor's degree higher than with a high school diploma?",
+   "stimulus": "higher-education-s1",
+   "why": {
+    "correct": "$\\frac{1{,}578 - 966}{966} = \\frac{612}{966} = 63.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      966,
+      1578
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 612,
+      "why": "That is the difference in dollars a week."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        612,
+        1578
+       ]
+      },
+      "why": "You divided by the higher pay. The question compares with the diploma."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-3",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The step from \"some college\" to a bachelor's degree is worth how many dollars a week at the median?",
+   "stimulus": "higher-education-s1",
+   "why": {
+    "correct": "$1{,}578 - 1{,}062 = \\$516$. The step from a diploma to some college is worth just \\$96."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1578,
+      1062
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1062,
+        966
+       ]
+      },
+      "why": "That is the step from a high school diploma to some college."
+     },
+     {
+      "value": 612,
+      "why": "That starts from the high school diploma."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-4",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two or three years of college without a degree bring little, and the last step brings much. Which theory does this fit better?",
+   "stimulus": "higher-education-s1",
+   "options": [
+    "Human capital",
+    "Signaling",
+    "Functionalism, since each part of society has a use",
+    "Exchange theory, because students and teachers trade favors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The jump is known as the sheepskin effect, after the skin on which diplomas used to be written. People who finish also differ from those who stop, so the jump is not pure signal.",
+    "options": [
+     "If learning alone paid, pay should rise a little with each year.",
+     "Right: the paper itself seems to pay, more than each year of learning.",
+     "It is too broad to predict where the jump comes.",
+     "Nothing in the table is about such trades."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-5",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A poster says, \"A degree will raise your pay by 63%.\" What is wrong with it?",
+   "stimulus": "higher-education-s1",
+   "options": [
+    "The two groups differed before college",
+    "The table is about weekly pay, and the poster should speak of years",
+    "A median is the wrong measure for pay",
+    "Some people without a degree earn more than some with one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies that compare very similar people find a smaller gain, and still a large one for most.",
+    "options": [
+     "Right: in grades, parents' income and health, for example.",
+     "The percent would be the same.",
+     "It is the usual choice, since a few very high salaries do not distort it.",
+     "This is true and is a fact about spread. It does not make the average wrong."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-6",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of those who left without a degree could not pay?",
+   "stimulus": "higher-education-s2",
+   "why": {
+    "correct": "$\\frac{330}{1500} = 22\\%$. Among those who finished it was 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      330,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        2500
+       ]
+      },
+      "why": "That is the group who finished."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        330,
+        480
+       ]
+      },
+      "why": "You divided by all who could not pay. Divide by the people in this group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-7",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The group with less debt has more trouble. How can that be?",
+   "stimulus": "higher-education-s2",
+   "options": [
+    "Small loans have higher interest than large ones by law",
+    "They spent the money on other things",
+    "They carry the debt without the degree's pay",
+    "The table is wrong, since debt and trouble rise together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real American data show the same pattern. Dropping out with a small debt is riskier than finishing with a large one.",
+    "options": [
+     "No such law exists, and the table says nothing of interest.",
+     "The table gives no hint of it.",
+     "Right: a loan of \\$11,000 is heavy on a low wage.",
+     "That is what one expects. The data show why it need not be so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-8",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many who left said, \"I guess college was not for me.\" Which fact in a follow-up survey would turn this into a public issue?",
+   "stimulus": "higher-education-s2",
+   "options": [
+    "Each of them had chosen a different subject",
+    "Most left over money, jobs or family care",
+    "Some of them disliked the food",
+    "A few of them returned later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Colleges that gave small emergency grants, close advising and clear schedules raised their graduation rates in several trials.",
+    "options": [
+     "That makes them look unlike one another.",
+     "Right: the same few conditions pushed out hundreds.",
+     "This is a private taste.",
+     "It is good news and explains little."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-9",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which process do the ads show?",
+   "stimulus": "higher-education-s3",
+   "options": [
+    "Credential inflation",
+    "Medicalization",
+    "A loss of skill, since the work has been made simpler",
+    "Social mobility upward for receptionists"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Any field\" is a clue. The office is not looking for what was taught.",
+    "options": [
+     "Right: the same desk now asks for a higher certificate.",
+     "That is turning a condition into a matter for doctors.",
+     "The duties have hardly changed. What has changed is the entry ticket.",
+     "The title is grander, and the ads say nothing about pay or rank."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-10",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might the office ask for a degree that the work does not need?",
+   "stimulus": "higher-education-s3",
+   "options": [
+    "The law requires it for front desks",
+    "A degree in any field teaches scheduling",
+    "It wants to raise the wages of receptionists",
+    "It has 300 applications to sort"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Conflict theorists add that the filter keeps out people from poorer homes. Some large firms and states have dropped such rules since about 2020.",
+    "options": [
+     "No such law is known. For nurses or pilots a license is another matter.",
+     "Then the field would not be open.",
+     "Nothing in the ad points to that.",
+     "Right: asking for a degree costs the firm nothing and shortens the pile."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-11",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman has run this desk for twenty years with a high school diploma. She applies for the same job in another town. What will she run into?",
+   "stimulus": "higher-education-s3",
+   "options": [
+    "A test of her typing, which she would fail",
+    "A lack of experience",
+    "A gate that ignores her skill",
+    "Role strain between typing and greeting visitors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Social closure from chapter 9 fits: a group keeps chances for those with the right ticket.",
+    "options": [
+     "We have no reason to think so.",
+     "She has ten times what the ad asks for.",
+     "Right: the rule looks at paper and not at twenty years.",
+     "She has handled both for years."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-12",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dean says, \"Our doors are open to all.\" In the first week Lupe, whose parents did not go to college, does not know that \"office hours\" are for students. What is missing?",
+   "options": [
+    "Lupe's ability",
+    "Know-how the college takes for granted",
+    "A right to talk to professors",
+    "Economic capital, since office hours cost a fee"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In one trial, new students heard older ones speak about how class background had shaped their first year. Grades of first-generation students rose afterward.",
+    "options": [
+     "She was admitted. The word was new, and that is all we know.",
+     "Right: this is cultural capital, and an unexplained rule works like a half-closed door.",
+     "She has it. She does not know it.",
+     "They are free."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-13",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented state 80 of 100 pupils from richer homes start college and 75% of those finish. From poorer homes 50 of 100 start and 48% of those finish. By how many graduates for each 100 pupils do the two groups differ?",
+   "why": {
+    "correct": "$80 \\times 0.75 = 60$ and $50 \\times 0.48 = 24$. $60 - 24 = 36$. The gap at the start was 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        0.75
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        0.48
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the gap among those who start. Count those who finish."
+     },
+     {
+      "value": 27,
+      "why": "You subtracted the two rates of finishing. They apply to different numbers of students."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-14",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ximena has top grades and enrolls at a nearby college that takes nearly all who apply. She did not know that a selective one would have cost her less, after aid. Which term fits?",
+   "options": [
+    "Credentialism",
+    "Downward mobility",
+    "A free rider problem",
+    "Undermatching"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In one trial, a mailed packet with clear facts on cost led more such students to apply. A later, much larger trial found little effect.",
+    "options": [
+     "That is about what jobs ask for.",
+     "She has not lost a class position.",
+     "She takes nothing that others pay for.",
+     "Right: she aimed below what her record would allow, for lack of information."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-15",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2023 young people from the top quarter of incomes were about 32 percentage points more likely to be in college than those from the bottom quarter (Pell Institute, 2026). A reader says, \"So college is what makes families rich.\" What has been turned around?",
+   "options": [
+    "The figure is for adults of any age and not for the young",
+    "32 points are too few to speak of a gap",
+    "Family income comes first here",
+    "College has no effect on income"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both arrows exist. Income opens the way to college, and college raises later income. Together they pass class on.",
+    "options": [
+     "It is for people of college age.",
+     "It is a large gap.",
+     "Right: the young people's income was their parents', before college.",
+     "It does have one, later. This figure is about the way in."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-16",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings support the human capital view of college? Select all that apply.",
+   "options": [
+    "Engineers use their coursework on the job each day",
+    "Pay rises with skill even among people with equal degrees",
+    "Employers sort by the name of the college before they read further",
+    "A degree pays even when the field has no link to the job"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Most researchers think that both are at work, and argue about the mix.",
+    "options": [
+     "Right: the skill itself makes them productive.",
+     "Right: then more than the paper counts.",
+     "Not right: this points to a signal.",
+     "Not right: this too points to a signal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-higher-education-17",
+   "unit": "education",
+   "topic": "higher-education",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on what a degree does.",
+   "why": {
+    "correct": "Learning, showing, and a race in which all run faster to stay in place."
+   },
+   "specific": {
+    "frame": "If a degree pays because of what you learned, it has built ___. If it pays because it shows who you already were, it is a ___. If jobs ask for ever higher degrees, we speak of credential ___.",
+    "slots": {
+     "a": {
+      "label": "Learned",
+      "options": [
+       "human capital",
+       "a caste"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A caste is a rank by birth."
+      }
+     },
+     "b": {
+      "label": "Shows",
+      "options": [
+       "signal",
+       "sanction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sanction is a reward or a punishment for keeping or breaking a norm."
+      }
+     },
+     "c": {
+      "label": "Ever higher",
+      "options": [
+       "inflation",
+       "diffusion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the spread of a thing or an idea."
+      }
+     }
+    },
+    "model": "If a degree pays because of what you learned, it has built human capital. If it pays because it shows who you already were, it is a signal. If jobs ask for ever higher degrees, we speak of credential inflation."
+   }
+  }
+ ]
+}
