@@ -1,0 +1,195 @@
+{
+ "id": "frq-digestion-hummus-and-flatbread",
+ "type": "problem",
+ "points": 10,
+ "title": "From the plate to the blood",
+ "units": [
+  "digestion-absorption"
+ ],
+ "topics": [
+  "mechanical-chemical-digestion",
+  "digestive-enzymes",
+  "absorption",
+  "nutrient-transport"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A plate of hummus",
+  "invented": true,
+  "text": "Priya eats hummus with olive oil and a flatbread. The table gives the main nutrients of the meal and how much of each is absorbed.",
+  "table": {
+   "caption": "The meal (invented data for practice)",
+   "cols": [
+    "Nutrient",
+    "In the meal (g)",
+    "Absorbed (%)"
+   ],
+   "rows": [
+    [
+     "Starch",
+     "60",
+     "95"
+    ],
+    [
+     "Protein",
+     "18",
+     "85"
+    ],
+    [
+     "Fat",
+     "22",
+     "95"
+    ],
+    [
+     "Fiber",
+     "11",
+     "0 in the small intestine"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name an enzyme that cuts the starch and one that cuts the fat, and say what the body gets from each.",
+   "rubric": [
+    {
+     "point": "Amylase cuts starch into small sugars, in the end glucose.",
+     "accept": [
+      "salivary or pancreatic amylase gives glucose or sugars"
+     ]
+    },
+    {
+     "point": "Lipase cuts fat into fatty acids and a remaining piece.",
+     "accept": [
+      "pancreatic lipase gives fatty acids"
+     ]
+    }
+   ],
+   "sample": "Amylase, from saliva and the pancreas, cuts starch into small sugars that end up as glucose. Lipase, mostly from the pancreas, cuts fat into fatty acids and a remaining piece."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate how many grams of fat are absorbed, and how many kcal that is. Fat has 9 kcal per gram. Enter the kcal to check your number.",
+   "rubric": [
+    {
+     "point": "$0.95 \\times 22 = 20.9$ g is absorbed.",
+     "accept": [
+      "20.9 g",
+      "about 21 g"
+     ]
+    },
+    {
+     "point": "$20.9 \\times 9 = 188$ kcal.",
+     "accept": [
+      "188 kcal",
+      "an answer that is 9 times the grams found"
+     ]
+    }
+   ],
+   "sample": "$0.95 \\times 22 = 20.9$ g of fat is absorbed. $20.9 \\times 9 = 188$ kcal.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "absorbed",
+        "args": [
+         22,
+         95
+        ]
+       },
+       9
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         22,
+         9
+        ]
+       },
+       "why": "That counts all of the fat in the meal. Take 95% of it first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why bile is needed for the fat and not for the starch.",
+   "rubric": [
+    {
+     "point": "Fat does not mix with water, so without bile it stays in large drops with little surface for lipase.",
+     "accept": [
+      "fat forms large drops that lipase can touch only on the outside"
+     ]
+    },
+    {
+     "point": "Bile breaks the fat into tiny drops, while starch already mixes with the watery contents.",
+     "accept": [
+      "bile emulsifies fat; starch does not need that"
+     ]
+    }
+   ],
+   "sample": "Fat does not mix with water. Without bile it stays in large drops, and lipase can work only on their surface. Bile breaks them into tiny drops. Starch mixes with the watery contents, so amylase reaches it without help."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Compare the way glucose and most of the fat travel from a villus to the heart.",
+   "rubric": [
+    {
+     "point": "Glucose enters a capillary and goes by the portal vein through the liver to the heart.",
+     "accept": [
+      "blood road by way of the liver"
+     ]
+    },
+    {
+     "point": "Packaged fat enters a lacteal and goes by lymph to a large vein near the heart, without passing the liver first.",
+     "accept": [
+      "lymph road that skips the liver at first"
+     ]
+    }
+   ],
+   "sample": "Glucose enters a capillary of the villus. The portal vein takes it to the liver, and from there it goes to the heart. Fat is packaged in the lining cell and enters a lacteal. Lymph takes it to a large vein near the heart, so it does not pass the liver first."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The fiber is not absorbed in the small intestine. Describe what can happen to it in the colon, and name one way the body gains from it.",
+   "rubric": [
+    {
+     "point": "Bacteria ferment part of it into gas and short-chain fatty acids.",
+     "accept": [
+      "bacteria break it down without oxygen"
+     ]
+    },
+    {
+     "point": "One gain: butyrate feeds the lining cells, some energy is absorbed, or the rest adds bulk to stool.",
+     "accept": [
+      "fuel for the colon lining",
+      "about 2 kcal per gram",
+      "softer or bulkier stool"
+     ]
+    }
+   ],
+   "sample": "Bacteria in the colon ferment part of the fiber into gas and short-chain fatty acids. One of these, butyrate, is the main fuel of the cells that line the colon."
+  }
+ ]
+}

@@ -2,31 +2,31 @@
  "stimuli": {
   "gut-microbiome-s1": {
    "kind": "quantitative",
-   "title": "A trial of donor microbes",
-   "text": "<i>Clostridioides difficile</i> is a bacterium that can cause severe diarrhea, often after antibiotics. It comes back in some patients again and again. In a Dutch trial, patients with repeated infection were assigned at random to one of three treatments.",
-   "source": "van Nood and others, New England Journal of Medicine, 2013",
+   "title": "Same kcal on the plate, two diets",
+   "text": "In a feeding study, 14 adults live in a research unit and eat 2,400 kcal a day on both diets, for three weeks each. The high fiber diet has more whole grains, beans and nuts. The staff measure what leaves in the stool.",
+   "invented": true,
    "table": {
-    "caption": "Results of the trial",
+    "caption": "Averages per person (invented data for practice)",
     "cols": [
-     "Treatment",
-     "Patients",
-     "Diarrhea resolved without return"
+     "Per day",
+     "Low fiber diet",
+     "High fiber diet"
     ],
     "rows": [
      [
-      "Donor microbes, one infusion",
-      "16",
-      "13"
+      "Fiber eaten (g)",
+      "14",
+      "50"
      ],
      [
-      "Antibiotic (vancomycin)",
-      "13",
-      "4"
+      "Energy in stool (kcal)",
+      "96",
+      "216"
      ],
      [
-      "Antibiotic and bowel rinse",
-      "13",
-      "3"
+      "Bacteria in stool (g)",
+      "38",
+      "84"
      ]
     ]
    }
@@ -108,37 +108,55 @@
    "type": "numeric",
    "practice": "3",
    "level": "apply",
-   "diff": 1,
-   "q": "What percent of the patients recovered after one infusion of donor microbes?",
+   "diff": 2,
+   "q": "What percent of the energy eaten did the adults absorb on the high fiber diet?",
    "stimulus": "gut-microbiome-s1",
    "why": {
-    "correct": "$\\frac{13}{16} \\times 100 = 81\\%$."
+    "correct": "$2400 - 216 = 2184$ kcal was absorbed. $\\frac{2184}{2400} \\times 100 = 91\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      13,
-      16
+      {
+       "fn": "sub",
+       "args": [
+        2400,
+        216
+       ]
+      },
+      2400
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.6,
+    "tol": 0.4,
     "mistakes": [
      {
       "from": {
        "fn": "pct",
        "args": [
-        4,
-        13
+        216,
+        2400
        ]
       },
-      "why": "That is the group that got the antibiotic alone."
+      "why": "That is the share lost in stool. Take the rest."
      },
      {
-      "value": 13,
-      "why": "That is the number of patients. Divide by the 16 in the group."
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2400,
+          96
+         ]
+        },
+        2400
+       ]
+      },
+      "why": "96 kcal is the loss on the low fiber diet."
      }
     ]
    }
@@ -148,46 +166,28 @@
    "unit": "digestion-absorption",
    "topic": "gut-microbiome",
    "type": "numeric",
-   "practice": "2",
+   "practice": "3",
    "level": "apply",
-   "diff": 2,
-   "q": "How many times higher was the recovery rate with donor microbes than with the antibiotic alone?",
+   "diff": 1,
+   "q": "How many times more bacteria left in the stool on the high fiber diet?",
    "stimulus": "gut-microbiome-s1",
    "why": {
-    "correct": "$\\frac{13}{16} = 0.81$ and $\\frac{4}{13} = 0.31$. $\\frac{0.81}{0.31} = 2.6$ times."
+    "correct": "$\\frac{84}{38} = 2.2$ times. More fiber means more food for bacteria, so more of them grow."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        13,
-        16
-       ]
-      },
-      {
-       "fn": "div",
-       "args": [
-        4,
-        13
-       ]
-      }
+      84,
+      38
      ]
     },
     "prob": false,
     "tol": 0.06,
     "mistakes": [
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        13,
-        4
-       ]
-      },
-      "why": "The groups differ in size, so compare rates and not counts."
+      "value": 46,
+      "why": "That is the difference in grams. \"How many times\" asks for a division."
      }
     ]
    }
@@ -197,25 +197,25 @@
    "unit": "digestion-absorption",
    "topic": "gut-microbiome",
    "type": "single",
-   "practice": "4",
-   "level": "apply",
-   "diff": 2,
-   "q": "Why were patients assigned to the treatments at random?",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did more energy leave in the stool on the high fiber diet?",
    "stimulus": "gut-microbiome-s1",
    "options": [
-    "So that each patient could pick the treatment they liked",
-    "So that the groups were alike at the start, apart from chance",
-    "So that the three groups had exactly the same size",
-    "So that the results apply to healthy people too"
+    "The adults ate more kcal on that diet",
+    "It left as unused fiber and as bacteria that grew on it",
+    "Fiber stopped the stomach from making enzymes and acid",
+    "Bacteria passed the full energy of the fiber on to the body"
    ],
    "correct": 1,
    "why": {
-    "correct": "If doctors chose, sicker patients might end up in one group.",
+    "correct": "Bacteria eat first. They keep some of the energy to grow, and they pass some on to you.",
     "options": [
-     "With random assignment nobody picks.",
-     "Right: then a difference at the end can be put down to the treatment.",
-     "They had 16, 13 and 13 patients.",
-     "Only patients with this infection took part."
+     "They ate 2,400 kcal a day on both.",
+     "Right: both hold energy that the body did not get.",
+     "Nothing in the study points to that, and most energy was still absorbed.",
+     "They pass on only a part, in short-chain fatty acids."
     ]
    }
   },
@@ -226,23 +226,23 @@
    "type": "single",
    "practice": "4",
    "level": "analyze",
-   "diff": 3,
-   "q": "Which conclusion fits this trial?",
+   "diff": 2,
+   "q": "Which statement goes too far for this study?",
    "stimulus": "gut-microbiome-s1",
    "options": [
-    "Donor microbes would help most people with a stomach ache",
-    "Antibiotics are of no use against this infection",
-    "For repeated infection with this bacterium, donor microbes worked better than the antibiotic",
-    "Healthy people should add donor microbes to their diet"
+    "The energy absorbed can differ between diets with the same kcal",
+    "These adults grew more gut bacteria on more fiber",
+    "A high fiber diet makes people lose weight for good",
+    "More than 90% of the energy was absorbed on both diets"
    ],
    "correct": 2,
    "why": {
-    "correct": "Keep the conclusion as narrow as the trial: these patients, this treatment, this comparison.",
+    "correct": "A few weeks in a research unit can show how the body handles food. It cannot show what happens over years.",
     "options": [
-     "The trial had one infection, not stomach aches.",
-     "Seven of the 26 patients without donor microbes recovered, and antibiotics are still a standard treatment.",
-     "Right: this names the patients, the treatment and the comparison.",
-     "No healthy people were studied, and the treatment has risks."
+     "This is what was measured: 96 against 216 kcal lost.",
+     "The mass of bacteria in stool more than doubled.",
+     "Right: the study lasted weeks and measured energy in stool, not lasting weight.",
+     "It was 96% and 91%."
     ]
    }
   },
@@ -438,34 +438,31 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "A 2016 estimate for a 70 kg man is 38 trillion bacteria and 30 trillion human cells. How many bacteria is that for each human cell?",
+   "q": "All the bacteria of a 70 kg adult weigh about 0.2 kg together. What percent of body weight is that?",
    "why": {
-    "correct": "$\\frac{38}{30} = 1.3$. The old claim of \"ten to one\" was a rough guess from the 1970s."
+    "correct": "$\\frac{0.2}{70} \\times 100 = 0.29\\%$. The cells are as many as your own but far smaller."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pct",
      "args": [
-      38,
-      30
+      0.2,
+      70
      ]
     },
     "prob": false,
-    "tol": 0.04,
+    "unit": "%",
+    "tol": 0.02,
     "mistakes": [
-     {
-      "value": 10,
-      "why": "That is the old claim, not the result of this estimate."
-     },
      {
       "from": {
        "fn": "div",
        "args": [
-        30,
-        38
+        0.2,
+        70
        ]
       },
-      "why": "That is human cells for each bacterium. Turn it around."
+      "why": "That is the fraction. Multiply by 100 for a percent."
      }
     ]
    }

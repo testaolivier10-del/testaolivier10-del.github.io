@@ -1,0 +1,185 @@
+{
+ "id": "frq-digestion-two-causes-of-fat-loss",
+ "type": "problem",
+ "points": 9,
+ "title": "Two patients who lose fat",
+ "units": [
+  "digestion-absorption"
+ ],
+ "topics": [
+  "digestive-enzymes",
+  "digestive-control",
+  "absorption",
+  "digestive-disorders"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two patients",
+  "invented": true,
+  "text": "Two adults have lost weight, and both have fatty stools. For three days each eats 90 g of fat a day in a hospital kitchen, and the staff measure what leaves in the stool. A healthy adult on this diet would lose about 5 g a day.",
+  "table": {
+   "caption": "Test results (invented data for practice)",
+   "cols": [
+    "Test",
+    "Patient 1",
+    "Patient 2"
+   ],
+   "rows": [
+    [
+     "Fat in stool (g per day)",
+     "36",
+     "27"
+    ],
+    [
+     "Lipase in the duodenum after a meal (% of typical)",
+     "3",
+     "70"
+    ],
+    [
+     "Villi under the microscope",
+     "Healthy",
+     "Flattened"
+    ],
+    [
+     "Blood test for celiac disease",
+     "Negative",
+     "Positive"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the percent of the fat eaten that patient 1 absorbs.",
+   "rubric": [
+    {
+     "point": "$90 - 36 = 54$ g is absorbed.",
+     "accept": [
+      "54 g"
+     ]
+    },
+    {
+     "point": "$\\frac{54}{90} \\times 100 = 60\\%$.",
+     "accept": [
+      "60%"
+     ]
+    }
+   ],
+   "sample": "$90 - 36 = 54$ g is absorbed each day. $\\frac{54}{90} \\times 100 = 60\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         90,
+         36
+        ]
+       },
+       90
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         36,
+         90
+        ]
+       },
+       "why": "That is the share lost in the stool. Subtract it from 100%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain what causes the fat loss in patient 1. Use two rows of the table.",
+   "rubric": [
+    {
+     "point": "The pancreas releases almost no lipase (3%), so fat is not cut.",
+     "accept": [
+      "lipase is far too low to digest fat"
+     ]
+    },
+    {
+     "point": "The villi are healthy, so absorption is not the problem.",
+     "accept": [
+      "the surface is fine, so digestion fails and not absorption"
+     ]
+    }
+   ],
+   "sample": "Patient 1 has only 3% of the typical lipase, so most of the fat is not cut into fatty acids. The villi are healthy, so the surface for absorption is there. Digestion fails, not absorption."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain what causes the fat loss in patient 2, and name the disease.",
+   "rubric": [
+    {
+     "point": "The villi are flattened, so there is too little surface to absorb fat that has been digested.",
+     "accept": [
+      "loss of surface or lining cells"
+     ]
+    },
+    {
+     "point": "Celiac disease.",
+     "accept": [
+      "an immune reaction to gluten"
+     ]
+    }
+   ],
+   "sample": "Patient 2 has flattened villi. Fat is digested, but there is too little surface to absorb it. The positive blood test points to celiac disease."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Patient 2 has no disease of the pancreas, yet lipase is at 70%. Suggest a reason that involves a hormone.",
+   "rubric": [
+    {
+     "point": "The damaged lining of the duodenum releases less CCK, so the pancreas gets a weaker signal to send enzymes.",
+     "accept": [
+      "less CCK from the small intestine, so less enzyme release"
+     ]
+    }
+   ],
+   "sample": "CCK is released by cells in the lining of the small intestine when fat arrives. A damaged lining releases less of it, so the pancreas gets a weaker signal and sends less lipase."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "For each patient, name a treatment that acts on the cause.",
+   "rubric": [
+    {
+     "point": "Patient 1: enzymes from the pancreas, prescribed and taken with meals.",
+     "accept": [
+      "pancreatic enzyme replacement"
+     ]
+    },
+    {
+     "point": "Patient 2: a strict diet without gluten.",
+     "accept": [
+      "remove wheat, barley and rye"
+     ]
+    }
+   ],
+   "sample": "Patient 1 needs the missing enzymes, prescribed by a doctor and taken with meals. Patient 2 needs a strict diet without gluten, so that the villi can recover."
+  }
+ ]
+}
