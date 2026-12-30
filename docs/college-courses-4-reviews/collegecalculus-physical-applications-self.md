@@ -17,5 +17,5 @@ Written problems: `frq-physical-applications-arched-window` (10 points), `frq-ph
 - Terms: "work" and "moment" are claimed with a bracket, so the daily words stay free. "Pressure", "joule" and "balance point" are not claimed.
 - From general knowledge, not looked up: water 9,800 N/m³ and 62.4 lb/ft³, sea water 1,025 kg/m³ (10,045 N/m³), mean radius of the Earth 6,371 km, 1 ft-lb = 1.356 J, air pressure about 101 kPa.
 - Where books differ: 62.4 or 62.5 lb/ft³, and ρg for w, are named. Depth is the letter z here; many books use h or x. The centroid formulas use f² − g².
-- Originality: overlap script run for the chapter, 9 words or more: only stock phrases and file syntax in what was read (the first 25 runs). The arched window was searched (titles only; windows in tanks are a common
+- Originality: overlap script run for the chapter, 9 words or more: only stock phrases and file syntax in the 60 longest runs. The arched window was searched (titles only; windows in tanks are a common
   kind of problem). Standard forms any course has: cone tank, half round trough, ball zone, half disk by Pappus, spring from a given work.
