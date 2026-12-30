@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "surveys-sampling-soc-s1": {
+   "kind": "quantitative",
+   "title": "Who rides the night bus?",
+   "text": "A city wants to know what its 3,000 regular night bus riders need. A student stands at the campus stop and questions the first 100 riders who come by.",
+   "invented": true,
+   "table": {
+    "caption": "Night bus riders (invented data for practice)",
+    "cols": [
+     "Group",
+     "All regular riders",
+     "Riders questioned at the campus stop"
+    ],
+    "rows": [
+     [
+      "Night shift workers",
+      "1,200",
+      "18"
+     ],
+     [
+      "Students",
+      "900",
+      "71"
+     ],
+     [
+      "Everyone else",
+      "900",
+      "11"
+     ]
+    ]
+   }
+  },
+  "surveys-sampling-soc-s2": {
+   "kind": "quantitative",
+   "title": "The poll of 1936",
+   "text": "In 1936 the magazine <i>Literary Digest</i> mailed about 10 million ballots, mostly to people on lists of telephone and car owners. It had called several earlier elections correctly.",
+   "source": "Figures as reported by Dominic Lusinchi, Social Science History (2012)",
+   "table": {
+    "caption": "The Digest poll and the result",
+    "cols": [
+     "",
+     "Number or percent"
+    ],
+    "rows": [
+     [
+      "Ballots mailed",
+      "about 10,000,000"
+     ],
+     [
+      "Ballots returned",
+      "about 2,400,000"
+     ],
+     [
+      "Digest forecast for Roosevelt",
+      "41%"
+     ],
+     [
+      "Digest forecast for Landon",
+      "54%"
+     ],
+     [
+      "Votes won by Roosevelt",
+      "61%"
+     ]
+    ]
+   }
+  },
+  "surveys-sampling-soc-s3": {
+   "kind": "text",
+   "title": "A draft questionnaire",
+   "text": "A tenants' group writes four questions for a survey of a neighborhood. It will ask them face to face, at the door.",
+   "source": "Invented passage for practice",
+   "passage": "Question 1: \"Do you agree that our hard-working neighbors deserve a park?\"<br>Question 2: \"Are the buses frequent and safe?\"<br>Question 3: \"How old are you: 18 to 30, 30 to 45, 45 to 60, or over 60?\"<br>Question 4: \"How often do you leave trash beside the bin instead of in it?\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-surveys-sampling-soc-1",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a sample random?",
+   "options": [
+    "Chance decides who is in it",
+    "It is taken without any plan",
+    "It includes a very large number of people",
+    "It includes people who look different from one another"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In daily speech \"random\" means careless. In research it means drawn by chance.",
+    "options": [
+     "Right: each person has a known chance of being picked, and nobody chooses whom they like.",
+     "Random sampling needs a careful plan and a list to draw from.",
+     "A large sample can be far from random. Size and chance are separate things.",
+     "Picking a mix by eye is still picking. Chance is not involved."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-2",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all regular night riders are night shift workers?",
+   "stimulus": "surveys-sampling-soc-s1",
+   "why": {
+    "correct": "$\\frac{1200}{3000} = 0.40$, or 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1200,
+      3000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is their share of the student's sample. Use the column for all riders."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-3",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The city plans a stratified sample of 250 riders in which each group has the same share as among all riders. How many night shift workers should it include?",
+   "stimulus": "surveys-sampling-soc-s1",
+   "why": {
+    "correct": "Night shift workers are 40% of riders, and 40% of 250 is 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      {
+       "fn": "div",
+       "args": [
+        1200,
+        3000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "You used 18%, the share in the campus sample. The plan should follow the shares among all riders."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        3
+       ]
+      },
+      "why": "You gave each group a third. The groups are not equally large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-4",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student decides to stay at the campus stop until 1,000 riders have answered. What will this do?",
+   "stimulus": "surveys-sampling-soc-s1",
+   "options": [
+    "It will turn the sample into a random one",
+    "It will repeat the same tilt on a larger scale",
+    "It will make the sample match the riders of the whole city",
+    "It will remove the tilt, because large samples correct themselves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Who can get into the sample matters more than how many do.",
+    "options": [
+     "Chance still does not decide who is asked. The place does.",
+     "Right: students will still be about seven in ten of those questioned.",
+     "More people from one stop do not bring in riders who use other stops.",
+     "Size shrinks chance error. It does nothing about a one-sided source."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-5",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Asked at the campus stop, 80% want a later last bus. What may the student claim?",
+   "stimulus": "surveys-sampling-soc-s1",
+   "options": [
+    "Most of the riders questioned at that stop want a later bus",
+    "Most night riders in the city want a later bus",
+    "Exactly 80% of students in the city want a later bus",
+    "The city should run a later bus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A convenience sample can suggest questions. It cannot describe everyone.",
+    "options": [
+     "Right: the claim stays with the people who were asked.",
+     "Night shift workers are 40% of riders and 18% of this sample. They may want something else.",
+     "Nonstudents were asked too, and only students at one stop.",
+     "That is a decision about money and goals. The survey gives one piece of evidence, and a weak one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-6",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the response rate, in percent?",
+   "stimulus": "surveys-sampling-soc-s2",
+   "why": {
+    "correct": "$\\frac{2.4}{10} = 0.24$, or 24%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2400000.0,
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10000000.0,
+        2400000.0
+       ]
+      },
+      "why": "You divided the mailed ballots by the returned ones. The part goes on top."
+     },
+     {
+      "value": 76,
+      "why": "That is the share who did not reply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-7",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the poll miss Roosevelt's share of the vote?",
+   "stimulus": "surveys-sampling-soc-s2",
+   "why": {
+    "correct": "He won 61% and the poll said 41%, a miss of 20 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      61,
+      41
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "You compared 61 with Landon's 54. Compare the forecast and the result for the same person."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-8",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A later survey asked car and telephone owners how they had voted, and most of them had chosen Roosevelt. Among those who got a ballot, Landon's supporters were more likely to mail it back. What does this suggest?",
+   "stimulus": "surveys-sampling-soc-s2",
+   "options": [
+    "The lists of owners did most of the damage",
+    "Nonresponse did most of the damage",
+    "Roosevelt's supporters lied on their ballots",
+    "The sample was too small to be of any use"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many books blame the car and telephone lists alone. Newer work puts more weight on who replied.",
+    "options": [
+     "If most owners chose Roosevelt, a full return from the lists would still have pointed to him.",
+     "Right: the lists were tilted, but the bigger tilt came from who bothered to reply.",
+     "The evidence is about who replied, not about false answers.",
+     "With 2.4 million replies, size was not the trouble."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-9",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is wrong with question 1?",
+   "stimulus": "surveys-sampling-soc-s3",
+   "options": [
+    "Its wording pushes people toward yes",
+    "It asks two questions at once",
+    "It leaves people without any way to say no",
+    "It is about a park, which is too narrow a subject for a survey"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A leading question measures its own wording.",
+    "options": [
+     "Right: \"hard-working\" and \"deserve\" make a no sound unkind.",
+     "It asks about one thing, the park. The trouble is the loaded wording.",
+     "They could say no. The wording makes it uncomfortable.",
+     "A survey may ask about a single subject."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-10",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone finds the buses frequent but not safe. Which question fails this person?",
+   "stimulus": "surveys-sampling-soc-s3",
+   "options": [
+    "Question 1, because it is about hard-working neighbors",
+    "Question 3, because its age groups overlap",
+    "Question 4, because it is about a bad habit",
+    "Question 2, because one answer has to cover two things"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a question contains \"and\", check whether it is two questions.",
+    "options": [
+     "Question 1 does not mention buses.",
+     "The overlap is a real fault, but it is not this person's problem.",
+     "That question has a different weakness.",
+     "Right: a yes or a no would be half wrong. It should be split in two."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-11",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Answers to question 4 will probably show less littering than there is. What would help most?",
+   "stimulus": "surveys-sampling-soc-s3",
+   "options": [
+    "Ask the question in a louder and firmer voice",
+    "Ask twice as many people at their front doors",
+    "Let people answer in private, on paper or a phone",
+    "Begin the question with \"Surely you do not litter, but\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is social desirability bias. Privacy and neutral wording reduce it.",
+    "options": [
+     "Pressure makes people guard their answers more.",
+     "More answers of the same kind carry the same tilt.",
+     "Right: nobody is watching, so there is less reason to look good.",
+     "That tells people which answer is wanted."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-12",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A quick rule for a random sample: the margin of error for a percentage near 50% is about 100/√<i>n</i> percentage points, at 95% confidence. Write the setup for a random sample of 625 adults. Then give the number.",
+   "why": {
+    "correct": "$\\frac{100}{\\sqrt{625}} = \\frac{100}{25} = 4$ percentage points."
+   },
+   "setup": {
+    "answer": "100 / sqrt(625)",
+    "mistakes": [
+     {
+      "expr": "sqrt(625) / 100",
+      "why": "That is upside down. A larger sample should give a smaller margin."
+     },
+     {
+      "expr": "100 / (625 / 1)",
+      "why": "Take the square root of the sample size first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       100,
+       {
+        "fn": "sqrt",
+        "args": [
+         625
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-13",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pollster has a margin of error of 4 points with 625 people. How many people are needed for a margin of 2 points, by the same rule?",
+   "why": {
+    "correct": "$\\frac{100}{\\sqrt{n}} = 2$ gives $\\sqrt{n} = 50$, so <i>n</i> = 2,500. Half the margin takes four times the people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1250,
+      "why": "Doubling the sample is not enough. The margin shrinks with the square root of the size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-14",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A random sample of 625 finds that 52% support a new library, with a margin of error of 4 points. Which reading is best?",
+   "options": [
+    "A majority supports the library, since 52 is more than 50",
+    "Exactly 52% of the city supports the library",
+    "Four percent of the people gave a mistaken answer",
+    "Support is probably between 48% and 56%, so it may or may not be a majority"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The margin covers chance only. Bad wording and missing people come on top.",
+    "options": [
+     "The true figure could be 49%. The range includes values below half.",
+     "That is the figure for the sample. The city may differ a little.",
+     "The margin is about the luck of the draw. It does not count mistakes.",
+     "Right: the range runs from below half to above half."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-15",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps would lower nonresponse bias? Select all that apply.",
+   "options": [
+    "Contacting people again who did not answer the first time",
+    "Mailing the survey to twice as many people and stopping there",
+    "Offering the survey in the languages that people speak at home",
+    "Reporting the results to two decimal places"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The aim is to hear from those who would otherwise be missing.",
+    "options": [
+     "Right: late answerers often differ from early ones.",
+     "Not right: the same kinds of people would stay silent.",
+     "Right: then people are not left out because of language.",
+     "Not right: that only looks more exact."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-16",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pew Research Center reported that 6% of the people sampled for its typical telephone survey in 2018 took part, down from 9% a few years earlier. What follows?",
+   "options": [
+    "The results from 2018 were wrong by about 94%",
+    "The risk of bias grew, but it depends on whether answerers differ on the topic",
+    "The surveys were useless because most people did not take part",
+    "A low rate has no effect, since the first draw was random"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pew names volunteering as a topic where the problem is large: people who help others also help pollsters.",
+    "options": [
+     "The share who did not answer is not the size of the error.",
+     "Right: a low rate is a warning. Bias comes from a difference between those in and those out.",
+     "Pew has often found small errors at low rates, once the sample is weighted. Some topics do worse.",
+     "The draw was random. Those who answered chose to, which is not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-surveys-sampling-soc-17",
+   "unit": "sociology-research",
+   "topic": "surveys-sampling-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A survey asks, \"What keeps you from visiting the library?\" and offers three boxes: too far, too noisy, too busy. Many people leave it blank. What is the likely reason?",
+   "options": [
+    "Their own reason is not among the boxes",
+    "They did not understand what a library is",
+    "They were chosen by chance and not by the city",
+    "They wanted to look good to the person who was asking them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Try the question on a few people in open form first, then build the list from what they say. Add \"other\" with room to write.",
+    "options": [
+     "Right: a closed question loses any answer that its list leaves out.",
+     "Nothing suggests that. The list is short and leaves out common reasons, such as opening hours.",
+     "How people are chosen does not explain why they skip one question.",
+     "That pull changes answers. It does not usually leave a harmless question blank."
+    ]
+   }
+  }
+ ]
+}

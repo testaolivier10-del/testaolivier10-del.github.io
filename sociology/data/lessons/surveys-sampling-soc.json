@@ -1,0 +1,72 @@
+{
+ "topic": "surveys-sampling-soc",
+ "hook": "You want to know what the city's night bus riders need, and you have one evening. The bus stop by the campus is full of people who are happy to talk. Why might an hour there leave you knowing less than you think?",
+ "prereq": [
+  {
+   "q": "A tenant survey counts \"yes, I could leave my key with a neighbor\" as trust. What is that called?",
+   "options": [
+    "An operational definition",
+    "A hypothesis",
+    "A replication"
+   ],
+   "correct": 0,
+   "why": "It says exactly how an idea was measured. Survey wording is where that happens.",
+   "review": "research-process-soc"
+  },
+  {
+   "q": "A third variable can produce a link between two others. What is such a link called?",
+   "options": [
+    "A spurious correlation",
+    "A causal mechanism",
+    "A reliable measure"
+   ],
+   "correct": 0,
+   "why": "Keep that trap in mind when a survey reports that two things go together.",
+   "review": "variables-causation-soc"
+  }
+ ],
+ "figure": {
+  "figure": "night-bus-two-samples",
+  "caption": "Same riders, two samples. The easy one is mostly students."
+ },
+ "chain": [
+  {
+   "cause": "You ask whoever is nearest",
+   "effect": "people who are easy to reach fill the sample"
+  },
+  {
+   "cause": "Those people differ from the rest",
+   "effect": "the results lean their way"
+  },
+  {
+   "cause": "You ask more of the same people",
+   "effect": "the lean stays, and it only looks more certain"
+  },
+  {
+   "cause": "Chance picks people from the whole population",
+   "effect": "no group is favored, and the remaining error can be estimated"
+  }
+ ],
+ "ideas": [
+  "<b>Target population:</b> everyone you want to describe. <b>Sample:</b> those you ask.",
+  "<b>Random sample:</b> chance decides. It allows a margin of error.",
+  "<b>Nonresponse bias:</b> those who answer differ from those who do not.",
+  "<b>Wording:</b> one question at a time, neutral words, answers that do not overlap.",
+  "<b>Social desirability bias:</b> people shade answers to look good."
+ ],
+ "misconception": {
+  "wrong": "A bigger sample is a better sample.",
+  "right": "A bigger random sample has a smaller chance error. A bigger one-sided sample is still one-sided. The 1936 poll had over two million replies and missed by 20 points."
+ },
+ "check": [
+  "sgy-surveys-sampling-soc-2",
+  "sgy-surveys-sampling-soc-3",
+  "sgy-surveys-sampling-soc-4",
+  "sgy-surveys-sampling-soc-5",
+  "sgy-surveys-sampling-soc-9",
+  "sgy-surveys-sampling-soc-13",
+  "sgy-surveys-sampling-soc-14",
+  "sgy-surveys-sampling-soc-16"
+ ],
+ "summary": "A survey asks a sample in order to describe a population. Chance selection gives everyone a known chance to be picked and makes the leftover error measurable. Convenience samples, low response and loaded questions each tilt the answers, and size does not cure them. When you read a poll, ask who was asked, how they were chosen, who answered and what exactly the question said."
+}
