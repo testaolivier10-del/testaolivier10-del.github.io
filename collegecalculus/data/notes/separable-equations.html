@@ -10,12 +10,12 @@
 </ol>
 <p>May you treat $dy$ and $dx$ like that? The step has a solid reason. Write the equation as $\frac{1}{h(y)}y' = g(x)$ and integrate with respect to $x$. On the left side the substitution rule turns $y'\,dx$ into $dy$. So the shortcut is just a substitution.</p>
 <div class="worked">
-<p><b>Worked problem: a gliding boat.</b> The speed follows $v' = -0.05v^2$ with $v(0) = 4$ (meters per second). Find $v(t)$.</p>
-<p><b>1. Sort:</b> $v^{-2}\,dv = -0.05\,dt$.</p>
-<p><b>2. Integrate:</b> $-\frac{1}{v} = -0.05t + C$.</p>
+<p><b>Worked problem: a gliding boat.</b> The speed follows $v' = -0.1v^2$ with $v(0) = 4$ (meters per second). Find $v(t)$.</p>
+<p><b>1. Sort:</b> $v^{-2}\,dv = -0.1\,dt$.</p>
+<p><b>2. Integrate:</b> $-\frac{1}{v} = -0.1t + C$.</p>
 <p><b>3. Condition:</b> at $t = 0$, $-\frac{1}{4} = C$.</p>
-<p><b>4. Solve:</b> $\frac{1}{v} = 0.05t + 0.25$, so $v = \frac{1}{0.05t + 0.25} = \frac{4}{1 + 0.2t}$.</p>
-<p><b>5. Check:</b> $v' = -\frac{4 \cdot 0.2}{(1 + 0.2t)^2} = -0.8 \cdot \frac{v^2}{16} = -0.05v^2$. Good.</p>
+<p><b>4. Solve:</b> $\frac{1}{v} = 0.1t + 0.25$, so $v = \frac{1}{0.1t + 0.25} = \frac{4}{1 + 0.4t}$.</p>
+<p><b>5. Check:</b> $v' = -\frac{4 \cdot 0.4}{(1 + 0.4t)^2} = -1.6 \cdot \frac{v^2}{16} = -0.1v^2$. Good.</p>
 </div>
 <figure id="fig-boat" data-fig="separable-equations-boat"><figcaption>The same law with other numbers: start at 5 meters per second and v′ = −0.04v².</figcaption></figure>
 
@@ -47,7 +47,7 @@
 
 <h2>Curves that cross at right angles</h2>
 <p>On a map, the steepest way uphill crosses each contour line at a right angle. A curve that meets all members of a family like that is an <b>orthogonal trajectory</b>. To find one, get the slope of the family without its constant, take minus one over it, and solve the new equation.</p>
-<figure id="fig-angles" data-fig="separable-equations-right-angles"><figcaption>The green curves y = Cx³ have the slope 3y/x. The orange ones have the slope −x/(3y).</figcaption></figure>
+<figure id="fig-angles" data-fig="separable-equations-right-angles"><figcaption>The green curves are y = Cx³. Each orange curve crosses all of them at a right angle.</figcaption></figure>
 <p>For the family $y = \frac{C}{x}$, for example, $C = xy$ and $y' = -\frac{C}{x^2} = -\frac{y}{x}$. The new slope is $\frac{x}{y}$. Sorting gives $y\,dy = x\,dx$, and the orthogonal trajectories are $y^2 - x^2 = K$.</p>
 
 <h2>Slips to watch for</h2>

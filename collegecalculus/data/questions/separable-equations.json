@@ -63,16 +63,16 @@
    "practice": "6",
    "level": "apply",
    "diff": 1,
-   "q": "After how many seconds is the speed down to 1 meter per second?",
+   "q": "After how many seconds is the speed down to 1.25 meters per second?",
    "stimulus": "separable-equations-s1",
    "why": {
-    "correct": "$\\frac{5}{1 + 0.2t} = 1$ gives $1 + 0.2t = 5$ and $t = 20$ seconds."
+    "correct": "$\\frac{5}{1 + 0.2t} = 1.25$ gives $1 + 0.2t = 4$ and $t = 15$ seconds."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      4,
+      3,
       0.2
      ]
     },
@@ -82,12 +82,12 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 100,
-      "why": "That comes from $1 + 0.04t = 5$. Solve $1 + 0.2t = 5$."
+      "value": 75,
+      "why": "That comes from $1 + 0.04t = 4$. Solve $1 + 0.2t = 4$."
      },
      {
-      "value": 4,
-      "why": "The first rate is 1 meter per second in each second, but it falls."
+      "value": 3.75,
+      "why": "At first the boat loses 1 meter per second in each second, but this loss gets smaller."
      }
     ]
    }
@@ -100,7 +100,7 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "How far does the boat drift in these 20 seconds, in meters? One decimal.",
+   "q": "How far does the boat drift in the first 20 seconds, in meters? One decimal.",
    "stimulus": "separable-equations-s1",
    "why": {
     "correct": "$\\int_0^{20} \\frac{5}{1 + 0.2t}\\,dt = 25\\Big[\\ln(1 + 0.2t)\\Big]_0^{20} = 25\\ln 5 \\approx 40.2$ meters."
@@ -229,6 +229,10 @@
      {
       "expr": "-3y/x",
       "why": "Take the reciprocal as well."
+     },
+     {
+      "expr": "-x*y/3",
+      "why": "Typed as x/3y, the $y$ ends up on top. Put brackets around $3y$."
      }
     ]
    }
