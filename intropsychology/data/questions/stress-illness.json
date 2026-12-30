@@ -1,0 +1,584 @@
+{
+ "stimuli": {
+  "stress-illness-s1": {
+   "kind": "quantitative",
+   "title": "Who catches the cold?",
+   "text": "In a study with 394 healthy adults, volunteers first filled in questionnaires on stress in their lives. Then each got nose drops with a cold virus and stayed in quarantine. Doctors checked who was infected and who came down with a cold. The table compares the people with the least and the most stress.",
+   "source": "Cohen, Tyrrell and Smith, New England Journal of Medicine, 1991 (approximate values from the abstract)",
+   "table": {
+    "caption": "Percent of volunteers",
+    "cols": [
+     "Stress before the drops",
+     "Infected",
+     "Came down with a cold"
+    ],
+    "rows": [
+     [
+      "Lowest",
+      "74%",
+      "27%"
+     ],
+     [
+      "Highest",
+      "90%",
+      "47%"
+     ]
+    ]
+   }
+  },
+  "stress-illness-s2": {
+   "kind": "quantitative",
+   "title": "Hurry or hostility?",
+   "text": "For ten years researchers follow 4,000 adults without heart disease. At the start, each is described by two questions: always in a hurry and competitive, or relaxed? Often angry at others and suspicious, or not?",
+   "invented": true,
+   "table": {
+    "caption": "New cases of heart disease per 1,000 people (invented data for practice)",
+    "cols": [
+     "Pattern",
+     "Not hostile",
+     "Hostile"
+    ],
+    "rows": [
+     [
+      "Relaxed",
+      "30",
+      "51"
+     ],
+     [
+      "Hurried and competitive",
+      "33",
+      "54"
+     ]
+    ]
+   }
+  },
+  "stress-illness-s3": {
+   "kind": "text",
+   "title": "What causes an ulcer?",
+   "text": "",
+   "source": "Summary in our own words of well-known events in the history of medicine",
+   "passage": "<p>For most of the twentieth century, doctors told people with stomach ulcers to rest, drink milk and worry less. An ulcer is an open sore in the lining of the stomach or gut, and it was the standard example of an illness made by stress.</p><p>In the early 1980s two Australian doctors, Robin Warren and Barry Marshall, found a spiral bacterium in the stomachs of most of these patients. Few believed them. In 1984 Marshall drank a dish of the bacteria and soon had an inflamed stomach. Antibiotics cured what milk had not. In 2005 the two received the Nobel Prize.</p><p>But the story has a second part. Most people who carry the bacterium never get an ulcer. After the great earthquake near Kobe in 1995, bleeding ulcers became more common, above all among older people who had lost their homes.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-stress-illness-1",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely were people with the most stress to come down with a cold as people with the least?",
+   "stimulus": "stress-illness-s1",
+   "why": {
+    "correct": "$47/27 = 1.74$, about 1.7 times as likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      47,
+      27
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the gap in percentage points. \"How many times\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        74
+       ]
+      },
+      "why": "You used the column for infection. The question asks about colds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-2",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did each volunteer get the virus as nose drops?",
+   "stimulus": "stress-illness-s1",
+   "options": [
+    "So that nobody would know the purpose of the study",
+    "So that contact with the virus was the same for all",
+    "So that the level of stress would rise",
+    "So that each of them would be sure to come down with a cold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Holding one thing equal is the core of a good comparison.",
+    "options": [
+     "The drops do not hide it. Volunteers gave informed consent.",
+     "Right: otherwise people under stress might just have met more sick people.",
+     "Stress was measured before the drops.",
+     "Even in the group with the most stress, more than half did not."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-3",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The volunteers were not assigned to a level of stress. What follows?",
+   "stimulus": "stress-illness-s1",
+   "options": [
+    "A third factor may explain part of the link",
+    "The colds caused the stress",
+    "The study shows nothing about stress and colds",
+    "The study was an experiment on stress, since the drops were given by the team"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It would be wrong to give people a year of hard stress on purpose. So this is about as close as one can get.",
+    "options": [
+     "Right: the team checked smoking, sleep, exercise, diet and more, and the link remained. That helps, but it does not close each door.",
+     "Stress was measured first.",
+     "It shows a link that grows step by step and that held up after many checks.",
+     "The drops were given. The stress was not."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-4",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which headline fits the data?",
+   "stimulus": "stress-illness-s1",
+   "options": [
+    "Stress causes the common cold",
+    "More colds among people under stress",
+    "Stay calm and you will not catch a cold",
+    "Stress doubles the number of viruses in the nose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cold needs both: a germ and a body that lets it in.",
+    "options": [
+     "The virus causes it. Stress seems to make it easier for the virus.",
+     "Right: it states the link and no more.",
+     "27 percent of the least stressed did.",
+     "The study counted infections and colds, not viruses per nose."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-5",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the pattern goes along with heart disease?",
+   "stimulus": "stress-illness-s2",
+   "options": [
+    "Both to the same degree",
+    "Neither of them",
+    "Hostility",
+    "Hurry and competition"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It mirrors the history of the idea. Type A looked dangerous at first, and later studies pointed to anger and hostility.",
+    "options": [
+     "Compare 21 with 3.",
+     "The columns differ clearly.",
+     "Right: it adds 21 cases per 1,000 in each row. Hurry adds 3.",
+     "The two rows differ by just 3 cases per 1,000."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-6",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the rate higher among hostile people than among others, in the relaxed row?",
+   "stimulus": "stress-illness-s2",
+   "why": {
+    "correct": "$(51 - 30)/30 = 0.70$, so 70% higher. In absolute terms it is 21 more cases per 1,000 in ten years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      30,
+      51
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the difference in cases per 1,000. Divide it by 30."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        51
+       ]
+      },
+      "why": "Divide by the rate of people who are not hostile, 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-7",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By which paths could hostility harm the heart?",
+   "stimulus": "stress-illness-s2",
+   "options": [
+    "Through the body alone, since the heart is an organ",
+    "Through the body and through habits",
+    "Through a virus that angry people carry",
+    "Through bad luck"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A link between a feeling and a disease usually has several steps in between.",
+    "options": [
+     "Habits and relationships reach the heart as well.",
+     "Right: more surges of blood pressure, and also more smoking, less sleep and fewer friends.",
+     "Nothing in the data points to a virus.",
+     "Luck would not make the same difference in both rows."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-8",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion fits both parts of the story?",
+   "stimulus": "stress-illness-s3",
+   "options": [
+    "Stress is the cause, and the bacterium is a side effect",
+    "Ulcers have no known cause",
+    "The bacterium is the cause, and stress has no part",
+    "The germ is the main cause, and stress can add to the risk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"It is a germ\" and \"it is stress\" do not exclude each other. This is biopsychosocial thinking.",
+    "options": [
+     "Then antibiotics would not cure ulcers.",
+     "Few illnesses have a better known one.",
+     "The earthquake and the healthy carriers suggest that something else counts too.",
+     "Right: the bacterium and some painkillers cause most ulcers, and hard times can tip the balance."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-9",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did Marshall’s test on himself show, and what did it not show?",
+   "stimulus": "stress-illness-s3",
+   "options": [
+    "That each carrier of the germ gets an ulcer, not how long it takes",
+    "That the germ can cause inflammation, not how often it does",
+    "That stress is harmless, not that milk is useless",
+    "That antibiotics work, not that the germ is harmful"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A single case can break a rule such as \"nothing lives in the acid of the stomach\". It does not give a rate.",
+    "options": [
+     "Most carriers never get one.",
+     "Right: one person can show that something is possible.",
+     "His test said nothing about stress.",
+     "He drank bacteria. The proof for antibiotics came from trials with patients."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-10",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A friend with an ulcer says, \"It is psychological, so it is not real.\" What is the best answer?",
+   "stimulus": "stress-illness-s3",
+   "options": [
+    "The sore is real, whatever part stress plays",
+    "Then you should ignore the pain",
+    "Then it is a matter for the mind and not for a doctor",
+    "If stress plays a part, medicine will not help"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Imagined\" and \"influenced by the mind\" are two different things.",
+    "options": [
+     "Right: a psychophysiological illness is an illness of the body. It needs medical treatment.",
+     "An ulcer can bleed. It should be treated.",
+     "An open sore is a matter for a doctor in any case.",
+     "Antibiotics cure most ulcers, with or without stress."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-11",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does psychoneuroimmunology study?",
+   "options": [
+    "How vaccines are produced",
+    "How people come to believe that they are ill",
+    "How surgeons can operate on the nerves of the immune system",
+    "How mind, nerves, hormones and immune system interact"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "psycho + neuro + immunology: take long words apart.",
+    "options": [
+     "That is part of immunology.",
+     "That is a question for clinical psychology.",
+     "It is a field of research, not of surgery.",
+     "Right: the long word names its parts."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-12",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Small, equal skin wounds are made, with consent, on the arms of two groups. In people who care for a partner with dementia, they take 9 days longer to close. Which explanation fits best?",
+   "options": [
+    "The wounds caused the stress",
+    "Acute stress weakens the skin at once",
+    "Chronic stress slows the immune cells that repair tissue",
+    "Caregivers have deeper wounds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Janice Kiecolt-Glaser and colleagues published a study like this in 1995. It was small, and later work supports the direction.",
+    "options": [
+     "Caring for the partner came long before.",
+     "The stress here has lasted for years.",
+     "Right: long exposure to stress hormones changes how these cells work.",
+     "The wounds were made equal."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-13",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do short and lasting stress differ in their effect on the immune system?",
+   "options": [
+    "Short stress destroys it, lasting stress has no effect",
+    "Both switch it off",
+    "Short stress readies it, lasting stress disturbs it",
+    "Both make it stronger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is too simple to say \"stress weakens the immune system\".",
+    "options": [
+     "It is rather the reverse.",
+     "A body that shut down its defense in each fright would not have survived.",
+     "Right: for minutes, more defenders are sent out. Over months, some defenses weaken and inflammation can stay too high.",
+     "If so, caregivers would heal faster."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-14",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of minority stress? Select all that apply.",
+   "options": [
+    "Losing a set of keys",
+    "Waiting in a long line at the bank",
+    "Being followed by staff in shops again and again",
+    "Hiding one’s partner at work out of fear of remarks"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Ilan Meyer described the idea in 2003 for lesbian, gay and bisexual people. It adds to general stress and helps to explain gaps in health.",
+    "options": [
+     "This is a daily hassle that everyone knows.",
+     "This can happen to anyone.",
+     "Right: a repeated experience because of the group one belongs to.",
+     "Right: a steady watchfulness that others do not need."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-15",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two men have the same job and the same blood pressure at 25. One has faced debts, night shifts and racism for thirty years, the other has not. At 55, the first has high blood pressure, high blood sugar and poor sleep. Which concept covers this?",
+   "options": [
+    "A placebo effect",
+    "Allostatic load",
+    "Regression toward the mean",
+    "Acute stress"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bruce McEwen used the term to say that adapting has a cost, even when it works.",
+    "options": [
+     "No treatment was expected or given.",
+     "Right: the price of adjusting again and again, seen in several systems at once.",
+     "Extreme values moving toward the average is not what happened.",
+     "Thirty years are not acute."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-16",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A website says, \"Your cancer comes from bottled-up stress.\" Which replies are supported by evidence? Select all that apply.",
+   "options": [
+    "It is right, since stress is behind most illnesses",
+    "It is right for people who are often angry",
+    "Studies that follow people over years find little or no direct link between stress and getting cancer",
+    "It is right for cancer, but not for heart disease"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Such claims also hurt, since they blame people for being ill. Support helps patients to live better, and that is reason enough for it.",
+    "options": [
+     "A sweeping claim like this has no support.",
+     "No solid evidence shows this.",
+     "Right: results are mixed, and there is no good evidence for a strong effect.",
+     "For heart disease the evidence is much better than for cancer."
+    ]
+   }
+  },
+  {
+   "id": "ips-stress-illness-17",
+   "unit": "stress-health",
+   "topic": "stress-illness",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace one path from work to the heart.",
+   "why": {
+    "correct": "Most real cases use both paths at the same time."
+   },
+   "specific": {
+    "frame": "Years of pressure at work are {a}. The body answers with raised blood pressure, and the arteries narrow. The result is {b}. Smoking to get through the day is the path through {c}.",
+    "slots": {
+     "a": {
+      "label": "Kind of stress",
+      "options": [
+       "chronic stress",
+       "acute stress",
+       "a daily hassle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acute stress passes within minutes or days.",
+       "2": "A hassle is a small, single annoyance."
+      }
+     },
+     "b": {
+      "label": "Illness",
+      "options": [
+       "coronary heart disease",
+       "an ulcer",
+       "a common cold"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An ulcer is a sore in the stomach or gut.",
+       "2": "A cold is an infection of the nose and throat."
+      }
+     },
+     "c": {
+      "label": "Second path",
+      "options": [
+       "behavior",
+       "the immune system",
+       "appraisal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Smoking is something that a person does.",
+       "2": "A judgment about an event does not involve smoke."
+      }
+     }
+    },
+    "model": "Years of pressure are chronic stress, which can lead to coronary heart disease directly and through behavior such as smoking."
+   }
+  }
+ ]
+}
