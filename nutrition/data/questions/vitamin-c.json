@@ -13,20 +13,20 @@
     ],
     "rows": [
      [
-      "50",
-      "44"
+      "60",
+      "53"
      ],
      [
-      "200",
-      "170"
+      "250",
+      "200"
      ],
      [
-      "500",
-      "340"
+      "600",
+      "390"
      ],
      [
-      "1,250",
-      "560"
+      "1,500",
+      "600"
      ]
     ]
    }
@@ -113,17 +113,17 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the 200 mg dose is absorbed?",
+   "q": "What percent of the 250 mg dose is absorbed?",
    "stimulus": "vitamin-c-s1",
    "why": {
-    "correct": "$\\frac{170}{200} \\times 100 = 85\\%$."
+    "correct": "$\\frac{200}{250} \\times 100 = 80\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      170,
-      200
+      200,
+      250
      ]
     },
     "prob": false,
@@ -135,8 +135,8 @@
       "from": {
        "fn": "pct",
        "args": [
-        200,
-        170
+        250,
+        200
        ]
       },
       "why": "You divided the dose by the absorbed amount. The absorbed amount goes on top."
@@ -152,10 +152,10 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "The dose rises from 500 mg to 1,250 mg. What percent of the extra 750 mg is absorbed?",
+   "q": "The dose rises from 600 mg to 1,500 mg. What percent of the extra 900 mg is absorbed?",
    "stimulus": "vitamin-c-s1",
    "why": {
-    "correct": "Extra absorbed: $560 - 340 = 220$ mg. $\\frac{220}{750} \\times 100 = 29\\%$."
+    "correct": "Extra absorbed: $600 - 390 = 210$ mg. $\\frac{210}{900} \\times 100 = 23\\%$."
    },
    "numeric": {
     "from": {
@@ -164,11 +164,11 @@
       {
        "fn": "sub",
        "args": [
-        560,
-        340
+        600,
+        390
        ]
       },
-      750
+      900
      ]
     },
     "prob": false,
@@ -180,11 +180,11 @@
       "from": {
        "fn": "pct",
        "args": [
-        560,
-        1250
+        600,
+        1500
        ]
       },
-      "why": "That is the share of the whole large dose. Look at the extra part alone: 220 mg of 750 mg."
+      "why": "That is the share of the whole large dose. Look at the extra part alone: 210 mg of 900 mg."
      }
     ]
    }
@@ -203,7 +203,7 @@
     "Stomach acid destroys most of a large dose",
     "Vitamin C turns into fat at high doses",
     "The carriers in the gut wall are fully occupied",
-    "The blood is full after 50 mg"
+    "The blood is full after 60 mg"
    ],
    "correct": 2,
    "why": {
@@ -212,7 +212,7 @@
      "Acid does not remove hundreds of milligrams, and small doses would meet the same acid.",
      "It is not a fuel and does not become fat.",
      "Right: once each carrier is busy, more vitamin C has to wait and moves on.",
-     "The amount absorbed still rises after 50 mg."
+     "The amount absorbed still rises after 60 mg."
     ]
    }
   },
@@ -224,7 +224,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "A person takes the 1,250 mg at once. What is the likely effect of the part that stays in the gut?",
+   "q": "A person takes the 1,500 mg at once. What is the likely effect of the part that stays in the gut?",
    "stimulus": "vitamin-c-s1",
    "options": [
     "Loose stools and cramps",
