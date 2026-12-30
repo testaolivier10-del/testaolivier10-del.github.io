@@ -1,0 +1,71 @@
+{
+ "topic": "concavity-second-test",
+ "hook": "Two cafes both gain customers each week. At one the gain is larger every week, at the other it is smaller. Their graphs both go up. You would much rather own the first one, and the difference between them is all in the way the graph bends.",
+ "prereq": [
+  {
+   "q": "What is $f''$?",
+   "options": [
+    "the derivative of $f'$",
+    "the square of $f'$",
+    "the slope of $f$"
+   ],
+   "correct": 0,
+   "why": "It tells you how the slope changes.",
+   "review": "higher-derivatives"
+  },
+  {
+   "q": "$f'$ changes from negative to positive at $c$. What does $f$ have there?",
+   "options": [
+    "a local minimum",
+    "a local maximum",
+    "no local extreme value"
+   ],
+   "correct": 0,
+   "why": "First down, then up: the bottom of a valley.",
+   "review": "first-derivative-test"
+  }
+ ],
+ "figure": {
+  "figure": "concavity-second-test-cup-cap",
+  "caption": "Follow the three orange lines from left to right. On the left picture they turn counterclockwise, on the right picture clockwise."
+ },
+ "chain": [
+  {
+   "cause": "$f'' \\gt 0$ on an interval",
+   "effect": "$f'$ increases there"
+  },
+  {
+   "cause": "The slopes increase",
+   "effect": "the graph is concave up, like a cup"
+  },
+  {
+   "cause": "A cup with a level spot",
+   "effect": "the level spot is a local minimum"
+  },
+  {
+   "cause": "$f''$ changes its sign",
+   "effect": "the graph has an inflection point"
+  }
+ ],
+ "ideas": [
+  "$f'$ gives the direction and $f''$ gives the bend. Any of the four combinations can happen.",
+  "An inflection point needs a change of sign of $f''$, and a point of the graph to sit on.",
+  "Second derivative test: slope 0 and $f'' \\gt 0$ is a minimum, slope 0 and $f'' \\lt 0$ is a maximum.",
+  "If $f'' = 0$ at the critical number, go back to the first derivative test."
+ ],
+ "misconception": {
+  "wrong": "$f''(c) = 0$, so there is an inflection point at $c$.",
+  "right": "$x^4$ has $f''(0) = 0$ and is a cup on both sides. Check the sign of $f''$ to the left and to the right."
+ },
+ "check": [
+  "ccl-concavity-second-test-9",
+  "ccl-concavity-second-test-1",
+  "ccl-concavity-second-test-2",
+  "ccl-concavity-second-test-3",
+  "ccl-concavity-second-test-5",
+  "ccl-concavity-second-test-6",
+  "ccl-concavity-second-test-10",
+  "ccl-concavity-second-test-14"
+ ],
+ "summary": "The second derivative tells you how a graph bends. Positive is a cup, negative is a cap, and a change between them is an inflection point, where the graph is steepest or least steep nearby. At a level spot the bend also tells you if you are at the bottom or at the top."
+}

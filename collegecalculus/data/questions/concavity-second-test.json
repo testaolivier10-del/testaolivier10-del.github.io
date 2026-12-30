@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "concavity-second-test-s1": {
+   "kind": "quantitative",
+   "title": "Power comes back",
+   "text": "After a storm, crews reconnect homes for 24 hours. A model for the total number of homes that have power again after $t$ hours is $N(t) = 9t^2 - \\frac{t^3}{4}$, for $0 \\le t \\le 24$.",
+   "invented": true,
+   "table": {
+    "caption": "The model at five times (invented data for practice)",
+    "cols": [
+     "$t$ (hours)",
+     "0",
+     "6",
+     "12",
+     "18",
+     "24"
+    ],
+    "rows": [
+     [
+      "$N(t)$ (homes)",
+      "0",
+      "270",
+      "864",
+      "1,458",
+      "1,728"
+     ]
+    ]
+   }
+  },
+  "concavity-second-test-s2": {
+   "kind": "visual",
+   "title": "Four points on a curve",
+   "text": "The graph shows a function $f$ with four points marked on it.",
+   "invented": true,
+   "figure": "concavity-second-test-four-points"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-concavity-second-test-1",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $N''(t)$.",
+   "stimulus": "concavity-second-test-s1",
+   "why": {
+    "correct": "$N'(t) = 18t - \\frac{3}{4}t^2$, and one more step gives $N''(t) = 18 - \\frac{3}{2}t$."
+   },
+   "expr": {
+    "answer": "18-3t/2",
+    "lhs": "N''(t) =",
+    "vars": [
+     "t"
+    ],
+    "mistakes": [
+     {
+      "expr": "18t-3t^2/4",
+      "why": "That is $N'(t)$. Differentiate once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-2",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what time $t$, in hours, does the graph of $N$ have its inflection point?",
+   "stimulus": "concavity-second-test-s1",
+   "why": {
+    "correct": "$N''(t) = 18 - \\frac{3}{2}t$ is 0 at $t = 12$. It is positive before and negative after, so the concavity changes there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is where $N'(t) = 0$. The inflection point belongs to $N''$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-3",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the greatest rate of reconnection, in homes per hour?",
+   "stimulus": "concavity-second-test-s1",
+   "why": {
+    "correct": "The rate $N'$ increases until $t = 12$ and decreases after that. So the greatest rate is $N'(12) = 216 - 108 = 108$ homes per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "9x^2-x^3/4",
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 864,
+      "why": "That is the number of homes at 12 hours. The rate is the derivative."
+     },
+     {
+      "value": 12,
+      "why": "That is the time. Put it into $N'$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-4",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens between 12 and 24 hours?",
+   "stimulus": "concavity-second-test-s1",
+   "options": [
+    "The number of homes with power goes down",
+    "Homes are reconnected faster and faster",
+    "The number still grows, but more slowly each hour",
+    "Nothing changes, since the work is finished"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first derivative tells you if the total grows. The second tells you if the growth speeds up or slows down.",
+    "options": [
+     "$N' \\gt 0$ until 24 hours, so the number still goes up.",
+     "$N'' \\lt 0$ there, so the rate falls.",
+     "Right: $N' \\gt 0$ and $N'' \\lt 0$. The graph rises and is concave down.",
+     "864 more homes get power in this time."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-5",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which point is $f' \\gt 0$ and $f'' \\lt 0$?",
+   "stimulus": "concavity-second-test-s2",
+   "options": [
+    "$P$",
+    "$Q$",
+    "$R$",
+    "$S$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read two things separately: up or down, cup or cap.",
+    "options": [
+     "Right: the curve rises there and bends like a cap.",
+     "The curve bends like a cap there, but it is falling.",
+     "The curve falls there and bends like a cup.",
+     "The curve rises there, but it bends like a cup."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-6",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which point is the slope negative and increasing?",
+   "stimulus": "concavity-second-test-s2",
+   "options": [
+    "$P$",
+    "$Q$",
+    "$R$",
+    "$S$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Slope negative means falling. Slope increasing means concave up.",
+    "options": [
+     "The slope is positive there.",
+     "The slope is negative there, but it is becoming steeper downward, so it decreases.",
+     "Right: the curve falls less and less steeply. The slope climbs toward 0.",
+     "The slope is increasing there, but it is positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-7",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between which neighbors is there an inflection point? Select all that apply.",
+   "stimulus": "concavity-second-test-s2",
+   "options": [
+    "$P$ and $Q$",
+    "$Q$ and $R$",
+    "$R$ and $S$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A turn is a change of direction. An inflection point is a change of bending. They are at different places here.",
+    "options": [
+     "Both lie on the cap. Between them is the top, where the slope is 0.",
+     "Right: the bend changes from cap to cup, where the fall is steepest.",
+     "Both lie in the cup. Between them is the bottom."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-8",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "You draw the tangent line at $S$. Where does it lie near $S$?",
+   "stimulus": "concavity-second-test-s2",
+   "options": [
+    "Above the curve",
+    "Below the curve",
+    "Above on the left and below on the right",
+    "On the curve, since both have the same slope"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cup rests on its tangent lines. A cap hangs under them.",
+    "options": [
+     "That happens where the curve is concave down.",
+     "Right: at $S$ the curve is concave up and bends away upward on both sides.",
+     "A tangent line crosses the curve like this at an inflection point.",
+     "They share the slope at $S$, but then the curve bends away."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-9",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that a graph is concave up on an interval?",
+   "options": [
+    "The graph rises on this interval",
+    "The graph lies above the $x$-axis",
+    "The graph has a lowest point there",
+    "Its slopes increase from left to right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Concave up means $f'$ is increasing. When $f''$ exists, look for $f'' \\gt 0$.",
+    "options": [
+     "A cup falls on its left side and is concave up there too.",
+     "Bending has nothing to do with height.",
+     "$e^x$ is concave up on the whole line and has no lowest point.",
+     "Right: that is the same as $f'$ being an increasing function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-10",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which $x$ does the graph of $f(x) = x^2 + \\frac{8}{x}$ have an inflection point?",
+   "why": {
+    "correct": "$f''(x) = 2 + \\frac{16}{x^3}$ is 0 when $x^3 = -8$, so at $x = -2$. It is positive to the left of −2 and negative between −2 and 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The bending changes at 0 as well, but there is no point of the graph there."
+     },
+     {
+      "value": 2,
+      "why": "$2 + \\frac{16}{x^3} = 0$ needs a negative cube: $x^3 = -8$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-11",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The second derivative of $f$ is $f''(x) = x(x - 2)^2(x + 3)$. Where does the graph have an inflection point? Select all that apply.",
+   "options": [
+    "−3",
+    "0",
+    "2",
+    "−2"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "$f'' = 0$ gives candidates. The change of sign decides.",
+    "options": [
+     "Right: the factor $x + 3$ changes its sign there.",
+     "Right: the factor $x$ changes its sign there.",
+     "The factor is squared, so $f''$ is positive on both sides.",
+     "$f''(-2)$ is not 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-12",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bell-shaped curve $y = e^{-x^2/(2s^2)}$, with a constant $s \\gt 0$, has two inflection points. Find the positive $x$-coordinate in terms of $s$.",
+   "why": {
+    "correct": "$y' = -\\frac{x}{s^2}y$ and $y'' = \\left(\\frac{x^2}{s^4} - \\frac{1}{s^2}\\right)y$. This is 0 when $x^2 = s^2$, so at $x = s$."
+   },
+   "expr": {
+    "answer": "s",
+    "lhs": "x =",
+    "vars": [
+     "s"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "s^2",
+      "why": "From $\\frac{x^2}{s^4} = \\frac{1}{s^2}$ you get $x^2 = s^2$. Take the root."
+     },
+     {
+      "expr": "1/s",
+      "why": "Multiply $\\frac{x^2}{s^4} = \\frac{1}{s^2}$ by $s^4$ to see $x^2 = s^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-13",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f(x) = x^2\\ln x$ has its critical number at $c = e^{-1/2}$. Find $f''(c)$.",
+   "why": {
+    "correct": "$f'(x) = 2x\\ln x + x$ and $f''(x) = 2\\ln x + 3$. At $c$, $\\ln c = -\\frac{1}{2}$, so $f''(c) = -1 + 3 = 2$. It is positive, so $f(c)$ is a local minimum."
+   },
+   "numeric": {
+    "from": {
+     "fn": "secondAt",
+     "args": [
+      "x^2*ln(x)",
+      {
+       "fn": "exp",
+       "args": [
+        -0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Differentiate $2x\\ln x + x$ fully: $2\\ln x + 2 + 1$."
+     },
+     {
+      "value": 3,
+      "why": "$\\ln c$ is $-\\frac{1}{2}$, not 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-14",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f'(0) = 0$ and $f''(0) = 0$. What is true at 0?",
+   "options": [
+    "The second derivative test gives no information",
+    "There is an inflection point",
+    "There is neither a maximum nor a minimum",
+    "The function is constant near 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Go back to the sign of $f'$ on both sides of 0.",
+    "options": [
+     "Right: $x^4$, $-x^4$ and $x^3$ all fit, and they behave in three different ways.",
+     "$x^4$ fits these facts and has none.",
+     "$x^4$ fits these facts and has a minimum.",
+     "$x^3$ fits these facts and is not constant."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-15",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f''(x) \\gt 0$ for each real $x$, and $f'(2) = 0$. What can you say about $f(2)$?",
+   "options": [
+    "It is a local maximum",
+    "It is a local minimum, and there may be a lower value far away",
+    "It is an inflection point",
+    "It is the absolute minimum"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When a graph is concave up everywhere, a level spot is the lowest place of all.",
+    "options": [
+     "For that the graph would bend like a cap.",
+     "The graph is one single cup, so it does not come down again.",
+     "$f''$ does not change its sign.",
+     "Right: $f'$ increases on the whole line, so it is negative before 2 and positive after it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-16",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f(3) = 5$ and $f'(3) = 2$, and the graph is concave down everywhere. What do you know about $f(4)$?",
+   "options": [
+    "$f(4) = 7$",
+    "$f(4) \\lt 7$",
+    "$f(4) \\gt 7$",
+    "$f(4) \\lt 5$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Concavity tells you on which side of the curve the tangent line is.",
+    "options": [
+     "That is the height of the tangent line at 4.",
+     "Right: the curve lies under its tangent line, which has height 7 at $x = 4$.",
+     "The curve bends down, away from the tangent line.",
+     "The curve may keep rising for a while. It just rises less than the line."
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-17",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The graph of $y = x^3 + ax^2 + 7x$ has its inflection point at $x = 2$. Find $a$.",
+   "why": {
+    "correct": "$y'' = 6x + 2a$. At 2 this is $12 + 2a = 0$, so $a = -6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        -6,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Watch the sign: $2a = -12$."
+     },
+     {
+      "value": -12,
+      "why": "That is $2a$. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-concavity-second-test-18",
+   "unit": "graph-behavior",
+   "topic": "concavity-second-test",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper writes: \"The number of patients on the waiting list is still going up, but the worst is over: the rise is slowing.\" Let $W(t)$ be the length of the list. Translate.",
+   "why": {
+    "correct": "Everyday phrases such as \"slowing\", \"leveling off\" and \"picking up speed\" are about the second derivative."
+   },
+   "specific": {
+    "frame": "The list is getting longer, so W ′ is ___. The rise is slowing, so W ″ is ___. The graph of W is ___ and ___.",
+    "slots": {
+     "a": {
+      "label": "W ′",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number is still going up."
+      }
+     },
+     "b": {
+      "label": "W ″",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the list would grow faster and faster."
+      }
+     },
+     "c": {
+      "label": "Direction",
+      "options": [
+       "rising",
+       "falling"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A positive slope means that the graph goes up."
+      }
+     },
+     "d": {
+      "label": "Bend",
+      "options": [
+       "concave down",
+       "concave up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Slopes that get smaller belong to a cap."
+      }
+     }
+    },
+    "model": "The list is getting longer, so W ′ is positive. The rise is slowing, so W ″ is negative. The graph of W is rising and concave down."
+   }
+  }
+ ]
+}
