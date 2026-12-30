@@ -1,11 +1,27 @@
 {
  "stimuli": {
   "geometric-series-s1": {
-   "kind": "visual",
-   "title": "A swinging kitchen door",
-   "text": "A kitchen door swings through its frame and back. The first swing sweeps an angle of 90°. Because of friction each swing sweeps 80% of the angle of the swing before. In the model this goes on without an end.",
+   "kind": "quantitative",
+   "title": "A swinging lamp",
+   "text": "Somebody bumps into a hanging lamp. The first swing, from one side to the other, is an arc of 60 cm. Because of friction each swing has 70% of the length of the swing before. In the model this goes on without an end.",
    "invented": true,
-   "figure": "geometric-series-door"
+   "table": {
+    "caption": "The first three swings",
+    "cols": [
+     "Swing",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "Length in cm",
+      "60",
+      "42",
+      "29.4"
+     ]
+    ]
+   }
   },
   "geometric-series-s2": {
    "kind": "quantitative",
@@ -48,40 +64,41 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many degrees does the door sweep in all swings together?",
+   "q": "How many centimeters are all swings together?",
    "stimulus": "geometric-series-s1",
    "why": {
-    "correct": "The first term is 90 and the ratio is 0.8: $\\frac{90}{1 - 0.8} = \\frac{90}{0.2} = 450$ degrees."
+    "correct": "The first term is 60 and the ratio is 0.7: $\\frac{60}{1 - 0.7} = \\frac{60}{0.3} = 200$ cm."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      90,
+      60,
       {
        "fn": "sub",
        "args": [
         1,
-        0.8
+        0.7
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "degrees",
+    "unit": "cm",
     "askUnit": false,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 112.5,
-      "why": "You divided by the ratio. Divide by $1 - r = 0.2$."
+      "value": 85.7,
+      "why": "You divided by the ratio. Divide by $1 - r = 0.3$."
      },
      {
-      "value": 72,
+      "value": 42,
       "why": "That is the second swing only."
      },
      {
-      "value": 360,
-      "why": "$\\frac{72}{0.2}$ leaves out the first swing."
+      "value": 140,
+      "why": "$\\frac{42}{0.3}$ leaves out the first swing."
      }
     ]
    }
@@ -94,16 +111,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many degrees are the first five swings together? Round to one decimal.",
+   "q": "How many centimeters are the first five swings together? Round to one decimal.",
    "stimulus": "geometric-series-s1",
    "why": {
-    "correct": "$S_5 = 90 \\cdot \\frac{1 - 0.8^5}{1 - 0.8} = 450(1 - 0.32768) \\approx 302.5$ degrees."
+    "correct": "$S_5 = 60 \\cdot \\frac{1 - 0.7^5}{1 - 0.7} = 200(1 - 0.16807) \\approx 166.4$ cm."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      450,
+      200,
       {
        "fn": "sub",
        "args": [
@@ -111,7 +128,7 @@
         {
          "fn": "pow",
          "args": [
-          0.8,
+          0.7,
           5
          ]
         }
@@ -120,17 +137,17 @@
      ]
     },
     "prob": false,
-    "unit": "degrees",
+    "unit": "cm",
     "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 265.7,
-      "why": "You used $0.8^4$. Five terms need $r^5$."
+      "value": 152,
+      "why": "You used $0.7^4$. Five terms need $r^5$."
      },
      {
-      "value": 29.5,
-      "why": "That is the fifth swing times 0.8, a single term."
+      "value": 10.1,
+      "why": "That is the fifth swing times 0.7, a single term."
      }
     ]
    }
@@ -143,16 +160,16 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Which swing is the first one that sweeps less than 10°? Give its number.",
+   "q": "Which swing is the first one that is shorter than 5 cm? Give its number.",
    "stimulus": "geometric-series-s1",
    "why": {
-    "correct": "Swing $n$ sweeps $90(0.8)^{n-1}$ degrees. This is below 10 when $(n - 1)\\ln 0.8 \\lt \\ln\\frac{1}{9}$, so $n - 1 \\gt 9.85$. The first one is $n = 11$, with $90(0.8)^{10} \\approx 9.7$ degrees."
+    "correct": "Swing $n$ has the length $60(0.7)^{n-1}$ cm. This is below 5 when $(n - 1)\\ln 0.7 \\lt \\ln\\frac{1}{12}$, so $n - 1 \\gt 6.97$. The first one is $n = 8$, with $60(0.7)^7 \\approx 4.9$ cm."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      10,
+      7,
       1
      ]
     },
@@ -160,12 +177,12 @@
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 10,
-      "why": "Swing 10 has the exponent 9 and still sweeps 12.1 degrees."
+      "value": 7,
+      "why": "Swing 7 has the exponent 6 and is still 7.1 cm long."
      },
      {
       "value": 5,
-      "why": "The swings do not shrink by the same number of degrees each time."
+      "why": "The swings do not shrink by the same number of centimeters each time."
      }
     ]
    }
@@ -178,21 +195,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What does the sum of 450° tell you?",
+   "q": "What does the sum of this series tell you?",
    "stimulus": "geometric-series-s1",
    "options": [
-    "The door stops after exactly 450 swings",
-    "The door ends 450° away from where it started",
-    "However long you wait, the angles never add up to more than 450°",
-    "The door sweeps 450° with each swing after a while"
+    "The number of swings until the lamp stops moving",
+    "How far from its first position the lamp comes to rest",
+    "A length that the swings together never pass",
+    "The length of each swing after a while"
    ],
    "correct": 2,
    "why": {
     "correct": "The sum is the limit of the partial sums.",
     "options": [
-     "The number is an angle, not a count.",
-     "It swings back and forth. It ends in its frame, 50° from the start.",
-     "Right: the partial sums rise toward 450 and do not pass it.",
+     "The sum is a length, not a count.",
+     "The lamp swings back and forth. It comes to rest at its lowest point, about 35 cm from the start.",
+     "Right: the partial sums rise toward 200 cm and do not pass it.",
      "The single swings shrink to 0."
     ]
    }
@@ -496,8 +513,8 @@
       "why": "In $\\frac{481}{999}$ the 4 would repeat as well."
      },
      {
-      "value": 0.4891,
-      "why": "The first block is 0.081, not 0.0882 or 0.09."
+      "value": 1.218182,
+      "why": "The block 81 starts one place later. $0.0818181\\dots$ is $\\frac{0.081}{0.99}$, not $\\frac{0.81}{0.99}$."
      }
     ]
    }
