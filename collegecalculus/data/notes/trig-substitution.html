@@ -1,0 +1,57 @@
+<p>What is the area under $y = \sqrt{9 - x^2}$ from $-3$ to 3? You know it without calculus: it is half a circle, so $\frac{9\pi}{2}$. But which antiderivative produces a $\pi$? No substitution of the usual kind helps, because no factor $x$ stands beside the root. The circle itself gives the hint. Points on a circle are described best by an angle.</p>
+
+<h2>Let x be a trig function</h2>
+<p>In a <b>trigonometric substitution</b> you do not name a piece of the integrand $u$. You go the other way and replace $x$ itself by a trig function of a new variable $\theta$. With $x = 3\sin\theta$ the root collapses:</p>
+<p>$$\sqrt{9 - 9\sin^2\theta} = \sqrt{9\cos^2\theta} = 3\cos\theta$$</p>
+<p>Three identities serve three kinds of roots. In each case $a \gt 0$.</p>
+<table class="compare">
+<thead><tr><th>Root</th><th>Substitute</th><th>The root becomes</th><th>Angles</th></tr></thead>
+<tbody>
+<tr><th>$\sqrt{a^2 - x^2}$</th><td>$x = a\sin\theta$</td><td>$a\cos\theta$</td><td>$-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$</td></tr>
+<tr><th>$\sqrt{a^2 + x^2}$</th><td>$x = a\tan\theta$</td><td>$a\sec\theta$</td><td>$-\frac{\pi}{2} \lt \theta \lt \frac{\pi}{2}$</td></tr>
+<tr><th>$\sqrt{x^2 - a^2}$</th><td>$x = a\sec\theta$</td><td>$a\tan\theta$</td><td>$0 \le \theta \lt \frac{\pi}{2}$ for $x \ge a$</td></tr>
+</tbody>
+</table>
+<p>The last column matters. On these intervals the function in the third column is not negative, so you may drop the bars in $|\cos\theta|$ and its relatives. For the secant and negative $x$, books choose different intervals. If you need that side, check the sign with care or use symmetry.</p>
+
+<h2>The way back: draw a triangle</h2>
+<p>At the end the answer has to be in $x$ again. A <b>reference triangle</b> does this without any algebra. Write the substitution as a ratio, such as $\sin\theta = \frac{x}{3}$, and label two sides. The Pythagorean theorem gives the third side, and it is always the root you started with.</p>
+<figure id="fig-triangles" data-fig="trig-substitution-triangles"><figcaption>The three substitutions for a = 2. In each triangle one side is the root.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a sine substitution.</b> Find $\int \frac{\sqrt{9 - x^2}}{x^2}\,dx$ for $0 \lt x \lt 3$.</p>
+<p><b>1. Substitute:</b> $x = 3\sin\theta$, $dx = 3\cos\theta\,d\theta$, and the root is $3\cos\theta$.</p>
+<p><b>2. Simplify:</b> $\int \frac{3\cos\theta \cdot 3\cos\theta}{9\sin^2\theta}\,d\theta = \int \cot^2\theta\,d\theta$.</p>
+<p><b>3. Integrate:</b> $\cot^2\theta = \csc^2\theta - 1$, so you get $-\cot\theta - \theta + C$.</p>
+<p><b>4. Triangle:</b> opposite side $x$, hypotenuse 3, adjacent side $\sqrt{9 - x^2}$. So $\cot\theta = \frac{\sqrt{9 - x^2}}{x}$.</p>
+<p><b>5. Answer:</b> $-\frac{\sqrt{9 - x^2}}{x} - \arcsin\frac{x}{3} + C$.</p>
+</div>
+<p>If you meet $\sin 2\theta$ on the way back, first write it as $2\sin\theta\cos\theta$. The triangle shows $\theta$, not $2\theta$. With a definite integral you can skip the triangle: change the limits to angles and stay there.</p>
+
+<h2>The length of a parabola</h2>
+<div class="worked">
+<p><b>Worked problem: a tangent substitution with limits.</b> The length of $y = x^2$ from 0 to 1 is $L = \int_0^1 \sqrt{1 + 4x^2}\,dx$. Find it.</p>
+<p><b>1. Substitute:</b> $2x = \tan\theta$, so $dx = \frac{1}{2}\sec^2\theta\,d\theta$ and the root is $\sec\theta$.</p>
+<p><b>2. Limits:</b> $\theta$ runs from 0 to $\theta_1 = \arctan 2$. There $\tan\theta_1 = 2$ and $\sec\theta_1 = \sqrt{5}$.</p>
+<p><b>3. Integrate:</b> $\frac{1}{2}\int_0^{\theta_1} \sec^3\theta\,d\theta = \frac{1}{4}\Big[\sec\theta\tan\theta + \ln|\sec\theta + \tan\theta|\Big]_0^{\theta_1}$.</p>
+<p><b>4. Value:</b> $L = \frac{1}{4}(2\sqrt{5} + \ln(\sqrt{5} + 2)) \approx 1.48$.</p>
+</div>
+<p>That is a little more than $\sqrt{2} \approx 1.41$, the straight distance between the two ends. Good.</p>
+<p>For roots with a plus sign, some books use $x = a\sinh t$ instead of the tangent. Then the answer appears as an inverse hyperbolic sine, for example $\int \frac{1}{\sqrt{x^2 + a^2}}\,dx = \sinh^{-1}\frac{x}{a} + C$. The logarithm form is the same function up to a constant.</p>
+
+<h2>A term with x under the root</h2>
+<p>None of the three patterns fits $\sqrt{x^2 + 6x + 5}$. <b>Completing the square</b> repairs that. Take half of the coefficient of $x$, square it, add it and subtract it:</p>
+<p>$$x^2 + 6x + 5 = (x^2 + 6x + 9) - 9 + 5 = (x + 3)^2 - 4$$</p>
+<p>With $u = x + 3$ you have $\sqrt{u^2 - 4}$, a secant case. If $x^2$ has a minus sign, take it out first: $7 - 6x - x^2 = 7 - (x^2 + 6x) = 16 - (x + 3)^2$. The same step helps without a root. $\int \frac{1}{(x + 3)^2 + 4}\,dx$ is an arctangent.</p>
+
+<h2>A rug and its hidden part</h2>
+<figure id="fig-rug" data-fig="trig-substitution-rug"><figcaption>Vertical strips of height 2√(25 − x²) add up to the hidden area.</figcaption></figure>
+<p>Pieces of a circle that are cut off by a line come up in practice: a rug under furniture, a pipe that is partly filled, a window behind a snowdrift. Each time the area is an integral of $\sqrt{a^2 - x^2}$, and you will work one out in the questions.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting $dx$.</b> The factor $a\cos\theta$ or $a\sec^2\theta$ changes the whole integral.</li>
+<li><b>Using $a^2$ where $a$ belongs.</b> For $25 - x^2$ take $5\sin\theta$.</li>
+<li><b>Stopping at $\theta$.</b> An indefinite integral in $x$ needs an answer in $x$.</li>
+<li><b>Not looking first.</b> $\int x\sqrt{9 - x^2}\,dx$ needs only $u = 9 - x^2$.</li>
+<li><b>Splitting a root.</b> $\sqrt{x^2 + 9}$ is not $x + 3$.</li>
+</ul>
