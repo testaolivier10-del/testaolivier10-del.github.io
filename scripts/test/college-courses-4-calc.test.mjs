@@ -17,6 +17,12 @@ test('typed expressions', () => {
   assert.ok(ok({ answer: '(e^x-e^-x)/2' }, 'sinh x')); assert.ok(ok({ answer: 'ln(x+sqrt(x^2+1))' }, 'sinh^-1(x)')); assert.ok(ok({ answer: 'sin(h)', vars: ['h'] }, 'sinh'));
   assert.ok(ok({ answer: 'x^2/2', mode: 'constant' }, '0.5x^2 + C')); assert.ok(!ok({ answer: 'x^2/2', mode: 'constant' }, '0.5x^2')); assert.ok(isProblem({ type: 'expr' }));
 });
+test('typed expressions: ask instead of marking wrong', () => {
+  const g = (a, t) => Cas.grade({ expr: { answer: a } }, t);
+  for (const [a, t] of [['32/3', '10 2/3'], ['sqrt(x)*e^x', '√x e^x']]) assert.equal(g(a, t).valid, false, t);
+  for (const [a, t] of [['sin(sqrt(x))', 'sin √x'], ['x^(1/3)', '∛x'], ['1/8', '0.125'], ['sin(x)/2', 'sin x/2']]) assert.ok(g(a, t).correct, t);
+  for (const [a, t] of [['pi', '3.14159'], ['pi/12', '0.2618']]) assert.equal(g(a, t).correct, false, t);
+});
 test('nutrition and social data recipes', () => {
   near(N, 'kcal', [50, 10, 8, 0], 312); near(N, 'nitrogenBalance', [75, 8], 0); near(N, 'gramsFor', [50, 2000, 4], 250);
   near(S, 'spread', [[2, 4, 6]], 2); near(S, 'dependencyRatio', [30, 20, 100], 50); near(S, 'median', [[1, 9, 4, 2]], 3);

@@ -45,7 +45,7 @@
   function normalize(s){
     s = String(s == null ? '' : s);
     s = s.replace(/[−–—]/g, '-').replace(/[×·⋅•∙]/g, '*').replace(/÷/g, '/').replace(/π/g, ' pi ').replace(/\*\*/g, '^')
-      .replace(/θ/g, ' theta ').replace(/√/g, ' sqrt ').replace(/[[{]/g, '(').replace(/[\]}]/g, ')');
+      .replace(/θ/g, ' theta ').replace(/√/g, ' sqrt ').replace(/∛/g, ' cbrt ').replace(/[[{]/g, '(').replace(/[\]}]/g, ')');
     s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function(m){ return '^(' + m.replace(/./g, function(c){ return SUPS[c]; }) + ')'; });
     return s;
   }
@@ -119,7 +119,11 @@
       var a = unary();
       for(;;){
         if(is('*') || is('/')){ var op = next().t; a = { k: op === '*' ? 'mul' : 'div', a: a, b: unary() }; }
-        else if(startsFactor(false)) a = { k: 'mul', a: a, b: power(), imp: true };
+        else if(startsFactor(false)){
+          // 10 2/3 is a mixed number on paper and 10 times 2/3 here: ask.
+          if(is('num') && toks[p - 1].t === 'num') throw new ExprError('Two numbers stand side by side. Type a mixed number as 32/3 or 10 + 2/3, and use * to multiply.', peek().at);
+          a = { k: 'mul', a: a, b: power(), imp: true };
+        }
         else return a;
       }
     }
@@ -137,6 +141,8 @@
     // The argument of a function written without brackets: the product of
     // factors that follows, stopping at the next function.
     function bareArg(){
+      // sin √x, ln cos x: a function right after a function acts first.
+      if(is('fn')) return power();
       if(!startsFactor(true) && !is('-')) throw new ExprError('A function needs something to act on.', peek() ? peek().at : -1);
       var a = is('-') ? (next(), { k: 'neg', a: power() }) : power();
       while(startsFactor(true)) a = { k: 'mul', a: a, b: power(), imp: true };
@@ -179,7 +185,11 @@
         }
         var arg;
         if(is('(')){ next(); arg = expr(); expect(')', 'A bracket is not closed after ' + k.v + '.'); }
-        else arg = bareArg();
+        else {
+          arg = bareArg();
+          // √x e^x could be (√x)e^x or √(x e^x): ask, never mark it wrong.
+          if((f === 'sqrt' || f === 'cbrt') && arg.k === 'mul') throw new ExprError('Put brackets around what is under the root, such as sqrt(x) e^x or sqrt(2x).', k.at);
+        }
         var node = { k: 'fn', f: f, a: arg };
         if(base) node = { k: 'div', a: { k: 'fn', f: 'ln', a: arg }, b: { k: 'fn', f: 'ln', a: base }, logBase: base, arg: arg };
         return powr ? { k: 'pow', a: node, b: powr, fnPow: true } : node;
@@ -428,8 +438,10 @@
       var asLn = compare(String(typed).replace(/log(?!\s*_)/gi, 'ln'), E.answer, opts);
       if(asLn.valid && asLn.equal && (!needC || asLn.hasC)){ correct = true; notes.push('Your log was read as the natural logarithm, ln, as many books write it.'); }
     }
+    var kt = parse(String(E.answer), { vars: vars }), fixed = vars.every(function(v){ return !uses(kt, v); });
+    // A long decimal (3.14159 for pi) is still rounded.
+    if(correct && fixed && /\.\d{3}/.test(String(typed)) && Math.abs(res.diff) > 1e-12 * Math.max(1, Math.abs(number(E.answer)))){ correct = false; res.exact = false; res.constant = true; }
     if(!correct && !notes.length){
-      var kt = parse(String(E.answer), { vars: vars }), fixed = vars.every(function(v){ return !uses(kt, v); });
       (E.mistakes || []).some(function(m){
         var r = compare(String(typed), m.expr, { vars: vars, domain: m.domain || E.domain, mode: m.mode || mode, seed: E.seed });
         if(r.valid && r.equal){ mistake = m; return true; }
@@ -440,8 +452,11 @@
       else if(fixed && !res.exact && res.constant && Math.abs(res.diff) <= 0.005 * Math.abs(number(E.answer))) notes.push('That is a rounded decimal. Type the exact value, such as pi/6 or sqrt(3)/2.');
       else if(fixed) notes.push('Not this value. Check the steps one at a time.');
       else if(res.sign) notes.push('The size is right but the sign is wrong everywhere. Check a minus sign.');
+      else if(res.factor != null && Math.abs(res.factor - 1) < 0.005) notes.push('Very close: a number in your answer looks rounded. Type the exact value.');
       else if(res.factor != null) notes.push('Your answer is ' + niceNum(res.factor) + ' times the right one everywhere. Check for a constant factor you dropped or added.');
       else if(mode === 'exact' && res.constant) notes.push('Your answer differs from the right one by a constant (' + niceNum(res.diff) + '). Check the constant term.');
+      if(!mistake && new RegExp('(?:' + FUNCS.join('|') + ')\\s*[^(\\s+*/|_^-]+\\s*/', 'i').test(normalize(typed))) notes.push('Without brackets, sin x/2 is read as (sin x)/2. If you meant sin(x/2), type the brackets.');
+      if(!notes.length) notes.push('This is not equal to the right answer. Look at how your answer was read, then check the steps one at a time.');
     }
     return { valid: true, correct: correct, score: correct ? 1 : 0, notes: notes, mistake: mistake, tex: res.tex };
   }
