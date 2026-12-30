@@ -2507,7 +2507,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "who regulates food explained"
   },
@@ -12815,6 +12819,89 @@
    "taughtIn": "food-biotechnology",
    "dependsOn": [
     "genetic-engineering"
+   ]
+  },
+  {
+   "id": "fda-food",
+   "term": "Food and Drug Administration (food side)",
+   "aliases": [],
+   "taughtIn": "food-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "fsis",
+   "term": "Food Safety and Inspection Service",
+   "aliases": [
+    "FSIS"
+   ],
+   "taughtIn": "food-regulation",
+   "dependsOn": [
+    "fda-food"
+   ]
+  },
+  {
+   "id": "food-recall",
+   "term": "food recall",
+   "aliases": [
+    "food recalls"
+   ],
+   "taughtIn": "food-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "recall-class",
+   "term": "Class I recall",
+   "aliases": [
+    "Class II recall",
+    "Class III recall"
+   ],
+   "taughtIn": "food-regulation",
+   "dependsOn": [
+    "food-recall"
+   ]
+  },
+  {
+   "id": "haccp",
+   "term": "HACCP (hazard analysis and critical control points)",
+   "aliases": [
+    "HACCP",
+    "critical control point",
+    "critical control points",
+    "critical limit",
+    "critical limits"
+   ],
+   "taughtIn": "food-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "fsma",
+   "term": "Food Safety Modernization Act",
+   "aliases": [
+    "FSMA"
+   ],
+   "taughtIn": "food-regulation",
+   "dependsOn": [
+    "haccp"
+   ]
+  },
+  {
+   "id": "traceability",
+   "term": "traceability",
+   "aliases": [],
+   "taughtIn": "food-regulation",
+   "dependsOn": [
+    "food-recall"
+   ]
+  },
+  {
+   "id": "food-code",
+   "term": "FDA Food Code",
+   "aliases": [
+    "Food Code"
+   ],
+   "taughtIn": "food-regulation",
+   "dependsOn": [
+    "fda-food"
    ]
   }
  ],
