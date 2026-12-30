@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "vitamin-k-s1": {
+   "kind": "quantitative",
+   "title": "Vitamin K on the plate",
+   "text": "The Adequate Intake is 120 mcg a day for men and 90 mcg for women.",
+   "source": "NIH Office of Dietary Supplements, vitamin K fact sheet, 2026",
+   "table": {
+    "caption": "Vitamin K in four foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Vitamin K (mcg)"
+    ],
+    "rows": [
+     [
+      "Collards, boiled",
+      "1/2 cup",
+      "530"
+     ],
+     [
+      "Spinach, raw",
+      "1 cup",
+      "145"
+     ],
+     [
+      "Broccoli, boiled",
+      "1/2 cup",
+      "110"
+     ],
+     [
+      "Salmon, cooked",
+      "3 oz",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  "vitamin-k-s2": {
+   "kind": "quantitative",
+   "title": "Six weeks on warfarin",
+   "text": "An invented patient takes the same dose of warfarin each day. For this patient the doctor wants an INR between 2.0 and 3.0. A higher INR means slower clotting.",
+   "invented": true,
+   "table": {
+    "caption": "Food and INR (invented data for practice)",
+    "cols": [
+     "Week",
+     "Vitamin K from food (mcg a day)",
+     "INR"
+    ],
+    "rows": [
+     [
+      "1",
+      "110",
+      "2.5"
+     ],
+     [
+      "2",
+      "105",
+      "2.4"
+     ],
+     [
+      "3",
+      "420 (a \"green smoothie\" week)",
+      "1.5"
+     ],
+     [
+      "4",
+      "115",
+      "2.4"
+     ],
+     [
+      "5",
+      "20 (ill, ate little)",
+      "4.1"
+     ],
+     [
+      "6",
+      "110",
+      "2.6"
+     ]
+    ]
+   }
+  },
+  "vitamin-k-s3": {
+   "kind": "quantitative",
+   "title": "Which part of the clotting fails?",
+   "text": "A lab times how long it takes for blood plasma to clot. The three people are invented and take no medicine. The usual time is 11 to 14 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "Clotting time before and after vitamin K (invented data for practice)",
+    "cols": [
+     "Person",
+     "Clotting time (s)",
+     "After a shot of vitamin K (s)",
+     "Known history"
+    ],
+    "rows": [
+     [
+      "Mila, 3 days old",
+      "24",
+      "13",
+      "Born at home, no vitamin K at birth"
+     ],
+     [
+      "Hugo, 58",
+      "23",
+      "22",
+      "Severe cirrhosis"
+     ],
+     [
+      "Rosa, 41",
+      "21",
+      "12",
+      "Bile duct blocked for weeks"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vitamin-k-1",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the best known job of vitamin K?",
+   "options": [
+    "It helps the eyes to see at night",
+    "It lets blood clot",
+    "It carries oxygen in red blood cells",
+    "It is a part of coenzyme A"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The K comes from \"Koagulation\", the German word for clotting.",
+    "options": [
+     "That is vitamin A.",
+     "Right: several clotting proteins need it.",
+     "That is hemoglobin.",
+     "That is pantothenic acid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-2",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the AI for men does a cup of raw spinach give?",
+   "stimulus": "vitamin-k-s1",
+   "why": {
+    "correct": "$\\frac{145}{120} \\times 100 = 121\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      145,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        145,
+        90
+       ]
+      },
+      "why": "That is the AI for women."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        145
+       ]
+      },
+      "why": "Turned around. The amount eaten goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-3",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many half cups of broccoli bring as much vitamin K as half a cup of collards?",
+   "stimulus": "vitamin-k-s1",
+   "why": {
+    "correct": "$\\frac{530}{110} = 4.8$ half cups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      530,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        530,
+        110
+       ]
+      },
+      "why": "That is the difference in micrograms. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-4",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the foods with much vitamin K have in common?",
+   "stimulus": "vitamin-k-s1",
+   "options": [
+    "They are green",
+    "They are rich in fat",
+    "They come from the sea",
+    "They are rich in protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The darker the leaf, the more it usually has. Soybean and canola oil have some too.",
+    "options": [
+     "Right: phylloquinone sits where leaves catch light.",
+     "Leaves have almost no fat.",
+     "Salmon has the least in the table.",
+     "Salmon has the most protein and hardly any vitamin K."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-5",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone eats the spinach raw with nothing on it. How would oil in the dressing change things?",
+   "stimulus": "vitamin-k-s1",
+   "options": [
+    "It would destroy the vitamin",
+    "It would add more vitamin K than the leaf holds",
+    "More of the vitamin would be absorbed",
+    "It would turn K1 into a B vitamin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The NIH gives 4 to 17% for spinach, compared with a tablet.",
+    "options": [
+     "Oil does not harm it.",
+     "A spoon of oil has far less.",
+     "Right: it is fat-soluble. From plain spinach only a small part gets in.",
+     "One vitamin does not become another."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-6",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened in week 3?",
+   "stimulus": "vitamin-k-s2",
+   "options": [
+    "Clotting got slower, with a risk of bleeding",
+    "The medicine worked better",
+    "Nothing of importance",
+    "Clotting got faster, with a risk of clots"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Warfarin blocks the reuse of vitamin K. A flood of new vitamin K gets around the block.",
+    "options": [
+     "The INR fell, so clotting got faster.",
+     "It worked less.",
+     "1.5 is below the goal of 2.0 to 3.0.",
+     "Right: much vitamin K works against warfarin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-7",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much vitamin K did the patient eat a day in week 3 as in week 1?",
+   "stimulus": "vitamin-k-s2",
+   "why": {
+    "correct": "$\\frac{420}{110} = 3.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      420,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        420,
+        110
+       ]
+      },
+      "why": "That is the difference in micrograms. For \"how many times\", divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-8",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which week was the risk of bleeding highest?",
+   "stimulus": "vitamin-k-s2",
+   "options": [
+    "Week 3",
+    "Week 5",
+    "Week 2",
+    "Week 6"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Illness, antibiotics and a poor appetite can all raise the INR.",
+    "options": [
+     "The INR was lowest then.",
+     "Right: with little vitamin K the INR rose to 4.1.",
+     "2.4 lies within the goal.",
+     "2.6 lies within the goal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-9",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should this patient be told about food?",
+   "stimulus": "vitamin-k-s2",
+   "options": [
+    "Keep vitamin K about the same",
+    "Avoid green vegetables",
+    "Eat as many greens as possible",
+    "Stop the medicine on days with salad"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Several newer blood thinners do not depend on vitamin K.",
+    "options": [
+     "Right: the dose is set to fit the usual diet.",
+     "They are healthy, and the dose can be adjusted to them.",
+     "A sudden rise lowers the effect of the medicine.",
+     "Nobody should change the dose without the clinic."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-10",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Rosa lack vitamin K?",
+   "stimulus": "vitamin-k-s3",
+   "options": [
+    "Bile destroys the vitamin",
+    "Her liver makes too much of it by itself",
+    "Without bile she absorbs little",
+    "She ate too much green food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The shot goes around the gut, and her liver then works normally.",
+    "options": [
+     "Bile helps to absorb it, and she has too little.",
+     "The liver uses it and does not make it.",
+     "Right: it is fat-soluble, so it needs bile.",
+     "That would raise it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-11",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The shot does not help Hugo. What does this suggest?",
+   "stimulus": "vitamin-k-s3",
+   "options": [
+    "He needs a green salad",
+    "His blood has too much vitamin K",
+    "His bones took up the vitamin",
+    "His liver fails to build the proteins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same slow clotting, and two different causes: a missing helper or a sick factory.",
+    "options": [
+     "Vitamin K by shot did not help, so more by mouth would not either.",
+     "That would not slow clotting.",
+     "That would not explain it.",
+     "Right: vitamin K only finishes them. The liver has to build them first."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-12",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the clotting time of Mila fall after the shot? Give a positive number.",
+   "stimulus": "vitamin-k-s3",
+   "why": {
+    "correct": "$\\frac{24 - 13}{24} \\times 100 = 46\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        13
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        24
+       ]
+      },
+      "why": "That is what is left. Take it away from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-13",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does nearly every newborn have little vitamin K?",
+   "options": [
+    "Newborns use it up by crying",
+    "Little crosses the placenta, and breast milk has little",
+    "Their blood does not need it",
+    "It is removed when the cord is cut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So babies get one shot of 0.5 to 1 mg at birth. The American Academy of Pediatrics has advised it since 1961.",
+    "options": [
+     "Crying does not use it.",
+     "Right: and the gut has few bacteria at first.",
+     "They need it, as all people do.",
+     "That does not take vitamins away."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-14",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three ounces of natto, a Japanese dish of fermented soybeans, have 850 mcg of vitamin K. For how many days would this equal the AI of a woman?",
+   "why": {
+    "correct": "$\\frac{850}{90} = 9.4$ days. The body does not store it that long, though."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      850,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        850,
+        120
+       ]
+      },
+      "why": "That is the AI for men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-15",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the vitamin at work in the liver.",
+   "why": {
+    "correct": "A protein in bone is changed in the same way."
+   },
+   "specific": {
+    "frame": "The liver builds a protein named ___. Vitamin K helps to change it so that it can hold ___. Then it can stick to the wound and start a ___.",
+    "slots": {
+     "a": {
+      "label": "Protein",
+      "options": [
+       "prothrombin",
+       "pepsin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That digests protein in the stomach."
+      }
+     },
+     "b": {
+      "label": "It can hold",
+      "options": [
+       "calcium",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the job of hemoglobin."
+      }
+     },
+     "c": {
+      "label": "It starts a",
+      "options": [
+       "clot",
+       "fever"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Clotting proteins do not cause fever."
+      }
+     }
+    },
+    "model": "The liver builds a protein named prothrombin. Vitamin K helps to change it so that it can hold calcium. Then it can stick to the wound and start a clot."
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-16",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a higher risk of a vitamin K lack? Select all that apply.",
+   "options": [
+    "A person whose fat absorption is poor",
+    "A person who eats salad daily",
+    "An athlete who sweats a lot",
+    "A person on antibiotics for many weeks who eats very little"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In healthy adults a lack is rare.",
+    "options": [
+     "Right: the four fat-soluble vitamins are lost with the fat.",
+     "Not right: that is a good source.",
+     "Not right: vitamin K does not leave in sweat.",
+     "Right: less from food and less from gut bacteria."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-k-17",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-k",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Vitamin K pills prevent broken bones.\" What is a fair answer? Select all that apply.",
+   "options": [
+    "It is proven for adults",
+    "Vitamin K has nothing to do with bone",
+    "Bone uses it, and pills have not clearly helped",
+    "High doses are known to be poisonous"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "People who take warfarin should not start such pills without asking.",
+    "options": [
+     "Not right: trials gave mixed results.",
+     "Not right: a bone protein needs it.",
+     "Right: having a job in bone is not proof that more helps.",
+     "Not right: no UL was set, since no harm was found from food or pills."
+    ]
+   }
+  }
+ ]
+}
