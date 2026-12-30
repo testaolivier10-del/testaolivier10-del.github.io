@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "calories-food-s1": {
+   "kind": "quantitative",
+   "title": "Burning a snack",
+   "text": "In an invented lab test, samples are burned in a sealed chamber that sits in 2.0 kg of water. All of the heat goes into the water.",
+   "invented": true,
+   "table": {
+    "caption": "Heat from burning three snacks (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Weight (g)",
+     "Rise in water temperature (°C)"
+    ],
+    "rows": [
+     [
+      "Dried banana chips",
+      "2.0",
+      "5.2"
+     ],
+     [
+      "Sunflower seeds",
+      "1.5",
+      "4.8"
+     ],
+     [
+      "Rice cracker",
+      "3.0",
+      "6.0"
+     ]
+    ]
+   }
+  },
+  "calories-food-s2": {
+   "kind": "quantitative",
+   "title": "The snack counter",
+   "text": "A campus shop lists what is in four invented snacks.",
+   "invented": true,
+   "table": {
+    "caption": "What is in each snack (invented data for practice)",
+    "cols": [
+     "Snack",
+     "Carbohydrate (g)",
+     "Protein (g)",
+     "Fat (g)",
+     "Alcohol (g)"
+    ],
+    "rows": [
+     [
+      "Trail mix, one bag",
+      "22",
+      "7",
+      "16",
+      "0"
+     ],
+     [
+      "Yogurt drink, one bottle",
+      "31",
+      "9",
+      "3",
+      "0"
+     ],
+     [
+      "Cheese and crackers, one pack",
+      "12",
+      "8",
+      "13",
+      "0"
+     ],
+     [
+      "Hard cider, one can",
+      "18",
+      "0",
+      "0",
+      "14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-calories-food-1",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"120 Calories\" on a US food label mean?",
+   "options": [
+    "120 kilocalories",
+    "120 small calories",
+    "120 kilojoules",
+    "120 grams of fuel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Calorie, kilocalorie and kcal are three names for one unit in nutrition. In everyday talk the capital C is often dropped.",
+    "options": [
+     "Right: the food Calorie is 1,000 small calories.",
+     "That would be enough to warm a tablespoon of water by 8 °C. A food label means a thousand times more.",
+     "120 kilocalories is about 500 kilojoules.",
+     "A Calorie measures energy. A gram measures weight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-2",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilocalories did the banana chips release? It takes 1 kcal to warm 1 kg of water by 1 °C.",
+   "stimulus": "calories-food-s1",
+   "why": {
+    "correct": "$2.0 \\text{ kg} \\times 5.2 \\text{ °C} = 10.4$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      5.2
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5.2,
+      "why": "That is the heat for 1 kg of water. The tank held 2.0 kg."
+     },
+     {
+      "value": 10400,
+      "why": "That is in small calories. Divide by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-3",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the energy in 1 gram of sunflower seeds, in kcal. Then give the number.",
+   "stimulus": "calories-food-s1",
+   "why": {
+    "correct": "$\\frac{2.0 \\times 4.8}{1.5} = \\frac{9.6}{1.5} = 6.4$ kcal per gram."
+   },
+   "setup": {
+    "answer": "2.0*4.8/1.5",
+    "mistakes": [
+     {
+      "expr": "2.0*4.8",
+      "why": "That is the energy of the whole 1.5 g sample. Divide by its weight."
+     },
+     {
+      "expr": "2.0*4.8*1.5",
+      "why": "Per gram means dividing by the grams."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         4.8
+        ]
+       },
+       1.5
+      ]
+     },
+     "prob": false,
+     "unit": "kcal/g",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-calories-food-4",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which snack holds the most energy per gram, and why is that likely?",
+   "stimulus": "calories-food-s1",
+   "options": [
+    "The rice cracker, since it warmed the water the most",
+    "The sunflower seeds, since they are rich in fat",
+    "The banana chips, since they are sweet and dry",
+    "The three are equal, since the same tank was used"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide by the weight before you compare. A bigger sample gives more heat even when the food holds less energy.",
+    "options": [
+     "It was also the heaviest sample. Per gram it gives 4.0 kcal.",
+     "Right: 6.4 kcal per gram, against 5.2 and 4.0. Fat holds the most energy per gram.",
+     "They give 5.2 kcal per gram, less than the seeds.",
+     "The tank is the same, but the weights and the heat differ."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-5",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that some heat had escaped into the air of the room. How would the results change?",
+   "stimulus": "calories-food-s1",
+   "options": [
+    "They would be too high, since the room became warmer",
+    "They would not change, since the food burned the same",
+    "They would be too low, since the water warmed less",
+    "They would be zero, since the chamber was not sealed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why the real device puts the burning chamber inside the water and insulates the tank.",
+    "options": [
+     "The heat that warmed the room never reached the thermometer.",
+     "The food gave the same heat, but the water received less of it.",
+     "Right: the energy is read from the water.",
+     "Most of the heat would still go into the water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-6",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A granola bar holds 29 g of carbohydrate, 5 g of protein and 8 g of fat. How many kilocalories is that?",
+   "why": {
+    "correct": "$29 \\times 4 + 5 \\times 4 + 8 \\times 9 = 116 + 20 + 72 = 208$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kcal",
+     "args": [
+      29,
+      5,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        42,
+        4
+       ]
+      },
+      "why": "You used 4 kcal for each gram of fat. Fat gives 9."
+     },
+     {
+      "value": 42,
+      "why": "Those are grams. Multiply each by its energy per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-7",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilocalories does a bag of trail mix hold?",
+   "stimulus": "calories-food-s2",
+   "why": {
+    "correct": "$22 \\times 4 + 7 \\times 4 + 16 \\times 9 = 88 + 28 + 144 = 260$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kcal",
+     "args": [
+      22,
+      7,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        4
+       ]
+      },
+      "why": "You used 4 for each gram. The 16 g of fat count 9 each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-8",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilocalories does a can of hard cider hold?",
+   "stimulus": "calories-food-s2",
+   "why": {
+    "correct": "$18 \\times 4 + 14 \\times 7 = 72 + 98 = 170$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kcal",
+     "args": [
+      18,
+      0,
+      0,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "You left out the alcohol. It gives 7 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        32,
+        4
+       ]
+      },
+      "why": "You counted alcohol as carbohydrate. It gives 7 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-9",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The yogurt drink holds 43 g of the three fuels and the cheese pack holds 33 g. Yet they hold almost the same energy. Why?",
+   "stimulus": "calories-food-s2",
+   "options": [
+    "The yogurt drink holds water, which uses up a part of the energy",
+    "The cheese pack holds more protein, which counts more than fat",
+    "The labels round their numbers so much that both look the same",
+    "More of the cheese pack is fat, at 9 kcal per gram"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The drink holds 187 kcal and the pack 197 kcal. Grams alone do not tell you the energy. Which grams they are matters.",
+    "options": [
+     "Water neither gives nor uses up energy in this sum.",
+     "It has 1 g less protein, and protein counts 4 per gram, not more than fat.",
+     "The gap in grams is far larger than any rounding.",
+     "Right: 13 g of fat bring 117 of its 197 kcal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-10",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The shop sells a \"light\" trail mix with half the fat (8 g) and 10 g more carbohydrate. How many kilocalories less is it than the usual bag?",
+   "stimulus": "calories-food-s2",
+   "why": {
+    "correct": "The new bag holds $32 \\times 4 + 7 \\times 4 + 8 \\times 9 = 128 + 28 + 72 = 228$ kcal. That is $260 - 228 = 32$ kcal less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "kcal",
+       "args": [
+        22,
+        7,
+        16
+       ]
+      },
+      {
+       "fn": "kcal",
+       "args": [
+        32,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is the fat taken out. Ten grams of carbohydrate were put in, which adds 40 kcal."
+     },
+     {
+      "value": 228,
+      "why": "That is the energy of the new bag. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-11",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A biscuit sold in Australia says \"620 kJ\". How many kilocalories is that? Use 1 kcal = 4.184 kJ.",
+   "why": {
+    "correct": "$\\frac{620}{4.184} = 148$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      620,
+      4.184
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        620,
+        4.184
+       ]
+      },
+      "why": "You multiplied. A kilocalorie is the bigger unit, so the number of them is smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-12",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pure protein gives about 5.7 kcal per gram in a calorimeter but only 4 kcal per gram in the body. What is the main reason?",
+   "options": [
+    "Protein is hard to chew, so much of it is left on the plate",
+    "The body gets rid of the nitrogen in urine, with energy still in it",
+    "Protein is used for building, so the body gets no energy from it",
+    "The calorimeter warms the protein, which adds energy to the sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A flame burns protein completely. The body does not. A little of what we eat is also never absorbed.",
+    "options": [
+     "What is left on the plate is not eaten and is not part of the figure.",
+     "Right: the nitrogen leaves in a substance called urea, which could still be burned.",
+     "It gets 4 kcal from each gram that it does use as fuel.",
+     "The spark adds very little, and labs correct for it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-13",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drink label reads: \"0 g fat, so it has no Calories.\" It lists 39 g of sugar. What is the best reply?",
+   "options": [
+    "It is right, since fat is the class that holds food energy",
+    "It is right, since sugar is used at once and leaves no trace",
+    "It holds about 156 kcal, since sugar gives 4 kcal per gram",
+    "It holds about 351 kcal, since each gram of sugar gives 9 kcal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Fat free\" describes one nutrient. It says nothing about the rest.",
+    "options": [
+     "Three classes hold energy, and sugar belongs to one of them.",
+     "Being used means giving energy.",
+     "Right: $39 \\times 4 = 156$.",
+     "Nine is for fat. Sugar gives 4."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-14",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A food holds 10 g of fiber. Many tables count fiber at about 2 kcal per gram instead of 4. Which statement explains this? Select all that apply.",
+   "options": [
+    "Fiber is not a carbohydrate, so the factor of 4 is not meant for it",
+    "People cannot digest it; bacteria in the gut free part of its energy",
+    "Fiber is digested as fully as starch, but it holds half the carbon",
+    "Fiber soaks up energy from the rest of the meal and carries it away"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In a flame, fiber gives as much heat as starch. In a person it gives much less. The factor is about what the body gets.",
+    "options": [
+     "Most fiber is carbohydrate. The point is what happens to it.",
+     "Right: the bacteria break some of it down, and the body absorbs part of what they make.",
+     "Our own digestion hardly touches it.",
+     "It is counted low because little of its own energy is captured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-15",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the ranking of fuels by energy per gram.",
+   "why": {
+    "correct": "Four, four, nine, and seven for alcohol. These four numbers are worth knowing by heart."
+   },
+   "specific": {
+    "frame": "Gram for gram, ___ gives the most energy, at 9 kcal. Next comes ___, at 7 kcal. Protein and carbohydrate tie at ___.",
+    "slots": {
+     "a": {
+      "label": "Most energy",
+      "options": [
+       "fat",
+       "sugar",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sugar is a carbohydrate and gives 4 kcal per gram.",
+       "2": "Protein gives 4 kcal per gram."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "alcohol",
+       "starch",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Starch is a carbohydrate and gives 4.",
+       "2": "Water gives no energy."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "4 kcal",
+       "2 kcal",
+       "5 kcal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a common value for fiber.",
+       "2": "The rounded factor for both is 4."
+      }
+     }
+    },
+    "model": "Gram for gram, fat gives the most energy, at 9 kcal. Next comes alcohol, at 7 kcal. Protein and carbohydrate tie at 4 kcal."
+   }
+  },
+  {
+   "id": "ntr-calories-food-16",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label gives 11 g carbohydrate, 2 g protein, 7 g fat and 110 Calories. Your sum is 115. What is the most likely explanation?",
+   "options": [
+    "Labels round, and so do the factors",
+    "The maker left out the protein on purpose",
+    "The label seems to show small calories, not kcal",
+    "Your factor for fat is too high by about 5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "US labels round Calories to the nearest 10 above 50. A gap of a few percent is normal. A gap of 50% is a reason to look again.",
+    "options": [
+     "Right: grams are rounded to whole numbers and Calories to the nearest 10.",
+     "Without protein the sum is 107, and the label lists the protein openly.",
+     "That would be off by a factor of 1,000.",
+     "The factor is 9. No common food fat gives 4."
+    ]
+   }
+  },
+  {
+   "id": "ntr-calories-food-17",
+   "unit": "nutrition-science",
+   "topic": "calories-food",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two bottles hold 500 mL each. Bottle 1 is broth with 2 g of protein and 1 g of fat. Bottle 2 is a sports drink with 30 g of sugar. How do their energies compare?",
+   "options": [
+    "They are equal, since the bottles are the same size",
+    "Bottle 1 holds more, since it contains some fat and protein",
+    "Bottle 2 holds about seven times as much",
+    "Bottle 2 holds about twice as much energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Volume tells you nothing until you know what is dissolved in it.",
+    "options": [
+     "Most of each bottle is water, which brings no energy.",
+     "It holds $2 \\times 4 + 1 \\times 9 = 17$ kcal.",
+     "Right: 120 kcal against 17 kcal.",
+     "That compares neither the grams nor the kilocalories: 120 against 17."
+    ]
+   }
+  }
+ ]
+}
