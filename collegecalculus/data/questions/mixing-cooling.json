@@ -353,7 +353,7 @@
    "q": "The fan is turned up, so that twice as much air flows. What happens to the long run share of CO₂ in percent?",
    "stimulus": "mixing-cooling-s2",
    "options": [
-    "It stays at 0.08%, since twice as much air comes in and goes out",
+    "It stays the same, since twice as much air comes in and goes out",
     "It falls to 0.06%",
     "It falls to 0.04%",
     "It rises to 0.16%"
@@ -609,18 +609,17 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Solve $y' = -k(y - L)$ with $y(0) = y_0$. Write $b$ for $y_0$.",
+   "q": "Solve $y' = a - by$ with $y(0) = 0$, where $a$ and $b$ are positive constants.",
    "why": {
-    "correct": "Let $u = y - L$. Then $u' = -ku$, so $u = (b - L)e^{-kt}$ and $y = L + (b - L)e^{-kt}$."
+    "correct": "The steady value is $L = \\frac{a}{b}$, and $y' = -b\\left(y - \\frac{a}{b}\\right)$. The gap starts at $-\\frac{a}{b}$ and shrinks by the factor $e^{-bt}$. So $y = \\frac{a}{b}\\left(1 - e^{-bt}\\right)$."
    },
    "expr": {
-    "answer": "L+(b-L)e^(-k*t)",
+    "answer": "a(1-e^(-b*t))/b",
     "lhs": "y =",
     "vars": [
      "t",
-     "L",
-     "b",
-     "k"
+     "a",
+     "b"
     ],
     "domain": [
      0.2,
@@ -628,12 +627,16 @@
     ],
     "mistakes": [
      {
-      "expr": "b*e^(-k*t)",
-      "why": "That goes to 0. It has to go to $L$."
+      "expr": "a(1-e^(-b*t))",
+      "why": "The steady value is $\\frac{a}{b}$, not $a$."
      },
      {
-      "expr": "L+b*e^(-k*t)",
-      "why": "At $t = 0$ this is $L + b$. The gap at the start is $b - L$."
+      "expr": "a/b*e^(-b*t)",
+      "why": "At $t = 0$ this is $\\frac{a}{b}$. It has to start at 0 and rise."
+     },
+     {
+      "expr": "a*t",
+      "why": "That leaves out the loss $by$."
      }
     ]
    }
