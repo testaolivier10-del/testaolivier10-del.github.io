@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "genetic-chromosomal-conditions-s1": {
+   "kind": "quantitative",
+   "title": "Five chromosome counts",
+   "text": "A hospital lab reports the chromosomes of five people. The names are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Lab report (invented data for practice)",
+    "cols": [
+     "Person",
+     "Total",
+     "What was found"
+    ],
+    "rows": [
+     [
+      "Anouk",
+      "45",
+      "one X, no second sex chromosome"
+     ],
+     [
+      "Bo",
+      "47",
+      "three copies of chromosome 21"
+     ],
+     [
+      "Cyrus",
+      "47",
+      "X, X and Y"
+     ],
+     [
+      "Dina",
+      "46",
+      "two of each autosome, X and X"
+     ],
+     [
+      "Esra",
+      "46 in some cells, 47 in others",
+      "the 47 have three copies of chromosome 21"
+     ]
+    ]
+   }
+  },
+  "genetic-chromosomal-conditions-s2": {
+   "kind": "quantitative",
+   "title": "When the diet begins",
+   "text": "In an imagined follow-up, 90 children with PKU took a thinking test at age 8. The average score for children in general is 100. All 90 now eat the special diet. They differ in the age at which it began.",
+   "invented": true,
+   "table": {
+    "caption": "Test scores at age 8 (invented data for practice)",
+    "cols": [
+     "Diet began",
+     "Children",
+     "Average score"
+    ],
+    "rows": [
+     [
+      "before 3 weeks",
+      "40",
+      "99"
+     ],
+     [
+      "3 weeks to 6 months",
+      "30",
+      "84"
+     ],
+     [
+      "after 6 months",
+      "20",
+      "62"
+     ]
+    ]
+   }
+  },
+  "genetic-chromosomal-conditions-s3": {
+   "kind": "pedigree",
+   "title": "Huntington disease in one family",
+   "invented": true,
+   "text": "Filled symbols show relatives known to have Huntington disease. Everyone in the third generation is under 25, and none has had a test. II-3 is well at 71. Assume that a person with the allele develops the condition at some time.",
+   "pedigree": {
+    "trait": "Huntington disease",
+    "mode": "AD",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "f",
+      "affected": true,
+      "deceased": true
+     },
+     {
+      "id": "I-2",
+      "sex": "m"
+     },
+     {
+      "id": "II-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ],
+      "label": "age 71"
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-genetic-chromosomal-conditions-1",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What causes most cases of Down syndrome?",
+   "options": [
+    "A recessive allele from both parents",
+    "A missing copy of chromosome 21 in each cell",
+    "An extra copy of chromosome 21",
+    "Something the mother did or ate in early pregnancy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The usual cause is nondisjunction. It is chance, not behavior.",
+    "options": [
+     "It comes from a whole extra chromosome, not from a pair of alleles.",
+     "There is one copy too many, not too few.",
+     "Right: three copies in place of two, usually because a pair did not separate in meiosis.",
+     "The extra chromosome is almost always present in the egg or the sperm before conception."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-2",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are newborns tested for phenylketonuria (PKU) in the first days of life?",
+   "options": [
+    "Treatment works best when it starts right away",
+    "Babies with PKU look ill from the first day",
+    "The test can remove the changed allele from the blood",
+    "PKU can spread to other babies on the ward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Newborn screening looks for conditions that hide at first and can be treated.",
+    "options": [
+     "Right: the diet protects the brain only if it begins before phenylalanine builds up for long.",
+     "They look healthy at birth. That is why a test is needed.",
+     "A test finds the condition. It does not change genes.",
+     "It is inherited. It is not an infection."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-3",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which person has Klinefelter syndrome?",
+   "stimulus": "genetic-chromosomal-conditions-s1",
+   "options": [
+    "Anouk",
+    "Bo",
+    "Cyrus",
+    "Dina"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at pair 23 first, then count.",
+    "options": [
+     "One X alone is Turner syndrome.",
+     "An extra chromosome 21 is Down syndrome.",
+     "Right: XXY is the usual finding in Klinefelter syndrome.",
+     "This is the usual set for a female."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-4",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the report on Esra mean?",
+   "stimulus": "genetic-chromosomal-conditions-s1",
+   "options": [
+    "The lab mixed up two samples and has to repeat the count",
+    "She has a mosaic form of Down syndrome",
+    "She is a carrier of Down syndrome and will show no effects",
+    "She has both Down syndrome and Turner syndrome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About 2% of people with Down syndrome have the mosaic form (CDC).",
+    "options": [
+     "Two counts in one person are possible, and there is a name for it.",
+     "Right: some of her cells have the extra chromosome 21 and others do not.",
+     "Carrier is a word for a hidden recessive allele. Here some cells have a whole extra chromosome.",
+     "Nothing in the report concerns the sex chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-5",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bo's 47 chromosomes came from an egg and a sperm. Which pair of numbers is possible?",
+   "stimulus": "genetic-chromosomal-conditions-s1",
+   "options": [
+    "An egg with 23 and a sperm with 23",
+    "An egg with 46 and a sperm with 1",
+    "An egg with 22 and a sperm with 23",
+    "An egg with 24 and a sperm with 23"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One gamete had one too many: 24 + 23 = 47.",
+    "options": [
+     "That gives 46.",
+     "A gamete that is off by one chromosome has 22 or 24.",
+     "That gives 45.",
+     "Right: the egg kept both copies of chromosome 21. It could also be the sperm, but that is less common."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-6",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many points higher did the earliest group score than the latest group, on average?",
+   "stimulus": "genetic-chromosomal-conditions-s2",
+   "why": {
+    "correct": "$99 - 62 = 37$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      99,
+      62
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        99,
+        84
+       ]
+      },
+      "why": "That compares the first two groups. The latest group scored 62."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        84,
+        62
+       ]
+      },
+      "why": "That compares the last two groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-7",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the average score of all 90 children together?",
+   "stimulus": "genetic-chromosomal-conditions-s2",
+   "why": {
+    "correct": "Weight each average by its group: $\\frac{40 \\times 99 + 30 \\times 84 + 20 \\times 62}{90} = \\frac{7720}{90} = 85.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          99
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          84
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          62
+         ]
+        }
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         99,
+         84,
+         62
+        ]
+       ]
+      },
+      "why": "That treats the groups as equal in size. There are twice as many children in the first group as in the last."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-8",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All 90 children have the same inherited condition. What does the table say about genes and environment?",
+   "stimulus": "genetic-chromosomal-conditions-s2",
+   "options": [
+    "The outcome depends on both",
+    "The outcome depends on the alleles alone",
+    "The outcome depends on the diet alone",
+    "The alleles changed when the diet began"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Genetic\" does not mean \"cannot be changed\".",
+    "options": [
+     "Right: the alleles cause the problem with phenylalanine, and the diet decides how much harm follows.",
+     "Then the three groups would score alike.",
+     "For children without PKU this diet would bring no such gain. The alleles make it matter.",
+     "A diet does not rewrite the alleles. It keeps their effect from doing harm."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-9",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children were not placed in the groups by chance. Which difference between the groups could mislead us most?",
+   "stimulus": "genetic-chromosomal-conditions-s2",
+   "options": [
+    "The children took the test at the same age, which was 8 in each group",
+    "The first group has more children than the others",
+    "Late starters may have lived where all health care came late",
+    "The score of 100 is an average for children in general"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Families were not assigned to an age of starting, so other causes can hide in the gap.",
+    "options": [
+     "That makes the comparison fairer.",
+     "Unequal sizes do not push the averages apart.",
+     "Right: other care may have come late too, so not all of the gap has to be due to the diet.",
+     "That is only the yardstick."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-10",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance, as a percent, that III-1 has inherited the allele?",
+   "stimulus": "genetic-chromosomal-conditions-s3",
+   "why": {
+    "correct": "Her father has one changed copy and one usual copy. He passes on one or the other: 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Hh",
+        "hh",
+        "Hh"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That fits two carriers of a recessive allele. Here one copy from one parent is enough."
+     },
+     {
+      "value": 100,
+      "why": "Her father has a usual copy as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-11",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance, as a percent, that both III-1 and III-2 have inherited it?",
+   "stimulus": "genetic-chromosomal-conditions-s3",
+   "why": {
+    "correct": "The two draws are independent: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "product",
+       "args": [
+        0.5,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the chance for one of them."
+     },
+     {
+      "value": 100,
+      "why": "Two chances of 50% are multiplied, not added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-12",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "III-1 has no symptoms at 24. What does that tell her?",
+   "stimulus": "genetic-chromosomal-conditions-s3",
+   "options": [
+    "She has not inherited the allele",
+    "Very little, because signs usually start later",
+    "She is a carrier and will stay well",
+    "Her brother is the one who has inherited it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "II-3 is in a different position: at 71 and well, she is very unlikely to have it.",
+    "options": [
+     "Most people with it are well at 24.",
+     "Right: they most often begin between ages 30 and 50, so being well at 24 is expected either way.",
+     "A single copy of this allele leads to the condition. There is no silent carrier.",
+     "Each child's chance is separate."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-13",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dominant allele that causes a fatal illness has lasted for centuries. Why has it not died out?",
+   "stimulus": "genetic-chromosomal-conditions-s3",
+   "options": [
+    "It is hidden in carriers who stay well",
+    "It protects young people from other diseases",
+    "It appears by chance in about half of the families in a country",
+    "People often have children before it shows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Timing matters. An illness that starts late does little to stop its own allele.",
+    "options": [
+     "That is how a recessive allele lasts.",
+     "That idea belongs to the sickle cell allele and malaria.",
+     "It is rare, about 1 in 10,000 people or fewer in most countries.",
+     "Right: the usual start is in midlife, after the allele has been passed on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-14",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about people with Down syndrome fit current knowledge? Select all that apply.",
+   "options": [
+    "They differ widely in what they learn to do",
+    "Most of them live to about age 10",
+    "They are happy and cheerful by nature",
+    "About half or more are born with a heart defect"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Know the common health risks, and expect a person, not a type.",
+    "options": [
+     "Fits: many read, work and live with some support, and needs vary a great deal.",
+     "That was true around 1960. By 2007 life expectancy in the US was about 47 years (CDC), and it has risen since.",
+     "A friendly wording for a stereotype. They have the full range of moods and personalities.",
+     "Fits: CDC gives 50% to 65%, which is why their hearts are checked early."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-15",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these conditions can be passed on by a parent who has one copy of the allele and does not have the condition? Select all that apply.",
+   "options": [
+    "Huntington disease",
+    "Sickle cell disease",
+    "Turner syndrome",
+    "Klinefelter syndrome"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Only recessive conditions have carriers in this sense.",
+    "options": [
+     "One copy leads to the condition in time.",
+     "Correct: a parent with one copy has sickle cell trait and is usually well. Two such parents can have an affected child.",
+     "It comes from a missing sex chromosome, not from an allele.",
+     "It comes from an extra X, not from an allele."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-chromosomal-conditions-16",
+   "unit": "genes-environment",
+   "topic": "genetic-chromosomal-conditions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about how an extra chromosome comes about.",
+   "why": {
+    "correct": "24 + 23 = 47."
+   },
+   "specific": {
+    "frame": "A pair of chromosomes fails to separate in ___, so an egg may hold ___ chromosomes. After fertilization the cell has ___.",
+    "slots": {
+     "a": {
+      "label": "Division",
+      "options": [
+       "meiosis",
+       "mitosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Eggs are made by meiosis."
+      }
+     },
+     "b": {
+      "label": "Egg",
+      "options": [
+       "24",
+       "23",
+       "46"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the usual number.",
+       "2": "Only one pair failed to separate, not all 23."
+      }
+     },
+     "c": {
+      "label": "Zygote",
+      "options": [
+       "47",
+       "48"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sperm brings the usual 23."
+      }
+     }
+    },
+    "model": "A pair of chromosomes fails to separate in meiosis, so an egg may hold 24 chromosomes. After fertilization the cell has 47."
+   }
+  }
+ ]
+}
