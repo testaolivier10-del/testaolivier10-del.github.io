@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "nervous-system-divisions-s1": {
+   "kind": "quantitative",
+   "title": "A jump scare",
+   "text": "Kit walks through a haunted house wearing a watch that records heart rate. A costumed actor leaps out at minute 4.",
+   "invented": true,
+   "table": {
+    "caption": "Kit's heart rate (invented data for practice)",
+    "cols": [
+     "Minute",
+     "Heart rate (beats per minute)"
+    ],
+    "rows": [
+     [
+      "3 (walking)",
+      "84"
+     ],
+     [
+      "4 (the scare)",
+      "126"
+     ],
+     [
+      "6",
+      "104"
+     ],
+     [
+      "12 (sitting outside)",
+      "72"
+     ]
+    ]
+   }
+  },
+  "nervous-system-divisions-s2": {
+   "kind": "quantitative",
+   "title": "Knee and choice",
+   "text": "A foot can kick for two reasons. A doctor taps below the knee, or a light turns green and the person kicks on purpose. A lab measured the time from signal to kick in four adults.",
+   "invented": true,
+   "table": {
+    "caption": "Time from signal to kick (invented data for practice)",
+    "cols": [
+     "Person",
+     "Tap (ms)",
+     "Green light (ms)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "48",
+      "212"
+     ],
+     [
+      "Bo",
+      "52",
+      "236"
+     ],
+     [
+      "Cy",
+      "46",
+      "198"
+     ],
+     [
+      "Dru",
+      "54",
+      "254"
+     ]
+    ]
+   }
+  },
+  "nervous-system-divisions-s3": {
+   "kind": "quantitative",
+   "title": "Where is the problem?",
+   "text": "Four invented patients are seen at a clinic.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from the clinic (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What is seen"
+    ],
+    "rows": [
+     [
+      "Gus",
+      "Cannot move or feel the left thumb after a deep cut at the wrist"
+     ],
+     [
+      "Hana",
+      "Cannot move or feel either leg after a fall that crushed the middle of the back"
+     ],
+     [
+      "Ivo",
+      "Moves and feels normally, but gets faint on standing because the heart does not speed up"
+     ],
+     [
+      "Jun",
+      "Has eye drops that keep the pupils wide"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-nervous-system-divisions-1",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two parts make up the central nervous system?",
+   "options": [
+    "The brain and the spinal cord",
+    "The spinal cord and the nerves that leave it",
+    "The brain and the nerves of the face",
+    "The sympathetic and parasympathetic divisions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Central means the core that decides. Peripheral means the wiring to and from it.",
+    "options": [
+     "Right: everything outside these two belongs to the peripheral nervous system.",
+     "The spinal cord is central, but the nerves that leave it are peripheral.",
+     "Nerves are outside the brain and spinal cord, so they are peripheral.",
+     "These are the two halves of the autonomic system, which is peripheral."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-2",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does Kit's heart rate rise from minute 3 to minute 4?",
+   "stimulus": "nervous-system-divisions-s1",
+   "why": {
+    "correct": "It rises by 42 beats, and $42/84 = 0.50$, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      84,
+      126
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the rise in beats per minute. Divide it by the starting value, 84."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        42,
+        126
+       ]
+      },
+      "why": "You divided by the new value. Divide by the starting value, 84."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-3",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of Kit's nervous system produces the jump at minute 4?",
+   "stimulus": "nervous-system-divisions-s1",
+   "options": [
+    "The somatic nervous system",
+    "The spinal cord working alone",
+    "The sympathetic division",
+    "The parasympathetic division"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of the sympathetic division as the one that sounds the alarm.",
+    "options": [
+     "It moves muscles such as those of the legs. It does not set the pace of the heart.",
+     "The scare has to be seen and heard by the brain first.",
+     "Right: it speeds the heart within a second or two of a threat.",
+     "That one slows the heart. It does its work later, outside on the bench."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-4",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What else would you expect in Kit's body at minute 4? Select all that apply.",
+   "stimulus": "nervous-system-divisions-s1",
+   "options": [
+    "Wider pupils",
+    "More saliva",
+    "Narrower airways in the lungs",
+    "Slower digestion"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "One rule covers the list: what helps now is turned up, and what can wait is turned down.",
+    "options": [
+     "Right: more light comes in.",
+     "The mouth tends to go dry in a fright.",
+     "They widen so that more air gets in.",
+     "Right: blood goes to the muscles instead."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-5",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What mainly brings Kit's heart rate down to 72 by minute 12?",
+   "stimulus": "nervous-system-divisions-s1",
+   "options": [
+    "The parasympathetic division becomes more active",
+    "Kit decides to make the heart beat more slowly",
+    "The sensory neurons of the skin stop working",
+    "The heart muscle runs out of energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both divisions are active all the time. What changes is the balance.",
+    "options": [
+     "Right: it slows the heart and turns digestion back on.",
+     "You can calm yourself by breathing slowly, but the heart is not under direct command.",
+     "Kit still feels the bench.",
+     "A resting heart slows because it is told to, not because it is worn out."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-6",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean time for the tap, in milliseconds?",
+   "stimulus": "nervous-system-divisions-s2",
+   "why": {
+    "correct": "$(48 + 52 + 46 + 54)/4 = 200/4 = 50$ milliseconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       48,
+       52,
+       46,
+       54
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is the total. Divide by the four people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-7",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as long does the green light kick take as the tap kick, on average?",
+   "stimulus": "nervous-system-divisions-s2",
+   "why": {
+    "correct": "The green light mean is $900/4 = 225$ ms, and $225/50 = 4.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         212,
+         236,
+         198,
+         254
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         48,
+         52,
+         46,
+         54
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 175,
+      "why": "That is the difference in milliseconds. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-8",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the kick after the tap so much faster?",
+   "stimulus": "nervous-system-divisions-s2",
+   "options": [
+    "It uses the autonomic division",
+    "It uses electrical signals and the choice does not",
+    "Its signal goes to the brain and back by a shorter road",
+    "Its signal turns around in the spinal cord"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A short loop with one or two synapses beats a long one with very many.",
+    "options": [
+     "The leg muscle belongs to the somatic system.",
+     "Both use action potentials and synapses.",
+     "The brain hears about it too, but the kick does not wait for that.",
+     "Right: in to the cord, across a synapse and straight back out to the muscle."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-9",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bo says, \"I felt the tap, and that made me kick.\" Which finding would argue best against this?",
+   "stimulus": "nervous-system-divisions-s2",
+   "options": [
+    "People can keep the leg still by tensing other muscles",
+    "People report feeling the tap at about the same time as the kick",
+    "People with a spinal cord cut above the reflex loop still kick",
+    "People kick faster on some days than on others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a response survives when the supposed cause is removed, that cause was not needed.",
+    "options": [
+     "That shows that the brain can influence the reflex. It does not test what starts it.",
+     "Timing that is close does not tell cause from effect.",
+     "Right: no feeling reaches the brain, yet the kick happens, so the feeling is not its cause.",
+     "That shows variation, not what the cause is."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-10",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which patient is the damage most likely in the central nervous system?",
+   "stimulus": "nervous-system-divisions-s3",
+   "options": [
+    "Jun",
+    "Ivo",
+    "Hana",
+    "Gus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Damage to a nerve affects one patch. Damage to the cord affects everything below it.",
+    "options": [
+     "The drops act on the eye itself.",
+     "The trouble is in the automatic control of the heart, and nothing points to the brain or cord.",
+     "Right: the spinal cord runs through the back, and both legs are cut off from the brain.",
+     "The cut hit a nerve in the wrist, which is peripheral."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-11",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ivo moves and feels normally but the heart does not adjust. Which system would a doctor look at?",
+   "stimulus": "nervous-system-divisions-s3",
+   "options": [
+    "The autonomic nervous system",
+    "The motor neurons of the legs",
+    "The interneurons of the spinal reflexes",
+    "The somatic part of the peripheral nervous system"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two systems share the body's nerves: one for moving, one for running the organs.",
+    "options": [
+     "Right: it adjusts the heart when you stand, without any thought.",
+     "Ivo walks normally.",
+     "Nothing suggests that reflexes in the limbs are off.",
+     "It handles movement and touch, and those are fine."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-12",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Jun's drops block the messages that make the pupils narrow. Which division do they block?",
+   "stimulus": "nervous-system-divisions-s3",
+   "options": [
+    "The central nervous system",
+    "The somatic nervous system",
+    "The parasympathetic division",
+    "The sympathetic division"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blocking the calming side can look the same as turning up the alarm.",
+    "options": [
+     "Drops in the eye act on the nerve endings there.",
+     "You cannot narrow your pupils on command, so this is not somatic.",
+     "Right: it narrows the pupils, so with it blocked they stay wide.",
+     "It widens the pupils. Blocking it would make them smaller."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-13",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You bend to tie a shoe while your lunch is being digested. Complete the statement.",
+   "why": {
+    "correct": "Somatic for the muscles you choose to move. Autonomic for the rest."
+   },
+   "specific": {
+    "frame": "The finger movements are run by the ___ system. Digestion is run by the ___ system, mostly by its ___ division.",
+    "slots": {
+     "a": {
+      "label": "Fingers",
+      "options": [
+       "somatic",
+       "autonomic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That system runs organs and glands. You move your fingers on purpose."
+      }
+     },
+     "b": {
+      "label": "Digestion",
+      "options": [
+       "autonomic",
+       "somatic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You do not direct your stomach by choice."
+      }
+     },
+     "c": {
+      "label": "Division",
+      "options": [
+       "parasympathetic",
+       "sympathetic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sympathetic division slows digestion."
+      }
+     }
+    },
+    "model": "The finger movements are run by the somatic system, and digestion by the autonomic system, mostly by its parasympathetic division."
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-14",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You step on a tack with a bare foot. Put the events of the reflex in order.",
+   "options": [
+    "Endings in the skin of the foot respond to the tack",
+    "A sensory neuron carries the signal to the spinal cord",
+    "An interneuron passes it to a motor neuron",
+    "The motor neuron makes leg muscles contract, and the foot lifts"
+   ],
+   "why": {
+    "correct": "Skin, sensory neuron, interneuron, motor neuron, muscle. News of the pain reaches the brain a moment later."
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-15",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A wellness site says, \"Turn off your sympathetic nervous system for good and live without stress.\" What is wrong with that?",
+   "options": [
+    "It has no connection with stress",
+    "It is active in emergencies and silent the rest of the day",
+    "Turning it off would speed the heart too much",
+    "You need it to stand up or to exercise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The goal is balance. The alarm should ring when it is needed and then stop.",
+    "options": [
+     "It does drive the quick changes we feel under stress.",
+     "It is active all day, at varying levels.",
+     "The sympathetic division is the one that speeds the heart.",
+     "Right: Ivo shows what happens when the heart cannot speed up."
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-16",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The signal of a knee reflex travels 0.60 meters to the spinal cord and 0.60 meters back, at 50 meters per second. Crossing between cells and starting the muscle add 25 milliseconds. How long does the reflex take, in milliseconds?",
+   "why": {
+    "correct": "The trip is 1.20 meters: $1.20/50 = 0.024$ seconds, or 24 ms. Add 25 ms to get 49 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.2,
+          50
+         ]
+        },
+        1000
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 37,
+      "why": "You counted the trip one way. The signal has to come back to the muscle."
+     },
+     {
+      "value": 24,
+      "why": "That is the travel time. Add the 25 milliseconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-nervous-system-divisions-17",
+   "unit": "brain-behavior",
+   "topic": "nervous-system-divisions",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dry mouth, cold hands and a pounding heart before a speech: which statements fit? Select all that apply.",
+   "options": [
+    "They come from the autonomic nervous system",
+    "They would be the same if digestion were the body's main task",
+    "They are run by the somatic nervous system",
+    "They show that the speech is a real danger"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The response is built for running and fighting. It turns up for speeches as well.",
+    "options": [
+     "Right: these are organs, glands and blood vessels.",
+     "Then the mouth would be wet and the heart slow.",
+     "The somatic system moves the muscles you control, such as those of the tongue.",
+     "The body reacts to what the brain treats as a threat, whether or not it is one."
+    ]
+   }
+  }
+ ]
+}

@@ -298,7 +298,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "case studies surveys and observation explained"
   },
@@ -458,7 +461,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "hormones and behavior explained"
   },
@@ -1783,7 +1787,13 @@
    "searchPhrase": "does therapy work explained"
   }
  ],
- "everydayWords": {},
+ "everydayWords": {
+  "about": "Common words a student already knows. They may be used in their plain meaning before the topic that teaches them; the technical terms of the same concept stay strict.",
+  "words": [
+   "hormone",
+   "hormones"
+  ]
+ },
  "concepts": [
   {
    "id": "psychology",
@@ -2228,6 +2238,91 @@
    ]
   },
   {
+   "id": "descriptive-research",
+   "term": "descriptive research",
+   "aliases": [
+    "descriptive method",
+    "descriptive methods"
+   ],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "goals-of-psychology"
+   ]
+  },
+  {
+   "id": "case-study",
+   "term": "case study",
+   "aliases": [
+    "case studies"
+   ],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "descriptive-research"
+   ]
+  },
+  {
+   "id": "naturalistic-observation",
+   "term": "naturalistic observation",
+   "aliases": [],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "descriptive-research"
+   ]
+  },
+  {
+   "id": "survey-research",
+   "term": "survey research",
+   "aliases": [],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "descriptive-research"
+   ]
+  },
+  {
+   "id": "self-report",
+   "term": "self-report",
+   "aliases": [
+    "self-reports"
+   ],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "survey-research"
+   ]
+  },
+  {
+   "id": "social-desirability-bias",
+   "term": "social desirability bias",
+   "aliases": [
+    "social desirability"
+   ],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "self-report"
+   ]
+  },
+  {
+   "id": "wording-effect",
+   "term": "wording effect",
+   "aliases": [
+    "wording effects"
+   ],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "survey-research"
+   ]
+  },
+  {
+   "id": "observer-effect",
+   "term": "observer effect",
+   "aliases": [
+    "reactivity"
+   ],
+   "taughtIn": "descriptive-research",
+   "dependsOn": [
+    "naturalistic-observation"
+   ]
+  },
+  {
    "id": "neuron",
    "term": "neuron",
    "aliases": [
@@ -2653,6 +2748,113 @@
     "sensory-neuron",
     "motor-neuron",
     "interneuron"
+   ]
+  },
+  {
+   "id": "endocrine-system",
+   "term": "endocrine system",
+   "aliases": [
+    "endocrine gland",
+    "endocrine glands",
+    "endocrine"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "hormone",
+   "term": "hormone",
+   "aliases": [
+    "hormones",
+    "hormonal"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "endocrine-system"
+   ]
+  },
+  {
+   "id": "hypothalamus",
+   "term": "hypothalamus",
+   "aliases": [],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "endocrine-system"
+   ]
+  },
+  {
+   "id": "pituitary-gland",
+   "term": "pituitary gland",
+   "aliases": [
+    "pituitary"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "hypothalamus",
+    "hormone"
+   ]
+  },
+  {
+   "id": "adrenal-glands",
+   "term": "adrenal glands",
+   "aliases": [
+    "adrenal"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "hormone"
+   ]
+  },
+  {
+   "id": "epinephrine",
+   "term": "epinephrine",
+   "aliases": [
+    "adrenaline"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "adrenal-glands"
+   ]
+  },
+  {
+   "id": "cortisol",
+   "term": "cortisol",
+   "aliases": [],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "adrenal-glands"
+   ]
+  },
+  {
+   "id": "oxytocin",
+   "term": "oxytocin",
+   "aliases": [],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "pituitary-gland"
+   ]
+  },
+  {
+   "id": "melatonin",
+   "term": "melatonin",
+   "aliases": [
+    "pineal gland"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "hormone"
+   ]
+  },
+  {
+   "id": "negative-feedback",
+   "term": "negative feedback",
+   "aliases": [
+    "negative feedback loop",
+    "feedback loop"
+   ],
+   "taughtIn": "endocrine-behavior",
+   "dependsOn": [
+    "hormone"
    ]
   }
  ],
