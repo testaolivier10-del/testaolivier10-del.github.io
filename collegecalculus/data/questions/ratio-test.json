@@ -1,11 +1,35 @@
 {
  "stimuli": {
   "ratio-test-s1": {
-   "kind": "visual",
+   "kind": "quantitative",
    "title": "Rise first, then fall",
-   "text": "The picture shows the terms $a_n = n(0.8)^n$. They rise at first, are largest at $n = 4$ and $n = 5$, and then fall. From $n = 8$ on they stay below the terms of a geometric series with the ratio 0.9.",
-   "invented": true,
-   "figure": "ratio-test-ceiling"
+   "text": "Let $a_n = n^2(0.6)^n$. The terms rise at first, are largest at $n = 4$, and then fall.",
+   "source": "Computed from the rule",
+   "table": {
+    "caption": "The first seven terms",
+    "cols": [
+     "$n$",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "rows": [
+     [
+      "$a_n$",
+      "0.600",
+      "1.440",
+      "1.944",
+      "2.074",
+      "1.944",
+      "1.680",
+      "1.372"
+     ]
+    ]
+   }
   },
   "ratio-test-s2": {
    "kind": "quantitative",
@@ -51,10 +75,10 @@
    "q": "Find $\\frac{a_{n+1}}{a_n}$ and simplify.",
    "stimulus": "ratio-test-s1",
    "why": {
-    "correct": "$\\frac{(n + 1)(0.8)^{n+1}}{n(0.8)^n} = 0.8 \\cdot \\frac{n + 1}{n}$."
+    "correct": "$\\frac{(n + 1)^2(0.6)^{n+1}}{n^2(0.6)^n} = 0.6\\left(\\frac{n + 1}{n}\\right)^2$."
    },
    "expr": {
-    "answer": "4(n+1)/(5n)",
+    "answer": "3(n+1)^2/(5n^2)",
     "lhs": "\\frac{a_{n+1}}{a_n} =",
     "vars": [
      "n"
@@ -63,14 +87,22 @@
      1,
      12
     ],
+    "forbid": [
+     "^n",
+     "^(n"
+    ],
     "mistakes": [
      {
-      "expr": "0.8",
-      "why": "The factor $n$ changes too: it becomes $n + 1$."
+      "expr": "0.6",
+      "why": "The factor $n^2$ changes too: it becomes $(n + 1)^2$."
      },
      {
-      "expr": "0.8n/(n+1)",
+      "expr": "0.6n^2/(n+1)^2",
       "why": "The next term is on top."
+     },
+     {
+      "expr": "0.6(n+1)/n",
+      "why": "The square stays: $\\frac{(n + 1)^2}{n^2}$."
      }
     ]
    }
@@ -87,8 +119,8 @@
    "stimulus": "ratio-test-s1",
    "options": [
     "It is silent, since the first ratios are larger than 1",
-    "The series converges, since the ratios go to 0.8",
-    "The series converges to 0.8",
+    "The series converges, since the ratios go to 0.6",
+    "The series converges to 0.6",
     "The series diverges, since the terms rise at first"
    ],
    "correct": 1,
@@ -96,8 +128,8 @@
     "correct": "Limit below 1: converges, and even absolutely.",
     "options": [
      "Only the limit counts.",
-     "Right: 0.8 is less than 1.",
-     "The number 0.8 is the limit of the ratios, not the sum.",
+     "Right: 0.6 is less than 1.",
+     "The number 0.6 is the limit of the ratios, not the sum.",
      "A few rising terms at the start do no harm."
     ]
    }
@@ -110,35 +142,29 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "From which $n$ on is the ratio at most 0.9? Give the smallest one.",
+   "q": "From which $n$ on is the ratio at most 0.8? Give the smallest one.",
    "stimulus": "ratio-test-s1",
    "why": {
-    "correct": "$0.8\\left(1 + \\frac{1}{n}\\right) \\le 0.9$ means $\\frac{1}{n} \\le 0.125$, so $n \\ge 8$."
+    "correct": "$0.6\\left(1 + \\frac{1}{n}\\right)^2 \\le 0.8$ means $1 + \\frac{1}{n} \\le \\sqrt{\\frac{4}{3}} \\approx 1.155$, so $n \\ge 6.5$ and $n = 7$. There the ratio is about 0.784."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "add",
      "args": [
-      0.8,
-      {
-       "fn": "sub",
-       "args": [
-        0.9,
-        0.8
-       ]
-      }
+      6,
+      1
      ]
     },
     "prob": false,
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 5,
-      "why": "From 5 on the ratio is below 1, but not yet below 0.9: it is 0.96."
+      "value": 4,
+      "why": "From 4 on the ratio is below 1, but not yet below 0.8: it is about 0.94."
      },
      {
-      "value": 9,
-      "why": "At $n = 8$ the ratio is exactly 0.9, and that is allowed."
+      "value": 3,
+      "why": "You dropped the square: the ratio is $0.6\\left(\\frac{n + 1}{n}\\right)^2$."
      }
     ]
    }
@@ -151,25 +177,25 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "With $a_8 \\approx 1.342$, use the geometric ceiling to find an upper bound for $a_9 + a_{10} + a_{11} + \\dots$ Round to one decimal.",
+   "q": "From $n = 10$ on, all ratios are at most 0.75, and $a_{10} \\approx 0.605$. Use a geometric ceiling to find an upper bound for $a_{11} + a_{12} + a_{13} + \\dots$ Round to one decimal.",
    "stimulus": "ratio-test-s1",
    "why": {
-    "correct": "$a_9 \\le 0.9a_8$, $a_{10} \\le 0.9^2a_8$ and so on. The sum is at most $a_8 \\cdot \\frac{0.9}{1 - 0.9} = 9 \\cdot 1.342 \\approx 12.1$. A finite ceiling, so the series converges."
+    "correct": "$a_{11} \\le 0.75a_{10}$, $a_{12} \\le 0.75^2a_{10}$ and so on. The sum is at most $a_{10} \\cdot \\frac{0.75}{1 - 0.75} = 3 \\cdot 0.605 \\approx 1.8$. A finite ceiling, so the series converges."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      9,
+      3,
       {
        "fn": "mul",
        "args": [
-        8,
+        100,
         {
          "fn": "pow",
          "args": [
-          0.8,
-          8
+          0.6,
+          10
          ]
         }
        ]
@@ -177,15 +203,15 @@
      ]
     },
     "prob": false,
-    "tol": 0.1,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 13.4,
-      "why": "The first missing term is $a_9 \\le 0.9a_8$. You started with $a_8$."
+      "value": 2.4,
+      "why": "The first missing term is $a_{11} \\le 0.75a_{10}$. You started with $a_{10}$."
      },
      {
-      "value": 1.2,
-      "why": "That bounds $a_9$ only."
+      "value": 0.45,
+      "why": "That bounds $a_{11}$ only."
      }
     ]
    }
@@ -521,21 +547,21 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "For which $x$ does the ratio test show that $\\sum_{n=1}^\\infty \\frac{x^n}{n \\cdot 3^n}$ converges absolutely?",
+   "q": "For which $x$ does the ratio test show that $\\sum_{n=1}^\\infty \\frac{x^n}{\\sqrt{n} \\cdot 7^n}$ converges absolutely?",
    "options": [
-    "$|x| \\lt 3$",
+    "$|x| \\lt 7$",
     "$|x| \\lt 1$",
-    "$|x| \\lt \\frac{1}{3}$",
-    "$|x| \\le 3$"
+    "$|x| \\lt \\frac{1}{7}$",
+    "$|x| \\le 7$"
    ],
    "correct": 0,
    "why": {
     "correct": "The limit depends on $x$. Set it below 1.",
     "options": [
-     "Right: in size the ratios are $\\frac{|x|}{3} \\cdot \\frac{n}{n + 1} \\to \\frac{|x|}{3}$.",
-     "The $3^n$ below helps. More values of $x$ are allowed.",
-     "The 3 stands below, so you need $\\frac{|x|}{3} \\lt 1$.",
-     "At $|x| = 3$ the limit is 1, and the test is silent."
+     "Right: in size the ratios are $\\frac{|x|}{7}\\sqrt{\\frac{n}{n + 1}} \\to \\frac{|x|}{7}$.",
+     "The $7^n$ below helps. More values of $x$ are allowed.",
+     "The 7 stands below, so you need $\\frac{|x|}{7} \\lt 1$.",
+     "At $|x| = 7$ the limit is 1, and the test is silent."
     ]
    }
   },
