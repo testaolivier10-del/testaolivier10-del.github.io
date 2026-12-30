@@ -339,7 +339,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "correlation and experiments explained"
   },
@@ -351,7 +353,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "cross-sectional longitudinal and sequential designs explained"
   },
@@ -524,7 +528,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "how genes and environments interact explained"
   },
@@ -2288,6 +2294,191 @@
    ]
   },
   {
+   "id": "hypothesis",
+   "term": "hypothesis",
+   "aliases": [
+    "hypotheses"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "correlation",
+   "term": "correlation",
+   "aliases": [
+    "correlations",
+    "correlated",
+    "correlational",
+    "correlation coefficient"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "third-variable",
+   "term": "third variable",
+   "aliases": [
+    "third variables",
+    "confounding variable",
+    "confound",
+    "confounds"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "correlation"
+   ]
+  },
+  {
+   "id": "experiment",
+   "term": "experiment",
+   "aliases": [
+    "experiments",
+    "experimental"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "independent-variable",
+   "term": "independent variable",
+   "aliases": [
+    "independent variables"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "experiment"
+   ]
+  },
+  {
+   "id": "dependent-variable",
+   "term": "dependent variable",
+   "aliases": [
+    "dependent variables"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "experiment"
+   ]
+  },
+  {
+   "id": "random-assignment",
+   "term": "random assignment",
+   "aliases": [
+    "randomly assigned",
+    "assigned at random"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "experiment"
+   ]
+  },
+  {
+   "id": "control-group",
+   "term": "control group",
+   "aliases": [
+    "control groups"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "experiment"
+   ]
+  },
+  {
+   "id": "quasi-experiment",
+   "term": "quasi-experiment",
+   "aliases": [
+    "quasi-experiments",
+    "natural experiment",
+    "natural experiments"
+   ],
+   "taughtIn": "correlation-experiments-dev",
+   "dependsOn": [
+    "experiment",
+    "random-assignment"
+   ]
+  },
+  {
+   "id": "cross-sectional-design",
+   "term": "cross-sectional design",
+   "aliases": [
+    "cross-sectional",
+    "cross-sectional study"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": [
+    "cohort"
+   ]
+  },
+  {
+   "id": "longitudinal-design",
+   "term": "longitudinal design",
+   "aliases": [
+    "longitudinal",
+    "longitudinal study"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": []
+  },
+  {
+   "id": "sequential-design",
+   "term": "sequential design",
+   "aliases": [
+    "cross-sequential",
+    "sequential study"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": [
+    "cross-sectional-design",
+    "longitudinal-design"
+   ]
+  },
+  {
+   "id": "cohort-effect",
+   "term": "cohort effect",
+   "aliases": [
+    "cohort effects"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": [
+    "cohort"
+   ]
+  },
+  {
+   "id": "attrition",
+   "term": "attrition",
+   "aliases": [
+    "selective attrition"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": [
+    "longitudinal-design"
+   ]
+  },
+  {
+   "id": "practice-effect",
+   "term": "practice effect",
+   "aliases": [
+    "practice effects"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": [
+    "longitudinal-design"
+   ]
+  },
+  {
+   "id": "microgenetic-study",
+   "term": "microgenetic study",
+   "aliases": [
+    "microgenetic"
+   ],
+   "taughtIn": "development-designs",
+   "dependsOn": [
+    "longitudinal-design"
+   ]
+  },
+  {
    "id": "gene",
    "term": "gene",
    "aliases": [
@@ -2635,6 +2826,97 @@
    "taughtIn": "twin-adoption-studies",
    "dependsOn": [
     "shared-environment"
+   ]
+  },
+  {
+   "id": "ge-interaction",
+   "term": "gene-environment interaction",
+   "aliases": [
+    "gene-environment interactions"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "genotype"
+   ]
+  },
+  {
+   "id": "reaction-range",
+   "term": "reaction range",
+   "aliases": [
+    "range of reaction"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "genotype",
+    "phenotype"
+   ]
+  },
+  {
+   "id": "canalization",
+   "term": "canalization",
+   "aliases": [
+    "canalized"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "genotype"
+   ]
+  },
+  {
+   "id": "diathesis-stress",
+   "term": "diathesis-stress model",
+   "aliases": [
+    "diathesis-stress"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "ge-interaction"
+   ]
+  },
+  {
+   "id": "ge-correlation",
+   "term": "gene-environment correlation",
+   "aliases": [
+    "gene-environment correlations"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "genotype"
+   ]
+  },
+  {
+   "id": "passive-ge",
+   "term": "passive correlation",
+   "aliases": [
+    "passive gene-environment correlation"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "ge-correlation"
+   ]
+  },
+  {
+   "id": "evocative-ge",
+   "term": "evocative correlation",
+   "aliases": [
+    "evocative gene-environment correlation",
+    "evocative"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "ge-correlation"
+   ]
+  },
+  {
+   "id": "active-ge",
+   "term": "active correlation",
+   "aliases": [
+    "active gene-environment correlation",
+    "niche-picking"
+   ],
+   "taughtIn": "gene-environment-interplay",
+   "dependsOn": [
+    "ge-correlation"
    ]
   }
  ],
