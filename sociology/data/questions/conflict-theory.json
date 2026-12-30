@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "conflict-theory-s1": {
+   "kind": "quantitative",
+   "title": "One day at a bakery",
+   "text": "An owner runs a large bakery with 24 workers. This is where the money of one day goes.",
+   "invented": true,
+   "table": {
+    "caption": "One day at the bakery (invented data for practice)",
+    "cols": [
+     "Item",
+     "Dollars"
+    ],
+    "rows": [
+     [
+      "Sales",
+      "10,000"
+     ],
+     [
+      "Flour, energy, rent and repairs",
+      "4,000"
+     ],
+     [
+      "Wages of the 24 workers",
+      "3,600"
+     ],
+     [
+      "Profit for the owner",
+      "2,400"
+     ]
+    ]
+   }
+  },
+  "conflict-theory-s2": {
+   "kind": "quantitative",
+   "title": "Union membership",
+   "text": "A labor union is an organization of workers that bargains with employers as a group.",
+   "source": "U.S. Bureau of Labor Statistics, The Economics Daily, 2026",
+   "table": {
+    "caption": "Wage and salary workers who belong to a union, United States",
+    "cols": [
+     "Year",
+     "All workers (%)",
+     "Government workers (%)"
+    ],
+    "rows": [
+     [
+      "2000",
+      "13.4",
+      "36.9"
+     ],
+     [
+      "2010",
+      "11.9",
+      "36.2"
+     ],
+     [
+      "2024",
+      "9.9",
+      "32.2"
+     ],
+     [
+      "2025",
+      "10.0",
+      "32.9"
+     ]
+    ]
+   }
+  },
+  "conflict-theory-s3": {
+   "kind": "text",
+   "title": "The beach at Cane Point",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "For as long as anyone remembers, families from the town have used the path to the beach at Cane Point. Last year the owners of the new houses put up a gate. \"It is private land, and people leave trash,\" said their lawyer. They have money for court. The families have numbers: 1,900 signed a petition, and 300 came to a council meeting on a weeknight. Before the gate, few of them had ever spoken to one another. Now they have a name, a treasurer and a van. \"We thought that each of us had a problem with a gate,\" one said. \"Then we saw that we had a problem together.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-conflict-theory-1",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does conflict theory see as the driving force in society?",
+   "options": [
+    "Parts that work together to keep a balance",
+    "Persons who give meaning to what they see",
+    "A natural order in which the fittest rise",
+    "Groups competing for scarce things"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is rooted in Karl Marx, and it now covers far more than class.",
+    "options": [
+     "That is the functionalist picture.",
+     "That starts from the micro level.",
+     "That is social Darwinism, which conflict theorists reject.",
+     "Right: money, land, jobs and influence are limited, and groups have opposed interests in them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-2",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "After flour, energy, rent and repairs are paid, what percent of the rest goes to wages?",
+   "stimulus": "conflict-theory-s1",
+   "why": {
+    "correct": "The rest is $10{,}000 - 4{,}000 = 6{,}000$ dollars. $\\frac{3{,}600}{6{,}000} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3600,
+      {
+       "fn": "sub",
+       "args": [
+        10000,
+        4000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3600,
+        10000
+       ]
+      },
+      "why": "You divided by all sales. First take away the 4,000 for flour and the other costs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-3",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new oven doubles output. Sales are 20,000 dollars, flour and other costs 8,000. Wages stay at 3,600. What percent of the rest goes to wages now?",
+   "stimulus": "conflict-theory-s1",
+   "why": {
+    "correct": "The rest is 12,000. $\\frac{3{,}600}{12{,}000} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3600,
+      {
+       "fn": "sub",
+       "args": [
+        20000,
+        8000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That was the share before the oven. The rest has doubled and wages have not."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3600,
+        20000
+       ]
+      },
+      "why": "You divided by all sales. Take away the 8,000 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-4",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would Marx describe what the oven changed?",
+   "stimulus": "conflict-theory-s1",
+   "options": [
+    "Workers make more, and the owner keeps the gain",
+    "Workers and owner now have the same interests",
+    "Workers are paid less money per day than before the oven came",
+    "The owner has become a part of the working class"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The owner would point to the risk and the money put into the oven. The theory asks who decides on the split.",
+    "options": [
+     "Right: the oven belongs to the owner, and so does what it adds.",
+     "Their interests in how to split the money are opposed.",
+     "Their pay is still 3,600. Their share fell.",
+     "Owning the oven is what sets the owner apart."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-5",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The owner says, \"Without me there would be no bakery, so we all depend on each other.\" Which view is that closest to?",
+   "stimulus": "conflict-theory-s1",
+   "options": [
+    "Conflict theory",
+    "Verstehen",
+    "Positivism",
+    "Functionalism"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both can be true at once: they need each other, and they want different things.",
+    "options": [
+     "That view would stress that the two sides want a different split.",
+     "That is Weber's name for grasping what an act means to someone.",
+     "That is a view on how to study society.",
+     "Right: it stresses that the parts need each other and serve the whole."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-6",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the rate for all workers fall from 2000 to 2025?",
+   "stimulus": "conflict-theory-s2",
+   "why": {
+    "correct": "$13.4 - 10.0 = 3.4$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      13.4,
+      10.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36.9,
+        32.9
+       ]
+      },
+      "why": "That is the column for government workers."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.4,
+        9.9
+       ]
+      },
+      "why": "That stops at 2024. Use the last row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-7",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would a conflict theorist look at this table when studying wages?",
+   "stimulus": "conflict-theory-s2",
+   "options": [
+    "Union members work harder than others do",
+    "Bargaining as a group gives workers more power",
+    "Unions keep the parts of society in balance",
+    "Government workers have the most difficult jobs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The theory predicts that wages follow bargaining strength. That prediction then has to be tested.",
+    "options": [
+     "The table has no information on effort.",
+     "Right: one worker is easy to replace. Many who act together are not.",
+     "That is how a functionalist might put it.",
+     "The table does not compare how hard jobs are."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-8",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Fewer union members, so workers must be worse off.\" What does the table allow you to say?",
+   "stimulus": "conflict-theory-s2",
+   "options": [
+    "Membership fell. The effect on workers needs other data",
+    "The claim is right, since unions exist for that reason",
+    "The claim is wrong, since the rate rose a little in 2025",
+    "The claim lies outside sociology, since it is about politics"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A theory tells you what to look for. It does not fill in the numbers.",
+    "options": [
+     "Right: wages, hours and prices are not in the table.",
+     "A purpose does not prove an effect.",
+     "One small rise does not settle the matter either way.",
+     "It is an empirical claim. It needs more evidence."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-9",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What scarce thing are the two groups struggling over?",
+   "stimulus": "conflict-theory-s3",
+   "options": [
+    "The trash that visitors leave behind",
+    "The van of the new organization",
+    "The date of the council meeting",
+    "The use of the path to the beach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Conflict theory applies here, though nobody is an owner of a factory.",
+    "options": [
+     "That is an argument used in the struggle.",
+     "The van is a tool that one side has gained.",
+     "That is a detail of how they met.",
+     "Right: both cannot have it on their own terms."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-10",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement describes the power of each side?",
+   "stimulus": "conflict-theory-s3",
+   "options": [
+    "The owners have power, and the families have nothing",
+    "The families have power because they are in the right",
+    "The owners have money, the families have numbers",
+    "Neither side has power until the court decides"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Power is the ability to get your way against resistance. Ask what it rests on.",
+    "options": [
+     "1,900 signatures and a full room are a resource.",
+     "Being right and being able to win are different things.",
+     "Right: power can rest on different resources.",
+     "Both are already using what they have."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-11",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The last two lines resemble an idea of Marx's. Which one?",
+   "stimulus": "conflict-theory-s3",
+   "options": [
+    "The means of production: owning what is needed to produce things",
+    "Class consciousness: seeing that a position is shared",
+    "Social Darwinism: the strong win because they are strong",
+    "Latent function: an effect that nobody planned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The families are a community and not a class in his sense. The step from \"me\" to \"us\" is the same.",
+    "options": [
+     "No one here is fighting over a factory or its machines.",
+     "Right: people who thought that each had a private problem find that they have a common one.",
+     "That excuses the winner. The passage is about joining up.",
+     "The new group could be called that, but the idea is not from Marx."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-12",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary of Marx.",
+   "why": {
+    "correct": "Ask of each person: do they live from owning, or from working for owners?"
+   },
+   "specific": {
+    "frame": "Under capitalism the ___ owns the means of production. The ___ lives by selling its labor. Marx expected workers to act together once they gained ___.",
+    "slots": {
+     "a": {
+      "label": "Owners",
+      "options": [
+       "bourgeoisie",
+       "proletariat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the class of workers."
+      }
+     },
+     "b": {
+      "label": "Workers",
+      "options": [
+       "proletariat",
+       "bourgeoisie"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the class of owners."
+      }
+     },
+     "c": {
+      "label": "What unites them",
+      "options": [
+       "class consciousness",
+       "manifest functions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That term is Merton's and belongs to functionalism."
+      }
+     }
+    },
+    "model": "Under capitalism the bourgeoisie owns the means of production. The proletariat lives by selling its labor. Marx expected workers to act together once they gained class consciousness."
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-13",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are common criticisms of conflict theory? Select all that apply.",
+   "options": [
+    "It has a hard time explaining why societies hold together",
+    "It pays no attention to inequality",
+    "It can see a struggle where people simply agree",
+    "It is unable to deal with social change"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Its weak spots are nearly the mirror image of those of functionalism.",
+    "options": [
+     "Right: if all is struggle, cooperation and trust are left unexplained.",
+     "Not right: inequality is where it starts.",
+     "Right: shared goals and real consent are easy to miss.",
+     "Not right: change through struggle is its strong side."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-14",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question would a conflict theorist ask first about a new football stadium? Select all that apply.",
+   "options": [
+    "Who gains from it, and who pays?",
+    "How does it bring the city together?",
+    "What does the team's scarf mean to a fan?",
+    "Is the building beautiful?"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "\"Who benefits?\" is the short form of the perspective.",
+    "options": [
+     "Right: it looks for interests and for who has the say.",
+     "Not right: that asks what it does for the whole, as a functionalist would.",
+     "Not right: that is about meaning at the micro level.",
+     "Not right: that is a matter of taste."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-15",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under Marx's definition, to which class does a surgeon belong who earns a high salary at a hospital owned by others?",
+   "options": [
+    "The bourgeoisie, since the surgeon earns far more than most people",
+    "The proletariat, since the surgeon works for a wage",
+    "Both, since the surgeon owns some instruments",
+    "Neither, since Marx wrote about factories"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many feel that this answer misses something. Weber did, and he added skills and prestige to the picture.",
+    "options": [
+     "High pay alone does not make an owner.",
+     "Right: the test is owning the means of production, not how much one earns.",
+     "A few tools do not let the surgeon hire others and live from profit.",
+     "His test can be applied to any workplace."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-16",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Later writers widened conflict theory. What did W. E. B. Du Bois add?",
+   "options": [
+    "Race divides people of the same class",
+    "Class matters more than anything else in each society",
+    "Conflict fades away once a country becomes rich",
+    "Interests of owners and workers are the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "He wrote this in <i>Black Reconstruction in America</i> (1935). Struggles over race, gender and nation came to be studied in the same way.",
+    "options": [
+     "Right: he argued that white workers were given a higher standing in place of better pay.",
+     "That is closer to a strict reading of Marx.",
+     "He saw the color line in one of the richest countries.",
+     "He did not hold that view."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-theory-17",
+   "unit": "theories",
+   "topic": "conflict-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company gives each worker one share of its stock, worth 40 dollars. The founder keeps 80% of all shares. Why would a conflict theorist say that little has changed?",
+   "options": [
+    "Workers do not care about things that they do not see",
+    "A share of 40 dollars is against the interest of the founder",
+    "Owning a share turns each worker into a member of the bourgeoisie",
+    "Control over the firm stays with the founder"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look past the word \"owner\" and ask who decides and who lives from profit.",
+    "options": [
+     "Nothing in the case is about what they like.",
+     "The founder gives up very little.",
+     "Living from wages is still what each of them does.",
+     "Right: one share brings a few cents and almost no say. The power to decide has not moved."
+    ]
+   }
+  }
+ ]
+}
