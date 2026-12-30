@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "hunger-regulation-s1": {
+   "kind": "quantitative",
+   "title": "Ghrelin around lunch",
+   "text": "Blood is drawn from ten invented volunteers before and after lunch at noon. The table shows the averages. Hunger is marked on a line from 0 to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Ghrelin and hunger (invented data for practice)",
+    "cols": [
+     "Time",
+     "Ghrelin (pg/mL)",
+     "Hunger (0 to 100)"
+    ],
+    "rows": [
+     [
+      "8:30 a.m., after breakfast",
+      "420",
+      "18"
+     ],
+     [
+      "11:45 a.m.",
+      "760",
+      "74"
+     ],
+     [
+      "1:00 p.m., after lunch",
+      "430",
+      "12"
+     ],
+     [
+      "4:00 p.m.",
+      "590",
+      "41"
+     ]
+    ]
+   }
+  },
+  "hunger-regulation-s2": {
+   "kind": "quantitative",
+   "title": "A message from fat cells",
+   "text": "Mice of one strain cannot make leptin. Mice of a second strain make it but lack the receptor in the brain. Both eat without end. Researchers give leptin or salt water for two weeks. The numbers are invented and follow the real pattern.",
+   "invented": true,
+   "table": {
+    "caption": "Leptin in two kinds of mice (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Injection",
+     "Food eaten (g a day)",
+     "Body weight after two weeks"
+    ],
+    "rows": [
+     [
+      "Cannot make leptin",
+      "Salt water",
+      "6.4",
+      "Higher"
+     ],
+     [
+      "Cannot make leptin",
+      "Leptin",
+      "2.8",
+      "Much lower"
+     ],
+     [
+      "Lack the receptor",
+      "Salt water",
+      "6.6",
+      "Higher"
+     ],
+     [
+      "Lack the receptor",
+      "Leptin",
+      "6.5",
+      "Higher"
+     ]
+    ]
+   }
+  },
+  "hunger-regulation-s3": {
+   "kind": "quantitative",
+   "title": "Which snack lasts longest?",
+   "text": "On four mornings, 24 invented volunteers eat a snack of 250 kcal. They then press a button when they want to eat again.",
+   "invented": true,
+   "table": {
+    "caption": "Four snacks with the same energy (invented data for practice)",
+    "cols": [
+     "Snack",
+     "Weight (g)",
+     "Protein (g)",
+     "Fiber (g)",
+     "Time until hungry (minutes)"
+    ],
+    "rows": [
+     [
+      "Apple juice",
+      "540",
+      "1",
+      "1",
+      "85"
+     ],
+     [
+      "Apples",
+      "480",
+      "1",
+      "11",
+      "135"
+     ],
+     [
+      "Yogurt with oats",
+      "260",
+      "19",
+      "5",
+      "170"
+     ],
+     [
+      "Butter cookies",
+      "50",
+      "3",
+      "1",
+      "95"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-hunger-regulation-1",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is satiety?",
+   "options": [
+    "The wish to eat one certain food",
+    "The feeling that ends a meal",
+    "An empty, growling stomach",
+    "The time without hunger after a meal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Satiation ends a meal. Satiety keeps the next one away.",
+    "options": [
+     "That is appetite.",
+     "That is satiation. The two words are easy to mix up.",
+     "That is a sign of hunger.",
+     "Right: it decides how soon the next meal comes."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-2",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does ghrelin rise from 8:30 to 11:45?",
+   "stimulus": "hunger-regulation-s1",
+   "why": {
+    "correct": "$\\frac{760 - 420}{420} \\times 100 = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      420,
+      760
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        340,
+        760
+       ]
+      },
+      "why": "Compare with the start, so divide by 420."
+     },
+     {
+      "value": 340,
+      "why": "That is the rise in pg/mL. Divide it by 420."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-3",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What pattern do the two columns show?",
+   "stimulus": "hunger-regulation-s1",
+   "options": [
+    "They rise and fall together",
+    "One rises when the other falls",
+    "Hunger changes and ghrelin does not",
+    "Both rise without a break until the evening"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ghrelin is the one gut hormone known to raise hunger.",
+    "options": [
+     "Right: both are high before lunch and low after it.",
+     "That would be an opposite pattern.",
+     "Ghrelin changes by hundreds of pg/mL.",
+     "Both fall after lunch."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-4",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which experiment would best show that ghrelin causes hunger?",
+   "stimulus": "hunger-regulation-s1",
+   "options": [
+    "Ask more people about hunger before lunch",
+    "Measure ghrelin at more times in the day",
+    "Give ghrelin or salt water at random and compare",
+    "Compare people who skip lunch with people who eat it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such trials were done. People given ghrelin felt hungrier and ate more.",
+    "options": [
+     "That gives the same link again, not its cause.",
+     "A better curve is still just a link.",
+     "Right: a randomized trial changes ghrelin and nothing else.",
+     "Those groups may differ in many ways."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-5",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does leptin lower the food intake of the mice that cannot make it?",
+   "stimulus": "hunger-regulation-s2",
+   "why": {
+    "correct": "$\\frac{6.4 - 2.8}{6.4} \\times 100 = 56\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        6.4,
+        2.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.8,
+        6.4
+       ]
+      },
+      "why": "That is the share that is left. The question asks how much it fell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-6",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does leptin do nothing in the second strain?",
+   "stimulus": "hunger-regulation-s2",
+   "options": [
+    "These mice break leptin down in the stomach",
+    "There is no receptor to receive the message",
+    "These mice have no fat cells",
+    "These mice are full already"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A hormone works only on cells that have its receptor.",
+    "options": [
+     "It was injected. It did not pass through the stomach.",
+     "Right: the signal is there, and nobody reads it.",
+     "They have a lot of fat, and it makes leptin.",
+     "They eat 6.5 g a day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-7",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Most people with obesity have high leptin, and leptin shots hardly change their weight. Which strain are they more like, and what is this called?",
+   "stimulus": "hunger-regulation-s2",
+   "options": [
+    "The first strain; leptin deficiency",
+    "The first strain; high ghrelin",
+    "Neither strain; leptin has no role in people",
+    "The second strain; leptin resistance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leptin works mainly as an alarm for too little. It is a weak brake on too much.",
+    "options": [
+     "Then leptin would be low and shots would help.",
+     "Ghrelin was not measured here.",
+     "The rare people who lack leptin are helped by it.",
+     "Right: there is much leptin, and the brain responds weakly."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-8",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes longer do the apples last than the apple juice?",
+   "stimulus": "hunger-regulation-s3",
+   "why": {
+    "correct": "$135 - 85 = 50$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      135,
+      85
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        170,
+        85
+       ]
+      },
+      "why": "That compares the yogurt with the juice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-9",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The juice weighs more than the apples and lasts less long. What can explain this?",
+   "stimulus": "hunger-regulation-s3",
+   "options": [
+    "The juice has far more energy",
+    "The juice has more fiber",
+    "Liquid leaves the stomach fast and needs no chewing",
+    "The apples have more protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weight alone does not decide. Form counts too.",
+    "options": [
+     "Both have 250 kcal.",
+     "It has 1 g, and the apples have 11.",
+     "Right: chewing, fiber and slow emptying all add to fullness.",
+     "Both have 1 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-10",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Yogurt with oats lasts longest. Which feature sets it apart in the table?",
+   "stimulus": "hunger-regulation-s3",
+   "options": [
+    "Its protein",
+    "Its weight",
+    "Its fiber",
+    "Its energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gram for gram of energy, protein tends to fill people most.",
+    "options": [
+     "Right: 19 g, against 1 to 3 g in the others.",
+     "The juice and the apples weigh more.",
+     "The apples have more.",
+     "It is the same for all four."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-11",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this test not tell?",
+   "stimulus": "hunger-regulation-s3",
+   "options": [
+    "Which snack had the most fiber",
+    "How much people eat over a whole day",
+    "How long the cookies lasted",
+    "Whether equal energy gives equal fullness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People may make up for a small snack at the next meal, partly or fully.",
+    "options": [
+     "The table tells that.",
+     "Right: it stops at the wish to eat again.",
+     "They lasted 95 minutes.",
+     "It shows that it does not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-12",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the hormones.",
+   "why": {
+    "correct": "Short-term signals run a meal. The long-term signal watches the store."
+   },
+   "specific": {
+    "frame": "Before a meal the stomach releases ___, and hunger rises. After a meal the lower gut releases ___, and hunger falls. Over months, fat tissue reports its size with ___.",
+    "slots": {
+     "a": {
+      "label": "Before",
+      "options": [
+       "ghrelin",
+       "peptide YY"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PYY comes from the lower gut after a meal and lowers hunger."
+      }
+     },
+     "b": {
+      "label": "After",
+      "options": [
+       "GLP-1",
+       "epinephrine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Epinephrine is a hormone of alarm and exercise."
+      }
+     },
+     "c": {
+      "label": "Long term",
+      "options": [
+       "leptin",
+       "gastrin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gastrin acts on stomach acid."
+      }
+     }
+    },
+    "model": "Before a meal the stomach releases ghrelin, and hunger rises. After a meal the lower gut releases GLP-1, and hunger falls. Over months, fat tissue reports its size with leptin."
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-13",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented trial, 40 adults rate their fullness from 0 to 100 after soup. The average is 62 after smooth soup and 71 after the same soup with chunks. By how many percent is the second higher?",
+   "why": {
+    "correct": "$\\frac{71 - 62}{62} \\times 100 = 14.5\\%$. Chewing and slower eating are likely reasons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      62,
+      71
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        71,
+        62
+       ]
+      },
+      "why": "That is the difference in points. Divide it by 62 to get the percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-14",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child eats without end from the first weeks of life. A blood test finds no leptin at all, although the child has much body fat. What is the best conclusion?",
+   "options": [
+    "The leptin gene does not work",
+    "The child has learned bad habits",
+    "The child has leptin resistance",
+    "The fat cells are too small to make leptin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such families showed that hunger is biology.",
+    "options": [
+     "Right: fat cells should send leptin and do not. This is very rare, and daily leptin helps.",
+     "Habits do not remove a hormone from the blood.",
+     "Then leptin would be high.",
+     "Even small fat cells make some."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-15",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person sleeps 4 hours a night for a week in a study. Compared with weeks of 8 hours, which change is typical?",
+   "options": [
+    "Less hunger and less food",
+    "No change, since sleep has no link to eating",
+    "More hunger and more food, often snacks",
+    "Hunger mostly for vegetables and fruit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sleep is part of the story of body weight, along with food and movement.",
+    "options": [
+     "The opposite is seen.",
+     "Many trials found a link.",
+     "Right: short sleep shifts signals and leaves more hours for eating.",
+     "The wish for sweet and salty snacks grows most."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-16",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What adds to satiation during a meal? Select all that apply.",
+   "options": [
+    "Stretch of the stomach wall",
+    "A rise of ghrelin",
+    "A fall of CCK",
+    "Eating slowly"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The brain adds up many small messages.",
+    "options": [
+     "Right: nerves report it to the brain.",
+     "Not right: ghrelin raises hunger.",
+     "Not right: CCK rises with fat and protein and adds to fullness.",
+     "Right: the gut signals need some 15 to 20 minutes to build up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-hunger-regulation-17",
+   "unit": "energy-weight",
+   "topic": "hunger-regulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a large dinner, a guest feels full and still eats a piece of cake. Which explanation fits? Select all that apply.",
+   "options": [
+    "The body needs the energy",
+    "Ghrelin is at its highest",
+    "The reward system answers to taste, smell and sight",
+    "Leptin has fallen within the hour"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A new taste also wakes up interest that the main course has worn out.",
+    "options": [
+     "Not right: the guest is full.",
+     "Not right: it is low after a meal.",
+     "Right: pleasure can win over fullness.",
+     "Not right: leptin changes slowly, over hours to days."
+    ]
+   }
+  }
+ ]
+}
