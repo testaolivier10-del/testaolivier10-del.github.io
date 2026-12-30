@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "reinforcement-punishment-s1": {
+   "kind": "quantitative",
+   "title": "What followed, and what changed",
+   "text": "For each person, look at what the action brought about and at how often the person now does it.",
+   "invented": true,
+   "table": {
+    "caption": "What followed, and what changed (invented data for practice)",
+    "cols": [
+     "Person",
+     "Action",
+     "What happens after it",
+     "What the person does now"
+    ],
+    "rows": [
+     [
+      "Dina",
+      "Takes a tablet for heartburn",
+      "The burning stops",
+      "Reaches for the tablet sooner"
+     ],
+     [
+      "Emil",
+      "Tells a joke in a meeting",
+      "The boss frowns",
+      "Tells fewer jokes"
+     ],
+     [
+      "Farah",
+      "Brings library books back late",
+      "She may not borrow for a month",
+      "Is late less often"
+     ],
+     [
+      "Goran",
+      "Waters a neighbor’s plants",
+      "The neighbor brings honey",
+      "Offers to do it again"
+     ]
+    ]
+   }
+  },
+  "reinforcement-punishment-s2": {
+   "kind": "quantitative",
+   "title": "Splashing in the swimming class",
+   "text": "A pool runs three beginner classes with the same teacher. For four weeks each class has its own rule for children who splash others. An assistant counts the splashing in each lesson and how many children are ready on time.",
+   "invented": true,
+   "table": {
+    "caption": "Average per lesson (invented data for practice)",
+    "cols": [
+     "Class",
+     "Rule",
+     "Splashing, week 1",
+     "Splashing, week 4",
+     "Ready on time, week 4"
+    ],
+    "rows": [
+     [
+      "A",
+      "A warning each time",
+      "20",
+      "18",
+      "45%"
+     ],
+     [
+      "B",
+      "Five minutes out of the water",
+      "20",
+      "8",
+      "48%"
+     ],
+     [
+      "C",
+      "Praise and a choice of game for playing fair and being ready",
+      "20",
+      "9",
+      "85%"
+     ]
+    ]
+   }
+  },
+  "reinforcement-punishment-s3": {
+   "kind": "text",
+   "title": "What research says about hitting children",
+   "text": "",
+   "source": "Our summary of the 2016 review and the two statements",
+   "passage": "<p>In a review published in 2016, Elizabeth Gershoff and Andrew Grogan-Kaylor combined studies with about 160,000 children. Spanking was linked with more aggression, more trouble at school and a poorer bond with parents. The links were small and pointed the same way in nearly all of the studies. Most studies compared children whose parents spanked with children whose parents did not. Some followed the same children for years.</p><p>The American Academy of Pediatrics advised parents in 2018 not to hit children or shame them, and the American Psychological Association took a similar position in 2019. Both point to other ways, such as praise for good behavior, clear limits and taking away a privilege. A few researchers argue that the harm of rare, mild spanking has been overstated.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-reinforcement-punishment-1",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains the change in Dina?",
+   "stimulus": "reinforcement-punishment-s1",
+   "options": [
+    "Negative reinforcement",
+    "Positive reinforcement, since she feels better afterward",
+    "Negative punishment, since something is taken away",
+    "Positive punishment"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two questions settle each case. Does the behavior go up or down? Was something added or removed?",
+    "options": [
+     "Right: something unpleasant goes away, and taking the tablet becomes more likely.",
+     "She does feel better, but because the burning was removed. Nothing was added.",
+     "Something is taken away, but the behavior goes up. Punishment lowers behavior.",
+     "That would add something unpleasant and make her take the tablet less."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-2",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains the change in Farah?",
+   "stimulus": "reinforcement-punishment-s1",
+   "options": [
+    "Negative reinforcement",
+    "Positive punishment by the library staff",
+    "Negative punishment",
+    "Extinction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The behavior in question is bringing books back late. Always name the behavior first.",
+    "options": [
+     "That makes a behavior more likely. Late returns became less likely.",
+     "The staff took something away. They did not add anything to her day.",
+     "Right: the right to borrow is taken away, and late returns go down.",
+     "In extinction a behavior stops paying. Here it has a cost."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-3",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases was something added after the action? Select all that apply.",
+   "stimulus": "reinforcement-punishment-s1",
+   "options": [
+    "Farah",
+    "Emil",
+    "Goran",
+    "Dina"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "\"Positive\" means added, as with a plus sign. It says nothing about whether the event is pleasant.",
+    "options": [
+     "The right to borrow was taken away.",
+     "Right: the frown was added, and the jokes went down. This is positive punishment.",
+     "Right: honey was added, and the watering went up. This is positive reinforcement.",
+     "The burning was taken away."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-4",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did splashing fall in class B?",
+   "stimulus": "reinforcement-punishment-s2",
+   "why": {
+    "correct": "$(20 - 8)/20 = 0.60$, a fall of 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        8
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of splashes fewer. Divide it by the 20 of week 1."
+     },
+     {
+      "value": 40,
+      "why": "That is the part that is left: 8 is 40% of 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-5",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rule in class B, if splashing goes down because of it?",
+   "stimulus": "reinforcement-punishment-s2",
+   "options": [
+    "Positive reinforcement",
+    "Negative punishment",
+    "Spontaneous recovery",
+    "Negative reinforcement of the splashing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A time-out works only if the place it takes a child from is better than the bench.",
+    "options": [
+     "Nothing was added, and the behavior did not rise.",
+     "Right: time in the water is taken away, and splashing falls. A short break of this kind is called a time-out.",
+     "No behavior that had faded came back.",
+     "Then splashing would go up."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-6",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Classes B and C had about the same amount of splashing in week 4. What does the last column add?",
+   "stimulus": "reinforcement-punishment-s2",
+   "options": [
+    "In class B the rule had no effect on splashing",
+    "In class C the children were older than in B",
+    "Being ready on time makes children splash more",
+    "In class C a useful behavior grew as well"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Punishment says \"not this\". It leaves open what to do in its place.",
+    "options": [
+     "It fell from 20 to 8.",
+     "The table says nothing about age.",
+     "Class C was ready most often and splashed little.",
+     "Right: the rule said what to do, and not just what to stop."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-7",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What stops us from being sure that the rules caused the differences?",
+   "stimulus": "reinforcement-punishment-s2",
+   "options": [
+    "The three classes had the same teacher",
+    "Each rule was tried in one class, so classes and rules cannot be told apart",
+    "Splashing was counted by an assistant and written down",
+    "The classes started with the same amount of splashing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Several classes for each rule, chosen at random, would make the case stronger.",
+    "options": [
+     "This makes the comparison better, since it removes one difference.",
+     "Right: a class with a few calm children could explain a good result.",
+     "A count is a good measure if it is done in the same way each time.",
+     "An equal start helps the comparison."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-8",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the studies that compare families not settle by themselves that spanking causes aggression?",
+   "stimulus": "reinforcement-punishment-s3",
+   "options": [
+    "A review of many studies is weaker than one study",
+    "Children who are more aggressive may also be spanked more",
+    "A link that is small is likely to be a mistake",
+    "Aggression in children is far too hard to measure in a study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No ethics board would let researchers assign children to be hit. The evidence has to come from other designs.",
+    "options": [
+     "It is usually stronger.",
+     "Right: the direction could run the other way, or both ways. Studies that follow children over time help with this.",
+     "Small links can be real, and in 160,000 children they are hard to miss.",
+     "It can be, by reports of teachers and by observation."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-9",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A boy is spanked for hitting his sister. He now hits her when no adult is near. Which limit of punishment does this show?",
+   "stimulus": "reinforcement-punishment-s3",
+   "options": [
+    "It teaches when to hide a behavior",
+    "It works too slowly to change what children do",
+    "It makes the behavior before it more likely everywhere",
+    "It has to be a surprise in order to have an effect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It has also shown him that bigger people may hit smaller ones to get their way.",
+    "options": [
+     "Right: the threat works as a signal. When it is absent, the behavior returns.",
+     "It often works at once, which is one reason why adults use it.",
+     "He does hit less near adults.",
+     "Surprise is not the problem here."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-10",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these ways of discipline is positive reinforcement?",
+   "stimulus": "reinforcement-punishment-s3",
+   "options": [
+    "An evening without screens after a lie, after which the child lies less",
+    "A loud \"No!\" at a hand near the stove, after which the hand stays away",
+    "Praise for sharing a toy, after which the child shares more",
+    "No reaction to whining, after which the child whines less"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good rules use several tools. The evidence is best for reinforcing what you want to see.",
+    "options": [
+     "This is negative punishment.",
+     "This is positive punishment, and a sensible use of it.",
+     "Right: something is added and the behavior grows.",
+     "This is extinction: whining has stopped paying."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-11",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Build the definition of negative reinforcement.",
+   "why": {
+    "correct": "Say it in this order each time: first the direction of the behavior, then added or removed."
+   },
+   "specific": {
+    "frame": "In negative reinforcement something is ___, and the behavior becomes ___.",
+    "slots": {
+     "a": {
+      "label": "What happens",
+      "options": [
+       "taken away or prevented",
+       "added"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be positive reinforcement or positive punishment."
+      }
+     },
+     "b": {
+      "label": "Effect on the behavior",
+      "options": [
+       "more likely",
+       "less likely"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is punishment. All reinforcement makes a behavior more likely."
+      }
+     }
+    },
+    "model": "In negative reinforcement something is taken away or prevented, and the behavior becomes more likely."
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-12",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vikram used to turn on the kitchen fan when smoke began to sting his eyes. Now he turns it on before he starts to fry. What is the second habit?",
+   "options": [
+    "Avoidance learning",
+    "Positive punishment of the frying",
+    "Escape learning",
+    "A primary reinforcer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both habits are held up by negative reinforcement.",
+    "options": [
+     "Right: he acts before the sting begins and so prevents it.",
+     "He fries as often as before.",
+     "That was the first habit: he ended a sting that had begun.",
+     "A reinforcer is a result. This is something he does."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-13",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Wen is afraid of elevators and takes the stairs. Each time, the fear drops at once. Why does the fear itself not fade over the years?",
+   "options": [
+    "Elevators are primary reinforcers for most adults",
+    "Fears that adults have learned stay for life",
+    "Avoiding elevators is reinforced, so the fear never gets a chance to be extinguished",
+    "The stairs are a punishment for being afraid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Classical conditioning can start a fear, and negative reinforcement can keep it going. Chapter 15 shows how treatment breaks the circle.",
+    "options": [
+     "They are not reinforcers for Wen at all.",
+     "Learned fears can fade. It takes meetings with the signal in safety.",
+     "Right: relief rewards the stairs, and Wen has no safe rides that could teach something new.",
+     "Then Wen would use them less and less."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-14",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these are conditioned reinforcers for most adults? Select all that apply.",
+   "options": [
+    "Water after a long hike",
+    "Warmth on a freezing night",
+    "A pay slip",
+    "Applause"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Money is the strongest example. Give a coin to a hungry baby and it goes into the mouth, with disappointing results.",
+    "options": [
+     "Water works for a thirsty body with no learning, so it is a primary reinforcer.",
+     "This needs no learning either.",
+     "Right: a number on paper matters because of what it can buy.",
+     "Right: the noise of clapping gained its value from approval and what comes with it."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-15",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dog digs up the garden at noon. Its owner comes home at six and scolds the dog at the door. Next day the dog digs again, but now it hides when the owner comes in. Why did the scolding miss its target?",
+   "options": [
+    "It came hours after the digging",
+    "Dogs do not respond to unpleasant results of what they do",
+    "The owner should have used a longer scolding at the door",
+    "The scolding was a primary reinforcer for the digging"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Results act on what came just before them. For animals and small children, seconds count.",
+    "options": [
+     "Right: the scolding followed the greeting at the door, so the greeting suffered.",
+     "They do, if the result follows the action closely.",
+     "More of a badly timed result makes the fear worse, not the garden better.",
+     "Nothing links the digging with a gain from the scolding."
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-16",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a clinic, 64 people have trouble taking a daily medicine for high blood pressure. Half get a phone reminder with a buzz that goes on until they confirm the dose. After a month 24 of these 32 take it daily, and 14 of the other 32 do. How many percentage points higher is the share with the buzz?",
+   "why": {
+    "correct": "$24/32 = 75\\%$ and $14/32 = 43.75\\%$. The gap is 31.25 percentage points. The buzz stops when they act, which is negative reinforcement."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        24,
+        32
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        14,
+        32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the gap in people. Turn each number into a percent of 32."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          24,
+          64
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          14,
+          64
+         ]
+        }
+       ]
+      },
+      "why": "You divided by all 64 people. Each group has 32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-reinforcement-punishment-17",
+   "unit": "learning",
+   "topic": "reinforcement-punishment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"My daughter gets negative reinforcement when she misbehaves: I take away her tablet.\" What is wrong with the wording?",
+   "options": [
+    "Nothing, because reinforcement is another word for a penalty",
+    "It describes punishment, not reinforcement",
+    "It describes extinction, since the tablet is gone",
+    "It describes positive punishment, since a parent acts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the most common mix-up in the chapter, in newspapers as well as in exams.",
+    "options": [
+     "Reinforcement always makes a behavior more likely.",
+     "Right: taking the tablet away is negative punishment.",
+     "Extinction would mean that the misbehavior no longer brings what it used to bring.",
+     "Positive means that something is added. The tablet is removed."
+    ]
+   }
+  }
+ ]
+}
