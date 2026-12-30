@@ -1,0 +1,72 @@
+{
+ "topic": "polar-conics",
+ "hook": "In 1705 Edmond Halley claimed that the comet of 1682 would come back around 1758. It did. He had seen that its path was a long, thin ellipse with the sun at one focus. With the sun at the pole, all orbits have the same short equation.",
+ "prereq": [
+  {
+   "q": "What is the largest value of $\\frac{6}{2 + \\cos\\theta}$?",
+   "options": [
+    "6",
+    "3",
+    "2"
+   ],
+   "correct": 0,
+   "why": "The bottom is smallest at $\\theta = \\pi$, where it is 1.",
+   "review": "polar-graphs"
+  },
+  {
+   "q": "An ellipse has $a = 5$ and $c = 4$. What is its eccentricity?",
+   "options": [
+    "0.8",
+    "1.25",
+    "0.6"
+   ],
+   "correct": 0,
+   "why": "$e = \\frac{c}{a}$.",
+   "review": "ellipses-hyperbolas"
+  }
+ ],
+ "figure": {
+  "figure": "polar-conics-family",
+  "caption": "All three curves have the same focus and the same directrix. Only the number e is different."
+ },
+ "chain": [
+  {
+   "cause": "Fix a focus, a directrix and a number e",
+   "effect": "the points with the ratio e form a conic"
+  },
+  {
+   "cause": "Put the focus at the pole",
+   "effect": "the ratio gives r = ed/(1 + e cos θ)"
+  },
+  {
+   "cause": "Look at e",
+   "effect": "below 1 closed, at 1 and above open"
+  },
+  {
+   "cause": "Put the sun at the pole",
+   "effect": "you can read the nearest and the farthest point"
+  }
+ ],
+ "ideas": [
+  "$\\frac{\\text{distance to the focus}}{\\text{distance to the directrix}} = e$.",
+  "$r = \\frac{ed}{1 \\pm e\\cos\\theta}$ or $\\frac{ed}{1 \\pm e\\sin\\theta}$. First make the constant in the bottom a 1.",
+  "Plus and cosine: directrix on the right. Minus and cosine: on the left. With the sine: above or below.",
+  "For an orbit: nearest distance $a(1 - e)$, farthest distance $a(1 + e)$.",
+  "Ellipse in terms of $a$: $r = \\frac{a(1 - e^2)}{1 + e\\cos\\theta}$."
+ ],
+ "misconception": {
+  "wrong": "In $r = \\frac{10}{5 - 3\\sin\\theta}$ the eccentricity is 3.",
+  "right": "Divide top and bottom by 5 first. The constant in the bottom has to be 1. Then you read $e = 0.6$."
+ },
+ "check": [
+  "ccl-polar-conics-14",
+  "ccl-polar-conics-1",
+  "ccl-polar-conics-2",
+  "ccl-polar-conics-3",
+  "ccl-polar-conics-9",
+  "ccl-polar-conics-10",
+  "ccl-polar-conics-11",
+  "ccl-polar-conics-13"
+ ],
+ "summary": "With a focus at the pole, each conic has an equation r = ed/(1 + e cos θ) or a turned version of it. The eccentricity e is the ratio of the distances to the focus and to the directrix: below 1 an ellipse, 1 a parabola, above 1 a hyperbola. This form is made for orbits, because the sun sits in the focus."
+}

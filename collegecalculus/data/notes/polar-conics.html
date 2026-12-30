@@ -1,0 +1,56 @@
+<p>You have met a parabola as "the same distance to a point and a line", and ellipse and hyperbola with two foci. In polar coordinates all of them come together in a single equation. It is the equation that astronomers use.</p>
+
+<h2>One ratio for all conics</h2>
+<p>Fix a point (the focus), a line (the directrix) and a positive number $e$. Look at all points for which</p>
+<p>$$\frac{\text{distance to the focus}}{\text{distance to the directrix}} = e.$$</p>
+<p>For $e = 1$ that is the definition of the parabola. For $e \lt 1$ the points stay closer to the focus, and you get an ellipse. For $e \gt 1$ you get a hyperbola. The number $e$ is just the eccentricity $\frac{c}{a}$ from the last topic. (A circle has no directrix. It is the limit for $e \to 0$.)</p>
+<figure id="fig-family" data-fig="polar-conics-family"><figcaption>The larger e is, the more the curve opens. For e &gt; 1 a second branch appears on the other side of the directrix.</figcaption></figure>
+
+<h2>The polar equation</h2>
+<p>Put the focus at the pole and the directrix at $x = d$, to the right. A point $(r, \theta)$ has the distance $r$ to the focus and the distance $d - r\cos\theta$ to the directrix. So $r = e(d - r\cos\theta)$. Solve for $r$:</p>
+<p>$$r = \frac{ed}{1 + e\cos\theta}$$</p>
+<p>If the directrix is somewhere else, only the sign or the function changes.</p>
+<table class="compare">
+<thead><tr><th>Bottom</th><th>Directrix</th></tr></thead>
+<tbody>
+<tr><td>$1 + e\cos\theta$</td><td>$x = d$ (right)</td></tr>
+<tr><td>$1 - e\cos\theta$</td><td>$x = -d$ (left)</td></tr>
+<tr><td>$1 + e\sin\theta$</td><td>$y = d$ (above)</td></tr>
+<tr><td>$1 - e\sin\theta$</td><td>$y = -d$ (below)</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: read an equation.</b> Describe $r = \frac{8}{4 + 2\sin\theta}$.</p>
+<p><b>1. Make the 1:</b> divide top and bottom by 4: $r = \frac{2}{1 + \frac{1}{2}\sin\theta}$.</p>
+<p><b>2. Eccentricity:</b> $e = \frac{1}{2}$, an ellipse. From $ed = 2$ follows $d = 4$: the directrix is $y = 4$.</p>
+<p><b>3. Ends of the axis:</b> $r\left(\frac{\pi}{2}\right) = \frac{8}{6} = \frac{4}{3}$ and $r\left(\frac{3\pi}{2}\right) = \frac{8}{2} = 4$. So the vertices are $\left(0, \frac{4}{3}\right)$ and $(0, -4)$.</p>
+<p><b>4. Size:</b> $2a = \frac{4}{3} + 4 = \frac{16}{3}$, so $a = \frac{8}{3}$. The center is at $\left(0, -\frac{4}{3}\right)$, and $c = \frac{4}{3}$. Check: $\frac{c}{a} = \frac{1}{2} = e$.</p>
+</div>
+<p>To turn a conic about its focus, replace $\theta$ by $\theta - \alpha$. In $x$ and $y$ that would be a long calculation.</p>
+
+<h2>Orbits</h2>
+<p>Planets, asteroids and comets that belong to the sun move on ellipses, with the sun at one focus. This was found by Johannes Kepler in the 17th century, and later Isaac Newton explained it with gravity. The point closest to the sun is called the <b>perihelion</b>, the farthest one the <b>aphelion</b>.</p>
+<p>For an orbit you usually know $a$ and $e$, and not the directrix. At $\theta = 0$ the distance is $a - c = a(1 - e)$. Compare with $\frac{ed}{1 + e}$: this gives $ed = a(1 - e)(1 + e)$. So</p>
+<p>$$r = \frac{a(1 - e^2)}{1 + e\cos\theta}.$$</p>
+<div class="worked">
+<p><b>Worked problem: a comet.</b> A comet comes as close as 0.5 AU to the sun and goes out to 49.5 AU. (One AU is the average distance from the earth to the sun.)</p>
+<p><b>1. Axis:</b> $2a = 0.5 + 49.5 = 50$, so $a = 25$ AU.</p>
+<p><b>2. Eccentricity:</b> $a(1 - e) = 0.5$, so $1 - e = 0.02$ and $e = 0.98$.</p>
+<p><b>3. Equation:</b> $a(1 - e^2) = 0.5 \cdot 1.98 = 0.99$, so $r = \frac{0.99}{1 + 0.98\cos\theta}$.</p>
+<p><b>4. Shape:</b> $b = a\sqrt{1 - e^2} \approx 25 \cdot 0.199 \approx 5.0$ AU. The orbit is 50 long and only 10 wide.</p>
+</div>
+
+<h2>Equal areas</h2>
+<p>Kepler also found how fast a planet moves. The line from the sun to the planet sweeps out equal areas in equal times. With the area formula in polar coordinates this means that</p>
+<p>$$\frac{dA}{dt} = \frac{1}{2}r^2\,\frac{d\theta}{dt}$$</p>
+<p>is constant. If $r$ is three times as large, the angle changes nine times more slowly.</p>
+<figure id="fig-orbit" data-fig="polar-conics-orbit"><figcaption>The planet needs the same time for each of the three arcs. Near the sun it covers the longest one.</figcaption></figure>
+<p>That is why a comet spends nearly all its time far away and rushes past the sun in a few months.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading $e$ too early.</b> The constant in the bottom must be 1. Divide first.</li>
+<li><b>Taking the pole for the center.</b> A focus is at the pole. The center of an ellipse is somewhere else.</li>
+<li><b>Forgetting $e$ in the top.</b> The number on top is $ed$, not $d$.</li>
+<li><b>Two different $e$.</b> The eccentricity has nothing to do with $e \approx 2.718$. Read from the context which one is meant.</li>
+</ul>
