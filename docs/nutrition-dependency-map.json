@@ -767,7 +767,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4,
+    6
    ],
    "searchPhrase": "diabetes explained"
   },
@@ -4815,6 +4817,82 @@
    ]
   },
   {
+   "id": "type-1-diabetes",
+   "term": "type 1 diabetes",
+   "aliases": [],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "insulin",
+    "pancreatic-islet",
+    "hyperglycemia"
+   ]
+  },
+  {
+   "id": "type-2-diabetes",
+   "term": "type 2 diabetes",
+   "aliases": [],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "insulin",
+    "hyperglycemia"
+   ]
+  },
+  {
+   "id": "insulin-resistance",
+   "term": "insulin resistance",
+   "aliases": [
+    "insulin resistant"
+   ],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "insulin"
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "term": "prediabetes",
+   "aliases": [],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "type-2-diabetes"
+   ]
+  },
+  {
+   "id": "hemoglobin-a1c",
+   "term": "A1C",
+   "aliases": [
+    "hemoglobin A1C",
+    "HbA1c"
+   ],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "hyperglycemia"
+   ]
+  },
+  {
+   "id": "diabetic-ketoacidosis",
+   "term": "diabetic ketoacidosis",
+   "aliases": [
+    "DKA"
+   ],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "type-1-diabetes"
+   ]
+  },
+  {
+   "id": "carbohydrate-counting",
+   "term": "carbohydrate counting",
+   "aliases": [
+    "carb counting"
+   ],
+   "taughtIn": "diabetes-nutrition",
+   "dependsOn": [
+    "insulin",
+    "available-carbohydrate"
+   ]
+  },
+  {
    "id": "double-bond",
    "term": "double bond",
    "aliases": [
@@ -4880,10 +4958,13 @@
    ]
   },
   {
-   "id": "long-chain-fatty-acid",
-   "term": "long-chain fatty acid",
+   "id": "fatty-acid-chain-length",
+   "term": "fatty acid chain length",
    "aliases": [
-    "long-chain fatty acids"
+    "long-chain fatty acid",
+    "long-chain fatty acids",
+    "medium-chain fatty acid",
+    "medium-chain fatty acids"
    ],
    "taughtIn": "fatty-acids",
    "dependsOn": [
@@ -4891,14 +4972,21 @@
    ]
   },
   {
-   "id": "medium-chain-fatty-acid",
-   "term": "medium-chain fatty acid",
-   "aliases": [
-    "medium-chain fatty acids"
-   ],
+   "id": "linoleic-acid",
+   "term": "linoleic acid",
+   "aliases": [],
    "taughtIn": "fatty-acids",
    "dependsOn": [
-    "fatty-acid"
+    "polyunsaturated-fatty-acid"
+   ]
+  },
+  {
+   "id": "alpha-linolenic-acid",
+   "term": "alpha-linolenic acid",
+   "aliases": [],
+   "taughtIn": "fatty-acids",
+   "dependsOn": [
+    "polyunsaturated-fatty-acid"
    ]
   },
   {
@@ -4982,18 +5070,12 @@
    ]
   },
   {
-   "id": "hydrophilic",
-   "term": "hydrophilic",
-   "aliases": [],
-   "taughtIn": "phospholipids-sterols",
-   "dependsOn": [
-    "molecule"
-   ]
-  },
-  {
-   "id": "hydrophobic",
-   "term": "hydrophobic",
-   "aliases": [],
+   "id": "hydrophilic-hydrophobic",
+   "term": "hydrophilic and hydrophobic",
+   "aliases": [
+    "hydrophilic",
+    "hydrophobic"
+   ],
    "taughtIn": "phospholipids-sterols",
    "dependsOn": [
     "molecule"
@@ -5043,6 +5125,21 @@
    "taughtIn": "phospholipids-sterols",
    "dependsOn": [
     "sterol"
+   ]
+  },
+  {
+   "id": "ldl-hdl-cholesterol",
+   "term": "LDL and HDL cholesterol",
+   "aliases": [
+    "LDL",
+    "HDL",
+    "LDL cholesterol",
+    "HDL cholesterol"
+   ],
+   "taughtIn": "phospholipids-sterols",
+   "dependsOn": [
+    "cholesterol",
+    "risk-factor"
    ]
   },
   {
