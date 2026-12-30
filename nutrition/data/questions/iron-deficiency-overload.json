@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "iron-deficiency-overload-s1": {
+   "kind": "quantitative",
+   "title": "Four blood tests",
+   "text": "Four invented adults have blood drawn. For these adults the lab gives a usual ferritin of 30 to 200 and hemoglobin of 12 to 16.",
+   "invented": true,
+   "table": {
+    "caption": "Four people at four points (invented data for practice)",
+    "cols": [
+     "Person",
+     "Ferritin (mcg per L)",
+     "Transferrin saturation",
+     "Hemoglobin (g per dL)",
+     "Red blood cells"
+    ],
+    "rows": [
+     [
+      "Edda",
+      "70",
+      "30%",
+      "13.6",
+      "usual size"
+     ],
+     [
+      "Fay",
+      "11",
+      "28%",
+      "13.2",
+      "usual size"
+     ],
+     [
+      "Gwen",
+      "8",
+      "12%",
+      "12.3",
+      "usual size"
+     ],
+     [
+      "Hana",
+      "5",
+      "7%",
+      "9.4",
+      "small and pale"
+     ]
+    ]
+   }
+  },
+  "iron-deficiency-overload-s2": {
+   "kind": "quantitative",
+   "title": "Who has anemia?",
+   "text": "Estimates for the world. Lack of iron is the most common cause.",
+   "source": "World Health Organization, anaemia fact sheet (10 February 2025)",
+   "table": {
+    "caption": "Anemia in the world, estimates for about 2019",
+    "cols": [
+     "Group",
+     "Share with anemia"
+    ],
+    "rows": [
+     [
+      "Children of 6 to 59 months",
+      "40%"
+     ],
+     [
+      "Pregnant women",
+      "37%"
+     ],
+     [
+      "Other women of 15 to 49",
+      "30%"
+     ]
+    ]
+   }
+  },
+  "iron-deficiency-overload-s3": {
+   "kind": "quantitative",
+   "title": "The other end",
+   "text": "Two invented patients at a liver clinic.",
+   "invented": true,
+   "table": {
+    "caption": "Two people with very little hepcidin (invented data for practice)",
+    "cols": [
+     "",
+     "Mr. Oder, 54",
+     "Ms. Pike, 31"
+    ],
+    "rows": [
+     [
+      "Ferritin (mcg per L)",
+      "1,850",
+      "12"
+     ],
+     [
+      "Transferrin saturation",
+      "82%",
+      "14%"
+     ],
+     [
+      "Hepcidin",
+      "very low",
+      "very low"
+     ],
+     [
+      "Family",
+      "a brother has the same",
+      "no one"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-iron-deficiency-overload-1",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has small stores and nothing else that is out of range?",
+   "stimulus": "iron-deficiency-overload-s1",
+   "options": [
+    "Edda",
+    "Gwen",
+    "Fay",
+    "Hana"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the stage of iron depletion. Transferrin saturation tells how much of the carrier is loaded, and about 20 to 45% is usual.",
+    "options": [
+     "All her values are in the usual range.",
+     "Her transferrin carries too little iron as well.",
+     "Right: ferritin is low, and iron still reaches the marrow.",
+     "All of her values have changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-2",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hemoglobin was the only test in Gwen's last check-up. What would the doctor have missed?",
+   "stimulus": "iron-deficiency-overload-s1",
+   "options": [
+    "Iron-deficiency anemia",
+    "Iron deficiency without anemia",
+    "Too much iron in her body",
+    "A lack of vitamin B12, since her red blood cells are far larger than usual"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hemoglobin is the last of the values to fall.",
+    "options": [
+     "Her hemoglobin is in range, so she does not have it.",
+     "Right: her hemoglobin is still in range at 12.3.",
+     "Her ferritin is low.",
+     "The table gives a usual size."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-3",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Hana's hemoglobin is 9.4 g per dL. How many percent below 12 g per dL is that?",
+   "stimulus": "iron-deficiency-overload-s1",
+   "why": {
+    "correct": "$\\frac{12 - 9.4}{12} \\times 100 = 22\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        9.4
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9.4,
+        12
+       ]
+      },
+      "why": "That is the share that she still has. The question asks how much is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-4",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are Hana's red blood cells small and pale?",
+   "stimulus": "iron-deficiency-overload-s1",
+   "options": [
+    "They fail to divide, so they grow large and then burst",
+    "Too little iron, so too little hemoglobin fills them",
+    "They hold too much water",
+    "They are old, and age makes them smaller and lighter in color"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hemoglobin gives a red blood cell its color and much of its content.",
+    "options": [
+     "Large cells are the sign of too little folate or vitamin B12.",
+     "Right: a new cell gets less of its red filling.",
+     "Cells with extra water would be larger.",
+     "New cells leave her marrow like this."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-5",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A region has 48,000 children of 6 to 59 months. If the world average holds, how many have anemia?",
+   "stimulus": "iron-deficiency-overload-s2",
+   "why": {
+    "correct": "$48000 \\times 0.40 = 19200$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48000,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48000,
+        0.37
+       ]
+      },
+      "why": "37% is the share for pregnant women."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-6",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says: \"40% of small children lack iron.\" What is wrong with it?",
+   "stimulus": "iron-deficiency-overload-s2",
+   "options": [
+    "The 40% have anemia, which has other causes too",
+    "The figure is for adults",
+    "Children do not need iron",
+    "Anemia is the same as too much iron in the blood of a young child"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lack of iron is the most common cause, and it is not the sole one.",
+    "options": [
+     "Right: malaria, worms, inherited blood disorders and a lack of other vitamins.",
+     "It is for children of 6 to 59 months.",
+     "They need a lot for growth.",
+     "It means too little hemoglobin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-7",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do small children and pregnant women have in common?",
+   "stimulus": "iron-deficiency-overload-s2",
+   "options": [
+    "They lose iron with sweat",
+    "They absorb hardly any nonheme iron",
+    "They have the largest stores of anyone, so that the food has little to add",
+    "Their blood volume grows fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A baby is born with stores for about four to six months.",
+    "options": [
+     "Sweat holds very little.",
+     "They absorb it, and often a larger share than others.",
+     "Their stores are often small.",
+     "Right: more blood needs more iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-8",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both have very little hepcidin. Why is this a healthy response in Ms. Pike and a fault in Mr. Oder?",
+   "stimulus": "iron-deficiency-overload-s3",
+   "options": [
+    "She is younger, and hepcidin starts at 50",
+    "He eats too little meat",
+    "Her stores are low, and his are overfull",
+    "Hers is made by the gut and his by the liver, so the two values mean different things"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The value has to be read together with the stores.",
+    "options": [
+     "Hepcidin works at all ages.",
+     "His stores are far above the usual range.",
+     "Right: his gate should be closed.",
+     "The liver makes it in both."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-9",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which condition fits Mr. Oder?",
+   "stimulus": "iron-deficiency-overload-s3",
+   "options": [
+    "Iron-deficiency anemia",
+    "Scurvy",
+    "Hereditary hemochromatosis",
+    "Pica"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In people of northern European descent, about 4 in 1,000 carry two copies of the best known gene variant. Many of them never fall ill.",
+    "options": [
+     "His ferritin is very high.",
+     "That is a lack of vitamin C.",
+     "Right: high stores, little hepcidin, and a brother who has it.",
+     "That is a craving for things that are not food. It is linked with low iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-10",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "His treatment is to have blood taken at regular visits. Why does this work?",
+   "stimulus": "iron-deficiency-overload-s3",
+   "options": [
+    "It lowers the blood pressure, and high pressure drives iron into the liver",
+    "Each bag takes hemoglobin iron, and stores refill it",
+    "It brings hepcidin back to its usual level for good",
+    "It removes germs that feed on iron"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The marrow makes new red blood cells and draws the iron from the stores.",
+    "options": [
+     "Pressure does not move iron into the liver.",
+     "Right: about 200 to 250 mg of iron leave with half a liter.",
+     "The gene variant stays as it is.",
+     "The treatment is about iron, not germs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-11",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "His body holds about 9 g of extra iron. Each visit removes 0.25 g. About how many visits would it take, if nothing were added?",
+   "stimulus": "iron-deficiency-overload-s3",
+   "why": {
+    "correct": "$\\frac{9}{0.25} = 36$ visits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        0.25
+       ]
+      },
+      "why": "Divide the total by the amount of one visit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-12",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the most common sign of iron-deficiency anemia?",
+   "options": [
+    "Tiredness and short breath on stairs",
+    "Yellow skin",
+    "Night blindness",
+    "Swollen neck"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pale skin, headache, cold hands, brittle nails and trouble with attention are others.",
+    "options": [
+     "Right: the blood carries less oxygen.",
+     "That points to the liver or to a rapid loss of red blood cells.",
+     "That is a sign of too little vitamin A.",
+     "That can point to the thyroid gland."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-13",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a higher risk of too little iron? Select all that apply.",
+   "options": [
+    "A woman with very heavy periods",
+    "A man who gives blood six times a year",
+    "A man of 40 who eats meat and gives no blood",
+    "A woman of 60 with a mixed diet"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Teenagers in growth spurts, babies after six months, and people after some stomach operations are at risk as well.",
+    "options": [
+     "Right: she may lose several times the usual amount.",
+     "Right: each donation takes 200 mg or more.",
+     "Not right: his losses are small.",
+     "Not right: her losses fell after menopause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-14",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A friend is tired and wants to start high-dose iron pills right away. Why is a blood test the better first step?",
+   "options": [
+    "Iron pills need a week in the fridge first",
+    "Pills with iron do not work in anyone",
+    "A blood test refills the stores faster than a pill",
+    "Tiredness has many causes, and extra iron can do harm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In adults, a lack can also be the first sign of bleeding in the gut, which needs its own search.",
+    "options": [
+     "They do not.",
+     "They work when iron is lacking.",
+     "A test takes a little blood and adds nothing.",
+     "Right: with hemochromatosis it would make things worse."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-15",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man of 66 has iron-deficiency anemia. What should his doctors look for? Select all that apply.",
+   "options": [
+    "Slow bleeding in the stomach or gut",
+    "Too little sun",
+    "Too much vitamin C",
+    "A recent flight"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Men lose little iron. So a lack needs an explanation, and diet alone is seldom enough of one.",
+    "options": [
+     "Right: an ulcer, a growth or a medicine such as aspirin can cause it.",
+     "Not right: that concerns vitamin D.",
+     "Not right: vitamin C helps with iron.",
+     "Not right: that has no effect on iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-16",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A father finds his two-year-old next to an open bottle of iron pills. The child vomited once and now plays again. What is right?",
+   "options": [
+    "Wait until the next morning",
+    "Give the child spinach and orange juice",
+    "Relax, because vomiting has brought the pills up and a child who plays is out of danger",
+    "Call Poison Control at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the US the number is 1-800-222-1222. For a child who is very sleepy, has a seizure or breathes badly, call 911.",
+    "options": [
+     "The liver may be harmed within that time.",
+     "Food does not remove iron, and the vitamin C could help it in.",
+     "Feeling better for some hours is typical of iron poisoning.",
+     "Right: children can seem better before the worst comes."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iron-deficiency-overload-17",
+   "unit": "trace-minerals",
+   "topic": "iron-deficiency-overload",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Put the stages in order.",
+   "why": {
+    "correct": "The stores go first, then the transport, then the product."
+   },
+   "specific": {
+    "frame": "First [a] falls. Then less iron rides on [b]. Last of all, [c] falls, and the person has anemia.",
+    "slots": {
+     "a": {
+      "label": "first",
+      "options": [
+       "ferritin",
+       "hemoglobin",
+       "vitamin C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hemoglobin holds out longest.",
+       "2": "It is not part of these stages."
+      }
+     },
+     "b": {
+      "label": "second",
+      "options": [
+       "transferrin",
+       "albumin",
+       "hepcidin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Albumin holds water in the blood. It is not the carrier of iron.",
+       "2": "Hepcidin is a hormone, not a carrier."
+      }
+     },
+     "c": {
+      "label": "third",
+      "options": [
+       "hemoglobin",
+       "ferritin",
+       "body weight"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ferritin was the first to fall.",
+       "2": "Weight is not used to define anemia."
+      }
+     }
+    },
+    "model": "First ferritin falls. Then less iron rides on transferrin. Last of all, hemoglobin falls, and the person has anemia."
+   }
+  }
+ ]
+}
