@@ -1,0 +1,71 @@
+{
+ "topic": "linear-first-order",
+ "hook": "More water runs into the tank than out of it. The level rises, and with it the mixture changes. The letters x and y cannot be sorted any more: the equation is not separable. But there is a trick with a good name. You multiply by a clever factor, and suddenly the left side is the derivative of one product.",
+ "prereq": [
+  {
+   "q": "What is $\\frac{d}{dx}\\left(x^3y\\right)$, if $y$ is a function of $x$?",
+   "options": [
+    "$x^3y' + 3x^2y$",
+    "$3x^2y'$",
+    "$x^3y'$"
+   ],
+   "correct": 0,
+   "why": "Product rule: first times derivative of the second plus second times derivative of the first.",
+   "review": "product-rule"
+  },
+  {
+   "q": "Simplify $e^{3\\ln x}$ for $x \\gt 0$.",
+   "options": [
+    "$x^3$",
+    "$3x$",
+    "$e^3x$"
+   ],
+   "correct": 0,
+   "why": "$3\\ln x = \\ln x^3$.",
+   "review": "exponentials-logs"
+  }
+ ],
+ "figure": {
+  "figure": "linear-first-order-family",
+  "caption": "Solutions of y′ + y = x. After a while the start hardly matters, and all of them run along the same line."
+ },
+ "chain": [
+  {
+   "cause": "Bring the equation to the form y′ + p(x)y = q(x)",
+   "effect": "you can read p(x)"
+  },
+  {
+   "cause": "Multiply by e to the power ∫p dx",
+   "effect": "the left side is the derivative of one product"
+  },
+  {
+   "cause": "Integrate both sides",
+   "effect": "one constant appears"
+  },
+  {
+   "cause": "Divide by the factor",
+   "effect": "you have y, and the constant is divided too"
+  }
+ ],
+ "ideas": [
+  "Standard form first: $y' + p(x)y = q(x)$.",
+  "Integrating factor: $\\mu = e^{\\int p(x)\\,dx}$, without a constant.",
+  "Then $(\\mu y)' = \\mu q$. Integrate, and divide by $\\mu$.",
+  "For tanks with unequal flows, the volume is $V_0 + (\\text{in} - \\text{out})t$."
+ ],
+ "misconception": {
+  "wrong": "After multiplying, I can leave the right side as it was.",
+  "right": "Both sides have to be multiplied by the integrating factor. A quick test: put your solution back into the equation."
+ },
+ "check": [
+  "ccl-linear-first-order-10",
+  "ccl-linear-first-order-1",
+  "ccl-linear-first-order-2",
+  "ccl-linear-first-order-3",
+  "ccl-linear-first-order-4",
+  "ccl-linear-first-order-11",
+  "ccl-linear-first-order-12",
+  "ccl-linear-first-order-16"
+ ],
+ "summary": "A linear first-order equation has the standard form y′ + p(x)y = q(x). Multiply it by the integrating factor, e to the power of the integral of p. The left side becomes the derivative of the product of the factor and y. Integrate, divide, and use the condition. The method covers mixing with a changing volume and simple circuits."
+}

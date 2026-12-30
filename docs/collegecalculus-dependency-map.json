@@ -1680,7 +1680,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "linear first-order equations explained"
   },
@@ -6395,6 +6398,50 @@
    "dependsOn": [
     "logistic-equation",
     "stable-equilibrium"
+   ]
+  },
+  {
+   "id": "linear-first-order-equation",
+   "term": "linear first-order equation",
+   "aliases": [
+    "linear first-order equations",
+    "linear differential equation"
+   ],
+   "taughtIn": "linear-first-order",
+   "dependsOn": [
+    "differential-equation",
+    "product-rule"
+   ]
+  },
+  {
+   "id": "standard-form-linear",
+   "term": "standard form of a linear equation",
+   "aliases": [],
+   "taughtIn": "linear-first-order",
+   "dependsOn": [
+    "linear-first-order-equation"
+   ]
+  },
+  {
+   "id": "integrating-factor",
+   "term": "integrating factor",
+   "aliases": [
+    "integrating factors"
+   ],
+   "taughtIn": "linear-first-order",
+   "dependsOn": [
+    "standard-form-linear",
+    "natural-exponential-rule"
+   ]
+  },
+  {
+   "id": "mixing-with-changing-volume",
+   "term": "mixing with a changing volume",
+   "aliases": [],
+   "taughtIn": "linear-first-order",
+   "dependsOn": [
+    "mixing-problem",
+    "integrating-factor"
    ]
   },
   {

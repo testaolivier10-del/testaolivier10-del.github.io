@@ -1,0 +1,60 @@
+<p>You cannot sort the letters in $y' + y = x$. Whatever you do, a sum stays in the way. But look at an equation that is just as mixed and still easy: $x^2y' + 2xy = \cos x$. The left side is $x^2$ times $y'$ plus $2x$ times $y$. That is the product rule! So the equation says $(x^2y)' = \cos x$, and one integration gives $x^2y = \sin x + C$.</p>
+<p>It would be nice if each left side were a finished product rule. It seldom is. But you can make it one.</p>
+
+<h2>Linear equations</h2>
+<p>A <b>linear first-order equation</b> contains $y$ and $y'$ only to the first power and never multiplied together. If you divide by the factor in front of $y'$, you get the <b>standard form</b></p>
+<p>$$y' + p(x)y = q(x)$$</p>
+<p>What $x$ does is not important. $y' + x^3y = e^x$ is linear, $y' + y^2 = x$ is not.</p>
+
+<h2>The integrating factor</h2>
+<p>We look for a function $\mu$ (the Greek letter mu) with which the left side becomes a product rule. We want</p>
+<p>$$\mu y' + \mu p(x)y = (\mu y)' = \mu y' + \mu' y$$</p>
+<p>Compare the terms with $y$: we need $\mu' = p(x)\mu$. That is separable, and a solution is</p>
+<p>$$\mu = e^{\int p(x)\,dx}$$</p>
+<p>This is the <b>integrating factor</b>. Any antiderivative of $p$ will do, so leave out the constant. Then the equation reads $(\mu y)' = \mu q$. Integrate and divide by $\mu$.</p>
+<div class="worked">
+<p><b>Worked problem: the method in four steps.</b> Solve $xy' - 2y = x^3\sin x$ for $x \gt 0$ with $y(\pi) = 0$.</p>
+<p><b>1. Standard form:</b> $y' - \frac{2}{x}y = x^2\sin x$. So $p(x) = -\frac{2}{x}$.</p>
+<p><b>2. Factor:</b> $\int -\frac{2}{x}\,dx = -2\ln x$, so $\mu = e^{-2\ln x} = x^{-2}$.</p>
+<p><b>3. Multiply and integrate:</b> $(x^{-2}y)' = \sin x$, so $x^{-2}y = -\cos x + C$.</p>
+<p><b>4. Solve for $y$ and use the condition:</b> $y = x^2(C - \cos x)$. At $\pi$: $\pi^2(C + 1) = 0$, so $C = -1$ and $y = -x^2(1 + \cos x)$.</p>
+</div>
+<p>Do not simplify $e^{-2\ln x}$ to $-2x$. The factor in front of the logarithm goes into the exponent: $e^{\ln x^{-2}} = x^{-2}$.</p>
+
+<h2>What the solution looks like</h2>
+<p>For $y' + y = x$ the factor is $e^x$, and you get $y = x - 1 + Ce^{-x}$. The result has two parts. One, $x - 1$, does not depend on the start. The other one contains $C$ and dies away.</p>
+<figure id="fig-family" data-fig="linear-first-order-family"><figcaption>Four starts, one fate. The part with C fades, and what is left follows the right side with a delay of 1.</figcaption></figure>
+<p>This is typical if $p$ is positive. The gap equation of the last topics is the simplest case: $p$ and $q$ are constant.</p>
+
+<h2>Tanks with a changing volume</h2>
+<p>If inflow and outflow differ, the volume is $V(t) = V_0 + (\text{in} - \text{out})t$, and the concentration in the tank is $\frac{S}{V(t)}$. This is <b>mixing with a changing volume</b>.</p>
+<figure id="fig-tank" data-fig="linear-first-order-rising-tank"><figcaption>The volume grows by 2 liters each minute. The equation holds until the tank is full.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a tank that runs low.</b> A tank holds 60 liters of water with 3 kg of sugar. Pure water comes in at 1 liter per minute, and 3 liters per minute flow out. How much sugar is left after 20 minutes?</p>
+<p><b>1. Volume:</b> $V = 60 - 2t$. It is empty after 30 minutes.</p>
+<p><b>2. Equation:</b> $S' = 0 - \frac{3S}{60 - 2t}$, or $S' + \frac{3}{60 - 2t}S = 0$.</p>
+<p><b>3. Factor:</b> $\int \frac{3}{60 - 2t}\,dt = -\frac{3}{2}\ln(60 - 2t)$, so $\mu = (60 - 2t)^{-3/2}$.</p>
+<p><b>4. Solution:</b> $S = C(60 - 2t)^{3/2}$ with $C = \frac{3}{60^{3/2}}$. So $S(20) = 3\left(\frac{20}{60}\right)^{3/2} \approx 0.58$ kg.</p>
+</div>
+
+<h2>A simple circuit</h2>
+<p>A coil resists changes of the current. With the inductance $L$, the resistance $R$ and the voltage $V$, the current satisfies $LI' + RI = V$. The standard form is $I' + \frac{R}{L}I = \frac{V}{L}$, and the factor is $e^{Rt/L}$. For a constant voltage and $I(0) = 0$ you get $I = \frac{V}{R}\left(1 - e^{-Rt/L}\right)$. The current climbs toward $\frac{V}{R}$, the value that Ohm's law gives without the coil.</p>
+
+<table class="compare">
+<thead><tr><th>Equation</th><th>Method</th></tr></thead>
+<tbody>
+<tr><th>$y' = x^2$</th><td>integrate</td></tr>
+<tr><th>$y' = xy^2$</th><td>separate (it is not linear)</td></tr>
+<tr><th>$y' + xy = x$</th><td>both ways work</td></tr>
+<tr><th>$y' + y = x$</th><td>integrating factor (it is not separable)</td></tr>
+<tr><th>$y' = x + y^2$</th><td>neither: use a slope field or Euler's method</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Skipping the standard form.</b> The factor in front of $y'$ has to be 1 before you read $p(x)$.</li>
+<li><b>Losing a minus sign.</b> In $y' - 3y = 12$, $p$ is $-3$.</li>
+<li><b>Multiplying one side only.</b></li>
+<li><b>Dividing everything but the constant.</b> $C$ is divided by $\mu$ as well.</li>
+</ul>

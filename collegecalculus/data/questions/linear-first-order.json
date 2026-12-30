@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "linear-first-order-s1": {
+   "kind": "visual",
+   "title": "A tank that fills up",
+   "text": "A tank with room for 200 liters holds 100 liters of water with 5 kilograms of salt. Salt water with 0.1 kilograms per liter flows in at 6 liters per minute, and the mixture flows out at 4 liters per minute. The salt after $t$ minutes is $S(t)$ kilograms.",
+   "invented": true,
+   "figure": "linear-first-order-rising-tank"
+  },
+  "linear-first-order-s2": {
+   "kind": "quantitative",
+   "title": "A coil and a battery",
+   "text": "When a coil is connected to a battery, the current $I$ (in amps, after $t$ seconds) builds up with a delay: $LI' + RI = V$. At the start $I = 0$.",
+   "invented": true,
+   "table": {
+    "caption": "A coil and a battery (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Inductance $L$ of the coil",
+      "2 henries"
+     ],
+     [
+      "Resistance $R$",
+      "10 ohms"
+     ],
+     [
+      "Voltage $V$",
+      "12 volts"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-linear-first-order-1",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The equation has the form $S' + p(t)S = 0.6$. Find $p(t)$.",
+   "stimulus": "linear-first-order-s1",
+   "why": {
+    "correct": "Each liter in the tank holds $\\frac{S}{100 + 2t}$ kilograms, and 4 liters leave each minute. So the rate out is $\\frac{4S}{100 + 2t}$, and $p(t) = \\frac{4}{100 + 2t} = \\frac{2}{50 + t}$."
+   },
+   "expr": {
+    "answer": "4/(100+2t)",
+    "lhs": "p(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     50
+    ],
+    "mistakes": [
+     {
+      "expr": "4/100",
+      "why": "The volume grows by 2 liters each minute."
+     },
+     {
+      "expr": "6/(100+2t)",
+      "why": "4 liters per minute flow out, not 6."
+     },
+     {
+      "expr": "4/(100-2t)",
+      "why": "More flows in than out, so the volume grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-2",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The integrating factor is $(50 + t)^n$. Find $n$.",
+   "stimulus": "linear-first-order-s1",
+   "why": {
+    "correct": "$\\int \\frac{2}{50 + t}\\,dt = 2\\ln(50 + t)$, and $e^{2\\ln(50 + t)} = (50 + t)^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$p(t) = \\frac{4}{100 + 2t}$. Cancel the 2 before you integrate, or divide by the inner derivative."
+     },
+     {
+      "value": -2,
+      "why": "In the form with $+\\,p(t)S$ on the left, the exponent is $+\\int p(t)\\,dt$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-3",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Solve for $S(t)$.",
+   "stimulus": "linear-first-order-s1",
+   "why": {
+    "correct": "$\\left((50 + t)^2S\\right)' = 0.6(50 + t)^2$, so $(50 + t)^2S = 0.2(50 + t)^3 + C$. At $t = 0$: $2500 \\cdot 5 = 0.2 \\cdot 125000 + C$, so $C = -12500$."
+   },
+   "expr": {
+    "answer": "0.2(50+t)-12500/(50+t)^2",
+    "lhs": "S(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     50
+    ],
+    "mistakes": [
+     {
+      "expr": "0.2(50+t)+12500/(50+t)^2",
+      "why": "At $t = 0$ this gives 15. Check the sign of $C$."
+     },
+     {
+      "expr": "0.2(50+t)-5",
+      "why": "The constant has to be divided by $(50 + t)^2$ too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-4",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilograms of salt are in the tank when it is full? Two decimals.",
+   "stimulus": "linear-first-order-s1",
+   "why": {
+    "correct": "It is full at $t = 50$: $S = 0.2 \\cdot 100 - \\frac{12500}{10000} = 20 - 1.25 = 18.75$ kilograms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "0.2*100-12500/100^2",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "unit": "kg",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That would be a full tank of the inflow mixture. The start was thinner."
+     },
+     {
+      "value": 35,
+      "why": "That leaves out the salt that flows out: $5 + 0.6 \\cdot 50$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-5",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $I(t)$.",
+   "stimulus": "linear-first-order-s2",
+   "why": {
+    "correct": "Divide by 2: $I' + 5I = 6$. The integrating factor is $e^{5t}$: $(e^{5t}I)' = 6e^{5t}$, so $e^{5t}I = 1.2e^{5t} + C$ with $C = -1.2$."
+   },
+   "expr": {
+    "answer": "1.2(1-e^(-5t))",
+    "lhs": "I(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.02,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "6(1-e^(-5t))",
+      "why": "Integrating $6e^{5t}$ divides by 5."
+     },
+     {
+      "expr": "1.2(1-e^(-10t))",
+      "why": "Divide the equation by $L = 2$ first. The factor of $I$ is then 5."
+     },
+     {
+      "expr": "1.2",
+      "why": "That is the long run. At the start the current is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-6",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which current is reached in the long run, in amps?",
+   "stimulus": "linear-first-order-s2",
+   "why": {
+    "correct": "$I' = 0$ gives $RI = V$, so $I = \\frac{12}{10} = 1.2$ amps. The coil no longer matters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "unit": "A",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is $\\frac{V}{L}$, the rate at the start."
+     },
+     {
+      "value": 0.833,
+      "why": "The fraction is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-7",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many seconds does the current reach 1 amp? Two decimals.",
+   "stimulus": "linear-first-order-s2",
+   "why": {
+    "correct": "$1.2(1 - e^{-5t}) = 1$ gives $e^{-5t} = \\frac{1}{6}$, so $t = \\frac{\\ln 6}{5} \\approx 0.36$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        6
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "unit": "s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0.17,
+      "why": "That is 1 divided by the first rate, 6. The rate falls."
+     },
+     {
+      "value": 1.79,
+      "why": "That is $\\ln 6$. Divide by 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-8",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now the battery is replaced by a source that dies away, so that $I' + 5I = 6e^{-5t}$ with $I(0) = 0$. Find $I(t)$.",
+   "stimulus": "linear-first-order-s2",
+   "why": {
+    "correct": "$(e^{5t}I)' = e^{5t} \\cdot 6e^{-5t} = 6$, so $e^{5t}I = 6t + C$ with $C = 0$. The current first rises and then dies away."
+   },
+   "expr": {
+    "answer": "6t*e^(-5t)",
+    "lhs": "I(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.05,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "6e^(-5t)",
+      "why": "The integral of the constant 6 is $6t$."
+     },
+     {
+      "expr": "1.2e^(-5t)",
+      "why": "The exponentials cancel before you integrate. The right side is just 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-9",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equations are linear? Select all that apply.",
+   "options": [
+    "$y' = x^2y + \\sin x$",
+    "$y' = y^2 + x$",
+    "$xy' + y = e^x$",
+    "$yy' = x$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look only at $y$ and $y'$.",
+    "options": [
+     "Right: $y$ and $y'$ appear to the first power. What $x$ does has no influence.",
+     "$y$ is squared.",
+     "Right: the factors may contain $x$.",
+     "$y$ and $y'$ are multiplied."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-10",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does one multiply $y' + p(x)y = q(x)$ by $e^{\\int p(x)\\,dx}$?",
+   "options": [
+    "To make the right side equal to 0",
+    "To make the equation separable",
+    "To get rid of the derivative on the left side before integrating",
+    "To turn the left side into the derivative of a product"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Differentiate $e^{\\int p(x)\\,dx} \\cdot y$ with the product rule.",
+    "options": [
+     "The right side becomes $e^{\\int p}q$. It is not 0.",
+     "The sorted form is not needed here.",
+     "The derivative stays. It becomes the derivative of a product.",
+     "Right: then one integration finishes the job."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-11",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The equation is $4xy' + 12y = x$ for $x \\gt 0$. In the standard form $p(x) = \\frac{c}{x}$. What is $c$?",
+   "why": {
+    "correct": "Divide by $4x$: $y' + \\frac{3}{x}y = \\frac{1}{4}$. So $c = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The factor in front of $y'$ has to be 1 first. Divide by $4x$."
+     },
+     {
+      "value": 48,
+      "why": "Divide by $4x$, do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-12",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $xy' + 3y = x^2$ for $x \\gt 0$ with $y(1) = 1$.",
+   "why": {
+    "correct": "Standard form: $y' + \\frac{3}{x}y = x$. The integrating factor is $x^3$: $(x^3y)' = x^4$, so $x^3y = \\frac{x^5}{5} + C$ with $C = \\frac{4}{5}$."
+   },
+   "expr": {
+    "answer": "x^2/5+4/(5x^3)",
+    "lhs": "y =",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "x^2/5+4/5",
+      "why": "Divide the constant by $x^3$ as well."
+     },
+     {
+      "expr": "x^3/6+5/(6x^3)",
+      "why": "In the standard form the right side is $x$, not $x^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-13",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $y' + 2y = 6x$ with $y(0) = 0$.",
+   "why": {
+    "correct": "$(e^{2x}y)' = 6xe^{2x}$. By parts: $e^{2x}y = 3xe^{2x} - \\frac{3}{2}e^{2x} + C$, and $C = \\frac{3}{2}$."
+   },
+   "expr": {
+    "answer": "3x-3/2+3/2*e^(-2x)",
+    "lhs": "y =",
+    "domain": [
+     0.1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "3x-3/2",
+      "why": "That solves the equation, but at $x = 0$ it gives $-\\frac{3}{2}$."
+     },
+     {
+      "expr": "3x",
+      "why": "Check: $y' + 2y = 3 + 6x$. Integration by parts brings a second term."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-14",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Solve $y' + y\\tan x = \\cos x$ on $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ with $y(0) = 2$.",
+   "why": {
+    "correct": "$\\int \\tan x\\,dx = -\\ln(\\cos x)$, so the integrating factor is $\\frac{1}{\\cos x}$. $\\left(\\frac{y}{\\cos x}\\right)' = 1$, so $\\frac{y}{\\cos x} = x + 2$."
+   },
+   "expr": {
+    "answer": "(x+2)*cos(x)",
+    "lhs": "y =",
+    "domain": [
+     -1.3,
+     1.3
+    ],
+    "mistakes": [
+     {
+      "expr": "x*cos(x)+2",
+      "why": "The constant is multiplied by $\\cos x$ too."
+     },
+     {
+      "expr": "(x+2)/cos(x)",
+      "why": "The integrating factor is $\\sec x$. Divide by it at the end, that is, multiply by $\\cos x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-15",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Look closely at the left side of $xy' + y = e^x$. Solve it for $x \\gt 0$ with $y(1) = 0$.",
+   "why": {
+    "correct": "The left side is already $(xy)'$. So $xy = e^x + C$, and $C = -e$."
+   },
+   "expr": {
+    "answer": "(e^x-e)/x",
+    "lhs": "y =",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "(e^x-1)/x",
+      "why": "At $x = 1$ you need $e + C = 0$."
+     },
+     {
+      "expr": "e^x/x-e",
+      "why": "The constant is divided by $x$ too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-16",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student solves $y' + 2y = 10$: \"$(e^{2x}y)' = 10$, so $y = 10xe^{-2x} + Ce^{-2x}$.\" What is wrong?",
+   "options": [
+    "The integrating factor should be $e^{-2x}$",
+    "The right side was not multiplied by the factor",
+    "The constant $C$ should stand alone at the end",
+    "The equation is not linear"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test: $y = 5$ should be a solution.",
+    "options": [
+     "With $p = 2$ it is $e^{2x}$.",
+     "Right: it is $10e^{2x}$, and the result is $y = 5 + Ce^{-2x}$.",
+     "The constant is multiplied by $e^{-2x}$, as in the work of the student.",
+     "It is, with $p = 2$ and $q = 10$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-linear-first-order-17",
+   "unit": "differential-equations",
+   "topic": "linear-first-order",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for y′ − 3y = 12 with y(0) = 1.",
+   "why": {
+    "correct": "Check: at x = 0 this is 1, and the constant solution is −4."
+   },
+   "specific": {
+    "frame": "Here p = ___. The integrating factor is ___. The product (e^(−3x) y) has the derivative ___. So y = ___.",
+    "slots": {
+     "a": {
+      "label": "p",
+      "options": [
+       "−3",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The standard form has a plus sign: y′ + (−3)y."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "e^(−3x)",
+       "e^(3x)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The exponent is the integral of p, which is −3x."
+      }
+     },
+     "c": {
+      "label": "Derivative",
+      "options": [
+       "12e^(−3x)",
+       "12"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Multiply the right side by the factor as well."
+      }
+     },
+     "d": {
+      "label": "Solution",
+      "options": [
+       "−4 + 5e^(3x)",
+       "−4 + 5e^(−3x)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dividing by e^(−3x) turns the sign of the exponent around."
+      }
+     }
+    },
+    "model": "Here p = −3. The integrating factor is e^(−3x). The product (e^(−3x) y) has the derivative 12e^(−3x). So y = −4 + 5e^(3x)."
+   }
+  }
+ ]
+}
