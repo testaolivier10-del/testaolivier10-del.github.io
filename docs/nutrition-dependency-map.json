@@ -863,7 +863,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "digesting and absorbing fat explained"
   },
@@ -5311,6 +5314,71 @@
    "dependsOn": [
     "triglyceride",
     "fully-hydrogenated-oil"
+   ]
+  },
+  {
+   "id": "gastric-lipase",
+   "term": "gastric lipase",
+   "aliases": [],
+   "taughtIn": "lipid-digestion",
+   "dependsOn": [
+    "lipase"
+   ]
+  },
+  {
+   "id": "pancreatic-lipase",
+   "term": "pancreatic lipase",
+   "aliases": [],
+   "taughtIn": "lipid-digestion",
+   "dependsOn": [
+    "lipase",
+    "monoglyceride"
+   ]
+  },
+  {
+   "id": "colipase",
+   "term": "colipase",
+   "aliases": [],
+   "taughtIn": "lipid-digestion",
+   "dependsOn": [
+    "pancreatic-lipase",
+    "bile"
+   ]
+  },
+  {
+   "id": "micelle",
+   "term": "micelle",
+   "aliases": [
+    "micelles"
+   ],
+   "taughtIn": "lipid-digestion",
+   "dependsOn": [
+    "bile",
+    "monoglyceride",
+    "hydrophilic-hydrophobic"
+   ]
+  },
+  {
+   "id": "chylomicron",
+   "term": "chylomicron",
+   "aliases": [
+    "chylomicrons"
+   ],
+   "taughtIn": "lipid-digestion",
+   "dependsOn": [
+    "triglyceride",
+    "phospholipid",
+    "lacteal"
+   ]
+  },
+  {
+   "id": "steatorrhea",
+   "term": "steatorrhea",
+   "aliases": [],
+   "taughtIn": "lipid-digestion",
+   "dependsOn": [
+    "malabsorption",
+    "triglyceride"
    ]
   }
  ],

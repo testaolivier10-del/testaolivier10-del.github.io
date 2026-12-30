@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "lipid-digestion-s1": {
+   "kind": "quantitative",
+   "title": "Three samples from the small intestine",
+   "text": "A volunteer drinks a test meal with 40 g of fat. A thin tube takes samples at three places. The table shows how the fat found there is split, and how much of the 40 g is still in the gut.",
+   "invented": true,
+   "table": {
+    "caption": "Fat along the way (invented data for practice)",
+    "cols": [
+     "Place",
+     "Uncut triglyceride (%)",
+     "Fatty acids and monoglycerides (%)",
+     "Fat still in the gut (g)"
+    ],
+    "rows": [
+     [
+      "Leaving the stomach",
+      "82",
+      "18",
+      "40"
+     ],
+     [
+      "Duodenum",
+      "30",
+      "70",
+      "33"
+     ],
+     [
+      "End of the jejunum",
+      "4",
+      "96",
+      "4"
+     ]
+    ]
+   }
+  },
+  "lipid-digestion-s2": {
+   "kind": "quantitative",
+   "title": "Gut cells in a dish",
+   "text": "Cells from a gut lining are covered with a thin still layer of water. Fatty acids and bile acids are added. After ten minutes, the fatty acid inside the cells is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of a fatty acid (invented data for practice)",
+    "cols": [
+     "Bile acid (mmol/L)",
+     "Fatty acid taken up (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "5"
+     ],
+     [
+      "1",
+      "6"
+     ],
+     [
+      "2",
+      "24"
+     ],
+     [
+      "4",
+      "41"
+     ],
+     [
+      "8",
+      "43"
+     ]
+    ]
+   }
+  },
+  "lipid-digestion-s3": {
+   "kind": "quantitative",
+   "title": "A drug that blocks lipase",
+   "text": "An invented drug blocks part of the lipase in the gut. Twelve adults eat 80 g of fat a day, first with a placebo and then with the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Averages of twelve adults (invented data for practice)",
+    "cols": [
+     "Period",
+     "Fat eaten (g per day)",
+     "Fat in stool (g per day)"
+    ],
+    "rows": [
+     [
+      "Placebo",
+      "80",
+      "4"
+     ],
+     [
+      "Drug",
+      "80",
+      "26"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-lipid-digestion-1",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a micelle do?",
+   "options": [
+    "It cuts fatty acids off a triglyceride",
+    "It carries fat in the lymph from the gut to the heart",
+    "It carries fatty acids to the lining cells",
+    "It stores bile between meals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Micelles work inside the gut. They do not enter the blood.",
+    "options": [
+     "That is the work of lipase.",
+     "That is a chylomicron, which is far larger.",
+     "Right: it takes them through a thin layer of still water that fat could not cross alone.",
+     "That is the gallbladder."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-2",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of the fat had been absorbed by the end of the jejunum, as a percent of the meal?",
+   "stimulus": "lipid-digestion-s1",
+   "why": {
+    "correct": "$40 - 4 = 36$ g, and $\\frac{36}{40} \\times 100 = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        4
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        40
+       ]
+      },
+      "why": "That is the share still in the gut."
+     },
+     {
+      "value": 36,
+      "why": "That is in grams. Divide by the 40 g in the meal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-3",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What cut the 18% that leaves the stomach already cut?",
+   "stimulus": "lipid-digestion-s1",
+   "options": [
+    "Lipase from the stomach and mouth",
+    "Pepsin, together with the acid",
+    "Bile from the liver",
+    "Lipase from the pancreas"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In newborns, whose pancreas is not yet mature, this first step does a larger share.",
+    "options": [
+     "Right: they work in acid and make a start.",
+     "Pepsin cuts protein, and acid alone does very little to fat.",
+     "Bile enters later, in the duodenum, and it cuts nothing.",
+     "It joins the food in the duodenum."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-4",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At the end of the jejunum, 96% of the fat is cut, but just 4 g is left. Why is so little uncut triglyceride found?",
+   "stimulus": "lipid-digestion-s1",
+   "options": [
+    "Triglyceride is absorbed first, whole, before it is cut",
+    "It was cut faster than it moved along",
+    "Triglyceride turned into carbohydrate",
+    "The colon sent back what it did not need"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Percent and grams answer different questions. Read both columns.",
+    "options": [
+     "It is too large and too oily to be absorbed whole.",
+     "Right: cut pieces were absorbed on the way, and what is left has been worked on for hours.",
+     "The gut does not do that.",
+     "Food does not flow back from there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-5",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same meal is given to an adult who lacks pancreatic lipase. What would the sample from the end of the jejunum look like?",
+   "stimulus": "lipid-digestion-s1",
+   "options": [
+    "Little fat, and most of it cut",
+    "Little fat, and most of it uncut",
+    "Much fat, and most of it uncut",
+    "Much fat, and most of it cut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two columns together point to the step that fails.",
+    "options": [
+     "That is the result in the table, from a person with working lipase.",
+     "Uncut fat is not absorbed, so a lot would be left.",
+     "Right: without the enzyme the triglycerides stay whole and stay in the gut.",
+     "That would fit a lining that takes up too little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-6",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the jump between 1 and 2 mmol/L suggest?",
+   "stimulus": "lipid-digestion-s2",
+   "options": [
+    "Bile acids are poisonous below 2 mmol/L",
+    "The cells burn the bile acid as fuel",
+    "Bile acids cut the fatty acids into pieces",
+    "Micelles form once there is enough bile acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many molecules with two sides behave like this. They gather once they are crowded enough.",
+    "options": [
+     "Uptake is low there because little arrives, not because cells are harmed.",
+     "Nothing in the table shows that.",
+     "Bile does not cut. It carries.",
+     "Right: below that level the molecules stay single and carry little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-7",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much fatty acid is taken up at 4 mmol/L as without bile acid?",
+   "stimulus": "lipid-digestion-s2",
+   "why": {
+    "correct": "$\\frac{41}{5} = 8.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      41,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        41,
+        5
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-8",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same test is run with a fatty acid that has 8 carbons. What would you expect?",
+   "stimulus": "lipid-digestion-s2",
+   "options": [
+    "High uptake even without bile acid",
+    "No uptake at any level of bile acid",
+    "The same numbers as in the table",
+    "High uptake at 1 mmol/L and low uptake at 8"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is one reason why medium chains help people who make too little bile.",
+    "options": [
+     "Right: short and medium chains mix with water well enough to cross the layer alone.",
+     "Medium chains are absorbed very well.",
+     "The table is for a long chain, which hardly mixes with water.",
+     "More bile acid does not get in the way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-9",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many fewer kcal does a person absorb in a day with the drug? Use 9 kcal per gram.",
+   "stimulus": "lipid-digestion-s3",
+   "why": {
+    "correct": "$26 - 4 = 22$ g more fat is lost, and $22 \\times 9 = 198$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      {
+       "fn": "sub",
+       "args": [
+        26,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        26
+       ]
+      },
+      "why": "Even with the placebo, 4 g is lost. Take the difference."
+     },
+     {
+      "value": 22,
+      "why": "That is in grams of fat. Multiply by 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-10",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which side effect follows from how the drug works?",
+   "stimulus": "lipid-digestion-s3",
+   "options": [
+    "Dry mouth, because saliva has less water",
+    "Oily stool, because fat reaches the colon",
+    "Low blood sugar, because starch is not cut",
+    "Yellow skin, because bile flows into the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real drugs of this kind have the same effect, and it is stronger after a fatty meal.",
+    "options": [
+     "The drug acts on lipase in the gut.",
+     "Right: that is steatorrhea, caused on purpose.",
+     "Starch is cut by amylase, which is not blocked.",
+     "Bile flow is not changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-11",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Such drugs come with advice to watch certain vitamins. Which vitamins, and why?",
+   "stimulus": "lipid-digestion-s3",
+   "options": [
+    "B vitamins, since they are digested by lipase",
+    "Vitamin C, since it is stored in body fat",
+    "A, D, E and K, since they travel with fat",
+    "Folate and B12, since bile destroys them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same holds for any disease in which fat is not absorbed.",
+    "options": [
+     "They need no lipase.",
+     "It is not stored in fat.",
+     "Right: they ride in micelles and chylomicrons. Fat that stays in the gut keeps part of them there.",
+     "Bile does not destroy them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-12",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two packages for fat.",
+   "why": {
+    "correct": "First a small package for the way in, then a large one for the way out."
+   },
+   "specific": {
+    "frame": "Inside the gut, products of digestion ride in ___ made with bile acids. Inside the lining cell they are joined to ___ again and leave in ___ through the lacteal.",
+    "slots": {
+     "a": {
+      "label": "In the gut",
+      "options": [
+       "micelles",
+       "chylomicrons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are made later, inside the cell."
+      }
+     },
+     "b": {
+      "label": "Rebuilt",
+      "options": [
+       "triglycerides",
+       "bile acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile acids stay in the gut and are taken up further down."
+      }
+     },
+     "c": {
+      "label": "Out of the cell",
+      "options": [
+       "chylomicrons",
+       "micelles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Micelles stay outside, in the gut."
+      }
+     }
+    },
+    "model": "Products of digestion ride in micelles in the gut. In the lining cell they become triglycerides again and leave in chylomicrons."
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-13",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A stone blocks the duct that brings bile to the duodenum. The pancreas can still send its juice. What happens to fat?",
+   "options": [
+    "It is digested and absorbed as usual",
+    "It is absorbed by the stomach instead",
+    "It turns into sugar and is absorbed",
+    "Much of it is lost in the stool"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The stool also turns pale, because bile gives it most of its color.",
+    "options": [
+     "Without bile, drops stay large and micelles do not form.",
+     "The stomach absorbs almost no fat.",
+     "Digestion does not change fat into sugar.",
+     "Right: some lipase works at the surface of large drops, but the products reach the cells poorly."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-14",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does fat need more steps than starch to get from the lumen into the blood?",
+   "options": [
+    "It does not mix with water",
+    "It has more kcal per gram",
+    "It is cut by more kinds of enzymes than starch",
+    "It is digested in the stomach and not in the gut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drop, micelle, chylomicron: each is a way to keep fat small and coated.",
+    "options": [
+     "Right: lumen, cell and blood are all watery, so fat needs a carrier at each stage.",
+     "Energy content does not make the way longer.",
+     "Starch needs several enzymes too.",
+     "Most fat digestion happens in the small intestine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-15",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An invented child has cystic fibrosis. Thick mucus blocks the ducts of the pancreas. Which signs fit? Select all that apply.",
+   "options": [
+    "Greasy, bulky stool",
+    "Milky lymph after a fatty meal",
+    "High vitamin D in the blood",
+    "Slow weight gain"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Enzymes taken with meals, prescribed by a doctor, replace the missing ones.",
+    "options": [
+     "Right: pancreatic lipase does not reach the food.",
+     "Not right: that shows good absorption of fat.",
+     "Not right: vitamin D is absorbed with fat, so it tends to be low.",
+     "Right: fat brings many kcal, and a large share is lost."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-16",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these end up in the lacteal after a meal with olive oil and salad? Select all that apply.",
+   "options": [
+    "Bile acids",
+    "Chylomicrons",
+    "Micelles",
+    "Glucose from the salad"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The vitamins A, D, E and K from the salad travel inside the chylomicrons.",
+    "options": [
+     "Not right: most are taken up in the ileum and go to the liver by the portal vein.",
+     "Right: they are too large for the pores of blood capillaries.",
+     "Not right: they break up at the lining and stay in the gut.",
+     "Not right: it goes into the blood capillaries."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-digestion-17",
+   "unit": "lipids",
+   "topic": "lipid-digestion",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult eats 75 g of fat a day. The stool of three days holds 54 g of fat. Write the setup for the percent of fat absorbed. Then give the number.",
+   "why": {
+    "correct": "$\\frac{54}{3} = 18$ g is lost each day, so $75 - 18 = 57$ g is absorbed, and $\\frac{57}{75} \\times 100 = 76\\%$."
+   },
+   "setup": {
+    "answer": "(75 - 54 / 3) / 75 * 100",
+    "mistakes": [
+     {
+      "expr": "(75 - 54) / 75 * 100",
+      "why": "The 54 g is the total of three days. Divide it by 3 first."
+     },
+     {
+      "expr": "54 / 3 / 75 * 100",
+      "why": "That is the share lost."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         75,
+         {
+          "fn": "div",
+          "args": [
+           54,
+           3
+          ]
+         }
+        ]
+       },
+       75
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    }
+   }
+  }
+ ]
+}
