@@ -1,0 +1,199 @@
+{
+ "id": "frq-functions-review-turbine-tip",
+ "type": "problem",
+ "points": 9,
+ "title": "The tip of a turbine blade",
+ "units": [
+  "functions-review"
+ ],
+ "topics": [
+  "trig-review",
+  "inverse-trig-functions",
+  "inverse-functions"
+ ],
+ "practices": [
+  "4",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One blade of a wind turbine",
+  "invented": true,
+  "text": "The hub of a wind turbine is 80 m above the ground. A blade is 45 m long and turns at a steady 12 turns per minute. At $t = 0$ seconds its tip is at its lowest point. Let $h(t)$ be the height of the tip in meters.",
+  "table": {
+   "caption": "The turbine (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Height of the hub",
+     "80 m"
+    ],
+    [
+     "Length of a blade",
+     "45 m"
+    ],
+    [
+     "Speed",
+     "12 turns per minute"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the amplitude and the period of $h$, with units.",
+   "rubric": [
+    {
+     "point": "The amplitude is 45 m.",
+     "accept": [
+      "45 meters"
+     ]
+    },
+    {
+     "point": "The period is 5 s.",
+     "accept": [
+      "60 seconds divided by 12 turns"
+     ]
+    }
+   ],
+   "sample": "The tip moves 45 m above and below the hub, so the amplitude is 45 m. Twelve turns take 60 s, so one turn takes 5 s. That is the period."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write a formula for $h(t)$. Use radians.",
+   "rubric": [
+    {
+     "point": "Uses the middle value 80 and the number $\\frac{2\\pi}{5}$ inside.",
+     "accept": [
+      "any wave with middle 80 and period 5"
+     ]
+    },
+    {
+     "point": "The wave starts at its lowest point, 35 m.",
+     "accept": [
+      "$80 - 45\\cos\\frac{2\\pi t}{5}$",
+      "an equal form with a shifted sine"
+     ]
+    }
+   ],
+   "sample": "The middle is 80 and $B = \\frac{2\\pi}{5}$. The tip starts at the lowest point, so $h(t) = 80 - 45\\cos\\frac{2\\pi t}{5}$. Check: $h(0) = 35$ and $h(2.5) = 125$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "When does the tip first reach a height of 110 m? Give the time to two decimals.",
+   "rubric": [
+    {
+     "point": "Reaches $\\cos\\frac{2\\pi t}{5} = -\\frac{2}{3}$.",
+     "accept": [
+      "an equal equation"
+     ]
+    },
+    {
+     "point": "$t = \\frac{5}{2\\pi}\\arccos\\left(-\\frac{2}{3}\\right) \\approx 1.83$ s.",
+     "accept": [
+      "1.8 s with the exact form shown"
+     ]
+    }
+   ],
+   "sample": "$80 - 45\\cos\\frac{2\\pi t}{5} = 110$ gives $\\cos\\frac{2\\pi t}{5} = -\\frac{30}{45} = -\\frac{2}{3}$. So $\\frac{2\\pi t}{5} = \\arccos\\left(-\\frac{2}{3}\\right) \\approx 2.301$ and $t \\approx 1.83$ s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2.5,
+         3.141592653589793
+        ]
+       },
+       {
+        "fn": "value",
+        "args": [
+         "arccos(x)",
+         {
+          "fn": "div",
+          "args": [
+           -2,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "askUnit": false,
+     "tol": 0.012,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           2.5,
+           3.141592653589793
+          ]
+         },
+         {
+          "fn": "value",
+          "args": [
+           "arccos(x)",
+           {
+            "fn": "div",
+            "args": [
+             2,
+             3
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "You lost the minus sign. The height is above the hub, so the cosine has to be negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Explain why $h$ has no inverse on the domain $t \\ge 0$. Then give a restricted domain that starts at 0 and is as long as possible, and find the inverse there.",
+   "rubric": [
+    {
+     "point": "Says that $h$ is not one-to-one: the tip passes the same height again and again.",
+     "accept": [
+      "fails the horizontal line test"
+     ]
+    },
+    {
+     "point": "Restricts the domain to $0 \\le t \\le 2.5$.",
+     "accept": [
+      "the way from the lowest to the highest point"
+     ]
+    },
+    {
+     "point": "$h^{-1}(y) = \\frac{5}{2\\pi}\\arccos\\frac{80 - y}{45}$.",
+     "accept": [
+      "an equal formula solved for $t$"
+     ]
+    }
+   ],
+   "sample": "The tip reaches each height between 35 m and 125 m many times, so $h$ is not one-to-one. From $t = 0$ to $t = 2.5$ it climbs from the lowest to the highest point and takes each height once. There $\\cos\\frac{2\\pi t}{5} = \\frac{80 - y}{45}$, so $h^{-1}(y) = \\frac{5}{2\\pi}\\arccos\\frac{80 - y}{45}$ for $35 \\le y \\le 125$."
+  }
+ ]
+}

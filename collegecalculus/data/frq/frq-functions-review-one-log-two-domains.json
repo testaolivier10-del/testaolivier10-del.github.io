@@ -1,0 +1,127 @@
+{
+ "id": "frq-functions-review-one-log-two-domains",
+ "type": "problem",
+ "points": 9,
+ "title": "One logarithm, two domains",
+ "units": [
+  "functions-review"
+ ],
+ "topics": [
+  "exponentials-logs",
+  "function-basics",
+  "inverse-functions"
+ ],
+ "practices": [
+  "2",
+  "5"
+ ],
+ "stimulus": "<p>Let $f(x) = \\ln\\left(\\frac{x + 3}{x - 1}\\right)$ and $g(x) = \\ln(x + 3) - \\ln(x - 1)$.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the domain of $f$. Show your sign check.",
+   "rubric": [
+    {
+     "point": "States that the fraction has to be positive.",
+     "accept": [
+      "$\\frac{x+3}{x-1} > 0$"
+     ]
+    },
+    {
+     "point": "$x < -3$ or $x > 1$.",
+     "accept": [
+      "$(-\\infty, -3) \\cup (1, \\infty)$"
+     ]
+    }
+   ],
+   "sample": "The fraction has to be positive. For $x > 1$ both parts are positive. For $x < -3$ both are negative, so the fraction is positive again. In between, the top is positive and the bottom negative. The domain is $x < -3$ or $x > 1$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the domain of $g$. Are $f$ and $g$ the same function? Explain.",
+   "rubric": [
+    {
+     "point": "The domain of $g$ is $x > 1$.",
+     "accept": [
+      "both insides have to be positive"
+     ]
+    },
+    {
+     "point": "They are not the same function, because their domains differ. They agree for $x > 1$.",
+     "accept": [
+      "the law of logarithms needs positive numbers"
+     ]
+    }
+   ],
+   "sample": "$g$ needs $x + 3 > 0$ and $x - 1 > 0$, so $x > 1$. The two functions agree there, but $f$ also accepts $x < -3$. At $x = -4$, $f(-4) = \\ln\\frac{1}{5}$, while $g(-4)$ does not exist. So they are different functions."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Solve $f(x) = \\ln 2$.",
+   "rubric": [
+    {
+     "point": "Sets the fraction equal to 2.",
+     "accept": [
+      "$x + 3 = 2(x - 1)$"
+     ]
+    },
+    {
+     "point": "$x = 5$, which is in the domain.",
+     "accept": [
+      "5"
+     ]
+    }
+   ],
+   "sample": "$\\frac{x + 3}{x - 1} = 2$ gives $x + 3 = 2x - 2$, so $x = 5$. It is greater than 1, so it is allowed: $f(5) = \\ln\\frac{8}{4} = \\ln 2$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       3,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 1,
+       "why": "Multiply out the bracket: $2(x - 1) = 2x - 2$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Find $f^{-1}(x)$, and explain why it has no value at $x = 0$.",
+   "rubric": [
+    {
+     "point": "Undoes the logarithm: $e^y = \\frac{x + 3}{x - 1}$.",
+     "accept": [
+      "the same with the letters swapped"
+     ]
+    },
+    {
+     "point": "$f^{-1}(x) = \\frac{e^x + 3}{e^x - 1}$.",
+     "accept": [
+      "an equal form"
+     ]
+    },
+    {
+     "point": "0 is not an output of $f$: that would need $x + 3 = x - 1$, which is impossible.",
+     "accept": [
+      "$e^0 - 1 = 0$, tied to the range of $f$"
+     ]
+    }
+   ],
+   "sample": "From $y = \\ln\\frac{x+3}{x-1}$ we get $e^y(x - 1) = x + 3$, so $x(e^y - 1) = e^y + 3$. With renamed letters, $f^{-1}(x) = \\frac{e^x + 3}{e^x - 1}$. At $x = 0$ the bottom is 0. This fits $f$: the output 0 would need $\\frac{x+3}{x-1} = 1$, so $x + 3 = x - 1$, and no number does that."
+  }
+ ]
+}
