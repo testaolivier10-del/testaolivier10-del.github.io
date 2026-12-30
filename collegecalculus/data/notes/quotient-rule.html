@@ -1,0 +1,63 @@
+<p>Fuel per kilometer, students per teacher, cost per item: many useful numbers are quotients, and often the top and the bottom both change. A bigger top pushes the quotient up. A bigger bottom pushes it down. The quotient rule weighs these two effects against each other.</p>
+
+<h2>Where the rule comes from</h2>
+<p>You do not need a new picture, because a quotient is a product in disguise. Let $q = \frac{f}{g}$, with $g$ not 0. Then $f = q \cdot g$, and the product rule says</p>
+<p>$$f' = q'g + qg'$$</p>
+<p>Solve for $q'$ and put $\frac{f}{g}$ back in for $q$:</p>
+<p>$$q' = \frac{f' - \frac{f}{g}\,g'}{g} = \frac{f'g - fg'}{g^2}$$</p>
+<p>This is the <b>quotient rule</b>:</p>
+<p>$$\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$$</p>
+<p><b>Conditions:</b> $f$ and $g$ are differentiable at the input, and $g$ is not 0 there. (Our short derivation takes for granted that $q'$ exists. The definition of the derivative shows that it does.)</p>
+<p>In words: derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. The order on top matters now, because of the minus sign. One way to keep it straight: a growing top should push the quotient up, so the term with $f'$ gets the plus.</p>
+
+<div class="worked">
+<p><b>Worked problem: a rational function.</b> Find the points where $y = \frac{x^2}{x + 3}$ has a horizontal tangent line.</p>
+<p><b>1. Pieces:</b> $f = x^2$, $f' = 2x$, $g = x + 3$, $g' = 1$.</p>
+<p><b>2. Rule:</b> $y' = \frac{2x(x + 3) - x^2 \cdot 1}{(x + 3)^2}$.</p>
+<p><b>3. Tidy the top only:</b> $2x^2 + 6x - x^2 = x^2 + 6x = x(x + 6)$. Leave the bottom as a square.</p>
+<p><b>4. Zeros of the top:</b> $x = 0$ and $x = -6$. The bottom is not 0 at either one.</p>
+<p><b>5. Heights:</b> $y(0) = 0$ and $y(-6) = \frac{36}{-3} = -12$. The points are $(0, 0)$ and $(-6, -12)$.</p>
+</div>
+<p>Do not multiply out the bottom. It is a square, so it is positive wherever the function is defined, and the sign of $y'$ is the sign of the top. That saves a lot of work when you ask where a graph rises or falls.</p>
+<figure id="fig-curve" data-fig="quotient-rule-curve"><figcaption>For this curve the derivative has the top $3 - 2x - x^2 = -(x + 3)(x - 1)$, with zeros at the two turning points.</figcaption></figure>
+
+<h2>The reciprocal rule and negative powers</h2>
+<p>When the top is just 1, its derivative is 0 and one term disappears. This special case is the <b>reciprocal rule</b>:</p>
+<p>$$\left(\frac{1}{g}\right)' = -\frac{g'}{g^2}$$</p>
+<p>It fills a gap from two topics ago. We used the power rule for negative exponents without a proof. Now take $g = x^n$ with a positive whole number $n$:</p>
+<p>$$\left(x^{-n}\right)' = \left(\frac{1}{x^n}\right)' = -\frac{nx^{n - 1}}{x^{2n}} = -nx^{-n - 1}$$</p>
+<p>That is exactly what the power rule says for the exponent $-n$.</p>
+
+<h2>Look before you use it</h2>
+<table class="compare">
+<thead><tr><th>Quotient</th><th>Better first step</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><th>$\frac{x^3 + 5x}{x}$</th><td>divide: $x^2 + 5$</td><td>$2x$</td></tr>
+<tr><th>$\frac{e^x}{4}$</th><td>constant factor $\frac{1}{4}$</td><td>$\frac{e^x}{4}$</td></tr>
+<tr><th>$\frac{7}{x^2}$</th><td>power: $7x^{-2}$</td><td>$-\frac{14}{x^3}$</td></tr>
+<tr><th>$\frac{x}{x + 5}$</th><td>none: quotient rule</td><td>$\frac{5}{(x + 5)^2}$</td></tr>
+</tbody>
+</table>
+<p>If the bottom is a single power of $x$ or a constant, split the fraction. If the bottom is a sum, use the rule.</p>
+
+<h2>Average and marginal cost</h2>
+<figure id="fig-average" data-fig="quotient-rule-average-cost"><figcaption>The line from the origin to a point of the cost curve has the slope $\frac{C(q)}{q}$. It is flattest where it touches the curve.</figcaption></figure>
+<p>If making $q$ items costs $C(q)$, the average cost per item is $A(q) = \frac{C(q)}{q}$. Its derivative is</p>
+<p>$$A'(q) = \frac{qC'(q) - C(q)}{q^2} = \frac{C'(q) - A(q)}{q}$$</p>
+<p>Read the last form as a sentence. If the next item costs less than the average so far, the average falls. If it costs more, the average rises. The average stands still when the two are equal. You know this <b>average and marginal cost comparison</b> from school grades: a new grade below your average pulls it down.</p>
+<div class="worked">
+<p><b>Worked problem: the curve in the picture.</b> Let $C(q) = 50 + 2q + 0.5q^2$ dollars. Is the average cost rising or falling at $q = 4$? Where does it stand still?</p>
+<p><b>1. At 4 items:</b> $C(4) = 50 + 8 + 8 = 66$, so $A(4) = 16.50$ dollars. The marginal cost is $C'(4) = 2 + 4 = 6$ dollars.</p>
+<p><b>2. Compare:</b> $6 \lt 16.50$, so the average is falling: $A'(4) = \frac{6 - 16.5}{4} \approx -2.63$ dollars per item, for each extra item.</p>
+<p><b>3. Standing still:</b> $q(2 + q) = 50 + 2q + 0.5q^2$ gives $0.5q^2 = 50$, so $q = 10$.</p>
+<p><b>4. Check:</b> $A(10) = \frac{120}{10} = 12$ and $C'(10) = 12$. They agree.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the top around.</b> $fg' - f'g$ gives the right size with the wrong sign. Test your version on $\frac{1}{x}$, whose slope is negative.</li>
+<li><b>Forgetting the bracket after the minus.</b> $-(3x - 2)$ is $-3x + 2$.</li>
+<li><b>Forgetting to square the bottom.</b></li>
+<li><b>Canceling too early.</b> In $\frac{e^x(x + 1) - e^x}{(x + 1)^2}$ you cannot cancel $x + 1$, because it is not a factor of the whole top.</li>
+<li><b>Dividing the rates.</b> The rate of $\frac{S}{T}$ is not $\frac{S'}{T'}$.</li>
+</ul>
