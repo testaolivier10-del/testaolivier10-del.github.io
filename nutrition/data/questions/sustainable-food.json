@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "sustainable-food-s1": {
+   "kind": "quantitative",
+   "title": "Protein and its footprint",
+   "text": "The table gives the average greenhouse gases for 100 g of protein, in kilograms of carbon dioxide.",
+   "source": "Our World in Data, from Poore and Nemecek 2018 (38,700 farms in 119 countries), read December 2026",
+   "table": {
+    "caption": "World averages",
+    "cols": [
+     "Food",
+     "kg for 100 g of protein"
+    ],
+    "rows": [
+     [
+      "Beef, from beef herds",
+      "25"
+     ],
+     [
+      "Cheese",
+      "8.4"
+     ],
+     [
+      "Pork",
+      "6.5"
+     ],
+     [
+      "Chicken",
+      "4.3"
+     ],
+     [
+      "Tofu",
+      "1.6"
+     ],
+     [
+      "Beans",
+      "0.65"
+     ]
+    ]
+   }
+  },
+  "sustainable-food-s2": {
+   "kind": "quantitative",
+   "title": "Tomatoes in March",
+   "text": "A shop in a cold country sells two kinds of tomatoes in March.",
+   "invented": true,
+   "table": {
+    "caption": "Two tomatoes (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Kilograms of carbon dioxide for 1 kg",
+     "From a heated greenhouse nearby",
+     "From an open field, 1,800 miles by truck"
+    ],
+    "rows": [
+     [
+      "Heating",
+      "2.1",
+      "0"
+     ],
+     [
+      "Fertilizer and field work",
+      "0.3",
+      "0.3"
+     ],
+     [
+      "Transport",
+      "0.02",
+      "0.35"
+     ],
+     [
+      "Packaging",
+      "0.1",
+      "0.1"
+     ]
+    ]
+   }
+  },
+  "sustainable-food-s3": {
+   "kind": "quantitative",
+   "title": "A lake below the farms",
+   "text": "Farms above a lake begin to use more fertilizer. A student measures the lake each August.",
+   "invented": true,
+   "table": {
+    "caption": "Lake survey (invented data for practice; fish need about 4 to 5 mg of oxygen per liter) (invented data for practice)",
+    "cols": [
+     "Year",
+     "Phosphorus (mcg per liter)",
+     "Algae",
+     "Oxygen near the bottom (mg per liter)"
+    ],
+    "rows": [
+     [
+      "2019",
+      "18",
+      "few",
+      "7.9"
+     ],
+     [
+      "2021",
+      "41",
+      "many",
+      "4.6"
+     ],
+     [
+      "2023",
+      "66",
+      "thick green layer",
+      "1.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-sustainable-food-1",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large is the value for chicken as the value for beans?",
+   "stimulus": "sustainable-food-s1",
+   "why": {
+    "correct": "$\\frac{4.3}{0.65} = 6.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.3,
+      0.65
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.3,
+        0.65
+       ]
+      },
+      "why": "That is the difference. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-2",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A canteen replaces beef that brings 30 kg of protein a year with chicken that brings the same. How many kg of carbon dioxide does it save?",
+   "stimulus": "sustainable-food-s1",
+   "why": {
+    "correct": "30 kg are 300 portions of 100 g. $300 \\times (25 - 4.3) = 6{,}210$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        30,
+        0.1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        25,
+        4.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "sub",
+         "args": [
+          25,
+          4.3
+         ]
+        }
+       ]
+      },
+      "why": "The table is for 100 g. A kilogram holds ten of these portions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-3",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The value for beef ranges from 9 to 105 between farms. What follows?",
+   "stimulus": "sustainable-food-s1",
+   "options": [
+    "The average is useless",
+    "Beef from the best farms beats chicken on average",
+    "Both the kind of food and the way it is farmed matter",
+    "Beef from local farms has the lowest value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cattle on cleared rain forest stand at the top of the range, dairy herds at the bottom.",
+    "options": [
+     "It still ranks the foods well.",
+     "The best is 9, chicken is 4.3.",
+     "Right: even the best beef is above the average of tofu and beans.",
+     "The range says nothing about distance."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-4",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does beef stand so far above chicken?",
+   "stimulus": "sustainable-food-s1",
+   "options": [
+    "Beef is shipped over longer distances",
+    "Cows give off methane, and need more feed and land for each kilogram",
+    "Chicken is eaten raw, so no gas is used for cooking",
+    "Cows breathe out carbon dioxide, which counts as new gas in the air, and chickens do not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cows can turn grass into food, which people and chickens cannot. That is one argument on their side.",
+    "options": [
+     "Transport is a small part for both.",
+     "Right: both add up.",
+     "It is cooked, and cooking is not in the table.",
+     "Both breathe, and this carbon came from plants."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-5",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the carbon footprint of 1 kg of the tomatoes that came by truck?",
+   "stimulus": "sustainable-food-s2",
+   "why": {
+    "correct": "$0 + 0.3 + 0.35 + 0.1 = 0.75$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.3,
+        0.35
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.35,
+      "why": "That is the transport alone. Add each row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-6",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison show about \"eat local\"?",
+   "stimulus": "sustainable-food-s2",
+   "options": [
+    "Local food has the lower footprint in each case",
+    "Transport does not produce any gases",
+    "Local food is worse in each case",
+    "How food is grown can outweigh how far it travels"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Transport makes up about 5% of the emissions of food worldwide. Air freight is the exception, and it is rare.",
+    "options": [
+     "Here it has more than three times as much.",
+     "It produces 0.35 kg here.",
+     "In summer, without heating, it would win.",
+     "Right: heating costs more than the truck."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-7",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would change the result most?",
+   "stimulus": "sustainable-food-s2",
+   "options": [
+    "Heating the greenhouse with waste heat from a factory",
+    "A lighter plastic bag",
+    "A faster truck",
+    "Selling the tomatoes in the evening rather than in the morning"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the largest number in the table before you look for a solution.",
+    "options": [
+     "Right: it removes 2.1 of about 2.5 kg.",
+     "Packaging is 0.1 kg.",
+     "Speed does not lower the use of fuel.",
+     "It has no effect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-8",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the oxygen fall when more algae grow?",
+   "stimulus": "sustainable-food-s3",
+   "options": [
+    "Algae do not make oxygen",
+    "Fertilizer reacts with oxygen in the water",
+    "Dead algae sink, and the bacteria that rot them use up oxygen",
+    "Fish breathe faster in green water and empty the lake of oxygen within a season"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same happens each summer in the Gulf of Mexico, below the mouth of the Mississippi.",
+    "options": [
+     "They do, in the light near the surface.",
+     "That is not the main path.",
+     "Right: this is eutrophication.",
+     "Fish are the victims."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-9",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step would help the lake most?",
+   "stimulus": "sustainable-food-s3",
+   "options": [
+    "Putting new fish into the lake",
+    "Strips of plants along the streams, and fertilizer by need",
+    "Taking the algae out by hand once",
+    "Telling people not to swim"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Manure from large animal farms can be a source as well.",
+    "options": [
+     "They would not find enough oxygen.",
+     "Right: less phosphorus reaches the water.",
+     "They grow back as long as nutrients come in.",
+     "It protects people, not the lake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-10",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A farmer says: \"Without fertilizer I would harvest half as much.\" Is this an argument against changing anything?",
+   "stimulus": "sustainable-food-s3",
+   "options": [
+    "Yes, since food comes before lakes",
+    "No, since fertilizer has no effect on harvests",
+    "Yes, since phosphorus from fields does not reach water",
+    "No, since the choice is not all or nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many conflicts between food and nature become smaller with better methods. They do not vanish.",
+    "options": [
+     "People need both.",
+     "It has a large one.",
+     "The survey suggests that it does.",
+     "Right: the right amount at the right time feeds the crop and spares the lake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-11",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "About how much of the greenhouse gases that people cause comes from food?",
+   "options": [
+    "Less than 5%",
+    "A quarter to a third",
+    "About two thirds",
+    "Nearly the whole amount, since each person has to eat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies differ because they draw the line in different places, for example with or without cooking at home.",
+    "options": [
+     "That is about the share of transport within food.",
+     "Right: 26% in one large study, up to a third in others.",
+     "Energy for power, heat and transport is a larger source.",
+     "Other sources are larger."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-12",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which practices are often called regenerative agriculture? Select all that apply.",
+   "options": [
+    "Cover crops that keep the soil green in winter",
+    "Plowing deeper each year",
+    "One crop on the same field each year",
+    "Rotating crops and grazing animals by plan"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The term has no legal definition in the US. The gains for soil are well supported. How much carbon such soils store over decades is disputed.",
+    "options": [
+     "Right: they hold soil and nutrients.",
+     "Little or no plowing is the aim.",
+     "It is the reverse of crop rotation.",
+     "Right: both give soil time to recover."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-13",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Methane warms far more than carbon dioxide, but leaves the air within about twelve years."
+   },
+   "specific": {
+    "frame": "Microbes in the stomach of a cow make ___. Fertilized soil gives off ___. Cut forests release ___.",
+    "slots": {
+     "a": {
+      "label": "Gas",
+      "options": [
+       "methane",
+       "oxygen",
+       "nitrous oxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They work without oxygen and make none.",
+       "2": "It comes from soil."
+      }
+     },
+     "b": {
+      "label": "Gas",
+      "options": [
+       "nitrous oxide",
+       "helium",
+       "methane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has no part here.",
+       "2": "It comes from cows and flooded rice fields."
+      }
+     },
+     "c": {
+      "label": "Gas",
+      "options": [
+       "carbon dioxide",
+       "methane",
+       "ozone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Burning wood gives mostly another gas.",
+       "2": "It is not the main gas from cut forests."
+      }
+     }
+    },
+    "model": "Cows give off methane, fertilized soil nitrous oxide, and cut forests carbon dioxide."
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-14",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label says \"regenerative beef: good for the climate\". What should you ask first?",
+   "options": [
+    "Measured how, and compared with what?",
+    "Is the package made of paper?",
+    "Was the cow raised in this state?",
+    "Does the meat have fewer calories than usual, since the cows walked more on the pasture?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some seals behind the word have rules and inspections, others do not.",
+    "options": [
+     "Right: the word has no legal definition, and claims differ widely.",
+     "It is a small part of the footprint.",
+     "Distance matters little.",
+     "That is another question."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-15",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Sugar has a much smaller carbon footprint for each calorie than green beans. What does that teach?",
+   "options": [
+    "Sugar is the best food for the planet and for people",
+    "Green beans harm the climate",
+    "A diet has to be judged by more than one measure",
+    "Footprints for each calorie are wrong, so they are not used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For vegetables a comparison by serving or by nutrient makes more sense than one by calories.",
+    "options": [
+     "One measure does not make a diet.",
+     "Their footprint is small for each serving.",
+     "Right: health, nutrients and gases do not always point the same way.",
+     "They are right, and useful for staple foods."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-16",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A village on dry grassland lives from goats. A visitor tells people to grow beans instead, for the climate. What does the visitor miss?",
+   "options": [
+    "Goats give off no gas",
+    "Beans have more methane than goats",
+    "Goats eat beans",
+    "Little else grows there, and milk and meat feed the children"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most of the emissions of food come from regions and groups that eat much more meat than such a village does.",
+    "options": [
+     "They do.",
+     "They have none.",
+     "They live on grass and shrubs here.",
+     "Right: a diet has to fit the place and the people."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sustainable-food-17",
+   "unit": "food-systems",
+   "topic": "sustainable-food",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A burger patty has 113 g of beef with a footprint of 60 kg of carbon dioxide for each kilogram. A pea patty of the same weight has 1 kg for each kilogram. How many kg does one person save with one swap a week in 52 weeks? Write the calculation.",
+   "why": {
+    "correct": "$60 - 1 = 59$. $0.113 \\times 59 \\times 52 = 347$ kg."
+   },
+   "setup": {
+    "answer": "0.113 * (60 - 1) * 52",
+    "mistakes": [
+     {
+      "expr": "113 * (60 - 1) * 52",
+      "why": "Turn 113 g into 0.113 kg first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.113,
+         {
+          "fn": "sub",
+          "args": [
+           60,
+           1
+          ]
+         }
+        ]
+       },
+       52
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "askUnit": false,
+     "tol": 3
+    }
+   }
+  }
+ ]
+}

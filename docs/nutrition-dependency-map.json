@@ -2585,7 +2585,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "food production and the environment explained"
   },
@@ -13239,6 +13242,87 @@
    "taughtIn": "food-assistance",
    "dependsOn": [
     "snap"
+   ]
+  },
+  {
+   "id": "greenhouse-gas",
+   "term": "greenhouse gas (holds heat in the air)",
+   "aliases": [],
+   "taughtIn": "sustainable-food",
+   "dependsOn": []
+  },
+  {
+   "id": "carbon-footprint-food",
+   "term": "carbon footprint (of a food)",
+   "aliases": [
+    "carbon footprint",
+    "carbon footprints"
+   ],
+   "taughtIn": "sustainable-food",
+   "dependsOn": [
+    "greenhouse-gas"
+   ]
+  },
+  {
+   "id": "enteric-methane",
+   "term": "methane from cows and sheep",
+   "aliases": [
+    "methane"
+   ],
+   "taughtIn": "sustainable-food",
+   "dependsOn": [
+    "greenhouse-gas"
+   ]
+  },
+  {
+   "id": "life-cycle-assessment",
+   "term": "life cycle assessment",
+   "aliases": [
+    "life cycle assessments"
+   ],
+   "taughtIn": "sustainable-food",
+   "dependsOn": [
+    "carbon-footprint-food"
+   ]
+  },
+  {
+   "id": "feed-conversion",
+   "term": "feed conversion",
+   "aliases": [],
+   "taughtIn": "sustainable-food",
+   "dependsOn": [
+    "carbon-footprint-food"
+   ]
+  },
+  {
+   "id": "eutrophication",
+   "term": "eutrophication",
+   "aliases": [],
+   "taughtIn": "sustainable-food",
+   "dependsOn": []
+  },
+  {
+   "id": "regenerative-agriculture",
+   "term": "regenerative agriculture",
+   "aliases": [
+    "cover crop",
+    "cover crops"
+   ],
+   "taughtIn": "sustainable-food",
+   "dependsOn": [
+    "crop-rotation"
+   ]
+  },
+  {
+   "id": "sustainable-diet",
+   "term": "sustainable diet",
+   "aliases": [
+    "sustainable diets",
+    "sustainable"
+   ],
+   "taughtIn": "sustainable-food",
+   "dependsOn": [
+    "carbon-footprint-food"
    ]
   }
  ],
