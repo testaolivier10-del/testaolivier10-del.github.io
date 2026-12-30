@@ -1,0 +1,598 @@
+{
+ "stimuli": {
+  "aggression-s1": {
+   "kind": "quantitative",
+   "title": "Cutting in line",
+   "text": "At a bakery, an actor steps in front of people who are waiting. For some he cuts in when they are second in line, for others when they are twelfth. Observers note who protests. In half of the cases he says, \"Excuse me, my little girl is waiting in the car.\"",
+   "invented": true,
+   "table": {
+    "caption": "Protests when somebody cuts in (invented data for practice)",
+    "cols": [
+     "Place in line",
+     "No reason given",
+     "Reason given"
+    ],
+    "rows": [
+     [
+      "Second",
+      "31 of 50 protest",
+      "14 of 50 protest"
+     ],
+     [
+      "Twelfth",
+      "16 of 50 protest",
+      "9 of 50 protest"
+     ]
+    ]
+   }
+  },
+  "aggression-s2": {
+   "kind": "text",
+   "title": "Three quarrels",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>The garage.</b> Mick finds a scratch on his motorcycle. He storms over to his neighbor and shoves him against the wall.</p><p><b>The office.</b> Two people want the same promotion. One quietly tells everyone that the other drinks. It is not true.</p><p><b>The parking lot.</b> A man takes a woman’s bag and pushes her aside. He does not know her and feels nothing about her. He wants the money.</p>"
+  },
+  "aggression-s3": {
+   "kind": "quantitative",
+   "title": "Hot days in one city",
+   "text": "For three summers a city compares days by their highest temperature. It counts reports of assault.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature and assault (invented data for practice)",
+    "cols": [
+     "Highest temperature",
+     "Days",
+     "Reports of assault",
+     "Reports per day"
+    ],
+    "rows": [
+     [
+      "Below 70 °F",
+      "40",
+      "480",
+      "12"
+     ],
+     [
+      "70 to 84 °F",
+      "120",
+      "1,800",
+      "15"
+     ],
+     [
+      "85 °F and above",
+      "110",
+      "2,090",
+      "19"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-aggression-1",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who were second in line protested when no reason was given?",
+   "stimulus": "aggression-s1",
+   "why": {
+    "correct": "$31/50 = 0.62$, so 62%. In twelfth place it was 32%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      31,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        50
+       ]
+      },
+      "why": "That is the share for twelfth place."
+     },
+     {
+      "value": 31,
+      "why": "That is the number of people. Divide it by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-2",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea does the difference between second and twelfth place support?",
+   "stimulus": "aggression-s1",
+   "options": [
+    "The weapons effect",
+    "People in the back of a line are calmer by nature",
+    "Aggression is learned from models at the bakery",
+    "Frustration is greater close to the goal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A protest is a mild form. Few people shouted, and nobody was hurt.",
+    "options": [
+     "No weapon is in sight.",
+     "Place in line depends on when one comes, not on character.",
+     "Nobody showed them how to protest.",
+     "Right: the bread was almost in reach."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-3",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column add to the simple idea \"frustration leads to aggression\"?",
+   "stimulus": "aggression-s1",
+   "options": [
+    "How we explain the frustration matters",
+    "Frustration has no effect if someone is polite",
+    "Reasons make people more aggressive",
+    "People at the back listen better"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leonard Berkowitz revised the old idea: frustration brings anger, and the thoughts that follow decide.",
+    "options": [
+     "Right: with a good reason, fewer protest, though they wait just as long.",
+     "With a reason, 14 of 50 still protested in second place.",
+     "The numbers fall with a reason.",
+     "The reason lowered protests in both places."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-4",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which scene shows hostile aggression?",
+   "stimulus": "aggression-s2",
+   "options": [
+    "The garage",
+    "Each of the three to the same degree",
+    "The office",
+    "The parking lot"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask: would the person stop if he could get what he wants in another way?",
+    "options": [
+     "Right: anger leads, and harm is the aim.",
+     "They differ in what drives them.",
+     "The rumor serves a goal, the promotion.",
+     "The push is a means to get the money."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-5",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How is the office scene best described?",
+   "stimulus": "aggression-s2",
+   "options": [
+    "Assertiveness, which is healthy at work",
+    "Hostile aggression with physical harm",
+    "Relational, as a means to a goal",
+    "No aggression, since nobody was hit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One act can fit two labels: how the harm is done, and what it is for.",
+    "options": [
+     "Assertive people speak up for themselves openly and do not spread lies.",
+     "No anger is described, and nobody is touched.",
+     "Right: harm is done through what others think, and it serves the promotion.",
+     "The rumor is meant to harm. That is enough."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-6",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dentist hurts a patient while pulling a tooth. Why is this not aggression?",
+   "stimulus": "aggression-s2",
+   "options": [
+    "The dentist does not aim to harm",
+    "The dentist is paid",
+    "The pain is too weak to count as harm to the patient",
+    "It happens indoors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two parts are needed: the intention to harm and a person who does not want it.",
+    "options": [
+     "Right: the pain is a side effect, and the patient agreed.",
+     "A paid thug is aggressive.",
+     "A weak push in anger would count.",
+     "The place does not matter."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-7",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the number of reports per day higher on the hottest days than on the coolest?",
+   "stimulus": "aggression-s3",
+   "why": {
+    "correct": "$(19 - 12)/12 = 0.58$, so about 58%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      12,
+      19
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the difference in reports. Divide it by the 12 on cool days."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          19,
+          12
+         ]
+        },
+        19
+       ]
+      },
+      "why": "You divided by the value of the hot days. The comparison starts from the cool days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-8",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reporter writes, \"Heat makes people violent.\" Which other cause should be checked first?",
+   "stimulus": "aggression-s3",
+   "options": [
+    "The police count assaults twice in summer because of the holidays",
+    "On hot days more people are outside and meet",
+    "People move to cities that are cool",
+    "On hot days thermometers are less exact"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In lab studies heat raises irritation, and the effects on aggression are mixed.",
+    "options": [
+     "Nothing suggests that, and it could be checked in the records.",
+     "Right: more contact gives more chances for a quarrel.",
+     "The table compares days in one city.",
+     "This would not create reports of assault."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-9",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would make the outdoor explanation less likely?",
+   "stimulus": "aggression-s3",
+   "options": [
+    "Assaults rise most in parks",
+    "Assaults inside homes rise on hot days as well",
+    "Ice cream sales rise on hot days",
+    "Other cities have hot days too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good check looks for a case in which the two explanations predict different things.",
+    "options": [
+     "This would support the outdoor explanation.",
+     "Right: there, the number of people one meets changes little.",
+     "They rise with heat and tell us nothing about causes.",
+     "This alone does not separate the two explanations."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-10",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do psychologists define aggression?",
+   "options": [
+    "Behavior meant to harm someone who does not want it",
+    "Strong anger that a person feels",
+    "Behavior that causes harm, whether it was meant or not",
+    "Working hard to beat others in sports or in business"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Violence is the name for aggression that aims at serious physical harm.",
+    "options": [
+     "Right: it may be physical, in words, or through relationships.",
+     "Anger is a feeling. Many angry people harm nobody.",
+     "Accidents cause harm without aggression.",
+     "Daily speech calls this \"aggressive\". Here the word is narrower."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-11",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2020 the American Psychological Association repeated its view of violent video games. Which summary fits?",
+   "options": [
+    "A small link with acts such as yelling and pushing, and too little evidence for a link with violence",
+    "Violent games are the main cause of violent crime among young people, ahead of poverty and violence at home",
+    "Games have no link with any kind of behavior",
+    "Violent games calm people down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other researchers think that even the small link is overstated. All sides agree that violence has many causes.",
+    "options": [
+     "Right: the two outcomes have to be kept apart.",
+     "The statement warns against this claim.",
+     "It speaks of a small, reliable link with aggressive outcomes.",
+     "The statement does not say this, and letting off steam does not lower anger."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-12",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"He grew up seeing his uncles settle each quarrel with their fists. Now he does the same.\" Which explanation fits best?",
+   "options": [
+    "He is discharging a store of energy",
+    "He has learned an aggressive script by watching",
+    "He has a low level of serotonin, and that alone decides how he acts",
+    "He is frustrated by his uncles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Scripts can be learned anew. Programs teach young people to pause, to ask, and to walk away.",
+    "options": [
+     "The idea that aggression has to be let out is not supported.",
+     "Right: models show what one does in a conflict and what it brings.",
+     "This may play a part in some people. The sentence speaks of what he saw.",
+     "The sentence does not describe a blocked goal."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-13",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about biology and aggression are supported? Select all that apply.",
+   "options": [
+    "A single gene makes people violent",
+    "High testosterone in men predicts violence with great accuracy",
+    "Twin studies suggest that genes play a part in differences in aggression",
+    "Alcohol is involved in a large share of violent acts"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Biology sets the ground. Whether a tendency shows depends on learning and on the situation.",
+    "options": [
+     "No such gene exists. Many genes with small effects are involved.",
+     "The link is weak, and winning or losing also changes the hormone.",
+     "Right: genes shift tendencies, and the environment does too.",
+     "Right: it narrows attention to what is provoking and weakens self-control. Most people who drink are not violent."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-14",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A review collects studies on seeing a weapon and aggression. Why does it look for studies that were never published?",
+   "options": [
+    "Journals charge for each study that is counted",
+    "Older studies were done with real weapons",
+    "Unpublished studies are done with more care than published ones",
+    "Studies without an effect often stay in a drawer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When such studies were added, the effect on behavior looked weak. The effect on thoughts held up better.",
+    "options": [
+     "Cost is not the reason.",
+     "This has nothing to do with publishing.",
+     "There is no such rule.",
+     "Right: this is publication bias, and leaving them out makes an effect look larger."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-15",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about a delayed flight.",
+   "why": {
+    "correct": "Three places to step in: shorten the wait, explain the reason, and learn another way to complain."
+   },
+   "specific": {
+    "frame": "Travelers have waited six hours, and the flight is canceled. This is a {a}. A man hears, \"They just do not care,\" and gets angrier. His {b} of the event matters. In his family people shouted when angry, so he follows a learned {c} and yells at the clerk.",
+    "slots": {
+     "a": {
+      "label": "The canceled flight",
+      "options": [
+       "frustration",
+       "model",
+       "weapon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A model is a person whom we watch.",
+       "2": "Nothing here is a weapon."
+      }
+     },
+     "b": {
+      "label": "\"They just do not care\"",
+      "options": [
+       "explanation",
+       "reflex",
+       "memory span"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He thinks about the event. A reflex needs no thought.",
+       "2": "This is about how much one can keep in mind."
+      }
+     },
+     "c": {
+      "label": "Shouting when angry",
+      "options": [
+       "script",
+       "gene",
+       "superordinate goal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody inherits a rule for airports.",
+       "2": "No groups have to work together here."
+      }
+     }
+    },
+    "model": "The canceled flight is a frustration. His explanation of the event makes him angrier, and he follows a learned script."
+   }
+  },
+  {
+   "id": "ips-aggression-16",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A program tells angry young men to hit a punching bag \"to let it out\". What does research suggest?",
+   "options": [
+    "It is likely to keep the anger going",
+    "It works for men but not for women",
+    "It works if the bag is hit hard enough",
+    "It empties the store of aggression for a few days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met this in the topic on regulating emotion. Slow breathing and a new look at the event work better.",
+    "options": [
+     "Right: practicing aggression while thinking of the cause feeds it.",
+     "No study supports this difference.",
+     "More force does not turn practice into calm.",
+     "There is no such store."
+    ]
+   }
+  },
+  {
+   "id": "ips-aggression-17",
+   "unit": "social-psychology",
+   "topic": "aggression",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan against bullying in a school has the best support?",
+   "options": [
+    "Clear rules, watchful adults, and classmates who learn to step in",
+    "One speech by a police officer at the start of the year",
+    "Telling the victim to hit back",
+    "Letting the children sort it out, since it builds character"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Behavior changes when the surroundings change: rules, adults and peers together.",
+    "options": [
+     "Right: programs for the whole school lower bullying by about a fifth on average.",
+     "A single event changes little.",
+     "This risks harm and teaches the same script.",
+     "Bullying involves unequal power, so the weaker child is unable to sort it out alone."
+    ]
+   }
+  }
+ ]
+}
