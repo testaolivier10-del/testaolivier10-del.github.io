@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "function-families-s1": {
+   "kind": "quantitative",
+   "title": "Three functions, four inputs",
+   "text": "Each column was made by one function: one is linear, one is a power function $kx^p$ with $p > 0$, and one is a power function with $p < 0$.",
+   "invented": true,
+   "table": {
+    "caption": "Outputs of three functions (invented data for practice)",
+    "cols": [
+     "$x$",
+     "$P(x)$",
+     "$Q(x)$",
+     "$R(x)$"
+    ],
+    "rows": [
+     [
+      "1",
+      "7",
+      "0.5",
+      "12"
+     ],
+     [
+      "2",
+      "10",
+      "4",
+      "6"
+     ],
+     [
+      "4",
+      "16",
+      "32",
+      "3"
+     ],
+     [
+      "8",
+      "28",
+      "256",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "function-families-s2": {
+   "kind": "quantitative",
+   "title": "Snow in a mountain meadow",
+   "text": "In late spring the snow in a meadow melts at a steady rate. A ranger writes down the depth on three days.",
+   "invented": true,
+   "table": {
+    "caption": "Snow depth (invented data for practice)",
+    "cols": [
+     "Day $d$",
+     "Depth $S$ (cm)"
+    ],
+    "rows": [
+     [
+      "3",
+      "61"
+     ],
+     [
+      "9",
+      "46"
+     ],
+     [
+      "15",
+      "31"
+     ]
+    ]
+   }
+  },
+  "function-families-s3": {
+   "kind": "visual",
+   "title": "A cubic graph",
+   "text": "The graph shows a polynomial $p$ of degree 3. It crosses the $x$-axis at −2, touches it at 1, and passes through $(0, -1)$.",
+   "invented": true,
+   "figure": "function-families-cubic-touch"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-function-families-1",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a polynomial?",
+   "options": [
+    "$x^2 + \\frac{3}{x}$",
+    "$\\sqrt{x} + x^2$",
+    "$2^x + x$",
+    "$\\sqrt{2}\\,x^3 - x$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the powers of $x$: whole numbers 0, 1, 2 and so on.",
+    "options": [
+     "$\\frac{3}{x}$ is $3x^{-1}$, and a polynomial has no negative powers.",
+     "$\\sqrt{x}$ is $x^{1/2}$, and the powers have to be whole numbers.",
+     "In $2^x$ the variable is the exponent. A polynomial has it in the base.",
+     "Right: the coefficient may be any number. It is the powers, 3 and 1, that have to be whole."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-2",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which clue shows that $P$ is the linear one?",
+   "stimulus": "function-families-s1",
+   "options": [
+    "Each step of 1 in $x$ adds 3",
+    "Its outputs get larger each time",
+    "Doubling $x$ doubles the output",
+    "Its outputs are whole numbers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Linear means equal steps in give equal steps out.",
+    "options": [
+     "Right: 3 for one step, 6 for two steps, 12 for four steps. The change per step is steady.",
+     "So do the outputs of $Q$, and $Q$ is not linear.",
+     "It does not: 7 becomes 10. That test is for $y = kx$.",
+     "That says nothing about the shape."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-3",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula for $Q$.",
+   "stimulus": "function-families-s1",
+   "why": {
+    "correct": "Doubling $x$ multiplies $Q$ by 8, and $8 = 2^3$, so $p = 3$. Since $Q(1) = 0.5$, $k = 0.5$."
+   },
+   "expr": {
+    "answer": "0.5x^3",
+    "lhs": "Q(x) =",
+    "mistakes": [
+     {
+      "expr": "0.5x^8",
+      "why": "The outputs grow 8 times when $x$ doubles. Ask which power of 2 is 8."
+     },
+     {
+      "expr": "8x^3",
+      "why": "Use $x = 1$ to find the coefficient: $Q(1) = 0.5$."
+     },
+     {
+      "expr": "4x^3",
+      "why": "Use $x = 1$ to find the coefficient: $Q(1) = 0.5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-4",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula for $R$.",
+   "stimulus": "function-families-s1",
+   "why": {
+    "correct": "Doubling $x$ halves $R$, so $p = -1$. Since $R(1) = 12$, $R(x) = 12x^{-1} = \\frac{12}{x}$."
+   },
+   "expr": {
+    "answer": "12/x",
+    "lhs": "R(x) =",
+    "domain": [
+     0.5,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "12-6(x-1)",
+      "why": "That line fits the first two rows. At $x = 4$ it gives −6, and the table says 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-5",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$x$ becomes three times as large. What happens to $R(x)$ ?",
+   "stimulus": "function-families-s1",
+   "options": [
+    "It becomes 3 smaller",
+    "It becomes 3 times as large",
+    "It becomes a third as large",
+    "It becomes a ninth as large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a power function, multiplying the input by a number multiplies the output by that number to the power $p$.",
+    "options": [
+     "$R$ shrinks by a factor, not by a fixed amount: from 1 to 2 it drops 6, from 2 to 4 it drops 3.",
+     "$R$ goes down as $x$ goes up.",
+     "Right: $\\frac{12}{3x} = \\frac{1}{3} \\cdot \\frac{12}{x}$.",
+     "That would be the rule for $\\frac{12}{x^2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-6",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the slope of the line through these points, in cm per day?",
+   "stimulus": "function-families-s2",
+   "why": {
+    "correct": "$\\frac{46 - 61}{9 - 3} = \\frac{-15}{6} = -2.5$. The minus sign says that the depth goes down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        46,
+        61
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/day",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "The size is right. The depth goes down, so the slope is negative."
+     },
+     {
+      "value": -0.4,
+      "why": "You divided days by centimeters. Slope is the change in output over the change in input."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-7",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the depth as a function of the day.",
+   "stimulus": "function-families-s2",
+   "why": {
+    "correct": "Start from a known point and use the slope: $S = 61 - 2.5(d - 3) = 68.5 - 2.5d$. Check with day 15: $68.5 - 37.5 = 31$."
+   },
+   "expr": {
+    "answer": "68.5 - 2.5d",
+    "lhs": "S(d) =",
+    "vars": [
+     "d"
+    ],
+    "domain": [
+     0,
+     27
+    ],
+    "mistakes": [
+     {
+      "expr": "61 - 2.5d",
+      "why": "61 cm is the depth on day 3, not on day 0."
+     },
+     {
+      "expr": "68.5 + 2.5d",
+      "why": "The depth goes down, so the slope is $-2.5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-8",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the melting continues at this rate, on which day does the depth reach 0? Give one decimal.",
+   "stimulus": "function-families-s2",
+   "why": {
+    "correct": "$68.5 - 2.5d = 0$ gives $d = \\frac{68.5}{2.5} = 27.4$, during day 27."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      68.5,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "day",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        61,
+        2.5
+       ]
+      },
+      "why": "That counts the days after day 3. Use the depth on day 0, or add 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-9",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the number 68.5 in the formula mean?",
+   "stimulus": "function-families-s2",
+   "options": [
+    "The depth when the ranger first measured",
+    "The depth on day 0, if the melting was steady then",
+    "The number of days until the snow is gone",
+    "The most snow the meadow can hold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In $mx + b$, $b$ is the output at input 0. Ask whether the line can be trusted that far back.",
+    "options": [
+     "The first measurement was 61 cm, on day 3.",
+     "Right: put $d = 0$ into the formula. It is an estimate, since nobody measured that day.",
+     "That is 27.4.",
+     "A straight line says nothing about a largest amount."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-10",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the graph say about the leading coefficient?",
+   "stimulus": "function-families-s3",
+   "options": [
+    "It is positive, because the graph starts high",
+    "It is positive, because the graph has two roots",
+    "It is $-1$, because $p(0) = -1$",
+    "It is negative, because the right end goes down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Check the right end first. Its direction is the sign of the leading coefficient.",
+    "options": [
+     "For an odd degree, a positive leading coefficient makes the left end low.",
+     "The number of roots does not fix the sign.",
+     "$p(0)$ is the constant term.",
+     "Right: far to the right $x^3$ is positive, so a falling end means a negative number in front."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-11",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which factors fit the roots of $p$ ?",
+   "stimulus": "function-families-s3",
+   "options": [
+    "$(x + 2)(x - 1)$",
+    "$(x + 2)^2(x - 1)$",
+    "$(x + 2)(x - 1)^2$",
+    "$(x - 2)(x + 1)^2$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A factor to an odd power crosses the axis. A factor to an even power touches it.",
+    "options": [
+     "This product has degree 2, and it crosses the axis at both roots.",
+     "That one would touch at −2 and cross at 1.",
+     "Right: the squared factor does not change sign at 1, so the graph touches there and turns back.",
+     "The signs are reversed: a root at 1 belongs to the factor $x - 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-12",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find a formula for $p$.",
+   "stimulus": "function-families-s3",
+   "why": {
+    "correct": "Write $p(x) = a(x + 2)(x - 1)^2$. At $x = 0$: $a \\cdot 2 \\cdot 1 = -1$, so $a = -\\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "-0.5*(x+2)*(x-1)^2",
+    "lhs": "p(x) =",
+    "mistakes": [
+     {
+      "expr": "(x+2)*(x-1)^2",
+      "why": "The roots are right. Use $p(0) = -1$ to find the number in front."
+     },
+     {
+      "expr": "-(x+2)*(x-1)^2",
+      "why": "At $x = 0$ this gives −2, and the graph passes through −1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-13",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = 7x^2 - 3x^5 + 4$. Which statements are right? Select all that apply.",
+   "options": [
+    "The degree is 2",
+    "The leading coefficient is −3",
+    "Far to the left, the outputs are large and positive",
+    "Both ends of the graph go down"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Find the highest power first. Its term tells you the degree, the leading coefficient and the end behavior.",
+    "options": [
+     "Not right: order does not matter. The highest power is 5.",
+     "Right: −3 stands in front of $x^5$, the highest power.",
+     "Right: for a large negative $x$, $x^5$ is negative, and $-3$ times a negative is positive.",
+     "Not right: an odd degree sends the two ends in opposite directions."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-14",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The graph of $r(x) = \\frac{x^2 - x - 6}{x^2 - 9}$ has a missing point at $x = 3$. At what height is it?",
+   "why": {
+    "correct": "$\\frac{(x - 3)(x + 2)}{(x - 3)(x + 3)} = \\frac{x + 2}{x + 3}$ for $x \\ne 3$. Put 3 into the simplified form: $\\frac{5}{6} \\approx 0.833$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "Dividing the constants, $\\frac{-6}{-9}$, gives $r(0)$. Factor, cancel $x - 3$, and then use $x = 3$."
+     },
+     {
+      "value": 0,
+      "why": "The top is 0 at $x = 3$, but so is the bottom. Cancel the common factor first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-15",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which $x$ does $r(x) = \\frac{x^2 - x - 6}{x^2 - 9}$ have outputs that grow without end nearby?",
+   "options": [
+    "At $x = -3$",
+    "At $x = 3$",
+    "At $x = -2$",
+    "At both $x = 3$ and $x = -3$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A canceled factor leaves a hole. A factor that stays in the bottom sends the graph up or down without end.",
+    "options": [
+     "Right: near −3 the simplified form $\\frac{x + 2}{x + 3}$ has a bottom near 0 and a top near −1.",
+     "There the factor $x - 3$ cancels, so the outputs stay near $\\frac{5}{6}$.",
+     "The top is 0 there and the bottom is not, so the output is 0.",
+     "Both are outside the domain, but only one factor of the bottom cancels."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-16",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which power of $x$ equals $\\frac{1}{\\sqrt[3]{x^2}}$ ?",
+   "options": [
+    "$x^{-3/2}$",
+    "$x^{-2/3}$",
+    "$x^{2/3}$",
+    "$x^{-6}$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Power over root, then a minus sign for one over. You will rewrite roots like this all through the course.",
+    "options": [
+     "The root number goes in the bottom of the exponent: $\\sqrt[3]{x^2} = x^{2/3}$.",
+     "Right: $\\sqrt[3]{x^2} = x^{2/3}$, and one over it makes the exponent negative.",
+     "That is $\\sqrt[3]{x^2}$ itself, without the one over it.",
+     "A cube root divides the exponent by 3. It does not multiply it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-17",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest value of $q(x) = x^2 - 6x + 11$ ?",
+   "why": {
+    "correct": "Complete the square: $x^2 - 6x + 9 + 2 = (x - 3)^2 + 2$. A square is at least 0, so the smallest value is 2, at $x = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^2-6x+11",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is where the smallest value happens. The question asks for the output."
+     },
+     {
+      "value": 11,
+      "why": "That is $q(0)$. Complete the square to find the lowest point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-families-18",
+   "unit": "functions-review",
+   "topic": "function-families",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A line passes through $(-2, 5)$ and is perpendicular to $y = 2x - 1$. Find its equation.",
+   "why": {
+    "correct": "Perpendicular slopes multiply to −1, so the slope is $-\\frac{1}{2}$. Then $y = 5 - \\frac{1}{2}(x + 2) = -\\frac{1}{2}x + 4$."
+   },
+   "expr": {
+    "answer": "-x/2 + 4",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "2x + 9",
+      "why": "That line is parallel. Perpendicular needs the slope $-\\frac{1}{2}$."
+     },
+     {
+      "expr": "-x/2 + 6",
+      "why": "Watch the sign of the point: $x - (-2) = x + 2$."
+     },
+     {
+      "expr": "x/2 + 6",
+      "why": "The slopes have to multiply to −1, so the new slope is negative."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<p>Most formulas in a calculus course are built from a few families. If you can name the family, you already know the shape of the graph, what happens far away, and where trouble may come. This page goes through the families made with algebra alone.</p>
+
+<h2>Lines: a steady change</h2>
+<p>Snow in a meadow melts from 61 cm on day 3 to 46 cm on day 9. That is 15 cm lost in 6 days, or 2.5 cm a day. If every day takes away the same amount, the depth is a <b>linear function</b> of time.</p>
+<p>A linear function has the form $f(x) = mx + b$. The number $m$ is the slope:</p>
+<p>$$m = \frac{\text{change in output}}{\text{change in input}} = \frac{y_2 - y_1}{x_2 - x_1}$$</p>
+<p>The most useful form in calculus starts from a point you know: $y = y_1 + m(x - x_1)$. Read it as "start at $y_1$ and add $m$ for each step away from $x_1$". For the snow, $S = 61 - 2.5(d - 3)$. Parallel lines have the same slope. Perpendicular lines have slopes that multiply to −1.</p>
+
+<h2>Powers: a steady factor</h2>
+<p>A <b>power function</b> has the form $f(x) = kx^p$. When the input doubles, the output is multiplied by $2^p$, wherever you start. That is how you find $p$ from a table.</p>
+<p>The exponent may be any number, and roots are powers too:</p>
+<p>$$\sqrt{x} = x^{1/2} \qquad \sqrt[3]{x^2} = x^{2/3} \qquad \frac{1}{x^4} = x^{-4}$$</p>
+<div class="worked">
+<p><b>Worked problem: a power from two rows.</b> A power function has $f(3) = 18$ and $f(6) = 72$. Find its formula.</p>
+<p><b>1. Compare:</b> the input doubled and the output grew $\frac{72}{18} = 4$ times.</p>
+<p><b>2. Find the power:</b> $2^p = 4$, so $p = 2$.</p>
+<p><b>3. Find $k$:</b> $k \cdot 3^2 = 18$, so $k = 2$.</p>
+<p><b>4. Check:</b> $f(x) = 2x^2$ gives $2 \cdot 36 = 72$ at $x = 6$. Good.</p>
+</div>
+
+<h2>Polynomials: what the leading term decides</h2>
+<p>A <b>polynomial</b> is a sum of terms such as $4x^3$, $-x$ and 7: numbers times whole-number powers of $x$. The highest power is the <b>degree</b>, and the number in front of it is the <b>leading coefficient</b>. In $7x^2 - 3x^5 + 4$ the degree is 5 and the leading coefficient is −3, even though that term is not written first.</p>
+<p>The <b>end behavior</b> is what happens far to the left and far to the right. There the highest power wins. In $x^3 - 100x^2$ the second term looks big, but at $x = 1000$ the first is $1{,}000{,}000{,}000$ and the second is a tenth of that.</p>
+<figure id="fig-ends" data-fig="function-families-end-behavior"><figcaption>Even degree: both ends go the same way. Odd degree: the ends go opposite ways.</figcaption></figure>
+<p>In the middle, factors tell the story. If $(x - c)$ is a factor, the graph meets the axis at $c$. If the factor appears to an odd power, the outputs change sign and the graph crosses. If it appears to an even power, there is no sign change, so the graph touches the axis and turns back.</p>
+<figure id="fig-touch" data-fig="function-families-cubic-touch"><figcaption>This graph crosses at −2 and touches at 1, so it has the factors $(x + 2)$ and $(x - 1)^2$.</figcaption></figure>
+
+<h2>Rational functions: watch the bottom</h2>
+<p>A <b>rational function</b> is one polynomial divided by another. Its domain leaves out every input that makes the bottom 0. But two different things can happen at such an input.</p>
+<div class="worked">
+<p><b>Worked problem: hole or no hole?</b> Describe $f(x) = \frac{x^2 + x - 2}{x^2 - 5x + 4}$ near its two missing inputs.</p>
+<p><b>1. Factor:</b> $f(x) = \frac{(x - 1)(x + 2)}{(x - 1)(x - 4)}$. The inputs 1 and 4 are missing.</p>
+<p><b>2. Cancel:</b> for $x \ne 1$, $f(x) = \frac{x + 2}{x - 4}$.</p>
+<p><b>3. At $x = 1$</b> the factor canceled. The outputs nearby are close to $\frac{3}{-3} = -1$, so there is a hole at $(1, -1)$.</p>
+<p><b>4. At $x = 4$</b> the factor stays in the bottom. Try 4.01: $\frac{6.01}{0.01} = 601$. The graph shoots off.</p>
+</div>
+<table class="compare">
+<thead><tr><th>Family</th><th>Form</th><th>First thing to check</th></tr></thead>
+<tbody>
+<tr><th>Linear</th><td>$mx + b$</td><td>slope, and its unit</td></tr>
+<tr><th>Power</th><td>$kx^p$</td><td>what doubling the input does</td></tr>
+<tr><th>Polynomial</th><td>sum of $a_n x^n$</td><td>degree and leading coefficient</td></tr>
+<tr><th>Rational</th><td>polynomial over polynomial</td><td>factor, then see what cancels</td></tr>
+</tbody>
+</table>
+
+<h2>The quadratic, once more</h2>
+<p>For $ax^2 + bx + c$ two tools come back again and again. The quadratic formula gives the roots: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Completing the square gives the turning point: $x^2 - 6x + 11 = (x - 3)^2 + 2$ has its lowest point at $(3, 2)$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning a fraction into the wrong power.</b> $\frac{5}{x^2}$ is $5x^{-2}$, not $(5x)^{-2}$.</li>
+<li><b>Swapping power and root.</b> In $x^{2/3}$ the 3 is the root.</li>
+<li><b>Canceling terms instead of factors.</b> In $\frac{x^2 + 4}{x^2 + 9}$ nothing cancels.</li>
+<li><b>Losing the sign of a root.</b> A root at −2 belongs to the factor $x + 2$.</li>
+</ul>

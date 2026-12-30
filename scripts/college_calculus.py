@@ -21,15 +21,15 @@ class Graph:
                 a = (s.X(k * d), s.Y(s.y0), s.X(k * d), s.Y(s.y1)) if f else (s.X(s.x0), s.Y(k * d), s.X(s.x1), s.Y(k * d))
                 s.b.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' % (*a, PALE)); k += 1
     def axes(s, xt=(), yt=(), xl='x', yl='y', at=(0, 0)):
-        """xt, yt: numbers, or (number, 'label') pairs; at: where the axes cross."""
+        """xt, yt: numbers, or (number, 'label'), or (number, 'label', pixels sideways for xt, down for yt); at: where the axes cross."""
         ax, ay = s.X(min(max(at[0], s.x0), s.x1)), s.Y(min(max(at[1], s.y0), s.y1)); l, t, w, h = s.box
         for a in ((l - 4, ay, l + w + 6, ay), (ax, t + h + 4, ax, t - 6)): s.b.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.6"/>' % (*a, INK))
         if xl: s._t(l + w + 10, ay + 5, xl, 14, INK, 'start')
         if yl: s._t(ax, t - 11, yl, 14, INK, 'middle')
         for q in xt:
-            v, lab = q if isinstance(q, tuple) else (q, s.n(q)); s.b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1.4"/>' % (s.X(v), s.X(v), ay - 4, ay + 4, INK)); s._t(s.X(v), ay + 18, lab, 13, INK, 'middle')
+            v, lab, o = (tuple(q) + (0,))[:3] if isinstance(q, tuple) else (q, s.n(q), 0); s.b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1.4"/>' % (s.X(v), s.X(v), ay - 4, ay + 4, INK)); s._t(s.X(v) + o, ay + 18, lab, 13, INK, 'middle')
         for q in yt:
-            v, lab = q if isinstance(q, tuple) else (q, s.n(q)); s.b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1.4"/>' % (ax - 4, ax + 4, s.Y(v), s.Y(v), INK)); s._t(ax - 7, s.Y(v) + 4.5, lab, 13, INK, 'end')
+            v, lab, o = (tuple(q) + (0,))[:3] if isinstance(q, tuple) else (q, s.n(q), 0); s.b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1.4"/>' % (ax - 4, ax + 4, s.Y(v), s.Y(v), INK)); s._t(ax - 7, s.Y(v) + 4.5 + o, lab, 13, INK, 'end')
     @staticmethod
     def n(v): return ('%g' % v).replace('-', '−')
     def _t(s, x, y, t, size, fill, anchor, bold=False):   # a white copy underneath keeps lines from touching the letters
@@ -77,6 +77,6 @@ def check(course, topic, answers):
             v = float(subprocess.run(['node', '--input-type=module', '-e', js, json.dumps(rec)], capture_output=True, text=True).stdout); w = float(sp.N(sp.sympify(answers[n]))); ok = abs(v - w) <= 1e-6 * max(1, abs(w)) or abs(v - w) <= (i.get('numeric') or i['setup']['then']).get('tol', 0) / 5
         else:
             js = "import {Cas} from './scripts/lib/collegecalculus-mathlib.mjs';const e=JSON.parse(process.argv[1]);console.log(Cas.grade({expr:e},process.argv[2]).correct)"
-            v = i['expr']['answer']; w = answers[n]; ok = subprocess.run(['node', '--input-type=module', '-e', js, json.dumps(i['expr']), str(w).replace('**', '^')], capture_output=True, text=True).stdout.strip() == 'true'
+            v = i['expr']['answer']; w = answers[n]; ok = subprocess.run(['node', '--input-type=module', '-e', js, json.dumps({k: x for k, x in i['expr'].items() if k != 'forbid'}), str(w).replace('**', '^')], capture_output=True, text=True).stdout.strip() == 'true'
         if not ok: bad += 1; print(topic, n, 'DISAGREES: key', v, 'second way', w)
     print(topic, len(seen), 'keys worked out twice,', bad, 'disagree')

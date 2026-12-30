@@ -1,0 +1,71 @@
+{
+ "topic": "function-families",
+ "hook": "A small ball and a ball twice as wide are made of the same clay. The big one is not twice as heavy. It is eight times as heavy, because weight follows the cube of the width. Knowing which family a function belongs to tells you such things before you calculate anything.",
+ "prereq": [
+  {
+   "q": "Which $x$ is left out of the domain of $\\frac{1}{x - 5}$ ?",
+   "options": [
+    "5",
+    "0",
+    "−5"
+   ],
+   "correct": 0,
+   "why": "The bottom is 0 at $x = 5$.",
+   "review": "function-basics"
+  },
+  {
+   "q": "$f(x) = x^3$. What is $f(-x)$ ?",
+   "options": [
+    "$-x^3$",
+    "$x^3$",
+    "$3x$"
+   ],
+   "correct": 0,
+   "why": "An odd power keeps the minus sign, so $x^3$ is odd.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "function-families-end-behavior",
+  "caption": "Two questions settle the ends of a polynomial: is the degree even or odd, and is the number in front positive or negative?"
+ },
+ "chain": [
+  {
+   "cause": "Equal steps in $x$ give equal changes in the output",
+   "effect": "the function is linear, and the change per step is the slope"
+  },
+  {
+   "cause": "Multiplying $x$ by 2 multiplies the output by a fixed number",
+   "effect": "the function is a power function, and that number is $2^p$"
+  },
+  {
+   "cause": "$x$ goes far from 0",
+   "effect": "the highest power in a polynomial outgrows the rest and decides the ends"
+  },
+  {
+   "cause": "A factor of the bottom does not cancel",
+   "effect": "a rational function shoots up or down near that input"
+  }
+ ],
+ "ideas": [
+  "Line through a point: $y = y_1 + m(x - x_1)$. No need to find $b$ first.",
+  "Roots and powers are one thing: $\\sqrt[n]{x^m} = x^{m/n}$ and $\\frac{1}{x^n} = x^{-n}$.",
+  "At a root, an odd power of the factor crosses the axis and an even power touches it.",
+  "Rational functions: factor top and bottom first. A canceled factor is a hole."
+ ],
+ "misconception": {
+  "wrong": "In $\\frac{x^2 - x - 6}{x^2 - 9}$, both $x = 3$ and $x = -3$ make the graph shoot off.",
+  "right": "The factor $x - 3$ cancels, so there is only a hole at 3. The factor $x + 3$ stays, so the graph shoots off at −3."
+ },
+ "check": [
+  "ccl-function-families-2",
+  "ccl-function-families-3",
+  "ccl-function-families-4",
+  "ccl-function-families-5",
+  "ccl-function-families-10",
+  "ccl-function-families-11",
+  "ccl-function-families-12",
+  "ccl-function-families-14"
+ ],
+ "summary": "A linear function changes by a steady amount, and a power function changes by a steady factor when the input is multiplied. The leading term of a polynomial decides its ends, and its factors decide how it meets the axis. A rational function is a fraction of polynomials: factor it, cancel, and look at what is left in the bottom."
+}
