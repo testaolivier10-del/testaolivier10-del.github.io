@@ -1,0 +1,54 @@
+<p>So far one side of each region was the $x$-axis. Most regions are not so polite. A leaf, a lake or the gap between two graphs has a curve at the top and another curve at the bottom. The idea stays the same: cut the region into strips, write down one strip, and add.</p>
+
+<h2>One strip: top minus bottom</h2>
+<p>Take the <b>region between two curves</b> $y = f(x)$ and $y = g(x)$, with $f$ above $g$. Cut it into thin <b>vertical strips</b> of width $\Delta x$. A strip starts at the lower curve and ends at the upper one. So its height is $f(x) - g(x)$, and its area is about $(f(x) - g(x))\,\Delta x$. Add all strips, let the width go to 0, and you get</p>
+<p>$$A = \int_a^b \big(f(x) - g(x)\big)\,dx$$</p>
+<p>This works if both functions are continuous and $f(x) \ge g(x)$ on the whole interval. It does not matter where the $x$-axis is. If the lower curve is at $-2$ and the upper one at 3, the strip is $3 - (-2) = 5$ tall.</p>
+<figure id="fig-strip" data-fig="area-between-curves-strip"><figcaption>The strip near $x = 3$ ends on the line and starts on the curve. The region begins and ends where the two graphs meet.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a region across the axis.</b> Find the area between $y = 6 - x^2$ and $y = x$.</p>
+<p><b>1. Crossing points:</b> $6 - x^2 = x$ means $x^2 + x - 6 = 0$, so $x = -3$ and $x = 2$.</p>
+<p><b>2. Which one is on top?</b> Test $x = 0$: the parabola is at 6 and the line at 0. The parabola is on top.</p>
+<p><b>3. Integrate:</b> $\int_{-3}^{2} (6 - x^2 - x)\,dx = \left[6x - \frac{x^3}{3} - \frac{x^2}{2}\right]_{-3}^{2}$.</p>
+<p><b>4. Values:</b> at 2 you get $12 - \frac{8}{3} - 2 = \frac{22}{3}$. At $-3$ you get $-18 + 9 - \frac{9}{2} = -\frac{27}{2}$. The area is $\frac{22}{3} + \frac{27}{2} = \frac{125}{6} \approx 20.8$.</p>
+<p>Part of this region lies below the $x$-axis, and nothing special happened.</p>
+</div>
+
+<h2>When the curves change places</h2>
+<p>If the graphs cross inside the interval, $f - g$ changes its sign. The integral over the whole interval then gives a <i>net</i> value, in which some strips count as negative. For the true area, split at each crossing point and use top minus bottom on each piece. In one formula: $A = \int_a^b |f(x) - g(x)|\,dx$.</p>
+<p>Both numbers can be useful. Suppose the curves are the flow into a tank and the flow out of it. The net value tells you how much more water there is at the end. The area adds up the gaps in both directions.</p>
+
+<h2>Flat strips</h2>
+<p>Some regions are awkward for upright strips. Look at the region bounded by $y = \sqrt{x}$, $y = 6 - x$ and the $x$-axis. Left of $x = 4$ a strip ends on the root curve, right of 4 on the line. You would need two integrals. Turn the strips by 90 degrees, and the problem is gone.</p>
+<figure id="fig-ways" data-fig="area-between-curves-two-ways"><figcaption>Upright strips meet two different tops. Flat strips have the same left end and the same right end all the way up.</figcaption></figure>
+<p>A <b>horizontal strip</b> has the thickness $\Delta y$ and the length "right minus left". So you write each curve as $x$ in terms of $y$ and <b>integrate with respect to y</b>:</p>
+<p>$$A = \int_c^d \big(x_{\text{right}}(y) - x_{\text{left}}(y)\big)\,dy$$</p>
+<div class="worked">
+<p><b>Worked problem: one integral instead of two.</b> Find the area of the region in the picture.</p>
+<p><b>1. Solve for x:</b> $y = \sqrt{x}$ becomes $x = y^2$ (for $y \ge 0$), and $y = 6 - x$ becomes $x = 6 - y$.</p>
+<p><b>2. Limits:</b> the bottom is $y = 0$. The curves meet when $y^2 = 6 - y$, so $y = 2$.</p>
+<p><b>3. Integrate:</b> $\int_0^2 (6 - y - y^2)\,dy = 12 - 2 - \frac{8}{3} = \frac{22}{3}$.</p>
+<p><b>4. Check with upright strips:</b> $\int_0^4 \sqrt{x}\,dx + \int_4^6 (6 - x)\,dx = \frac{16}{3} + 2 = \frac{22}{3}$. The same.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>Upright strips</th><th>Flat strips</th></tr></thead>
+<tbody>
+<tr><th>Thickness</th><td>$dx$</td><td>$dy$</td></tr>
+<tr><th>Length of a strip</th><td>top − bottom</td><td>right − left</td></tr>
+<tr><th>Write the curves as</th><td>$y = \dots$</td><td>$x = \dots$</td></tr>
+<tr><th>Limits of integration</th><td>left and right end</td><td>lowest and highest point</td></tr>
+<tr><th>Good when</th><td>one curve is on top all the way</td><td>one curve is on the right all the way</td></tr>
+</tbody>
+</table>
+
+<h2>What the gap can mean</h2>
+<p>If the two curves are rates, the area between them is a difference of totals. Two speeds give the change of a distance between two runners. Two flows give a change of volume.</p>
+<p>Economists use the gap too. A demand curve says what price buyers would accept. If the market price is lower, many buyers pay less than they were ready to pay. The area between the demand curve and the price line adds up these savings. It is called the <b>consumer surplus</b>, and its unit is dollars per item times items, which is dollars.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>No sketch.</b> Without one it is easy to miss a crossing point or to mix up top and bottom. Test one point between the ends.</li>
+<li><b>A negative area.</b> Then you subtracted in the wrong order. Do not just drop the sign: check first that the curves do not cross.</li>
+<li><b>Losing the bracket.</b> $x + 5 - (x^2 - 3x)$ is $x + 5 - x^2 + 3x$. The minus sign reaches both terms.</li>
+<li><b>Mixed letters.</b> With $dy$ the limits are values of $y$, and no $x$ may be left under the integral.</li>
+</ul>

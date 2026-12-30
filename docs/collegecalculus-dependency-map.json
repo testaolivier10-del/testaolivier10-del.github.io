@@ -1160,7 +1160,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "substitution in definite integrals explained"
   },
@@ -1184,7 +1187,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "area between curves explained"
   },
@@ -4662,6 +4668,96 @@
    "taughtIn": "u-substitution",
    "dependsOn": [
     "substitution-rule"
+   ]
+  },
+  {
+   "id": "changing-limits",
+   "term": "changing the limits",
+   "aliases": [
+    "changed limits"
+   ],
+   "taughtIn": "substitution-definite",
+   "dependsOn": [
+    "substitution-rule",
+    "ftc-2"
+   ]
+  },
+  {
+   "id": "symmetry-of-integrals",
+   "term": "symmetry rule for integrals",
+   "aliases": [],
+   "taughtIn": "substitution-definite",
+   "dependsOn": [
+    "changing-limits",
+    "even-function",
+    "odd-function"
+   ]
+  },
+  {
+   "id": "scaling-shift-integral",
+   "term": "shift and scale rule for integrals",
+   "aliases": [],
+   "taughtIn": "substitution-definite",
+   "dependsOn": [
+    "changing-limits"
+   ]
+  },
+  {
+   "id": "region-between-curves",
+   "term": "region between two curves",
+   "aliases": [
+    "area between two curves",
+    "area between curves"
+   ],
+   "taughtIn": "area-between-curves",
+   "dependsOn": [
+    "definite-integral",
+    "area-as-limit"
+   ]
+  },
+  {
+   "id": "vertical-strip",
+   "term": "vertical strip",
+   "aliases": [
+    "vertical strips"
+   ],
+   "taughtIn": "area-between-curves",
+   "dependsOn": [
+    "region-between-curves"
+   ]
+  },
+  {
+   "id": "horizontal-strip",
+   "term": "horizontal strip",
+   "aliases": [
+    "horizontal strips"
+   ],
+   "taughtIn": "area-between-curves",
+   "dependsOn": [
+    "region-between-curves"
+   ]
+  },
+  {
+   "id": "integrating-in-y",
+   "term": "integrating with respect to y",
+   "aliases": [
+    "integral in y",
+    "integrate with respect to y"
+   ],
+   "taughtIn": "area-between-curves",
+   "dependsOn": [
+    "horizontal-strip",
+    "inverse-function"
+   ]
+  },
+  {
+   "id": "consumer-surplus",
+   "term": "consumer surplus",
+   "aliases": [],
+   "taughtIn": "area-between-curves",
+   "dependsOn": [
+    "region-between-curves",
+    "demand-function"
    ]
   }
  ],

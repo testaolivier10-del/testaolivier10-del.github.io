@@ -1,0 +1,71 @@
+{
+ "topic": "area-between-curves",
+ "hook": "You have two solar panels and two power curves, one for each. How much more energy did the better panel deliver over the day? Not the area under one curve, and not the area under the other. It is the area of the space between them.",
+ "prereq": [
+  {
+   "q": "Find $\\int_1^3 (2x + 1)\\,dx$.",
+   "options": [
+    "10",
+    "12",
+    "7"
+   ],
+   "correct": 0,
+   "why": "$[x^2 + x]_1^3 = 12 - 2 = 10$.",
+   "review": "ftc-part-two"
+  },
+  {
+   "q": "What does $f(x_k)\\,\\Delta x$ stand for in a Riemann sum?",
+   "options": [
+    "the area of one thin rectangle",
+    "the slope of the curve",
+    "the whole area under the curve"
+   ],
+   "correct": 0,
+   "why": "It is a height times a width.",
+   "review": "area-riemann-sums"
+  }
+ ],
+ "figure": {
+  "figure": "area-between-curves-two-ways",
+  "caption": "Count how often the top of an upright strip changes from one curve to another. Then look at the flat strips."
+ },
+ "chain": [
+  {
+   "cause": "Cut the region into thin strips",
+   "effect": "each strip is almost a rectangle"
+  },
+  {
+   "cause": "Top minus bottom gives the height",
+   "effect": "the position of the axis does not matter"
+  },
+  {
+   "cause": "Add the strips and let them get thinner",
+   "effect": "the sum becomes an integral"
+  },
+  {
+   "cause": "If the curves cross",
+   "effect": "top and bottom swap, and the integral needs a cut"
+  }
+ ],
+ "ideas": [
+  "Area = ∫ (top − bottom) dx. The limits of integration are often the crossing points.",
+  "Flat strips: area = ∫ (right − left) dy, with each curve written as x in terms of y.",
+  "If the graphs cross inside the interval, split there. Otherwise parts cancel.",
+  "Between two rates the area is a difference of totals. Its unit is height unit times width unit."
+ ],
+ "misconception": {
+  "wrong": "If part of the region lies below the x-axis, I have to split the integral at the axis.",
+  "right": "Only the two curves matter. Top minus bottom is the height of a strip wherever the axis is. Split where the curves cross each other."
+ },
+ "check": [
+  "ccl-area-between-curves-9",
+  "ccl-area-between-curves-1",
+  "ccl-area-between-curves-2",
+  "ccl-area-between-curves-3",
+  "ccl-area-between-curves-10",
+  "ccl-area-between-curves-12",
+  "ccl-area-between-curves-13",
+  "ccl-area-between-curves-17"
+ ],
+ "summary": "The area between two curves is a sum of thin strips. For upright strips integrate top minus bottom with respect to x. For flat strips integrate right minus left with respect to y. Find the crossing points first, sketch the region, and choose the strips that need fewer integrals."
+}

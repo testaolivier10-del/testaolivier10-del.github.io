@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "area-between-curves-s1": {
+   "kind": "visual",
+   "title": "Between a line and a hyperbola",
+   "text": "The picture shows the region between $y = 5 - x$ and $y = \\frac{4}{x}$, with one thin strip.",
+   "invented": true,
+   "figure": "area-between-curves-strip"
+  },
+  "area-between-curves-s2": {
+   "kind": "quantitative",
+   "title": "Rain in, garden out",
+   "text": "Rain runs into a cistern while a pump waters the garden from it. Both flows were read each hour.",
+   "invented": true,
+   "table": {
+    "caption": "Rain in, garden out (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Flow in (L/h)",
+      "40",
+      "90",
+      "120",
+      "110",
+      "70",
+      "30",
+      "10"
+     ],
+     [
+      "Flow out (L/h)",
+      "20",
+      "30",
+      "50",
+      "60",
+      "60",
+      "50",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-area-between-curves-1",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How tall is the strip at $x = 2$?",
+   "stimulus": "area-between-curves-s1",
+   "why": {
+    "correct": "The top is $5 - 2 = 3$ and the bottom is $\\frac{4}{2} = 2$. So the strip is 1 unit tall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the height of the line above the axis. Subtract the lower curve."
+     },
+     {
+      "value": 5,
+      "why": "You added the two heights. The strip starts at the lower curve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-2",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which equation gives the left and the right end of the region?",
+   "stimulus": "area-between-curves-s1",
+   "options": [
+    "$5 - x = 0$",
+    "$5 - x = \\frac{4}{x}$",
+    "$5 - x - \\frac{4}{x} = 1$",
+    "$\\frac{d}{dx}\\left(5 - x - \\frac{4}{x}\\right) = 0$, the place of the widest gap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiply by $x$: $5x - x^2 = 4$, so $x = 1$ or $x = 4$.",
+    "options": [
+     "That is where the line meets the $x$-axis.",
+     "Right: at the ends both curves have the same height.",
+     "That gives the places where the gap is 1 unit tall.",
+     "That is where the gap is largest, inside the region."
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-3",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the area of the region. Give the exact value.",
+   "stimulus": "area-between-curves-s1",
+   "why": {
+    "correct": "$\\int_1^4 \\left(5 - x - \\frac{4}{x}\\right)dx = \\left[5x - \\frac{x^2}{2} - 4\\ln x\\right]_1^4 = (20 - 8 - 4\\ln 4) - \\left(5 - \\frac{1}{2}\\right) = \\frac{15}{2} - 4\\ln 4 \\approx 1.95$."
+   },
+   "expr": {
+    "answer": "15/2-4ln(4)",
+    "vars": [
+     "x"
+    ],
+    "mistakes": [
+     {
+      "expr": "15/2",
+      "why": "That is the area under the line from 1 to 4. Take away the area under the curve."
+     },
+     {
+      "expr": "15/2+4ln(4)",
+      "why": "The lower curve is subtracted: $-4\\ln 4$."
+     },
+     {
+      "expr": "12-4ln(4)",
+      "why": "You did not subtract the value at $x = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-4",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which $x$ is the strip tallest?",
+   "stimulus": "area-between-curves-s1",
+   "why": {
+    "correct": "The height is $h(x) = 5 - x - \\frac{4}{x}$. $h'(x) = -1 + \\frac{4}{x^2}$ is 0 at $x = 2$, and $h$ is 0 at both ends. So the maximum is at 2."
+   },
+   "expr": {
+    "answer": "2",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "5/2",
+      "why": "That is the middle between 1 and 4. The gap is not symmetric."
+     },
+     {
+      "expr": "-2",
+      "why": "This solves the equation too, but it is not in the region."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-5",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use midpoints with three pieces of 2 hours. By how many liters did the water in the cistern change from 0 to 6 h?",
+   "stimulus": "area-between-curves-s2",
+   "why": {
+    "correct": "At 1, 3 and 5 h the gaps between the flows are 60, 50 and $-20$ L/h. So the change is about $2(60 + 50 - 20) = 180$ L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          60,
+          50
+         ]
+        },
+        -20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "Each piece is 2 hours wide."
+     },
+     {
+      "value": 260,
+      "why": "After about 4 hours more flows out than in. That gap counts as negative."
+     },
+     {
+      "value": 460,
+      "why": "That is the water that came in. Take away what was pumped out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-6",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now estimate the whole <i>area</i> between the two graphs, with the same three pieces.",
+   "stimulus": "area-between-curves-s2",
+   "why": {
+    "correct": "For the area each gap counts as positive: $2(60 + 50 + 20) = 260$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          60,
+          50
+         ]
+        },
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is the net change. An area has no negative parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-7",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When was the cistern most full?",
+   "stimulus": "area-between-curves-s2",
+   "options": [
+    "At 2 h, when the rain was strongest",
+    "At 6 h, since the rain had not stopped yet",
+    "Between 4 h and 5 h",
+    "Between 0 and 1 h, as the gap was growing fastest there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The water rises as long as more flows in than out. It turns where the graphs cross.",
+    "options": [
+     "The flow in was largest then, but the cistern kept filling.",
+     "Near the end the pump took more than the rain gave.",
+     "Right: there the two graphs cross, and the flow out becomes the larger one.",
+     "A growing gap means that it filled faster and faster."
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-8",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the unit of the area between these two graphs?",
+   "stimulus": "area-between-curves-s2",
+   "options": [
+    "liters",
+    "liters per hour",
+    "liter hours",
+    "hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Multiply the unit of the height by the unit of the width.",
+    "options": [
+     "Right: L/h times h leaves L.",
+     "That is the unit of the height.",
+     "You would get this from liters times hours.",
+     "That is the unit of the width."
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-9",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the area of the region between $y = x^2 - 3x$ and $y = x + 5$.",
+   "why": {
+    "correct": "$x^2 - 4x - 5 = 0$ gives $x = -1$ and $x = 5$, and the line is on top. $\\int_{-1}^{5} (5 + 4x - x^2)\\,dx = \\left[5x + 2x^2 - \\frac{x^3}{3}\\right]_{-1}^{5} = \\frac{100}{3} - \\left(-\\frac{8}{3}\\right) = 36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "x+5-(x^2-3x)",
+      -1,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -36,
+      "why": "You took bottom minus top. An area is positive."
+     },
+     {
+      "value": 33.333,
+      "why": "The region starts at $x = -1$, not at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-10",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The graphs of $y = x^3 - x$ and $y = 3x$ cross three times. What is the total area between them?",
+   "why": {
+    "correct": "$x^3 - 4x = 0$ at $-2$, 0 and 2. From 0 to 2 the line is on top: $\\int_0^2 (4x - x^3)\\,dx = 8 - 4 = 4$. The other half is the same size with the curve on top. Total: 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "integral",
+       "args": [
+        "4x-x^3",
+        0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The two halves canceled, because top and bottom change places at 0. Split the integral there."
+     },
+     {
+      "value": 4,
+      "why": "That is one of the two halves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-11",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the area between $y = e^{2x}$ and $y = e^x$ from $x = 0$ to $x = \\ln 3$.",
+   "why": {
+    "correct": "$\\left[\\frac{e^{2x}}{2} - e^x\\right]_0^{\\ln 3} = \\left(\\frac{9}{2} - 3\\right) - \\left(\\frac{1}{2} - 1\\right) = \\frac{3}{2} + \\frac{1}{2} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "exp(2x)-exp(x)",
+      0,
+      {
+       "fn": "ln",
+       "args": [
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The antiderivative of $e^{2x}$ is $\\frac{e^{2x}}{2}$. The 2 goes below."
+     },
+     {
+      "value": 1.5,
+      "why": "You forgot the value at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-12",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A region is bounded by $y = \\sqrt{x}$, $y = 6 - x$ and the $x$-axis. Which single integral gives its area?",
+   "options": [
+    "$\\int_0^6 (6 - x - \\sqrt{x})\\,dx$",
+    "$\\int_0^4 (6 - x - \\sqrt{x})\\,dx$, as they cross at $x = 4$",
+    "$\\int_0^2 (y^2 - 6 + y)\\,dy$",
+    "$\\int_0^2 (6 - y - y^2)\\,dy$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The curves cross at $(4, 2)$. With $dy$ the ends never change; with $dx$ you would need a cut at $x = 4$.",
+    "options": [
+     "This subtracts the root curve, but the region lies below both curves, not between them.",
+     "That is the region above the root curve and below the line, another region.",
+     "This is left minus right, so it is negative.",
+     "Right: each flat strip runs from $x = y^2$ to $x = 6 - y$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-13",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the area between the parabola $x = 6y - y^2$ and the line $x = 2y$. Give the exact value.",
+   "why": {
+    "correct": "$6y - y^2 = 2y$ at $y = 0$ and $y = 4$. At $y = 1$ the parabola is at 5 and the line at 2, so the parabola is on the right. $\\int_0^4 (4y - y^2)\\,dy = 32 - \\frac{64}{3} = \\frac{32}{3}$."
+   },
+   "expr": {
+    "answer": "32/3",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "-32/3",
+      "why": "That is left minus right."
+     },
+     {
+      "expr": "80/3",
+      "why": "That is the area between the parabola and the $y$-axis. Take away the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-14",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the total area between $y = \\sin x$ and $y = \\sin 2x$ from 0 to $\\pi$. Give the exact value.",
+   "why": {
+    "correct": "$2\\sin x\\cos x = \\sin x$ gives $\\cos x = \\frac{1}{2}$, so the graphs cross at $\\frac{\\pi}{3}$. On the left $\\sin 2x$ is on top: $\\left[-\\frac{\\cos 2x}{2} + \\cos x\\right]_0^{\\pi/3} = \\frac{3}{4} - \\frac{1}{2} = \\frac{1}{4}$. On the right the parts swap: $\\frac{9}{4}$. Together $\\frac{5}{2}$."
+   },
+   "expr": {
+    "answer": "5/2",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "You integrated $\\sin x - \\sin 2x$ in one go. The graphs cross at $\\frac{\\pi}{3}$, so split there."
+     },
+     {
+      "expr": "9/4",
+      "why": "That is the part from $\\frac{\\pi}{3}$ to $\\pi$. Add the first part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-15",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $c \\gt 0$ is the area between $y = x^2$ and $y = cx$ equal to 36?",
+   "why": {
+    "correct": "The graphs meet at 0 and $c$. $\\int_0^c (cx - x^2)\\,dx = \\frac{c^3}{2} - \\frac{c^3}{3} = \\frac{c^3}{6}$. This is 36 for $c^3 = 216$, so $c = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        36
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 216,
+      "why": "That is $c^3$. Take the cube root."
+     },
+     {
+      "value": 4.76,
+      "why": "That solves $\\frac{c^3}{3} = 36$. Subtract the area under the parabola from the area under the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-16",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Demand for a print is $p = 50 - \\frac{q^2}{8}$ dollars when $q$ prints are sold. The gallery sells 12 prints at one price. How large is the consumer surplus, in dollars?",
+   "why": {
+    "correct": "The price is $50 - \\frac{144}{8} = 32$. $\\int_0^{12} \\left(50 - \\frac{q^2}{8} - 32\\right)dq = \\left[18q - \\frac{q^3}{24}\\right]_0^{12} = 216 - 72 = 144$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "50-x^2/8-32",
+      0,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 528,
+      "why": "That is the whole area under the demand curve. Take away what the buyers paid, $12 \\cdot 32$."
+     },
+     {
+      "value": 384,
+      "why": "That is what the buyers paid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-17",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(x) \\ge g(x)$ on $[a, b]$. Which statements about $\\int_a^b (f(x) - g(x))\\,dx$ are true? Select all that apply.",
+   "options": [
+    "It gives the area just if both graphs lie above the $x$-axis",
+    "It does not change if both graphs are moved up by 10",
+    "It gives the area even if $g$ is negative",
+    "It equals the area under $f$ plus the area under $g$"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look at one strip: its height is $f(x) - g(x)$, wherever the $x$-axis is.",
+    "options": [
+     "Shift both graphs up by the same amount: the gap stays the same.",
+     "Right: the 10 cancels in the difference.",
+     "Right: top minus bottom is still the height of the strip.",
+     "The area under $g$ is subtracted."
+    ]
+   }
+  },
+  {
+   "id": "ccl-area-between-curves-18",
+   "unit": "area-volume",
+   "topic": "area-between-curves",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Set up an area with flat strips.",
+   "why": {
+    "correct": "The letter in the thickness decides everything else."
+   },
+   "specific": {
+    "frame": "To add flat strips, solve each equation for ___. The length of a strip is ___, and the limits of integration are values of ___.",
+    "slots": {
+     "a": {
+      "label": "Solve for",
+      "options": [
+       "x",
+       "y"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what you need for upright strips."
+      }
+     },
+     "b": {
+      "label": "Length",
+      "options": [
+       "right minus left",
+       "top minus bottom",
+       "left minus right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the height of an upright strip.",
+       "2": "This makes the length negative."
+      }
+     },
+     "c": {
+      "label": "Limits",
+      "options": [
+       "y",
+       "x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The thickness is dy, so y runs from the bottom to the top of the region."
+      }
+     }
+    },
+    "model": "To add flat strips, solve each equation for x. The length of a strip is right minus left, and the limits of integration are values of y."
+   }
+  }
+ ]
+}
