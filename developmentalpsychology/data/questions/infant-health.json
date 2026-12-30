@@ -1,0 +1,595 @@
+{
+ "stimuli": {
+  "infant-health-s1": {
+   "kind": "quantitative",
+   "title": "Who dies in the first year?",
+   "text": "The table shows US rates for babies born to mothers of several groups and for all births.",
+   "source": "National Center for Health Statistics, 2024",
+   "table": {
+    "caption": "US infant mortality, 2022",
+    "cols": [
+     "Group",
+     "Deaths before the first birthday (per 1,000 births)"
+    ],
+    "rows": [
+     [
+      "All births",
+      "5.61"
+     ],
+     [
+      "of these, in the first 28 days",
+      "3.59"
+     ],
+     [
+      "White mothers",
+      "4.52"
+     ],
+     [
+      "Black mothers",
+      "10.90"
+     ]
+    ]
+   }
+  },
+  "infant-health-s2": {
+   "kind": "quantitative",
+   "title": "An outbreak at a child care center",
+   "text": "Measles breaks out in a town. Health workers look at 450 children under 6 and note who was vaccinated and who fell ill.",
+   "invented": true,
+   "table": {
+    "caption": "Measles among 450 children (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Fell ill"
+    ],
+    "rows": [
+     [
+      "Vaccinated",
+      "400",
+      "8"
+     ],
+     [
+      "Not vaccinated",
+      "50",
+      "40"
+     ]
+    ]
+   }
+  },
+  "infant-health-s3": {
+   "kind": "text",
+   "title": "The nine month visit",
+   "source": "Invented case for practice",
+   "passage": "Kaveh is weighed and measured. The doctor listens to his heart and looks into his ears. His mother has filled in a list of thirty questions: Does he turn when he hears his name? Does he pass a toy from hand to hand? The score is low in one area, communication. \"He seems a quiet type,\" she says. \"My aunt says that boys talk later.\" The doctor answers: \"Maybe so. I would still like a hearing test this month, and we will go through the list again in six weeks.\""
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-health-1",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an infant mortality rate of 5.6 mean?",
+   "options": [
+    "5.6% of babies die in their first year",
+    "5.6 babies in each 1,000 are born dead",
+    "5.6 babies in 100,000 die before age 5",
+    "5.6 in 1,000 die in the first year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for two things in such a rate: per how many, and up to what age.",
+    "options": [
+     "That would be ten times as many.",
+     "Stillbirths are counted on their own.",
+     "Both the base and the age are different.",
+     "Right: of 1,000 babies born alive."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-2",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of infant deaths fall in the first 28 days?",
+   "stimulus": "infant-health-s1",
+   "why": {
+    "correct": "$\\frac{3.59}{5.61} = 64\\%$, nearly two in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3.59,
+      5.61
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5.61,
+          3.59
+         ]
+        },
+        5.61
+       ]
+      },
+      "why": "That is the share after the first 28 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-3",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is the rate for babies of Black mothers as for babies of White mothers?",
+   "stimulus": "infant-health-s1",
+   "why": {
+    "correct": "$\\frac{10.90}{4.52} = 2.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10.9,
+      4.52
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        10.9,
+        4.52
+       ]
+      },
+      "why": "That is the difference per 1,000. Divide for \"how many times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-4",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Babies of college-educated Black mothers still die more often than babies of White mothers who did not finish high school. Which explanation does this weaken most?",
+   "stimulus": "infant-health-s1",
+   "options": [
+    "That stress over a lifetime plays a part",
+    "That the gap comes just from schooling",
+    "That early births play a part",
+    "That treatment in hospitals differs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers look at stress, discrimination, neighborhoods and care, and not at biology of race.",
+    "options": [
+     "The finding leaves room for this.",
+     "Right: then it should vanish or turn round when schooling is taken into account.",
+     "They do: babies of Black mothers are more often born early.",
+     "The finding leaves room for this as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-5",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent lower was the risk for the vaccinated children?",
+   "stimulus": "infant-health-s2",
+   "why": {
+    "correct": "Risks: $\\frac{8}{400} = 2\\%$ and $\\frac{40}{50} = 80\\%$. The drop: $\\frac{80 - 2}{80} = 97.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "riskRatio",
+         "args": [
+          8,
+          400,
+          40,
+          50
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "That is the difference in percentage points. Divide it by 80."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        48
+       ]
+      },
+      "why": "That is the share of the ill who had been vaccinated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-6",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone posts: \"Eight of the sick children were vaccinated, so the vaccine does not work.\" What is wrong with this?",
+   "stimulus": "infant-health-s2",
+   "options": [
+    "It ignores the 392 who stayed well",
+    "No vaccinated child fell ill",
+    "Eight children are too few to be counted",
+    "The vaccine cures measles, but does not prevent it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If a whole town were vaccinated, each ill child would be a vaccinated one, and there would be very few.",
+    "options": [
+     "Right: compare the risk in each group, and not the counts of ill children.",
+     "Eight did.",
+     "They count. The point is what to compare them with.",
+     "It is given to prevent it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-7",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A baby of 4 months in this town cannot get the measles vaccine yet. What protects it best?",
+   "stimulus": "infant-health-s2",
+   "options": [
+    "Vitamin drops",
+    "Keeping the baby on its back",
+    "Vaccinated people all around it",
+    "Its own immune memory of measles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For measles, about 95% of people have to be immune, since one ill person can infect a dozen or more others.",
+    "options": [
+     "They do not prevent measles.",
+     "That lowers another risk.",
+     "Right: the infection does not get through to the baby. This is herd immunity.",
+     "It has not met the virus. Antibodies from its mother fade in these months."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-8",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the list of thirty questions?",
+   "stimulus": "infant-health-s3",
+   "options": [
+    "An intelligence test",
+    "A diagnosis of a delay",
+    "A developmental screening",
+    "A survey for a research study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "US pediatricians are advised to do this at 9, 18 and 30 months, and whenever there is a concern.",
+    "options": [
+     "It does not measure intelligence.",
+     "It cannot give a diagnosis.",
+     "Right: it sorts out who needs a closer look.",
+     "It is for Kaveh's own care."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-9",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the doctor order a hearing test first?",
+   "stimulus": "infant-health-s3",
+   "options": [
+    "Hearing tests are the cheapest test",
+    "Poor hearing would explain the low score",
+    "Boys often hear less well than girls",
+    "The mother asked for it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He passed a test at birth, but hearing can get worse later.",
+    "options": [
+     "Cost is not the reason given by the case.",
+     "Right: and it can be treated, so it should not be missed. Fluid in the ear is common at this age.",
+     "That is no reason for a test in one boy.",
+     "She did not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-10",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The aunt's advice is to wait. What is the risk?",
+   "stimulus": "infant-health-s3",
+   "options": [
+    "Screening could make Kaveh ill",
+    "The aunt might feel ignored",
+    "Kaveh will certainly lag behind for life",
+    "Months of help could be lost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A false alarm costs an hour. A missed problem can cost a year.",
+    "options": [
+     "It is a list of questions.",
+     "This is not a health risk.",
+     "Most likely he will not. The word \"certainly\" goes too far.",
+     "Right: early help works best, and a check costs little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-11",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a baby's defenses are accurate? Select all that apply.",
+   "options": [
+    "Antibodies from the mother protect it for some months",
+    "Vaccines use up a baby's defenses",
+    "Being ill with whooping cough is a safer way to become immune",
+    "Several doses are needed for some vaccines"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "This is also why pregnant women are offered vaccines against whooping cough and RSV: the baby gets the antibodies.",
+    "options": [
+     "Accurate: they pass through the placenta late in pregnancy and fade over the first months.",
+     "A baby meets thousands of germs in daily life. The few parts in vaccines are a small addition.",
+     "The illness is most dangerous in the first months of life.",
+     "Accurate: each dose builds on the one before."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-12",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 1998 report on 12 children claimed that the measles vaccine causes a lasting developmental condition. It was withdrawn in 2010. A Danish study of 657,461 children in 2019 found the condition equally often in vaccinated and unvaccinated children. Why did many parents see a link?",
+   "options": [
+    "The vaccine was changed after 1998",
+    "First signs show at the age of the first dose",
+    "Doctors hid the results of studies",
+    "Twelve children are enough to prove a cause"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The report was found to be dishonest as well as wrong, and its first author lost his license to practice medicine.",
+    "options": [
+     "It was not changed in a way that matters here.",
+     "Right: two things at about the same age look connected. It takes a comparison group to tell.",
+     "Large studies from several countries were published.",
+     "They are far too few, and no comparison group was used."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-13",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Diarrhea still kills hundreds of thousands of young children a year, mostly through loss of water and salts. Which cheap treatment has saved the most lives?",
+   "options": [
+    "Clean water with sugar and salts by mouth",
+    "Holding back food and drink until it stops",
+    "Plain water in large amounts",
+    "Antibiotics for each child"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Together with zinc, this can be given at home. In severe cases a child needs a drip.",
+    "options": [
+     "Right: sugar helps the gut to take in the salt, and water follows.",
+     "This makes the loss worse.",
+     "It does not replace the salts.",
+     "Most cases come from viruses, and antibiotics do not act on them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-14",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One person with a certain infection passes it to 8 others when nobody is immune. What percent of people must be immune so that each ill person infects just one other at most?",
+   "why": {
+    "correct": "7 of the 8 contacts must be immune: $\\frac{7}{8} = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That is the share that may be open to the infection. The rest must be immune."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-15",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country with a high infant mortality rate can pay for one program. Two in three of its infant deaths come in the first 28 days, mostly from early birth, trouble at birth and infection. Which program fits best?",
+   "options": [
+    "Free bicycle helmets for children from the age of three",
+    "Trained midwives and clean, warm care at birth",
+    "Reading lessons for preschool children",
+    "Checkups at 9, 18 and 30 months"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First ask when and why the deaths happen. Then choose.",
+    "options": [
+     "Those protect older children.",
+     "Right: it acts in the weeks when most of these deaths happen.",
+     "Good for learning, but it comes years too late for these deaths.",
+     "These find delays in development, after the most dangerous time."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-health-16",
+   "unit": "infancy-physical",
+   "topic": "infant-health",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about protection.",
+   "why": {
+    "correct": "Borrowed, learned, shared."
+   },
+   "specific": {
+    "frame": "Antibodies that a baby gets from its mother are an example of ___. A vaccine teaches the baby to ___. When nearly everyone is immune, those who are not are protected by ___.",
+    "slots": {
+     "a": {
+      "label": "From the mother",
+      "options": [
+       "passive immunity",
+       "herd immunity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes from the many immune people around."
+      }
+     },
+     "b": {
+      "label": "Vaccine",
+      "options": [
+       "make its own antibodies",
+       "live without antibodies"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The aim is to have them ready."
+      }
+     },
+     "c": {
+      "label": "Many immune people",
+      "options": [
+       "herd immunity",
+       "passive immunity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is borrowed from one person, such as the mother."
+      }
+     }
+    },
+    "model": "Antibodies from the mother are passive immunity. A vaccine teaches the baby to make its own antibodies. When nearly everyone is immune, others are protected by herd immunity."
+   }
+  }
+ ]
+}
