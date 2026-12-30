@@ -9,16 +9,16 @@
 <h2>What counts as a solution?</h2>
 <p>A <b>solution of a differential equation</b> is a function. Put it and its derivatives into the equation, and both sides have to agree for each input in some interval. Not at one point: everywhere in the interval. The graph is called a solution curve.</p>
 <div class="worked">
-<p><b>Worked problem: check a solution.</b> Does $h = \sqrt{8t + 9}$ solve $\frac{dh}{dt} = \frac{4}{h}$?</p>
-<p><b>1. Left side:</b> $\frac{dh}{dt} = \frac{8}{2\sqrt{8t + 9}} = \frac{4}{\sqrt{8t + 9}}$.</p>
-<p><b>2. Right side:</b> $\frac{4}{h} = \frac{4}{\sqrt{8t + 9}}$.</p>
-<p><b>3. Compare:</b> they agree for each $t \gt -\frac{9}{8}$. Yes, it is a solution.</p>
-<p>At $t = 0$ the thickness is 3 cm. After ten days it is $\sqrt{89} \approx 9.4$ cm.</p>
+<p><b>Worked problem: check a solution.</b> Does $y = \sqrt{x^2 + 9}$ solve $y' = \frac{x}{y}$?</p>
+<p><b>1. Left side:</b> $y' = \frac{2x}{2\sqrt{x^2 + 9}} = \frac{x}{\sqrt{x^2 + 9}}$.</p>
+<p><b>2. Right side:</b> $\frac{x}{y} = \frac{x}{\sqrt{x^2 + 9}}$.</p>
+<p><b>3. Compare:</b> they agree for each $x$. Yes, it is a solution.</p>
+<p>Its graph passes through $(0, 3)$, since $\sqrt{0 + 9} = 3$.</p>
 </div>
 <p>This check is worth more than it seems. Whatever method you use later, and however unsure you are about a step, you can always differentiate your result and see whether it works.</p>
 
 <h2>A whole family</h2>
-<p>The 9 under the root played no role in the check. Any other constant works as well. So $h = \sqrt{8t + c}$ is not one solution but many, one for each starting thickness.</p>
+<p>The 9 under the root played no role in the check. Any other positive constant works as well. The ice equation has such a family too, $h = \sqrt{8t + c}$, with one member for each starting thickness. After ten days, ice that began at 0 is $\sqrt{80} \approx 8.9$ cm thick.</p>
 <figure id="fig-ice" data-fig="differential-equation-solutions-ice"><figcaption>Same law, three starts. The curves come closer, because thin ice catches up.</figcaption></figure>
 <p>A formula with free constants that covers the solutions is the <b>general solution</b>. As a rule, an equation of order 1 brings one constant and an equation of order 2 brings two, one for each integration that you would have to undo. If a condition fixes the constants, you have a <b>particular solution</b>. The differential equation together with the condition is an initial value problem.</p>
 <figure id="fig-family" data-fig="differential-equation-solutions-family"><figcaption>The family y = x ln x + Cx solves xy′ − y = x. The condition y(1) = 3 picks the thick curve, with C = 3.</figcaption></figure>
@@ -44,7 +44,7 @@
 <p>Even without a solution the equation tells you a lot. Put in the present value, and you have the present rate. Differentiate the equation, and you learn how the graph bends.</p>
 
 <h2>How far does a solution reach?</h2>
-<p>A solution lives on one interval without gaps. The tangent solves $y' = 1 + y^2$, since $\frac{d}{dx}\tan x = \sec^2 x = 1 + \tan^2 x$. If you start at $x = 0$, you can follow the curve only up to $\frac{\pi}{2}$, where it runs off to infinity. The branches beyond belong to other solutions. Nothing in the equation $y' = 1 + y^2$ warns you about this.</p>
+<p>A solution lives on one interval without gaps. The function $y = \frac{1}{1 - x}$ solves $y' = y^2$, since $\frac{d}{dx}\frac{1}{1 - x} = \frac{1}{(1 - x)^2}$. If you start at $x = 0$, you can follow the curve only up to $x = 1$, where it runs off to infinity. The branch beyond belongs to another solution. Nothing in the equation $y' = y^2$ warns you about this.</p>
 
 <h2>Slips to watch for</h2>
 <ul>

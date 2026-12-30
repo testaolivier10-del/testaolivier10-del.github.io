@@ -3,7 +3,7 @@
   "differential-equation-solutions-s1": {
    "kind": "quantitative",
    "title": "Four candidates",
-   "text": "The equation is $xy' - y = x$ for $x \\gt 0$.",
+   "text": "The equation is $xy' - y = x^2$ for $x \\gt 0$.",
    "source": "Chosen for practice",
    "table": {
     "caption": "Four candidates",
@@ -15,8 +15,8 @@
     "rows": [
      [
       "$y_1$",
-      "$x\\ln x$",
-      "$\\ln x + 1$"
+      "$x^2$",
+      "$2x$"
      ],
      [
       "$y_2$",
@@ -25,13 +25,13 @@
      ],
      [
       "$y_3$",
-      "$x\\ln x + 3x$",
-      "$\\ln x + 4$"
+      "$x^2 + 3x$",
+      "$2x + 3$"
      ],
      [
       "$y_4$",
-      "$\\ln x$",
-      "$\\frac{1}{x}$"
+      "$x^2 + 3$",
+      "$2x$"
      ]
     ]
    }
@@ -68,10 +68,10 @@
    "why": {
     "correct": "Put each function and its derivative into the left side.",
     "options": [
-     "Right: $x(\\ln x + 1) - x\\ln x = x$.",
-     "$x \\cdot 1 - x = 0$, and that is not $x$.",
-     "Right: $x(\\ln x + 4) - x\\ln x - 3x = x$.",
-     "$x \\cdot \\frac{1}{x} - \\ln x = 1 - \\ln x$, not $x$."
+     "Right: $x \\cdot 2x - x^2 = x^2$.",
+     "$x \\cdot 1 - x = 0$, and that is not $x^2$.",
+     "Right: $x(2x + 3) - x^2 - 3x = x^2$.",
+     "$x \\cdot 2x - x^2 - 3 = x^2 - 3$, not $x^2$."
     ]
    }
   },
@@ -86,7 +86,7 @@
    "q": "Try $y = x^3$. What does the left side $xy' - y$ become?",
    "stimulus": "differential-equation-solutions-s1",
    "why": {
-    "correct": "$y' = 3x^2$, so $x \\cdot 3x^2 - x^3 = 2x^3$. That is not $x$ for all $x \\gt 0$, so $x^3$ is not a solution."
+    "correct": "$y' = 3x^2$, so $x \\cdot 3x^2 - x^3 = 2x^3$. That is not $x^2$ for all $x \\gt 0$, so $x^3$ is not a solution."
    },
    "expr": {
     "answer": "2x^3",
@@ -115,13 +115,13 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "The candidates $y_1$ and $y_3$ point to a whole family of solutions, $x\\ln x + Cx$. Find the member with $y(1) = 5$.",
+   "q": "The candidates $y_1$ and $y_3$ point to a whole family of solutions, $x^2 + Cx$. Find the member with $y(1) = 5$.",
    "stimulus": "differential-equation-solutions-s1",
    "why": {
-    "correct": "At $x = 1$: $1 \\cdot \\ln 1 + C = C$. So $C = 5$."
+    "correct": "At $x = 1$: $1 + C = 5$. So $C = 4$."
    },
    "expr": {
-    "answer": "x*ln(x)+5x",
+    "answer": "x^2+4x",
     "lhs": "y =",
     "domain": [
      0.5,
@@ -129,12 +129,12 @@
     ],
     "mistakes": [
      {
-      "expr": "x*ln(x)+5",
+      "expr": "x^2+4",
       "why": "The constant is multiplied by $x$. A bare constant does not solve the equation."
      },
      {
-      "expr": "5x*ln(x)",
-      "why": "At $x = 1$ this is 0."
+      "expr": "x^2+5x",
+      "why": "At $x = 1$ this is 6. The square adds 1 of its own."
      }
     ]
    }
@@ -150,7 +150,7 @@
    "q": "Do two different members of this family ever cross for $x \\gt 0$?",
    "stimulus": "differential-equation-solutions-s1",
    "options": [
-    "Yes, at $x = 1$, since $\\ln 1 = 0$",
+    "Yes, at $x = 1$, since each of them is 1 there",
     "No, since their difference is a multiple of $x$",
     "Yes, each two of them meet once",
     "No, since both curves are rising"
@@ -159,7 +159,7 @@
    "why": {
     "correct": "Subtract one from the other.",
     "options": [
-     "At 1 the values are the constants $C$, and these differ.",
+     "At 1 the values are $1 + C$, and these differ.",
      "Right: $(C_1 - C_2)x$ is not 0 for $x \\gt 0$.",
      "For that the difference would have to be 0 somewhere.",
      "Two rising curves can cross."
@@ -247,16 +247,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Today the ice is 3 centimeters thick. How thick is it after 5 days, in centimeters?",
+   "q": "Today the ice is 6 centimeters thick. How thick is it after 8 days, in centimeters?",
    "stimulus": "differential-equation-solutions-s2",
    "why": {
-    "correct": "$h(0) = \\sqrt{c} = 3$ gives $c = 9$. Then $h(5) = \\sqrt{40 + 9} = 7$ centimeters."
+    "correct": "$h(0) = \\sqrt{c} = 6$ gives $c = 36$. Then $h(8) = \\sqrt{64 + 36} = 10$ centimeters."
    },
    "numeric": {
     "from": {
      "fn": "value",
      "args": [
-      "sqrt(8*5+9)",
+      "sqrt(8*8+36)",
       0
      ]
     },
@@ -266,16 +266,16 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 6.557,
-      "why": "You used $c = 3$. At $t = 0$ the root of $c$ has to be 3, so $c = 9$."
+      "value": 8.367,
+      "why": "You used $c = 6$. At $t = 0$ the root of $c$ has to be 6, so $c = 36$."
      },
      {
-      "value": 9.325,
-      "why": "The 3 centimeters go into the constant under the root. They are not added at the end."
+      "value": 14,
+      "why": "The 6 centimeters go into the constant under the root. They are not added at the end."
      },
      {
-      "value": 9.667,
-      "why": "The rate $\\frac{4}{3}$ holds for the first moment. It falls as the ice grows."
+      "value": 11.33,
+      "why": "The rate $\\frac{4}{6}$ holds for the first moment. It falls as the ice grows."
      }
     ]
    }
