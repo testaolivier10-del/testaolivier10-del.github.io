@@ -157,16 +157,16 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "How many steps guarantee that the robot is less than 0.05 m from its final place?",
+   "q": "How many steps guarantee that the robot is less than 0.07 m from its final place? Use the first step that is left out.",
    "stimulus": "alternating-series-s1",
    "why": {
-    "correct": "You need $a_{n+1} = \\frac{6}{n + 2} \\lt 0.05$, so $n + 2 \\gt 120$. The smallest whole number is $n = 119$."
+    "correct": "You need $a_{n+1} = \\frac{6}{n + 2} \\lt 0.07$, so $n + 2 \\gt 85.7$. The smallest whole number is $n = 84$."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      121,
+      86,
       2
      ]
     },
@@ -174,7 +174,7 @@
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 120,
+      "value": 85,
       "why": "The missing step is $a_{n+1}$, not $a_n$. That saves one step."
      }
     ]
@@ -425,7 +425,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "Look at $1 - 1 + \\frac{1}{2} - \\frac{1}{4} + \\frac{1}{3} - \\frac{1}{9} + \\frac{1}{4} - \\frac{1}{16} + \\dots$ The sizes go to 0. What else is true?",
+   "q": "Look at $1 - 1 + \\frac{1}{\\sqrt{2}} - \\frac{1}{2} + \\frac{1}{\\sqrt{3}} - \\frac{1}{3} + \\frac{1}{\\sqrt{4}} - \\frac{1}{4} + \\dots$ The sizes go to 0. What else is true?",
    "options": [
     "The test applies, and the series converges",
     "The signs do not alternate",
@@ -436,10 +436,10 @@
    "why": {
     "correct": "This is why the test asks for sizes that fall.",
     "options": [
-     "The sizes go up again: after $\\frac{1}{4}$ comes $\\frac{1}{3}$.",
+     "The sizes go up again: after $\\frac{1}{2}$ comes $\\frac{1}{\\sqrt{3}} \\approx 0.58$.",
      "They do: plus, minus, plus, minus.",
-     "The positive terms add up without a ceiling, and the negative ones have a finite sum.",
-     "Right: in pairs it is $\\sum \\left(\\frac{1}{k} - \\frac{1}{k^2}\\right)$, divergent minus convergent."
+     "The steps forward are far longer than the steps back, and what is left over has no ceiling.",
+     "Right: in pairs it is $\\sum \\left(\\frac{1}{\\sqrt{k}} - \\frac{1}{k}\\right)$, and this behaves like $\\sum \\frac{1}{\\sqrt{k}}$."
     ]
    }
   },
@@ -529,15 +529,15 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "How many terms of $\\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n^3}$ guarantee an error below 0.001?",
+   "q": "How many terms of $\\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n^3}$ guarantee an error below 0.002, by the first missing term?",
    "why": {
-    "correct": "$a_{n+1} = \\frac{1}{(n + 1)^3} \\lt 0.001$ needs $(n + 1)^3 \\gt 1000$, so $n + 1 \\gt 10$ and $n = 10$."
+    "correct": "$a_{n+1} = \\frac{1}{(n + 1)^3} \\lt 0.002$ needs $(n + 1)^3 \\gt 500$, so $n + 1 \\ge 8$ and $n = 7$. (Check: $\\frac{1}{8^3} \\approx 0.00195$.)"
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      11,
+      8,
       1
      ]
     },
@@ -545,12 +545,12 @@
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 9,
-      "why": "Then the first missing term is exactly 0.001, not below it."
+      "value": 6,
+      "why": "Then the first missing term is $\\frac{1}{7^3} \\approx 0.0029$, and that is too large."
      },
      {
-      "value": 11,
-      "why": "$a_{11}$ is the first missing term. You add the ten before it."
+      "value": 8,
+      "why": "$a_8$ is the first missing term. You add the seven before it."
      }
     ]
    }
