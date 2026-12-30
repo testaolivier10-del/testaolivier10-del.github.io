@@ -373,7 +373,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "describing data explained"
   },
@@ -525,7 +528,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4
    ],
    "searchPhrase": "brain plasticity explained"
   },
@@ -2686,6 +2690,112 @@
    "dependsOn": []
   },
   {
+   "id": "descriptive-statistics",
+   "term": "descriptive statistics",
+   "aliases": [
+    "descriptive statistic"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "variable"
+   ]
+  },
+  {
+   "id": "frequency-distribution",
+   "term": "frequency distribution",
+   "aliases": [
+    "frequency distributions"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "descriptive-statistics"
+   ]
+  },
+  {
+   "id": "central-tendency",
+   "term": "central tendency",
+   "aliases": [
+    "measures of center",
+    "measure of center"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "descriptive-statistics"
+   ]
+  },
+  {
+   "id": "variability",
+   "term": "variability",
+   "aliases": [],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "descriptive-statistics"
+   ]
+  },
+  {
+   "id": "standard-deviation",
+   "term": "standard deviation",
+   "aliases": [
+    "standard deviations"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "variability",
+    "central-tendency"
+   ]
+  },
+  {
+   "id": "normal-curve",
+   "term": "normal curve",
+   "aliases": [
+    "normal distribution",
+    "normally distributed",
+    "bell curve"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "frequency-distribution",
+    "standard-deviation"
+   ]
+  },
+  {
+   "id": "skewed-distribution",
+   "term": "skewed distribution",
+   "aliases": [
+    "skewed",
+    "skewed distributions"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "frequency-distribution",
+    "central-tendency"
+   ]
+  },
+  {
+   "id": "z-score",
+   "term": "z score",
+   "aliases": [
+    "z scores",
+    "z-score",
+    "z-scores"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "standard-deviation"
+   ]
+  },
+  {
+   "id": "percentile",
+   "term": "percentile",
+   "aliases": [
+    "percentile rank"
+   ],
+   "taughtIn": "describing-data-psych",
+   "dependsOn": [
+    "frequency-distribution"
+   ]
+  },
+  {
    "id": "neuron",
    "term": "neuron",
    "aliases": [
@@ -3487,6 +3597,61 @@
    "taughtIn": "split-brain",
    "dependsOn": [
     "temporal-lobe"
+   ]
+  },
+  {
+   "id": "neuroplasticity",
+   "term": "neuroplasticity",
+   "aliases": [
+    "plasticity",
+    "brain plasticity"
+   ],
+   "taughtIn": "brain-plasticity",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "synaptic-pruning",
+   "term": "synaptic pruning",
+   "aliases": [
+    "pruning"
+   ],
+   "taughtIn": "brain-plasticity",
+   "dependsOn": [
+    "neuroplasticity"
+   ]
+  },
+  {
+   "id": "cortical-remapping",
+   "term": "cortical remapping",
+   "aliases": [
+    "remapping"
+   ],
+   "taughtIn": "brain-plasticity",
+   "dependsOn": [
+    "neuroplasticity",
+    "somatosensory-cortex"
+   ]
+  },
+  {
+   "id": "neurogenesis",
+   "term": "neurogenesis",
+   "aliases": [],
+   "taughtIn": "brain-plasticity",
+   "dependsOn": [
+    "neuron"
+   ]
+  },
+  {
+   "id": "constraint-induced-therapy",
+   "term": "constraint-induced movement therapy",
+   "aliases": [
+    "constraint-induced therapy"
+   ],
+   "taughtIn": "brain-plasticity",
+   "dependsOn": [
+    "cortical-remapping"
    ]
   }
  ],

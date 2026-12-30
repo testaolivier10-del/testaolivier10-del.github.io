@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "describing-data-psych-s1": {
+   "kind": "quantitative",
+   "title": "How long to fall asleep?",
+   "text": "Seven adults in a sleep laboratory take these times to fall asleep.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes to fall asleep (invented data for practice)",
+    "cols": [
+     "Person",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "rows": [
+     [
+      "Minutes",
+      "12",
+      "8",
+      "72",
+      "5",
+      "20",
+      "8",
+      "15"
+     ]
+    ]
+   }
+  },
+  "describing-data-psych-s2": {
+   "kind": "quantitative",
+   "title": "Two pizza places",
+   "text": "A student orders five pizzas from each of two places and records how late each one arrives.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes late (invented data for practice)",
+    "cols": [
+     "Order",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "Aldo’s, minutes late",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     [
+      "Bruno’s, minutes late",
+      "2",
+      "6",
+      "10",
+      "14",
+      "18"
+     ]
+    ]
+   }
+  },
+  "describing-data-psych-s3": {
+   "kind": "quantitative",
+   "title": "A test of quick reactions",
+   "text": "Scores on an invented test of quick reactions follow a normal curve with a mean of 240 and a standard deviation of 20. A total of 500 adults take it.",
+   "invented": true,
+   "table": {
+    "caption": "Landmarks on the scale (invented data for practice)",
+    "cols": [
+     "Score",
+     "Standard deviations from the mean"
+    ],
+    "rows": [
+     [
+      "200",
+      "−2"
+     ],
+     [
+      "220",
+      "−1"
+     ],
+     [
+      "240",
+      "0"
+     ],
+     [
+      "260",
+      "+1"
+     ],
+     [
+      "280",
+      "+2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-describing-data-psych-1",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean?",
+   "stimulus": "describing-data-psych-s1",
+   "why": {
+    "correct": "The sum is 140, and 140 ÷ 7 = 20 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       12,
+       8,
+       72,
+       5,
+       20,
+       8,
+       15
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "median",
+       "args": [
+        [
+         12,
+         8,
+         72,
+         5,
+         20,
+         8,
+         15
+        ]
+       ]
+      },
+      "why": "That is the median, the middle value. Add all seven and divide by 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-2",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the median?",
+   "stimulus": "describing-data-psych-s1",
+   "why": {
+    "correct": "In order: 5, 8, 8, 12, 15, 20, 72. The fourth of seven values is 12 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "median",
+     "args": [
+      [
+       12,
+       8,
+       72,
+       5,
+       20,
+       8,
+       15
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You took the value in the middle of the table. Put the values in order first."
+     },
+     {
+      "value": 20,
+      "why": "That is the mean, the sum divided by 7. The median is the value in the middle of the ordered list."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-3",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which number describes the typical person here best, and why?",
+   "stimulus": "describing-data-psych-s1",
+   "options": [
+    "The mean, because it uses the value of each person",
+    "The mode, because two of the people share that same value",
+    "The median, because one very long time pulls the mean up",
+    "The range, because it covers everyone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One extreme value (an outlier) moves the mean and hardly touches the median.",
+    "options": [
+     "That is the trouble here: it uses the 72 as well, and nobody else is near it.",
+     "Two people out of seven is a weak reason, and 8 is near the low end.",
+     "Right: six of the seven people took 20 minutes or less.",
+     "The range measures spread, not a typical value."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-4",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Person 3 is tested again and takes 16 minutes instead of 72. What is the new mean?",
+   "stimulus": "describing-data-psych-s1",
+   "why": {
+    "correct": "The sum falls by 56, from 140 to 84. 84 ÷ 7 = 12 minutes. The median stays at 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       12,
+       8,
+       16,
+       5,
+       20,
+       8,
+       15
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         12,
+         8,
+         5,
+         20,
+         8,
+         15
+        ]
+       ]
+      },
+      "why": "You left person 3 out. Put in the new value, 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-5",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How do the two places compare?",
+   "stimulus": "describing-data-psych-s2",
+   "options": [
+    "Aldo’s is later on average, and Bruno’s is steadier",
+    "They are equally late on average, but Aldo’s is steadier",
+    "Bruno’s is later on average, and both are equally steady",
+    "They are the same in average and in how steady they are"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mean without a spread tells half of the story.",
+    "options": [
+     "Both averages are 10. Aldo’s is the steady one.",
+     "Right: both means are 10, and Aldo’s values lie closer together.",
+     "Both means are 10, and the spreads differ a lot.",
+     "The averages match. The spread does not."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-6",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the range for Bruno’s?",
+   "stimulus": "describing-data-psych-s2",
+   "why": {
+    "correct": "Highest minus lowest: 18 − 2 = 16 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the range for Aldo’s."
+     },
+     {
+      "value": 18,
+      "why": "That is the highest value. Subtract the lowest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-7",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One place has a standard deviation of about 1.6 minutes and the other of about 6.3 minutes. What does the 6.3 tell you?",
+   "stimulus": "describing-data-psych-s2",
+   "options": [
+    "Bruno’s pizzas typically arrive about 6 minutes from its mean",
+    "Bruno’s pizzas are typically 6.3 minutes late",
+    "Aldo’s pizzas typically arrive about 6 minutes from its mean",
+    "One in 6.3 pizzas arrives on time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read it as \"give or take about 6 minutes\".",
+    "options": [
+     "Right: early or late, they miss the 10 by about that much.",
+     "They are 10 minutes late on average. The 6.3 is about spread.",
+     "Aldo’s values lie within 2 minutes of its mean, so 1.6 belongs to Aldo’s.",
+     "A standard deviation is not a rate."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-8",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the z score of a person who scores 270?",
+   "stimulus": "describing-data-psych-s3",
+   "why": {
+    "correct": "(270 − 240) ÷ 20 = 1.5: one and a half standard deviations above the mean."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zscore",
+     "args": [
+      270,
+      240,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the distance in points. Divide it by the standard deviation."
+     },
+     {
+      "value": -1.5,
+      "why": "270 is above the mean, so the sign is plus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-9",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of the 500 adults score between 220 and 260?",
+   "stimulus": "describing-data-psych-s3",
+   "why": {
+    "correct": "That is within 1 standard deviation of the mean: about 68%. 0.68 × 500 = 340 people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      0.68
+     ]
+    },
+    "prob": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.95
+       ]
+      },
+      "why": "95% belongs to 2 standard deviations, from 200 to 280."
+     },
+     {
+      "value": 68,
+      "why": "That is the percent. Take it of 500 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-10",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About what percent of adults score above 260?",
+   "stimulus": "describing-data-psych-s3",
+   "why": {
+    "correct": "68% lie between 220 and 260. The other 32% are split evenly between the two ends, so about 16% lie above 260."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        68
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That covers both ends. Only half of it lies above 260."
+     },
+     {
+      "value": 34,
+      "why": "That is the share between 240 and 260."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-11",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most people in a town send fewer than 30 texts a day. A few send over 1,000. How is the distribution shaped, and where is the mean?",
+   "options": [
+    "Skewed to the left, with the mean below the median",
+    "Normal, with the mean and the median together",
+    "Skewed to the right, with the mean below the median",
+    "Skewed to the right, with the mean above the median"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A skewed distribution is named for the side of its tail.",
+    "options": [
+     "The long tail lies on the high side, which is the right.",
+     "A few very high values make it lopsided.",
+     "The shape is right, but high values pull the mean up, not down.",
+     "Right: the tail points to the high values, and the mean follows the tail."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-12",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A survey asks 300 people for their favorite kind of music. Which measure describes the typical answer?",
+   "options": [
+    "The mean, after adding up the answers",
+    "The median, after putting them in order",
+    "The mode, the answer given most often",
+    "The standard deviation of the answers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For names and categories, count and report the most common one.",
+    "options": [
+     "Jazz and rock cannot be added.",
+     "Kinds of music have no natural order.",
+     "Right: it is the only one of the three that works for categories.",
+     "That measures spread, and it needs numbers."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-13",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chart shows support for a plan at 52% last year and 54% this year. Its vertical axis runs from 51% to 55%, so the second bar looks three times as tall. What is the problem?",
+   "options": [
+    "The axis does not start at zero, so the gap looks huge",
+    "The two numbers were measured in different years",
+    "A bar chart may not be used for percents",
+    "The change of 2 points is too small to be true"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the axis before you read the bars.",
+    "options": [
+     "Right: the bars show 1 and 3 units above 51, for a change of 2 points.",
+     "That is the purpose of the chart.",
+     "It may. The trouble is where the axis starts.",
+     "It may be quite true. It is just small."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-14",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ravi scores 62 on test A (mean 50, standard deviation 8). He scores 75 on test B (mean 65, standard deviation 10). On which test did he do better compared with other people?",
+   "options": [
+    "Test A, with a z score of +1.5",
+    "Test B, with the higher score of 75",
+    "Test B, with a z score of +1.5",
+    "Neither, since he is above the mean on both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "z scores put different tests on one scale.",
+    "options": [
+     "Right: (62 − 50) ÷ 8 = 1.5, and (75 − 65) ÷ 10 = 1.0.",
+     "The tests have different scales, so raw scores cannot be compared.",
+     "The z score on test B is +1.0.",
+     "He is, but by a different number of standard deviations."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-15",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company has 9 workers who earn \\$40,000 and an owner who earns \\$640,000. The job ad says, \"Average pay: \\$100,000.\" What should an applicant ask for?",
+   "options": [
+    "The range, which shows how much a new worker will earn",
+    "The median, which is \\$40,000",
+    "The sum of the ten salaries, which is \\$1,000,000",
+    "The mean without the ad, which would be the same number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask \"which average?\" whenever pay, prices or wealth are described.",
+    "options": [
+     "The range would be \\$600,000. It says nothing about a typical worker.",
+     "Right: the ad used the mean, and one very high value pulls it up.",
+     "A total describes the company, not a worker.",
+     "The mean is correct as a mean. It is the wrong summary here."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-16",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A runner is at the 80th percentile for her age. Which statement is right? Select all that apply.",
+   "options": [
+    "She ran 80% of the distance",
+    "She did better than about 80% of her age group",
+    "She got 80 points out of 100",
+    "About 80% of her age group did better than she did"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Percentile: the percent below you.",
+    "options": [
+     "A percentile compares people. It says nothing about distance.",
+     "Right: about 80% of the results are below hers.",
+     "A percentile is not a score on the test.",
+     "It is the other way around. About 20% did better."
+    ]
+   }
+  },
+  {
+   "id": "ips-describing-data-psych-17",
+   "unit": "research-methods",
+   "topic": "describing-data-psych",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All 40 employees get a raise of \\$1,000 a year. What happens to the statistics for pay? Select all that apply.",
+   "options": [
+    "The mean goes up by \\$1,000",
+    "The standard deviation goes up by \\$1,000",
+    "The range goes up by \\$1,000",
+    "The median goes up by \\$1,000"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Adding the same amount to all values shifts the center and leaves the spread alone.",
+    "options": [
+     "Right: every value moves up by the same amount, so the mean does too.",
+     "The distances between people have not changed.",
+     "Highest and lowest both rise, so the gap stays the same.",
+     "Right: the middle person moves up with the rest."
+    ]
+   }
+  }
+ ]
+}
