@@ -1,0 +1,76 @@
+{
+ "topic": "ratio-test",
+ "hook": "In a geometric series each term is a fixed multiple of the last. Most series are not that regular. But many become almost geometric far out: the factor from one term to the next settles at some number. And if this number is less than 1, you know how the story ends.",
+ "prereq": [
+  {
+   "q": "When does $\\sum r^n$ converge?",
+   "options": [
+    "For $|r| \\lt 1$",
+    "For $r \\lt 1$",
+    "For $|r| \\le 1$"
+   ],
+   "correct": 0,
+   "why": "The powers have to shrink to 0.",
+   "review": "geometric-series"
+  },
+  {
+   "q": "What is $\\frac{(n + 1)!}{n!}$?",
+   "options": [
+    "$n + 1$",
+    "$n$",
+    "1"
+   ],
+   "correct": 0,
+   "why": "Only the last factor is new.",
+   "review": "sequences"
+  }
+ ],
+ "figure": {
+  "figure": "ratio-test-ceiling",
+  "caption": "The terms n times 0.8 to the n rise at first. But the ratios go to 0.8, and soon a geometric series lies above them."
+ },
+ "chain": [
+  {
+   "cause": "Divide a term by the one before it",
+   "effect": "the ratio, without signs"
+  },
+  {
+   "cause": "Let n go to infinity",
+   "effect": "the ratios settle at L"
+  },
+  {
+   "cause": "L is less than 1",
+   "effect": "almost geometric, with a finite sum: converges absolutely"
+  },
+  {
+   "cause": "L is larger than 1",
+   "effect": "the terms grow: diverges"
+  },
+  {
+   "cause": "L is 1",
+   "effect": "the test is silent"
+  }
+ ],
+ "ideas": [
+  "$L = \\lim \\left|\\frac{a_{n+1}}{a_n}\\right|$. Below 1: converges absolutely. Above 1: diverges. Equal to 1: silent.",
+  "Best for factorials and for $n$ in an exponent.",
+  "For powers and roots of $n$ alone the limit is always 1. Do not use it there.",
+  "$(2n + 2)! = (2n + 2)(2n + 1)(2n)!$",
+  "Dividing by a term means: multiply by its reciprocal."
+ ],
+ "misconception": {
+  "wrong": "All ratios are less than 1, so the series converges.",
+  "right": "For the harmonic series all ratios $\\frac{n}{n + 1}$ are less than 1, and it diverges. The <i>limit</i> has to be less than 1."
+ },
+ "check": [
+  "ccl-ratio-test-9",
+  "ccl-ratio-test-1",
+  "ccl-ratio-test-2",
+  "ccl-ratio-test-3",
+  "ccl-ratio-test-4",
+  "ccl-ratio-test-11",
+  "ccl-ratio-test-13",
+  "ccl-ratio-test-15"
+ ],
+ "summary": "The ratio test compares a series with a geometric one. Find the limit L of the ratios of neighboring terms, without signs. If L is less than 1, the series converges absolutely. If L is larger than 1, the terms grow and the series diverges. If L is 1, you need another test. The test is made for factorials and exponentials."
+}
