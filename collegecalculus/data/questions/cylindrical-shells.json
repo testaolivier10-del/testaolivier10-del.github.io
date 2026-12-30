@@ -1,0 +1,561 @@
+{
+ "stimuli": {
+  "cylindrical-shells-s1": {
+   "kind": "visual",
+   "title": "One strip, three axes",
+   "text": "The region $P$ lies under $y = 3x - x^2$ from $x = 0$ to $x = 3$. The picture shows one upright strip and two more axes.",
+   "invented": true,
+   "figure": "cylindrical-shells-region"
+  },
+  "cylindrical-shells-s2": {
+   "kind": "quantitative",
+   "title": "A heap of gravel",
+   "text": "A round heap of gravel is the same in all directions. Its height was measured at several distances from the middle.",
+   "invented": true,
+   "table": {
+    "caption": "A heap of gravel (invented data for practice)",
+    "cols": [
+     "Distance from the middle (m)",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Height (m)",
+      "2.4",
+      "2.2",
+      "1.8",
+      "1.3",
+      "0.8",
+      "0.3",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-cylindrical-shells-1",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Turn $P$ about the $y$-axis. Write the area of the unrolled shell at $x$ (length times height).",
+   "stimulus": "cylindrical-shells-s1",
+   "why": {
+    "correct": "The radius is $x$, so the length is $2\\pi x$. The height is $3x - x^2$. The product is $2\\pi x(3x - x^2) = 2\\pi(3x^2 - x^3)$."
+   },
+   "expr": {
+    "answer": "2pi*x(3x-x^2)",
+    "domain": [
+     0.1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2pi(3x-x^2)",
+      "why": "That is $2\\pi$ times the height. The radius $x$ is missing."
+     },
+     {
+      "expr": "pi(3x-x^2)^2",
+      "why": "That is a disk around the $x$-axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-2",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume of this solid ($P$ about the $y$-axis). Give the exact value.",
+   "stimulus": "cylindrical-shells-s1",
+   "why": {
+    "correct": "$2\\pi\\int_0^3 (3x^2 - x^3)\\,dx = 2\\pi\\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = 2\\pi\\left(27 - \\frac{81}{4}\\right) = \\frac{27\\pi}{2}$."
+   },
+   "expr": {
+    "answer": "27pi/2",
+    "mistakes": [
+     {
+      "expr": "81pi/10",
+      "why": "That is the volume for the $x$-axis, with disks."
+     },
+     {
+      "expr": "27/2",
+      "why": "The length of an unrolled shell is $2\\pi x$, not $2x$."
+     },
+     {
+      "expr": "27pi/4",
+      "why": "The length of the unrolled shell is the full circle, $2\\pi x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-3",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now turn $P$ about the line $x = -2$. Find the volume. Give the exact value.",
+   "stimulus": "cylindrical-shells-s1",
+   "why": {
+    "correct": "The strip keeps its height. Its distance from the axis is $x + 2$. $2\\pi\\int_0^3 (x + 2)(3x - x^2)\\,dx = 2\\pi\\int_0^3 (6x + x^2 - x^3)\\,dx = 2\\pi\\left(27 + 9 - \\frac{81}{4}\\right) = \\frac{63\\pi}{2}$."
+   },
+   "expr": {
+    "answer": "63pi/2",
+    "mistakes": [
+     {
+      "expr": "27pi/2",
+      "why": "That is the volume for the $y$-axis. The radius is now $x + 2$."
+     },
+     {
+      "expr": "-9pi/2",
+      "why": "You used $x - 2$. The distance from $x$ to $-2$ is $x + 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-4",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The volume for the axis $x = 5$ is also $\\frac{63\\pi}{2}$. Why?",
+   "stimulus": "cylindrical-shells-s1",
+   "options": [
+    "Because the radius does not matter if the region stays the same",
+    "Because the two radii, $x + 2$ and $5 - x$, are equal for each strip",
+    "Because $P$ is symmetric about $x = 1.5$, and both axes are 3.5 away from it",
+    "Because both axes are outside the region"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reflect the picture in the line $x = 1.5$. The region stays, and one axis lands on the other.",
+    "options": [
+     "It does: the $y$-axis gives $\\frac{27\\pi}{2}$.",
+     "At $x = 1$ they are 3 and 4.",
+     "Right: one solid is the mirror image of the other.",
+     "Other axes outside the region give other volumes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-5",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cut the heap into three tubes, each 2 m thick, and use the heights at 1, 3 and 5 m. What is the volume, in cubic meters?",
+   "stimulus": "cylindrical-shells-s2",
+   "why": {
+    "correct": "Each tube has the volume $2\\pi r \\cdot h \\cdot 2$. So $V \\approx 4\\pi(1 \\cdot 2.2 + 3 \\cdot 1.3 + 5 \\cdot 0.3) = 4\\pi \\cdot 7.6 \\approx 95.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "4pi*(1*2.2+3*1.3+5*0.3)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 47.75,
+      "why": "Each tube is 2 m thick."
+     },
+     {
+      "value": 15.2,
+      "why": "The length of an unrolled tube is $2\\pi r$. You left out $2\\pi$."
+     },
+     {
+      "value": 23.88,
+      "why": "You left out the radius. The outer tubes are much longer than the inner ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-6",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heap is highest in the middle. Of the thin tubes with radius 1, 2, 3 and 4 m (all equally thick), which one holds the most gravel?",
+   "stimulus": "cylindrical-shells-s2",
+   "options": [
+    "1 m, since the heap is highest there",
+    "3 m",
+    "2 m, since height and length are balanced there",
+    "4 m, since this tube is the longest one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The volume of a tube grows with $r \\cdot h$, not with $h$ alone.",
+    "options": [
+     "The tube is tall but short around: $1 \\cdot 2.2 = 2.2$.",
+     "Right: $r \\cdot h$ is 2.2, 3.6, 3.9 and 3.2. It is largest at 3 m.",
+     "$2 \\cdot 1.8 = 3.6$ is a little less than at 3 m.",
+     "It is long but low: $4 \\cdot 0.8 = 3.2$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-7",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The heap covers a circle of radius 6 m. How high would the same gravel lie if it were spread evenly over this circle, in meters? Use 95.5 m³.",
+   "stimulus": "cylindrical-shells-s2",
+   "why": {
+    "correct": "The circle has the area $\\pi \\cdot 6^2 \\approx 113.1$ m². $\\frac{95.5}{113.1} \\approx 0.84$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      95.5,
+      {
+       "fn": "value",
+       "args": [
+        "36pi",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.26,
+      "why": "That is the average of the readings. Most of the ground lies far out, where the heap is low."
+     },
+     {
+      "value": 2.65,
+      "why": "The area of the circle is $\\pi r^2$, not $r^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-8",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A thin tube is cut open and rolled flat. What are the sides of the slab?",
+   "options": [
+    "$\\pi r^2$, height and thickness",
+    "$2r$, height and thickness",
+    "$2\\pi r$, height and thickness",
+    "$2\\pi r$, height squared and thickness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Peel the label off a can and lay it on the table.",
+    "options": [
+     "$\\pi r^2$ is an area. The slab needs a length there.",
+     "$2r$ is the width of the tube, not the way around it.",
+     "Right: the way around the tube becomes the length of the slab.",
+     "The height counts once."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-9",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The region under $y = \\frac{1}{x}$ from 1 to 4 is turned about the $y$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "$2\\pi\\int_1^4 x \\cdot \\frac{1}{x}\\,dx = 2\\pi\\int_1^4 1\\,dx = 6\\pi$."
+   },
+   "expr": {
+    "answer": "6pi",
+    "mistakes": [
+     {
+      "expr": "3pi/4",
+      "why": "That is the volume for the $x$-axis."
+     },
+     {
+      "expr": "2pi*ln(4)",
+      "why": "You left out the radius $x$, which cancels the fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-10",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region under $y = \\frac{1}{x^2 + 1}$ from 0 to $\\sqrt{3}$ is turned about the $y$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "With $u = x^2 + 1$: $2\\pi\\int_0^{\\sqrt{3}} \\frac{x}{x^2 + 1}\\,dx = \\pi\\int_1^4 \\frac{du}{u} = \\pi\\ln 4 \\approx 4.36$."
+   },
+   "expr": {
+    "answer": "pi*ln(4)",
+    "mistakes": [
+     {
+      "expr": "2pi*ln(4)",
+      "why": "$du = 2x\\,dx$ uses up the factor 2."
+     },
+     {
+      "expr": "2pi^2/3",
+      "why": "You left out the radius $x$ and integrated $\\frac{1}{x^2 + 1}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-11",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region between $x = e^{y^2}$ and the $y$-axis, from $y = 0$ to $y = 1$, is turned about the <i>$x$-axis</i>. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "Flat strips are parallel to the $x$-axis. Radius $y$, length $e^{y^2}$: $2\\pi\\int_0^1 y e^{y^2}\\,dy = \\pi\\left[e^{y^2}\\right]_0^1 = \\pi(e - 1)$."
+   },
+   "expr": {
+    "answer": "pi*(e-1)",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "2pi*(e-1)",
+      "why": "The antiderivative of $ye^{y^2}$ is $\\frac{1}{2}e^{y^2}$."
+     },
+     {
+      "expr": "pi*e",
+      "why": "Subtract the value at $y = 0$, which is 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-12",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region between $y = x + 2$ and $y = x^2$, for $0 \\le x \\le 2$, is turned about the $y$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "The height is $x + 2 - x^2$. $2\\pi\\int_0^2 (x^2 + 2x - x^3)\\,dx = 2\\pi\\left(\\frac{8}{3} + 4 - 4\\right) = \\frac{16\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "16pi/3",
+    "mistakes": [
+     {
+      "expr": "8pi",
+      "why": "You used one curve as the height. The strip starts at $y = x^2$."
+     },
+     {
+      "expr": "8pi/3",
+      "why": "The factor is $2\\pi$, not $\\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-13",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A region lies between $x = 1$ and $x = 4$, under $y = f(x) \\gt 0$. It is turned about the line $x = 6$. Which integral gives the volume?",
+   "options": [
+    "$2\\pi\\int_1^4 (6 - x)f(x)\\,dx$",
+    "$2\\pi\\int_1^4 (x - 6)f(x)\\,dx$",
+    "$2\\pi\\int_1^4 x(6 - f(x))\\,dx$",
+    "$2\\pi\\int_2^5 x f(x)\\,dx$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at one strip: how far is it from the axis, and how tall is it?",
+    "options": [
+     "Right: the axis is on the right, so the distance is $6 - x$.",
+     "This is negative. A distance is the larger number minus the smaller one.",
+     "The 6 belongs to the radius, not to the height.",
+     "The region stays where it is. Only the radius changes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-14",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hole of radius 5 is drilled through the center of a ball of radius 13. Use shells to find the volume that is left. Give the exact value.",
+   "why": {
+    "correct": "At the distance $x$ from the axis the shell has the height $2\\sqrt{169 - x^2}$, for $5 \\le x \\le 13$. $4\\pi\\int_5^{13} x\\sqrt{169 - x^2}\\,dx = 4\\pi\\left[-\\frac{(169 - x^2)^{3/2}}{3}\\right]_5^{13} = 4\\pi \\cdot \\frac{12^3}{3} = 2304\\pi$."
+   },
+   "expr": {
+    "answer": "2304pi",
+    "mistakes": [
+     {
+      "expr": "1152pi",
+      "why": "The shell goes above and below the middle of the ball. Its height is twice the root."
+     },
+     {
+      "expr": "8788pi/3",
+      "why": "That is the whole ball. Start at 5, where the hole ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-15",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The region under $y = 4 - x$ from 0 to 2 is turned about the line $x = 1$. A student writes $2\\pi\\int_0^2 |x - 1|(4 - x)\\,dx$. What is wrong?",
+   "options": [
+    "The radius should be $x + 1$, since the axis is not the $y$-axis",
+    "The height should be $3 - x$, measured from the axis",
+    "Nothing is wrong, as the absolute value takes care of both sides",
+    "The axis runs through the region, so the same space is counted twice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Strips at 0.5 and at 1.5 make tubes with the same radius. One hides inside the other. Count the taller one.",
+    "options": [
+     "$|x - 1|$ is the right distance.",
+     "Heights are measured along the strip. They do not change.",
+     "Each side sweeps out a solid, but both solids overlap.",
+     "Right: strips left and right of the axis sweep over the same place."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-16",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about shells are true? Select all that apply.",
+   "options": [
+    "The strip is parallel to the axis",
+    "For the axis $y = 0$ you integrate with $dx$",
+    "For the $y$-axis you need not solve $y = f(x)$ for $x$",
+    "The method fails if the region has a gap to the axis"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Draw one strip next to the axis and imagine the way it goes.",
+    "options": [
+     "Right: a parallel strip sweeps out a tube.",
+     "Strips parallel to the $x$-axis lie flat, so their thickness is $dy$.",
+     "Right: radius $x$ and height $f(x)$ are ready to use.",
+     "A gap just means that the smallest radius is larger than 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cylindrical-shells-17",
+   "unit": "area-volume",
+   "topic": "cylindrical-shells",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Set up a volume with shells.",
+   "why": {
+    "correct": "Radius, height, thickness: read all three from the strip."
+   },
+   "specific": {
+    "frame": "Draw a thin strip that is ___ to the axis. The factor 2π times the ___ is the length of the unrolled shell. The other factor is the ___ of the strip.",
+    "slots": {
+     "a": {
+      "label": "Strip",
+      "options": [
+       "parallel",
+       "at right angles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Such a strip sweeps out a disk or a washer."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "distance to the axis",
+       "length of the strip",
+       "thickness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The way around depends on how far the strip is from the axis.",
+       "2": "The thickness is the dx or dy at the end."
+      }
+     },
+     "c": {
+      "label": "Other factor",
+      "options": [
+       "length",
+       "area"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slab is length times height times thickness."
+      }
+     }
+    },
+    "model": "Draw a thin strip that is parallel to the axis. The factor 2π times the distance to the axis is the length of the unrolled shell. The other factor is the length of the strip."
+   }
+  }
+ ]
+}

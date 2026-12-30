@@ -1,0 +1,67 @@
+{
+ "topic": "cylindrical-shells",
+ "hook": "Look at the end of a cut log. You see rings, one for each year. You could measure the volume of the log with slices, like a sausage. Or you could add the rings: each year the tree put a thin tube of new wood around the old one.",
+ "prereq": [
+  {
+   "q": "The region between a curve and the $x$-axis is turned about the $x$-axis. What does a slice at right angles to the axis look like?",
+   "options": [
+    "a disk",
+    "a tube",
+    "a square"
+   ],
+   "correct": 0,
+   "why": "Cuts across the axis are round.",
+   "review": "disk-washer"
+  },
+  {
+   "q": "Find $\\int_0^1 2x\\,e^{x^2}\\,dx$.",
+   "options": [
+    "$e - 1$",
+    "$e$",
+    "$2e$"
+   ],
+   "correct": 0,
+   "why": "Let $u = x^2$: $\\int_0^1 e^u\\,du = e - 1$.",
+   "review": "substitution-definite"
+  }
+ ],
+ "figure": {
+  "figure": "cylindrical-shells-unroll",
+  "caption": "The way around the tube becomes the length of the slab. For a thin tube the small difference between inside and outside does not matter in the limit."
+ },
+ "chain": [
+  {
+   "cause": "Draw a strip parallel to the axis",
+   "effect": "turning it makes a thin tube"
+  },
+  {
+   "cause": "Cut the tube open and roll it flat",
+   "effect": "you get a slab: 2πr long, h high, very thin"
+  },
+  {
+   "cause": "Add the tubes from the smallest to the largest radius",
+   "effect": "you get the volume"
+  }
+ ],
+ "ideas": [
+  "About the y-axis: V = 2π ∫ x · (top − bottom) dx.",
+  "Another upright axis changes the radius to the distance from x to that axis. The height stays the same.",
+  "About the x-axis use flat strips: V = 2π ∫ y · (right − left) dy.",
+  "Shells save you from solving y = f(x) for x."
+ ],
+ "misconception": {
+  "wrong": "The radius of the shell is the height of the curve.",
+  "right": "For the y-axis the radius is x, the distance from the strip to the axis. The height of the curve is the other factor."
+ },
+ "check": [
+  "ccl-cylindrical-shells-8",
+  "ccl-cylindrical-shells-1",
+  "ccl-cylindrical-shells-2",
+  "ccl-cylindrical-shells-3",
+  "ccl-cylindrical-shells-9",
+  "ccl-cylindrical-shells-13",
+  "ccl-cylindrical-shells-15",
+  "ccl-cylindrical-shells-17"
+ ],
+ "summary": "If you turn a thin strip about an axis that is parallel to it, you get a cylindrical shell. Rolled flat, it is a slab with the volume 2π · radius · height · thickness. For the y-axis the strip is upright, so you can use y = f(x) as it stands. The radius is the distance to the axis, and the height is the length of the strip."
+}

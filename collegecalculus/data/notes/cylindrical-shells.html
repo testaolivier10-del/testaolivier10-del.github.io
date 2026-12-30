@@ -1,0 +1,55 @@
+<p>Turn the region under $y = 4x^2 - x^3$, from 0 to 4, about the $y$-axis. With washers you would cut level slices, and for that you have to solve $y = 4x^2 - x^3$ for $x$. That is a cubic equation, and for each height it has two useful solutions. There must be a better way. There is: do not cut across the axis. Cut along it.</p>
+
+<h2>A tube instead of a ring</h2>
+<p>Draw a thin upright strip at the place $x$ and turn it about the $y$-axis. It does not sweep out a flat ring but a thin tube, a <b>cylindrical shell</b>. The whole solid consists of such tubes, one inside the other, like the layers of an onion.</p>
+<p>What is the volume of one tube? Cut it open along one side and roll it flat. You get a thin slab.</p>
+<ul>
+<li>Its length is the way around the tube, $2\pi r$, where $r$ is the <b>shell radius</b>.</li>
+<li>Its height $h$ is the length of the strip, the <b>shell height</b>.</li>
+<li>Its thickness is $\Delta x$.</li>
+</ul>
+<figure id="fig-unroll" data-fig="cylindrical-shells-unroll"><figcaption>The label of a can shows the idea: around the can it is a tube, on the table it is a rectangle.</figcaption></figure>
+<p>So one shell has about the volume $2\pi r h\,\Delta x$. For the $y$-axis the radius of the strip at $x$ is simply $x$. Add all shells, and you have the <b>shell method</b>:</p>
+<p>$$V = 2\pi\int_a^b x \cdot h(x)\,dx$$</p>
+<p>The formula needs $0 \le a \lt b$, so that the region lies on one side of the axis, and a continuous height.</p>
+<p>Is it exact, though the inside of a tube is a little shorter than the outside? Check it: a tube from $x$ to $x + \Delta x$ has the volume $\pi\left((x + \Delta x)^2 - x^2\right)h = 2\pi x h\,\Delta x + \pi h(\Delta x)^2$. The second part contains $(\Delta x)^2$. Even after adding all tubes it goes to 0 in the limit.</p>
+<div class="worked">
+<p><b>Worked problem: the cubic from the start.</b> Turn the region under $y = 4x^2 - x^3$, $0 \le x \le 4$, about the $y$-axis.</p>
+<p><b>1. Strip:</b> upright, at the place $x$.</p>
+<p><b>2. Radius and height:</b> $r = x$ and $h = 4x^2 - x^3$.</p>
+<p><b>3. Set up:</b> $V = 2\pi\int_0^4 x(4x^2 - x^3)\,dx = 2\pi\int_0^4 (4x^3 - x^4)\,dx$.</p>
+<p><b>4. Integrate:</b> $2\pi\left[x^4 - \frac{x^5}{5}\right]_0^4 = 2\pi\left(256 - \frac{1024}{5}\right) = \frac{512\pi}{5} \approx 322$.</p>
+<p>No equation had to be solved.</p>
+</div>
+
+<h2>Other axes</h2>
+<p>The height of the strip depends on the region. The radius depends on the axis. If you choose another upright axis $x = c$, only the radius changes: it becomes the distance between $x$ and $c$.</p>
+<figure id="fig-region" data-fig="cylindrical-shells-region"><figcaption>One strip, three axes. For the $y$-axis the radius is $x$, for $x = -2$ it is $x + 2$, and for $x = 5$ it is $5 - x$.</figcaption></figure>
+<p>For a level axis the strips have to lie flat, since a strip must be parallel to the axis. Then the radius is a distance in the $y$ direction, the height is right minus left, and you integrate with $dy$.</p>
+<table class="compare">
+<thead><tr><th>Axis</th><th>Strip</th><th>Radius</th><th>Height of the shell</th></tr></thead>
+<tbody>
+<tr><th>$y$-axis</th><td>upright, $dx$</td><td>$x$</td><td>top − bottom</td></tr>
+<tr><th>$x = c$</th><td>upright, $dx$</td><td>$|x - c|$</td><td>top − bottom</td></tr>
+<tr><th>$x$-axis</th><td>flat, $dy$</td><td>$y$</td><td>right − left</td></tr>
+<tr><th>$y = c$</th><td>flat, $dy$</td><td>$|y - c|$</td><td>right − left</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: shells that lie on their side.</b> The region between $x = 4y - y^2$ and the $y$-axis is turned about the $x$-axis.</p>
+<p><b>1. Strip:</b> flat, at the height $y$. The curve meets the $y$-axis at $y = 0$ and $y = 4$.</p>
+<p><b>2. Radius and height:</b> $r = y$ and $h = 4y - y^2$.</p>
+<p><b>3. Integrate:</b> $V = 2\pi\int_0^4 y(4y - y^2)\,dy = 2\pi\left[\frac{4y^3}{3} - \frac{y^4}{4}\right]_0^4 = 2\pi\left(\frac{256}{3} - 64\right) = \frac{128\pi}{3} \approx 134$.</p>
+</div>
+
+<h2>Shells and measurements</h2>
+<p>Shells are also the natural choice if something depends on the distance from the middle: the depth of a round pond, the height of a heap of sand, the rain under a storm. Then $h(r)$ is what you measure, and $V = 2\pi\int r\,h(r)\,dr$. The factor $r$ is important. A ring far out is long and holds a lot, even if the height there is small. That is why the plain average of the heights says too little about the volume.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>A missing radius.</b> $2\pi\int h\,dx$ is $2\pi$ times an area. Each tube needs its own radius.</li>
+<li><b>Radius and height swapped.</b> About the $y$-axis $x$ is the radius and the curve gives the height.</li>
+<li><b>Limits doubled.</b> A region from 0 to 3 has shells with radii from 0 to 3. Do not integrate from $-3$ to 3: each tube already goes all the way around.</li>
+<li><b>One curve as the height.</b> Between two curves the height is top minus bottom.</li>
+<li><b>$\pi r^2$ by habit.</b> That belongs to disks. A shell has $2\pi r$.</li>
+</ul>
