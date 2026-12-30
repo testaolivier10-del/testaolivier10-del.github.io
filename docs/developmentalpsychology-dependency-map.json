@@ -2129,7 +2129,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "memory and thinking in late adulthood explained"
   },
@@ -2141,7 +2145,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "dementia and alzheimer's disease explained"
   },
@@ -2343,6 +2350,7 @@
     2,
     3,
     4,
+    5,
     6
    ],
    "searchPhrase": "advance directives and end-of-life decisions explained"
@@ -2355,7 +2363,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "grief and bereavement explained"
   },
@@ -2377,7 +2389,8 @@
   "words": [
    "gene",
    "genes",
-   "menopause"
+   "menopause",
+   "dementia"
   ]
  },
  "concepts": [
@@ -11261,6 +11274,169 @@
    "taughtIn": "late-health",
    "dependsOn": [
     "sarcopenia"
+   ]
+  },
+  {
+   "id": "episodic-memory",
+   "term": "episodic memory",
+   "aliases": [
+    "episodic memories"
+   ],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "long-term-memory"
+   ]
+  },
+  {
+   "id": "semantic-memory",
+   "term": "semantic memory",
+   "aliases": [],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "long-term-memory",
+    "crystallized-intelligence"
+   ]
+  },
+  {
+   "id": "prospective-memory",
+   "term": "prospective memory",
+   "aliases": [],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "episodic-memory"
+   ]
+  },
+  {
+   "id": "source-memory",
+   "term": "source memory",
+   "aliases": [],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "episodic-memory"
+   ]
+  },
+  {
+   "id": "associative-deficit",
+   "term": "associative deficit",
+   "aliases": [
+    "associative memory"
+   ],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "episodic-memory"
+   ]
+  },
+  {
+   "id": "inhibition-deficit",
+   "term": "inhibition deficit",
+   "aliases": [],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "inhibitory-control"
+   ]
+  },
+  {
+   "id": "tip-of-the-tongue",
+   "term": "tip-of-the-tongue state",
+   "aliases": [
+    "tip of the tongue",
+    "tip-of-the-tongue"
+   ],
+   "taughtIn": "late-memory",
+   "dependsOn": [
+    "semantic-memory"
+   ]
+  },
+  {
+   "id": "terminal-decline",
+   "term": "terminal decline",
+   "aliases": [],
+   "taughtIn": "late-memory",
+   "dependsOn": []
+  },
+  {
+   "id": "dementia",
+   "term": "dementia",
+   "aliases": [
+    "major neurocognitive disorder"
+   ],
+   "taughtIn": "dementia",
+   "dependsOn": []
+  },
+  {
+   "id": "alzheimers-disease",
+   "term": "Alzheimer's disease",
+   "aliases": [
+    "Alzheimer's",
+    "Alzheimer disease"
+   ],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "dementia"
+   ]
+  },
+  {
+   "id": "plaques-tangles",
+   "term": "amyloid plaques and tau tangles",
+   "aliases": [
+    "amyloid",
+    "tangles",
+    "tau"
+   ],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "alzheimers-disease"
+   ]
+  },
+  {
+   "id": "vascular-dementia",
+   "term": "vascular dementia",
+   "aliases": [],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "dementia",
+    "atherosclerosis"
+   ]
+  },
+  {
+   "id": "lewy-body-dementia",
+   "term": "dementia with Lewy bodies",
+   "aliases": [
+    "Lewy body dementia",
+    "Lewy bodies"
+   ],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "dementia"
+   ]
+  },
+  {
+   "id": "frontotemporal-dementia",
+   "term": "frontotemporal dementia",
+   "aliases": [],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "dementia"
+   ]
+  },
+  {
+   "id": "mild-cognitive-impairment",
+   "term": "mild cognitive impairment",
+   "aliases": [
+    "MCI"
+   ],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "dementia"
+   ]
+  },
+  {
+   "id": "delirium",
+   "term": "delirium",
+   "aliases": [],
+   "taughtIn": "dementia",
+   "dependsOn": [
+    "dementia"
    ]
   },
   {
