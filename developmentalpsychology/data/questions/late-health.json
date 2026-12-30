@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "late-health-s1": {
+   "kind": "quantitative",
+   "title": "Deaths from falls",
+   "text": "The table shows deaths from falls that were not intended, for each 100,000 people of the group, in the United States.",
+   "source": "National Center for Health Statistics, Data Brief 532",
+   "table": {
+    "caption": "Deaths from falls",
+    "cols": [
+     "Age",
+     "Women 2003",
+     "Women 2023",
+     "Men 2003",
+     "Men 2023"
+    ],
+    "rows": [
+     [
+      "65 to 74",
+      "8.3",
+      "14.2",
+      "14.3",
+      "24.7"
+     ],
+     [
+      "75 to 84",
+      "33.6",
+      "62.8",
+      "51.3",
+      "89.6"
+     ],
+     [
+      "85 and older",
+      "128.5",
+      "319.7",
+      "178.3",
+      "373.3"
+     ]
+    ]
+   }
+  },
+  "late-health-s2": {
+   "kind": "text",
+   "title": "The box with the tablets",
+   "text": "Constance, 83, brings her tablets to a new doctor. Read her story. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>“This one is for my blood pressure. It made my ankles swell, so I got this one, which makes me run to the bathroom. At night too, so I sleep badly. For that I have the small blue one. Since then I am dizzy in the morning.</p><p>These two are from the heart doctor, this one from the knee doctor. And these are from the drugstore, for the joints.</p><p>In March I fell on the way to the bathroom. Nothing broken. But now I do not go out much. I am afraid.”</p>"
+  },
+  "late-health-s3": {
+   "kind": "quantitative",
+   "title": "Tuesday and Friday at ten",
+   "text": "An invented trial assigned 800 people over 75 by lot. One group did balance and strength exercises twice a week for a year. The other got a leaflet.",
+   "invented": true,
+   "table": {
+    "caption": "Falls within one year (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "People who fell at least once"
+    ],
+    "rows": [
+     [
+      "Exercises",
+      "400",
+      "104"
+     ],
+     [
+      "Leaflet",
+      "400",
+      "136"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-late-health-1",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is frailty?",
+   "options": [
+    "Another word for being old",
+    "A weak character, which makes people give up",
+    "Having one chronic illness",
+    "Low reserve in many organs at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Doctors look for weight loss without trying, tiredness, weak grip, slow walking and little activity.",
+    "options": [
+     "Most people over 65 are not frail.",
+     "It is a state of the body.",
+     "Many people with one illness are quite robust.",
+     "Right: then a cold or a change of tablets can put a person in the hospital."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-2",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high was the rate for women of 85 and older as for women of 65 to 74 in 2023?",
+   "stimulus": "late-health-s1",
+   "why": {
+    "correct": "$\\frac{319.7}{14.2} = 22.5$ times as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      319.7,
+      14.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        319.7,
+        14.2
+       ]
+      },
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        128.5,
+        8.3
+       ]
+      },
+      "why": "That is the ratio for 2003. Use the column for 2023."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-3",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent did the rate for men of 85 and older rise from 2003 to 2023?",
+   "stimulus": "late-health-s1",
+   "why": {
+    "correct": "$\\frac{373.3 - 178.3}{178.3} = \\frac{195}{178.3} = 109\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      178.3,
+      373.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        373.3,
+        178.3
+       ]
+      },
+      "why": "That is the rise in deaths per 100,000. Divide it by the value of 2003."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        178.3,
+        373.3
+       ]
+      },
+      "why": "This shows the old rate as a share of the new one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-4",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Rates went up in each age group. Can a growing number of older people be the reason?",
+   "stimulus": "late-health-s1",
+   "options": [
+    "Yes, more people means a higher rate",
+    "No, a rate already takes this into account",
+    "Yes, since the oldest group has grown most",
+    "No, because the number of older people in the United States has gone down in these twenty years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More medicines that affect balance, more people living long with illness, and fuller records of causes are being discussed.",
+    "options": [
+     "A rate is counted for each 100,000 people. More people alone does not change it.",
+     "Right: other causes must be at work, or falls are recorded more often than before.",
+     "Each group is shown on its own.",
+     "It has gone up a great deal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-5",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What else does the table show?",
+   "stimulus": "late-health-s1",
+   "options": [
+    "Men die from falls more often than women of the same age",
+    "Women fall more rarely than men do, since they walk more slowly and look out",
+    "Falls are harmless before 75",
+    "Nearly each person of 85 dies from a fall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Women break bones more often, and men are more often badly ill when they fall.",
+    "options": [
+     "Right: this holds in each table row and in both years.",
+     "The table counts deaths and not falls. In surveys women report more falls.",
+     "14.2 and 24.7 are lower, but they are not zero.",
+     "319.7 of 100,000 is about one in 300 a year."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-6",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How did the first four troubles hang together?",
+   "stimulus": "late-health-s2",
+   "options": [
+    "They came one after the other by chance",
+    "They are four signs of one disease of the kidneys",
+    "Each tablet caused a trouble that got its own tablet",
+    "They are normal at 83, and tablets do not play a part in how a person of this age feels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The way out often begins with the first tablet and not with a fifth one. The doctor decides this with her. Nobody should stop a medicine on his or her own.",
+    "options": [
+     "Each began after a new tablet.",
+     "Nothing in the story points to this.",
+     "Right: swelling, bathroom, bad sleep, dizziness. This is a prescribing cascade.",
+     "The times fit the tablets too well for that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-7",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the new doctor do first?",
+   "stimulus": "late-health-s2",
+   "options": [
+    "Add a tablet against dizziness",
+    "Go through each medicine, those from the drugstore as well",
+    "Send her home, since nothing was broken",
+    "Tell her to stay in bed, because a person who lies down is not able to fall and get hurt"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Several doctors, each with a good reason, can together write a list that nobody planned.",
+    "options": [
+     "This would make the chain longer.",
+     "Right: what is it for, does it still help, does it clash with another?",
+     "A fall is a warning. One fall doubles the chance of another.",
+     "Lying in bed makes muscles weaker within days."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-8",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Constance goes out less because she is afraid. Why does this raise the risk of a fall?",
+   "stimulus": "late-health-s2",
+   "options": [
+    "Less movement means weaker legs and worse balance",
+    "Fear makes the bones thin",
+    "At home there is nothing to fall over",
+    "Being afraid shows that she is already too ill to walk, so that each further step is a danger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fear of falling is common even in people who have never fallen. Training with others helps against both.",
+    "options": [
+     "Right: fear, less activity, weakness, and then the next fall.",
+     "Fear does not act on bones. Little movement does, slowly.",
+     "Most falls of older people happen at home.",
+     "She can walk. She has lost trust in her legs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-9",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large is the risk ratio (exercises compared with the leaflet)?",
+   "stimulus": "late-health-s3",
+   "why": {
+    "correct": "$\\frac{104}{400} = 26\\%$ and $\\frac{136}{400} = 34\\%$. $\\frac{26}{34} = 0.76$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      104,
+      400,
+      136,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34,
+        26
+       ]
+      },
+      "why": "That is the difference in percentage points."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        136,
+        104
+       ]
+      },
+      "why": "That is turned around. Put the exercise group on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-10",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this ratio mean in words?",
+   "stimulus": "late-health-s3",
+   "options": [
+    "76% of the people in the exercise group fell",
+    "The exercises prevented 76 of 100 falls",
+    "The leaflet raised the risk by 76%, compared with doing nothing",
+    "With exercises the risk was about a quarter lower"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real trials of balance training find reductions of about this size.",
+    "options": [
+     "26% fell.",
+     "They lowered the risk by about 24%.",
+     "It was the comparison and probably did little.",
+     "Right: 0.76 is 24% below 1."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-11",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the exercise group 60 people stopped coming. How should they be counted?",
+   "stimulus": "late-health-s3",
+   "options": [
+    "Not counted, since they did not do the exercises",
+    "In the exercise group",
+    "In the leaflet group, as they did no exercises",
+    "Twice, because they belong to both groups in a way and it would be unfair to leave them out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The result then shows what happens if the course is offered, which is what a town wants to know.",
+    "options": [
+     "Then the weaker ones are missing from one group, and it looks too good.",
+     "Right: the groups stay as the lot made them.",
+     "This undoes the assignment by lot.",
+     "Nobody can be counted two times."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-12",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are reasons to see a doctor about nutrition in later life? Select all that apply.",
+   "options": [
+    "Losing weight without trying",
+    "Liking other food than ten years ago",
+    "Eating the main meal at noon",
+    "Hardly feeling thirst on hot days, with dark urine and confusion"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Living alone, little money, bad teeth and tablets that spoil the appetite are common causes of eating too little.",
+    "options": [
+     "Correct: it can be a sign of illness, low mood or trouble with chewing.",
+     "Tastes change.",
+     "The hour is a habit.",
+     "Correct: older people feel thirst less and can dry out quickly."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-13",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits osteoporosis and not osteoarthritis? Select all that apply.",
+   "options": [
+    "It hurts in the knees when climbing stairs",
+    "It affects the cartilage of the joints",
+    "It is not felt until a bone breaks",
+    "It is more common in older people"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The two names sound alike. One is about bone and the other about joints.",
+    "options": [
+     "This fits osteoarthritis.",
+     "So does this.",
+     "Correct: thin bones give no sign.",
+     "This holds for both."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-14",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does cancer become more frequent with age?",
+   "options": [
+    "Older people catch it from one another",
+    "Cells divide faster in old age",
+    "Errors in the DNA add up over decades",
+    "The body has a program that starts cancer at about 65 in order to make room for the young"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US the median age at which cancer is found is about 67.",
+    "options": [
+     "It is not an infection that passes from person to person.",
+     "They divide more slowly on the whole.",
+     "Right: several errors in one cell are needed, and this takes time. The defenses weaken as well.",
+     "There is no evidence for such a program."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-15",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Horatio is 81, has three chronic illnesses and swims each morning. Aldous is 72, has none, but is weak, tired and has lost weight without trying. Who is more likely to be frail?",
+   "options": [
+    "Horatio, since he is older",
+    "Aldous",
+    "Horatio, because three illnesses are more than anyone can carry at the age of 81",
+    "Neither, since both live at home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Illness and frailty overlap, and they are not the same. Weight loss without trying should also be looked into.",
+    "options": [
+     "Age raises the odds. It does not decide.",
+     "Right: weakness, tiredness and weight loss are signs of frailty.",
+     "Many people live well with several illnesses under treatment.",
+     "Many frail people live at home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-16",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A home has a dark hall, a loose rug and a step without a rail. Where do most falls of older people happen, and what follows?",
+   "options": [
+    "On icy streets, so staying in is best",
+    "In hospitals, so the home does not matter",
+    "On stairs in public buildings, so that towns and not families should be asked to do something",
+    "At home, so light, rugs and rails matter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such changes help most in people who have fallen before or see badly.",
+    "options": [
+     "Ice counts, but the home counts more.",
+     "Hospitals see falls. Homes see more.",
+     "Public stairs are a small part.",
+     "Right: small changes there cost little and act each day."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-health-17",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-health",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on health in later life.",
+   "why": {
+    "correct": "Good light, firm shoes and a check of medicines and eyes add to it."
+   },
+   "specific": {
+    "frame": "Having several chronic illnesses at once is called ___. Thin bones that break easily are a sign of ___. The best protected against falls are people who ___.",
+    "slots": {
+     "a": {
+      "label": "Several",
+      "options": [
+       "multimorbidity",
+       "polypharmacy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the word for many medicines."
+      }
+     },
+     "b": {
+      "label": "Bones",
+      "options": [
+       "osteoporosis",
+       "osteoarthritis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about joints."
+      }
+     },
+     "c": {
+      "label": "Falls",
+      "options": [
+       "train strength and balance",
+       "move as little as they can"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Resting weakens legs and balance."
+      }
+     }
+    },
+    "model": "Having several chronic illnesses at once is called multimorbidity. Thin bones that break easily are a sign of osteoporosis. The best protected against falls are people who train strength and balance."
+   }
+  }
+ ]
+}
