@@ -18,8 +18,8 @@
 <p>Two of the four fields are empty, and that is where most points get lost. "Smaller than something infinite" can be finite or infinite.</p>
 
 <h2>Finding the benchmark</h2>
-<p>Nearly always it is a p-series or a geometric series. To find it, keep only the <b>dominant part</b> on top and below, the part that grows fastest. In $\frac{n + 4}{\sqrt{n^3 + 2}}$ these are $n$ and $n^{3/2}$, so the term behaves like $\frac{1}{n^{1/2}}$. You expect divergence. In $\frac{4^n}{7^n - 2^n}$ they are $4^n$ and $7^n$, so you expect convergence. Now you know what you want to prove.</p>
-<p>Bounded parts such as $\sin n$ or $\arctan n$ are easy guests. $\frac{5 + \cos n}{n^3}$ is at most $\frac{6}{n^3}$. That is all you need.</p>
+<p>Nearly always it is a p-series or a geometric series. To find it, keep only the <b>dominant part</b> on top and below, the part that grows fastest. In $\frac{n^2 + 3}{\sqrt{n^5 + 1}}$ these are $n^2$ and $n^{5/2}$, so the term behaves like $\frac{1}{n^{1/2}}$. You expect divergence. In $\frac{5^n}{8^n - 3^n}$ they are $5^n$ and $8^n$, so you expect convergence. Now you know what you want to prove.</p>
+<p>Bounded parts such as $\sin n$ or $\arctan n$ are easy guests. $\frac{4 + \sin n}{n^2}$ is at most $\frac{5}{n^2}$. That is all you need.</p>
 <div class="worked">
 <p><b>Worked problem: repair an inequality.</b> Show that $\sum_{n=1}^\infty \frac{n}{n^3 + 8n + 1}$ converges and that $\sum_{n=1}^\infty \frac{n^2}{n^3 + 8n + 1}$ diverges.</p>
 <p><b>1. First series:</b> behaves like $\frac{1}{n^2}$. A larger bottom makes a smaller fraction, so $\frac{n}{n^3 + 8n + 1} \lt \frac{n}{n^3} = \frac{1}{n^2}$. Below a convergent series: it converges.</p>
@@ -32,7 +32,7 @@
 <p>Step 3 was a small trick. Often you can avoid tricks. For positive terms, look at</p>
 <p>$$\lim_{n \to \infty} \frac{a_n}{b_n} = c$$</p>
 <p>If $c$ is a positive finite number, then $\sum a_n$ and $\sum b_n$ both converge or both diverge. This is the <b>limit comparison test for series</b>. Why? Far out the quotient lies between $\frac{c}{2}$ and $2c$. So $a_n$ lies between $\frac{c}{2}b_n$ and $2c\,b_n$, and these two are a floor and a ceiling that behave like $\sum b_n$.</p>
-<figure id="fig-quotient" data-fig="comparison-tests-quotient"><figcaption>The quotient of (3n² + 5n)/(√n⁷ + n) and 1/n^(3/2). It never has to be equal to 3. It only has to settle there.</figcaption></figure>
+<figure id="fig-quotient" data-fig="comparison-tests-quotient"><figcaption>The quotient of (3n² + 5n)/(√(n⁷) + n) and 1/n^(3/2). It never has to be equal to its limit. It only has to settle there.</figcaption></figure>
 <div class="worked">
 <p><b>Worked problem: a minus sign below.</b> Does $\sum_{n=2}^\infty \frac{\sqrt{n} + 3}{2n^2 - n}$ converge?</p>
 <p><b>1. Dominant parts:</b> $\frac{\sqrt{n}}{2n^2} = \frac{1}{2n^{3/2}}$. Take $b_n = \frac{1}{n^{3/2}}$.</p>
@@ -44,7 +44,7 @@
 
 <h2>Which of the two, and how to write it</h2>
 <p>Try the direct way first if the inequality is easy to see: a sine or a cosine that you can bound, or an extra positive part below that you can drop. Take the quotient if there are minus signs, roots of sums or many parts. Both ways lead to the same answer, and some classes prefer one of them.</p>
-<p>A full answer has three pieces: the benchmark, the reason why it converges or diverges, and the link between the two series. "By comparison" alone is not a proof. Write, for example: "Each term is at most $\frac{6}{n^3}$, and $\sum \frac{6}{n^3}$ converges as a p-series with $p = 3$. So the series converges by direct comparison."</p>
+<p>A full answer has three pieces: the benchmark, the reason why it converges or diverges, and the link between the two series. "By comparison" alone is not a proof. Write, for example: "Each term is at most $\frac{5}{n^2}$, and $\sum \frac{5}{n^2}$ converges as 5 times a p-series with $p = 2$. So the series converges by direct comparison."</p>
 
 <h2>Slips to watch for</h2>
 <ul>
