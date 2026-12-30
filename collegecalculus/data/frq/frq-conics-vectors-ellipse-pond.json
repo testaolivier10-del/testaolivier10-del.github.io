@@ -1,0 +1,179 @@
+{
+ "id": "frq-conics-vectors-ellipse-pond",
+ "type": "problem",
+ "points": 9,
+ "title": "A fountain in an elliptical pond",
+ "units": [
+  "conics-vectors"
+ ],
+ "topics": [
+  "ellipses-hyperbolas",
+  "plane-vectors",
+  "vector-functions-plane"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": "<p>A pond has the edge $\\frac{x^2}{100} + \\frac{y^2}{36} = 1$, in meters. A nozzle at the focus on the left, at the height of the water, sprays drops into the air. Use $g = 9.8$ m/s² and leave out the resistance of the air. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find both foci and the eccentricity of the edge.",
+   "rubric": [
+    {
+     "point": "$c^2 = 100 - 36 = 64$, so the foci are $(-8, 0)$ and $(8, 0)$.",
+     "accept": [
+      "$c = 8$"
+     ]
+    },
+    {
+     "point": "$e = \\frac{8}{10} = 0.8$.",
+     "accept": [
+      "0.8"
+     ]
+    }
+   ],
+   "sample": "$a = 10$ and $b = 6$, so $c = \\sqrt{100 - 36} = 8$. The foci are $(-8, 0)$ and $(8, 0)$, and $e = \\frac{c}{a} = 0.8$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       8,
+       10
+      ]
+     },
+     "prob": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "value": 0.6,
+       "why": "That is $\\frac{b}{a}$. The eccentricity is $\\frac{c}{a}$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A drop leaves the nozzle with the horizontal speed $u$ and the vertical speed 7 m/s, straight toward the other focus. How long is it in the air? Which $u$ does it need to land at the other focus?",
+   "rubric": [
+    {
+     "point": "$7t - 4.9t^2 = 0$ gives $t = \\frac{7}{4.9} = \\frac{10}{7} \\approx 1.43$ s.",
+     "accept": [
+      "1.43"
+     ]
+    },
+    {
+     "point": "The distance is 16 m, so $u = \\frac{16}{10/7} = 11.2$ m/s.",
+     "accept": [
+      "11.2"
+     ]
+    }
+   ],
+   "sample": "The height is $7t - 4.9t^2 = t(7 - 4.9t)$. It is 0 again at $t = \\frac{7}{4.9} = \\frac{10}{7} \\approx 1.43$ s. In this time the drop has to go 16 m to the side, so $u = 16 \\cdot \\frac{7}{10} = 11.2$ m/s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       16,
+       {
+        "fn": "div",
+        "args": [
+         7,
+         4.9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 22.4,
+       "why": "You used the time up to the highest point. The way down takes as long again."
+      },
+      {
+       "value": 5.6,
+       "why": "The distance between the foci is $2c = 16$, not $c$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the speed of this drop and its angle above the water at the start.",
+   "rubric": [
+    {
+     "point": "$\\sqrt{11.2^2 + 7^2} \\approx 13.2$ m/s.",
+     "accept": [
+      "13.2"
+     ]
+    },
+    {
+     "point": "$\\tan\\alpha = \\frac{7}{11.2} = 0.625$, so $\\alpha \\approx 32^\\circ$.",
+     "accept": [
+      "0.56 radians"
+     ]
+    }
+   ],
+   "sample": "The velocity is $\\left\\langle 11.2, 7 \\right\\rangle $. Its magnitude is $\\sqrt{125.44 + 49} \\approx 13.2$ m/s. The angle has $\\tan\\alpha = \\frac{7}{11.2} = 0.625$, so $\\alpha \\approx 32^\\circ$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "sqrt(11.2^2+x^2)",
+       7
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 18.2,
+       "why": "Do not add the components. Use the Pythagorean theorem."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "A small wave starts at the nozzle, runs to a point $P$ on the edge, is reflected there and runs on. Where does it go, and how long is its whole way to that place? Why does the answer not depend on $P$?",
+   "rubric": [
+    {
+     "point": "It goes to the other focus $(8, 0)$, by the reflection property of the ellipse.",
+     "accept": [
+      "the right focus"
+     ]
+    },
+    {
+     "point": "The way is $2a = 20$ m.",
+     "accept": [
+      "20"
+     ]
+    },
+    {
+     "point": "For each point of an ellipse the distances to the two foci add up to $2a$. That is the definition.",
+     "accept": [
+      "constant sum of distances"
+     ]
+    }
+   ],
+   "sample": "An ellipse reflects a wave from one focus to the other, so it runs to $(8, 0)$. The way consists of the distances from $P$ to the two foci. By the definition of the ellipse they add up to $2a = 20$ m for each point $P$. So waves in all directions arrive at the same time."
+  }
+ ]
+}
