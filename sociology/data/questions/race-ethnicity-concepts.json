@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "race-ethnicity-concepts-s1": {
+   "kind": "quantitative",
+   "title": "Seats and people in Kestrel",
+   "text": "In the colony of Kestrel settlers from overseas made the laws. The table shows the year 1950.",
+   "invented": true,
+   "table": {
+    "caption": "People, seats and land (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Seats in the assembly",
+     "Good farmland owned"
+    ],
+    "rows": [
+     [
+      "Settlers and their children",
+      "180,000",
+      "57",
+      "84%"
+     ],
+     [
+      "Island people",
+      "820,000",
+      "3",
+      "16%"
+     ]
+    ]
+   }
+  },
+  "race-ethnicity-concepts-s2": {
+   "kind": "text",
+   "title": "At the potluck",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Four neighbors sit over empty plates.</p><p><b>Megan:</b> ‘My great-grandmother was from Cork. In March I wear green and make soda bread. The rest of the year nobody asks.’</p><p><b>Duc:</b> ‘My parents are Hmong, from Laos. On forms I am Asian, together with people whose food and language I do not know.’</p><p><b>Denise:</b> ‘My family has been in Virginia for ten generations. People see that I am Black before I open my mouth. I cannot leave it at home in April.’</p><p><b>Emeka:</b> ‘I came from Nigeria at nineteen. There I was Igbo. Here I became Black on the first day.’</p>"
+  },
+  "race-ethnicity-concepts-s3": {
+   "kind": "quantitative",
+   "title": "One question or two?",
+   "text": "A city tests two forms with matched random samples of 1,000 people each. Form 1 asks first about Hispanic origin and then about race. Form 2 has one list and says \"mark all that apply\".",
+   "invented": true,
+   "table": {
+    "caption": "Answers on two forms (invented data for practice)",
+    "cols": [
+     "Result",
+     "Form 1",
+     "Form 2"
+    ],
+    "rows": [
+     [
+      "Marked Hispanic or Latino",
+      "240",
+      "246"
+     ],
+     [
+      "Marked \"some other race\"",
+      "130",
+      "18"
+     ],
+     [
+      "Left the question on race blank",
+      "42",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-race-ethnicity-concepts-1",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the usual difference between race and ethnicity in sociology?",
+   "options": [
+    "Race is chosen by a person, ethnicity is given by law",
+    "Race is scientific, ethnicity is a matter of feeling",
+    "Race applies to minorities, ethnicity to majorities",
+    "Race is tied to looks, ethnicity to culture and origin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two overlap in life. Many forms and laws mix them.",
+    "options": [
+     "If anything, others assign race more often.",
+     "Races are not biological kinds. The next topic explains why.",
+     "Each person has both, members of the largest groups too.",
+     "Right: both are social ideas, built on different signs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-2",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the population were island people?",
+   "stimulus": "race-ethnicity-concepts-s1",
+   "why": {
+    "correct": "$\\frac{820{,}000}{1{,}000{,}000} = 82\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      820000,
+      1000000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the settlers' share."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        820000,
+        180000
+       ]
+      },
+      "why": "Divide by all people, not by the settlers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-3",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which group is the minority group in the sociological sense?",
+   "stimulus": "race-ethnicity-concepts-s1",
+   "options": [
+    "The settlers",
+    "The island people",
+    "Neither, since each group has some seats",
+    "Both, since each is a part of the whole"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "South Africa under apartheid is a real case: the large majority was shut out of power by law.",
+    "options": [
+     "They are fewer, but the term follows power and treatment.",
+     "Right: they are the larger group and have little power.",
+     "Three seats of sixty is far from an equal say.",
+     "Then the term would say nothing."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-4",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many people stood behind each seat among the island people, as a multiple of the number among the settlers? Round to a whole number.",
+   "stimulus": "race-ethnicity-concepts-s1",
+   "why": {
+    "correct": "Island people: $\\frac{820{,}000}{3} \\approx 273{,}333$ for each seat. Settlers: $\\frac{180{,}000}{57} \\approx 3{,}158$. The ratio is about 87."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        820000,
+        3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        180000,
+        57
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "57 to 3 compares seats. Take the size of each group into account."
+     },
+     {
+      "value": 4.6,
+      "why": "That compares the size of the groups. Bring in the seats as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-5",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which term describes Megan's way of being Irish?",
+   "stimulus": "race-ethnicity-concepts-s2",
+   "options": [
+    "Panethnic label",
+    "Double consciousness",
+    "Master status",
+    "Symbolic ethnicity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Herbert Gans described it in 1979 for the grandchildren of European immigrants.",
+    "options": [
+     "That joins several groups under one name, as in Duc's case.",
+     "That is seeing oneself through the eyes of a world that looks down on one.",
+     "That would shape how others treat her in most situations.",
+     "Right: she can show it when she likes, and it costs her nothing."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-6",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Duc's remark show about the label \"Asian\"?",
+   "stimulus": "race-ethnicity-concepts-s2",
+   "options": [
+    "It was made by the Hmong to describe their own homeland",
+    "It names one culture with one language and one food",
+    "It joins groups with different histories under one name",
+    "It is a race in biology and so not open to change"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such labels can also be useful. Activists chose \"Asian American\" in 1968 to act together.",
+    "options": [
+     "He says that the forms use it.",
+     "He says the opposite.",
+     "Right: such a panethnic label can hide as much as it shows.",
+     "The category was made by people and has changed over time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-7",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Megan and Denise both know where their families come from. Why does it weigh differently in their lives?",
+   "stimulus": "race-ethnicity-concepts-s2",
+   "options": [
+    "Denise cares more about her family's history than Megan",
+    "Others read race into Denise's looks and act on it",
+    "Megan's family has been in the country for a longer time",
+    "Ethnicity matters to Megan and race does not exist for her"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is what sociologists mean when they call a status assigned by others.",
+    "options": [
+     "Both speak of family. Caring is not the difference.",
+     "Right: Megan can choose when to be seen as Irish. Denise cannot choose when to be seen as Black.",
+     "Denise's family came earlier by many generations.",
+     "She has a race too. As a member of the dominant group she is seldom made aware of it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-8",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Emeka did not change on the plane. What did?",
+   "stimulus": "race-ethnicity-concepts-s2",
+   "options": [
+    "The set of categories used by the people around him",
+    "His skin color and the language he had grown up with",
+    "His own memory of having once been called Igbo",
+    "The official name of the country in which he was born"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Moving between countries is one of the clearest ways to notice that race is made by people.",
+    "options": [
+     "Right: each society sorts people by its own scheme.",
+     "These stayed as they were.",
+     "He still knows it and says so.",
+     "Nigeria kept its name."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-9",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the number who marked \"some other race\" lower on Form 2?",
+   "stimulus": "race-ethnicity-concepts-s3",
+   "why": {
+    "correct": "$\\frac{130 - 18}{130} = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        130,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 112,
+      "why": "That is the difference in people. Divide it by the 130 on Form 1."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        130
+       ]
+      },
+      "why": "That is the part that remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-10",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What most likely explains the change?",
+   "stimulus": "race-ethnicity-concepts-s3",
+   "options": [
+    "The people in the second sample came from different countries than the first",
+    "People had grown more honest about their race by the second form",
+    "Many Hispanic people did not find themselves in the race list of Form 1",
+    "The number of Hispanic people in the city fell between the forms"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The people were alike. The form made the difference, which is a lesson about all statistics on race.",
+    "options": [
+     "The samples were random and matched, so a gap this large is unlikely to come from that.",
+     "Both forms were answered at the same time by different people.",
+     "Right: with one list they could mark a word that fits.",
+     "About the same number marked Hispanic on both."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-11",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newspaper compares this city's figure for \"some other race\" in 2020 (Form 1) with 2030 (Form 2) and reports a sharp fall. What should it say?",
+   "stimulus": "race-ethnicity-concepts-s3",
+   "options": [
+    "The fall shows that people have moved away from the city",
+    "The question changed, so the figures cannot be compared directly",
+    "The city has become less diverse",
+    "The figures for 2020 were made up by the city"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The real US census faced this in 2020, when new wording and coding raised the count of people with more than one race.",
+    "options": [
+     "No figure here is about moving.",
+     "Right: a break in the measure can look like a change in the world.",
+     "The mix of people may be the same.",
+     "They were real answers to a different question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-12",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are part of the sociological idea of a minority group? Select all that apply.",
+   "options": [
+    "Its members are treated unequally",
+    "Its members share a trait that others single out",
+    "It makes up less than half of the population",
+    "Its members have chosen to join it"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Louis Wirth gave a well-known version of this definition in 1945.",
+    "options": [
+     "Right: unequal treatment is the core of the idea.",
+     "Right: the trait may be physical or cultural.",
+     "Not right: numbers do not decide. Women have been described as a minority group in this sense.",
+     "Not right: membership is mostly ascribed at birth."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-13",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some writers now avoid \"minority\" and say \"minoritized\" or \"marginalized\" group. What is their main reason?",
+   "options": [
+    "To stress that these groups are small in number",
+    "To avoid any mention of power or unequal treatment",
+    "To follow a rule in United States law",
+    "To stress that people are pushed into this position by others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other writers keep \"minority group\" since it is known and defined. Follow the usage of your class.",
+    "options": [
+     "They want to move away from numbers.",
+     "They want to put power first.",
+     "No law requires these words.",
+     "Right: the word then names a process and not a quality of the group."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-14",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A form asks a man for his race, and he writes \"Jewish\". Why is there no simple answer to whether this fits?",
+   "options": [
+    "Jewish is the name of a nationality like French",
+    "Jewish is a race in biology and so the form is wrong",
+    "Jewish can mean a religion, an ethnicity or both",
+    "Religion and origin are not linked for any group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Categories differ by time and place. Ask what the word means to the people who use it, and to those who hold power.",
+    "options": [
+     "Israel is a country with Jewish and other citizens. The word is older and wider.",
+     "There are no such races in biology.",
+     "Right: and in some times and places Jews were treated as a race.",
+     "For many groups they are closely linked."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-15",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "Say which sense of \"minority\" you use: number or power."
+   },
+   "specific": {
+    "frame": "A group that is singled out for unequal treatment is a ___ group, whatever its size. The group whose ways count as normal is the ___ group. A name such as Latino, which joins people from many countries, is a ___ label.",
+    "slots": {
+     "a": {
+      "label": "Treated unequally",
+      "options": [
+       "minority",
+       "reference"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A reference group is one we compare ourselves with."
+      }
+     },
+     "b": {
+      "label": "Counts as normal",
+      "options": [
+       "dominant",
+       "primary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A primary group is small and close, such as a family."
+      }
+     },
+     "c": {
+      "label": "Kind of label",
+      "options": [
+       "panethnic",
+       "symbolic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Symbolic ethnicity is shown at chosen moments."
+      }
+     }
+    },
+    "model": "A group singled out for unequal treatment is a minority group. The group whose ways count as normal is the dominant group. Latino is a panethnic label."
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-16",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the city of Marl, people of Italian origin were once kept out of clubs and good jobs. Their great-grandchildren are mayors, and few people know who is of Italian origin. What has happened?",
+   "options": [
+    "They have left the position of a minority group",
+    "They have lost their ethnicity, since they have now become rich and well known in the city",
+    "They have become a race, since others can no longer tell who they are",
+    "They have grown in number until they made up more than half of all the people in Marl"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being a minority group is a relation between groups. Relations can change.",
+    "options": [
+     "Right: they are no longer singled out for unequal treatment.",
+     "Ethnicity can go on without unequal treatment.",
+     "The opposite is nearer: the sign has faded.",
+     "Nothing in the case is about number."
+    ]
+   }
+  },
+  {
+   "id": "sgy-race-ethnicity-concepts-17",
+   "unit": "race-ethnicity",
+   "topic": "race-ethnicity-concepts",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teacher asks a student with a Korean name, born in Ohio, where they are \"really\" from. Which idea explains the sting?",
+   "options": [
+    "Being seen as a member of a peer group at the school",
+    "Being given a chance to share symbolic ethnicity with the class",
+    "Being asked for facts that a school needs for its records",
+    "Being seen as an outsider in one's own country"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The teacher may mean well. The pattern matters because it repeats.",
+    "options": [
+     "Classmates are not the point of the question.",
+     "Megan can choose the moment. Here others choose it.",
+     "A record would need citizenship or birthplace, and the answer is Ohio.",
+     "Right: the question treats one origin as normal and the student's as foreign."
+    ]
+   }
+  }
+ ]
+}

@@ -1328,7 +1328,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "race ethnicity and minority groups explained"
   },
@@ -1516,7 +1520,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "theories of gender and sexuality explained"
   },
@@ -7034,6 +7041,69 @@
    ]
   },
   {
+   "id": "race-term",
+   "term": "race (sociology)",
+   "aliases": [],
+   "taughtIn": "race-ethnicity-concepts",
+   "dependsOn": []
+  },
+  {
+   "id": "ethnicity-term",
+   "term": "ethnicity (sociology)",
+   "aliases": [
+    "ethnic group",
+    "ethnic groups"
+   ],
+   "taughtIn": "race-ethnicity-concepts",
+   "dependsOn": []
+  },
+  {
+   "id": "minority-group",
+   "term": "minority group",
+   "aliases": [
+    "minority groups",
+    "subordinate group"
+   ],
+   "taughtIn": "race-ethnicity-concepts",
+   "dependsOn": [
+    "race-term",
+    "ethnicity-term"
+   ]
+  },
+  {
+   "id": "dominant-group",
+   "term": "dominant group",
+   "aliases": [
+    "dominant groups"
+   ],
+   "taughtIn": "race-ethnicity-concepts",
+   "dependsOn": [
+    "minority-group"
+   ]
+  },
+  {
+   "id": "panethnic-label",
+   "term": "panethnic label",
+   "aliases": [
+    "panethnic",
+    "panethnicity",
+    "pan-ethnic"
+   ],
+   "taughtIn": "race-ethnicity-concepts",
+   "dependsOn": [
+    "ethnicity-term"
+   ]
+  },
+  {
+   "id": "symbolic-ethnicity",
+   "term": "symbolic ethnicity",
+   "aliases": [],
+   "taughtIn": "race-ethnicity-concepts",
+   "dependsOn": [
+    "ethnicity-term"
+   ]
+  },
+  {
    "id": "sex-category",
    "term": "sex (category)",
    "aliases": [],
@@ -7405,6 +7475,107 @@
    "dependsOn": [
     "sexual-script",
     "gender-role"
+   ]
+  },
+  {
+   "id": "instrumental-expressive-roles",
+   "term": "instrumental role",
+   "aliases": [
+    "expressive role",
+    "instrumental and expressive roles",
+    "sex role theory"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "gender-role",
+    "structural-functionalism"
+   ]
+  },
+  {
+   "id": "liberal-feminism",
+   "term": "liberal feminism",
+   "aliases": [
+    "liberal feminist",
+    "liberal feminists"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "feminist-theory"
+   ]
+  },
+  {
+   "id": "radical-feminism",
+   "term": "radical feminism",
+   "aliases": [
+    "radical feminist",
+    "radical feminists"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "patriarchy"
+   ]
+  },
+  {
+   "id": "socialist-feminism",
+   "term": "socialist feminism",
+   "aliases": [
+    "socialist feminist",
+    "socialist feminists"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "feminist-theory",
+    "capitalism"
+   ]
+  },
+  {
+   "id": "hegemonic-masculinity",
+   "term": "hegemonic masculinity",
+   "aliases": [
+    "complicit masculinity",
+    "subordinated masculinity"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "cultural-hegemony",
+    "gender-role"
+   ]
+  },
+  {
+   "id": "gendered-organization",
+   "term": "gendered organization",
+   "aliases": [
+    "gendered organizations"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "ideal-worker"
+   ]
+  },
+  {
+   "id": "gender-performativity",
+   "term": "gender performativity",
+   "aliases": [
+    "performativity",
+    "performative"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "doing-gender",
+    "discourse"
+   ]
+  },
+  {
+   "id": "queer-theory",
+   "term": "queer theory",
+   "aliases": [
+    "queer theorist",
+    "queer theorists"
+   ],
+   "taughtIn": "theories-gender",
+   "dependsOn": [
+    "heteronormativity",
+    "discourse"
    ]
   }
  ],
