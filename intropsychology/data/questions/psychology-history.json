@@ -1,0 +1,633 @@
+{
+ "stimuli": {
+  "psychology-history-s1": {
+   "kind": "quantitative",
+   "title": "Three sips of cocoa",
+   "text": "In a class that repeats an old method, three trained students drink the same cocoa. Each reports only the raw sensations in their mind, not the word \"cocoa\".",
+   "invented": true,
+   "table": {
+    "caption": "Reports from three observers (invented data for practice)",
+    "cols": [
+     "Student",
+     "First sensation reported",
+     "Number of separate sensations listed"
+    ],
+    "rows": [
+     [
+      "Iris",
+      "Warmth on the lips",
+      "6"
+     ],
+     [
+      "Omar",
+      "Sweetness",
+      "11"
+     ],
+     [
+      "Lena",
+      "A smell, then bitterness",
+      "4"
+     ]
+    ]
+   }
+  },
+  "psychology-history-s2": {
+   "kind": "quantitative",
+   "title": "Words in journal articles",
+   "text": "A student counts how often two words appear in one psychology journal, per 1,000 articles.",
+   "invented": true,
+   "table": {
+    "caption": "Words per 1,000 articles (invented data for practice)",
+    "cols": [
+     "Years",
+     "\"Behavior\"",
+     "\"Memory\" or \"thinking\""
+    ],
+    "rows": [
+     [
+      "1900 to 1909",
+      "40",
+      "210"
+     ],
+     [
+      "1930 to 1939",
+      "380",
+      "60"
+     ],
+     [
+      "1950 to 1959",
+      "410",
+      "90"
+     ],
+     [
+      "1980 to 1989",
+      "300",
+      "420"
+     ]
+    ]
+   }
+  },
+  "psychology-history-s3": {
+   "kind": "quantitative",
+   "title": "Who would say it?",
+   "text": "Four imaginary speakers discuss why a student, 20, practices the piano for hours. The views are written in our own words.",
+   "invented": true,
+   "table": {
+    "caption": "Four views of one habit (invented data for practice)",
+    "cols": [
+     "Speaker",
+     "View"
+    ],
+    "rows": [
+     [
+      "1",
+      "\"Ignore what she feels. Look at what followed her practice before: praise, prizes, attention.\""
+     ],
+     [
+      "2",
+      "\"What use is practice to her? How does the habit help her get along in her world?\""
+     ],
+     [
+      "3",
+      "\"She may be working out a childhood conflict that she does not know she has.\""
+     ],
+     [
+      "4",
+      "\"She is free to choose, and she is growing toward the person she can become.\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-psychology-history-1",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which method is the class using?",
+   "stimulus": "psychology-history-s1",
+   "options": [
+    "Counting behavior through a one-way window",
+    "Psychoanalysis of hidden childhood wishes",
+    "Introspection by trained observers",
+    "A comparison between people and animals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Introspection means looking inward and reporting.",
+    "options": [
+     "Nobody is watched from outside. Each student reports from within.",
+     "Nobody asks about childhood or hidden meanings.",
+     "Right: each student looks inward and reports what is there.",
+     "No animals take part."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-2",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which school would have asked for these reports?",
+   "stimulus": "psychology-history-s1",
+   "options": [
+    "Structuralism, to find the elements of experience",
+    "Behaviorism, to record what a person feels and senses",
+    "Functionalism, to learn what cocoa is made of",
+    "Humanistic psychology, to help the students grow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Structure means parts. The structuralists wanted the parts of the mind.",
+    "options": [
+     "Right: structuralists wanted a list of the mind’s basic parts.",
+     "Behaviorists threw this method out, since nobody else can check the reports.",
+     "Functionalists asked what mental processes are for. The recipe is a job for a cook.",
+     "No one is helped to grow here. The aim is a list of sensations."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-3",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What problem with the method does the table show?",
+   "stimulus": "psychology-history-s1",
+   "options": [
+    "The students drank different amounts of cocoa",
+    "The reports differ, and nobody can check which is right",
+    "The students used words, and words are not data",
+    "Three people are too many for one experiment"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Science needs results that other people can check. This weakness helped to end structuralism.",
+    "options": [
+     "The table says nothing about amounts, and all drank the same cocoa.",
+     "Right: with no way to look into another mind, a disagreement cannot be settled.",
+     "What people say can be data. The trouble is checking it.",
+     "More people would make the disagreement easier to see, not worse."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-4",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many sensations did Omar list as Lena? Give a number with two decimals.",
+   "stimulus": "psychology-history-s1",
+   "why": {
+    "correct": "11 ÷ 4 = 2.75 times as many, for the same drink."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the difference, 11 − 4. \"Times as many\" asks for division."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        11
+       ]
+      },
+      "why": "That is upside down: it is Lena’s list as a part of Omar’s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-5",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which event best explains the change between the first two rows?",
+   "stimulus": "psychology-history-s2",
+   "options": [
+    "The opening of the first psychology laboratory",
+    "The start of humanistic psychology in America",
+    "The invention of the digital computer",
+    "The rise of behaviorism in America"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Behaviorism dominated American psychology from about the 1920s to the 1950s.",
+    "options": [
+     "That was in 1879, before the first row.",
+     "That school grew in the 1950s and 1960s.",
+     "Computers came after the 1930s.",
+     "Right: from 1913 on, Watson urged psychologists to drop the mind and study behavior."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-6",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the count for \"memory\" or \"thinking\" change from the 1950s to the 1980s?",
+   "stimulus": "psychology-history-s2",
+   "why": {
+    "correct": "(420 − 90) ÷ 90 = 3.667, a rise of about 367%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      90,
+      420
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        420,
+        90
+       ]
+      },
+      "why": "That is the new count as a percent of the old one. Subtract the starting 90 first."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        420,
+        90
+       ]
+      },
+      "why": "Divide by the starting value, 90, not by the final one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-7",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What name do historians give to the change in the last column between the 1950s and the 1980s?",
+   "stimulus": "psychology-history-s2",
+   "options": [
+    "The structuralist school",
+    "The cognitive revolution",
+    "The Gestalt principles",
+    "The functionalist movement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Cognitive\" means having to do with knowing: thinking, remembering, using language.",
+    "options": [
+     "Structuralism had faded by the 1920s.",
+     "Right: thinking and memory returned to the center of the field.",
+     "Those describe how we group what we see.",
+     "That belongs to the years around 1900."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-8",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 1980s, \"behavior\" is still used often. What does that suggest?",
+   "stimulus": "psychology-history-s2",
+   "options": [
+    "Behavior stayed a subject while the mind came back",
+    "Behaviorism won back its lead over the study of the mind",
+    "The cognitive change failed in the end",
+    "Psychologists stopped using experiments"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "New schools rarely erase old ones. Today’s definition of psychology keeps both behavior and mental processes.",
+    "options": [
+     "Right: both numbers are high, so one did not replace the other.",
+     "The other count is larger in that row.",
+     "The count for memory and thinking is at its highest.",
+     "The table counts words, not methods."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-9",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match speakers 1, 3 and 4 with their schools.",
+   "stimulus": "psychology-history-s3",
+   "why": {
+    "correct": "Listen for the cause each speaker names: consequences, hidden conflict, or free growth."
+   },
+   "specific": {
+    "frame": "Speaker 1 sounds like ___, speaker 3 like ___ and speaker 4 like ___.",
+    "slots": {
+     "a": {
+      "label": "Speaker 1",
+      "options": [
+       "a behaviorist",
+       "a structuralist",
+       "a humanistic psychologist"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A structuralist would want her inner sensations. Speaker 1 ignores them.",
+       "2": "That school cares very much about what she feels."
+      }
+     },
+     "b": {
+      "label": "Speaker 3",
+      "options": [
+       "Freud",
+       "Watson",
+       "James"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Watson refused to speak of hidden conflicts, since nobody can observe them.",
+       "2": "James asked what the mind is for, not what it hides."
+      }
+     },
+     "c": {
+      "label": "Speaker 4",
+      "options": [
+       "a humanistic psychologist",
+       "a behaviorist",
+       "Freud"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Behaviorists explained action by the environment, not by free choice.",
+       "2": "Freud saw people as pushed by hidden forces, not as free."
+      }
+     }
+    },
+    "model": "Speaker 1 sounds like a behaviorist, speaker 3 like Freud and speaker 4 like a humanistic psychologist."
+   }
+  },
+  {
+   "id": "ips-psychology-history-10",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Speaker 2 is closest to which thinker?",
+   "stimulus": "psychology-history-s3",
+   "options": [
+    "Edward Titchener, who listed the mind’s elements",
+    "B. F. Skinner, who studied behavior and its results",
+    "Max Wertheimer, who studied whole patterns",
+    "William James, who asked what the mind is for"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Functionalism asks about function: what is it for?",
+    "options": [
+     "Titchener asked what the mind is made of.",
+     "Skinner did study results, but speaker 2 asks about usefulness in life, the older functionalist question.",
+     "His question was how we see wholes.",
+     "Right: \"What use is it?\" is the functionalist question."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-11",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pair of speakers would disagree most about whether her inner life can be studied by science?",
+   "stimulus": "psychology-history-s3",
+   "options": [
+    "Speakers 2 and 3",
+    "Speakers 1 and 4",
+    "Speakers 3 and 4",
+    "Speakers 2 and 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Humanistic psychologists reacted against behaviorism because it left out the person’s own experience.",
+    "options": [
+     "Both are willing to talk about the mind.",
+     "Right: speaker 1 sets feelings aside, while speaker 4 puts her experience first.",
+     "They disagree about freedom, but both take inner life seriously.",
+     "Neither one rules out the mind."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-12",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happened in Leipzig, Germany, in 1879?",
+   "options": [
+    "Sigmund Freud published his book on dreams",
+    "The American Psychological Association was founded",
+    "Wilhelm Wundt opened a laboratory for psychology",
+    "Ivan Pavlov began his work with dogs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Questions about the mind are ancient. The laboratory made psychology an experimental science.",
+    "options": [
+     "That was in Vienna, dated 1900.",
+     "That happened in the United States in 1892.",
+     "Right: it is the usual starting date of psychology as a separate science.",
+     "Pavlov worked in Russia, and that work came later."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-13",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A string of small lights turns on and off one after another, and you see one light moving. Which school was most interested in this?",
+   "options": [
+    "Gestalt psychology",
+    "Behaviorism",
+    "Psychoanalysis",
+    "Humanistic psychology"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Wertheimer began with this kind of apparent movement. The whole has a quality that the parts lack.",
+    "options": [
+     "Right: you see a whole (movement) that is in none of the separate lights.",
+     "What you see is a private experience, which behaviorists avoided.",
+     "Freud’s interest was in hidden wishes, not in moving lights.",
+     "That school dealt with growth and choice."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-14",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about people in psychology’s history are true? Select all that apply.",
+   "options": [
+    "Mary Whiton Calkins finished the work for a PhD, but Harvard refused her the degree because she was a woman",
+    "William James was the first person to earn a PhD in psychology in Germany",
+    "John B. Watson urged psychologists to rely on introspection",
+    "Francis Cecil Sumner was the first Black American to earn a PhD in psychology"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The field kept many people out. Those who got in anyway changed it.",
+    "options": [
+     "Right. She became the first woman president of the American Psychological Association in 1905.",
+     "James trained as a physician at Harvard. He is known for teaching and for his 1890 textbook.",
+     "He urged them to drop it.",
+     "Right: in 1920. He later led the psychology department at Howard University."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-15",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Behaviorists criticized structuralism. Which objection is theirs? Select all that apply.",
+   "options": [
+    "It ignored the free will of the person",
+    "It ignored hidden wishes from childhood",
+    "Its data were private, so others could not check them",
+    "It paid too much attention to animals"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Behaviorism wanted data that anyone in the room could record.",
+    "options": [
+     "That is a humanistic objection, and it was aimed at behaviorism itself.",
+     "That would be Freud’s complaint.",
+     "Right: a report about one’s own mind has no outside observer.",
+     "Structuralists studied trained adults. Behaviorists were the ones who used animals."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-16",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How did the computer help to bring the mind back into psychology?",
+   "options": [
+    "It let researchers see thoughts directly on a screen",
+    "It proved that the brain is built like a computer",
+    "It made experiments with people unnecessary",
+    "It showed how hidden steps could be studied through input and output"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the steps inside a machine can be studied scientifically, so can the steps inside a mind.",
+    "options": [
+     "No computer shows thoughts.",
+     "It was a comparison. Brains and computers differ in many ways.",
+     "Experiments with people became more common, not less.",
+     "Right: a program’s inner steps can be worked out from what goes in and what comes out."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-history-17",
+   "unit": "psychology-science",
+   "topic": "psychology-history",
+   "type": "numeric",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Wundt opened his laboratory in 1879. Watson published his behaviorist article in 1913. How many years apart are they?",
+   "why": {
+    "correct": "1913 − 1879 = 34 years. The first big turn in the field came within one working life."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1913,
+      1879
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "Check the subtraction: 1879 + 34 = 1913."
+     }
+    ]
+   }
+  }
+ ]
+}
