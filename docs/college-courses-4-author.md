@@ -41,3 +41,17 @@ list the fact as not confirmed. Spend searches on health facts, statistics and s
 Map edits go through `concepts(...)` (it locks the file) or a short script holding the same lock.
 **Outline file:** read `docs/college-courses-4-reviews/<key>-outline.md` before you write: the points each topic must fold in, the order traps and the dated reference facts. Its `everydayWords` are
 allowed in the map only when the word is a concept's term or alias there; otherwise a plain word needs no entry.
+
+## Notes for Calculus
+(first author, chapters 1 and 2, 2026-12-30; the scripts of those chapters are gone, their JSON is the example)
+- **Graphs:** `scripts/college_calculus.py` (header is the guide): `Graph(x0, x1, y0, y1, box)` with grid, axes, curve, dot (open or filled), line, under, label. Every curve comes from its real equation.
+  Keep the box top at 54 or more so the y label misses the heading. Browsers draw ² ³ θ π √ −, but not a raised minus one: write "the inverse", not f⁻¹, in a picture.
+- **Second working:** `check('collegecalculus', topic, {item number: value or expression})` compares every typed or numeric key with an answer you worked out another way. Use it on each topic.
+- **`expr` items count as problems.** Exact numbers are `expr` too: key `pi/3` or `-sqrt(2)/2`, with "Give the exact value" in the question (a rounded decimal gets its own hint). `num` takes one typed number or a/b.
+- **The grader accepts any equal form, so the starting form is "right" as well.** If the question gives a formula and asks for a simpler one, add `forbid=['(']`, `['|','abs']`, `['ln','log']`:
+  an equal answer that still holds one of these is sent back, not marked. Otherwise ask for something the question does not show.
+- `domain` must keep the key real and finite. Several variables: `vars=['x','h']`. Typed `log` is accepted for ln with a note, `log2(x)` and `log_2(x)` work, and a phone's capital X is read as x.
+- Limits that are infinite or do not exist: use `one` or `fill`, no typed answer. A key of 0 needs `tol`.
+- In notes write `\lt` and `\gt` inside math (a bare < is read as a tag by the word count). Use raw strings for notes.
+- Formulas do not count toward the 700 words of a notes page, so a page that looks long can fail.
+- Numeric keys: `R('value', 'arctan(x)', 0.5)` evaluates any expression at a number, and arguments nest.
