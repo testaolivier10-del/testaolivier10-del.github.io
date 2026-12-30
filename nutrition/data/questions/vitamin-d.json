@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "vitamin-d-s1": {
+   "kind": "quantitative",
+   "title": "A year in Edinburgh",
+   "text": "Forty adults in Scotland, at 56° north, have their 25-hydroxyvitamin D measured four times. They take no pills.",
+   "invented": true,
+   "table": {
+    "caption": "Vitamin D status through the year (invented data for practice)",
+    "cols": [
+     "Month",
+     "Average (nmol/L)",
+     "People below 30 nmol/L"
+    ],
+    "rows": [
+     [
+      "March",
+      "31",
+      "18"
+     ],
+     [
+      "June",
+      "48",
+      "6"
+     ],
+     [
+      "September",
+      "62",
+      "2"
+     ],
+     [
+      "December",
+      "42",
+      "9"
+     ]
+    ]
+   }
+  },
+  "vitamin-d-s2": {
+   "kind": "quantitative",
+   "title": "Vitamin D on a plate",
+   "text": "For adults up to 70, the RDA is 15 mcg (600 IU). One mcg is 40 IU.",
+   "source": "NIH Office of Dietary Supplements, vitamin D fact sheet for health professionals (read December 2026)",
+   "table": {
+    "caption": "Vitamin D in five foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Vitamin D (mcg)"
+    ],
+    "rows": [
+     [
+      "Rainbow trout, farmed, cooked",
+      "3 oz",
+      "16.2"
+     ],
+     [
+      "Sockeye salmon, cooked",
+      "3 oz",
+      "14.2"
+     ],
+     [
+      "Mushrooms treated with ultraviolet light",
+      "1/2 cup",
+      "9.2"
+     ],
+     [
+      "Milk, 2%, fortified",
+      "1 cup",
+      "2.9"
+     ],
+     [
+      "Breakfast cereal, fortified",
+      "1 serving",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "vitamin-d-s3": {
+   "kind": "quantitative",
+   "title": "Bone and a pill",
+   "text": "VITAL gave 25,871 adults in the US 50 mcg of vitamin D3 a day or a placebo for about 5 years. They were not chosen for low vitamin D.",
+   "source": "VITAL, as summarized by the NIH Office of Dietary Supplements (read December 2026)",
+   "table": {
+    "caption": "Findings of a large trial",
+    "cols": [
+     "Question",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Fewer broken bones of any kind?",
+      "No"
+     ],
+     [
+      "Fewer hip fractures?",
+      "No"
+     ],
+     [
+      "Fewer new cancers?",
+      "No"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vitamin-d-1",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the active form of vitamin D do in the gut?",
+   "options": [
+    "It raises calcium absorption",
+    "It digests the fat of a meal",
+    "It kills harmful bacteria",
+    "It turns calcium into bone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also raises the absorption of phosphate. Bone needs both.",
+    "options": [
+     "Right: gut cells then make more of the carriers for it.",
+     "Enzymes from the pancreas do this.",
+     "Stomach acid and immune cells do more of that.",
+     "Bone cells do that, far from the gut."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-2",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the group was below 30 nmol/L in March?",
+   "stimulus": "vitamin-d-s1",
+   "why": {
+    "correct": "$\\frac{18}{40} \\times 100 = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        40
+       ]
+      },
+      "why": "That is September. March has 18 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-3",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the level highest in September and not in June?",
+   "stimulus": "vitamin-d-s1",
+   "options": [
+    "Food holds more vitamin D in fall",
+    "The September sun is stronger than the June sun",
+    "A summer of sun has added up by then",
+    "Blood tests are more exact in fall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The low point follows in the same way: at the end of winter, not at its start.",
+    "options": [
+     "Food changes little through the year.",
+     "It is weaker.",
+     "Right: the skin makes it from spring on, and the body stores it.",
+     "The test does not depend on the season."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-4",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many US labs report ng/mL. One ng/mL is 2.5 nmol/L. What is the March average in ng/mL?",
+   "stimulus": "vitamin-d-s1",
+   "why": {
+    "correct": "$\\frac{31}{2.5} = 12.4$ ng/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      31,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "ng/mL",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        31,
+        2.5
+       ]
+      },
+      "why": "You multiplied. The number in ng/mL is the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-5",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cups of the milk would it take to reach the RDA? Write the calculation.",
+   "stimulus": "vitamin-d-s2",
+   "why": {
+    "correct": "$\\frac{15}{2.9} = 5.2$ cups."
+   },
+   "setup": {
+    "answer": "15 / 2.9",
+    "mistakes": [
+     {
+      "expr": "2.9 * 1/15",
+      "why": "You turned the fraction around. Ask how often 2.9 fits into 15."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       15,
+       2.9
+      ]
+     },
+     "prob": false,
+     "tol": 0.06
+    }
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-6",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A jar of pills says 25 mcg. How many IU is that, and how does it compare with the UL of 100 mcg?",
+   "stimulus": "vitamin-d-s2",
+   "options": [
+    "25 IU, which is far below the UL",
+    "0.6 IU, far below the UL",
+    "1,000 IU, above the UL",
+    "1,000 IU, a quarter of the UL"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Labels give mcg first and may add IU.",
+    "options": [
+     "IU and mcg are different units.",
+     "You divided by 40. Multiply.",
+     "The UL is 4,000 IU.",
+     "Right: 25 × 40 = 1,000, and the UL is 100 mcg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-7",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these foods show about vitamin D in a usual diet?",
+   "stimulus": "vitamin-d-s2",
+   "options": [
+    "It is easy to get enough from the foods most people eat",
+    "Few foods have much without fortification",
+    "Plants are the best source",
+    "Milk has it by nature in large amounts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People in the US get about 4 to 5 mcg a day from food. Sun and pills add the rest.",
+    "options": [
+     "Most foods have none.",
+     "Right: without fish or fortified foods, food gives little.",
+     "Apart from treated mushrooms, plants have almost none.",
+     "It is added."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-8",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Vitamin D is needed for bone. How can the pill have failed to prevent fractures?",
+   "stimulus": "vitamin-d-s3",
+   "options": [
+    "Vitamin D has no effect on the calcium in the gut",
+    "The pills held no vitamin D",
+    "Most people in it already had enough",
+    "Five years is too short for a bone to break"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The trial tested extra vitamin D, not the cure of a lack.",
+    "options": [
+     "It does. A lack causes soft bones.",
+     "They held 50 mcg.",
+     "Right: more of a nutrient does not help once the need is met.",
+     "Many bones broke in both groups."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-9",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which person can least rely on this result?",
+   "stimulus": "vitamin-d-s3",
+   "options": [
+    "A person with a very low level",
+    "A healthy office worker of 55",
+    "A healthy retired teacher of 66",
+    "An adult with an average blood level"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask of each trial: who was in it?",
+    "options": [
+     "Right: such people were not the ones studied, and they benefit from treatment.",
+     "People like this made up the trial.",
+     "This person fits the trial well.",
+     "The average person in the trial was like that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-10",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A healthy man of 40 reads that the Endocrine Society does not advise extra vitamin D beyond the RDA for people like him. For whom does it suggest a supplement?",
+   "stimulus": "vitamin-d-s3",
+   "options": [
+    "For healthy adults from 19 to 74 who spend time outdoors",
+    "For children, pregnant women and people from 75 up",
+    "For people who run marathons",
+    "For nobody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Groups of experts read the same trials and still differ in detail. The RDA of 15 mcg holds for the man either way.",
+    "options": [
+     "This is the group for which it does not.",
+     "Right: it names people with prediabetes as well.",
+     "They are not a group of their own in this advice.",
+     "It names several groups."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-11",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An office worker sits at a sunny window for hours each day but goes out little. What does this do for vitamin D?",
+   "options": [
+    "It is as good as an hour outdoors",
+    "Almost nothing, since glass stops the useful light",
+    "It breaks down the vitamin D from food",
+    "It doubles the need for vitamin D"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same holds for a car with closed windows.",
+    "options": [
+     "The warmth and the light come through, but not the part that counts.",
+     "Right: ultraviolet B does not pass through window glass.",
+     "Food vitamin D is in the blood and liver, not at the window.",
+     "The need does not change."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-12",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these statements about vitamin D and health are supported by trials? Select all that apply.",
+   "options": [
+    "Extra vitamin D lifts depression in most people",
+    "More than the RDA prevents falls in healthy older adults",
+    "Treating a severe lack heals rickets",
+    "High doses keep prediabetes from turning into diabetes for certain"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Low levels go along with many illnesses. Often the illness keeps people indoors, so the low level comes second.",
+    "options": [
+     "Not right: trials found no benefit.",
+     "Not right: a US expert panel found no reduction.",
+     "Right: this has been clear for a century.",
+     "Not right: any effect is small and not certain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-13",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has 60 nmol/L at the end of summer. In winter the level falls by about 20% a month. What is it after 3 months?",
+   "why": {
+    "correct": "$60 \\times 0.8 \\times 0.8 \\times 0.8 = 30.7$ nmol/L, just above the line of 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/L",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        60,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "You took off the same 12 each month. Each month takes 20% of what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-14",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the path from sun to bone.",
+   "why": {
+    "correct": "Vitamin D from food joins the path at the liver."
+   },
+   "specific": {
+    "frame": "Ultraviolet light turns a form of cholesterol in the ___ into vitamin D3. The ___ makes 25-hydroxyvitamin D from it. The ___ make the active form, calcitriol.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "skin",
+       "eye"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The eye catches light for sight. It makes no vitamin D for the body."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "liver",
+       "stomach"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The stomach has no part in this."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "kidneys",
+       "lungs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The last step is in the kidneys."
+      }
+     }
+    },
+    "model": "Ultraviolet light turns a form of cholesterol in the skin into vitamin D3. The liver makes 25-hydroxyvitamin D from it. The kidneys make the active form, calcitriol."
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-15",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a higher risk of too little vitamin D? Select all that apply.",
+   "options": [
+    "A baby fed only with human milk and no drops",
+    "A person who wears clothes that cover nearly all skin",
+    "A person who eats trout twice a week",
+    "A person with dark skin in the far north",
+    "A gardener in Florida",
+    "A person who drinks fortified milk each day"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Older age, little time outdoors, poor fat absorption and obesity are further reasons.",
+    "options": [
+     "Right: human milk has little of it.",
+     "Right: ultraviolet light cannot reach the skin.",
+     "Not right: trout is one of the best sources.",
+     "Right: the pigment lets less of the light through, and winters are long.",
+     "Not right: much sun all year.",
+     "Not right: this adds a steady amount."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-16",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A toddler has bowed legs, sore bones and a low level of vitamin D. An X-ray shows that the ends of the bones are wide and soft. What has gone wrong?",
+   "options": [
+    "The bones are broken in many places",
+    "The collagen is missing",
+    "Too much calcium has settled in the bones",
+    "The new bone has not hardened"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is rickets. It heals when a doctor treats the lack.",
+    "options": [
+     "Soft and broken are different things.",
+     "It is there. It has not hardened.",
+     "Then they would be dense.",
+     "Right: without enough calcium and phosphate from the gut, mineral is missing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-d-17",
+   "unit": "bone-nutrients",
+   "topic": "vitamin-d",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does too much vitamin D harm the kidneys?",
+   "options": [
+    "The vitamin itself blocks the kidneys like sand",
+    "It makes the kidneys produce more urea",
+    "It raises blood calcium too far",
+    "It uses up the water of the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It comes from pills in very high amounts, and not from sunlight. The skin breaks down what is too much.",
+    "options": [
+     "It is present in tiny amounts.",
+     "Urea comes from protein.",
+     "Right: mineral then settles in the kidneys, and high blood calcium is the main danger.",
+     "High calcium can cause thirst, but that is not the first cause."
+    ]
+   }
+  }
+ ]
+}
