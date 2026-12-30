@@ -1,0 +1,567 @@
+{
+ "stimuli": {
+  "polar-tangents-s1": {
+   "kind": "visual",
+   "title": "The curve $r = 2 + \\cos\\theta$",
+   "text": "The picture shows the curve with four of its tangents.",
+   "source": "Computed for practice",
+   "figure": "polar-tangents-oval"
+  },
+  "polar-tangents-s2": {
+   "kind": "quantitative",
+   "title": "A robot that homes in",
+   "text": "A robot drives toward a beacon at the pole. Its path is $r = 10e^{-\\theta/2}$, in meters, starting at $\\theta = 0$.",
+   "invented": true,
+   "table": {
+    "caption": "A robot that homes in (invented data for practice)",
+    "cols": [
+     "$\\theta$",
+     "0",
+     "$\\frac{\\pi}{2}$",
+     "$\\pi$",
+     "$\\frac{3\\pi}{2}$"
+    ],
+    "rows": [
+     [
+      "$r$ (m)",
+      "10",
+      "4.56",
+      "2.08",
+      "0.95"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-polar-tangents-1",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ at $\\theta = \\frac{\\pi}{2}$.",
+   "stimulus": "polar-tangents-s1",
+   "why": {
+    "correct": "$r = 2$ and $\\frac{dr}{d\\theta} = -\\sin\\theta = -1$. So $\\frac{dy}{d\\theta} = -1 \\cdot 1 + 2 \\cdot 0 = -1$ and $\\frac{dx}{d\\theta} = -1 \\cdot 0 - 2 \\cdot 1 = -2$. The slope is $\\frac{-1}{-2} = \\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1/2",
+    "mistakes": [
+     {
+      "expr": "-1",
+      "why": "That is $\\frac{dr}{d\\theta}$. It says how the distance changes, not how steep the curve is."
+     },
+     {
+      "expr": "2",
+      "why": "The quotient is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-2",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At $\\theta = 0$, $\\frac{dr}{d\\theta} = 0$. What is the tangent there?",
+   "stimulus": "polar-tangents-s1",
+   "options": [
+    "Horizontal, since the derivative is 0",
+    "It has the slope 3",
+    "Vertical",
+    "There is no tangent at this point"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If $r$ is largest or smallest, the tangent is perpendicular to the ray. At $\\theta = 0$ the ray is horizontal.",
+    "options": [
+     "$\\frac{dr}{d\\theta} = 0$ only says that the distance from the pole does not change for a moment.",
+     "3 is $\\frac{dy}{d\\theta}$. The bottom of the quotient is 0.",
+     "Right: $\\frac{dx}{d\\theta} = 0$ and $\\frac{dy}{d\\theta} = r = 3 \\ne 0$.",
+     "The curve is smooth there. The slope is not a number, but the tangent exists."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-3",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $\\frac{dy}{d\\theta}$ for this curve in terms of $\\cos\\theta$. Type $c$ for $\\cos\\theta$.",
+   "stimulus": "polar-tangents-s1",
+   "why": {
+    "correct": "$y = 2\\sin\\theta + \\sin\\theta\\cos\\theta$, so $\\frac{dy}{d\\theta} = 2\\cos\\theta + \\cos^2\\theta - \\sin^2\\theta = 2c + c^2 - (1 - c^2)$."
+   },
+   "expr": {
+    "answer": "2c^2+2c-1",
+    "vars": [
+     "c"
+    ],
+    "domain": [
+     -1,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "2c+1",
+      "why": "$\\cos^2\\theta - \\sin^2\\theta$ is not 1. The sum of the squares is 1."
+     },
+     {
+      "expr": "2c^2-2c-1",
+      "why": "The derivative of $2\\sin\\theta$ is $+2\\cos\\theta$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-4",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the largest $y$ on the curve? Round to two decimals.",
+   "stimulus": "polar-tangents-s1",
+   "why": {
+    "correct": "$2c^2 + 2c - 1 = 0$ gives $c = \\frac{-1 + \\sqrt{3}}{2} \\approx 0.366$ (the other solution is below $-1$). Then $\\sin\\theta \\approx 0.931$, $r \\approx 2.366$ and $y \\approx 2.20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "(2+cos(x))*sin(x)",
+      {
+       "fn": "value",
+       "args": [
+        "arccos(x)",
+        {
+         "fn": "value",
+         "args": [
+          "(sqrt(3)-1)/2",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the height at $\\theta = \\frac{\\pi}{2}$, but there the curve still rises to the right."
+     },
+     {
+      "value": 2.37,
+      "why": "That is $r$ at the highest point. Multiply by $\\sin\\theta$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-5",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the slope of the path at the start?",
+   "stimulus": "polar-tangents-s2",
+   "why": {
+    "correct": "$r = 10$ and $r' = -5$ at $\\theta = 0$. So $\\frac{dy}{d\\theta} = -5 \\cdot 0 + 10 \\cdot 1 = 10$ and $\\frac{dx}{d\\theta} = -5 \\cdot 1 - 10 \\cdot 0 = -5$. The slope is $-2$."
+   },
+   "expr": {
+    "answer": "-2",
+    "mistakes": [
+     {
+      "expr": "-5",
+      "why": "That is $r'$. Work with $x$ and $y$."
+     },
+     {
+      "expr": "-1/2",
+      "why": "The quotient is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-6",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the acute angle between the path and the line to the beacon, in degrees? Round to one decimal.",
+   "stimulus": "polar-tangents-s2",
+   "why": {
+    "correct": "$\\frac{|r|}{|r'|} = \\frac{10e^{-\\theta/2}}{5e^{-\\theta/2}} = 2$, so the angle is $\\arctan 2 \\approx 63.4^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arctan(x)*180/pi",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 26.6,
+      "why": "You used $\\frac{r'}{r}$. The formula has $r$ on top."
+     },
+     {
+      "value": 1.11,
+      "why": "That is the angle in radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-7",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this angle change while the robot drives?",
+   "stimulus": "polar-tangents-s2",
+   "options": [
+    "It grows, because the turns get tighter",
+    "It shrinks to 0, because the robot gets to the beacon",
+    "It stays the same",
+    "It goes up and down with each turn"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The angle depends only on the quotient of $r$ and $r'$.",
+    "options": [
+     "The turns get tighter in proportion to $r$. The angle does not notice.",
+     "Both $r$ and $r'$ go to 0, but their quotient does not change.",
+     "Right: $\\frac{r}{r'} = -2$ for each $\\theta$. An exponential spiral crosses all rays at the same angle.",
+     "No sine or cosine is left in the quotient."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-8",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far from the beacon is the robot after one full turn, in meters? Round to two decimals.",
+   "stimulus": "polar-tangents-s2",
+   "why": {
+    "correct": "$r(2\\pi) = 10e^{-\\pi} \\approx 0.43$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "10*exp(-x/2)",
+      {
+       "fn": "value",
+       "args": [
+        "2*pi",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 2.08,
+      "why": "That is half a turn, $\\theta = \\pi$."
+     },
+     {
+      "value": 6.07,
+      "why": "That is one radian, not one turn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-9",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of the spiral $r = \\theta$ at $\\theta = \\pi$.",
+   "why": {
+    "correct": "$r = \\pi$, $r' = 1$. $\\frac{dy}{d\\theta} = \\sin\\pi + \\pi\\cos\\pi = -\\pi$ and $\\frac{dx}{d\\theta} = \\cos\\pi - \\pi\\sin\\pi = -1$. The slope is $\\pi$."
+   },
+   "expr": {
+    "answer": "pi",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is $r'$, not the slope."
+     },
+     {
+      "expr": "-pi",
+      "why": "Both parts are negative: $\\frac{-\\pi}{-1} = \\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-10",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of $r = 4\\sin\\theta$ at $\\theta = \\frac{\\pi}{3}$. Give the exact value.",
+   "why": {
+    "correct": "$y = 4\\sin^2\\theta$ and $x = 4\\sin\\theta\\cos\\theta = 2\\sin 2\\theta$. So the slope is $\\frac{4\\sin 2\\theta}{4\\cos 2\\theta} = \\tan 2\\theta = \\tan\\frac{2\\pi}{3} = -\\sqrt{3}$."
+   },
+   "expr": {
+    "answer": "-sqrt(3)",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "That is $\\frac{dr}{d\\theta} = 4\\cos\\frac{\\pi}{3}$."
+     },
+     {
+      "expr": "sqrt(3)",
+      "why": "That is the slope of the ray. The tangent has the slope $\\tan\\frac{2\\pi}{3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-11",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the largest $y$ on the cardioid $r = 1 + \\cos\\theta$. Give the exact value.",
+   "why": {
+    "correct": "$y = \\sin\\theta + \\frac{1}{2}\\sin 2\\theta$, so $\\frac{dy}{d\\theta} = \\cos\\theta + \\cos 2\\theta = 0$ at $\\theta = \\frac{\\pi}{3}$. There $r = \\frac{3}{2}$ and $y = \\frac{3}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3\\sqrt{3}}{4} \\approx 1.30$."
+   },
+   "expr": {
+    "answer": "3sqrt(3)/4",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is the height at $\\theta = \\frac{\\pi}{2}$. The curve gets higher before that."
+     },
+     {
+      "expr": "3/2",
+      "why": "That is $r$ at the highest point. Multiply by $\\sin\\frac{\\pi}{3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-12",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The curve $r = 1 - 2\\sin\\theta$ runs through the pole twice in one turn. Find the smaller positive angle of a tangent there.",
+   "why": {
+    "correct": "$1 - 2\\sin\\theta = 0$ gives $\\theta = \\frac{\\pi}{6}$ and $\\frac{5\\pi}{6}$. Since $r' = -2\\cos\\theta \\ne 0$ there, the lines $\\theta = \\frac{\\pi}{6}$ and $\\theta = \\frac{5\\pi}{6}$ are the tangents at the pole."
+   },
+   "expr": {
+    "answer": "pi/6",
+    "lhs": "\\theta =",
+    "mistakes": [
+     {
+      "expr": "pi/3",
+      "why": "$\\sin\\frac{\\pi}{3}$ is $\\frac{\\sqrt{3}}{2}$, not $\\frac{1}{2}$."
+     },
+     {
+      "expr": "5pi/6",
+      "why": "This is the other one. The question asks for the smaller angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-13",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many different lines touch the rose $r = \\cos 2\\theta$ at the pole?",
+   "options": [
+    "Two",
+    "Four, one for each zero between 0 and $2\\pi$",
+    "One",
+    "Eight, two for each of the petals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the zeros of $r$, then sort out angles that differ by $\\pi$.",
+    "options": [
+     "Right: $\\cos 2\\theta = 0$ at $\\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\frac{5\\pi}{4}, \\frac{7\\pi}{4}$. Opposite angles give the same line.",
+     "$\\theta = \\frac{\\pi}{4}$ and $\\theta = \\frac{5\\pi}{4}$ are the same line.",
+     "The petals come in from different directions.",
+     "Neighboring petals share their tangents."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-14",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $\\frac{dr}{d\\theta}$ tell you?",
+   "options": [
+    "The slope of the tangent to the curve in the $xy$-plane",
+    "The angle of the tangent",
+    "How fast the point moves along the curve",
+    "How fast the distance from the pole changes as you turn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Test each idea with a circle around the pole, where $\\frac{dr}{d\\theta} = 0$.",
+    "options": [
+     "The slope is $\\frac{dy}{dx}$. A circle around the pole has $\\frac{dr}{d\\theta} = 0$ everywhere, and its tangent still turns.",
+     "You need $r$ as well to find it.",
+     "For that you also need $r$ and the speed of the turning.",
+     "Right: positive means that the point moves away."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-15",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which angle $\\psi$ does the spiral $r = \\theta^2$ cut the ray $\\theta = 2$? Give the exact value between 0 and $\\frac{\\pi}{2}$.",
+   "why": {
+    "correct": "$r = 4$ and $r' = 2\\theta = 4$, so $\\tan\\psi = \\frac{4}{4} = 1$ and $\\psi = \\frac{\\pi}{4}$."
+   },
+   "expr": {
+    "answer": "pi/4",
+    "lhs": "\\psi =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is $\\tan\\psi$. Take the arctangent."
+     },
+     {
+      "expr": "2",
+      "why": "2 is the angle of the ray itself, not the angle between ray and tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-16",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At some angle, $\\frac{dx}{d\\theta} = 0$ and $\\frac{dy}{d\\theta} = 0$ for a polar curve. Which conclusions are safe? Select all that apply.",
+   "options": [
+    "The tangent is horizontal",
+    "The curve has a sharp point there",
+    "You need a limit of the slope to decide",
+    "The point is the highest one of the curve"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Since $\\left(\\frac{dx}{d\\theta}\\right)^2 + \\left(\\frac{dy}{d\\theta}\\right)^2 = r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2$, both are 0 only if $r = 0$ and $\\frac{dr}{d\\theta} = 0$.",
+    "options": [
+     "It may be, but the quotient says nothing yet.",
+     "For the cardioid that is true. For other curves it need not be.",
+     "Right: the quotient is a zero over zero form.",
+     "For the cardioid $r = 1 + \\cos\\theta$ this happens at the pole."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-tangents-17",
+   "unit": "parametric-polar",
+   "topic": "polar-tangents",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you find the slope of a polar curve?",
+   "why": {
+    "correct": "The angle is the parameter, and you use the slope rule for parametric curves."
+   },
+   "specific": {
+    "frame": "Write x = ___ and y = r sin θ, where r depends on θ. Differentiate both with ___. Then the slope is ___.",
+    "slots": {
+     "a": {
+      "label": "x",
+      "options": [
+       "r cos θ",
+       "r + cos θ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "r is multiplied by the cosine."
+      }
+     },
+     "b": {
+      "label": "Rule",
+      "options": [
+       "the product rule",
+       "the constant multiple rule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "r is not a constant. It changes with θ."
+      }
+     },
+     "c": {
+      "label": "Slope",
+      "options": [
+       "dy/dθ divided by dx/dθ",
+       "dr/dθ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the rate of the distance from the pole."
+      }
+     }
+    },
+    "model": "Write x = r cos θ and y = r sin θ, where r depends on θ. Differentiate both with the product rule. Then the slope is dy/dθ divided by dx/dθ."
+   }
+  }
+ ]
+}

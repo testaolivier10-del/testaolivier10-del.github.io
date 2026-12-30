@@ -1,0 +1,72 @@
+{
+ "topic": "polar-tangents",
+ "hook": "Your car follows a road that winds around a hill. The distance to the top stays the same for a moment. Are you driving straight ahead on level ground, north, or east? The change of distance alone cannot tell you. For the direction you need the angle too.",
+ "prereq": [
+  {
+   "q": "What is $\\frac{dy}{dx}$ for $x = f(t)$, $y = g(t)$?",
+   "options": [
+    "$\\frac{g'(t)}{f'(t)}$",
+    "$\\frac{f'(t)}{g'(t)}$",
+    "$g'(t) \\cdot f'(t)$"
+   ],
+   "correct": 0,
+   "why": "Divide the rate of $y$ by the rate of $x$.",
+   "review": "parametric-calculus"
+  },
+  {
+   "q": "Where does $r = 1 + \\cos\\theta$ run through the pole?",
+   "options": [
+    "At $\\theta = \\pi$",
+    "At $\\theta = 0$",
+    "At $\\theta = \\frac{\\pi}{2}$"
+   ],
+   "correct": 0,
+   "why": "$\\cos\\pi = -1$.",
+   "review": "polar-graphs"
+  }
+ ],
+ "figure": {
+  "figure": "polar-tangents-oval",
+  "caption": "The highest point is not straight above the pole. At θ = π/2 the curve still rises to the right."
+ },
+ "chain": [
+  {
+   "cause": "Take θ as the parameter",
+   "effect": "x = r cos θ and y = r sin θ"
+  },
+  {
+   "cause": "Differentiate with the product rule",
+   "effect": "you get dx/dθ and dy/dθ"
+  },
+  {
+   "cause": "Divide",
+   "effect": "you get the slope dy/dx"
+  },
+  {
+   "cause": "Look at r = 0",
+   "effect": "the slope is tan θ, so the ray itself is the tangent"
+  }
+ ],
+ "ideas": [
+  "$\\frac{dy}{dx} = \\frac{r'\\sin\\theta + r\\cos\\theta}{r'\\cos\\theta - r\\sin\\theta}$, with $r' = \\frac{dr}{d\\theta}$.",
+  "You do not have to learn this by heart. Write $x$ and $y$ with $\\theta$ and differentiate.",
+  "At the pole: if $r = 0$ and $r' \\ne 0$ at $\\theta = \\alpha$, the line $\\theta = \\alpha$ is a tangent.",
+  "The angle $\\psi$ between the ray and the tangent has $\\tan\\psi = \\frac{r}{r'}$.",
+  "Highest point: solve $\\frac{dy}{d\\theta} = 0$, not $\\frac{dr}{d\\theta} = 0$."
+ ],
+ "misconception": {
+  "wrong": "The slope of a polar curve is $\\frac{dr}{d\\theta}$.",
+  "right": "Take the circle $r = 5$. There $\\frac{dr}{d\\theta} = 0$ for each $\\theta$, but its tangent is horizontal only at the top and at the bottom."
+ },
+ "check": [
+  "ccl-polar-tangents-14",
+  "ccl-polar-tangents-1",
+  "ccl-polar-tangents-2",
+  "ccl-polar-tangents-3",
+  "ccl-polar-tangents-9",
+  "ccl-polar-tangents-10",
+  "ccl-polar-tangents-12",
+  "ccl-polar-tangents-16"
+ ],
+ "summary": "A polar curve is a parametric curve with the angle as the parameter: x = r cos θ, y = r sin θ. So its slope is dy/dθ divided by dx/dθ, and both need the product rule. At the pole the rays with r = 0 are the tangents. The derivative dr/dθ alone tells you only whether the curve moves away from the pole."
+}
