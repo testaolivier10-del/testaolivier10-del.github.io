@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "phospholipids-sterols-s1": {
+   "kind": "quantitative",
+   "title": "Shaking up a dressing",
+   "text": "Four jars get the same oil and vinegar and are shaken for 30 seconds. A cook writes down how long it takes until a clear layer of oil is back on top.",
+   "invented": true,
+   "table": {
+    "caption": "How long the mix holds (invented data for practice)",
+    "cols": [
+     "Added to the jar",
+     "Minutes until the oil layer is back"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "2"
+     ],
+     [
+      "A spoon of sugar",
+      "2"
+     ],
+     [
+      "A spoon of mustard",
+      "45"
+     ],
+     [
+      "One egg yolk",
+      "more than 600"
+     ]
+    ]
+   }
+  },
+  "phospholipids-sterols-s2": {
+   "kind": "quantitative",
+   "title": "Cholesterol and saturated fat",
+   "text": "Usual amounts in five foods. The Daily Value for cholesterol is 300 mg, and for saturated fat it is 20 g.",
+   "source": "Rounded from USDA FoodData Central",
+   "table": {
+    "caption": "Two numbers for each food",
+    "cols": [
+     "Food",
+     "Cholesterol (mg)",
+     "Saturated fat (g)"
+    ],
+    "rows": [
+     [
+      "Egg, 1 large",
+      "186",
+      "1.6"
+     ],
+     [
+      "Shrimp, cooked, 3 oz",
+      "161",
+      "under 0.5"
+     ],
+     [
+      "Cheddar, 1 oz",
+      "28",
+      "5"
+     ],
+     [
+      "Coconut oil, 1 tablespoon",
+      "0",
+      "11"
+     ],
+     [
+      "Peanut butter, 2 tablespoons",
+      "0",
+      "3"
+     ]
+    ]
+   }
+  },
+  "phospholipids-sterols-s3": {
+   "kind": "quantitative",
+   "title": "One adult, one day of cholesterol",
+   "text": "The amounts are for an invented adult whose body keeps the same amount from day to day.",
+   "invented": true,
+   "table": {
+    "caption": "In and out (invented data for practice)",
+    "cols": [
+     "Route",
+     "mg per day"
+    ],
+    "rows": [
+     [
+      "Made by the body",
+      "900"
+     ],
+     [
+      "Eaten",
+      "280"
+     ],
+     [
+      "Lost as bile acids in the stool",
+      "?"
+     ],
+     [
+      "Lost as cholesterol in the stool, from the body",
+      "550"
+     ],
+     [
+      "Used for hormones and lost with skin",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-phospholipids-sterols-1",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is special about the shape of a phospholipid?",
+   "options": [
+    "One end mixes with water and the other does not",
+    "It has four joined rings of carbon and a tiny tail",
+    "It has three tails on one glycerol",
+    "It has a sugar at each end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This split nature is what lets it build membranes and hold oil drops in water.",
+    "options": [
+     "Right: a head that likes water, and two tails that avoid it.",
+     "That describes a sterol.",
+     "That is a triglyceride. Here a head takes the third place.",
+     "There are no sugar ends in it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-2",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the purpose of the jar with sugar?",
+   "stimulus": "phospholipids-sterols-s1",
+   "options": [
+    "It proves that sugar is a lipid",
+    "It makes the dressing taste better",
+    "It speeds up the separation of oil",
+    "It shows that not every food helps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a comparison: a spoon of something without the right kind of molecule.",
+    "options": [
+     "Sugar dissolves in the vinegar and not in the oil.",
+     "Taste is not measured here.",
+     "The time is the same as with nothing.",
+     "Right: sugar has no end that mixes with oil, and it does not help."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-3",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance in the yolk does most of this work?",
+   "stimulus": "phospholipids-sterols-s1",
+   "options": [
+    "Its triglycerides",
+    "Its lecithin",
+    "Its water",
+    "Its cholesterol"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About a tenth of the weight of egg yolk is phospholipid. The proteins of the yolk help too.",
+    "options": [
+     "They are oily all over and would join the oil.",
+     "Right: the tails sit in the oil drops and the heads face the vinegar.",
+     "Water alone would join the vinegar.",
+     "Cholesterol is almost wholly hydrophobic and cannot do this alone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-4",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do small drops coated with lecithin not flow back together?",
+   "stimulus": "phospholipids-sterols-s1",
+   "options": [
+    "The coat slowly turns the oil on the outside into water",
+    "The coat makes the drops as heavy as stones",
+    "The heads face outward, so water surrounds each drop",
+    "The drops freeze when they are coated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bile works in the gut in the same way.",
+    "options": [
+     "Nothing is changed chemically.",
+     "They stay light and float in the vinegar.",
+     "Right: the oily parts of two drops no longer touch.",
+     "The mix is at room temperature."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-5",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the Daily Value for cholesterol is in one egg?",
+   "stimulus": "phospholipids-sterols-s2",
+   "why": {
+    "correct": "$\\frac{186}{300} \\times 100 = 62\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dailyValue",
+     "args": [
+      186,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        300,
+        186
+       ]
+      },
+      "why": "Divide the amount in the food by the Daily Value, and not the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-6",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which food best shows that \"no cholesterol\" does not mean \"low in saturated fat\"?",
+   "stimulus": "phospholipids-sterols-s2",
+   "options": [
+    "Coconut oil",
+    "Shrimp",
+    "Egg",
+    "Cheddar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two numbers measure different molecules and can go separate ways.",
+    "options": [
+     "Right: 0 mg of cholesterol, and 11 g of saturated fat is 55% of the Daily Value.",
+     "It shows the reverse: much cholesterol and little saturated fat.",
+     "It has plenty of cholesterol, so it does not fit the claim.",
+     "It holds both."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-7",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do coconut oil and peanut butter have no cholesterol?",
+   "stimulus": "phospholipids-sterols-s2",
+   "options": [
+    "Their cholesterol is lost when they are pressed or ground",
+    "They hold no lipids",
+    "Plants make other sterols instead",
+    "Their fat is unsaturated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Any plant food could carry the words \"no cholesterol\".",
+    "options": [
+     "It was not there to begin with.",
+     "Both are rich in triglycerides.",
+     "Right: cholesterol is the sterol of animals. Plants have at most traces.",
+     "Coconut oil is mostly saturated. This has nothing to do with cholesterol."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-8",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One serving of a snack has 2 tablespoons of peanut butter and half a tablespoon of coconut oil. Write the setup for the percent of the Daily Value for saturated fat. Then give the number.",
+   "stimulus": "phospholipids-sterols-s2",
+   "why": {
+    "correct": "$3 + \\frac{11}{2} = 8.5$ g of saturated fat, and $\\frac{8.5}{20} \\times 100 = 42.5\\%$."
+   },
+   "setup": {
+    "answer": "(3 + 11 / 2) / 20 * 100",
+    "mistakes": [
+     {
+      "expr": "(3 + 11) / 20 * 100",
+      "why": "That is a full tablespoon of coconut oil. The snack has half of one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "dailyValue",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         3,
+         5.5
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-9",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Half of the cholesterol that is eaten gets absorbed. How many milligrams come into the body each day in total?",
+   "stimulus": "phospholipids-sterols-s3",
+   "why": {
+    "correct": "$900 + 0.5 \\times 280 = 1040$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      900,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        280
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1180,
+      "why": "You counted all of the cholesterol eaten. Half of it stays in the gut."
+     },
+     {
+      "value": 140,
+      "why": "That is the part from food. Add what the body makes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-10",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many milligrams must be lost as bile acids if the total stays the same?",
+   "stimulus": "phospholipids-sterols-s3",
+   "why": {
+    "correct": "In equals out: $1040 - 550 - 40 = 450$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        900,
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          280
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        550,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          900,
+          280
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          550,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "Count just the half of the eaten cholesterol that is absorbed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-11",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "This person eats 200 mg less cholesterol a day. Blood cholesterol hardly changes. What is a good reason?",
+   "stimulus": "phospholipids-sterols-s3",
+   "options": [
+    "Food cholesterol is broken down for energy in the muscles",
+    "The body makes most of its own",
+    "The cholesterol in food goes into the hair and nails",
+    "The person has stopped absorbing fat of any kind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People differ. In some, blood cholesterol follows the diet more closely than in others.",
+    "options": [
+     "The body cannot burn cholesterol, whatever its source.",
+     "Right: food brings 140 of 1,040 mg here, and the liver adjusts.",
+     "That is not where it goes.",
+     "Nothing in the case says so."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-12",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Build a membrane.",
+   "why": {
+    "correct": "No outside force is needed. In water, phospholipids arrange themselves like this."
+   },
+   "specific": {
+    "frame": "In a cell membrane, phospholipids form ___ layers. Their ___ heads face the water, and their hydrophobic ___ meet in the middle.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "two",
+       "three"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One layer faces the inside and one the outside. That makes two."
+      }
+     },
+     "b": {
+      "label": "Heads",
+      "options": [
+       "hydrophilic",
+       "hydrophobic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The side that faces water has to mix with it."
+      }
+     },
+     "c": {
+      "label": "Middle",
+      "options": [
+       "tails",
+       "sugars"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The middle is oily and holds fatty acid tails."
+      }
+     }
+    },
+    "model": "In a cell membrane, phospholipids form two layers. Their hydrophilic heads face the water, and their hydrophobic tails meet in the middle."
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-13",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Phospholipids are essential nutrients, because every cell needs them.\" What is wrong with this argument?",
+   "options": [
+    "Cells need no phospholipids",
+    "Phospholipids are not lipids",
+    "Phospholipids are found in no food",
+    "The body can make its own"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Needed\" and \"essential in the diet\" are two different things.",
+    "options": [
+     "Every cell membrane is built from them.",
+     "They are, as the name says.",
+     "Eggs, soybeans, liver and many other foods have them.",
+     "Right: a nutrient is essential when the body needs it and cannot make enough of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-14",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two tablespoons of a spread hold 1 g of added plant sterols. After some weeks of eating it, LDL cholesterol is a little lower. How do plant sterols do this?",
+   "options": [
+    "They take the place of cholesterol in the gut",
+    "They burn cholesterol in the muscles",
+    "They turn into bile and wash the arteries",
+    "They stop the liver from making fat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trials with about 2 g a day found LDL cholesterol lower by about 8 to 10%.",
+    "options": [
+     "Right: they look alike, so less cholesterol is absorbed, and more leaves in the stool.",
+     "Cholesterol is not burned.",
+     "They are poorly absorbed and do not clean vessels.",
+     "Their action is in the gut."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-15",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these does the body make from cholesterol? Select all that apply.",
+   "options": [
+    "Bile acids",
+    "Glucose",
+    "Vitamin D in the skin",
+    "Linoleic acid"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Estrogen, testosterone and cortisol also start from cholesterol.",
+    "options": [
+     "Right: this is the main use, about half a gram a day.",
+     "Not right: the rings of cholesterol cannot be turned into sugar.",
+     "Right: sunlight changes a close relative of cholesterol in the skin.",
+     "Not right: that is a fatty acid from plants."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-16",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the three groups of lipids are right? Select all that apply.",
+   "options": [
+    "Sterols are chains with an acid end",
+    "Phospholipids make up most of the fat in food",
+    "Triglycerides form the cell membrane",
+    "Phospholipids and triglycerides both contain glycerol"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Some phospholipids are built on another molecule, but the common ones have glycerol.",
+    "options": [
+     "Not right: they are rings. Fatty acids are chains with an acid end.",
+     "Not right: triglycerides make up about 95%.",
+     "Not right: they have no head that faces water. They are stored inside cells.",
+     "Right: in a phospholipid, a head with phosphorus takes the third place."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phospholipids-sterols-17",
+   "unit": "lipids",
+   "topic": "phospholipids-sterols",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to phospholipids that are stirred into plain water with no oil?",
+   "options": [
+    "They float on top in one clear layer, as oil does",
+    "They form double layers with the tails inside",
+    "They dissolve one by one, as sugar does",
+    "They break into glycerol and fatty acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small round bubbles with such a wall are used to carry some medicines.",
+    "options": [
+     "Oil has no end that mixes with water. Phospholipids do.",
+     "Right: that hides the tails from the water on both sides.",
+     "The long tails keep them from doing that.",
+     "That needs an enzyme such as lipase, or strong acid or heat."
+    ]
+   }
+  }
+ ]
+}
