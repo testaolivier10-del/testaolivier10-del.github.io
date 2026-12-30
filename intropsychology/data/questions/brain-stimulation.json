@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "brain-stimulation-s1": {
+   "kind": "quantitative",
+   "title": "After the last session of ECT",
+   "text": "Researchers combined many studies of people whose severe depression had lifted with ECT. All those in the table then took medicine to stay well.",
+   "source": "Jelovac, Kolshus and McLoughlin, Neuropsychopharmacology, 2013",
+   "table": {
+    "caption": "Relapse after successful ECT, with medicine",
+    "cols": [
+     "Time after ECT",
+     "Share who became depressed again"
+    ],
+    "rows": [
+     [
+      "3 months",
+      "27.1%"
+     ],
+     [
+      "6 months",
+      "37.7% (newer studies)"
+     ],
+     [
+      "12 months",
+      "51.1%"
+     ]
+    ]
+   }
+  },
+  "brain-stimulation-s2": {
+   "kind": "quantitative",
+   "title": "Magnet or make-believe?",
+   "text": "In an invented trial, 120 adults with treatment-resistant depression sit in the same chair for 30 sessions. By chance, 60 get real pulses. For the other 60 the device clicks and taps but sends hardly any field into the brain.",
+   "invented": true,
+   "table": {
+    "caption": "rTMS and sham (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Clearly improved"
+    ],
+    "rows": [
+     [
+      "Real pulses",
+      "60",
+      "27"
+     ],
+     [
+      "Sham",
+      "60",
+      "12"
+     ]
+    ]
+   }
+  },
+  "brain-stimulation-s3": {
+   "kind": "text",
+   "title": "A letter from 1948",
+   "text": "",
+   "source": "Invented letter for practice",
+   "passage": "<p>\"My sister was taken for the operation in the spring. She had been restless and cried a good deal. The doctor said that it takes ten minutes. She does not cry now. She sits where one puts her. She used to paint. The hospital counts her as improved, and she has been sent home. A newspaper calls the method a miracle.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-brain-stimulation-1",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent were still well after 12 months?",
+   "stimulus": "brain-stimulation-s1",
+   "why": {
+    "correct": "$100 - 51.1 = 48.9\\%$, about half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      51.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 51.1,
+      "why": "This is the share who became depressed again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-2",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the first half year, when was the danger greatest?",
+   "stimulus": "brain-stimulation-s1",
+   "options": [
+    "In the first three months",
+    "The table does not allow an answer",
+    "It was spread evenly",
+    "In months four to six"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the plan for \"afterward\" should be ready before the last session.",
+    "options": [
+     "Right: 27 points fell into the first three months and about 11 into the next three.",
+     "Subtract the first row from the second.",
+     "Then about half of 37.7 would have come by month three.",
+     "About 11 points were added there."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-3",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Half relapse within a year, so ECT is useless.\" What does this overlook?",
+   "stimulus": "brain-stimulation-s1",
+   "options": [
+    "That a relapse is impossible with medicine",
+    "That the other half had not been ill",
+    "That medicine makes relapses more likely",
+    "Who gets ECT, and how ill they were"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A treatment that ends an episode is one thing. Preventing the next one is another task.",
+    "options": [
+     "The table shows that it happens.",
+     "All had been severely ill.",
+     "In trials, people on placebo relapsed far more often than people on medicine.",
+     "Right: these are people whom other treatments had often failed. Months of health are worth a lot, and there is a plan for the time after."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-4",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did real pulses beat the sham?",
+   "stimulus": "brain-stimulation-s2",
+   "why": {
+    "correct": "$27/60 = 45\\%$ and $12/60 = 20\\%$. The gap is $45 - 20 = 25$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        27,
+        60
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        12,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        27,
+        12
+       ]
+      },
+      "why": "This is the difference in people. Turn both into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-5",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the sham device click and tap?",
+   "stimulus": "brain-stimulation-s2",
+   "options": [
+    "To warn people that the device is on",
+    "Because clicking helps against depression",
+    "So that the staff has something to do",
+    "So that people do not know which one they get"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the placebo problem in a new form.",
+    "options": [
+     "The point is that it hardly is.",
+     "If it does, both groups get it.",
+     "This is not the reason.",
+     "Right: a machine, a chair and thirty visits raise great hopes. Both groups should have them."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-6",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At the end 80 percent of the real group and 35 percent of the sham group guess that they had real pulses. Why does this matter?",
+   "stimulus": "brain-stimulation-s2",
+   "options": [
+    "It shows that the lot was not fair",
+    "It proves that the pulses work",
+    "It means that the results have to be thrown away",
+    "The blinding may have failed in part"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good trials ask this question and report the answer.",
+    "options": [
+     "The lot decides who gets what. The guess comes at the end.",
+     "Guessing right proves nothing about depression.",
+     "They count, but one reads them with more care.",
+     "Right: people who feel the real tapping, or who feel better, guess correctly, and expectation may then add to the effect."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-7",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which operation does the letter describe?",
+   "stimulus": "brain-stimulation-s3",
+   "options": [
+    "Deep brain stimulation",
+    "A lobotomy",
+    "Split-brain surgery",
+    "Electroconvulsive therapy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Its inventor received a Nobel Prize in 1949. Many families still ask for it to be taken back.",
+    "options": [
+     "It is far newer and can be switched off.",
+     "Right: links between the front of the brain and the rest were cut. Tens of thousands were done in the 1940s and 1950s.",
+     "This was done for epilepsy.",
+     "It is no operation and cuts nothing."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-8",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong with \"the hospital counts her as improved\"?",
+   "stimulus": "brain-stimulation-s3",
+   "options": [
+    "She was not ill before",
+    "Hospitals may not keep statistics",
+    "Quiet was measured, and not her life",
+    "One patient is too few to be counted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Who defines \"better\", and who does the measuring? You can ask this of each treatment.",
+    "options": [
+     "She may well have been. This does not make the count right.",
+     "They should. The question is what they count.",
+     "Right: she no longer disturbs anybody. Painting, joy and will are gone, and nobody asked about them.",
+     "The hospital counted many, all in the same way."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-9",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rules of today would have protected her best?",
+   "stimulus": "brain-stimulation-s3",
+   "options": [
+    "A rule that newspapers may not write about medicine at length",
+    "A rule that each new treatment is forbidden",
+    "Informed consent and controlled trials",
+    "A higher price for the operation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The lobotomy is the reason why many people still shudder at the words \"treating the brain\".",
+    "options": [
+     "The press had failed, but silence protects nobody.",
+     "Then nothing better could be found either.",
+     "Right: she would have been asked, and the harm would have been seen after dozens and not after tens of thousands.",
+     "This would have kept out the poor and nobody else."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-10",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"treatment-resistant\" mean in depression?",
+   "options": [
+    "The person refuses each treatment",
+    "Nothing will ever help",
+    "Two or more fitting treatments have not helped enough",
+    "The depression came back after a good year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some experts prefer \"difficult to treat\", since the older name can sound like a verdict or like blame.",
+    "options": [
+     "It is about the effect, and not about the person’s will.",
+     "Many people improve with a third or fourth step.",
+     "Right: they also have to have been taken long enough.",
+     "This is a relapse."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-11",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A course of rTMS has 5 sessions a week for 6 weeks. Kai missed 4 sessions. What percent did he attend?",
+   "why": {
+    "correct": "$5 \\times 6 = 30$ sessions, and $30 - 4 = 26$. $26/30 = 0.867$, about 87%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          6
+         ]
+        },
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        30
+       ]
+      },
+      "why": "This is the share that he missed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-12",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Six patients with severe depression get deep brain stimulation without a control group, and four improve. A headline says, \"Brain implant cures depression.\" Name the main problem.",
+   "options": [
+    "Implants work in Parkinson’s disease alone",
+    "Few people and no comparison",
+    "Depression is not an illness of the brain",
+    "Four of six is less than half"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early results of a new treatment often shrink in larger trials.",
+    "options": [
+     "They are used for some other conditions, too. The trouble is the evidence for this one.",
+     "Right: later trials with a control phase gave mixed results. Hope, time and extra care can lift mood as well.",
+     "Brain, life and thinking all take part.",
+     "It is two thirds."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-13",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tell the methods apart.",
+   "why": {
+    "correct": "They go from \"through the skull\" to \"inside the skull\", and the more a method enters the body, the rarer it is used."
+   },
+   "specific": {
+    "frame": "A brief seizure under anesthesia: {a}. Magnetic pulses in an armchair, awake: {b}. Electrodes placed by a surgeon: {c}.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "ECT",
+       "rTMS",
+       "deep brain stimulation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is meant to work without a seizure.",
+       "2": "It needs surgery and causes no seizure."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "rTMS",
+       "ECT",
+       "vagus nerve stimulation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For ECT the person is asleep.",
+       "2": "It uses a device in the chest."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "deep brain stimulation",
+       "rTMS",
+       "a lobotomy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is placed inside the head.",
+       "2": "It cut tissue and placed nothing."
+      }
+     }
+    },
+    "model": "ECT, rTMS, deep brain stimulation."
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-14",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Films show ECT as a punishment on a fully awake patient. What is it like today?",
+   "options": [
+    "The person sleeps and gets a muscle relaxant",
+    "It is given without asking the patient",
+    "It is done awake, but with less current",
+    "It has been given up in modern medicine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the 1940s it was indeed done without anesthesia, and bones broke. The bad name has a true core.",
+    "options": [
+     "Right: with consent, under anesthesia, with heart and brain watched. The seizure lasts under a minute or two, and the body hardly moves.",
+     "Consent is needed. In rare emergencies a court decides.",
+     "The person is asleep.",
+     "It is used in many countries."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-15",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom do doctors think of ECT first?",
+   "options": [
+    "Someone with a first, mild depression",
+    "Someone who is unhappy in a job",
+    "Someone so depressed that he no longer eats or drinks",
+    "Someone with a fear of dogs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Severe depression with delusions and catatonia respond especially well.",
+    "options": [
+     "Talking treatment, activity or a medicine come first.",
+     "This is no illness that a seizure could treat.",
+     "Right: it works fast, often within two or three weeks, when waiting for a medicine would be dangerous.",
+     "Exposure is the way."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-16",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main side effect of ECT?",
+   "options": [
+    "Addiction to the current",
+    "Hearing loss",
+    "Trouble with memory",
+    "A lasting change of personality"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People have to know this before they decide. Newer ways of placing the electrodes lower the memory loss.",
+    "options": [
+     "There is no such addiction.",
+     "It is not a known effect.",
+     "Right: confusion afterward and gaps around the weeks of treatment are common. New learning usually comes back within weeks, but some memories may stay lost.",
+     "Studies do not find this."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-stimulation-17",
+   "unit": "treatment",
+   "topic": "brain-stimulation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is an advantage of rTMS over ECT? Select all that apply.",
+   "options": [
+    "Hardly any trouble with memory",
+    "It works better in the most severe cases",
+    "It needs just one visit",
+    "No anesthesia, and one can drive home afterward"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "ECT acts on the whole brain, rTMS on a spot of the frontal lobe.",
+    "options": [
+     "Right: headache and a sore scalp are the usual complaints.",
+     "ECT is stronger there.",
+     "The usual course is daily visits for some weeks. Shorter, denser courses are being introduced.",
+     "Right: one sits awake in a chair."
+    ]
+   }
+  }
+ ]
+}
