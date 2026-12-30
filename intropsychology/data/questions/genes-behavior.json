@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "genes-behavior-s1": {
+   "kind": "quantitative",
+   "title": "How alike are twins?",
+   "text": "In 2015 Tinca Polderman and colleagues combined nearly all twin studies published in 50 years, covering millions of pairs. The table gives how strongly twins resembled each other, as a correlation.",
+   "source": "Polderman and others, 2015, Nature Genetics (rounded)",
+   "table": {
+    "caption": "Resemblance of twins",
+    "cols": [
+     "Kind of trait",
+     "Identical twins",
+     "Fraternal twins"
+    ],
+    "rows": [
+     [
+      "Skeleton (such as height)",
+      "0.83",
+      "0.50"
+     ],
+     [
+      "Mental health",
+      "0.55",
+      "0.31"
+     ],
+     [
+      "Social values",
+      "0.49",
+      "0.41"
+     ]
+    ]
+   }
+  },
+  "genes-behavior-s2": {
+   "kind": "quantitative",
+   "title": "Whose pups, whose nest",
+   "text": "Two strains of mice differ in boldness. Newborn pups are placed with a foster mother of their own strain or of the other one. As adults, each mouse spends 5 minutes in a box with a bright, open middle.",
+   "invented": true,
+   "table": {
+    "caption": "Mean time in the open (invented data for practice)",
+    "cols": [
+     "Strain of the pup",
+     "Foster mother",
+     "Seconds in the open middle"
+    ],
+    "rows": [
+     [
+      "Fawn",
+      "Fawn",
+      "92"
+     ],
+     [
+      "Fawn",
+      "Slate",
+      "88"
+     ],
+     [
+      "Slate",
+      "Slate",
+      "31"
+     ],
+     [
+      "Slate",
+      "Fawn",
+      "75"
+     ]
+    ]
+   }
+  },
+  "genes-behavior-s3": {
+   "kind": "text",
+   "title": "The search for a depression gene",
+   "text": "",
+   "source": "Our summary of Border and others, 2019, American Journal of Psychiatry",
+   "passage": "<p>From the 1990s on, many small studies reported that a single gene raised the risk of depression, alone or together with stress. Eighteen of these genes became famous. In 2019 Richard Border and colleagues checked them in data from hundreds of thousands of people. As a group, the famous genes were no more closely linked to depression than genes picked at random. The authors concluded that the early findings were probably false alarms. Studies that search all the DNA find many differences linked to depression, each with a tiny effect.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-genes-behavior-1",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The heritability of height in a group is 0.80. What does this mean?",
+   "options": [
+    "80% of each person's height comes from genes, and the other 20% comes from food and health",
+    "80% of the people in the group have a gene for height, and the other 20% do not have it",
+    "80% of the differences in height in the group go along with genetic ones",
+    "80% of children in the group will be exactly as tall as their parents"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whenever you read \"heritability\", add \"of the differences, in this group\".",
+    "options": [
+     "It cannot be applied to one person. Without food nobody would grow at all.",
+     "Height is influenced by thousands of small genetic differences.",
+     "Right: it describes differences between people in one group.",
+     "It does not predict a child's exact height."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-2",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the heritability of mental health differences with the rough rule: twice the difference between the two correlations.",
+   "stimulus": "genes-behavior-s1",
+   "why": {
+    "correct": "$2 \\times (0.55 - 0.31) = 2 \\times 0.24 = 0.48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        0.55,
+        0.31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.24,
+      "why": "That is the difference. Fraternal twins share about half of the genes that vary, so double it."
+     },
+     {
+      "value": 0.55,
+      "why": "That is the resemblance of identical twins, which includes the environment they share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-3",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the same rule for social values.",
+   "stimulus": "genes-behavior-s1",
+   "why": {
+    "correct": "$2 \\times (0.49 - 0.41) = 0.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        0.49,
+        0.41
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.08,
+      "why": "That is the difference. Double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-4",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both kinds of twins are quite alike in social values, and by nearly the same amount. What does this point to?",
+   "stimulus": "genes-behavior-s1",
+   "options": [
+    "Little part for the surroundings",
+    "A strong part for genes",
+    "A strong part for the home and surroundings they share",
+    "A mistake in telling the kinds of twins apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at two things: how alike the pairs are, and how much more alike the identical ones are.",
+    "options": [
+     "Fraternal twins resemble each other at 0.41, more than half of the 0.49. Genes alone would predict half or less.",
+     "Then identical twins would be much more alike than fraternal twins.",
+     "Right: sharing more genes adds little, so what the pairs have in common is mostly their environment.",
+     "The other rows show clear differences between the kinds."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-5",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rough rule assumes that both kinds of twins share their surroundings to the same degree. What if identical twins are treated more alike?",
+   "stimulus": "genes-behavior-s1",
+   "options": [
+    "The rule would give too much credit to genes",
+    "The rule would give the same result as before",
+    "The rule would give too little credit to genes",
+    "The rule would apply to fraternal twins alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Researchers have tested this assumption, for example with parents who were wrong about which kind their twins were. It mostly holds, but not perfectly.",
+    "options": [
+     "Right: part of their extra resemblance would come from the treatment.",
+     "The extra resemblance feeds straight into the difference.",
+     "More similar treatment makes identical twins more alike, and that raises the estimate.",
+     "It needs both kinds."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-6",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For pups raised by their own strain, how many more seconds do Fawn mice spend in the open than Slate mice?",
+   "stimulus": "genes-behavior-s2",
+   "why": {
+    "correct": "$92 - 31 = 61$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      92,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        88,
+        75
+       ]
+      },
+      "why": "You compared mice raised by the other strain. Use the rows in which pup and mother match."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-7",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many seconds does being raised by a Fawn mother instead of a Slate mother change the Slate pups?",
+   "stimulus": "genes-behavior-s2",
+   "why": {
+    "correct": "$75 - 31 = 44$ seconds. The same change of mother gives Fawn pups just 4 seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      75,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the change for the Fawn pups. Use the two rows with Slate pups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-8",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea do these results show best?",
+   "stimulus": "genes-behavior-s2",
+   "options": [
+    "Boldness is set by genes",
+    "Boldness is due to chance",
+    "Gene-environment interaction",
+    "Boldness is set by the mother"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"How much does the mother matter?\" has no single answer. It depends on which pups you ask about.",
+    "options": [
+     "Slate pups raised by Fawn mothers become far bolder with the same genes.",
+     "The pattern is clear and depends on strain and mother.",
+     "Right: the mother makes a large difference for one strain and almost none for the other.",
+     "For Fawn pups the mother hardly matters."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-9",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers move pups to foster mothers of the same strain as well, and not simply leave them with their own mothers?",
+   "stimulus": "genes-behavior-s2",
+   "options": [
+    "So that the strains would become alike",
+    "So that the pups would inherit new genes",
+    "So that being moved was the same for all pups",
+    "So that the mothers of both strains would have less work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a fair comparison, all groups go through the same procedure except for the one thing under test.",
+    "options": [
+     "The aim is to compare them, not to blend them.",
+     "A foster mother does not pass on genes.",
+     "Right: otherwise the change of nest itself could explain a difference.",
+     "That is not a reason of design."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-10",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely reason that the early studies went wrong?",
+   "stimulus": "genes-behavior-s3",
+   "options": [
+    "Depression runs in families but has no genetic side",
+    "Small samples let chance results look real",
+    "Genes change from one decade to the next",
+    "The people in them were not really ill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A surprising result from a small study is a reason to look again, not a conclusion.",
+    "options": [
+     "Twin studies and large DNA studies show that it has one.",
+     "Right: with few people, some genes will seem linked by luck, and such results get published.",
+     "The DNA of a population does not change that fast.",
+     "Nothing in the passage suggests this."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-11",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which picture of the genetic side of depression fits the passage?",
+   "stimulus": "genes-behavior-s3",
+   "options": [
+    "No genetic part, since the famous genes failed",
+    "Eighteen genes that together cause it",
+    "One gene that causes it when a person has it",
+    "Many small differences that each shift the risk slightly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"A gene for\" a behavior is almost always the wrong phrase.",
+    "options": [
+     "The passage says that searches of all the DNA do find links.",
+     "These did no better than random genes.",
+     "That is the idea that failed.",
+     "Right: this is true of nearly all traits that psychologists study."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-12",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company sells a test of one gene that \"reveals your risk of depression\". What does the passage suggest?",
+   "stimulus": "genes-behavior-s3",
+   "options": [
+    "The test would work if it used 18 genes",
+    "The test would be right for most buyers",
+    "The test would work for people under stress",
+    "The test would tell you next to nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If you are worried about your mood, a talk with a doctor or counselor is worth far more than such a test.",
+    "options": [
+     "Those 18 were no better than random ones.",
+     "No single gene predicts depression well.",
+     "The studies of genes combined with stress failed the check as well.",
+     "Right: one gene has at most a tiny effect, and the famous ones did not hold up."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-13",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Adopted children are studied. In reading interest they resemble the parents who raised them, and in height their biological parents. What does this suggest?",
+   "options": [
+    "Genes matter more for reading interest than for height",
+    "Surroundings matter more for reading interest than for height",
+    "Neither trait depends on the surroundings",
+    "Adoption changes the genes for height"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adoption separates two things that are usually mixed: who gave you your genes and who raised you.",
+    "options": [
+     "It is the other way around.",
+     "Right: likeness to the adoptive family points to the home, and likeness to biological parents points to genes.",
+     "Reading interest clearly followed the home.",
+     "Genes do not change with adoption."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-14",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one town, the correlation for hours of sport a week is 0.60 for identical twins and 0.45 for fraternal twins. Use the rough rule to estimate the heritability.",
+   "why": {
+    "correct": "$2 \\times (0.60 - 0.45) = 0.30$. The home seems to matter a good deal as well, since fraternal twins are so alike."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        0.6,
+        0.45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.15,
+      "why": "That is the difference. Double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-15",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country starts to give all children the same excellent schooling. Test scores rise, and the heritability of the scores rises too. How can that be?",
+   "options": [
+    "With equal schooling, less of the difference comes from schools",
+    "Higher scores mean that the test has become a measure of genes",
+    "Heritability rises whenever a trait becomes more common",
+    "Better schooling adds new genes that raise the scores of the children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High heritability can be a sign that a society gives everyone similar chances.",
+    "options": [
+     "Right: the environment varies less, so genetic differences make up a larger share of what is left.",
+     "The scores rose because the schooling got better.",
+     "It depends on where the differences come from, not on the level.",
+     "Schooling does not change the DNA code."
+    ]
+   }
+  },
+  {
+   "id": "ips-genes-behavior-16",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about epigenetics.",
+   "why": {
+    "correct": "The text stays the same. The marks say which pages to read."
+   },
+   "specific": {
+    "frame": "An epigenetic mark ___ the DNA code. It changes whether a gene is ___. Such marks can be affected by ___.",
+    "slots": {
+     "a": {
+      "label": "Code",
+      "options": [
+       "does not change",
+       "rewrites"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The letters of the code stay the same."
+      }
+     },
+     "b": {
+      "label": "Effect",
+      "options": [
+       "turned up or down",
+       "passed to a twin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Marks are not handed from twin to twin."
+      }
+     },
+     "c": {
+      "label": "Causes",
+      "options": [
+       "experience, such as stress or diet",
+       "genes alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Experience has an effect as well."
+      }
+     }
+    },
+    "model": "An epigenetic mark does not change the DNA code. It changes whether a gene is turned up or down, and such marks can be affected by experience."
+   }
+  },
+  {
+   "id": "ips-genes-behavior-17",
+   "unit": "brain-behavior",
+   "topic": "genes-behavior",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two fields are planted with the same mixed seeds, one with rich soil and one with poor soil. Plants differ within each field and the rich field is taller on average. Which conclusions are sound? Select all that apply.",
+   "options": [
+    "The gap between the fields can come from the soil",
+    "High heritability within fields proves that the gap between them is genetic",
+    "Differences within a field can be mostly genetic",
+    "The seeds in the poor field were worse"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The same reasoning holds for groups of people. Heritability within groups does not explain gaps between them. The seed comparison goes back to the biologist Richard Lewontin.",
+    "options": [
+     "Right: the seeds were the same, so the average gap is environmental.",
+     "This is the classic error. Here the gap is due to soil.",
+     "Right: the soil is the same for all plants in one field.",
+     "They came from the same bag."
+    ]
+   }
+  }
+ ]
+}
