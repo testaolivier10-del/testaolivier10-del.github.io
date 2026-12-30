@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "carbohydrate-exercise-s1": {
+   "kind": "quantitative",
+   "title": "Three days, three plates",
+   "text": "Six invented cyclists ride at the same steady effort until they cannot go on. Before each ride they eat differently for three days.",
+   "invented": true,
+   "table": {
+    "caption": "Carbohydrate, glycogen and time to exhaustion (invented data for practice)",
+    "cols": [
+     "Carbohydrate a day (g per kg of body weight)",
+     "Glycogen before the ride (mmol per kg of muscle)",
+     "Time until they stop (minutes)"
+    ],
+    "rows": [
+     [
+      "2",
+      "50",
+      "70"
+     ],
+     [
+      "5",
+      "105",
+      "120"
+     ],
+     [
+      "9",
+      "185",
+      "168"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-exercise-s2": {
+   "kind": "quantitative",
+   "title": "Refilling the tank",
+   "text": "After a ride that emptied the leg muscles, glycogen is measured in two groups. One group eats carbohydrate right away and at each meal, the other waits.",
+   "invented": true,
+   "table": {
+    "caption": "Glycogen in muscle after a ride (invented data for practice)",
+    "cols": [
+     "Hours after the ride",
+     "Eats from the start (mmol per kg)",
+     "Waits 2 hours (mmol per kg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "30",
+      "30"
+     ],
+     [
+      "2",
+      "44",
+      "32"
+     ],
+     [
+      "8",
+      "78",
+      "66"
+     ],
+     [
+      "24",
+      "122",
+      "121"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-exercise-s3": {
+   "kind": "quantitative",
+   "title": "Race walkers change their diet",
+   "text": "Elite race walkers train hard for three weeks. One group eats much carbohydrate, the other very little and much fat.",
+   "source": "Summary in our own words of Burke and others, Journal of Physiology 2017",
+   "table": {
+    "caption": "What changed after three weeks",
+    "cols": [
+     "",
+     "High carbohydrate",
+     "Low carbohydrate, high fat"
+    ],
+    "rows": [
+     [
+      "Fat burned at race speed",
+      "little changed",
+      "more than doubled"
+     ],
+     [
+      "Oxygen needed at race speed",
+      "lower than before",
+      "higher than before"
+     ],
+     [
+      "Time in a 10 km race",
+      "faster than before",
+      "no faster than before"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-carbohydrate-exercise-1",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the ride longer after the highest intake than after the middle one?",
+   "stimulus": "carbohydrate-exercise-s1",
+   "why": {
+    "correct": "$\\frac{168 - 120}{120} \\times 100 = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      120,
+      168
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        70,
+        168
+       ]
+      },
+      "why": "You compared with the lowest intake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-2",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One cyclist weighs 65 kg. How many grams of carbohydrate a day did this rider eat on the middle diet?",
+   "stimulus": "carbohydrate-exercise-s1",
+   "why": {
+    "correct": "$5 \\times 65 = 325$ g a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      65
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        65,
+        5
+       ]
+      },
+      "why": "The amount is given for each kilogram. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-3",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would the same difference show up in a race of 20 minutes?",
+   "stimulus": "carbohydrate-exercise-s1",
+   "options": [
+    "Yes, by the same 40%",
+    "Yes, and it would be larger, since short races are harder",
+    "Probably not",
+    "No, since short races run on fat alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For events under about an hour, usual meals fill the stores well enough.",
+    "options": [
+     "The gain came from stores that lasted longer.",
+     "Hard, but too short to run dry.",
+     "Right: twenty minutes do not empty the stores.",
+     "Short, hard efforts depend on glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-4",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The riders knew what they had eaten. Why does this matter?",
+   "stimulus": "carbohydrate-exercise-s1",
+   "options": [
+    "It changes the glycogen in the muscle",
+    "A rider who expects to do well may push longer",
+    "It does not matter in sport",
+    "It would matter if the study had measured glycogen, which people can raise by expecting it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The better studies use drinks that taste the same.",
+    "options": [
+     "Knowledge does not fill muscles.",
+     "Right: time to exhaustion depends on the will too.",
+     "Hopes have effects on such tests.",
+     "The opposite: glycogen is hard to talk up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-5",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the first group refill between hour 0 and hour 2, in mmol per kg an hour?",
+   "stimulus": "carbohydrate-exercise-s2",
+   "why": {
+    "correct": "$\\frac{44 - 30}{2} = 7$ mmol per kg an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        44,
+        30
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        44,
+        30
+       ]
+      },
+      "why": "That is the gain in two hours. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-6",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who needs to eat right after the ride?",
+   "stimulus": "carbohydrate-exercise-s2",
+   "options": [
+    "A rider who rests until the next day",
+    "A rider who races again in eight hours",
+    "Both, or the ride was for nothing",
+    "Neither, since the values are the same at hour 8"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For most people who exercise once a day, regular meals are enough.",
+    "options": [
+     "After 24 hours the two groups are the same.",
+     "Right: at hour 8 the early eaters are ahead.",
+     "The training effect remains.",
+     "At hour 8 they differ by 12."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-7",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is refilling fastest in the first hours?",
+   "stimulus": "carbohydrate-exercise-s2",
+   "options": [
+    "Muscle takes up glucose well after work, and the enzyme that builds glycogen is active",
+    "The stomach is empty and passes glucose straight into the muscle",
+    "Fat turns into glycogen during the first hours",
+    "The muscle is warm, and heat changes lactate into starch inside the fibers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Empty stores themselves are a signal to build.",
+    "options": [
+     "Right: both effects of the work last for hours.",
+     "Glucose travels through the blood.",
+     "Fatty acids cannot become glucose in our body.",
+     "Starch is made by plants."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-8",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The low-carbohydrate group burned far more fat. Why were they not faster?",
+   "stimulus": "carbohydrate-exercise-s3",
+   "options": [
+    "They had no fuel",
+    "They trained less",
+    "Burning fat makes lactate, and lactate slows the legs down in the last part",
+    "Fat needs more oxygen for the same energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More fat burned is an adaptation. It is not the same as better performance.",
+    "options": [
+     "They burned plenty of fat.",
+     "Both groups trained hard.",
+     "Fat does not give lactate.",
+     "Right: at race speed oxygen is the limit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-9",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom does this study say the least?",
+   "stimulus": "carbohydrate-exercise-s3",
+   "options": [
+    "An elite race walker",
+    "A 10 km racer who competes near the limit",
+    "A person who hikes at an easy pace for days",
+    "A coach who plans hard races of about 40 minutes for well trained athletes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Results belong to the kind of effort and the kind of people that were tested.",
+    "options": [
+     "They were the ones studied.",
+     "Close to what was tested.",
+     "Right: there oxygen is not the limit.",
+     "Close to what was tested."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-10",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The walkers chose their diet themselves in part. What weakness does this bring?",
+   "stimulus": "carbohydrate-exercise-s3",
+   "options": [
+    "It makes the glycogen data wrong",
+    "It makes the groups the same in each respect",
+    "Those who believe in a diet may differ in other ways",
+    "It means that the study has no value and should not have been printed in a journal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is hard to give elite athletes a diet that they do not want.",
+    "options": [
+     "A choice of diet does not change the measurement.",
+     "It does the opposite.",
+     "Right: a choice is not a lottery.",
+     "It has limits. It still shows a clear pattern."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-11",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens when a runner \"hits the wall\"?",
+   "options": [
+    "The body runs out of fat",
+    "Glycogen runs low, and the pace drops sharply",
+    "The lungs fill with lactate",
+    "The heart runs out of ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Heavy legs, dizziness and poor decisions are typical.",
+    "options": [
+     "Fat stores last for days.",
+     "Right: often after two hours or more.",
+     "Lactate is in muscle and blood, and it is burned.",
+     "The heart burns many fuels and goes on."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-12",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A runner's legs are empty, and the arms still hold plenty of glycogen. Why does it not help the legs?",
+   "options": [
+    "Muscle lacks the enzyme that would let glucose out",
+    "The arms are too far away",
+    "Arm glycogen is made of fat",
+    "The liver takes the glucose that comes from the arms before the legs can use it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The liver can release glucose. Muscle can release lactate, which the liver may turn into a little glucose.",
+    "options": [
+     "Right: its glycogen stays at home.",
+     "Blood reaches both within seconds.",
+     "It is made of glucose.",
+     "Nothing leaves the arm muscle as glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-13",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sports drink holds 6 g of carbohydrate in 100 mL. An invented triathlete drinks 750 mL in an hour. How many grams of carbohydrate is that? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{6}{100} \\times 750 = 45$ g in an hour."
+   },
+   "setup": {
+    "answer": "6 / 100 * 750",
+    "mistakes": [
+     {
+      "expr": "6 * 750",
+      "why": "6 g is in 100 mL. Divide by 100 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         6,
+         100
+        ]
+       },
+       750
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-14",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a five-hour race a cyclist uses 800 kcal an hour. The gut takes up 60 g of glucose and 30 g of fructose an hour. What percent of the energy does this cover?",
+   "why": {
+    "correct": "$60 + 30 = 90$ g, and $90 \\times 4 = 360$ kcal. $\\frac{360}{800} \\times 100 = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          60,
+          30
+         ]
+        },
+        4
+       ]
+      },
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          4
+         ]
+        },
+        800
+       ]
+      },
+      "why": "Count the fructose as well."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        800
+       ]
+      },
+      "why": "Turn grams into kilocalories first: 4 for each gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-15",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a mix of glucose and fructose be used faster than glucose alone? Select all that apply.",
+   "options": [
+    "They use different carriers in the gut wall",
+    "Fructose goes straight to the legs",
+    "Fructose has twice as many kilocalories in a gram",
+    "Together they turn into fat, which burns longer"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "This matters in events of more than about two and a half hours. With too much of either, the rest stays in the gut and causes cramps.",
+    "options": [
+     "Right: when the glucose carrier is full, fructose still gets in.",
+     "Not right: the liver handles most of it first.",
+     "Not right: both have 4.",
+     "Not right: they are burned as carbohydrate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-16",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom does carbohydrate loading before an event make sense? Select all that apply.",
+   "options": [
+    "A cross-country skier in a 50 km race",
+    "A person who lifts weights for 40 minutes",
+    "A sprinter over 100 m",
+    "A child before a soccer game at school"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Each gram of glycogen is stored with about 3 g of water, so body weight goes up a little.",
+    "options": [
+     "Right: the race lasts for hours.",
+     "Not right: the usual stores are enough.",
+     "Not right: the race is over in seconds, and extra glycogen brings water and weight.",
+     "Not right: normal meals are enough."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-exercise-17",
+   "unit": "sports-nutrition",
+   "topic": "carbohydrate-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Loading raises the glycogen in an athlete's muscles by 250 g. Each gram holds about 3 g of water. By how many kilograms does body weight rise?",
+   "why": {
+    "correct": "$250 + 3 \\times 250 = 1000$ g, or 1.0 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        4
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "Add the water: 3 g for each gram of glycogen."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the water. Add the glycogen itself."
+     }
+    ]
+   }
+  }
+ ]
+}
