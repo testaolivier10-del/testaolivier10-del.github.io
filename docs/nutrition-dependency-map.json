@@ -942,7 +942,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "amino acids explained"
   },
@@ -4942,9 +4946,7 @@
    "id": "unsaturated-fatty-acid",
    "term": "unsaturated fatty acid",
    "aliases": [
-    "unsaturated fatty acids",
-    "unsaturated fat",
-    "unsaturated fats"
+    "unsaturated fatty acids"
    ],
    "taughtIn": "fatty-acids",
    "dependsOn": [
@@ -5141,10 +5143,7 @@
   {
    "id": "cholesterol",
    "term": "cholesterol",
-   "aliases": [
-    "dietary cholesterol",
-    "blood cholesterol"
-   ],
+   "aliases": [],
    "taughtIn": "phospholipids-sterols",
    "dependsOn": [
     "sterol"
@@ -5262,9 +5261,7 @@
   {
    "id": "hydrogenation",
    "term": "hydrogenation",
-   "aliases": [
-    "hydrogenated"
-   ],
+   "aliases": [],
    "taughtIn": "trans-fats",
    "dependsOn": [
     "double-bond",
@@ -5272,11 +5269,9 @@
    ]
   },
   {
-   "id": "partially-hydrogenated-oil",
-   "term": "partially hydrogenated oil",
-   "aliases": [
-    "partially hydrogenated oils"
-   ],
+   "id": "partial-hydrogenation",
+   "term": "partial hydrogenation",
+   "aliases": [],
    "taughtIn": "trans-fats",
    "dependsOn": [
     "hydrogenation"
@@ -5502,9 +5497,7 @@
    "id": "adipocyte",
    "term": "adipocyte",
    "aliases": [
-    "adipocytes",
-    "fat cell",
-    "fat cells"
+    "adipocytes"
    ],
    "taughtIn": "lipid-functions",
    "dependsOn": [
@@ -5584,18 +5577,6 @@
    "taughtIn": "fat-intake",
    "dependsOn": [
     "saturated-fatty-acid"
-   ]
-  },
-  {
-   "id": "oily-fish",
-   "term": "oily fish",
-   "aliases": [
-    "fatty fish"
-   ],
-   "taughtIn": "fat-intake",
-   "dependsOn": [
-    "epa",
-    "dha"
    ]
   },
   {
@@ -5697,6 +5678,92 @@
    "taughtIn": "heart-disease-nutrition",
    "dependsOn": [
     "lipid-panel"
+   ]
+  },
+  {
+   "id": "amino-acid",
+   "term": "amino acid",
+   "aliases": [
+    "amino acids"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "protein",
+    "molecule"
+   ]
+  },
+  {
+   "id": "amino-group",
+   "term": "amino group",
+   "aliases": [
+    "amino groups"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "side-chain",
+   "term": "side chain",
+   "aliases": [
+    "side chains"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "essential-amino-acid",
+   "term": "essential amino acid",
+   "aliases": [
+    "essential amino acids",
+    "indispensable amino acid",
+    "indispensable amino acids"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "amino-acid",
+    "essential-nutrient"
+   ]
+  },
+  {
+   "id": "nonessential-amino-acid",
+   "term": "nonessential amino acid",
+   "aliases": [
+    "nonessential amino acids",
+    "dispensable amino acid",
+    "dispensable amino acids"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "essential-amino-acid"
+   ]
+  },
+  {
+   "id": "conditionally-essential-amino-acid",
+   "term": "conditionally essential amino acid",
+   "aliases": [
+    "conditionally essential amino acids",
+    "conditionally essential"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "nonessential-amino-acid"
+   ]
+  },
+  {
+   "id": "branched-chain-amino-acid",
+   "term": "branched-chain amino acid",
+   "aliases": [
+    "branched-chain amino acids",
+    "BCAA",
+    "BCAAs"
+   ],
+   "taughtIn": "amino-acids-nutrition",
+   "dependsOn": [
+    "side-chain"
    ]
   }
  ],

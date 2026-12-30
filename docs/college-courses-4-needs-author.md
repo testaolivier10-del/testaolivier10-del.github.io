@@ -15,3 +15,4 @@ Doubts for a person, one line each.
 - Introductory Psychology `sensation-perception`: facts written from memory are listed in `college-courses-4-reviews/intropsychology-sensation-perception-self.md`; the visual cliff counts come from a secondary page.
 - Developmental Psychology 7 and 8: no fact was confirmed on the web (searches gave titles, no text). Real data tables to check first are listed in the two self reports.
 - Developmental Psychology 8.5: two attachment disorders are described in our own words, and a hotline is named. A clinician should read these lines once.
+- Nutrition chapter 5: real figures (VITAL, Mensink and Katan 1990, Mensink 2016, Cochrane 2020, USDA and NIH food values) were written from general knowledge, since search showed titles only. The list to check before launch is in `college-courses-4-reviews/nutrition-lipids-self.md`.

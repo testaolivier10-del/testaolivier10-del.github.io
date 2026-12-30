@@ -1,0 +1,228 @@
+{
+ "id": "frq-lipids-ferry-fryer",
+ "type": "problem",
+ "points": 10,
+ "title": "A new oil for the ferry fryer",
+ "units": [
+  "lipids"
+ ],
+ "topics": [
+  "fatty-acids",
+  "triglycerides",
+  "fat-intake",
+  "heart-disease-nutrition"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two frying fats",
+  "invented": true,
+  "text": "The kitchen of a ferry has fried its fish in palm oil and thinks about high-oleic sunflower oil. One portion of fried fish has 520 kcal and takes up 18 g of frying fat with either oil. The rest of the portion has 1 g of saturated fat.",
+  "table": {
+   "caption": "What the two fats are made of (invented data for practice)",
+   "cols": [
+    "Fatty acids",
+    "Palm oil (%)",
+    "High-oleic sunflower oil (%)"
+   ],
+   "rows": [
+    [
+     "Saturated",
+     "50",
+     "10"
+    ],
+    [
+     "Monounsaturated",
+     "40",
+     "82"
+    ],
+    [
+     "Polyunsaturated",
+     "10",
+     "8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "At a room temperature of 20 °C, one of the fats is a soft solid and the other is liquid. Say which is which, and explain it with the shape of the fatty acids.",
+   "rubric": [
+    {
+     "point": "Palm oil is the solid and the sunflower oil is the liquid.",
+     "accept": [
+      "palm oil is firm, sunflower oil flows"
+     ]
+    },
+    {
+     "point": "Saturated chains are straight and pack closely, and chains with a double bond are bent and pack loosely.",
+     "accept": [
+      "no double bond means straight chains and close packing",
+      "bent chains leave gaps"
+     ]
+    }
+   ],
+   "sample": "Palm oil is the soft solid. Half of its fatty acids are saturated. These chains are straight and pack closely. The sunflower oil is mostly oleic acid, whose double bond bends the chain, so the chains pack loosely and the oil stays liquid."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the grams of saturated fat in one portion fried in palm oil.",
+   "rubric": [
+    {
+     "point": "$0.50 \\times 18 = 9$ g from the frying fat.",
+     "accept": [
+      "9 g from palm oil"
+     ]
+    },
+    {
+     "point": "$9 + 1 = 10$ g in the portion.",
+     "accept": [
+      "10 g"
+     ]
+    }
+   ],
+   "sample": "Palm oil brings $0.50 \\times 18 = 9$ g. With 1 g from the rest, the portion has 10 g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         18
+        ]
+       },
+       1
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.5,
+         18
+        ]
+       },
+       "why": "Add the 1 g of saturated fat in the rest of the portion."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percent of the energy of that portion comes from saturated fat?",
+   "rubric": [
+    {
+     "point": "$10 \\times 9 = 90$ kcal.",
+     "accept": [
+      "90 kcal"
+     ]
+    },
+    {
+     "point": "$\\frac{90}{520} \\times 100 = 17\\%$.",
+     "accept": [
+      "17%",
+      "17.3%"
+     ]
+    }
+   ],
+   "sample": "$10 \\times 9 = 90$ kcal, and $\\frac{90}{520} \\times 100 = 17\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pctKcal",
+      "args": [
+       10,
+       9,
+       520
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pctKcal",
+        "args": [
+         10,
+         4,
+         520
+        ]
+       },
+       "why": "Fat gives 9 kcal per gram, not 4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The cook says: \"With the new oil, the portion has fewer Calories.\" Is that right? Give a reason.",
+   "rubric": [
+    {
+     "point": "No. Both fats are triglycerides and give about 9 kcal per gram, and the portion takes up 18 g either way.",
+     "accept": [
+      "no, all fats give the same kcal per gram"
+     ]
+    }
+   ],
+   "sample": "No. The amount of fat is the same, 18 g, and both kinds of fat give about 9 kcal per gram. The kind of fat changes and the energy does not."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Predict what happens to LDL cholesterol if a crew member eats this fish daily and the oil changes. Explain it with LDL receptors.",
+   "rubric": [
+    {
+     "point": "LDL cholesterol falls (a little).",
+     "accept": [
+      "lower LDL"
+     ]
+    },
+    {
+     "point": "Less saturated fat means more LDL receptors on liver cells, so LDL is removed from the blood faster.",
+     "accept": [
+      "the liver takes up more LDL when saturated fat goes down"
+     ]
+    }
+   ],
+   "sample": "LDL cholesterol should fall a little. With less saturated fat, liver cells put out more LDL receptors and take LDL out of the blood faster."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "After the change, the crew has fewer heart attacks than in the year before. Give one reason why this does not prove that the oil was the cause.",
+   "rubric": [
+    {
+     "point": "There is no control group, so something else may have changed (for example less smoking or a younger crew), or the small number may have changed by chance.",
+     "accept": [
+      "confounding",
+      "chance, since heart attacks in one crew are few",
+      "no comparison group"
+     ]
+    }
+   ],
+   "sample": "There was no control group. Other things may have changed in the same year, such as smoking or the age of the crew. In one crew, heart attacks are also so few that the number can fall by chance."
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "id": "frq-lipids-where-the-cream-got-stuck",
+ "type": "problem",
+ "points": 9,
+ "title": "Where the cream got stuck",
+ "units": [
+  "lipids"
+ ],
+ "topics": [
+  "lipid-digestion",
+  "lipoproteins",
+  "phospholipids-sterols"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three people drink cream",
+  "invented": true,
+  "text": "Three adults each drink cream with 50 g of fat. The staff measure triglyceride in chylomicrons in the blood after 4 and 12 hours, and all the fat of the drink that leaves in the stool.",
+  "table": {
+   "caption": "Results of the cream test (invented data for practice)",
+   "cols": [
+    "Person",
+    "Triglyceride in chylomicrons, 4 hours (mg/dL)",
+    "Triglyceride in chylomicrons, 12 hours (mg/dL)",
+    "Fat lost in stool (g)"
+   ],
+   "rows": [
+    [
+     "Healthy adult",
+     "140",
+     "5",
+     "2"
+    ],
+    [
+     "Person J",
+     "25",
+     "2",
+     "29"
+    ],
+    [
+     "Person K",
+     "190",
+     "170",
+     "2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the percent of the fat that person J absorbed.",
+   "rubric": [
+    {
+     "point": "$50 - 29 = 21$ g was absorbed.",
+     "accept": [
+      "21 g"
+     ]
+    },
+    {
+     "point": "$\\frac{21}{50} \\times 100 = 42\\%$.",
+     "accept": [
+      "42%"
+     ]
+    }
+   ],
+   "sample": "$50 - 29 = 21$ g was absorbed, and $\\frac{21}{50} \\times 100 = 42\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         50,
+         29
+        ]
+       },
+       50
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         29,
+         50
+        ]
+       },
+       "why": "That is the share lost in the stool. Subtract it from 100%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A stone blocks the bile duct of person J. Explain in two steps why fat is lost.",
+   "rubric": [
+    {
+     "point": "Without bile, fat stays in large drops, so lipase has little surface to work on.",
+     "accept": [
+      "no emulsification, so slower digestion"
+     ]
+    },
+    {
+     "point": "Without bile acids, micelles do not form, so fatty acids and monoglycerides hardly reach the lining cells.",
+     "accept": [
+      "no micelles, so poor absorption"
+     ]
+    }
+   ],
+   "sample": "Without bile, the fat stays in large drops, and lipase has little surface to work on. What is cut cannot gather in micelles, so fatty acids and monoglycerides hardly reach the lining cells."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Person K has a very different problem. Use two numbers from the table to show that digestion and absorption work in person K.",
+   "rubric": [
+    {
+     "point": "Just 2 g of fat is lost in the stool, as in the healthy adult.",
+     "accept": [
+      "2 g in stool"
+     ]
+    },
+    {
+     "point": "Chylomicrons rise to 190 mg/dL after 4 hours, so the lining cells made them.",
+     "accept": [
+      "190 mg/dL at 4 hours"
+     ]
+    }
+   ],
+   "sample": "Person K loses 2 g of fat in the stool, the same as the healthy adult. After 4 hours chylomicrons are at 190 mg/dL, so the fat was absorbed and packed."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name the enzyme that most likely fails in person K, and say where in the body it works.",
+   "rubric": [
+    {
+     "point": "Lipoprotein lipase.",
+     "accept": [
+      "LPL"
+     ]
+    },
+    {
+     "point": "On the walls of capillaries in fat tissue and muscle.",
+     "accept": [
+      "capillaries of fat tissue or muscle"
+     ]
+    }
+   ],
+   "sample": "Lipoprotein lipase fails. It sits on the walls of capillaries, mainly in fat tissue and muscle, and cuts the triglyceride in passing particles."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Which person is at risk of too little vitamin A, D, E and K? Give the reason.",
+   "rubric": [
+    {
+     "point": "Person J, because these vitamins are absorbed with fat, in micelles and chylomicrons.",
+     "accept": [
+      "J, since the vitamins leave with the fat in the stool"
+     ]
+    }
+   ],
+   "sample": "Person J. These vitamins need micelles to reach the lining cells and travel in chylomicrons. Fat that stays in the gut takes part of them along."
+  }
+ ]
+}
