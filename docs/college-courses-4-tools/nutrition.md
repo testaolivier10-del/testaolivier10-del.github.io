@@ -8,10 +8,13 @@ sets a target, ranks bodies, or counts calories.
 | Tool | State |
 | --- | --- |
 | `food-label-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-food-label-lab-brief.md`) |
+| `requirement-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-requirement-lab-brief.md`) |
 
 **For the next builder.** `ntr-tools.js`, `ntr-tool-math.js`, `ntr-plot.js` and the validator frame were compared with Evolution's line by line: they work as forked and needed no change. Fixed:
 `scripts/preview-nutrition.sh` (its default chapter was one of Genetics, and it stopped because an unpublished course has no path file). `food-label-lab.js` has code to copy: vessels that tilt and pour with a level
 surface (`VES`, `level`, `tiltFor`, `frameOf`), jars that fill (`jar`, `grain`), the balance, the kitchen (`drawBg`), and a printed label in HTML (`paperHtml`). The site keeps text on phones at 12 px or more, so shrinking a font further does nothing.
+`requirement-lab.js` has a hundred people with dyed shirts who hop and walk (`sprite`, `seats`, `people`), useful for `risk-lab` and `confounder-lab`, a squeezed ruler whose knob follows the finger (`knots`, `spot`), and labels that step aside (`flags2`).
+Never let a function read a font size it has just set while a transition runs: with reduced motion the site delays every change by a frame (`transition: none` on what you measure).
 
 ## The picks, in build order
 

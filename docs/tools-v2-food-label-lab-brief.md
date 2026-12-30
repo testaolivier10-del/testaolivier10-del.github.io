@@ -46,7 +46,7 @@ fills, or the two foods come to one weight.
 
 ## Checks run (2026-12-30)
 - Validator with its own Daily Values and rounding; 6,000 problems of each kind solved again from the label, none wrong; keys not lopsided.
-- Chrome: real drag to both ends, keys, every food and pair, every kind wrong then right (1440 dark, 768 and 390 light), "?", the tour, reduced motion. Looked at
+- Chrome: real drag to both ends, keys, every food and pair, every kind wrong then right (the one set on the picture was opened and its blank check seen, not completed) (1440 dark, 768 and 390 light), "?", the tour, reduced motion. Looked at
   390, 768, 1024, 1440 and 1920, both themes, 320 and 360, and phones on their side (844 by 390, 667 by 375). No errors, no sideways scroll.
 
 ## Open
