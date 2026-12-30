@@ -1,0 +1,600 @@
+{
+ "stimuli": {
+  "ethnic-gender-identity-s1": {
+   "kind": "quantitative",
+   "title": "Two questions about two cultures",
+   "text": "In an invented survey 160 high school students whose parents came from another country answer two questions: \"Is it important to me to keep my family's culture?\" and \"Is it important to me to take part in the wider society?\"",
+   "invented": true,
+   "table": {
+    "caption": "Four answers and well-being (invented data for practice)",
+    "cols": [
+     "Family's culture",
+     "Wider society",
+     "Students",
+     "Average well-being, 0 to 10"
+    ],
+    "rows": [
+     [
+      "yes",
+      "yes",
+      "88",
+      "7.4"
+     ],
+     [
+      "no",
+      "yes",
+      "32",
+      "6.5"
+     ],
+     [
+      "yes",
+      "no",
+      "28",
+      "6.3"
+     ],
+     [
+      "no",
+      "no",
+      "12",
+      "4.9"
+     ]
+    ]
+   }
+  },
+  "ethnic-gender-identity-s2": {
+   "kind": "text",
+   "title": "A drawer in the kitchen",
+   "text": "Three students from one school in Ohio talk about where their families come from.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Anjali, 13:</b> “My parents are from Kerala. I do not think about it. I am just me.”</p><p><b>Rowan, 16:</b> “My grandma is Ojibwe. I always knew. Last year I found her old photographs in the kitchen drawer, and now I ask her something every Sunday. I started a language class.”</p><p><b>Joaquín, 18:</b> “In middle school I told people to call me Jack. Then I read a lot, and I got angry for a while. Now I am Joaquín, I am from here, and my family is from Oaxaca. Both are fine.”</p>"
+  },
+  "ethnic-gender-identity-s3": {
+   "kind": "quantitative",
+   "title": "Eight lessons about where we come from",
+   "text": "In an invented study 12 ninth grade classes are divided by lot. Six get eight lessons in which students interview relatives and draw their family's path. Six get eight lessons on career planning. A scale from 1 to 5 measures how clear students are about what their background means to them.",
+   "invented": true,
+   "table": {
+    "caption": "Average clarity about one's ethnic background, 1 to 5 (invented data for practice)",
+    "cols": [
+     "Classes",
+     "Before",
+     "After the lessons",
+     "One year later"
+    ],
+    "rows": [
+     [
+      "Family and background",
+      "3.1",
+      "3.6",
+      "3.7"
+     ],
+     [
+      "Career planning",
+      "3.1",
+      "3.2",
+      "3.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-ethnic-gender-identity-1",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is sexual orientation?",
+   "options": [
+    "One's own sense of being a girl, a boy or another gender",
+    "The lasting pattern of a person's attractions",
+    "The interests and clothes that a culture links with girls or boys, such as dance or trucks",
+    "The number of romantic relationships a person has had"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gender identity is about who I am. Orientation is about whom I am drawn to. Knowing one does not tell you the other.",
+    "options": [
+     "This is gender identity.",
+     "Right: to whom one feels drawn.",
+     "This is about gender stereotypes and gender typing.",
+     "Attraction does not need a relationship."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-2",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "John Berry gave each pattern a name. Which row shows separation?",
+   "stimulus": "ethnic-gender-identity-s1",
+   "options": [
+    "yes, yes",
+    "no, yes",
+    "yes, no",
+    "no, no: these students have separated from their parents and from the school at the same time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two yes or no questions, four patterns. The trick is the same as with the identity statuses.",
+    "options": [
+     "This is integration, also called a bicultural pattern.",
+     "Berry calls this assimilation. It has nothing to do with Piaget's word.",
+     "Right: keeping the family's culture and staying apart from the wider society.",
+     "This is marginalization, at home in neither."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-3",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of these students want both cultures?",
+   "stimulus": "ethnic-gender-identity-s1",
+   "why": {
+    "correct": "$\\frac{88}{160} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      88,
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        88,
+        148
+       ]
+      },
+      "why": "Divide by all 160 students, also those in the last row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-4",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "ethnic-gender-identity-s1",
+   "options": [
+    "Students at home in both cultures report the most well-being",
+    "Giving up the family's culture makes life easier",
+    "Keeping the family's culture is harmful",
+    "Well-being depends on the school and has little to do with the answers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many real studies find the same order. The differences there are usually modest.",
+    "options": [
+     "Right: 7.4, against 6.5, 6.3 and 4.9.",
+     "These students average 6.5, below those who keep both.",
+     "The highest value belongs to students who keep it.",
+     "Schools are not in the table, and the averages differ clearly."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-5",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A principal concludes, \"We should press all of them to choose both.\" What is missing?",
+   "stimulus": "ethnic-gender-identity-s1",
+   "options": [
+    "The numbers are too small to calculate an average",
+    "Well-being is a private matter that schools have no reason to ask about",
+    "Students with low well-being were left out",
+    "A welcoming town may cause both"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Berry's own point: the patterns are not free choices. Prejudice can push people into separation or marginalization.",
+    "options": [
+     "Averages can be calculated for 12 students, though they are less certain.",
+     "A survey with consent may ask.",
+     "Nothing suggests this.",
+     "Right: people can take part in a society that lets them in. The answer is not theirs alone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-6",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jean Phinney described three steps: not yet examined, searching, and achieved. Where are these students?",
+   "stimulus": "ethnic-gender-identity-s2",
+   "options": [
+    "Anjali searching, Rowan achieved, Joaquín not yet examined",
+    "Anjali not yet examined, Rowan searching, Joaquín achieved",
+    "The three are achieved, since they know where their parents come from",
+    "Anjali achieved, Rowan searching, Joaquín searching, because he used to be angry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Phinney started from Marcia's two questions and put them to ethnic background.",
+    "options": [
+     "Anjali does not think about it, and Rowan is in the middle of finding out.",
+     "Right: no question yet, many questions, a settled answer.",
+     "Knowing the place is not the same as having asked what it means.",
+     "His anger belongs to the past. He speaks of a settled view."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-7",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What often sets off the search?",
+   "stimulus": "ethnic-gender-identity-s2",
+   "options": [
+    "A birthday",
+    "Better grades in school",
+    "A decision by the parents that it is time to start with the search",
+    "An event that makes one's background stand out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Here it was a drawer with photographs. For other young people it is a remark that hurts.",
+    "options": [
+     "Age makes the question possible, but does not ask it.",
+     "No link is known.",
+     "Parents can prepare the ground, but seldom fix the moment.",
+     "Right: a find, a journey, an insult, being the one student of a group in a class."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-8",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "White students in the same school often say, \"I do not have an ethnic identity.\" How do researchers explain this?",
+   "stimulus": "ethnic-gender-identity-s2",
+   "options": [
+    "What is common around you is easy to overlook",
+    "White people do not belong to an ethnic group",
+    "They reached achievement early",
+    "They are hiding their real feelings from the researchers because they fear trouble"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On average, ethnic identity matters more to students of minority groups. Whoever moves to a place where he or she is the minority often starts to think about it.",
+    "options": [
+     "Right: a majority seldom has to explain itself. The background is still there.",
+     "Polish, Irish or Appalachian families have histories and habits as well.",
+     "Achievement would mean having thought about it.",
+     "This is a guess without support in the text."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-9",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much more did the first group gain from \"before\" to \"one year later\" than the second group?",
+   "stimulus": "ethnic-gender-identity-s3",
+   "why": {
+    "correct": "$(3.7 - 3.1) - (3.3 - 3.1) = 0.6 - 0.2 = 0.4$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.7,
+        3.1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        3.3,
+        3.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.7,
+        3.1
+       ]
+      },
+      "why": "That is the gain of the first group. Take away the gain of the second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-10",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the second group get career lessons instead of nothing?",
+   "stimulus": "ethnic-gender-identity-s3",
+   "options": [
+    "Career planning is part of ethnic identity",
+    "To make the students like the study",
+    "To rule out that extra attention made the difference",
+    "Because it would be against the law to leave a group of students without lessons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adriana Umaña-Taylor's group tested a program of this kind in a real school, with a similar comparison.",
+    "options": [
+     "It is not, and this is why it was chosen.",
+     "This may happen, but it is not the reason.",
+     "Right: both groups got eight lessons.",
+     "No such law is involved."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-11",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The second group also rose a little, from 3.1 to 3.3. What is the simplest explanation?",
+   "stimulus": "ethnic-gender-identity-s3",
+   "options": [
+    "Career lessons explain where families come from",
+    "Such clarity grows with age anyway",
+    "The scale does not work",
+    "The students of the two groups may have exchanged their work sheets during the whole year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why a comparison group is needed: it shows what would have happened without the program.",
+    "options": [
+     "They do not deal with it.",
+     "Right: a year of growing up shows in both groups.",
+     "A scale that shows growth over a year is no sign of failure.",
+     "Possible in part, but not the simplest reading."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-12",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about sexual orientation have good support? Select all that apply.",
+   "options": [
+    "Many people first notice their attractions around the start of puberty",
+    "Parents cause it by being too strict or too soft",
+    "Attraction, behavior and the word a person uses can differ",
+    "It can be changed by therapy"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Twin studies point to some influence of genes, and no single cause is known.",
+    "options": [
+     "Correct: often years before they tell anyone.",
+     "Studies do not support this.",
+     "Correct: a survey has to say which of the three it asks about.",
+     "Attempts have not been shown to work and are linked with harm. Major medical and psychological associations reject them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-13",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of minority stress? Select all that apply.",
+   "options": [
+    "A gay student is nervous before a math exam, like his classmates",
+    "A transgender student has a cold in the week of the school play",
+    "A lesbian student checks who is listening before she mentions her girlfriend",
+    "A bisexual student works late at a supermarket"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The strain adds up from insults, shutting out, and from having to watch out all the time.",
+    "options": [
+     "Exams worry most people.",
+     "This has nothing to do with belonging to a minority.",
+     "Correct: she expects to be treated badly and stays on guard.",
+     "Work can be tiring for anyone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-14",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lesbian, gay, bisexual and transgender teenagers report low mood more often than other teenagers. In schools and families that accept them the difference is much smaller. What does this pattern suggest?",
+   "options": [
+    "Low mood is part of being gay or transgender",
+    "The students in accepting schools do not answer surveys honestly",
+    "Much of the difference comes from how they are treated",
+    "Accepting schools have richer students, and money is what makes the difference in the end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Support from parents is among the strongest protective factors in these studies.",
+    "options": [
+     "Then the surroundings would make no difference.",
+     "No reason is given to think so.",
+     "Right: this is what the idea of minority stress predicts.",
+     "It is worth checking, and studies that hold income constant still find the pattern."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-15",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before Darnell, 13, takes the bus alone for the first time, his mother tells him what to do if a guard follows him in a store. She also tells him about his great-grandfather, who opened the town's first Black-owned print shop. What is she doing?",
+   "options": [
+    "Teaching him to separate from the wider society",
+    "Teaching him that people outside the family are dangerous and that it is better to stay at home",
+    "Passing on her own identity diffusion",
+    "Cultural socialization: pride and preparation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies find better mood and school results with pride and preparation together than with warnings alone.",
+    "options": [
+     "She prepares him to move about in it.",
+     "She speaks about one situation, and he takes the bus.",
+     "She has clear views and gives them on.",
+     "Right: two parts of the same talk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-16",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences with the right words.",
+   "why": {
+    "correct": "Three questions that are often mixed up: Who am I? Does it match what was written down at birth? Whom do I love?"
+   },
+   "specific": {
+    "frame": "A person's own sense of gender is ___. A person whose sense of gender matches the sex recorded at birth is called ___. To whom a person feels drawn is ___.",
+    "slots": {
+     "a": {
+      "label": "Sense of gender",
+      "options": [
+       "gender identity",
+       "gender typing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gender typing is taking on what a culture links with a gender."
+      }
+     },
+     "b": {
+      "label": "Match",
+      "options": [
+       "cisgender",
+       "transgender"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Transgender means that the two differ."
+      }
+     },
+     "c": {
+      "label": "Attraction",
+      "options": [
+       "sexual orientation",
+       "gender identity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is about oneself, not about others."
+      }
+     }
+    },
+    "model": "A person's own sense of gender is gender identity. A person whose sense of gender matches the sex recorded at birth is called cisgender. To whom a person feels drawn is sexual orientation."
+   }
+  },
+  {
+   "id": "dvp-ethnic-gender-identity-17",
+   "unit": "adolescence-social",
+   "topic": "ethnic-gender-identity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At home Tuyet speaks Vietnamese and takes off her shoes. At school she argues loudly in debate club. She says, \"I switch, like changing shoes.\" What is this an example of?",
+   "options": [
+    "Moving between two cultures",
+    "Role confusion, because she behaves differently in different places",
+    "Marginalization",
+    "Assimilation in Berry's sense"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For some the switch is easy. Others feel pulled apart, above all when the two sides look down on each other.",
+    "options": [
+     "Right: she can act in both and picks what fits the place.",
+     "She knows well what she is doing and why.",
+     "She takes part in both worlds.",
+     "She has not given up the culture of her family."
+    ]
+   }
+  }
+ ]
+}

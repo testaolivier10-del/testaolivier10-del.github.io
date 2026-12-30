@@ -1514,7 +1514,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "friendship and peer status explained"
   },
@@ -1686,7 +1690,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "ethnic gender and sexual identity explained"
   },
@@ -1698,7 +1705,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "parents and autonomy explained"
   },
@@ -8281,6 +8292,94 @@
    ]
   },
   {
+   "id": "peer-status",
+   "term": "peer status",
+   "aliases": [
+    "peer nomination",
+    "peer nominations",
+    "sociometric",
+    "peer acceptance"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "peer-relations"
+   ]
+  },
+  {
+   "id": "peer-status-groups",
+   "term": "the peer status groups",
+   "aliases": [
+    "popular child",
+    "popular children",
+    "rejected child",
+    "rejected children",
+    "neglected status",
+    "controversial child",
+    "controversial children"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "peer-status"
+   ]
+  },
+  {
+   "id": "perceived-popularity",
+   "term": "perceived popularity",
+   "aliases": [
+    "prestige popularity"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "peer-status"
+   ]
+  },
+  {
+   "id": "aggressive-withdrawn-rejected",
+   "term": "aggressive and withdrawn rejected children",
+   "aliases": [
+    "aggressive-rejected",
+    "withdrawn-rejected"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "peer-status-groups"
+   ]
+  },
+  {
+   "id": "friendship-stages",
+   "term": "changing ideas of friendship",
+   "aliases": [
+    "stages of friendship",
+    "friendship stages"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "reciprocal-friendship"
+   ]
+  },
+  {
+   "id": "friendship-quality",
+   "term": "friendship quality",
+   "aliases": [
+    "quality of friendship"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "friendship-stages"
+   ]
+  },
+  {
+   "id": "social-skills-training",
+   "term": "social skills training",
+   "aliases": [
+    "social skills group"
+   ],
+   "taughtIn": "peer-status-friendship",
+   "dependsOn": [
+    "peer-entry"
+   ]
+  },
+  {
    "id": "identity-exploration-commitment",
    "term": "identity exploration and commitment",
    "aliases": [
@@ -8354,6 +8453,158 @@
    "taughtIn": "identity",
    "dependsOn": [
     "autobiographical-memory"
+   ]
+  },
+  {
+   "id": "ethnic-identity",
+   "term": "ethnic identity",
+   "aliases": [
+    "ethnic-racial identity",
+    "ethnic identities"
+   ],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": [
+    "identity-status"
+   ]
+  },
+  {
+   "id": "acculturation",
+   "term": "acculturation",
+   "aliases": [
+    "acculturation strategy",
+    "acculturation strategies"
+   ],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": [
+    "ethnic-identity"
+   ]
+  },
+  {
+   "id": "bicultural-identity",
+   "term": "bicultural identity",
+   "aliases": [
+    "bicultural",
+    "biculturalism"
+   ],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": [
+    "acculturation"
+   ]
+  },
+  {
+   "id": "cultural-socialization",
+   "term": "cultural socialization in the family",
+   "aliases": [
+    "ethnic socialization",
+    "racial socialization"
+   ],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": [
+    "ethnic-identity"
+   ]
+  },
+  {
+   "id": "sexual-orientation",
+   "term": "sexual orientation",
+   "aliases": [],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": []
+  },
+  {
+   "id": "transgender",
+   "term": "transgender and cisgender",
+   "aliases": [
+    "transgender",
+    "cisgender"
+   ],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": [
+    "gender-identity"
+   ]
+  },
+  {
+   "id": "minority-stress",
+   "term": "minority stress",
+   "aliases": [],
+   "taughtIn": "ethnic-gender-identity",
+   "dependsOn": [
+    "sexual-orientation"
+   ]
+  },
+  {
+   "id": "adolescent-autonomy",
+   "term": "autonomy in adolescence",
+   "aliases": [
+    "emotional autonomy",
+    "behavioral autonomy",
+    "cognitive autonomy"
+   ],
+   "taughtIn": "parent-teen",
+   "dependsOn": [
+    "identity-exploration-commitment"
+   ]
+  },
+  {
+   "id": "storm-and-stress",
+   "term": "storm and stress",
+   "aliases": [],
+   "taughtIn": "parent-teen",
+   "dependsOn": []
+  },
+  {
+   "id": "personal-domain",
+   "term": "personal domain",
+   "aliases": [
+    "personal issue",
+    "personal issues"
+   ],
+   "taughtIn": "parent-teen",
+   "dependsOn": [
+    "adolescent-autonomy"
+   ]
+  },
+  {
+   "id": "parental-knowledge",
+   "term": "parental knowledge and monitoring",
+   "aliases": [
+    "parental knowledge"
+   ],
+   "taughtIn": "parent-teen",
+   "dependsOn": [
+    "parenting-style"
+   ]
+  },
+  {
+   "id": "disclosure-by-teens",
+   "term": "disclosure by teenagers",
+   "aliases": [
+    "teen disclosure"
+   ],
+   "taughtIn": "parent-teen",
+   "dependsOn": [
+    "parental-knowledge"
+   ]
+  },
+  {
+   "id": "autonomy-support",
+   "term": "autonomy support",
+   "aliases": [
+    "autonomy-supportive"
+   ],
+   "taughtIn": "parent-teen",
+   "dependsOn": [
+    "adolescent-autonomy"
+   ]
+  },
+  {
+   "id": "family-obligation",
+   "term": "family obligation",
+   "aliases": [
+    "family obligations"
+   ],
+   "taughtIn": "parent-teen",
+   "dependsOn": [
+    "adolescent-autonomy"
    ]
   }
  ],
