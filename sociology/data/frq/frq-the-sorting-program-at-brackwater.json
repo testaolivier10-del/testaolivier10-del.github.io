@@ -1,0 +1,201 @@
+{
+ "id": "frq-the-sorting-program-at-brackwater",
+ "type": "problem",
+ "points": 10,
+ "title": "The sorting program at Brackwater",
+ "units": [
+  "media-technology"
+ ],
+ "topics": [
+  "social-media-soc",
+  "media-influence",
+  "digital-divide",
+  "technology-society"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two years with Pilot",
+  "invented": true,
+  "text": "Brackwater hands out 1,200 summer jobs to teenagers. In 2023 clerks chose them. Since 2024 a program called Pilot ranks the applications. It learned from the clerks' choices of the ten years before. Applications can now be sent in online and nowhere else. The city's website says, \"Pilot is neutral. It has no opinions.\" The local paper ran nine stories on teenagers who were rude at work and none on the new way of choosing. The table shows applicants who met all the requirements.",
+  "table": {
+   "caption": "Qualified applicants and offers in 2025 (invented data for practice)",
+   "cols": [
+    "Part of town",
+    "Qualified applicants",
+    "Offered a job",
+    "Have broadband at home"
+   ],
+   "rows": [
+    [
+     "Hillside",
+     "800",
+     "600",
+     "95%"
+    ],
+    [
+     "Docklands",
+     "1,000",
+     "400",
+     "55%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of qualified applicants got an offer in each part of town? State the gap in percentage points.",
+   "rubric": [
+    {
+     "point": "Hillside 600 ÷ 800 = 75%, Docklands 400 ÷ 1,000 = 40%.",
+     "accept": [
+      "75% and 40%"
+     ]
+    },
+    {
+     "point": "Gap: 75 − 40 = 35 percentage points.",
+     "accept": [
+      "35 points"
+     ]
+    }
+   ],
+   "sample": "In Hillside 600 of 800, or 75%, got an offer. In Docklands it was 400 of 1,000, or 40%. The gap is 35 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         600,
+         800
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         400,
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         600,
+         400
+        ]
+       },
+       "why": "You subtracted numbers of people. Work out the percent for each part of town first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the concept that answers the sentence \"Pilot is neutral\", and explain how the inequality could have got into the program.",
+   "rubric": [
+    {
+     "point": "Algorithmic bias.",
+     "accept": [
+      "algorithmic bias",
+      "biased program"
+     ]
+    },
+    {
+     "point": "Pilot learned from ten years of clerks' choices; if they favored Hillside, it repeats the pattern without anyone wishing it.",
+     "accept": [
+      "learned from past choices",
+      "unequal data"
+     ]
+    }
+   ],
+   "sample": "This may be algorithmic bias. A program has no opinions, but it copies patterns. Pilot learned from the clerks' choices. If they had favored Hillside for ten years, Pilot treats that as the right way to choose, though nobody told it to."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the last column of the table to describe a second possible cause, and say why the table cannot decide between the two.",
+   "rubric": [
+    {
+     "point": "Digital divide: fewer homes in Docklands have broadband (55% against 95%), so applications may be sent late, unfinished or from a phone.",
+     "accept": [
+      "digital divide",
+      "55% against 95%",
+      "smartphone dependence"
+     ]
+    },
+    {
+     "point": "The table gives no information on how applications were ranked or on the quality of the forms; the offers of 2023, before Pilot, would be needed for comparison.",
+     "accept": [
+      "no figures from before Pilot",
+      "cannot separate the two causes"
+     ]
+    }
+   ],
+   "sample": "Just 55% of Docklands homes have broadband, against 95% in Hillside. Teenagers who fill in the form on a phone may send shorter or incomplete answers. The table does not show how the program ranked the forms, and it has no figures from 2023. So we cannot tell if the gap comes from Pilot, from the online form or from something older."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How do agenda-setting and framing each apply to the paper's nine stories?",
+   "rubric": [
+    {
+     "point": "Agenda-setting: many stories on rude teenagers and none on the choosing make the first seem the important problem.",
+     "accept": [
+      "agenda-setting",
+      "which topic seems important"
+     ]
+    },
+    {
+     "point": "Framing: the stories put the trouble in the young people themselves and not in the city's system.",
+     "accept": [
+      "framing",
+      "blame falls on teenagers"
+     ]
+    }
+   ],
+   "sample": "Agenda-setting is about the topic. Nine stories against none tell readers that behavior is the problem and that the way of choosing is not worth a thought. Framing is about the angle. Stories about rude persons put the blame on teenagers and leave the system out of the picture."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A member of the council says, \"Programs like this are coming. We can do no more than adapt.\" Name this view. Then reply from the social construction of technology, with one change that Brackwater could make.",
+   "rubric": [
+    {
+     "point": "Technological determinism.",
+     "accept": [
+      "technological determinism",
+      "determinist"
+     ]
+    },
+    {
+     "point": "Reply: people chose Pilot, its data and its goal, and groups can press for another design, for example checking offers by part of town, new training data, paper forms, or a clerk who reviews refusals.",
+     "accept": [
+      "people chose it",
+      "check results by area",
+      "allow paper forms"
+     ]
+    }
+   ],
+   "sample": "This is technological determinism. The social construction of technology says that people made these choices: which program to buy, which data to train it on, and whether paper forms count. Other groups can press for a different design. The city could, for example, publish the offers for each part of town every year and let a clerk review the refusals."
+  }
+ ]
+}
