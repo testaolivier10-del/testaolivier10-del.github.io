@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "culture-elements-s1": {
+   "kind": "quantitative",
+   "title": "Shoes at the door",
+   "text": "A researcher asks adults in three towns whether they take off their shoes when they come into a home. In Selby she also asks people who moved there from Norra as adults.",
+   "invented": true,
+   "table": {
+    "caption": "Shoes off indoors (invented data for practice)",
+    "cols": [
+     "Group",
+     "Asked",
+     "Take shoes off"
+    ],
+    "rows": [
+     [
+      "Norra, lifelong residents",
+      "200",
+      "192"
+     ],
+     [
+      "Selby, lifelong residents",
+      "250",
+      "30"
+     ],
+     [
+      "Moved from Norra to Selby 1 to 3 years ago",
+      "50",
+      "45"
+     ],
+     [
+      "Moved from Norra to Selby more than 15 years ago",
+      "50",
+      "21"
+     ]
+    ]
+   }
+  },
+  "culture-elements-s2": {
+   "kind": "text",
+   "title": "The museum of the year 2425",
+   "text": "Read this invented museum label.",
+   "source": "Invented passage for practice",
+   "passage": "OBJECT 118. Small flat stand of clear plastic, found beside a bed. Hundreds of these have been dug up, nearly all in sleeping rooms. A slab of glass was placed on it each evening and taken up each morning. We believe that this was a home shrine. The owner faced the glass last thing at night and first thing on waking, and some owners seem to have grown uneasy when they were parted from it. We do not know the name of the god."
+  },
+  "culture-elements-s3": {
+   "kind": "quantitative",
+   "title": "Four generations of a soup",
+   "text": "A family in Chicago has made the same soup for four generations. A student interviews the oldest members and reads recipe cards.",
+   "invented": true,
+   "table": {
+    "caption": "One soup, four generations (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Meat",
+     "Main vegetable",
+     "Cooked in",
+     "Eaten on"
+    ],
+    "rows": [
+     [
+      "1, in Poland",
+      "pork ribs",
+      "beets",
+      "iron pot",
+      "Christmas Eve"
+     ],
+     [
+      "2, in Chicago",
+      "beef",
+      "beets",
+      "steel pot",
+      "Christmas Eve"
+     ],
+     [
+      "3, in Chicago",
+      "none",
+      "beets from a can",
+      "steel pot",
+      "Christmas Eve"
+     ],
+     [
+      "4, in Chicago",
+      "none",
+      "beets from a can",
+      "electric pressure cooker",
+      "Christmas Eve"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-culture-elements-1",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is part of nonmaterial culture?",
+   "options": [
+    "The belief that a promise should be kept",
+    "A wedding ring",
+    "A stone bridge that was built in 1820",
+    "A bag of rice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask whether you could put it in a box.",
+    "options": [
+     "Right: it is an idea. You cannot pick it up.",
+     "The ring is an object. What it means is nonmaterial.",
+     "A bridge is a thing that people made, so it is material.",
+     "Food is part of material culture."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-2",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of lifelong residents of Norra take off their shoes?",
+   "stimulus": "culture-elements-s1",
+   "why": {
+    "correct": "$\\frac{192}{200} = 96\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      192,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 192,
+      "why": "That is the number of people. Divide by the 200 asked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-3",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare people who moved to Selby recently with those who moved long ago. By how many percentage points is the share lower in the second group?",
+   "stimulus": "culture-elements-s1",
+   "why": {
+    "correct": "$\\frac{45}{50} = 90\\%$ and $\\frac{21}{50} = 42\\%$, a difference of 48 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        45,
+        50
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        21,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the difference in people. Each group has 50, so turn both into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-4",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the people who moved tell us about this habit?",
+   "stimulus": "culture-elements-s1",
+   "options": [
+    "It is inborn in people whose families come from Norra",
+    "It is learned, and it can change with the people around you",
+    "It is a matter of personal taste with no link to place",
+    "It vanishes on the day that someone moves to a new town"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Culture travels with people, and it also bends to new company.",
+    "options": [
+     "Then moving would make no difference, but the share falls from 90% to 42%.",
+     "Right: the same kind of people act differently after years in Selby.",
+     "96% in one town and 12% in the other is not a set of separate tastes.",
+     "Nine in ten recent movers still do it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-5",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other explanation should the researcher check for the lower share among people who moved long ago?",
+   "stimulus": "culture-elements-s1",
+   "options": [
+    "Those who moved long ago may have differed from the start",
+    "The long-time residents of Selby may have been asked in winter",
+    "People may take off their shoes because the floor is wet",
+    "The two groups that moved are of the same size, so a comparison is impossible"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two groups are different people. Following the same people would be better evidence.",
+    "options": [
+     "Right: perhaps the custom was weaker in Norra then, or other kinds of people left.",
+     "That would not affect the comparison between the two groups who moved.",
+     "That could matter on a given day, but it would not separate early from late movers.",
+     "Equal size makes the comparison easier."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-6",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was object 118?",
+   "stimulus": "culture-elements-s2",
+   "options": [
+    "A shrine to a household god, as the label says",
+    "A stand for a picture of a family member",
+    "A tray for holding medicine beside the bed",
+    "A stand for charging a phone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The curators had the artifact without the ideas that went with it.",
+    "options": [
+     "The curators guessed. They had the thing and not its meaning.",
+     "It was picked up each morning and put back at night, which is not how pictures are used.",
+     "The slab of glass was placed on it and taken up again.",
+     "Right: each clue fits, including the unease."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-7",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the curators lack?",
+   "stimulus": "culture-elements-s2",
+   "options": [
+    "A large enough number of objects to study",
+    "Knowledge of where the objects were found",
+    "The nonmaterial culture around the object",
+    "The material culture of the people who lived then"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Objects last. Meanings need people, or writing.",
+    "options": [
+     "They had hundreds.",
+     "They knew: beside beds.",
+     "Right: the words, purposes and habits did not survive in the ground.",
+     "That is just what they had: the things themselves."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-8",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is the label completely wrong about our lives?",
+   "stimulus": "culture-elements-s2",
+   "options": [
+    "Yes, since phones have nothing to do with habits or feelings",
+    "No, it notices a devotion that we seldom see as odd",
+    "Yes, since a museum of the future would know our language",
+    "No, since phone stands are used as shrines today"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seeing your own culture as strange is a skill that this chapter trains.",
+    "options": [
+     "The habits it describes are real. Only the purpose is wrong.",
+     "Right: a stranger can see a pattern that insiders take for granted.",
+     "The label is a thought experiment. Its point is how our habits look from outside.",
+     "They are not. The likeness is in the daily routine."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-9",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of the four features in the table, how many are different in generation 4 from generation 1?",
+   "stimulus": "culture-elements-s3",
+   "why": {
+    "correct": "The meat, the form of the vegetable and the pot differ. Only the day is the same, so 3 changed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Look at the last column again. The day did not change."
+     },
+     {
+      "value": 2,
+      "why": "Count the beets too: fresh beets became beets from a can."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-10",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All four generations say that it is \"the same soup\". What makes it the same to them?",
+   "stimulus": "culture-elements-s3",
+   "options": [
+    "Its ingredients, which have been kept with care",
+    "Its pot, which has been handed down since Poland",
+    "Its taste, which has stayed identical for four generations",
+    "Its meaning: the evening, the name and the people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Material and nonmaterial parts can change at different speeds.",
+    "options": [
+     "The meat is gone and the beets come from a can.",
+     "The pot has changed twice.",
+     "With other ingredients and another pot, that is hardly possible.",
+     "Right: the shared idea has held steady while the things changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-11",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How did generation 4 come to know the soup?",
+   "stimulus": "culture-elements-s3",
+   "options": [
+    "By instinct, since their ancestors were Polish",
+    "By inventing it anew, since the recipe has changed",
+    "By cultural transmission: watching, tasting and being told",
+    "By law, since families have to keep their customs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a child learns this way feels natural later on, though it was taught.",
+    "options": [
+     "A taste for one soup does not pass through genes.",
+     "They changed details of something that they were taught.",
+     "Right: it was learned within the family.",
+     "No law requires this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-12",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about culture are right? Select all that apply.",
+   "options": [
+    "It is shared by a group",
+    "It is learned",
+    "It belongs to educated people more than to others",
+    "It stays the same from one generation to the next"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Shared, learned, passed on, and always changing a little.",
+    "options": [
+     "Right: one person's private habit is not a culture.",
+     "Right: a baby raised elsewhere would learn another one.",
+     "Not right: every group of people has a culture. The word is used here for a whole way of life.",
+     "Not right: each generation drops, adds and bends parts of it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-13",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chess player loses her wooden set and plays the same game on a screen. What does this show?",
+   "options": [
+    "The rules of chess do not depend on any one object",
+    "Chess stopped being part of culture when it moved to screens",
+    "Wooden chess pieces were not part of material culture",
+    "Culture consists of objects, and the objects have changed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rules need some carrier. Which one is often open.",
+    "options": [
+     "Right: the game is mostly nonmaterial, though it needs some material form.",
+     "It is still shared, learned and played by the same rules.",
+     "They were. The screen is part of it too.",
+     "If that were so, it would now be another game."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-14",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between a society and a culture?",
+   "options": [
+    "A society is modern, and a culture is traditional",
+    "A society has laws, and a culture lacks them",
+    "They are two words for exactly the same thing",
+    "A society is a set of people, and a culture is their way of life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Several cultures can also exist within one society.",
+    "options": [
+     "Every society has a culture, whatever its age or technology.",
+     "Laws are part of a culture.",
+     "People can leave a society and take much of its culture with them.",
+     "Right: one is who they are and the other is what they share."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-15",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the description of a soccer match.",
+   "why": {
+    "correct": "Take away the rule and the feeling, and what is left is a ball on some grass."
+   },
+   "specific": {
+    "frame": "The ball is ___. The rule against using your hands is ___. The feeling that the team is \"us\" is ___.",
+    "slots": {
+     "a": {
+      "label": "Ball",
+      "options": [
+       "material culture",
+       "nonmaterial culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A ball can be held in your hands."
+      }
+     },
+     "b": {
+      "label": "Rule",
+      "options": [
+       "nonmaterial culture",
+       "material culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rulebook is an object. The rule itself is an idea that people share."
+      }
+     },
+     "c": {
+      "label": "Feeling",
+      "options": [
+       "nonmaterial culture",
+       "an artifact"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An artifact is an object. A shared feeling is not."
+      }
+     }
+    },
+    "model": "The ball is material culture. The rule against using your hands is nonmaterial culture. The feeling that the team is \"us\" is nonmaterial culture."
+   }
+  },
+  {
+   "id": "sgy-culture-elements-16",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "City planners removed the benches from a small square to save money. Soon fewer neighbors met there, and people began to describe the area as unfriendly. What does this illustrate?",
+   "options": [
+    "Ideas about an area have no link to its physical form",
+    "A change in material culture can alter habits and ideas",
+    "Benches are nonmaterial culture, since people talk on them",
+    "People there had disliked one another for years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Things and ideas shape each other, in both directions.",
+    "options": [
+     "Here the idea changed after the benches went.",
+     "Right: the objects had supported a way of being together.",
+     "A bench is an object. The talk is nonmaterial.",
+     "Nothing suggests that. They used to meet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-culture-elements-17",
+   "unit": "culture",
+   "topic": "culture-elements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company opens the same cafe in two cities: same chairs, cups and menu. In one city people stay for hours. In the other they drink standing up and leave in five minutes. What does this show?",
+   "options": [
+    "The same objects can fit into different ways of life",
+    "The chairs in the second city are probably less comfortable",
+    "Drinking coffee is a biological need in just one of the cities",
+    "One of the two groups is using the cafe in the wrong way"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To know what an artifact means, watch how people use it.",
+    "options": [
+     "Right: the material culture is alike and the habits around it differ.",
+     "The question says that the chairs are the same.",
+     "Bodies do not differ like that between cities.",
+     "Neither is wrong. Each follows its own habits."
+    ]
+   }
+  }
+ ]
+}
