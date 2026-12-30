@@ -1,0 +1,72 @@
+{
+ "topic": "integration-strategy",
+ "hook": "Learning one key at a time is easy. The hard part is standing in front of a locked door with eight keys in your hand. On a mixed test nobody tells you which method to use. So learn to read an integrand the way a locksmith reads a lock.",
+ "prereq": [
+  {
+   "q": "Which method fits $\\int \\frac{x}{x^2 + 7}\\,dx$?",
+   "options": [
+    "The substitution $u = x^2 + 7$",
+    "$x = \\sqrt{7}\\tan\\theta$",
+    "Integration by parts"
+   ],
+   "correct": 0,
+   "why": "The top is half the derivative of the bottom.",
+   "review": "u-substitution"
+  },
+  {
+   "q": "What is the first step for $\\int \\frac{x^3}{x^2 - 1}\\,dx$?",
+   "options": [
+    "Long division",
+    "Partial fractions at once",
+    "A trig substitution"
+   ],
+   "correct": 0,
+   "why": "The degree on top is higher than the one below.",
+   "review": "partial-fractions-linear"
+  }
+ ],
+ "figure": {
+  "figure": "integration-strategy-filter",
+  "caption": "To find how much water ran through, you need the area under this curve. None of the usual patterns fits at first sight. Letting u be the root is the key."
+ },
+ "chain": [
+  {
+   "cause": "Simplify the integrand",
+   "effect": "some problems end here"
+  },
+  {
+   "cause": "Look for an inner function and its derivative",
+   "effect": "a plain substitution"
+  },
+  {
+   "cause": "Read the type",
+   "effect": "product, trig powers, root of squares, quotient of polynomials"
+  },
+  {
+   "cause": "Stuck?",
+   "effect": "let u be the root, rewrite, or combine two methods"
+  }
+ ],
+ "ideas": [
+  "Order: simplify, substitute, then choose by type.",
+  "Product of unlike factors: parts. Quotient of polynomials: partial fractions. Root of a sum or difference of squares: trig substitution.",
+  "A root of a linear expression: let $u$ be the whole root.",
+  "A method that makes the integral worse is no disaster. Go back and try the next one.",
+  "Some functions have no elementary antiderivative."
+ ],
+ "misconception": {
+  "wrong": "Each integral has one right method, and I have to guess it.",
+  "right": "Most integrals can be done in several ways. A method is right if the next integral is simpler than the last one. If it is not, turn back."
+ },
+ "check": [
+  "ccl-integration-strategy-9",
+  "ccl-integration-strategy-1",
+  "ccl-integration-strategy-2",
+  "ccl-integration-strategy-3",
+  "ccl-integration-strategy-10",
+  "ccl-integration-strategy-12",
+  "ccl-integration-strategy-16",
+  "ccl-integration-strategy-19"
+ ],
+ "summary": "When no method is named, simplify first and look for a plain substitution. Then go by type: parts for products of unlike factors, identities for trig powers, a trig substitution for roots of sums or differences of squares, partial fractions for quotients of polynomials. Let u be a troublesome root. And remember that some functions have no elementary antiderivative."
+}

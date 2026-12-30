@@ -1,0 +1,64 @@
+<p>In each topic so far you knew the method before you saw the problem. On a mixed test you see only the problem. Choosing is a skill of its own, and you can train it. This page gives you an order to go through, two more substitutions for stubborn cases, and a warning: some doors have no key.</p>
+
+<h2>An order that works</h2>
+<ol>
+<li><b>Simplify.</b> Expand, split a fraction, use an identity, cancel. $\int \frac{\tan x}{\sec^2 x}\,dx$ is just $\int \sin x\cos x\,dx$.</li>
+<li><b>Look for a plain substitution.</b> Is there an inner function whose derivative is a factor, up to a number?</li>
+<li><b>Go by type.</b> The table below lists the types.</li>
+<li><b>Try again.</b> Rewrite the integrand, combine two methods, or turn back and take another way.</li>
+</ol>
+<table class="compare">
+<thead><tr><th>What you see</th><th>Method</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>product of unlike factors, or a single $\ln x$ or inverse function</th><td>parts</td><td>$\int x\sin x\,dx$</td></tr>
+<tr><th>powers of trig functions</th><td>split off a factor, or reduce powers</td><td>$\int \sin^3 x\,dx$</td></tr>
+<tr><th>quotient of polynomials</th><td>divide, then partial fractions</td><td>$\int \frac{x}{x^2 - x - 2}\,dx$</td></tr>
+<tr><th>$\sqrt{a^2 - x^2}$, $\sqrt{a^2 + x^2}$, $\sqrt{x^2 - a^2}$</th><td>trig substitution</td><td>$\int \sqrt{4 - x^2}\,dx$</td></tr>
+<tr><th>quadratic with a middle term</th><td>complete the square</td><td>$\int \frac{1}{x^2 + 4x + 8}\,dx$</td></tr>
+<tr><th>root of a linear expression</th><td>let $u$ be the root</td><td>$\int \frac{1}{1 + \sqrt{x}}\,dx$</td></tr>
+</tbody>
+</table>
+<p>The order is a guide and not a law. Its sense is cost: the cheap steps come first. A trig substitution takes half a page, so you want to be sure that nothing shorter works.</p>
+
+<h2>Let u be the whole root</h2>
+<p>A <b>rationalizing substitution</b> gets rid of a root that is not of the squares type. Call the whole root $u$, solve for $x$, and find $dx$ from that. What is left is a quotient of polynomials.</p>
+<div class="worked">
+<p><b>Worked problem: a root below.</b> Find $\int_1^{4} \frac{1}{x + \sqrt{x}}\,dx$.</p>
+<p><b>1. Root:</b> $u = \sqrt{x}$, so $x = u^2$ and $dx = 2u\,du$.</p>
+<p><b>2. Limits:</b> $u$ runs from 1 to 2.</p>
+<p><b>3. Replace:</b> $\int_1^2 \frac{2u}{u^2 + u}\,du = \int_1^2 \frac{2}{u + 1}\,du$.</p>
+<p><b>4. Value:</b> $2(\ln 3 - \ln 2) = 2\ln\frac{3}{2} \approx 0.81$.</p>
+</div>
+<p>If two different roots of $x$ appear, choose a $u$ that makes both of them whole powers. For $\sqrt{x}$ and $\sqrt[3]{x}$ that is $u = \sqrt[6]{x}$.</p>
+<figure id="fig-filter" data-fig="integration-strategy-filter"><figcaption>A model for a filter that clogs. The shaded area is the water of the first 9 minutes. You find it with u = √t.</figcaption></figure>
+
+<h2>Two methods in a row</h2>
+<div class="worked">
+<p><b>Worked problem: substitution, then partial fractions.</b> Find $\int \frac{1}{x\sqrt{x + 9}}\,dx$ for $x \gt 0$.</p>
+<p><b>1. Root:</b> $u = \sqrt{x + 9}$, so $x = u^2 - 9$ and $dx = 2u\,du$.</p>
+<p><b>2. Replace:</b> $\int \frac{2u}{(u^2 - 9)u}\,du = \int \frac{2}{u^2 - 9}\,du$.</p>
+<p><b>3. Split:</b> $\frac{2}{(u - 3)(u + 3)} = \frac{1}{3}\left(\frac{1}{u - 3} - \frac{1}{u + 3}\right)$.</p>
+<p><b>4. Integrate and go back:</b> $\frac{1}{3}\ln\frac{\sqrt{x + 9} - 3}{\sqrt{x + 9} + 3} + C$.</p>
+</div>
+<p>Such chains are common. A substitution cleans up, and then parts or partial fractions finish. So do not ask only "which method solves this?" Ask "which step makes it simpler?"</p>
+
+<h2>A last resort for sines and cosines</h2>
+<p>For fractions made of $\sin x$ and $\cos x$, such as $\frac{1}{2 + \cos x}$, there is the <b>half-angle tangent substitution</b>, in some books named after Weierstrass. With $t = \tan\frac{x}{2}$ and $-\pi \lt x \lt \pi$:</p>
+<p>$$\sin x = \frac{2t}{1 + t^2} \qquad \cos x = \frac{1 - t^2}{1 + t^2} \qquad dx = \frac{2}{1 + t^2}\,dt$$</p>
+<p>It turns each such fraction into a quotient of polynomials in $t$. The work can be long, so try identities first. Many classes skip it.</p>
+<figure id="fig-half-angle" data-fig="integration-strategy-half-angle"><figcaption>The line from (−1, 0) has the slope t. Each slope picks one point of the circle, and so both coordinates are formulas in t.</figcaption></figure>
+
+<h2>Doors without a key</h2>
+<p>An <b>elementary function</b> is one that you can build from powers, exponentials, logarithms, trig functions and their inverses. The derivative of an elementary function is always elementary. The way back does not have this property. In the 1830s Joseph Liouville showed how one can prove that certain antiderivatives are not elementary. Well-known examples are:</p>
+<p>$$\int e^{-x^2}\,dx \qquad \int \frac{\sin x}{x}\,dx \qquad \int \frac{e^x}{x}\,dx \qquad \int \sin(x^2)\,dx$$</p>
+<p>These functions do have antiderivatives, since they are continuous on each interval where they are defined. Part 1 of the fundamental theorem even gives you one, as an area. It just cannot be written down with the functions you know. If you need a number, use Riemann sums or a computer.</p>
+<p>In a course you will rarely be sent into such a trap without a warning. But keep the four in mind. If your work leads to one of them, you may have made a slip on the way, or the task wants something else.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Starting before looking.</b> Ten seconds of reading often save ten minutes.</li>
+<li><b>Solving for $dx$ too late.</b> With $u = \sqrt{x}$, first write $x = u^2$. Then $dx = 2u\,du$ is easy.</li>
+<li><b>Reaching for a trig substitution at the sight of a root.</b> Check for a factor $x$ first.</li>
+<li><b>Holding on to a method that makes things worse.</b> Turning back is part of the work.</li>
+<li><b>Not checking.</b> Differentiate, or compare numbers at two points.</li>
+</ul>
