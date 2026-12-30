@@ -448,7 +448,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "the digestive tract explained"
   },
@@ -2062,7 +2065,7 @@
   }
  ],
  "everydayWords": {
-  "about": "Words a first year student knows from daily life or reads on any food label, usable before the topic that teaches them. A topic that owns one still defines it. Left out on purpose, since the course teaches them: calorie, nutrient, protein, carbohydrate, enzyme, hormone, insulin, glucose, metabolism, antioxidant, electrolyte, gene, atom, molecule.",
+  "about": "Words a first year student knows from daily life or reads on any food label, usable before the topic that teaches them. A topic that owns one still defines it. Left out on purpose, since the course teaches them: calorie, nutrient, protein, carbohydrate, enzyme, hormone, insulin, glucose, metabolism, antioxidant, electrolyte, gene.",
   "words": [
    "food",
    "foods",
@@ -2212,7 +2215,11 @@
    "vitamin",
    "vitamins",
    "mineral",
-   "minerals"
+   "minerals",
+   "molecule",
+   "molecules",
+   "atom",
+   "atoms"
   ]
  },
  "concepts": [
@@ -2437,6 +2444,70 @@
    ]
   },
   {
+   "id": "hunger",
+   "term": "hunger",
+   "aliases": [],
+   "taughtIn": "why-we-eat",
+   "dependsOn": []
+  },
+  {
+   "id": "appetite",
+   "term": "appetite",
+   "aliases": [],
+   "taughtIn": "why-we-eat",
+   "dependsOn": [
+    "hunger"
+   ]
+  },
+  {
+   "id": "flavor",
+   "term": "flavor",
+   "aliases": [
+    "flavors"
+   ],
+   "taughtIn": "why-we-eat",
+   "dependsOn": []
+  },
+  {
+   "id": "comfort-food",
+   "term": "comfort food",
+   "aliases": [
+    "comfort foods"
+   ],
+   "taughtIn": "why-we-eat",
+   "dependsOn": []
+  },
+  {
+   "id": "food-culture",
+   "term": "food culture",
+   "aliases": [
+    "food cultures"
+   ],
+   "taughtIn": "why-we-eat",
+   "dependsOn": []
+  },
+  {
+   "id": "food-environment",
+   "term": "food environment",
+   "aliases": [
+    "food environments"
+   ],
+   "taughtIn": "why-we-eat",
+   "dependsOn": []
+  },
+  {
+   "id": "default-option",
+   "term": "default option",
+   "aliases": [
+    "default options",
+    "default choice"
+   ],
+   "taughtIn": "why-we-eat",
+   "dependsOn": [
+    "food-environment"
+   ]
+  },
+  {
    "id": "atom",
    "term": "atom",
    "aliases": [
@@ -2520,6 +2591,85 @@
    "taughtIn": "body-cells-systems",
    "dependsOn": [
     "organ-system"
+   ]
+  },
+  {
+   "id": "digestive-tract",
+   "term": "digestive tract",
+   "aliases": [
+    "gastrointestinal tract",
+    "GI tract"
+   ],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "organ-system"
+   ]
+  },
+  {
+   "id": "esophagus",
+   "term": "esophagus",
+   "aliases": [],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "digestive-tract"
+   ]
+  },
+  {
+   "id": "peristalsis",
+   "term": "peristalsis",
+   "aliases": [],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "digestive-tract"
+   ]
+  },
+  {
+   "id": "sphincter",
+   "term": "sphincter",
+   "aliases": [
+    "sphincters"
+   ],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "peristalsis"
+   ]
+  },
+  {
+   "id": "small-intestine",
+   "term": "small intestine",
+   "aliases": [],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "digestive-tract"
+   ]
+  },
+  {
+   "id": "duodenum",
+   "term": "duodenum",
+   "aliases": [],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "small-intestine"
+   ]
+  },
+  {
+   "id": "ileum",
+   "term": "ileum",
+   "aliases": [],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "small-intestine"
+   ]
+  },
+  {
+   "id": "large-intestine",
+   "term": "large intestine",
+   "aliases": [
+    "colon"
+   ],
+   "taughtIn": "digestive-tract",
+   "dependsOn": [
+    "digestive-tract"
    ]
   }
  ],

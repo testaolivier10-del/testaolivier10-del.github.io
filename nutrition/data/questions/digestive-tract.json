@@ -1,0 +1,720 @@
+{
+ "stimuli": {
+  "digestive-tract-s1": {
+   "kind": "quantitative",
+   "title": "A capsule that keeps a diary",
+   "text": "A volunteer swallows a capsule the size of a large pill. It measures acid and squeezing as it moves, and sends the data to a receiver.",
+   "invented": true,
+   "table": {
+    "caption": "One volunteer (invented data for practice)",
+    "cols": [
+     "Event",
+     "Time after swallowing"
+    ],
+    "rows": [
+     [
+      "Leaves the stomach",
+      "3 h 30 min"
+     ],
+     [
+      "Enters the large intestine",
+      "8 h"
+     ],
+     [
+      "Leaves the body",
+      "38 h"
+     ]
+    ]
+   }
+  },
+  "digestive-tract-s2": {
+   "kind": "quantitative",
+   "title": "Watching a swallow",
+   "text": "Sensors along the esophagus of a volunteer note when the wave of squeezing passes. The volunteer is sitting up.",
+   "invented": true,
+   "table": {
+    "caption": "A wave on its way down (invented data for practice)",
+    "cols": [
+     "Distance below the throat (cm)",
+     "Wave arrives (s after swallowing)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0"
+     ],
+     [
+      "6",
+      "2.7"
+     ],
+     [
+      "12",
+      "4.4"
+     ],
+     [
+      "18",
+      "6.1"
+     ],
+     [
+      "24 (just above the stomach)",
+      "7.8"
+     ]
+    ]
+   }
+  },
+  "digestive-tract-s3": {
+   "kind": "quantitative",
+   "title": "Marker rings",
+   "text": "Three adults each swallow 24 tiny plastic rings that show on an X-ray. The table gives how many are still inside.",
+   "invented": true,
+   "table": {
+    "caption": "Rings still in the body (invented data for practice)",
+    "cols": [
+     "Adult",
+     "Day 1",
+     "Day 3",
+     "Day 5"
+    ],
+    "rows": [
+     [
+      "A",
+      "20",
+      "3",
+      "0"
+     ],
+     [
+      "B",
+      "24",
+      "19",
+      "14"
+     ],
+     [
+      "C",
+      "9",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-digestive-tract-1",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In what order does swallowed food pass these parts?",
+   "options": [
+    "Stomach, esophagus, small intestine, large intestine",
+    "Esophagus, stomach, large intestine, small intestine",
+    "Esophagus, stomach, small intestine, large intestine",
+    "Esophagus, liver, stomach, small intestine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Food takes one road. The liver and pancreas sit beside it.",
+    "options": [
+     "The esophagus joins the throat to the stomach, so it comes first.",
+     "The small intestine comes right after the stomach.",
+     "Right: this is the order for every swallow.",
+     "Food does not pass through the liver. The liver sends juice into the small intestine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-2",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours did the capsule spend in the small intestine?",
+   "stimulus": "digestive-tract-s1",
+   "why": {
+    "correct": "It entered at 3.5 h and left at 8 h: $8 - 3.5 = 4.5$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      3.5
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is counted from the swallow. Subtract the time in the stomach."
+     },
+     {
+      "value": 11.5,
+      "why": "That adds the two times. The stay is the difference between them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-3",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the whole trip was spent in the large intestine?",
+   "stimulus": "digestive-tract-s1",
+   "why": {
+    "correct": "$38 - 8 = 30$ h, and $\\frac{30}{38} \\times 100 = 79\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        38,
+        8
+       ]
+      },
+      38
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        38
+       ]
+      },
+      "why": "That is the share before the large intestine. Take the rest."
+     },
+     {
+      "value": 30,
+      "why": "That is the number of hours. Divide by the total of 38 h."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-4",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The small intestine of this volunteer is 300 cm long. How fast did the capsule move through it on average, in cm per minute?",
+   "stimulus": "digestive-tract-s1",
+   "why": {
+    "correct": "4.5 h is 270 minutes. $\\frac{300}{270} = 1.1$ cm per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      {
+       "fn": "mul",
+       "args": [
+        4.5,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/min",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        4.5
+       ]
+      },
+      "why": "That is cm per hour. Divide by 60 as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "8 h includes the stomach. The small intestine took 4.5 h."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-5",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could the receiver tell that the capsule had left the stomach?",
+   "stimulus": "digestive-tract-s1",
+   "options": [
+    "The squeezing around it stopped for good that day",
+    "The acid level around it dropped",
+    "The capsule began to move back upward",
+    "The capsule stopped sending data"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The stomach is the most acidic place on the route, so leaving it shows as a clear jump.",
+    "options": [
+     "The small intestine squeezes too.",
+     "Right: the stomach is far more acidic than the duodenum.",
+     "It keeps moving toward the end of the tract.",
+     "It sent data until it left the body."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-6",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the wave travel, in cm per second?",
+   "stimulus": "digestive-tract-s2",
+   "why": {
+    "correct": "It covers 24 cm in $7.8 - 1.0 = 6.8$ s. $\\frac{24}{6.8} = 3.5$ cm per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      {
+       "fn": "sub",
+       "args": [
+        7.8,
+        1.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        7.8
+       ]
+      },
+      "why": "The wave was at 0 cm at 1.0 s. Subtract that start time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.8,
+        24
+       ]
+      },
+      "why": "That is seconds per cm. Divide distance by time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-7",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The volunteer repeats the swallow lying flat. What would you predict?",
+   "stimulus": "digestive-tract-s2",
+   "options": [
+    "The wave still carries the food to the stomach",
+    "The food waits in the throat until the volunteer sits up again",
+    "The wave runs from the stomach to the throat",
+    "The food goes into the airway instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Peristalsis pushes food. Astronauts swallow without any weight to help.",
+    "options": [
+     "Right: the squeeze does the work, so gravity is a help but not a need.",
+     "Muscle moves it in any position.",
+     "The wave starts at the top whatever the position.",
+     "A flap closes the airway during a swallow in any position."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-8",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another person the wave fades out at 12 cm. Which complaint fits best?",
+   "stimulus": "digestive-tract-s2",
+   "options": [
+    "Food passes through the colon too fast",
+    "The stomach makes too much acid",
+    "Hunger disappears for the whole day",
+    "Solid food seems to stick in the chest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the place. A fault in the middle of the esophagus is felt behind the breastbone.",
+    "options": [
+     "The colon is far from this problem.",
+     "Acid is not measured here, and the wave does not control it.",
+     "A weak wave in the esophagus does not explain that.",
+     "Right: the push stops halfway, so a lump of food can stay there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-9",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the rings had left adult B by day 5?",
+   "stimulus": "digestive-tract-s3",
+   "why": {
+    "correct": "$24 - 14 = 10$ rings left, and $\\frac{10}{24} \\times 100 = 42\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        14
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        24
+       ]
+      },
+      "why": "That is the share still inside. The question asks for those that left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-10",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which adult most likely has slow movement through the large intestine?",
+   "stimulus": "digestive-tract-s3",
+   "options": [
+    "Adult A",
+    "Adult B",
+    "Adult C",
+    "The three adults about equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most of the time in the tract is spent in the large intestine, so late rings point there.",
+    "options": [
+     "Only 3 of 24 were left by day 3, which is a common pace.",
+     "Right: more than half of the rings are still there on day 5.",
+     "All rings were gone by day 3. That is quick.",
+     "The counts on day 5 are 0, 14 and 0."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-11",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Adult C has loose, watery stools. How does fast passage explain that?",
+   "stimulus": "digestive-tract-s3",
+   "options": [
+    "The rings carry water into the gut",
+    "The stomach had no time to make acid",
+    "The colon had little time to take water back",
+    "The esophagus squeezed too hard"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The colon takes back water slowly. Less time means a wetter stool, and more time means a drier one.",
+    "options": [
+     "They are tiny pieces of plastic and hold no water.",
+     "Acid does not decide how firm the stool is.",
+     "Right: water that is not absorbed leaves with the stool.",
+     "The esophagus passes food in seconds in everyone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-12",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Physiologists say that food in the stomach is still \"outside\" the body. What do they mean?",
+   "options": [
+    "The stomach lies outside the rib cage",
+    "Food in the stomach can be seen from outside",
+    "The stomach is a bag that is not made of living cells",
+    "It has not yet crossed a layer of cells into the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A nutrient enters the body when it crosses the lining. Some of what you eat never does.",
+    "options": [
+     "Where the organ sits has nothing to do with it.",
+     "It cannot be seen without a scan or a camera.",
+     "It is a living organ with several tissues.",
+     "Right: the inside of the tube is open to the world at both ends."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-13",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe what happens at the lower end of the esophagus.",
+   "why": {
+    "correct": "A push from above, and a gate that closes behind it."
+   },
+   "specific": {
+    "frame": "A wave of ___ brings the food down. The ___ opens to let it into the stomach, then closes so that ___ does not come back up.",
+    "slots": {
+     "a": {
+      "label": "Movement",
+      "options": [
+       "peristalsis",
+       "breathing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Breathing moves air. The gut has its own muscle."
+      }
+     },
+     "b": {
+      "label": "Gate",
+      "options": [
+       "sphincter",
+       "ileum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ileum is the end of the small intestine."
+      }
+     },
+     "c": {
+      "label": "Kept in place",
+      "options": [
+       "acid",
+       "air from the lungs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Air from the lungs does not pass through the stomach."
+      }
+     }
+    },
+    "model": "A wave of peristalsis brings the food down. The sphincter opens to let it into the stomach, then closes so that acid does not come back up."
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-14",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect if the ring of muscle at the exit of the stomach stayed wide open?",
+   "options": [
+    "Food would rush into the small intestine too fast",
+    "Food would be unable to leave the stomach",
+    "Acid would rise into the esophagus",
+    "The esophagus would stop squeezing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The exit gate protects the small intestine from getting a whole meal at once.",
+    "options": [
+     "Right: that gate lets out a little at a time.",
+     "That would happen if the ring stayed closed.",
+     "That gate is at the other end, at the entrance.",
+     "Its waves are set off by swallowing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-15",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A small intestine is 3.0 m long and a large intestine 1.5 m. What percent of their total length is the small intestine?",
+   "why": {
+    "correct": "$\\frac{3.0}{4.5} \\times 100 = 67\\%$. \"Small\" describes its width, about 2.5 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3.0,
+      {
+       "fn": "add",
+       "args": [
+        3.0,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.5,
+        3.0
+       ]
+      },
+      "why": "That compares the two parts. Divide by the total of 4.5 m."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.5,
+        4.5
+       ]
+      },
+      "why": "That is the share of the large intestine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-16",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs belong to the large intestine? Select all that apply.",
+   "options": [
+    "Taking in most of the protein from a meal",
+    "Taking back water",
+    "Making stomach acid",
+    "Housing most of the gut bacteria"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "By the time food reaches the colon, most nutrients are gone. Water, minerals and bacteria are its business.",
+    "options": [
+     "Not right: that happens in the small intestine.",
+     "Right: about a liter or more a day.",
+     "Not right: that is the stomach.",
+     "Right: they live on what is left over."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-tract-17",
+   "unit": "digestion-absorption",
+   "topic": "digestive-tract",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which statements about the length of the small intestine are right? Select all that apply.",
+   "options": [
+    "It is shorter than the large intestine, as its name says",
+    "It is close to 6 m in each living adult",
+    "Measured in a living adult it is shorter than after death",
+    "It grows longer after each large meal"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Books give 3 m or 6 m. Both can be right, because one was measured in living people and the other after death.",
+    "options": [
+     "Not right: it is about twice as long. The name refers to its width.",
+     "Not right: it varies a lot from person to person.",
+     "Right: living muscle holds it partly shortened.",
+     "Not right: a meal does not change its length."
+    ]
+   }
+  }
+ ]
+}
