@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "health-care-systems-s1": {
+   "kind": "quantitative",
+   "title": "How people in the United States are covered",
+   "text": "The Census Bureau asks each spring about health insurance in the year before. A person can have more than one kind in a year, so the shares add up to more than 100%.",
+   "source": "Census Bureau, Health Insurance Coverage in the United States: 2025, Report P60-291 (September 2026)",
+   "table": {
+    "caption": "Health insurance in the United States, 2025",
+    "cols": [
+     "Coverage at any time in 2025",
+     "Share of people"
+    ],
+    "rows": [
+     [
+      "Through an employer",
+      "53.5%"
+     ],
+     [
+      "Medicare (mainly 65 and over)",
+      "20.1%"
+     ],
+     [
+      "Medicaid (mainly low incomes)",
+      "17.1%"
+     ],
+     [
+      "Bought directly",
+      "10.5%"
+     ],
+     [
+      "No insurance for the whole year",
+      "7.9% (26.7 million people)"
+     ]
+    ]
+   }
+  },
+  "health-care-systems-s2": {
+   "kind": "text",
+   "title": "Four people with a broken arm",
+   "text": "Four people in four invented countries break an arm on the same day. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Pip:</b> \"The hospital belongs to the state, and so in a way does the doctor. I paid nothing. For my knee I have been waiting for five months.\"<br><b>Greta:</b> \"I showed the card of my fund. My boss and I each pay half of the premium. I chose the clinic myself.\"<br><b>Lou:</b> \"My doctor has her own practice. She sends the bill to the province. I never see it.\"<br><b>Max:</b> \"I have a plan from work. The first \\$3,000 a year is mine to pay. The arm cost \\$2,600. My neighbor has no plan and set his own finger.\""
+  },
+  "health-care-systems-s3": {
+   "kind": "quantitative",
+   "title": "What did the copayment do?",
+   "text": "An invented insurer gave 2,000 members free visits and asked 2,000 others, chosen by chance, to pay \\$40 for each visit.",
+   "invented": true,
+   "table": {
+    "caption": "Visits and illness in two groups of 2,000 members (invented data for practice)",
+    "cols": [
+     "In one year",
+     "Free visits",
+     "\\$40 for each visit"
+    ],
+    "rows": [
+     [
+      "Visits for colds and small troubles",
+      "3,600",
+      "2,100"
+     ],
+     [
+      "Checkups for high blood pressure",
+      "1,500",
+      "900"
+     ],
+     [
+      "Strokes and heart attacks",
+      "18",
+      "27"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-health-care-systems-1",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a single-payer system?",
+   "options": [
+    "A system in which each patient pays alone",
+    "A system in which the state employs the doctors",
+    "A system with one hospital for each region",
+    "One public insurer pays the bills"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Canada is the usual example. Each province runs a public plan, and most doctors are in private practice.",
+    "options": [
+     "That would be payment out of one's own pocket.",
+     "This is closer to a national health service. In a single-payer system many doctors work for themselves.",
+     "The term is about who pays and not about buildings.",
+     "Right: doctors and hospitals can still be private."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-2",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many million people does this imply for the whole population?",
+   "stimulus": "health-care-systems-s1",
+   "why": {
+    "correct": "26.7 million are 7.9% of the people. $26.7 \\div 0.079 \\approx 338$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26.7,
+      0.079
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        26.7,
+        7.9
+       ]
+      },
+      "why": "Divide by the share, written as 0.079."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26.7,
+        0.79
+       ]
+      },
+      "why": "7.9% is 0.079 and not 0.79."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-3",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the shares add up to more than 100%?",
+   "stimulus": "health-care-systems-s1",
+   "options": [
+    "The survey asked more people than live in the country",
+    "One person can have two kinds of coverage",
+    "The figures were rounded up",
+    "Some people are insured twice by mistake, and nobody corrects the records"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before you add percents, ask if the groups overlap. The 7.9% do not overlap with the others, since these people had none all year.",
+    "options": [
+     "It asked a sample.",
+     "Right: for example Medicare and a plan of a former employer.",
+     "Rounding would change the sum by a few tenths.",
+     "Having two kinds is common and allowed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-4",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Owen loses his job as a printer when his firm closes. Which link between his case and the table is the most important?",
+   "stimulus": "health-care-systems-s1",
+   "options": [
+    "His insurance may go with his job",
+    "He will be moved to Medicare",
+    "Printers fall ill more often than other workers, so he needs the insurance more",
+    "He now belongs to the 7.9% for sure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The link goes back to the 1940s. Wages were frozen in the war, and firms offered insurance to attract workers. In most rich countries a job loss does not touch the right to care.",
+    "options": [
+     "Right: more than half are covered through an employer.",
+     "Medicare is mainly for people of 65 and over.",
+     "The table says nothing on trades.",
+     "He may find another plan. The 7.9% had none for the whole year."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-5",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A politician says, \"92% are insured, so cost is no longer a barrier to care.\" Which figure would test this best?",
+   "stimulus": "health-care-systems-s1",
+   "options": [
+    "The number of hospitals per state",
+    "The share of people who like their doctor",
+    "The number of people who changed their insurance company in the past year",
+    "The share of insured people who skip care because of the bill"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Those who are insured and still can't pay are called underinsured. Surveys in the United States find millions of them.",
+    "options": [
+     "It is about supply and not about cost for patients.",
+     "This is about satisfaction.",
+     "It shows movement and not whether care is within reach.",
+     "Right: insurance can leave a person with high costs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-6",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which system does Greta describe?",
+   "stimulus": "health-care-systems-s2",
+   "options": [
+    "A national health service",
+    "A single-payer system",
+    "Social health insurance",
+    "Private insurance through a job, which is up to the firm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Germany, France, Japan and others have versions of this. Everyone has to be insured, and the funds may not turn away the ill.",
+    "options": [
+     "That is Pip's: the state owns the hospital.",
+     "That is Lou's: one public payer and a private doctor.",
+     "Right: funds are paid by workers and employers together.",
+     "That is Max's. Greta has a fund and not a company plan."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-7",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much would Max have to pay himself if his arm had cost \\$4,500 and he had had no other care that year? (The plan pays all above the deductible.)",
+   "stimulus": "health-care-systems-s2",
+   "why": {
+    "correct": "He pays up to the deductible: $\\$3{,}000$. The plan pays the other $\\$1{,}500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      4500,
+      3000
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4500,
+        3000
+       ]
+      },
+      "why": "That is what the plan pays."
+     },
+     {
+      "value": 4500,
+      "why": "The plan steps in above 3,000 dollars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-8",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison is fair to both Pip and Max?",
+   "stimulus": "health-care-systems-s2",
+   "options": [
+    "He waits and does not pay. The other pays and does not wait",
+    "Pip has good care, Max has bad care",
+    "Pip's country spends more than Max's",
+    "Max is free, while Pip is forced by the state to break his arm in a certain hospital"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No country can pay for everything at once. Some limit care by waiting lists, some by price, and most by a mix. The debate is on who should bear the limit.",
+    "options": [
+     "Right: each system limits care in its own way.",
+     "Neither says that the care was bad.",
+     "The text gives no figures for the countries.",
+     "Pip does not complain of force."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-9",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last sentence of Max show?",
+   "stimulus": "health-care-systems-s2",
+   "options": [
+    "People without insurance are careless with their fingers",
+    "Insurance makes people clumsy",
+    "Fingers heal well at home",
+    "Those without a plan may go without care"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of states that extended Medicaid found that people saw doctors more, had less debt and felt better. Effects on physical health are harder to show and are debated.",
+    "options": [
+     "He set it because of the cost and not out of neglect.",
+     "This would be an odd form of moral hazard.",
+     "Some do, and some stay crooked. The text does not say.",
+     "Right: this is rationing by price."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-10",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent were visits for colds and small troubles lower in the group that paid?",
+   "stimulus": "health-care-systems-s3",
+   "why": {
+    "correct": "$\\frac{3600 - 2100}{3600} = \\frac{1500}{3600} = 41.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3600,
+        2100
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1500,
+        2100
+       ]
+      },
+      "why": "Divide by the number in the group with free visits."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2100,
+        3600
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-11",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A supporter and a critic of copayments read the table. Which rows would each point to?",
+   "stimulus": "health-care-systems-s3",
+   "options": [
+    "Supporter: the second. Critic: the first",
+    "Supporter: the first. Critic: the second and third",
+    "Supporter: the third. Critic: the first",
+    "Both: the first, since it has the largest numbers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The idea behind the first row is moral hazard: what is free is used more. The second row shows the trouble. People cut back on useful care about as much as on useless care, as a large US experiment in the 1970s also found.",
+    "options": [
+     "A supporter would hardly boast of missed checkups.",
+     "Right: fewer needless visits, and fewer needed ones.",
+     "More strokes are no point in favor.",
+     "The critic cares about what follows from missed checkups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-12",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Can the insurer conclude that the copayment caused the nine additional strokes and heart attacks?",
+   "stimulus": "health-care-systems-s3",
+   "options": [
+    "Not firmly, since such small counts vary by chance",
+    "Yes, since members were placed in the groups by chance",
+    "No, since the groups were of different size",
+    "Yes, since 27 is more than 18"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The likely path is there: fewer checkups, less treatment, more strokes. A larger or longer study would settle it.",
+    "options": [
+     "Right: 18 and 27 of 2,000 are few cases.",
+     "Random assignment removes bias. Luck still plays a part with few cases.",
+     "Both had 2,000 members.",
+     "A coin can also fall heads 27 times and tails 18 times."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-13",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2024 health care took 17.2% of the economy's output in the United States and about 9.3% on average in the rich countries of the OECD (OECD, 2025). How many times as large was the US share?",
+   "why": {
+    "correct": "$17.2 \\div 9.3 = 1.85$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      17.2,
+      9.3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17.2,
+        9.3
+       ]
+      },
+      "why": "That is the gap in percentage points. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9.3,
+        17.2
+       ]
+      },
+      "why": "Turn the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-14",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Americans do not see doctors more often than people in other rich countries. What explains most of the higher spending?",
+   "options": [
+    "Older people",
+    "Longer stays in the hospital",
+    "Higher prices for the same things",
+    "Better health"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers put it in one line: it's the prices. Costs of billing and paperwork with many insurers add to it.",
+    "options": [
+     "Japan, Germany and Italy have older populations and spend less.",
+     "Stays in the United States are rather short.",
+     "Right: a scan, a drug or an hour of a doctor's work costs more.",
+     "Life expectancy is lower than in most rich countries."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-15",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements express a conflict view of health care? Select all that apply.",
+   "options": [
+    "Care goes to those who can pay and not to those who need it most",
+    "Drug firms, insurers and hospital chains shape policy in their own interest",
+    "Hospitals return workers to their roles and so keep society going",
+    "Doctor and patient create the meaning of an illness as they talk"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Those who favor markets reply that the hope for profit has brought forth many new drugs and devices. How to keep the push without the price is an open question.",
+    "options": [
+     "Right: access follows class.",
+     "Right: this is the idea of a medical-industrial complex.",
+     "Not right: this is a functionalist view.",
+     "Not right: this is an interactionist view."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-16",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about paying for care.",
+   "why": {
+    "correct": "Universal coverage is a goal. National services, social insurance and single-payer plans are roads to it."
+   },
+   "specific": {
+    "frame": "A person without any insurance is ___. The yearly sum that insured people pay before the plan steps in is the ___. A country in which everybody can get needed care without ruin has ___ coverage.",
+    "slots": {
+     "a": {
+      "label": "The person",
+      "options": [
+       "uninsured",
+       "underinsured"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That person has a plan, though a weak one."
+      }
+     },
+     "b": {
+      "label": "The yearly sum",
+      "options": [
+       "deductible",
+       "copayment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A copayment is a fixed sum for each visit."
+      }
+     },
+     "c": {
+      "label": "The country's coverage",
+      "options": [
+       "universal",
+       "single-payer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Single-payer is one way to get there. There are others."
+      }
+     }
+    },
+    "model": "A person without any insurance is uninsured. The yearly sum that insured people pay before the plan steps in is the deductible. A country in which everybody can get needed care without ruin has universal coverage."
+   }
+  },
+  {
+   "id": "sgy-health-care-systems-17",
+   "unit": "health-medicine",
+   "topic": "health-care-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic for sleep is bought by an investment firm. It now sells pillows at the desk, pays doctors by the number of tests and closes its branch in a poor town. Which concept fits best?",
+   "options": [
+    "Demedicalization",
+    "Universal coverage",
+    "The sick role",
+    "Commodification"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Supporters of such firms point to capital and better management. Researchers check both claims, for example by comparing costs and results before and after a sale.",
+    "options": [
+     "More tests are done and not fewer.",
+     "The poor town has lost its branch.",
+     "This is about what we expect of the ill.",
+     "Right: care is run as a product for profit."
+    ]
+   }
+  }
+ ]
+}
