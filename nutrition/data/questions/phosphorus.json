@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "phosphorus-s1": {
+   "kind": "quantitative",
+   "title": "Two packs of chicken",
+   "text": "A shopper compares two raw chicken breasts. One has been injected with salt water that contains sodium phosphate.",
+   "invented": true,
+   "table": {
+    "caption": "Plain and enhanced chicken (invented data for practice)",
+    "cols": [
+     "Product",
+     "Phosphorus (mg in 4 oz)",
+     "Sodium (mg in 4 oz)",
+     "Share of phosphorus absorbed"
+    ],
+    "rows": [
+     [
+      "Plain",
+      "230",
+      "60",
+      "55%"
+     ],
+     [
+      "Enhanced with solution",
+      "310",
+      "330",
+      "60%"
+     ]
+    ]
+   }
+  },
+  "phosphorus-s2": {
+   "kind": "quantitative",
+   "title": "Is it the cola?",
+   "text": "People who drink much cola have somewhat weaker bones in some studies. A common explanation blames its phosphorus.",
+   "source": "Phosphorus: NIH Office of Dietary Supplements, fact sheet for health professionals; calcium: typical values, rounded",
+   "table": {
+    "caption": "Phosphorus and calcium in two drinks",
+    "cols": [
+     "Drink",
+     "Serving",
+     "Phosphorus (mg)",
+     "Calcium (mg)"
+    ],
+    "rows": [
+     [
+      "Cola",
+      "1 cup",
+      "18",
+      "about 5"
+     ],
+     [
+      "Milk, 2%",
+      "1 cup",
+      "226",
+      "about 290"
+     ]
+    ]
+   }
+  },
+  "phosphorus-s3": {
+   "kind": "quantitative",
+   "title": "Three patients",
+   "text": "A hospital lab reports three blood values. The usual range for phosphate is 2.5 to 4.5 mg/dL.",
+   "invented": true,
+   "table": {
+    "caption": "Blood phosphate of three patients (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Phosphate (mg/dL)",
+     "What is known"
+    ],
+    "rows": [
+     [
+      "P",
+      "7.1",
+      "Kidneys work at 10%"
+     ],
+     [
+      "Q",
+      "1.1",
+      "Third day of feeding after weeks of near starvation"
+     ],
+     [
+      "R",
+      "3.6",
+      "Healthy, eats beans and bread each day"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-phosphorus-1",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is most of the phosphorus of the body?",
+   "options": [
+    "In the plasma of the blood",
+    "In stored fat",
+    "In DNA",
+    "In bone and teeth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other 15% is in each cell: in ATP, in membranes and in DNA.",
+    "options": [
+     "Only a small part is there.",
+     "Triglycerides have no phosphorus.",
+     "It is part of DNA, but this is a small share.",
+     "Right: about 85%, next to calcium."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-2",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of phosphorus are absorbed from the enhanced chicken?",
+   "stimulus": "phosphorus-s1",
+   "why": {
+    "correct": "$310 \\times 0.60 = 186$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      310,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        230,
+        0.55
+       ]
+      },
+      "why": "That is for the plain chicken."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-3",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percent is the absorbed amount higher than from the plain chicken? Write the calculation.",
+   "stimulus": "phosphorus-s1",
+   "why": {
+    "correct": "Plain: $230 \\times 0.55 = 126.5$ mg. $\\frac{186 - 126.5}{126.5} \\times 100 = 47\\%$ higher."
+   },
+   "setup": {
+    "answer": "(310*0.60 - 230*0.55) / (230*0.55) * 100",
+    "mistakes": [
+     {
+      "expr": "(310 - 230) * 1/230 * 100",
+      "why": "You compared the amounts in the meat. Compare what is absorbed."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pctChange",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         230,
+         0.55
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         310,
+         0.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "ntr-phosphorus-4",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The label of the enhanced chicken gives sodium but no number for phosphorus. How can the shopper spot the additive?",
+   "stimulus": "phosphorus-s1",
+   "options": [
+    "By \"phos\" in the ingredients",
+    "By the color of the meat",
+    "By the date on the pack",
+    "By the grams of protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "US labels do not have to give phosphorus. This is a problem for people who have to limit it.",
+    "options": [
+     "Right: names such as sodium phosphate or phosphoric acid give it away.",
+     "It looks the same.",
+     "It says nothing about additives.",
+     "The solution changes them little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-5",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For whom does the difference between the packs matter most?",
+   "stimulus": "phosphorus-s1",
+   "options": [
+    "For a healthy runner of 25",
+    "For a teenager who is growing fast",
+    "For a person with failing kidneys",
+    "For a person with lactose intolerance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The extra sodium matters to this person as well.",
+    "options": [
+     "Healthy kidneys send the extra out.",
+     "Growth needs much phosphorus.",
+     "Right: the kidneys cannot clear it, and it builds up.",
+     "Chicken has no lactose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-6",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much phosphorus as cola does milk have?",
+   "stimulus": "phosphorus-s2",
+   "why": {
+    "correct": "$\\frac{226}{18} = 12.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      226,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        226,
+        18
+       ]
+      },
+      "why": "That is the difference in milligrams. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-7",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table do to the explanation?",
+   "stimulus": "phosphorus-s2",
+   "options": [
+    "It proves it, since cola has phosphorus",
+    "It weakens it, since milk has far more",
+    "It shows that milk harms bone",
+    "It shows that cola strengthens bone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An amount that looks large on its own can be small beside other foods.",
+    "options": [
+     "Many healthy foods have far more.",
+     "Right: if phosphorus alone harmed bone, milk would do it first.",
+     "Milk drinkers do not have weaker bones for this reason.",
+     "Nothing in the table says that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-8",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation fits both the studies and the table?",
+   "stimulus": "phosphorus-s2",
+   "options": [
+    "Cola dissolves the bones from outside",
+    "Cola contains a hormone against bone",
+    "The sugar in cola turns into calcium",
+    "Cola takes the place of milk in the diet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Always ask what a food replaces.",
+    "options": [
+     "Drinks do not touch bone.",
+     "It does not.",
+     "An element cannot be made from sugar.",
+     "Right: these people may get less calcium, protein and vitamin D."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-9",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the phosphate of patient P high?",
+   "stimulus": "phosphorus-s3",
+   "options": [
+    "The kidneys cannot get rid of it",
+    "Bones have stopped growing",
+    "The patient ate too little protein",
+    "The gut absorbs twice as much phosphate in kidney disease"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High phosphate draws calcium into the walls of vessels. Diet, medicine and dialysis try to bring it down.",
+    "options": [
+     "Right: in health they send out as much as the gut takes in.",
+     "An adult's bones do not grow either, and the value is normal.",
+     "That would lower phosphate.",
+     "The share stays much the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-10",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient Q gets glucose again, insulin rises, and phosphate falls. Where does it go?",
+   "stimulus": "phosphorus-s3",
+   "options": [
+    "Into the urine",
+    "Into the stomach",
+    "Into the cells",
+    "Into the air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is part of refeeding syndrome. It can stop the heart, so feeding starts slowly and blood is checked often. Chapter 17 returns to it.",
+    "options": [
+     "The kidneys hold it back when it is low.",
+     "It is absorbed from the gut, not lost to it.",
+     "Right: they need it to make ATP from the new fuel, and the blood runs empty.",
+     "Phosphate is not breathed out."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-11",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient R wonders whether beans bring any phosphorus, since \"plants store it in a form we cannot use\". What is right?",
+   "stimulus": "phosphorus-s3",
+   "options": [
+    "Beans have no phosphorus",
+    "Part of it is absorbed, and the diet still brings plenty",
+    "It is harmful, so beans are best avoided",
+    "Beans give more than meat does, gram for gram, to the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The value in the table, 3.6, is in the middle of the usual range.",
+    "options": [
+     "They have much of it.",
+     "Right: about 40 to 70% of food phosphorus is absorbed, with less from seeds.",
+     "Nothing suggests that.",
+     "More is absorbed from meat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-12",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student starts eating only leavened whole grain bread in place of flat, unleavened whole grain bread. What happens to the phosphorus that is absorbed?",
+   "options": [
+    "It falls, since yeast eats the phosphorus",
+    "It falls to zero, since the oven destroys it",
+    "It stays the same, since the grain is the same",
+    "It rises, since yeast opens the storage form"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Zinc and iron gain from this as well.",
+    "options": [
+     "Yeast frees it. It stays in the dough.",
+     "An element is not destroyed by heat.",
+     "The grain is the same, but its storage form has been opened in one of the two.",
+     "Right: enzymes in the dough free the phosphate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-13",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label reader finds four foods with phosphate additives in a day. On average such foods have 67 mg more phosphorus per serving. By what percent of the RDA of 700 mg does this raise the day?",
+   "why": {
+    "correct": "$4 \\times 67 = 268$ mg, and $\\frac{268}{700} \\times 100 = 38\\%$ of the RDA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        67
+       ]
+      },
+      700
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        67,
+        700
+       ]
+      },
+      "why": "That is for one serving. The day has four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-14",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a lack of phosphorus from diet so rare, while a lack of calcium intake is common?",
+   "options": [
+    "The body makes phosphorus from sugar",
+    "Each living cell has phosphorus, so nearly each food does",
+    "The need for phosphorus ends when growth ends",
+    "Phosphorus is added to drinking water by law in the US for health"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rare in diets, and still vital. That is why nobody notices it.",
+    "options": [
+     "It is an element and cannot be made.",
+     "Right: calcium is plentiful in few foods, above all milk, fortified foods and some greens.",
+     "Adults need it each day.",
+     "Some water works add a little to protect pipes, not to feed people."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-15",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the partner of phosphate in three places.",
+   "why": {
+    "correct": "Because it is in each cell, it is in nearly each food."
+   },
+   "specific": {
+    "frame": "With calcium, phosphate makes ___ hard. In ___ it carries energy. In membranes it is part of the ___.",
+    "slots": {
+     "a": {
+      "label": "Hard tissue",
+      "options": [
+       "bone",
+       "hair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hair gets its strength from protein rich in sulfur."
+      }
+     },
+     "b": {
+      "label": "Energy carrier",
+      "options": [
+       "ATP",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen stores glucose and has no energy-carrying phosphate."
+      }
+     },
+     "c": {
+      "label": "Membrane",
+      "options": [
+       "phospholipids",
+       "triglycerides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have three fatty acids and no phosphate."
+      }
+     }
+    },
+    "model": "With calcium, phosphate makes bone hard. In ATP it carries energy. In membranes it is part of the phospholipids."
+   }
+  },
+  {
+   "id": "ntr-phosphorus-16",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which entries in an ingredient list add phosphorus? Select all that apply.",
+   "options": [
+    "Sodium chloride",
+    "Phosphoric acid",
+    "Sodium phosphate",
+    "Citric acid",
+    "Potassium sorbate"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look for the letters phos.",
+    "options": [
+     "Not right: this is table salt.",
+     "Right: it makes colas sour.",
+     "Right: it keeps meat moist and processed cheese smooth.",
+     "Not right: it has no phosphorus.",
+     "Not right: a preservative without phosphorus."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phosphorus-17",
+   "unit": "bone-nutrients",
+   "topic": "phosphorus",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about sulfur are right? Select all that apply.",
+   "options": [
+    "We get it mostly inside two amino acids of protein",
+    "It has an RDA of 700 mg for adults",
+    "It carries oxygen in the blood",
+    "People often lack it when they eat enough protein"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Links between sulfur atoms hold many proteins in shape, for example in hair. It is also part of thiamin and biotin.",
+    "options": [
+     "Right: methionine and cysteine.",
+     "Not right: that is phosphorus. Sulfur has no RDA.",
+     "Not right: iron does.",
+     "Not right: enough protein brings enough sulfur."
+    ]
+   }
+  }
+ ]
+}
