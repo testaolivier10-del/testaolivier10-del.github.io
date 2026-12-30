@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "food-drug-interactions-s1": {
+   "kind": "quantitative",
+   "title": "Three glasses",
+   "text": "Twelve invented volunteers swallow the same tablet on three days, once with water, once with grapefruit juice, and once with water a day after the juice. CYP3A4 breaks this medicine down.",
+   "invented": true,
+   "table": {
+    "caption": "One tablet, three days (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Drink",
+     "Total amount of medicine in the blood (water = 100)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "100"
+     ],
+     [
+      "Grapefruit juice",
+      "320"
+     ],
+     [
+      "Water, one day after grapefruit juice",
+      "190"
+     ]
+    ]
+   }
+  },
+  "food-drug-interactions-s2": {
+   "kind": "quantitative",
+   "title": "The pill box of Mr. Abara",
+   "text": "Mr. Abara, 74, an invented patient, brings his medicines and his food diary to a pharmacist.",
+   "invented": true,
+   "table": {
+    "caption": "Four medicines and four habits (invented data for practice)",
+    "cols": [
+     "Medicine",
+     "What it is for",
+     "What he does"
+    ],
+    "rows": [
+     [
+      "Levothyroxine",
+      "thyroid hormone",
+      "takes it with breakfast: coffee, milk and a calcium tablet"
+     ],
+     [
+      "Warfarin",
+      "keeps clots from forming",
+      "has begun to eat a large bowl of kale each day"
+     ],
+     [
+      "Metformin, for nine years",
+      "type 2 diabetes",
+      "tingling feet since spring"
+     ],
+     [
+      "An ACE inhibitor",
+      "blood pressure",
+      "uses a salt substitute with potassium chloride"
+     ]
+    ]
+   }
+  },
+  "food-drug-interactions-s3": {
+   "kind": "quantitative",
+   "title": "With water or with milk",
+   "text": "A lab measures how much of an antibiotic is absorbed. It is one of a kind that binds calcium.",
+   "invented": true,
+   "table": {
+    "caption": "An antibiotic and calcium (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Taken with",
+     "Share absorbed"
+    ],
+    "rows": [
+     [
+      "Water",
+      "80%"
+     ],
+     [
+      "Milk",
+      "36%"
+     ],
+     [
+      "Water, 2 hours before milk",
+      "78%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-drug-interactions-1",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the amount in the blood higher with grapefruit juice than with water?",
+   "stimulus": "food-drug-interactions-s1",
+   "why": {
+    "correct": "$\\frac{320 - 100}{100} \\times 100 = 220\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      100,
+      320
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "That is the amount as a percent of the value with water. The question asks how much higher it is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-2",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What causes the rise?",
+   "stimulus": "food-drug-interactions-s1",
+   "options": [
+    "The juice holds the same medicine",
+    "Vitamin C makes the tablet dissolve faster",
+    "Less of the medicine is broken down in the gut wall",
+    "The kidneys stop clearing the medicine for a day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is as if the person had taken three tablets.",
+    "options": [
+     "It holds none of it.",
+     "Oranges have as much, and most do not act this way.",
+     "Right: grapefruit blocks CYP3A4 there.",
+     "The effect is in the wall of the gut."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-3",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient plans to drink the juice at breakfast and swallow the tablet at night. What does the third row say to that?",
+   "stimulus": "food-drug-interactions-s1",
+   "options": [
+    "The plan is safe, since the juice leaves the stomach within an hour or so",
+    "The effect lasts more than a day",
+    "The plan makes the tablet useless",
+    "It would work with a larger glass of juice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For medicines with this interaction, spacing within a day does not solve it. The pharmacist knows which ones are meant.",
+    "options": [
+     "The juice is gone, and the enzyme is still blocked.",
+     "Right: the gut has to make new enzyme.",
+     "More of it reaches the blood, not less.",
+     "That would block more enzyme."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-4",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "FDA says that grapefruit lowers the level of the allergy medicine fexofenadine. How can the same fruit have the opposite effect?",
+   "stimulus": "food-drug-interactions-s1",
+   "options": [
+    "Fexofenadine is broken down faster by vitamin C",
+    "The two effects come from two different kinds of grapefruit",
+    "Allergies use up the medicine",
+    "It blocks carriers that bring this medicine into cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One fruit, two targets: an enzyme that destroys, and a carrier that lets in.",
+    "options": [
+     "It is hardly broken down at all.",
+     "Both were measured with the same juice.",
+     "An illness does not work like this.",
+     "Right: less of it is absorbed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-5",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "His thyroid hormone level has fallen. Which habit is the likely reason?",
+   "stimulus": "food-drug-interactions-s2",
+   "options": [
+    "Calcium and coffee",
+    "The kale",
+    "The salt substitute",
+    "Diabetes medicine for nine years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The label says when to take it: on an empty stomach. A pharmacist can fit it to his morning.",
+    "options": [
+     "Right: calcium binds the hormone, and coffee lowers its absorption.",
+     "It holds much vitamin K, which matters for warfarin.",
+     "It is about potassium.",
+     "It does not lower the level of the tablet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-6",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will the kale do?",
+   "stimulus": "food-drug-interactions-s2",
+   "options": [
+    "Raise his risk of bleeding",
+    "Weaken the warfarin",
+    "Nothing, since plants do not act on medicines",
+    "Turn the warfarin into vitamin K"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He does not have to give up greens. A steady amount is the point, and a new habit belongs in a talk with the clinic.",
+    "options": [
+     "More vitamin K works against the medicine.",
+     "Right: more vitamin K, more clotting factors, and a higher risk of a clot.",
+     "This is one of the best known cases.",
+     "They are two different molecules."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-7",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which test fits the tingling feet?",
+   "stimulus": "food-drug-interactions-s2",
+   "options": [
+    "Vitamin C in blood",
+    "Iron in blood",
+    "Vitamin B12 in blood",
+    "Potassium in urine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Diabetes itself can injure nerves too. That is why a test is better than a guess.",
+    "options": [
+     "A lack bleeds the gums. It does not tingle.",
+     "A lack causes tiredness first.",
+     "Right: metformin lowers its absorption over years, and nerves suffer.",
+     "His risk is too much potassium in the blood, which acts on the heart."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-8",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the salt substitute a danger with this blood pressure medicine?",
+   "stimulus": "food-drug-interactions-s2",
+   "options": [
+    "Its sodium raises the pressure",
+    "It makes the medicine leave the body faster",
+    "It holds tyramine",
+    "Both raise potassium in the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High potassium gives few warnings before it disturbs the heartbeat.",
+    "options": [
+     "It has little or no sodium.",
+     "It does not act on the medicine.",
+     "That is found in aged foods.",
+     "Right: ACE inhibitors make the kidneys keep it, and the substitute adds more."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-9",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does milk lower the amount that is absorbed?",
+   "stimulus": "food-drug-interactions-s3",
+   "why": {
+    "correct": "$\\frac{80 - 36}{80} \\times 100 = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          80,
+          36
+         ]
+        },
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        80,
+        36
+       ]
+      },
+      "why": "Those are percentage points. Compare the fall with the 80 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-10",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in the gut when the two meet?",
+   "stimulus": "food-drug-interactions-s3",
+   "options": [
+    "Milk coats the wall of the gut, so nothing gets through",
+    "Calcium grips the medicine",
+    "Lactose digests the antibiotic",
+    "The antibiotic kills the helpful bacteria in milk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two have to be in the gut at the same time. The third row shows that distance in time solves it.",
+    "options": [
+     "Other medicines pass with milk well.",
+     "Right: this is chelation. The pair is not absorbed.",
+     "Lactose is a sugar, not an enzyme.",
+     "Pasteurized milk has few, and this is not the cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-11",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare this with grapefruit. Why does a gap of two hours help here and not there?",
+   "stimulus": "food-drug-interactions-s3",
+   "options": [
+    "Binding needs both at once, and a blocked enzyme stays blocked",
+    "Milk is a liquid and grapefruit a fruit",
+    "Antibiotics are stronger than other medicines",
+    "Calcium leaves the body within two hours for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If you know the mechanism, you can predict the advice.",
+    "options": [
+     "Right: the cause tells which advice works.",
+     "Juice is a liquid too.",
+     "Strength is not the point.",
+     "It is absorbed and stays in the body."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-12",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is polypharmacy?",
+   "options": [
+    "A shop that sells many brands",
+    "A medicine that treats several diseases",
+    "The use of many medicines at once",
+    "An allergy to more than one medicine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With each added medicine the number of possible pairs grows fast.",
+    "options": [
+     "That is just a large pharmacy.",
+     "That is one medicine.",
+     "Right: often five or more, and common in old age.",
+     "That has another name."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-13",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With <i>n</i> medicines there are <i>n</i> × (<i>n</i> − 1) / 2 possible pairs. How many pairs are there with 8 medicines? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{8 \\times 7}{2} = 28$ pairs."
+   },
+   "setup": {
+    "answer": "8 * 7 / 2",
+    "mistakes": [
+     {
+      "expr": "8 * 7",
+      "why": "You counted each pair twice. Divide by 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         8,
+         7
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "pairs",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-14",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the story of aged cheese.",
+   "why": {
+    "correct": "People who take such a medicine get a list of foods. Fresh cheese and fresh meat hold little."
+   },
+   "specific": {
+    "frame": "Aged cheese and cured meat hold ___. An enzyme in the gut normally breaks it down. An MAO inhibitor ___ this enzyme. The substance reaches the blood, and ___ can shoot up.",
+    "slots": {
+     "a": {
+      "label": "Substance",
+      "options": [
+       "tyramine",
+       "calcium",
+       "caffeine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cheese has it, and it is not the cause here.",
+       "2": "It is in coffee and tea."
+      }
+     },
+     "b": {
+      "label": "Action",
+      "options": [
+       "blocks",
+       "speeds up",
+       "feeds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then less would get through.",
+       "2": "An enzyme is not fed."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "blood pressure",
+       "blood glucose",
+       "body height"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tyramine acts on vessels.",
+       "2": "Food and medicines do not change it within hours."
+      }
+     }
+    },
+    "model": "Aged food holds tyramine, the medicine blocks its breakdown, and blood pressure can shoot up."
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-15",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about medicines and nutrients are right? Select all that apply.",
+   "options": [
+    "Long use of strong acid-lowering medicines can lower B12 and magnesium",
+    "A diuretic makes the body gain potassium in each case",
+    "Methotrexate works against folate",
+    "Food makes each medicine weaker"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "\"Take with food\" and \"take on an empty stomach\" are both on labels for good reasons.",
+    "options": [
+     "Right: both have been measured.",
+     "Many kinds make it lose potassium.",
+     "Right: that is how it acts, and doctors often add folic acid.",
+     "Some are absorbed better with food, and some are gentler on the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-16",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A medicine works at 10 to 20 units in the blood and harms above 24. A patient has 12 units with water. With grapefruit juice the value is 2.5 times as high. How many units above the harmful line is that?",
+   "why": {
+    "correct": "$12 \\times 2.5 = 30$ units, which is $30 - 24 = 6$ above the line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        2.5
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          2.5
+         ]
+        },
+        20
+       ]
+      },
+      "why": "You compared with the top of the useful range. Harm starts at 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-drug-interactions-17",
+   "unit": "childhood-aging-nutrition",
+   "topic": "food-drug-interactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Birgit takes levodopa and feels stiff after her steak at noon, though not after a light lunch. What may be behind it?",
+   "options": [
+    "Meat holds tyramine that stiffens muscles",
+    "The iron in steak destroys nerve cells within an hour",
+    "Amino acids from the meal compete for the same carriers",
+    "Steak blocks CYP3A4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "She should tell her team. The answer may be a new timetable, and she still needs protein.",
+    "options": [
+     "Fresh meat holds little, and it acts on blood pressure.",
+     "It does not.",
+     "Right: less levodopa gets through at that time.",
+     "That is grapefruit, and levodopa has another route."
+    ]
+   }
+  }
+ ]
+}

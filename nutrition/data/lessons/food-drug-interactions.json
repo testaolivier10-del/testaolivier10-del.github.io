@@ -1,0 +1,71 @@
+{
+ "topic": "food-drug-interactions",
+ "hook": "A man takes the same pill for years without trouble. In winter his neighbor brings a box of grapefruit. Two weeks later his legs ache so much that he can hardly climb stairs. He did not change the pill. He changed breakfast.",
+ "prereq": [
+  {
+   "q": "What does an enzyme do?",
+   "options": [
+    "It speeds up one kind of reaction",
+    "It carries oxygen",
+    "It stores fat"
+   ],
+   "correct": 0,
+   "why": "CYP3A4 is an enzyme that breaks down medicines.",
+   "review": "mechanical-chemical-digestion"
+  },
+  {
+   "q": "How does warfarin work?",
+   "options": [
+    "It blocks the reuse of vitamin K",
+    "It adds vitamin K",
+    "It dissolves calcium"
+   ],
+   "correct": 0,
+   "why": "So the amount of vitamin K in food matters.",
+   "review": "vitamin-k"
+  }
+ ],
+ "figure": {
+  "figure": "food-drug-interactions-grapefruit",
+  "caption": "Count the purple dots in the blood on both sides."
+ },
+ "chain": [
+  {
+   "cause": "Food changes absorption",
+   "effect": "calcium binds some antibiotics, and less gets in"
+  },
+  {
+   "cause": "Food changes breakdown",
+   "effect": "grapefruit blocks CYP3A4, and more gets in"
+  },
+  {
+   "cause": "Food works against or with the effect",
+   "effect": "vitamin K weakens warfarin, potassium adds to an ACE inhibitor"
+  },
+  {
+   "cause": "A medicine changes nutrition",
+   "effect": "metformin lowers vitamin B12, some diuretics lose potassium"
+  }
+ ],
+ "ideas": [
+  "Four places where food and medicine meet: <b>absorption</b>, <b>breakdown</b>, <b>effect</b> and <b>loss</b>.",
+  "<b>Grapefruit</b> blocks CYP3A4 for more than a day, so spacing does not help. For <b>chelation</b> by calcium or iron it does.",
+  "<b>Tyramine</b> in aged food can be dangerous with an MAO inhibitor.",
+  "Do not stop a medicine because of a food. Ask a pharmacist, and tell them about supplements."
+ ],
+ "misconception": {
+  "wrong": "Natural foods cannot interfere with medicines.",
+  "right": "One glass of grapefruit juice can triple the amount of some medicines in the blood."
+ },
+ "check": [
+  "ntr-food-drug-interactions-1",
+  "ntr-food-drug-interactions-2",
+  "ntr-food-drug-interactions-3",
+  "ntr-food-drug-interactions-5",
+  "ntr-food-drug-interactions-6",
+  "ntr-food-drug-interactions-9",
+  "ntr-food-drug-interactions-10",
+  "ntr-food-drug-interactions-14"
+ ],
+ "summary": "Food can change how much of a medicine is absorbed, how fast it is broken down and how well it works. Medicines can take nutrients away in return. The mechanism tells which advice helps: time apart for binding, avoiding for grapefruit, steadiness for vitamin K. Older people with many medicines have the highest risk, and a pharmacist is the best person to ask."
+}

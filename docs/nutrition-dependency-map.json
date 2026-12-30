@@ -2283,7 +2283,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "food and drug interactions explained"
   },
@@ -2359,7 +2363,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "kidney disease explained"
   },
@@ -11704,6 +11712,81 @@
    "dependsOn": []
   },
   {
+   "id": "cyp3a4",
+   "term": "CYP3A4",
+   "aliases": [],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": [
+    "enzyme"
+   ]
+  },
+  {
+   "id": "chelation",
+   "term": "chelation",
+   "aliases": [
+    "chelate",
+    "chelates"
+   ],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": []
+  },
+  {
+   "id": "tyramine",
+   "term": "tyramine",
+   "aliases": [],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": [
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "mao-inhibitor",
+   "term": "MAO inhibitor",
+   "aliases": [
+    "MAO inhibitors",
+    "MAOI",
+    "MAOIs"
+   ],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": [
+    "tyramine"
+   ]
+  },
+  {
+   "id": "levodopa",
+   "term": "levodopa",
+   "aliases": [],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": [
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "narrow-safety-margin",
+   "term": "narrow safety margin (of a medicine)",
+   "aliases": [
+    "narrow safety margin"
+   ],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": []
+  },
+  {
+   "id": "polypharmacy",
+   "term": "polypharmacy",
+   "aliases": [],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": []
+  },
+  {
+   "id": "nutrient-depletion-by-medicine",
+   "term": "nutrient loss caused by a medicine",
+   "aliases": [
+    "nutrient depletion"
+   ],
+   "taughtIn": "food-drug-interactions",
+   "dependsOn": []
+  },
+  {
    "id": "therapeutic-diet",
    "term": "therapeutic diet",
    "aliases": [
@@ -12023,6 +12106,78 @@
    "taughtIn": "liver-pancreas-nutrition",
    "dependsOn": [
     "chronic-pancreatitis"
+   ]
+  },
+  {
+   "id": "chronic-kidney-disease",
+   "term": "chronic kidney disease",
+   "aliases": [
+    "CKD"
+   ],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "glomerular-filtration-rate",
+   "term": "glomerular filtration rate",
+   "aliases": [
+    "GFR",
+    "eGFR"
+   ],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": [
+    "chronic-kidney-disease"
+   ]
+  },
+  {
+   "id": "dialysis-term",
+   "term": "dialysis (cleaning the blood)",
+   "aliases": [],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": [
+    "diffusion",
+    "chronic-kidney-disease"
+   ]
+  },
+  {
+   "id": "hemodialysis",
+   "term": "hemodialysis",
+   "aliases": [],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": [
+    "dialysis-term"
+   ]
+  },
+  {
+   "id": "peritoneal-dialysis",
+   "term": "peritoneal dialysis",
+   "aliases": [],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": [
+    "dialysis-term"
+   ]
+  },
+  {
+   "id": "phosphate-binder",
+   "term": "phosphate binder",
+   "aliases": [
+    "phosphate binders"
+   ],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": [
+    "hyperphosphatemia"
+   ]
+  },
+  {
+   "id": "calcium-oxalate-stone",
+   "term": "calcium oxalate stone (kidney stone)",
+   "aliases": [
+    "calcium oxalate stone",
+    "calcium oxalate stones"
+   ],
+   "taughtIn": "kidney-disease-nutrition",
+   "dependsOn": [
+    "oxalate"
    ]
   }
  ],
