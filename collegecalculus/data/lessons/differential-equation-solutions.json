@@ -1,0 +1,71 @@
+{
+ "topic": "differential-equation-solutions",
+ "hook": "Thick ice grows more slowly than thin ice, because the cold has to pass through it. That is a sentence about a rate. Written as an equation, it holds a derivative and the function itself at once. Much of physics, biology and economics is written in such sentences. The art is to get from the rate back to the function.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $\\sqrt{8t + 9}$?",
+   "options": [
+    "$\\frac{4}{\\sqrt{8t + 9}}$",
+    "$\\frac{1}{2\\sqrt{8t + 9}}$",
+    "$4\\sqrt{8t + 9}$"
+   ],
+   "correct": 0,
+   "why": "The chain rule brings the inner derivative 8, and $\\frac{8}{2} = 4$.",
+   "review": "chain-rule"
+  },
+  {
+   "q": "Find $y$ if $y' = 2x$ and $y(0) = 3$.",
+   "options": [
+    "$x^2 + 3$",
+    "$x^2$",
+    "$2x + 3$"
+   ],
+   "correct": 0,
+   "why": "Integrate, then use the condition to find the constant.",
+   "review": "initial-value-motion"
+  }
+ ],
+ "figure": {
+  "figure": "differential-equation-solutions-family",
+  "caption": "The equation xy′ − y = x has a whole family of solutions. The condition y(1) = 3 picks one of them."
+ },
+ "chain": [
+  {
+   "cause": "A law tells you the rate",
+   "effect": "you get an equation with a derivative"
+  },
+  {
+   "cause": "Many functions satisfy it",
+   "effect": "the general solution has a free constant"
+  },
+  {
+   "cause": "You know one value, such as the start",
+   "effect": "the constant is fixed"
+  },
+  {
+   "cause": "Put the function back into the equation",
+   "effect": "both sides agree, so it is right"
+  }
+ ],
+ "ideas": [
+  "A differential equation contains an unknown function and its derivative.",
+  "A solution makes both sides equal for each input in an interval. You check it by differentiating.",
+  "First order: one free constant. Second order: two.",
+  "An initial condition picks one member of the family."
+ ],
+ "misconception": {
+  "wrong": "A differential equation has a number as its solution.",
+  "right": "Its solution is a function. In $y' = 3y$ you look for all functions whose slope at each point is three times their height, and $y = Ce^{3x}$ is the answer."
+ },
+ "check": [
+  "ccl-differential-equation-solutions-9",
+  "ccl-differential-equation-solutions-1",
+  "ccl-differential-equation-solutions-2",
+  "ccl-differential-equation-solutions-3",
+  "ccl-differential-equation-solutions-5",
+  "ccl-differential-equation-solutions-7",
+  "ccl-differential-equation-solutions-12",
+  "ccl-differential-equation-solutions-14"
+ ],
+ "summary": "A differential equation links an unknown function with its derivatives. Its solutions are functions, usually a whole family with free constants. A condition such as a starting value picks one of them. Finding a solution can be hard, but checking one is easy: differentiate and put it in."
+}

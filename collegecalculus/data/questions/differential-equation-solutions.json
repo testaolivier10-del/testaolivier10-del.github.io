@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "differential-equation-solutions-s1": {
+   "kind": "quantitative",
+   "title": "Four candidates",
+   "text": "The equation is $xy' - y = x$ for $x \\gt 0$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four candidates",
+    "cols": [
+     "Name",
+     "Function",
+     "Derivative"
+    ],
+    "rows": [
+     [
+      "$y_1$",
+      "$x\\ln x$",
+      "$\\ln x + 1$"
+     ],
+     [
+      "$y_2$",
+      "$x$",
+      "$1$"
+     ],
+     [
+      "$y_3$",
+      "$x\\ln x + 3x$",
+      "$\\ln x + 4$"
+     ],
+     [
+      "$y_4$",
+      "$\\ln x$",
+      "$\\frac{1}{x}$"
+     ]
+    ]
+   }
+  },
+  "differential-equation-solutions-s2": {
+   "kind": "visual",
+   "title": "Ice on a lake",
+   "text": "Heat has to pass through the ice before more water can freeze. So the thicker the ice, the more slowly it grows. In very cold weather the thickness $h$ in centimeters after $t$ days follows $\\frac{dh}{dt} = \\frac{4}{h}$. (The number 4 is chosen for practice.) The picture shows three solutions.",
+   "invented": true,
+   "figure": "differential-equation-solutions-ice"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-differential-equation-solutions-1",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which candidates are solutions? Select all that apply.",
+   "stimulus": "differential-equation-solutions-s1",
+   "options": [
+    "$y_1$",
+    "$y_2$",
+    "$y_3$",
+    "$y_4$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Put each function and its derivative into the left side.",
+    "options": [
+     "Right: $x(\\ln x + 1) - x\\ln x = x$.",
+     "$x \\cdot 1 - x = 0$, and that is not $x$.",
+     "Right: $x(\\ln x + 4) - x\\ln x - 3x = x$.",
+     "$x \\cdot \\frac{1}{x} - \\ln x = 1 - \\ln x$, not $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-2",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Try $y = x^3$. What does the left side $xy' - y$ become?",
+   "stimulus": "differential-equation-solutions-s1",
+   "why": {
+    "correct": "$y' = 3x^2$, so $x \\cdot 3x^2 - x^3 = 2x^3$. That is not $x$ for all $x \\gt 0$, so $x^3$ is not a solution."
+   },
+   "expr": {
+    "answer": "2x^3",
+    "lhs": "xy' - y =",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "4x^3",
+      "why": "The term $y$ is subtracted."
+     },
+     {
+      "expr": "3x^2-x^3",
+      "why": "The first term is $x$ times $y'$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-3",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The candidates $y_1$ and $y_3$ point to a whole family of solutions, $x\\ln x + Cx$. Find the member with $y(1) = 5$.",
+   "stimulus": "differential-equation-solutions-s1",
+   "why": {
+    "correct": "At $x = 1$: $1 \\cdot \\ln 1 + C = C$. So $C = 5$."
+   },
+   "expr": {
+    "answer": "x*ln(x)+5x",
+    "lhs": "y =",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "x*ln(x)+5",
+      "why": "The constant is multiplied by $x$. A bare constant does not solve the equation."
+     },
+     {
+      "expr": "5x*ln(x)",
+      "why": "At $x = 1$ this is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-4",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Do two different members of this family ever cross for $x \\gt 0$?",
+   "stimulus": "differential-equation-solutions-s1",
+   "options": [
+    "Yes, at $x = 1$, since $\\ln 1 = 0$",
+    "No, since their difference is a multiple of $x$",
+    "Yes, each two of them meet once",
+    "No, since both curves are rising"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Subtract one from the other.",
+    "options": [
+     "At 1 the values are the constants $C$, and these differ.",
+     "Right: $(C_1 - C_2)x$ is not 0 for $x \\gt 0$.",
+     "For that the difference would have to be 0 somewhere.",
+     "Two rising curves can cross."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-5",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does ice grow that is 5 centimeters thick, in centimeters per day?",
+   "stimulus": "differential-equation-solutions-s2",
+   "why": {
+    "correct": "$\\frac{dh}{dt} = \\frac{4}{5} = 0.8$ centimeters per day. You need no solution for this, just the equation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "unit": "cm/day",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Divide by the thickness. Thicker ice grows more slowly."
+     },
+     {
+      "value": 1.25,
+      "why": "The fraction is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-6",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Check that $h = \\sqrt{8t + c}$ works for each constant $c$. What is $\\frac{dh}{dt}$ for this function, in terms of $t$ and $c$?",
+   "stimulus": "differential-equation-solutions-s2",
+   "why": {
+    "correct": "Chain rule: $\\frac{8}{2\\sqrt{8t + c}} = \\frac{4}{\\sqrt{8t + c}}$. The root is $h$, so this is $\\frac{4}{h}$, as it should be."
+   },
+   "expr": {
+    "answer": "4/sqrt(8t+c)",
+    "lhs": "\\frac{dh}{dt} =",
+    "vars": [
+     "t",
+     "c"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(2sqrt(8t+c))",
+      "why": "The inner derivative 8 is missing."
+     },
+     {
+      "expr": "8/sqrt(8t+c)",
+      "why": "The derivative of the root has a 2 in the denominator."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-7",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Today the ice is 3 centimeters thick. How thick is it after 5 days, in centimeters?",
+   "stimulus": "differential-equation-solutions-s2",
+   "why": {
+    "correct": "$h(0) = \\sqrt{c} = 3$ gives $c = 9$. Then $h(5) = \\sqrt{40 + 9} = 7$ centimeters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(8*5+9)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "unit": "cm",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6.557,
+      "why": "You used $c = 3$. At $t = 0$ the root of $c$ has to be 3, so $c = 9$."
+     },
+     {
+      "value": 9.325,
+      "why": "The 3 centimeters go into the constant under the root. They are not added at the end."
+     },
+     {
+      "value": 9.667,
+      "why": "The rate $\\frac{4}{3}$ holds for the first moment. It falls as the ice grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-8",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lakes that start with 0, 3 and 6 centimeters of ice are compared after a long time. What happens to the differences?",
+   "stimulus": "differential-equation-solutions-s2",
+   "options": [
+    "They stay at 3 centimeters, since the equation is the same",
+    "They grow, since thick ice has a head start",
+    "They shrink, since thin ice grows faster",
+    "They become 0 on a certain day, and then the curves are one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the slopes of the three curves on the same day.",
+    "options": [
+     "The same equation gives different rates at different thicknesses.",
+     "Thick ice grows more slowly than thin ice.",
+     "Right: the curves in the picture come closer to each other.",
+     "They come closer and closer, but two of them do not meet."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-9",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the order of $y'' + 5(y')^3 = x^4y$?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count primes, not exponents.",
+    "options": [
+     "Right: the highest derivative is $y''$.",
+     "That is a power of the first derivative, not a third derivative.",
+     "That is a power of $x$.",
+     "$y'$ appears, but $y''$ is higher."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-10",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The function $y = x^r$ with $x \\gt 0$ solves $x^2y'' = 6y$ for two values of $r$. Find the positive one.",
+   "why": {
+    "correct": "$y'' = r(r - 1)x^{r - 2}$. So $r(r - 1)x^r = 6x^r$, which means $r^2 - r - 6 = 0$ and $(r - 3)(r + 2) = 0$. The positive value is 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          25
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "$r(r - 1) = 6$, not $r = 6$."
+     },
+     {
+      "value": 2.449,
+      "why": "The second derivative has the factor $r(r - 1)$, not $r^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-11",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which constant function solves $y' = 12 - 3y$? Give the constant.",
+   "why": {
+    "correct": "A constant has the derivative 0. So $0 = 12 - 3y$ and $y = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Set the right side equal to 0 and solve for $y$."
+     },
+     {
+      "value": -4,
+      "why": "$12 - 3y = 0$ gives $3y = 12$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-12",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $y'' = 6x + 2$ with $y(0) = 1$ and $y'(0) = 4$.",
+   "why": {
+    "correct": "Integrate twice: $y' = 3x^2 + 2x + 4$, then $y = x^3 + x^2 + 4x + 1$. Each integration brings one constant, and each condition fixes one."
+   },
+   "expr": {
+    "answer": "x^3+x^2+4x+1",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "x^3+x^2",
+      "why": "The two constants of integration are missing."
+     },
+     {
+      "expr": "x^3+x^2+x+4",
+      "why": "The conditions are swapped: $y'(0) = 4$ is the coefficient of $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-13",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A curve satisfies $y' = x - y^2$ and passes through $(2, 3)$. Find $y''$ at this point.",
+   "why": {
+    "correct": "First $y' = 2 - 9 = -7$. Differentiate the equation: $y'' = 1 - 2yy' = 1 - 2 \\cdot 3 \\cdot (-7) = 43$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -7,
+      "why": "That is $y'$. Differentiate the equation once more."
+     },
+     {
+      "value": -5,
+      "why": "$\\frac{d}{dx}y^2 = 2yy'$. The factor $y'$ is missing."
+     },
+     {
+      "value": -41,
+      "why": "$y'$ is negative here, so the product adds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-14",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The value $V$ of a machine falls at a rate proportional to the square of its value. Which equation says that, with $k \\gt 0$?",
+   "options": [
+    "$V = -kt^2$",
+    "$\\frac{dV}{dt} = -kt^2$",
+    "$\\frac{dV}{dt} = (kV)^2$",
+    "$\\frac{dV}{dt} = -kV^2$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Rate\" means the derivative with respect to time.",
+    "options": [
+     "This gives a formula for $V$ and contains no derivative.",
+     "The square of the value is $V^2$, not $t^2$.",
+     "This is positive, so the value would rise.",
+     "Right: the rate is on the left, and the minus sign says that $V$ falls."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-15",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$y = \\tan x$ satisfies $y' = 1 + y^2$ and $y(0) = 0$. On which interval is it the solution through $(0, 0)$?",
+   "options": [
+    "on the whole number line, except at the asymptotes",
+    "on $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$",
+    "on $[0, \\infty)$",
+    "on $(-1, 1)$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start at 0 and walk to both sides until the function breaks off.",
+    "options": [
+     "A solution lives on one interval without gaps.",
+     "Right: this is the largest interval around 0 on which the tangent is defined.",
+     "The tangent breaks off at $\\frac{\\pi}{2}$.",
+     "The solution goes on beyond 1. The values of $y$ pass 1 as well."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-16",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which functions solve $y'' = -y$? Select all that apply.",
+   "options": [
+    "$\\sin x$",
+    "$\\sin 2x$",
+    "$e^{-x}$",
+    "$3\\cos x - 2\\sin x$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Differentiate each function twice.",
+    "options": [
+     "Right: $y'' = -\\sin x$.",
+     "Here $y'' = -4\\sin 2x$, so $y'' = -4y$.",
+     "Here $y'' = e^{-x} = y$, without a minus sign.",
+     "Right: $y'' = -3\\cos x + 2\\sin x = -y$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differential-equation-solutions-17",
+   "unit": "differential-equations",
+   "topic": "differential-equation-solutions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the check that y = 1/(x² + 7) solves y′ = −2xy².",
+   "why": {
+    "correct": "To check a solution you only need to differentiate. You do not need to know how it was found."
+   },
+   "specific": {
+    "frame": "The chain rule gives y′ = ___. The square of y is ___. So −2xy² is ___. The two sides agree ___.",
+    "slots": {
+     "a": {
+      "label": "Derivative",
+      "options": [
+       "−2x/(x² + 7)²",
+       "−1/(x² + 7)²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The inner derivative 2x is missing."
+      }
+     },
+     "b": {
+      "label": "y squared",
+      "options": [
+       "1/(x² + 7)²",
+       "1/(x² + 7)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is y itself."
+      }
+     },
+     "c": {
+      "label": "Right side",
+      "options": [
+       "−2x/(x² + 7)²",
+       "−2x/(x² + 7)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Use the square of y, not y."
+      }
+     },
+     "d": {
+      "label": "Where",
+      "options": [
+       "for each x",
+       "at x = 0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A match at one point would not make a solution. Here they match for all x."
+      }
+     }
+    },
+    "model": "The chain rule gives y′ = −2x/(x² + 7)². The square of y is 1/(x² + 7)². So −2xy² is −2x/(x² + 7)². The two sides agree for each x."
+   }
+  }
+ ]
+}

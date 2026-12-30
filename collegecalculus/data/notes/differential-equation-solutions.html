@@ -1,0 +1,55 @@
+<p>In winter a lake freezes from the top down. New ice forms at the bottom of the layer, and for this heat has to get out through the ice above. A thin layer lets it pass easily, a thick one does not. So the ice grows at a rate that falls as the thickness rises. In a simple model the rate is a constant divided by the thickness:</p>
+<p>$$\frac{dh}{dt} = \frac{4}{h}$$</p>
+<p>What is the thickness after ten days? You cannot just integrate the right side with respect to $t$, because it contains $h$, and $h$ is what you are looking for.</p>
+
+<h2>An equation for a function</h2>
+<p>An equation that contains an unknown function and one or more of its derivatives is a <b>differential equation</b>. You have met two kinds already. $y' = 2x$ asks for an antiderivative. $y' = ky$ describes growth and decay. Now the right side may contain both letters, as in $y' = x - y^2$.</p>
+<p>The <b>order of a differential equation</b> is the order of its highest derivative. $\frac{dh}{dt} = \frac{4}{h}$ has order 1. $y'' = -y$ has order 2. Powers do not count: $(y')^3$ is still a first derivative.</p>
+
+<h2>What counts as a solution?</h2>
+<p>A <b>solution of a differential equation</b> is a function. Put it and its derivatives into the equation, and both sides have to agree for each input in some interval. Not at one point: everywhere in the interval. The graph is called a solution curve.</p>
+<div class="worked">
+<p><b>Worked problem: check a solution.</b> Does $h = \sqrt{8t + 9}$ solve $\frac{dh}{dt} = \frac{4}{h}$?</p>
+<p><b>1. Left side:</b> $\frac{dh}{dt} = \frac{8}{2\sqrt{8t + 9}} = \frac{4}{\sqrt{8t + 9}}$.</p>
+<p><b>2. Right side:</b> $\frac{4}{h} = \frac{4}{\sqrt{8t + 9}}$.</p>
+<p><b>3. Compare:</b> they agree for each $t \gt -\frac{9}{8}$. Yes, it is a solution.</p>
+<p>At $t = 0$ the thickness is 3 cm. After ten days it is $\sqrt{89} \approx 9.4$ cm.</p>
+</div>
+<p>This check is worth more than it seems. Whatever method you use later, and however unsure you are about a step, you can always differentiate your result and see whether it works.</p>
+
+<h2>A whole family</h2>
+<p>The 9 under the root played no role in the check. Any other constant works as well. So $h = \sqrt{8t + c}$ is not one solution but many, one for each starting thickness.</p>
+<figure id="fig-ice" data-fig="differential-equation-solutions-ice"><figcaption>Same law, three starts. The curves come closer, because thin ice catches up.</figcaption></figure>
+<p>A formula with free constants that covers the solutions is the <b>general solution</b>. As a rule, an equation of order 1 brings one constant and an equation of order 2 brings two, one for each integration that you would have to undo. If a condition fixes the constants, you have a <b>particular solution</b>. The differential equation together with the condition is an initial value problem.</p>
+<figure id="fig-family" data-fig="differential-equation-solutions-family"><figcaption>The family y = x ln x + Cx solves xy′ − y = x. The condition y(1) = 3 picks the thick curve, with C = 3.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two constants, two conditions.</b> A function satisfies $y'' = 12x^2 - 4$, with $y(1) = 2$ and $y'(1) = 5$. Find it.</p>
+<p><b>1. Integrate once:</b> $y' = 4x^3 - 4x + A$. At $x = 1$ this is $A$, so $A = 5$.</p>
+<p><b>2. Integrate again:</b> $y = x^4 - 2x^2 + 5x + B$. At $x = 1$ this is $4 + B$, so $B = -2$.</p>
+<p><b>3. Answer:</b> $y = x^4 - 2x^2 + 5x - 2$.</p>
+</div>
+<p>Where does the constant go? Not always to the end. In the ice formula it sits under the root, in the family above it is a factor of $x$. If you just add a constant to a solution, the result is usually no solution at all.</p>
+
+<h2>From words to an equation</h2>
+<table class="compare">
+<thead><tr><th>Words</th><th>Equation</th></tr></thead>
+<tbody>
+<tr><th>The rate is proportional to the amount.</th><td>$\frac{dy}{dt} = ky$</td></tr>
+<tr><th>The rate falls as one over the thickness.</th><td>$\frac{dh}{dt} = \frac{k}{h}$</td></tr>
+<tr><th>The rate is proportional to the gap between $T$ and 20.</th><td>$\frac{dT}{dt} = k(T - 20)$</td></tr>
+<tr><th>The acceleration is opposite to the position.</th><td>$\frac{d^2x}{dt^2} = -kx$</td></tr>
+</tbody>
+</table>
+<p>"Rate" stands for the derivative. "Proportional to" means a constant factor. Choose the letters so that $k$ is positive, and write a minus sign if the quantity falls.</p>
+<p>Even without a solution the equation tells you a lot. Put in the present value, and you have the present rate. Differentiate the equation, and you learn how the graph bends.</p>
+
+<h2>How far does a solution reach?</h2>
+<p>A solution lives on one interval without gaps. The tangent solves $y' = 1 + y^2$, since $\frac{d}{dx}\tan x = \sec^2 x = 1 + \tan^2 x$. If you start at $x = 0$, you can follow the curve only up to $\frac{\pi}{2}$, where it runs off to infinity. The branches beyond belong to other solutions. Nothing in the equation $y' = 1 + y^2$ warns you about this.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Integrating a right side with $y$ in it</b> as if $y$ were a constant.</li>
+<li><b>Checking at one point.</b> Both sides have to agree on a whole interval.</li>
+<li><b>Adding $+ C$ at the end.</b> The constant appears when you integrate, and after that it is changed by each step.</li>
+<li><b>Taking powers for the order.</b></li>
+</ul>

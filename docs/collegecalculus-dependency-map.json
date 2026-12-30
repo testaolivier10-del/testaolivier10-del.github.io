@@ -1588,7 +1588,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "what a differential equation is explained"
   },
@@ -6053,6 +6056,66 @@
    "taughtIn": "probability-density",
    "dependsOn": [
     "probability-density-function"
+   ]
+  },
+  {
+   "id": "differential-equation",
+   "term": "differential equation",
+   "aliases": [
+    "differential equations"
+   ],
+   "taughtIn": "differential-equation-solutions",
+   "dependsOn": [
+    "derivative-function"
+   ]
+  },
+  {
+   "id": "order-of-a-differential-equation",
+   "term": "order of a differential equation",
+   "aliases": [
+    "first-order equation",
+    "second-order equation"
+   ],
+   "taughtIn": "differential-equation-solutions",
+   "dependsOn": [
+    "differential-equation",
+    "higher-derivative"
+   ]
+  },
+  {
+   "id": "solution-of-a-differential-equation",
+   "term": "solution of a differential equation",
+   "aliases": [
+    "solution curve",
+    "solution curves"
+   ],
+   "taughtIn": "differential-equation-solutions",
+   "dependsOn": [
+    "differential-equation"
+   ]
+  },
+  {
+   "id": "general-solution",
+   "term": "general solution",
+   "aliases": [
+    "family of solutions"
+   ],
+   "taughtIn": "differential-equation-solutions",
+   "dependsOn": [
+    "solution-of-a-differential-equation",
+    "constant-of-integration"
+   ]
+  },
+  {
+   "id": "particular-solution",
+   "term": "particular solution",
+   "aliases": [
+    "particular solutions"
+   ],
+   "taughtIn": "differential-equation-solutions",
+   "dependsOn": [
+    "general-solution",
+    "initial-condition"
    ]
   },
   {
