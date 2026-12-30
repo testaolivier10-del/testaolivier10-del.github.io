@@ -1,0 +1,71 @@
+{
+ "topic": "separable-equations",
+ "hook": "The motor stops, and the boat glides on. At first the water brakes it strongly, later hardly at all. The equation has the speed on both sides, so you cannot just integrate. But you can sort: everything with the speed to the left, everything with the time to the right. After that it is two ordinary integrals.",
+ "prereq": [
+  {
+   "q": "What is $\\int \\frac{1}{y^2}\\,dy$?",
+   "options": [
+    "$-\\frac{1}{y} + C$",
+    "$\\ln y^2 + C$",
+    "$-\\frac{2}{y^3} + C$"
+   ],
+   "correct": 0,
+   "why": "Reverse power rule with the exponent $-2$.",
+   "review": "antiderivatives"
+  },
+  {
+   "q": "Which constants solve $y' = y^2 - 9$?",
+   "options": [
+    "3 and −3",
+    "9",
+    "0"
+   ],
+   "correct": 0,
+   "why": "The right side has to be 0.",
+   "review": "slope-fields"
+  }
+ ],
+ "figure": {
+  "figure": "separable-equations-boat",
+  "caption": "You will find this curve from the law for the drag. The shaded area is the distance."
+ },
+ "chain": [
+  {
+   "cause": "The right side is a product g(x)h(y)",
+   "effect": "divide by h(y) and multiply by dx"
+  },
+  {
+   "cause": "Each side has only one letter",
+   "effect": "integrate both sides, with one constant"
+  },
+  {
+   "cause": "Use the starting value at once",
+   "effect": "the constant is a number"
+  },
+  {
+   "cause": "Solve for y",
+   "effect": "you have the solution, and you check its sign and its interval"
+  }
+ ],
+ "ideas": [
+  "Separable means $y' = g(x)h(y)$. Then $\\int \\frac{dy}{h(y)} = \\int g(x)\\,dx$.",
+  "Write $+ C$ when you integrate, not at the end.",
+  "Before you divide by $h(y)$, note where it is 0. Those constants are solutions too.",
+  "A family and its orthogonal trajectories have slopes with the product $-1$."
+ ],
+ "misconception": {
+  "wrong": "$y' = x + y$ is separable, since I can subtract $y$.",
+  "right": "After subtracting, $\\frac{dy}{dx} - y = x$ has a derivative and a $y$ on the left, but no factor $dx$ for each term. You need a product on the right side, not a sum."
+ },
+ "check": [
+  "ccl-separable-equations-10",
+  "ccl-separable-equations-1",
+  "ccl-separable-equations-2",
+  "ccl-separable-equations-3",
+  "ccl-separable-equations-9",
+  "ccl-separable-equations-11",
+  "ccl-separable-equations-12",
+  "ccl-separable-equations-16"
+ ],
+ "summary": "An equation is separable if the right side is a product of a factor with x and a factor with y. Bring each letter to its own side, integrate, and use the condition to find the constant. Then solve for y. Look for constant solutions that you lost by dividing."
+}

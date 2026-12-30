@@ -1,0 +1,60 @@
+<p>You can integrate $y' = \cos x$ directly. You cannot integrate $y' = -0.04y^2$ directly, because the right side contains the function you are looking for. But there is a way out that works for a large class of equations: sort the letters.</p>
+
+<h2>Sort, then integrate</h2>
+<p>An equation is <b>separable</b> if you can write it as a product, $\frac{dy}{dx} = g(x)\,h(y)$. The method is called <b>separation of variables</b>:</p>
+<ol>
+<li><b>Sort.</b> Divide by $h(y)$ and multiply by $dx$: $\frac{1}{h(y)}\,dy = g(x)\,dx$.</li>
+<li><b>Integrate</b> both sides. One constant is enough.</li>
+<li><b>Use the condition</b> to find the constant.</li>
+<li><b>Solve for $y$</b>, if you can.</li>
+</ol>
+<p>May you treat $dy$ and $dx$ like that? The step has a solid reason. Write the equation as $\frac{1}{h(y)}y' = g(x)$ and integrate with respect to $x$. On the left side the substitution rule turns $y'\,dx$ into $dy$. So the shortcut is just a substitution.</p>
+<div class="worked">
+<p><b>Worked problem: a gliding boat.</b> The speed follows $v' = -0.05v^2$ with $v(0) = 4$ (meters per second). Find $v(t)$.</p>
+<p><b>1. Sort:</b> $v^{-2}\,dv = -0.05\,dt$.</p>
+<p><b>2. Integrate:</b> $-\frac{1}{v} = -0.05t + C$.</p>
+<p><b>3. Condition:</b> at $t = 0$, $-\frac{1}{4} = C$.</p>
+<p><b>4. Solve:</b> $\frac{1}{v} = 0.05t + 0.25$, so $v = \frac{1}{0.05t + 0.25} = \frac{4}{1 + 0.2t}$.</p>
+<p><b>5. Check:</b> $v' = -\frac{4 \cdot 0.2}{(1 + 0.2t)^2} = -0.8 \cdot \frac{v^2}{16} = -0.05v^2$. Good.</p>
+</div>
+<figure id="fig-boat" data-fig="separable-equations-boat"><figcaption>The same law with other numbers: start at 5 meters per second and v′ = −0.04v².</figcaption></figure>
+
+<h2>When a logarithm appears</h2>
+<p>For $y' = 3x^2y$ you get $\int \frac{dy}{y} = \int 3x^2\,dx$ and $\ln|y| = x^3 + C$. Undo the logarithm: $|y| = e^{x^3 + C} = e^C e^{x^3}$. So $y = \pm e^C e^{x^3}$, and you may call the whole factor $A$:</p>
+<p>$$y = Ae^{x^3}$$</p>
+<p>The sum in the exponent has become a factor in front. This is a common place for a slip: the constant is no longer added.</p>
+<div class="worked">
+<p><b>Worked problem: with a condition.</b> Solve $y' = \frac{y + 2}{x}$ for $x \gt 0$ with $y(3) = 4$.</p>
+<p><b>1. Sort and integrate:</b> $\int \frac{dy}{y + 2} = \int \frac{dx}{x}$ gives $\ln|y + 2| = \ln x + C$.</p>
+<p><b>2. Undo:</b> $y + 2 = Ax$.</p>
+<p><b>3. Condition:</b> $4 + 2 = 3A$, so $A = 2$ and $y = 2x - 2$.</p>
+</div>
+
+<h2>Solutions that get lost</h2>
+<p>When you divide by $h(y)$, you assume that it is not 0. But if $h(c) = 0$, then the constant $y = c$ makes both sides 0, so it is a solution. Sometimes it comes back at the end: in $y = Ae^{x^3}$ it is the case $A = 0$. Sometimes it does not. For $y' = 2xy^2$ you find $y = -\frac{1}{x^2 + C}$, and no $C$ gives $y = 0$. That is a <b>lost solution</b>. So before you divide, write down where $h$ is 0.</p>
+
+<h2>Leave it implicit?</h2>
+<p>Sometimes you cannot solve for $y$. From $(y^4 + 1)y' = x$ follows $\frac{y^5}{5} + y = \frac{x^2}{2} + C$, and that is the final answer: an implicit solution. If you take a root, choose the sign that fits the condition.</p>
+<table class="compare">
+<thead><tr><th>Equation</th><th>Separable?</th><th>Sorted</th></tr></thead>
+<tbody>
+<tr><th>$y' = xy + 5x$</th><td>yes, factor out $x$</td><td>$\frac{dy}{y + 5} = x\,dx$</td></tr>
+<tr><th>$y' = e^{2x - y}$</th><td>yes, $e^{2x} \cdot e^{-y}$</td><td>$e^y\,dy = e^{2x}\,dx$</td></tr>
+<tr><th>$y' = 7 - y$</th><td>yes, with the factor $g(x) = 1$</td><td>$\frac{dy}{7 - y} = dx$</td></tr>
+<tr><th>$y' = x + y$</th><td>no</td><td>a sum cannot be sorted</td></tr>
+</tbody>
+</table>
+
+<h2>Curves that cross at right angles</h2>
+<p>On a map, the steepest way uphill crosses each contour line at a right angle. A curve that meets all members of a family like that is an <b>orthogonal trajectory</b>. To find one, get the slope of the family without its constant, take minus one over it, and solve the new equation.</p>
+<figure id="fig-angles" data-fig="separable-equations-right-angles"><figcaption>The green curves y = Cx³ have the slope 3y/x. The orange ones have the slope −x/(3y).</figcaption></figure>
+<p>For the family $y = \frac{C}{x}$, for example, $C = xy$ and $y' = -\frac{C}{x^2} = -\frac{y}{x}$. The new slope is $\frac{x}{y}$. Sorting gives $y\,dy = x\,dx$, and the orthogonal trajectories are $y^2 - x^2 = K$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding $C$ at the very end.</b> It has to go through all the later steps.</li>
+<li><b>Splitting a sum.</b> $y' = x + y$ is not separable.</li>
+<li><b>Moving a factor to the wrong level.</b> $y' = \frac{x}{y}$ becomes $y\,dy = x\,dx$, not $\frac{dy}{y}$.</li>
+<li><b>Forgetting the inner factor.</b> $\int \frac{dy}{7 - y} = -\ln|7 - y|$.</li>
+<li><b>Dividing by 0 without noticing.</b></li>
+</ul>
