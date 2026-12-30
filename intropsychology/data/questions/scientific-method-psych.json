@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "scientific-method-psych-s1": {
+   "kind": "quantitative",
+   "title": "Does a watched clock run slow?",
+   "text": "A theory says that time seems to pass more slowly when we pay attention to it. Researchers ask 60 adults to wait 10 minutes in a room and then to guess how long they waited. Half of the rooms have a large ticking clock with its face covered.",
+   "invented": true,
+   "table": {
+    "caption": "Guesses about a 10 minute wait (invented data for practice)",
+    "cols": [
+     "Room",
+     "Average guess (minutes)",
+     "Actual wait (minutes)"
+    ],
+    "rows": [
+     [
+      "Ticking clock",
+      "14.0",
+      "10.0"
+     ],
+     [
+      "No clock",
+      "11.0",
+      "10.0"
+     ]
+    ]
+   }
+  },
+  "scientific-method-psych-s2": {
+   "kind": "quantitative",
+   "title": "Four ways to measure politeness",
+   "text": "Four student teams study politeness among customers at the same bakery on the same morning. Each team defines it in its own way.",
+   "invented": true,
+   "table": {
+    "caption": "One word, four measurements (invented data for practice)",
+    "cols": [
+     "Team",
+     "Operational definition",
+     "Percent called polite"
+    ],
+    "rows": [
+     [
+      "1",
+      "Says \"please\" or \"thank you\" at least once",
+      "64%"
+     ],
+     [
+      "2",
+      "Holds the door for the next person",
+      "31%"
+     ],
+     [
+      "3",
+      "Seems nice to the student who is watching",
+      "80%"
+     ],
+     [
+      "4",
+      "Waits in line without stepping ahead of anyone",
+      "92%"
+     ]
+    ]
+   }
+  },
+  "scientific-method-psych-s3": {
+   "kind": "quantitative",
+   "title": "Do desk plants calm people?",
+   "text": "Four coworkers all believe that plants on a desk make people calmer. Each explains how they know.",
+   "invented": true,
+   "table": {
+    "caption": "Four ways of knowing (invented data for practice)",
+    "cols": [
+     "Coworker",
+     "How they know"
+    ],
+    "rows": [
+     [
+      "Noor",
+      "\"My grandmother said so, and people have thought so for ages.\""
+     ],
+     [
+      "Pete",
+      "\"A famous designer said it on television.\""
+     ],
+     [
+      "Quinn",
+      "\"I just feel that it must be right.\""
+     ],
+     [
+      "Rui",
+      "\"We measured stress ratings on 20 days with plants and 20 days without.\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-scientific-method-psych-1",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement is the hypothesis for this study?",
+   "stimulus": "scientific-method-psych-s1",
+   "options": [
+    "Time is one of the greatest and oldest mysteries of the human mind and of science",
+    "Attention shapes the way we experience everything around us",
+    "People with a ticking clock will guess longer waits than people without",
+    "How long do people think that they have waited?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A hypothesis says what you expect to see in this study.",
+    "options": [
+     "No result could count for or against this.",
+     "This is far broader than one study could test. It is closer to a theory.",
+     "Right: it names the groups, the measure and the direction.",
+     "That is a question. A hypothesis is a prediction."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-2",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How is \"time seems to pass slowly\" operationally defined here?",
+   "stimulus": "scientific-method-psych-s1",
+   "options": [
+    "As the number of minutes a person guesses",
+    "As the number of minutes a person waits",
+    "As the presence of a ticking clock in the room",
+    "As a feeling that each person knows from life"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An operational definition turns a feeling into something that can be recorded.",
+    "options": [
+     "Right: a longer guess for the same wait means that time felt slower.",
+     "Everyone waited 10 minutes, so this does not vary.",
+     "The clock is what was changed, not how the feeling was measured.",
+     "That may be true, but it does not say how to measure it."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-3",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the group with the clock overestimate the actual wait, on average?",
+   "stimulus": "scientific-method-psych-s1",
+   "why": {
+    "correct": "(14.0 − 10.0) ÷ 10.0 = 0.40, or 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      10,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the difference in minutes. Divide it by the actual 10 minutes."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        11,
+        14
+       ]
+      },
+      "why": "That compares the two rooms. The question compares the guess with the actual wait."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-4",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most careful conclusion?",
+   "stimulus": "scientific-method-psych-s1",
+   "options": [
+    "The theory has been proved",
+    "The theory has been shown to be false",
+    "The study says nothing about the theory, since it was too small",
+    "The result supports the theory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Say \"supports\", not \"proves\". Confidence grows as different tests keep coming out right.",
+    "options": [
+     "One study cannot prove a theory. Later results could still go against it.",
+     "The result went the way that the theory predicted.",
+     "Sixty people can still tell us something: the prediction could have failed and did not.",
+     "Right: the prediction came true, so the theory gains some support."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-5",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which team has the weakest operational definition?",
+   "stimulus": "scientific-method-psych-s2",
+   "options": [
+    "Team 2, since a door has little to do with bread",
+    "Team 3, since two observers could easily disagree",
+    "Team 4, since nearly every customer passed the test",
+    "Team 1, since some customers may speak softly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good test: could a stranger follow the rule and get the same count?",
+    "options": [
+     "Holding a door is a clear action that two people would record the same way.",
+     "Right: \"seems nice\" is an impression, not a rule for counting.",
+     "A high percent does not make a definition unclear.",
+     "That is a practical problem, but the rule itself is clear."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-6",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the four percentages differ so much?",
+   "stimulus": "scientific-method-psych-s2",
+   "options": [
+    "Three of the teams made mistakes in counting",
+    "The customers became less polite during the morning",
+    "Each team measured something a little different",
+    "Politeness is too personal for science to study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always ask how a variable was measured before you compare results.",
+    "options": [
+     "Each may have counted perfectly by its own rule.",
+     "All four teams watched the same customers on the same morning.",
+     "Right: the answer depends on what \"polite\" was taken to mean.",
+     "It can be studied, as long as each study says what it counted."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-7",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Team 2 watched 200 customers. How many held the door?",
+   "stimulus": "scientific-method-psych-s2",
+   "why": {
+    "correct": "31% of 200 is 0.31 × 200 = 62 customers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.31
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the percent. Take 31% of the 200 customers."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.69
+       ]
+      },
+      "why": "That is the number who did <i>not</i> hold it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-8",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper wants to report \"the percent of polite people in town\". What should the teams tell it?",
+   "stimulus": "scientific-method-psych-s2",
+   "options": [
+    "To say which behavior was counted",
+    "To print the average of the four numbers",
+    "To print the highest number, to be kind to the town",
+    "To wait until one definition is proved correct"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The operational definition should travel with the result.",
+    "options": [
+     "Right: \"31% held the door\" is a fact. \"31% are polite\" goes far beyond it.",
+     "Averaging four different behaviors gives a number that describes none of them.",
+     "A number is chosen for its meaning, not for its charm.",
+     "Definitions are not proved. They are chosen, stated and judged by how useful they are."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-9",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose way of knowing is scientific?",
+   "stimulus": "scientific-method-psych-s3",
+   "options": [
+    "Noor’s, because the belief has lasted a long time",
+    "Pete’s, because the designer is an expert",
+    "Quinn’s, because the feeling is strong and sincere",
+    "Rui’s, because the claim was checked by measurement"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "All four could be right about plants. Only one of them has checked.",
+    "options": [
+     "Old beliefs can be wrong. This is tradition.",
+     "This is authority. The designer may know plants, but gave no evidence about calm.",
+     "This is intuition. Strong feelings can be mistaken.",
+     "Right: Rui collected data that could have shown the claim to be wrong."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-10",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rui’s stress ratings were 0.1 points lower, on a 10 point scale, on days with plants. What would a scientist do next?",
+   "stimulus": "scientific-method-psych-s3",
+   "options": [
+    "Announce that plants cure stress at work",
+    "Repeat the test and look for other causes of the gap",
+    "Throw the data away, because the gap is small and dull",
+    "Ask Quinn whether the result feels right"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Results lead to better questions. That is why the method is a cycle.",
+    "options": [
+     "The difference is tiny, and it is one small study.",
+     "Right: days differ in many ways, and a gap this small may not last.",
+     "A small gap is a result too, and it should be reported.",
+     "Feelings about a result do not test it."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-11",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What role can Quinn’s intuition usefully play?",
+   "stimulus": "scientific-method-psych-s3",
+   "options": [
+    "It can replace the measurement if it is strong enough",
+    "It can decide which results are worth reporting",
+    "It can suggest an idea that is then tested",
+    "It has no place, since scientists have no intuitions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where an idea comes from does not matter. How it is tested does.",
+    "options": [
+     "Strength of feeling is not evidence.",
+     "Choosing results by feeling would bias the report.",
+     "Right: hunches are a fine place to start and a poor place to stop.",
+     "They have plenty. They test them."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-12",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a scientific theory differ from the everyday word \"theory\"?",
+   "options": [
+    "It is a hunch that has not been checked yet",
+    "It explains many findings and predicts new ones",
+    "It is a single fact that has been observed",
+    "It becomes a law once enough people agree"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Just a theory\" makes no sense in science, where a theory is a well supported explanation.",
+    "options": [
+     "That is the everyday meaning, as in \"I have a theory about who ate my lunch\".",
+     "Right: it has a base of evidence and keeps being tested.",
+     "A fact is one observation. A theory ties many of them together.",
+     "Theories do not grow into laws, and votes do not decide."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-13",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which claim is <i>not</i> falsifiable?",
+   "options": [
+    "Everyone has a hidden talent, though it may not show itself in a lifetime",
+    "People type faster in the morning than in the evening",
+    "Children who nap learn new words faster",
+    "Adults blink less often while reading a screen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask, \"What result would show that this is wrong?\" If there is none, it is not a scientific claim.",
+    "options": [
+     "Right: if it never appears, the claim has an excuse ready. No result could count against it.",
+     "Time them. The claim could turn out wrong.",
+     "Compare children with and without naps.",
+     "Count blinks. The claim could fail."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-14",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A psychologist believes that people work harder when others can see their progress. Complete the plan for a test.",
+   "why": {
+    "correct": "From broad to narrow: theory, hypothesis, operational definition."
+   },
+   "specific": {
+    "frame": "The ___ is that people work harder when progress is visible. The ___ is that students with a public chart will finish more pages than students without one. \"Working harder\" is ___ as pages finished in an hour.",
+    "slots": {
+     "a": {
+      "label": "First blank",
+      "options": [
+       "theory",
+       "hypothesis",
+       "variable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A hypothesis names what will happen in this study. The first sentence is a broad idea.",
+       "2": "A variable is one thing that can differ, not a whole explanation."
+      }
+     },
+     "b": {
+      "label": "Second blank",
+      "options": [
+       "hypothesis",
+       "theory",
+       "conclusion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This sentence is a prediction for one study, not a broad explanation.",
+       "2": "Nothing has been measured yet, so there is no conclusion."
+      }
+     },
+     "c": {
+      "label": "Third blank",
+      "options": [
+       "operationally defined",
+       "proved",
+       "predicted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is proved by choosing a measure.",
+       "2": "The sentence says how it will be measured, not what will happen."
+      }
+     }
+    },
+    "model": "The theory is that people work harder when progress is visible. The hypothesis is that students with a public chart will finish more pages. \"Working harder\" is operationally defined as pages finished in an hour."
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-15",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these steps of one study in order.",
+   "options": [
+    "Notice that people at a bus stop yawn when someone else yawns",
+    "Predict that people who watch a video of yawns will yawn more than people who watch a video of smiles",
+    "Show the two videos to two groups and count the yawns",
+    "Compare the counts and decide whether the prediction held",
+    "Publish the method and the data so that others can repeat the study"
+   ],
+   "why": {
+    "correct": "Observe, predict, collect data, draw a conclusion, share. Then the next question starts the cycle again."
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-16",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study asks whether loneliness makes people spend more. \"Lonely\" is defined as \"answered <i>yes</i> to the question: Did you eat dinner alone last night?\" What is the best criticism?",
+   "options": [
+    "The definition cannot be repeated by anyone else",
+    "Loneliness is a feeling, so no study can measure it",
+    "The definition should have been kept secret",
+    "Eating alone is not the same as feeling lonely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A definition can be perfectly clear and still miss the idea it stands for.",
+    "options": [
+     "It can: the question is clear and easy to ask again.",
+     "Feelings can be measured, for example with a good set of questions.",
+     "Hiding it would stop others from judging or repeating the study.",
+     "Right: some people enjoy eating alone, and others feel lonely in company."
+    ]
+   }
+  },
+  {
+   "id": "ips-scientific-method-psych-17",
+   "unit": "research-methods",
+   "topic": "scientific-method-psych",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A theory’s prediction fails in a careful study. Which responses fit the scientific method? Select all that apply.",
+   "options": [
+    "Check whether the measurement worked as planned",
+    "Report only the parts that worked",
+    "Change the theory so that it makes new predictions that can fail",
+    "Say that the theory is right and the people in the study were wrong"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Failure is information. A theory that survives many chances to fail has earned trust.",
+    "options": [
+     "Right: a failed prediction may come from a poor test.",
+     "Leaving out a failure misleads everyone who reads the study.",
+     "Right: a changed theory must still be testable.",
+     "People’s behavior is the evidence. It cannot be \"wrong\"."
+    ]
+   }
+  }
+ ]
+}
