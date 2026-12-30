@@ -15,7 +15,7 @@ Doubts for a person, one line each.
 - Developmental Psychology 7.3: open Hartshorn and others 1998 or Rovee-Collier 1999 for the memory table (2, 6, 9, 12, 15 months); only 3 and 18 months were confirmed, and later texts differ at 2 and 6 months.
 - Developmental Psychology 8.4: look once at Table 1 of van IJzendoorn and Kroonenberg 1988 for the percentages of the five countries; our tools could not read it.
 - Developmental Psychology 8.5: two attachment disorders are described in our own words, and a hotline is named. A clinician should read these lines once.
-- Nutrition chapter 5: real figures (VITAL, Mensink and Katan 1990, Mensink 2016, Cochrane 2020, USDA and NIH food values) were written from general knowledge, since search showed titles only. The list to check before launch is in `college-courses-4-reviews/nutrition-lipids-self.md`.
+- Nutrition chapter 5: VITAL, Mensink and Katan 1990, Mensink 2016, Cochrane 2020, the NIH omega-3 table and US intakes were read on a page by the second reader. Food values, policy dates and a few study results still come from memory: list in `college-courses-4-reviews/nutrition-lipids-accuracy.md`.
 - Developmental Psychology 6.7: the US vaccine paragraph is right as of December 2026 (CDC list of January 5 on hold since March 16; the appeal was heard October 6, no decision). Check again on the day of launch, with the measles counts. Two executive orders (May, August) back the January list; the page does not mention them.
 - Developmental Psychology chapters 5 and 6: the main health statistics are now read in a source. What still comes from memory is listed in the two accuracy reports (Apgar deaths, Oregon births, kangaroo care trial, SIDS rates first).
 - Developmental Psychology 6.6: sharing a bed with a baby. The page gives the US advice (never) and the UK advice (avoid the dangerous situations). Please read the wording once.
@@ -24,7 +24,7 @@ Doubts for a person, one line each.
 - Introductory Psychology chapters 6 and 7: facts written from memory are listed in `college-courses-4-reviews/intropsychology-learning-self.md` and `intropsychology-memory-self.md`.
 - Introductory Psychology 6.7: violent games now follow the APA release of March 2020, with the critics in one sentence. Please read the wording once.
 - Nutrition 6.8: the protein RDA (0.80 g per kg) and the 2025-2030 guidelines (1.2 to 1.6 g per kg) are both given, without a verdict. Please read the wording once.
-- Nutrition chapter 6: facts written from memory are listed in `college-courses-4-reviews/nutrition-protein-self.md`.
+- Nutrition chapter 6: facts written from memory are listed in `college-courses-4-reviews/nutrition-protein-accuracy.md`.
 - Sociology chapters 5 and 6: theorists' dates and findings written from general knowledge are listed in the two self reports; the agriculture shares (5.1) and the distances (5.6) come from secondary pages.
 - Sociology 6.1: decide whether the short, plain paragraph on Isabelle and Anna stays.
 - Sociology chapter 9: "most couples in India marry within their caste" and the fall and rise of child poverty by the SPM in 2021 and 2022 were written from general knowledge. The other facts to redo are in `college-courses-4-reviews/sociology-social-class-self.md`.
