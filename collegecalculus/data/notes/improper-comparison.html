@@ -1,0 +1,58 @@
+<p>Does $\int_1^\infty e^{-x^2}\,dx$ converge? You cannot answer with the definition, because $e^{-x^2}$ has no elementary antiderivative. But you do not need the value to answer. It is enough to put the function next to one that you know.</p>
+
+<h2>A ceiling or a floor</h2>
+<p>Let $f$ and $g$ be continuous with $0 \le f(x) \le g(x)$ for all $x \ge a$. The region under $f$ lies inside the region under $g$. This gives the <b>comparison of improper integrals</b>:</p>
+<ul>
+<li>If $\int_a^\infty g(x)\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges. What fits under a finite area is finite.</li>
+<li>If $\int_a^\infty f(x)\,dx$ diverges, then $\int_a^\infty g(x)\,dx$ diverges. What covers an infinite area is infinite.</li>
+</ul>
+<p>Why is that true? Since $f$ is not negative, the area up to $b$ can only grow with $b$. If it stays below a fixed number, it has to settle somewhere.</p>
+<figure id="fig-ceiling" data-fig="improper-comparison-ceiling-floor"><figcaption>Left: 1/(x² + √x) under the ceiling 1/x². Right: (2 + sin x)/x above the floor 1/x.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>known integral converges</th><th>known integral diverges</th></tr></thead>
+<tbody>
+<tr><th>your function is smaller</th><td>yours converges</td><td>no information</td></tr>
+<tr><th>your function is larger</th><td>no information</td><td>yours diverges</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: the bell-shaped curve.</b> Show that $\int_1^\infty e^{-x^2}\,dx$ converges.</p>
+<p><b>1. Compare exponents:</b> for $x \ge 1$ we have $x^2 \ge x$, so $e^{-x^2} \le e^{-x}$.</p>
+<p><b>2. Ceiling:</b> $\int_1^\infty e^{-x}\,dx = e^{-1} \approx 0.37$.</p>
+<p><b>3. Conclusion:</b> the integral converges, and its value is at most 0.37. (It is about 0.14.)</p>
+</div>
+<figure id="fig-tail" data-fig="improper-comparison-bell-tail"><figcaption>Between 0 and 1 the order is the other way round. That does not matter: a finite piece at the start cannot spoil anything.</figcaption></figure>
+
+<h2>First guess, then prove</h2>
+<p>For large $x$ only the largest terms count. In $\frac{1}{x^2 + \sqrt{x}}$ the square rules, so the function behaves like $\frac{1}{x^2}$, and you expect that the integral converges. Then look for the inequality. A larger denominator makes a smaller fraction, so dropping $\sqrt{x}$ gives a ceiling.</p>
+<p>Sometimes the easy inequality points the wrong way. $\frac{x}{x^3 - 1}$ behaves like $\frac{1}{x^2}$, but it is a bit larger. Then take a quotient.</p>
+
+<h2>Comparing by a quotient</h2>
+<p>Let $f$ and $g$ be positive and continuous for $x \ge a$. If</p>
+<p>$$\lim_{x \to \infty} \frac{f(x)}{g(x)} = L \quad \text{with} \quad 0 \lt L \lt \infty$$</p>
+<p>then both integrals converge, or both diverge. This is the <b>quotient comparison of integrals</b>. (Books also call it the limit comparison test.) The reason: far out, $f(x)$ lies between $\frac{L}{2}g(x)$ and $2Lg(x)$. So a constant times $g$ is a ceiling, and another one is a floor.</p>
+<div class="worked">
+<p><b>Worked problem: an awkward sign.</b> Does $\int_2^\infty \frac{\sqrt{x + 7}}{x^2 - x}\,dx$ converge?</p>
+<p><b>1. Guess:</b> the top behaves like $x^{1/2}$ and the bottom like $x^2$. So take $g(x) = x^{-3/2}$.</p>
+<p><b>2. Quotient:</b> $\frac{\sqrt{x + 7}}{x^2 - x} \cdot x^{3/2} = \frac{\sqrt{x + 7}}{\sqrt{x}} \cdot \frac{x^2}{x^2 - x} \to 1 \cdot 1 = 1$.</p>
+<p><b>3. Known integral:</b> $\int_2^\infty x^{-3/2}\,dx$ converges, since $\frac{3}{2} \gt 1$.</p>
+<p><b>4. Conclusion:</b> the integral converges. The value is not known by this, but often you only want to know that there is one.</p>
+</div>
+
+<h2>How much do I lose if I stop?</h2>
+<p>A computer cannot integrate to infinity. It stops at some $b$, and what lies beyond is the <b>tail of an integral</b>. A ceiling gives you a bound for the tail. For $e^{-x^2}$ and $x \ge b$ we have $x^2 \ge bx$, so</p>
+<p>$$\int_b^\infty e^{-x^2}\,dx \le \int_b^\infty e^{-bx}\,dx = \frac{e^{-b^2}}{b}$$</p>
+<p>For $b = 2$ that is about 0.009, for $b = 3$ only 0.00004. So the piece from 0 to 3 and a good rule such as Simpson's give you the whole integral to three or four decimals. Tables of the bell curve in statistics can be made this way.</p>
+
+<h2>Spikes and signs</h2>
+<p>Everything works in the same way near a vertical asymptote. Compare with $\frac{1}{x^p}$ near 0, and remember that there the integral converges for $p \lt 1$.</p>
+<p>If $f$ takes both signs, look at $|f(x)|$. If $\int_a^\infty |f(x)|\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges too. For $\frac{\sin x}{x^2}$ the ceiling $\frac{1}{x^2}$ settles it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the empty boxes of the table.</b> "Smaller than infinite" and "larger than finite" prove nothing.</li>
+<li><b>Turning the inequality of a fraction around.</b> A larger denominator gives a smaller fraction.</li>
+<li><b>Forgetting that both functions must be positive.</b></li>
+<li><b>Checking the inequality at one point.</b> It has to hold from some number on, all the way out.</li>
+<li><b>Taking the ceiling for the value.</b> It is an upper bound.</li>
+</ul>

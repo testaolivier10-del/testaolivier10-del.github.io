@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "improper-comparison-s1": {
+   "kind": "quantitative",
+   "title": "Which known integral helps?",
+   "text": "All four integrals run from 1 to infinity.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Which known integral helps?",
+    "cols": [
+     "Row",
+     "Integrand"
+    ],
+    "rows": [
+     [
+      "1",
+      "$\\frac{1}{x^2 + \\sqrt{x}}$"
+     ],
+     [
+      "2",
+      "$\\frac{2 + \\sin x}{x}$"
+     ],
+     [
+      "3",
+      "$\\frac{1}{\\sqrt{x^3 + 5}}$"
+     ],
+     [
+      "4",
+      "$\\frac{x}{\\sqrt{x^3 + 5}}$"
+     ]
+    ]
+   }
+  },
+  "improper-comparison-s2": {
+   "kind": "quantitative",
+   "title": "An integral with no formula",
+   "text": "You want $\\int_0^\\infty e^{-x^2}\\,dx$. There is no elementary antiderivative. The table gives heights of the graph.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "An integral with no formula",
+    "cols": [
+     "$x$",
+     "0",
+     "0.5",
+     "1",
+     "1.5",
+     "2",
+     "2.5",
+     "3"
+    ],
+    "rows": [
+     [
+      "$e^{-x^2}$",
+      "1",
+      "0.77880",
+      "0.36788",
+      "0.10540",
+      "0.01832",
+      "0.00193",
+      "0.00012"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-improper-comparison-1",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which comparison settles row 1?",
+   "stimulus": "improper-comparison-s1",
+   "options": [
+    "It is smaller than $\\frac{1}{\\sqrt{x}}$, so it converges",
+    "It is smaller than $\\frac{1}{x^2}$, so it converges",
+    "It is larger than $\\frac{1}{x^2}$, so it diverges",
+    "It is larger than $\\frac{1}{2x^2}$ for $x \\ge 1$, so it converges"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Which part of the denominator is the large one?",
+    "options": [
+     "True that it is smaller, but $\\int_1^\\infty \\frac{1}{\\sqrt{x}}\\,dx$ diverges. An infinite ceiling tells you nothing.",
+     "Right: a larger bottom makes a smaller fraction, and the ceiling has the finite area 1.",
+     "Adding $\\sqrt{x}$ to the bottom makes the fraction smaller.",
+     "That is true, but a floor with a finite area decides nothing."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-2",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can you say about row 2?",
+   "stimulus": "improper-comparison-s1",
+   "options": [
+    "It diverges, since the integrand is at least $\\frac{1}{x}$",
+    "It converges, since the integrand is at most $\\frac{3}{x}$",
+    "It has no value, since the sine swings and so has no limit at infinity",
+    "Nothing, since the sine takes positive and negative values"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the smallest value of $2 + \\sin x$.",
+    "options": [
+     "Right: $\\sin x \\ge -1$, so the top is at least 1.",
+     "The ceiling $\\frac{3}{x}$ has an infinite area, so it does not help.",
+     "The integrand does go to 0. The question is how fast.",
+     "The top $2 + \\sin x$ lies between 1 and 3. It stays positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-3",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For row 3, use $\\frac{1}{\\sqrt{x^3 + 5}} \\lt \\frac{1}{x^{3/2}}$. Which upper bound for the value of the integral do you get?",
+   "stimulus": "improper-comparison-s1",
+   "why": {
+    "correct": "$\\int_1^\\infty x^{-3/2}\\,dx = \\frac{1}{\\frac{3}{2} - 1} = 2$. So the integral in row 3 converges, and its value is less than 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        1.5,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.6667,
+      "why": "$\\int_1^\\infty \\frac{1}{x^p}\\,dx = \\frac{1}{p - 1}$, not $\\frac{1}{p}$."
+     },
+     {
+      "value": 0.5,
+      "why": "$p - 1 = \\frac{1}{2}$ stands below the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-4",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare row 4 with $g(x) = \\frac{1}{\\sqrt{x}}$. Find the limit of the quotient $\\frac{f(x)}{g(x)}$ as $x \\to \\infty$.",
+   "stimulus": "improper-comparison-s1",
+   "why": {
+    "correct": "$\\frac{x}{\\sqrt{x^3 + 5}} \\cdot \\sqrt{x} = \\sqrt{\\frac{x^3}{x^3 + 5}} \\to 1$. The limit is positive and finite, so both integrals behave alike. $\\int_1^\\infty \\frac{1}{\\sqrt{x}}\\,dx$ diverges, so row 4 diverges."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Bring everything under one root: $\\sqrt{\\frac{x^3}{x^3 + 5}}$. Top and bottom have the same degree."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-5",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find Simpson's estimate for the piece from 0 to 3 with all seven heights. Four decimals.",
+   "stimulus": "improper-comparison-s2",
+   "why": {
+    "correct": "$\\frac{0.5}{3}\\big(1 + 4(0.77880 + 0.10540 + 0.00193) + 2(0.36788 + 0.01832) + 0.00012\\big) \\approx 0.8862$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpson",
+     "args": [
+      "e^(-x^2)",
+      0,
+      3,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "value": 1.7723,
+      "why": "The factor in front is $\\frac{h}{3} = \\frac{0.5}{3}$."
+     },
+     {
+      "value": 0.7195,
+      "why": "The weights 4 and 2 are swapped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-6",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which inequality helps with the tail from 3 to infinity?",
+   "stimulus": "improper-comparison-s2",
+   "options": [
+    "$e^{-x^2} \\le 1$",
+    "$e^{-x^2} \\ge e^{-3x}$ for $x \\ge 3$",
+    "$e^{-x^2} \\ge 0$",
+    "$e^{-x^2} \\le e^{-3x}$ for $x \\ge 3$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You need something larger that you can integrate.",
+    "options": [
+     "True, but the ceiling 1 has an infinite area.",
+     "It is the other way round: $x^2 \\ge 3x$ there, so $e^{-x^2}$ is smaller.",
+     "That is a floor. For a finite area you need a ceiling.",
+     "Right: $x^2 = x \\cdot x \\ge 3x$ there, and the ceiling is easy to integrate."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-7",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the bound $\\int_3^\\infty e^{-3x}\\,dx$. Give the exact value.",
+   "stimulus": "improper-comparison-s2",
+   "why": {
+    "correct": "$\\lim_{b \\to \\infty}\\Big[-\\frac{1}{3}e^{-3x}\\Big]_3^b = \\frac{1}{3}e^{-9} \\approx 0.00004$."
+   },
+   "expr": {
+    "answer": "e^(-9)/3",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "e^(-9)",
+      "why": "The antiderivative has the factor $-\\frac{1}{3}$."
+     },
+     {
+      "expr": "e^(-3)/3",
+      "why": "Put the lower limit into the exponent: $-3 \\cdot 3 = -9$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-8",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two pieces tell you about the integral from 0 to infinity?",
+   "stimulus": "improper-comparison-s2",
+   "options": [
+    "It is exactly 0.8862",
+    "It is infinite, since the interval has no end",
+    "It converges, and the tail adds less than 0.00005",
+    "It stays unknown, since there is no elementary antiderivative and so no exact way to a number"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Add the piece you computed and the bound for the rest.",
+    "options": [
+     "Both the estimate and the cut leave small errors.",
+     "The tail has a finite area, less than 0.00005.",
+     "Right: so the value is about 0.886. The exact value is $\\frac{\\sqrt{\\pi}}{2} \\approx 0.88623$.",
+     "You just found it to about four decimals."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-9",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "You know $0 \\le f(x) \\le g(x)$ for $x \\ge 1$, and $\\int_1^\\infty g(x)\\,dx$ diverges. What follows for $f$?",
+   "options": [
+    "Its integral diverges too",
+    "Its integral converges, since $f$ is smaller than $g$",
+    "Its integral has the same value",
+    "Nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of $f(x) = \\frac{1}{x^2}$ and $f(x) = \\frac{1}{2x}$ under $g(x) = \\frac{1}{x}$.",
+    "options": [
+     "A small function under a large one may well have a finite area.",
+     "Smaller than something infinite does not mean finite.",
+     "A divergent integral has no value.",
+     "Right: an infinite ceiling leaves both cases open."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-10",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "expr",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Leave out the $x$ in the denominator to find an upper bound for $\\int_1^\\infty \\frac{5}{x^4 + x}\\,dx$.",
+   "why": {
+    "correct": "$\\frac{5}{x^4 + x} \\lt \\frac{5}{x^4}$, and $\\int_1^\\infty 5x^{-4}\\,dx = \\frac{5}{3}$."
+   },
+   "expr": {
+    "answer": "5/3",
+    "lhs": "\\text{bound} =",
+    "mistakes": [
+     {
+      "expr": "5/4",
+      "why": "The value for $p = 4$ is $\\frac{1}{p - 1} = \\frac{1}{3}$."
+     },
+     {
+      "expr": "5",
+      "why": "The factor $\\frac{1}{3}$ from the integral is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-11",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You estimate $\\int_1^\\infty \\frac{1}{x^3 + 2x}\\,dx$ on a computer and stop at $b$. Use the ceiling $\\frac{1}{x^3}$. From which $b$ on is the tail at most 0.0005? One decimal.",
+   "why": {
+    "correct": "The tail is less than $\\int_b^\\infty x^{-3}\\,dx = \\frac{1}{2b^2}$. Set $\\frac{1}{2b^2} = 0.0005$: $b^2 = 1000$ and $b \\approx 31.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(1000)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is $b^2$. Take the square root."
+     },
+     {
+      "value": 44.7,
+      "why": "The antiderivative of $x^{-3}$ is $-\\frac{1}{2}x^{-2}$. The factor $\\frac{1}{2}$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-12",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to \\infty} \\frac{f(x)}{g(x)}$ for $f(x) = \\frac{3x + 1}{x^3 + 4}$ and $g(x) = \\frac{1}{x^2}$.",
+   "why": {
+    "correct": "$\\frac{(3x + 1)x^2}{x^3 + 4} = \\frac{3x^3 + x^2}{x^3 + 4} \\to 3$. So $\\int_1^\\infty f(x)\\,dx$ converges, as $\\int_1^\\infty \\frac{1}{x^2}\\,dx$ does."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Multiply $f(x)$ by $x^2$. Then top and bottom both have the degree 3."
+     },
+     {
+      "value": 0.75,
+      "why": "For large $x$ the leading terms count, not the constants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-13",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these integrals converge? Select all that apply.",
+   "options": [
+    "$\\int_1^\\infty \\frac{1}{x + e^x}\\,dx$",
+    "$\\int_3^\\infty \\frac{\\ln x}{x}\\,dx$",
+    "$\\int_2^\\infty \\frac{x}{x^3 - 1}\\,dx$",
+    "$\\int_1^\\infty \\frac{1 + e^{-x}}{\\sqrt{x}}\\,dx$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Which term rules for large $x$?",
+    "options": [
+     "Right: it is less than $e^{-x}$.",
+     "For $x \\ge 3$ the logarithm is more than 1, so $\\frac{1}{x}$ is a floor with an infinite area.",
+     "Right: the quotient with $\\frac{1}{x^2}$ goes to 1.",
+     "It is more than $\\frac{1}{\\sqrt{x}}$, and that integral diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-14",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you say about $\\int_0^1 \\frac{e^{-x}}{\\sqrt{x}}\\,dx$?",
+   "options": [
+    "It diverges, since the function grows without bound at 0",
+    "It converges, since $\\frac{e^{-x}}{\\sqrt{x}} \\le \\frac{1}{\\sqrt{x}}$",
+    "It diverges, since $\\frac{1}{2} \\lt 1$ in the denominator",
+    "It is an ordinary integral, since the exponential is continuous"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$e^{-x} \\le 1$ on this interval.",
+    "options": [
+     "A spike may have a finite area.",
+     "Right: near 0 the border exponent is again 1, and $\\frac{1}{2} \\lt 1$ gives a finite area.",
+     "That is the rule for infinity. Near 0 an exponent below 1 is good.",
+     "The root in the denominator is 0 at the lower limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-15",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The function $\\frac{\\sin x}{x^2}$ changes its sign again and again. Why does $\\int_1^\\infty \\frac{\\sin x}{x^2}\\,dx$ converge?",
+   "options": [
+    "Because $\\frac{\\sin x}{x^2} \\le \\frac{1}{x^2}$, and the ceiling is enough",
+    "Because the positive and the negative parts cancel each other from arch to arch",
+    "Because even $\\frac{|\\sin x|}{x^2}$ has a finite area",
+    "Because the sine has the average value 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the absolute value first.",
+    "options": [
+     "For a function that can be negative a ceiling is not enough. It could run far below 0.",
+     "They get smaller from arch to arch, so they do not cancel exactly.",
+     "Right: $\\frac{|\\sin x|}{x^2} \\le \\frac{1}{x^2}$. If the sizes add up to something finite, so do the signed parts.",
+     "The same would be true for $\\sin x$ alone, and its integral diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-16",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in an argument for the integral of 7/(x² + 3x) from 2 to infinity.",
+   "why": {
+    "correct": "A ceiling gives two things: the integral converges, and you have an upper bound for the value."
+   },
+   "specific": {
+    "frame": "For large x the denominator behaves like ___. For x ≥ 2 the integrand is ___ 7/x². The integral of 7/x² from 2 to infinity is ___. So the integral ___.",
+    "slots": {
+     "a": {
+      "label": "Leading term",
+      "options": [
+       "x²",
+       "3x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For large x the square is the larger term."
+      }
+     },
+     "b": {
+      "label": "Comparison",
+      "options": [
+       "less than",
+       "more than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The denominator x² + 3x is larger than x², so the fraction is smaller."
+      }
+     },
+     "c": {
+      "label": "Value",
+      "options": [
+       "3.5",
+       "7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the value from 1. The lower limit is 2, so it is 7/2."
+      }
+     },
+     "d": {
+      "label": "Conclusion",
+      "options": [
+       "converges, with a value below 3.5",
+       "converges, with the value 3.5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ceiling is larger than the integrand, so the value is smaller."
+      }
+     }
+    },
+    "model": "For large x the denominator behaves like x². For x ≥ 2 the integrand is less than 7/x². The integral of 7/x² from 2 to infinity is 3.5. So the integral converges, with a value below 3.5."
+   }
+  },
+  {
+   "id": "ccl-improper-comparison-17",
+   "unit": "numerical-improper",
+   "topic": "improper-comparison",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For large $x$, $\\frac{\\sqrt{x^5 + 1}}{x^4 + x}$ behaves like $\\frac{1}{x^p}$. Find $p$.",
+   "why": {
+    "correct": "The top behaves like $x^{5/2}$ and the bottom like $x^4$. So the quotient behaves like $x^{5/2 - 4} = x^{-3/2}$, and $p = \\frac{3}{2}$. Since $p \\gt 1$, the integral from 1 to infinity converges."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1.5,
+      "why": "The power is already below the line, so $p$ is positive."
+     },
+     {
+      "value": 1,
+      "why": "The root halves the exponent 5. It is $\frac{5}{2}$, not 3."
+     }
+    ]
+   }
+  }
+ ]
+}

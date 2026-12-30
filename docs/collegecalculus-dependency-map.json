@@ -1558,7 +1558,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "comparing improper integrals explained"
   },
@@ -1736,7 +1739,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "telescoping and harmonic series explained"
   },
@@ -5939,6 +5945,43 @@
    ]
   },
   {
+   "id": "comparison-of-improper-integrals",
+   "term": "comparison of improper integrals",
+   "aliases": [
+    "comparison theorem for integrals",
+    "comparing improper integrals"
+   ],
+   "taughtIn": "improper-comparison",
+   "dependsOn": [
+    "improper-integral",
+    "comparison-property"
+   ]
+  },
+  {
+   "id": "quotient-comparison",
+   "term": "quotient comparison of integrals",
+   "aliases": [
+    "limit comparison for integrals"
+   ],
+   "taughtIn": "improper-comparison",
+   "dependsOn": [
+    "comparison-of-improper-integrals",
+    "limit-at-infinity"
+   ]
+  },
+  {
+   "id": "tail-of-an-integral",
+   "term": "tail of an integral",
+   "aliases": [
+    "tail bound",
+    "tail bounds"
+   ],
+   "taughtIn": "improper-comparison",
+   "dependsOn": [
+    "convergent-improper-integral"
+   ]
+  },
+  {
    "id": "sequence",
    "term": "sequence",
    "aliases": [
@@ -6184,6 +6227,47 @@
    "taughtIn": "geometric-series",
    "dependsOn": [
     "geometric-series"
+   ]
+  },
+  {
+   "id": "telescoping-series",
+   "term": "telescoping series",
+   "aliases": [],
+   "taughtIn": "telescoping-harmonic",
+   "dependsOn": [
+    "telescoping-sum",
+    "partial-sum",
+    "partial-fractions"
+   ]
+  },
+  {
+   "id": "harmonic-series",
+   "term": "harmonic series",
+   "aliases": [],
+   "taughtIn": "telescoping-harmonic",
+   "dependsOn": [
+    "infinite-series",
+    "convergent-series"
+   ]
+  },
+  {
+   "id": "harmonic-number",
+   "term": "harmonic number",
+   "aliases": [],
+   "taughtIn": "telescoping-harmonic",
+   "dependsOn": [
+    "harmonic-series"
+   ]
+  },
+  {
+   "id": "doubling-blocks",
+   "term": "doubling blocks",
+   "aliases": [
+    "doubling block"
+   ],
+   "taughtIn": "telescoping-harmonic",
+   "dependsOn": [
+    "harmonic-series"
    ]
   }
  ],
