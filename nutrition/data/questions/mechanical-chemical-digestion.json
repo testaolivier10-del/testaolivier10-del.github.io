@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "mechanical-chemical-digestion-s1": {
+   "kind": "quantitative",
+   "title": "Four forms of the same almond",
+   "text": "In a feeding study, 18 adults ate 42 g of almonds a day in different forms. The researchers measured how much energy the body actually got from each gram, and compared it with the amount predicted by a standard food table.",
+   "source": "Gebauer and others, Food & Function, 2016",
+   "table": {
+    "caption": "Energy from almonds",
+    "cols": [
+     "Form of almond",
+     "Energy the body got (kcal per g)",
+     "Predicted (kcal per g)"
+    ],
+    "rows": [
+     [
+      "Whole, natural",
+      "4.42",
+      "5.91"
+     ],
+     [
+      "Whole, roasted",
+      "4.86",
+      "6.01"
+     ],
+     [
+      "Roasted and chopped",
+      "5.04",
+      "6.04"
+     ],
+     [
+      "Almond butter",
+      "6.53",
+      "6.18"
+     ]
+    ]
+   }
+  },
+  "mechanical-chemical-digestion-s2": {
+   "kind": "quantitative",
+   "title": "Tofu in five tubes",
+   "text": "Tofu is mostly protein and water. Each tube holds 5 g of tofu at body temperature. After 3 hours a student measures how much of the protein has been cut into small pieces.",
+   "invented": true,
+   "table": {
+    "caption": "Protein cut in 3 hours (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Tofu",
+     "Added",
+     "Protein cut (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "One cube",
+      "Water",
+      "1"
+     ],
+     [
+      "2",
+      "One cube",
+      "Acid (pH 2)",
+      "3"
+     ],
+     [
+      "3",
+      "One cube",
+      "Stomach enzyme in water (pH 7)",
+      "2"
+     ],
+     [
+      "4",
+      "One cube",
+      "Stomach enzyme and acid (pH 2)",
+      "34"
+     ],
+     [
+      "5",
+      "Mashed",
+      "Stomach enzyme and acid (pH 2)",
+      "78"
+     ]
+    ]
+   }
+  },
+  "mechanical-chemical-digestion-s3": {
+   "kind": "quantitative",
+   "title": "Acidity along the way",
+   "text": "Readings from one adult during a day.",
+   "invented": true,
+   "table": {
+    "caption": "pH readings (invented data for practice)",
+    "cols": [
+     "Place and time",
+     "pH"
+    ],
+    "rows": [
+     [
+      "Mouth",
+      "6.7"
+     ],
+     [
+      "Stomach, before breakfast",
+      "1.7"
+     ],
+     [
+      "Stomach, just after breakfast",
+      "4.7"
+     ],
+     [
+      "Stomach, 2 hours later",
+      "2.7"
+     ],
+     [
+      "End of the small intestine",
+      "7.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-mechanical-chemical-digestion-1",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is chemical digestion?",
+   "options": [
+    "Teeth crush a carrot into small bits",
+    "The stomach churns bread and juice into a soup",
+    "Rings of muscle push food along the small intestine",
+    "Starch is cut into small sugars"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what changed. If the molecules are different afterward, it is chemical digestion.",
+    "options": [
+     "That is mechanical: the bits are still carrot.",
+     "Churning mixes. By itself it cuts no molecules.",
+     "That is movement and mixing.",
+     "Right: large molecules become smaller ones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-2",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more kcal did 42 g of almond butter give than 42 g of whole natural almonds?",
+   "stimulus": "mechanical-chemical-digestion-s1",
+   "why": {
+    "correct": "$42 \\times (6.53 - 4.42) = 88.6$ kcal, from the same weight of almonds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      42,
+      {
+       "fn": "sub",
+       "args": [
+        6.53,
+        4.42
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 2.11,
+      "why": "That is the difference for one gram. Multiply by 42 g."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        42,
+        {
+         "fn": "sub",
+         "args": [
+          6.18,
+          5.91
+         ]
+        }
+       ]
+      },
+      "why": "Those are the predicted values. Use what the body actually got."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-3",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whole natural almonds, by what percent does the predicted value exceed the energy the body got?",
+   "stimulus": "mechanical-chemical-digestion-s1",
+   "why": {
+    "correct": "$\\frac{5.91 - 4.42}{4.42} \\times 100 = 34\\%$ too high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      4.42,
+      5.91
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5.91,
+          4.42
+         ]
+        },
+        5.91
+       ]
+      },
+      "why": "That divides by the prediction. The question compares it with what the body got."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-4",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the pattern in the table?",
+   "stimulus": "mechanical-chemical-digestion-s1",
+   "options": [
+    "Grinding adds fat to the almonds",
+    "Fat locked inside large pieces is not digested",
+    "Whole almonds hold less fat per gram than almond butter does",
+    "The body needs no digestion for foods that are eaten as a smooth paste"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plant cells have tough walls. Breaking them is a job for teeth or for a machine.",
+    "options": [
+     "Nothing was added. The almonds only changed form.",
+     "Right: juices reach only what is opened up.",
+     "The predictions are based on what is in the food, and they are close to each other.",
+     "A paste still has large molecules that must be cut."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-5",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion does this study support?",
+   "stimulus": "mechanical-chemical-digestion-s1",
+   "options": [
+    "Almond butter is a healthier choice than almonds",
+    "Whole almonds pass through healthy adults undigested",
+    "The form of a food can change the energy it gives",
+    "Whole foods in general give a third less energy than a food label says"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Stay with what was measured: one food, 18 adults, energy absorbed.",
+    "options": [
+     "The study measured energy, not health.",
+     "They still gave 4.42 kcal per gram.",
+     "Right: same nut, same weight, different result.",
+     "One food was tested. Other foods need their own test."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-6",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two tubes show that this enzyme needs acid?",
+   "stimulus": "mechanical-chemical-digestion-s2",
+   "options": [
+    "Tubes 3 and 4",
+    "Tubes 1 and 2",
+    "Tubes 4 and 5, since both of them have acid",
+    "Tubes 1 and 5, since they are the furthest apart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair comparison changes one thing at a time.",
+    "options": [
+     "Right: the tofu and the enzyme are the same, and only the acid differs.",
+     "No enzyme is in either tube, so they say nothing about it.",
+     "Both have acid. They differ in how the tofu was cut.",
+     "Three things differ here: the tofu, the enzyme and the acid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-7",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more protein was cut in the mashed tofu than in the cube, with the same enzyme and acid?",
+   "stimulus": "mechanical-chemical-digestion-s2",
+   "why": {
+    "correct": "$\\frac{78}{34} = 2.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      34
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is the difference. \"How many times\" asks for a division."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        2
+       ]
+      },
+      "why": "Tube 3 has no acid. Compare the tubes that differ only in mashing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-8",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mashing cuts no protein molecules. Why does it raise the amount digested so much?",
+   "stimulus": "mechanical-chemical-digestion-s2",
+   "options": [
+    "It warms the tofu and so speeds up the enzyme",
+    "It makes the liquid around the tofu more acidic",
+    "It adds more of the enzyme to the tube with the mashed tofu",
+    "It opens up more surface for the enzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mechanical digestion prepares, and chemical digestion finishes.",
+    "options": [
+     "All tubes were at body temperature.",
+     "The pH was 2 in both tubes.",
+     "The same enzyme was added to both.",
+     "Right: the enzyme works where it can touch the food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-9",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict the result for mashed tofu with acid but no enzyme.",
+   "stimulus": "mechanical-chemical-digestion-s2",
+   "options": [
+    "About 78%, because it is mashed like tube 5",
+    "Only a few percent",
+    "About 34%, the same as the cube in tube 4",
+    "More than 78%, because no enzyme is in the way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Acid helps the enzyme and unfolds the protein. The enzyme does the cutting.",
+    "options": [
+     "Mashing helped an enzyme that was there to do the cutting.",
+     "Right: tube 2 shows that acid alone cuts very little in 3 hours.",
+     "That tube had the enzyme.",
+     "The enzyme does the cutting. It is not in the way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-10",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more acidic was the stomach before breakfast than in the minutes just after it?",
+   "stimulus": "mechanical-chemical-digestion-s3",
+   "why": {
+    "correct": "The difference is 3 steps, and each step is a factor of ten: $10^3 = 1000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        4.7,
+        1.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of pH steps. Each step is a factor of ten."
+     },
+     {
+      "value": 30,
+      "why": "Factors multiply: 10 × 10 × 10, not 10 + 10 + 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-11",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the pH go up just after breakfast?",
+   "stimulus": "mechanical-chemical-digestion-s3",
+   "options": [
+    "The stomach stopped making acid as soon as food came in",
+    "Food is a strong acid",
+    "Food and drink diluted and soaked up acid",
+    "Acid went back up into the mouth and was swallowed again later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A higher pH means less acid. The meal spread the acid out, and proteins in food take some of it up.",
+    "options": [
+     "Food makes the stomach release more acid, not less.",
+     "A strong acid would push the pH down.",
+     "Right: then new acid brought the pH back down over 2 hours.",
+     "A gate keeps acid in the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-12",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where were the contents closest to neutral?",
+   "stimulus": "mechanical-chemical-digestion-s3",
+   "options": [
+    "In the mouth and at the end of the small intestine",
+    "In the stomach just after breakfast, when it held the most food",
+    "In the stomach before breakfast",
+    "In the stomach 2 hours after breakfast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neutral is pH 7. The stomach is the acidic stop between two nearly neutral ones.",
+    "options": [
+     "Right: 6.7 and 7.4 are both near 7.",
+     "4.7 is still clearly acidic.",
+     "1.7 is the most acidic reading.",
+     "2.7 is acidic."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-13",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cube of cheese is 2 cm on each side. You bite it into 8 equal cubes of 1 cm. How much surface do the 8 small cubes have together, in cm²?",
+   "why": {
+    "correct": "Each small cube has 6 faces of 1 cm², so 6 cm². $8 \\times 6 = 48$ cm². The large cube had $6 \\times 4 = 24$ cm², so the surface doubled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "pow",
+         "args": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm²",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the surface of the large cube before the bite."
+     },
+     {
+      "value": 8,
+      "why": "That counts one face for each cube. A cube has six."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-14",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each large molecule with the pieces it is cut into.",
+   "why": {
+    "correct": "Three large kinds of molecules, three kinds of small units. The body takes in the units."
+   },
+   "specific": {
+    "frame": "Starch is cut into ___. Protein is cut into ___. Fat is cut into ___ and what is left of the molecule.",
+    "slots": {
+     "a": {
+      "label": "From starch",
+      "options": [
+       "glucose",
+       "amino acids",
+       "fatty acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amino acids are the units of protein.",
+       "2": "Fatty acids come from fat."
+      }
+     },
+     "b": {
+      "label": "From protein",
+      "options": [
+       "amino acids",
+       "glucose",
+       "fatty acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose is the unit of starch.",
+       "2": "Fatty acids come from fat."
+      }
+     },
+     "c": {
+      "label": "From fat",
+      "options": [
+       "fatty acids",
+       "glucose",
+       "amino acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose is the unit of starch.",
+       "2": "Amino acids are the units of protein."
+      }
+     }
+    },
+    "model": "Starch is cut into glucose. Protein is cut into amino acids. Fat is cut into fatty acids and what is left of the molecule."
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-15",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult who lost many teeth swallows food in large lumps. Which change would you expect?",
+   "options": [
+    "Large molecules can no longer be cut anywhere in the tract",
+    "Digestion takes longer and less is taken in",
+    "The stomach stops making acid",
+    "Food goes into the lungs with each swallow from now on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Soft or chopped foods can do part of the work that teeth no longer do.",
+    "options": [
+     "The enzymes still work, though more slowly on large lumps.",
+     "Right: lumps have little surface, and some may pass through unopened.",
+     "Lumps do not stop it.",
+     "A flap protects the airway. Choking is a risk with lumps, but not with each swallow."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-16",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about enzymes are right? Select all that apply.",
+   "options": [
+    "They speed up a chemical change",
+    "They are used up after one cut",
+    "Each kind works best at a certain pH",
+    "They are living cells that eat food"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Enzymes are tools made of protein: specific, reusable, and fussy about conditions.",
+    "options": [
+     "Right: some changes would take years without them.",
+     "Not right: one enzyme molecule works again and again.",
+     "Right: the stomach enzyme for protein works best in acid.",
+     "Not right: they are protein molecules."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mechanical-chemical-digestion-17",
+   "unit": "digestion-absorption",
+   "topic": "mechanical-chemical-digestion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can the body take in without any chemical digestion? Select all that apply.",
+   "options": [
+    "Starch",
+    "Water",
+    "Protein",
+    "Fat"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Vitamins and minerals are also small. Many need to be freed from the food, but they are not cut into units.",
+    "options": [
+     "Not right: it must be cut into small sugars.",
+     "Right: the molecule is already small.",
+     "Not right: it must be cut into amino acids or very short chains.",
+     "Not right: its molecules are cut before they enter the lining cells."
+    ]
+   }
+  }
+ ]
+}

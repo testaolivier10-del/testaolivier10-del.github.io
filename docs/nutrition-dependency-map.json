@@ -463,7 +463,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "mechanical and chemical digestion explained"
   },
@@ -2219,7 +2223,11 @@
    "molecule",
    "molecules",
    "atom",
-   "atoms"
+   "atoms",
+   "tissue",
+   "tissues",
+   "amino acid",
+   "amino acids"
   ]
  },
  "concepts": [
@@ -2508,6 +2516,96 @@
    ]
   },
   {
+   "id": "observational-study",
+   "term": "observational study",
+   "aliases": [
+    "observational studies"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": []
+  },
+  {
+   "id": "case-control-study",
+   "term": "case-control study",
+   "aliases": [
+    "case-control studies",
+    "case-control"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": [
+    "observational-study"
+   ]
+  },
+  {
+   "id": "cohort-study",
+   "term": "cohort study",
+   "aliases": [
+    "cohort studies"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": [
+    "observational-study"
+   ]
+  },
+  {
+   "id": "randomized-controlled-trial",
+   "term": "randomized controlled trial",
+   "aliases": [
+    "randomized controlled trials",
+    "randomized trial",
+    "randomized trials"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": []
+  },
+  {
+   "id": "control-group",
+   "term": "control group",
+   "aliases": [
+    "control groups"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": [
+    "randomized-controlled-trial"
+   ]
+  },
+  {
+   "id": "placebo",
+   "term": "placebo",
+   "aliases": [
+    "placebos"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": [
+    "control-group"
+   ]
+  },
+  {
+   "id": "confounder",
+   "term": "confounder",
+   "aliases": [
+    "confounders",
+    "confounding"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": [
+    "observational-study"
+   ]
+  },
+  {
+   "id": "risk-ratio",
+   "term": "risk ratio",
+   "aliases": [
+    "risk ratios",
+    "relative risk",
+    "relative risks"
+   ],
+   "taughtIn": "nutrition-research",
+   "dependsOn": [
+    "cohort-study"
+   ]
+  },
+  {
    "id": "atom",
    "term": "atom",
    "aliases": [
@@ -2670,6 +2768,75 @@
    "taughtIn": "digestive-tract",
    "dependsOn": [
     "digestive-tract"
+   ]
+  },
+  {
+   "id": "mechanical-digestion",
+   "term": "mechanical digestion",
+   "aliases": [],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "digestive-tract"
+   ]
+  },
+  {
+   "id": "chemical-digestion",
+   "term": "chemical digestion",
+   "aliases": [],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "molecule"
+   ]
+  },
+  {
+   "id": "enzyme",
+   "term": "enzyme",
+   "aliases": [
+    "enzymes"
+   ],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "chemical-digestion"
+   ]
+  },
+  {
+   "id": "glucose",
+   "term": "glucose",
+   "aliases": [],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "molecule"
+   ]
+  },
+  {
+   "id": "fatty-acid",
+   "term": "fatty acid",
+   "aliases": [
+    "fatty acids"
+   ],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "molecule"
+   ]
+  },
+  {
+   "id": "chyme",
+   "term": "chyme",
+   "aliases": [],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "mechanical-digestion"
+   ]
+  },
+  {
+   "id": "ph",
+   "term": "pH",
+   "aliases": [
+    "pH scale"
+   ],
+   "taughtIn": "mechanical-chemical-digestion",
+   "dependsOn": [
+    "chemical-digestion"
    ]
   }
  ],
