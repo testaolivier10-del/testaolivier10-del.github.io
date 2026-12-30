@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "protein-structure-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Why egg white sets in steps",
+   "text": "Egg white is mostly water with about 10% protein. Each of its proteins unfolds at a temperature of its own.",
+   "source": "Food science reference values, rounded",
+   "table": {
+    "caption": "Three proteins of egg white",
+    "cols": [
+     "Protein",
+     "Share of the protein (%)",
+     "Unfolds near (°C)"
+    ],
+    "rows": [
+     [
+      "Ovotransferrin",
+      "12",
+      "61"
+     ],
+     [
+      "Lysozyme",
+      "3.5",
+      "75"
+     ],
+     [
+      "Ovalbumin",
+      "54",
+      "84"
+     ]
+    ]
+   }
+  },
+  "protein-structure-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Four things done to an enzyme",
+   "text": "A solution of an enzyme is treated in four ways. Afterward its activity and the amount of free amino acids are measured at body temperature and pH 7.",
+   "invented": true,
+   "table": {
+    "caption": "Activity and free amino acids (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Activity (% of the start)",
+     "Free amino acids (% of all)"
+    ],
+    "rows": [
+     [
+      "None",
+      "100",
+      "0.3"
+     ],
+     [
+      "Boiled for 10 minutes, then cooled",
+      "1",
+      "0.3"
+     ],
+     [
+      "Kept at pH 3, then back to pH 7",
+      "68",
+      "0.3"
+     ],
+     [
+      "Protease for 5 hours",
+      "0",
+      "74"
+     ]
+    ]
+   }
+  },
+  "protein-structure-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Counting chains and bonds",
+   "text": "A peptide bond joins each amino acid to the next in the same chain.",
+   "source": "Protein sequence data",
+   "table": {
+    "caption": "Three proteins",
+    "cols": [
+     "Protein",
+     "Chains",
+     "Amino acids in total"
+    ],
+    "rows": [
+     [
+      "Insulin",
+      "2",
+      "51"
+     ],
+     [
+      "Lysozyme of egg white",
+      "1",
+      "129"
+     ],
+     [
+      "Hemoglobin",
+      "4",
+      "574"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-structure-nutrition-1",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is lost when a protein is denatured?",
+   "options": [
+    "Its peptide bonds",
+    "Its folded shape",
+    "Its nitrogen",
+    "Its energy, about 4 kcal per gram"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a ball of yarn that comes undone. The yarn is not cut.",
+    "options": [
+     "They hold. It takes an enzyme, or strong acid and long heating, to split them.",
+     "Right: the chain comes loose, and with the shape the function goes too.",
+     "Every amino acid is still there with its nitrogen.",
+     "A cooked protein gives as much as a raw one with the same grams."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-2",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An egg is held at 78 °C until nothing changes any more. What percent of the protein of the white, among the three in the table, has unfolded?",
+   "stimulus": "protein-structure-nutrition-s1",
+   "why": {
+    "correct": "Ovotransferrin and lysozyme unfold below 78 °C: $12 + 3.5 = 15.5\\%$. Ovalbumin does not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12,
+      3.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          12,
+          3.5
+         ]
+        },
+        54
+       ]
+      },
+      "why": "Ovalbumin unfolds near 84 °C, and the egg stays below that."
+     },
+     {
+      "value": 12,
+      "why": "Lysozyme unfolds near 75 °C, so it belongs in the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-3",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 65 °C the white is soft and milky. At 85 °C it is firm. What does the table suggest?",
+   "stimulus": "protein-structure-nutrition-s1",
+   "options": [
+    "More water has boiled off at 85 °C",
+    "The proteins have more kcal at 85 °C",
+    "Ovotransferrin folds back at 85 °C",
+    "Ovalbumin has unfolded only at 85 °C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The largest share of the protein sets last.",
+    "options": [
+     "Water boils at 100 °C, and the shell keeps it in.",
+     "Heat changes their shape, not their energy as food.",
+     "Unfolded chains that have tangled do not fold back.",
+     "Right: with most of the protein tangled, the net is much tighter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-4",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cooked egg cools to room temperature. Why does the white not turn clear again?",
+   "stimulus": "protein-structure-nutrition-s1",
+   "options": [
+    "The unfolded chains are tangled with each other",
+    "The peptide bonds were cut by the heat",
+    "The chains have been turned into starch",
+    "Cooling is too slow for the chains to fold back into their old shape"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some proteins fold back after mild treatment. A cooked egg is far past that.",
+    "options": [
+     "Right: they have coagulated, and nothing pulls them apart again.",
+     "Cooking an egg leaves the chains whole.",
+     "Protein does not become a carbohydrate in a pan.",
+     "Speed is not the point. Fast cooling does not help either."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-5",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A large egg white has 33 g, and 10.8% of it is protein. How many grams of ovalbumin is that?",
+   "stimulus": "protein-structure-nutrition-s1",
+   "why": {
+    "correct": "$33 \\times 0.108 = 3.56$ g of protein, and $0.54 \\times 3.56 = 1.9$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        33,
+        0.108
+       ]
+      },
+      0.54
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        33,
+        0.108
+       ]
+      },
+      "why": "That is all the protein. Ovalbumin is 54% of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        33,
+        0.54
+       ]
+      },
+      "why": "Ovalbumin is 54% of the protein, not of the whole egg white."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-6",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Boiling and the protease both stop the enzyme. How do they differ?",
+   "stimulus": "protein-structure-nutrition-s2",
+   "options": [
+    "Boiling cuts more peptide bonds than the protease does",
+    "The protease unfolds the chain and leaves it whole",
+    "Boiling unfolds the chain, and the protease cuts it",
+    "There is no difference, since the activity is lost in both"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same result for the enzyme, two different kinds of damage.",
+    "options": [
+     "Free amino acids do not rise after boiling.",
+     "Free amino acids rise to 74%, so the chain was cut.",
+     "Right: only the protease sets amino acids free.",
+     "Look at the last column."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-7",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After pH 3 the enzyme regains 68% of its activity. What does this show?",
+   "stimulus": "protein-structure-nutrition-s2",
+   "options": [
+    "Acid does not change the shape of proteins",
+    "Many chains folded back, so the sequence holds the plan",
+    "New enzyme was built from free amino acids during the test",
+    "The peptide bonds broke and formed again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The primary structure decides which shape the chain takes.",
+    "options": [
+     "At pH 3 the enzyme had come loose. The point is that most of it recovered.",
+     "Right: no new information was added. The order of the amino acids was enough.",
+     "There are no cells in the solution to build it.",
+     "Free amino acids stayed at 0.3%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-8",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The solution holds 250 mg of the enzyme. How many milligrams are free amino acids after 5 hours with the protease?",
+   "stimulus": "protein-structure-nutrition-s2",
+   "why": {
+    "correct": "$0.74 \\times 250 = 185$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.74,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.26,
+        250
+       ]
+      },
+      "why": "That is what has not become free amino acids yet."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.68,
+        250
+       ]
+      },
+      "why": "That is the activity after pH 3, from another row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-9",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many peptide bonds are there in hemoglobin?",
+   "stimulus": "protein-structure-nutrition-s3",
+   "why": {
+    "correct": "A chain has one bond fewer than it has amino acids. With four chains, $574 - 4 = 570$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      574,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 574,
+      "why": "The first amino acid of each chain has none before it, so take one off for each chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-10",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An amino acid in a chain weighs about 110 mass units. Estimate the mass of lysozyme.",
+   "stimulus": "protein-structure-nutrition-s3",
+   "why": {
+    "correct": "$129 \\times 110 = 14{,}190$. The measured value is about 14,300."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      129,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 60,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        51,
+        110
+       ]
+      },
+      "why": "That is the row for insulin. Lysozyme has 129 amino acids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-11",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the three proteins cannot have a quaternary structure, the joining of several chains?",
+   "stimulus": "protein-structure-nutrition-s3",
+   "options": [
+    "Insulin",
+    "Lysozyme",
+    "Hemoglobin",
+    "Insulin and hemoglobin alike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coils and a compact fold are possible with one chain. Quaternary structure needs at least two.",
+    "options": [
+     "Its two chains are held together.",
+     "Right: with a single chain there is nothing to join.",
+     "It is the classic example, with four chains.",
+     "Both have more than one chain, so both can."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-12",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "From links to shape",
+   "why": {
+    "correct": "Bond, order, shape: three different things that are easy to mix up."
+   },
+   "specific": {
+    "frame": "Amino acids are joined by ___ bonds. The order of the amino acids is the ___ structure. When heat makes the chain lose its shape, the protein is ___.",
+    "slots": {
+     "a": {
+      "label": "Bond",
+      "options": [
+       "peptide",
+       "double"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Double bonds are found in unsaturated fatty acids."
+      }
+     },
+     "b": {
+      "label": "Level",
+      "options": [
+       "primary",
+       "tertiary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the compact shape of the whole chain."
+      }
+     },
+     "c": {
+      "label": "Change",
+      "options": [
+       "denatured",
+       "digested"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Digestion cuts the chain. Heat only loosens it."
+      }
+     }
+    },
+    "model": "Amino acids are joined by peptide bonds. The order of the amino acids is the primary structure. When heat makes the chain lose its shape, the protein is denatured."
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-13",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In sickle cell disease, one amino acid in a chain of hemoglobin is replaced. The new one avoids water, and the old one was charged. Why can such a small change matter?",
+   "options": [
+    "The chain gets longer and no longer fits into the cell",
+    "Hemoglobin then has no iron",
+    "The new side chain makes the hemoglobins stick together",
+    "Food no longer brings the amino acid that is missing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One place among 146 in that chain is enough when it sits on the surface.",
+    "options": [
+     "One amino acid is exchanged for another, so the length is the same.",
+     "The iron is still held in place.",
+     "Right: with little oxygen they form stiff rods, and the red blood cell bends out of shape.",
+     "The cause is an instruction that is inherited, not the diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-14",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these denature a protein? Select all that apply.",
+   "options": [
+    "Beating egg whites",
+    "Lime juice on raw fish",
+    "Keeping milk in the refrigerator",
+    "Slicing raw chicken into strips"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Heat, acid, strong salt, alcohol and beating all work.",
+    "options": [
+     "Right: the force at the edge of the air bubbles pulls the chains open.",
+     "Right: acid unfolds the proteins, and the fish turns white.",
+     "Not right: cool storage slows spoiling and leaves the shape alone.",
+     "Not right: a knife parts the meat and leaves the shape of nearly all its proteins alone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-15",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Cooking destroys protein, so raw eggs are better food.\" Which fact speaks against this? Select all that apply.",
+   "options": [
+    "Cooked eggs have fewer amino acids than raw ones",
+    "Raw eggs hold no essential amino acids",
+    "Unfolded chains are easier for enzymes to reach",
+    "Cooked eggs have more nitrogen"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Raw eggs can also carry bacteria that cause illness.",
+    "options": [
+     "Not right: cooking an egg leaves its amino acids almost unchanged.",
+     "Not right: they hold the same ones.",
+     "Right: cooked egg protein is digested better than raw.",
+     "Not right: the amount stays the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-16",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A shop sells \"raw enzyme juice\" and says that its plant enzymes will digest your lunch for you. What is the best objection?",
+   "options": [
+    "Stomach acid unfolds them, and proteases cut them",
+    "Plants have no enzymes",
+    "Enzymes are a kind of fat, so they pass through the gut",
+    "Plant enzymes are too large to pass the esophagus and stay in the mouth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A few enzyme products are made to survive the stomach. Fresh juice is not one of them.",
+    "options": [
+     "Right: to the body they are one more protein in the meal.",
+     "Plants need enzymes for their own work, and raw juice does contain some.",
+     "Nearly all enzymes are proteins.",
+     "They go down with the juice."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-structure-nutrition-17",
+   "unit": "protein",
+   "topic": "protein-structure-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At each place in a chain, one of 20 amino acids can stand. Write the setup for how many different chains of 4 amino acids there are. Then give the number.",
+   "why": {
+    "correct": "$20 \\times 20 \\times 20 \\times 20 = 20^4 = 160{,}000$."
+   },
+   "setup": {
+    "answer": "20^4",
+    "mistakes": [
+     {
+      "expr": "20 * 4",
+      "why": "That adds the choices up. Each place multiplies them."
+     },
+     {
+      "expr": "4^20",
+      "why": "The number of places is the exponent, not the base."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       20,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  }
+ ]
+}

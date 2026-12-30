@@ -958,7 +958,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "protein structure and denaturing explained"
   },
@@ -5764,6 +5768,107 @@
    "taughtIn": "amino-acids-nutrition",
    "dependsOn": [
     "side-chain"
+   ]
+  },
+  {
+   "id": "peptide-bond",
+   "term": "peptide bond",
+   "aliases": [
+    "peptide bonds"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "amino-acid",
+    "amino-group"
+   ]
+  },
+  {
+   "id": "dipeptide",
+   "term": "dipeptide",
+   "aliases": [
+    "dipeptides"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "tripeptide",
+   "term": "tripeptide",
+   "aliases": [
+    "tripeptides"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "polypeptide",
+   "term": "polypeptide",
+   "aliases": [
+    "polypeptides",
+    "polypeptide chain",
+    "polypeptide chains"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "primary-structure",
+   "term": "primary structure",
+   "aliases": [
+    "amino acid sequence"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "polypeptide"
+   ]
+  },
+  {
+   "id": "protein-folding",
+   "term": "protein folding",
+   "aliases": [
+    "folded protein",
+    "secondary structure",
+    "tertiary structure",
+    "quaternary structure"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "primary-structure",
+    "side-chain"
+   ]
+  },
+  {
+   "id": "denaturation",
+   "term": "denaturation",
+   "aliases": [
+    "denature",
+    "denatures",
+    "denatured",
+    "denaturing"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "protein-folding"
+   ]
+  },
+  {
+   "id": "protein-coagulation",
+   "term": "protein coagulation",
+   "aliases": [
+    "coagulation",
+    "coagulate",
+    "coagulates",
+    "coagulated"
+   ],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "denaturation"
    ]
   }
  ],
