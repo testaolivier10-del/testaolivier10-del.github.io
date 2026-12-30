@@ -1,0 +1,71 @@
+{
+ "topic": "mean-value-theorem",
+ "hook": "A sled covers 480 meters of an ice track in 16 seconds. The driver swears that the speed was never exactly 30 meters per second. You were not there, and you have no speed gun. Still, you know that this is false.",
+ "prereq": [
+  {
+   "q": "What is the average rate of change of $f$ from $a$ to $b$?",
+   "options": [
+    "$\\frac{f(b) - f(a)}{b - a}$",
+    "$\\frac{f(a) + f(b)}{2}$",
+    "$\\frac{f'(a) + f'(b)}{2}$"
+   ],
+   "correct": 0,
+   "why": "Change in output over change in input. It is the slope of the secant line.",
+   "review": "tangent-velocity-problems"
+  },
+  {
+   "q": "$f$ has a local maximum at $c$, and $f'(c)$ exists. What is $f'(c)$?",
+   "options": [
+    "0",
+    "a positive number",
+    "$f(c)$"
+   ],
+   "correct": 0,
+   "why": "Fermat's theorem: at a smooth peak the tangent line is horizontal.",
+   "review": "extreme-values"
+  }
+ ],
+ "figure": {
+  "figure": "mean-value-theorem-parallel",
+  "caption": "Slide the dashed line up and down without turning it. At some height it touches the curve like a tangent line."
+ },
+ "chain": [
+  {
+   "cause": "$f$ is continuous on $[a, b]$ with slopes inside",
+   "effect": "subtract the secant line from $f$"
+  },
+  {
+   "cause": "The difference is 0 at both ends",
+   "effect": "somewhere between them it has a highest or lowest place"
+  },
+  {
+   "cause": "The slope of the difference is 0 there",
+   "effect": "$f'(c)$ equals the slope of the secant line"
+  },
+  {
+   "cause": "A known bound on $f'$",
+   "effect": "becomes a bound on how much $f$ can change"
+  }
+ ],
+ "ideas": [
+  "Conditions: continuous on the closed interval, differentiable on the open one.",
+  "Conclusion: somewhere inside, the slope at a moment equals the average slope.",
+  "Rolle's theorem is the case of equal ends, and it shows that a function has at most one root.",
+  "If the derivative is 0 on an interval, the function is constant there. Same derivative means a constant difference."
+ ],
+ "misconception": {
+  "wrong": "The number $c$ is the middle of the interval.",
+  "right": "That happens for parabolas. For other functions you have to solve an equation, and there may be several solutions."
+ },
+ "check": [
+  "ccl-mean-value-theorem-9",
+  "ccl-mean-value-theorem-1",
+  "ccl-mean-value-theorem-3",
+  "ccl-mean-value-theorem-5",
+  "ccl-mean-value-theorem-6",
+  "ccl-mean-value-theorem-10",
+  "ccl-mean-value-theorem-14",
+  "ccl-mean-value-theorem-16"
+ ],
+ "summary": "If $f$ has no break on $[a, b]$ and no corner inside, its slope equals the average slope at some point between. The theorem links what a function does over a stretch to its derivative at a point. That is why slope 0 means constant and why a bounded slope means bounded change."
+}

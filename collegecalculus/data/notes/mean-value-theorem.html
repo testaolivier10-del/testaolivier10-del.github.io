@@ -1,0 +1,54 @@
+<p>You drive 150 km in two hours, so your average speed is 75 km/h. At some moment your speedometer showed exactly 75. That sounds obvious, and it is a theorem. It turns out to be the tool that lets a derivative say something about its function.</p>
+
+<h2>First the level case: Rolle's theorem</h2>
+<p>Suppose a smooth curve starts and ends at the same height. Then somewhere between, its tangent line is horizontal.</p>
+<p><b>Rolle's theorem.</b> Let $f$ be continuous on $[a, b]$ and differentiable on $(a, b)$, with $f(a) = f(b)$. Then there is a $c$ in $(a, b)$ with $f'(c) = 0$.</p>
+<p>The reason uses the last topic. A continuous function on a closed interval has a largest and a smallest output. If one of them is inside the interval, the slope there is 0 by Fermat's theorem. If both are at the ends, then the largest and the smallest output are equal, so $f$ is constant and the slope is 0 everywhere.</p>
+
+<h2>Now tilt the picture</h2>
+<figure id="fig-parallel" data-fig="mean-value-theorem-parallel"><figcaption>Here two inputs do the job. The theorem promises at least one.</figcaption></figure>
+<p><b>Mean value theorem</b> (MVT for short)<b>.</b> Let $f$ be continuous on $[a, b]$ and differentiable on $(a, b)$. Then there is a $c$ in $(a, b)$ with</p>
+<p>$$f'(c) = \frac{f(b) - f(a)}{b - a}$$</p>
+<p>The right side is the slope of the secant line. The left side is the slope of a tangent line. So the theorem says that some tangent line is parallel to the secant line.</p>
+<p>Why is it true? Let $m$ be the slope of the secant line and look at $g(x) = f(x) - mx$. Its two end values are equal, because $f(b) - f(a) = m(b - a)$. Rolle's theorem gives a $c$ with $g'(c) = 0$. Since $g'(x) = f'(x) - m$, that means $f'(c) = m$.</p>
+<div class="worked">
+<p><b>Worked problem: find the number.</b> Let $f(x) = x^3 - 2x^2$ on $[0, 3]$. Which $c$ does the theorem promise?</p>
+<p><b>1. Conditions:</b> a polynomial is continuous and differentiable everywhere.</p>
+<p><b>2. Average rate:</b> $\frac{f(3) - f(0)}{3 - 0} = \frac{9 - 0}{3} = 3$.</p>
+<p><b>3. Equation:</b> $f'(c) = 3c^2 - 4c = 3$, so $3c^2 - 4c - 3 = 0$.</p>
+<p><b>4. Solve:</b> $c = \frac{4 \pm \sqrt{16 + 36}}{6} = \frac{2 \pm \sqrt{13}}{3}$. The minus sign gives a negative number, outside the interval. So $c = \frac{2 + \sqrt{13}}{3} \approx 1.87$.</p>
+</div>
+
+<h2>When a condition fails</h2>
+<p>With one corner or one jump the conclusion can be false. A function that rises with slope 1 and then falls with slope −1 has an average slope between these two, and no tangent line has it. The table shows what to check.</p>
+<table class="compare">
+<thead><tr><th></th><th>Rolle</th><th>Mean value</th></tr></thead>
+<tbody>
+<tr><th>Continuous on $[a, b]$</th><td>needed</td><td>needed</td></tr>
+<tr><th>Differentiable on $(a, b)$</th><td>needed</td><td>needed</td></tr>
+<tr><th>$f(a) = f(b)$</th><td>needed</td><td>not needed</td></tr>
+<tr><th>Promise</th><td>$f'(c) = 0$</td><td>$f'(c)$ is the average rate</td></tr>
+</tbody>
+</table>
+
+<h2>What it is good for</h2>
+<p>You will rarely need the number $c$ itself. The theorem matters because it lets us argue from slopes to outputs. Here are three uses.</p>
+<p><b>Slope 0 means constant.</b> Suppose $f'(x) = 0$ on an interval. Take two inputs $u$ and $v$ there. Then $f(v) - f(u) = f'(c)(v - u) = 0$, so all outputs are equal. We call this the <b>zero derivative theorem</b>. It has a useful partner: if $f'(x) = g'(x)$ on an interval, then $f - g$ has derivative 0, so $f(x) = g(x) + C$ for some constant $C$. Functions with the same derivative differ by a constant.</p>
+<p><b>A bound on the slope is a bound on the change.</b> If a car never goes above 90 km/h, it covers at most 45 km in half an hour. In symbols, if $f'(x) \le M$ on $[a, b]$, then $f(b) - f(a) \le M(b - a)$. For the sine, whose slopes lie between −1 and 1, this gives $|\sin b - \sin a| \le |b - a|$.</p>
+<p><b>Counting roots.</b> Between two roots of $f$ there is a root of $f'$. So if $f'$ is never 0, then $f$ has at most one root.</p>
+<div class="worked">
+<p><b>Worked problem: exactly one solution.</b> Show that $x^5 + 2x = 4$ has exactly one real solution.</p>
+<p><b>1. One side:</b> let $f(x) = x^5 + 2x - 4$.</p>
+<p><b>2. At least one:</b> $f$ is continuous, $f(1) = -1$ and $f(2) = 32$. By the intermediate value theorem there is a root between 1 and 2.</p>
+<p><b>3. At most one:</b> suppose there were two roots. Then $f$ would have the same value 0 at both, and Rolle's theorem would give a $c$ between them with $f'(c) = 0$.</p>
+<p><b>4. Contradiction:</b> $f'(x) = 5x^4 + 2$ is at least 2 for each $x$. So a second root is impossible.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Skipping the conditions.</b> Name them and say why they hold. One line is enough.</li>
+<li><b>Keeping a solution outside $(a, b)$.</b> The promise is about a number between the ends.</li>
+<li><b>Taking the midpoint for $c$.</b> That works for parabolas and lines.</li>
+<li><b>Mixing up the two value theorems.</b> The intermediate value theorem is about heights. This one is about slopes.</li>
+<li><b>Using "slope 0 means constant" across a gap.</b> The rule needs one interval. A function that is 1 for negative $x$ and 2 for positive $x$ has derivative 0 wherever it is defined, and it is not constant.</li>
+</ul>

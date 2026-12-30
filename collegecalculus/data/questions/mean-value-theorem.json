@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "mean-value-theorem-s1": {
+   "kind": "quantitative",
+   "title": "A sled on an ice track",
+   "text": "A sensor on a sled records the distance from the start at four times. The distance is a differentiable function of time.",
+   "invented": true,
+   "table": {
+    "caption": "One run on the track (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "0",
+     "10",
+     "24",
+     "40"
+    ],
+    "rows": [
+     [
+      "Distance (m)",
+      "0",
+      "120",
+      "470",
+      "950"
+     ]
+    ]
+   }
+  },
+  "mean-value-theorem-s2": {
+   "kind": "visual",
+   "title": "A secant line on a bending curve",
+   "text": "The graph shows $y = \\frac{4}{x}$ and the line through $P(1, 4)$ and $Q(4, 1)$.",
+   "invented": true,
+   "figure": "mean-value-theorem-reciprocal"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-mean-value-theorem-1",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which speed, in meters per second, is guaranteed at some moment between 24 s and 40 s?",
+   "stimulus": "mean-value-theorem-s1",
+   "why": {
+    "correct": "The average there is $\\frac{950 - 470}{40 - 24} = \\frac{480}{16} = 30$ meters per second. By the mean value theorem the sled had exactly this speed at some moment."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        950,
+        470
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 23.75,
+      "why": "That is the average over the whole run, 950 m in 40 s."
+     },
+     {
+      "value": 480,
+      "why": "That is the distance in this stretch. Divide by the 16 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-2",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which speeds, in meters per second, must the sled have had at some moment? Select all that apply.",
+   "stimulus": "mean-value-theorem-s1",
+   "options": [
+    "25",
+    "36",
+    "12",
+    "33",
+    "40"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Take two readings and divide the distance by the time. Each pair gives one guaranteed speed.",
+    "options": [
+     "Right: the average from 10 s to 24 s is 350 m in 14 s.",
+     "The data allow it, but no stretch has this average or a higher one.",
+     "Right: the average over the first 10 s is 120 m in 10 s.",
+     "The largest average between two readings is 30.",
+     "The number 40 is a time in the table, not a speed."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-3",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The track has a speed limit of 28 m/s for this kind of sled. What do the readings show?",
+   "stimulus": "mean-value-theorem-s1",
+   "options": [
+    "The limit was kept, since the whole run averages 23.75 m/s",
+    "Nothing, since speed was not measured",
+    "The limit was broken at some moment after 24 s",
+    "The limit was broken at each moment after 24 s"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The theorem turns an average over a stretch into a speed at a moment.",
+    "options": [
+     "An average below the limit can hide faster stretches.",
+     "Distance and time are enough to prove a speed.",
+     "Right: at some moment there the speed was exactly 30 m/s.",
+     "The average is 30, but the sled may have been slower for a part of that time."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-4",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the theorem <b>not</b> tell you about this run?",
+   "stimulus": "mean-value-theorem-s1",
+   "options": [
+    "At which moment the speed was 30 m/s",
+    "That the speed was 30 m/s at least once",
+    "That a speed of 23.75 m/s occurred during the run",
+    "That some speed over 28 m/s occurred"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Like the intermediate value theorem, this is an existence theorem.",
+    "options": [
+     "Right: it promises that there is such a moment and gives no time.",
+     "That is exactly what it promises for the last stretch.",
+     "It does: use the first and the last reading.",
+     "It follows from the average of 30 m/s after 24 s."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-5",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the slope of the line through $P$ and $Q$?",
+   "stimulus": "mean-value-theorem-s2",
+   "why": {
+    "correct": "$\\frac{1 - 4}{4 - 1} = -1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The line falls from left to right, so its slope is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-6",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the number $c$ between 1 and 4 that the mean value theorem promises.",
+   "stimulus": "mean-value-theorem-s2",
+   "why": {
+    "correct": "$f'(c) = -\\frac{4}{c^2} = -1$ gives $c^2 = 4$. The solution between 1 and 4 is $c = 2$."
+   },
+   "expr": {
+    "answer": "2",
+    "lhs": "c =",
+    "mistakes": [
+     {
+      "expr": "5/2",
+      "why": "The middle of the interval works for a parabola. Here solve $\\frac{4}{c^2} = 1$."
+     },
+     {
+      "expr": "4",
+      "why": "Take the square root of $c^2 = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-7",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tangent line is parallel to the line through $P$ and $Q$? Give its equation.",
+   "stimulus": "mean-value-theorem-s2",
+   "why": {
+    "correct": "It touches the curve at $(2, 2)$ and has slope −1, so $y = 2 - (x - 2) = 4 - x$."
+   },
+   "expr": {
+    "answer": "4-x",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "5-x",
+      "why": "That is the line through $P$ and $Q$ itself. The tangent line passes through $(2, 2)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-8",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now take $\\frac{4}{x}$ on $[a, b]$ with $0 \\lt a \\lt b$. Find $c$ in terms of $a$ and $b$.",
+   "stimulus": "mean-value-theorem-s2",
+   "why": {
+    "correct": "The average rate is $\\frac{4/b - 4/a}{b - a} = -\\frac{4}{ab}$. Set $-\\frac{4}{c^2}$ equal to it: $c^2 = ab$ and $c = \\sqrt{ab}$."
+   },
+   "expr": {
+    "answer": "sqrt(a*b)",
+    "lhs": "c =",
+    "vars": [
+     "a",
+     "b"
+    ],
+    "domain": {
+     "a": [
+      1,
+      3
+     ],
+     "b": [
+      4,
+      9
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "(a+b)/2",
+      "why": "That is right for a parabola. For this curve simplify the average rate first: it is $-\\frac{4}{ab}$."
+     },
+     {
+      "expr": "a*b",
+      "why": "That is $c^2$. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-9",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which conditions does the mean value theorem ask for on $[a, b]$?",
+   "options": [
+    "A derivative at each point of $[a, b]$, ends included",
+    "Continuous on $[a, b]$, a derivative at each point of $(a, b)$",
+    "Continuous on $(a, b)$ and $f(a) = f(b)$",
+    "A derivative on $(a, b)$ that is itself continuous"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check both before you write down the conclusion.",
+    "options": [
+     "The ends need continuity and no derivative. That is why $\\sqrt{x}$ on $[0, 4]$ is fine.",
+     "Right: closed for continuity, open for the derivative.",
+     "Equal ends belong to Rolle's theorem, and continuity is needed at the ends too.",
+     "The derivative may behave badly. It just has to exist."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-10",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the number $c$ of the mean value theorem for $f(x) = \\sqrt{x}$ on $[4, 25]$.",
+   "why": {
+    "correct": "The average rate is $\\frac{5 - 2}{25 - 4} = \\frac{1}{7}$. From $\\frac{1}{2\\sqrt{c}} = \\frac{1}{7}$ you get $\\sqrt{c} = 3.5$ and $c = 12.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2,
+          5
+         ]
+        },
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is $\\sqrt{c}$. Square it."
+     },
+     {
+      "value": 14.5,
+      "why": "That is the middle of the interval. Solve $f'(c) = \\frac{1}{7}$ instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-11",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the number $c$ of the mean value theorem for $f(x) = \\ln x$ on $[1, e^2]$. Give the exact value.",
+   "why": {
+    "correct": "The average rate is $\\frac{2 - 0}{e^2 - 1}$, and $f'(c) = \\frac{1}{c}$. So $c = \\frac{e^2 - 1}{2} \\approx 3.19$."
+   },
+   "expr": {
+    "answer": "(e^2-1)/2",
+    "lhs": "c =",
+    "mistakes": [
+     {
+      "expr": "2/(e^2-1)",
+      "why": "That is the average rate. It equals $\\frac{1}{c}$, so turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-12",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(x) = |x - 2|$ has $f(0) = 2$ and $f(5) = 3$, an average rate of $\\frac{1}{5}$. Its slope is never $\\frac{1}{5}$. Why is the theorem still true?",
+   "options": [
+    "$f$ is not continuous on $[0, 5]$",
+    "$f(0)$ and $f(5)$ are different",
+    "$c$ could be one of the two ends",
+    "$f$ has no derivative at 2, inside the interval"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A single corner is enough to skip a slope.",
+    "options": [
+     "Its graph has a corner but no break.",
+     "Equal ends are a condition of Rolle's theorem, not of this one.",
+     "The slopes there are −1 and 1 anyway.",
+     "Right: one condition fails, so nothing is promised."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-13",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which functions do the conditions of the mean value theorem hold on $[-1, 1]$? Select all that apply.",
+   "options": [
+    "$\\sqrt[3]{x}$",
+    "$\\sqrt{1 - x^2}$",
+    "$\\frac{1}{x}$",
+    "$1 - |x|$",
+    "$x|x|$"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Look for breaks on the closed interval and for corners, cusps and vertical tangent lines inside.",
+    "options": [
+     "Its tangent line at 0 is vertical, so there is no derivative there.",
+     "Right: it is continuous on the closed interval. Vertical tangent lines at the two ends do no harm.",
+     "It is not even defined at 0.",
+     "There is a corner at 0.",
+     "Right: it is $-x^2$ and then $x^2$, and both have slope 0 at 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-14",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f$ and $g$ have the same derivative at each real number. You know $f(2) = 7$, $g(2) = 4$ and $g(5) = 1$. Find $f(5)$.",
+   "why": {
+    "correct": "The difference $f - g$ is constant. At 2 it is 3, so it is 3 at 5 as well, and $f(5) = 1 + 3 = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The two graphs have the same shape but a vertical gap of 3."
+     },
+     {
+      "value": -2,
+      "why": "The gap goes the other way: $f$ is 3 above $g$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-15",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ is differentiable, $f(1) = 3$, and $f'(x) \\le 4$ for each $x$. What is the largest value $f(6)$ can have?",
+   "why": {
+    "correct": "For some $c$, $f(6) - f(1) = f'(c) \\cdot 5 \\le 20$. So $f(6) \\le 23$, and the line with slope 4 reaches it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the largest possible change. Add the starting height 3."
+     },
+     {
+      "value": 27,
+      "why": "From 1 to 6 there are 5 units, not 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-16",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A differentiable function has the roots −3, 1, 2 and 8. At least how many roots does $f'$ have?",
+   "why": {
+    "correct": "Between two neighboring roots of $f$, Rolle's theorem gives a root of $f'$. Four roots leave three gaps."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Count the gaps between the roots, not the roots."
+     },
+     {
+      "value": 1,
+      "why": "Use the theorem on each gap, not once for the whole interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-17",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By the intermediate value theorem, $p(x) = x^3 + 6x - 2$ has a root in $[0, 1]$. Which argument shows that there is no second root anywhere?",
+   "options": [
+    "A second root would force $p'(c) = 0$, but $p'(x) = 3x^2 + 6 \\gt 0$",
+    "The values $p(0) = -2$ and $p(1) = 5$ have opposite signs, so just one change of sign happens on the way",
+    "A cubic has at most three real roots",
+    "$p$ is continuous at each real number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"At least one\" comes from the intermediate value theorem, \"at most one\" from the derivative.",
+    "options": [
+     "Right: this is Rolle's theorem used backward, by contradiction.",
+     "Opposite signs give at least one root. Three would fit too.",
+     "Three is more than one, so this does not settle it.",
+     "So is $x^3 - 3x$, which has three roots."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-18",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The derivative of $f(x) = \\arcsin x + \\arccos x$ is 0 on $(-1, 1)$. So $f(x)$ is a constant. Which one? Give the exact value.",
+   "why": {
+    "correct": "Try one easy input: $f(0) = 0 + \\frac{\\pi}{2}$. So the sum is $\\frac{\\pi}{2}$ for each $x$ in the interval."
+   },
+   "expr": {
+    "answer": "pi/2",
+    "lhs": "f(x) =",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "The derivative is 0. The function is a constant, and $f(0)$ tells you which."
+     },
+     {
+      "expr": "pi",
+      "why": "$\\arccos 0 = \\frac{\\pi}{2}$ and $\\arcsin 0 = 0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mean-value-theorem-19",
+   "unit": "graph-behavior",
+   "topic": "mean-value-theorem",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show that $\\arctan x \\lt x$ for each $x \\gt 0$.",
+   "why": {
+    "correct": "A bound on the slope becomes a bound on the function. Many inequalities are proved like this."
+   },
+   "specific": {
+    "frame": "Use the theorem for f(t) = arctan t on ___. For some c between 0 and x, arctan x = ___ · x. Since c ___ 0, the factor in front of x is ___.",
+    "slots": {
+     "a": {
+      "label": "Interval",
+      "options": [
+       "[0, x]",
+       "[−x, x]"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two ends should be 0 and x, so that f(0) = 0 drops out."
+      }
+     },
+     "b": {
+      "label": "Slope at c",
+      "options": [
+       "1/(1 + c²)",
+       "1/√(1 − c²)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the derivative of arcsin, not of arctan."
+      }
+     },
+     "c": {
+      "label": "Sign",
+      "options": [
+       ">",
+       "="
+      ],
+      "correct": 0,
+      "why": {
+       "1": "c lies strictly between 0 and x, so it is not 0."
+      }
+     },
+     "d": {
+      "label": "Size",
+      "options": [
+       "less than 1",
+       "more than 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bottom 1 + c² is larger than 1, so the fraction is smaller."
+      }
+     }
+    },
+    "model": "Use the theorem for f(t) = arctan t on [0, x]. For some c between 0 and x, arctan x = 1/(1 + c²) · x. Since c > 0, the factor in front of x is less than 1."
+   }
+  }
+ ]
+}
