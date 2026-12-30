@@ -1,0 +1,603 @@
+{
+ "stimuli": {
+  "initiative-self-concept-s1": {
+   "kind": "quantitative",
+   "title": "Who can hit the bucket?",
+   "text": "In an invented study children throw ten beanbags at a bucket. Before each round they say how many they will land. Everyone gets three rounds.",
+   "invented": true,
+   "table": {
+    "caption": "Average guesses and hits out of 10 (invented data for practice)",
+    "cols": [
+     "Age",
+     "Guess, round 1",
+     "Hits, round 1",
+     "Guess, round 3",
+     "Hits, round 3"
+    ],
+    "rows": [
+     [
+      "4 years",
+      "9.2",
+      "3.0",
+      "8.8",
+      "3.4"
+     ],
+     [
+      "6 years",
+      "7.9",
+      "4.6",
+      "6.7",
+      "5.0"
+     ],
+     [
+      "8 years",
+      "6.1",
+      "5.5",
+      "5.8",
+      "5.7"
+     ]
+    ]
+   }
+  },
+  "initiative-self-concept-s2": {
+   "kind": "text",
+   "title": "What did we do at the lake?",
+   "text": "Two parents talk with their children, both 3 1/2, about last weekend. The talks are written down word for word.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>First talk.</b> “Remember the lake? What did we find under the dock?” “A frog!” “Yes, a tiny green one! And what happened when you reached for it?” “It jumped. On your foot!” “I yelled, and you laughed so hard. How did you feel when it swam off?” “Sad. It was my frog.”</p><p><b>Second talk.</b> “Did you like the lake?” “Yes.” “Who was with us?” “Grandpa.” “And who else?” “…” “Who else was there?” “Aunt Rosa.” “Good. Eat your soup.”</p>"
+  },
+  "initiative-self-concept-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of praise",
+   "text": "In an invented study 80 five-year-olds solve an easy puzzle. By lot, half hear \"You are so smart!\" and half hear \"You found a good way to do it!\" All then fail at a hard puzzle. Last, each may choose: an easy one or the hard one again.",
+   "invented": true,
+   "table": {
+    "caption": "Choices after a failure (invented data for practice)",
+    "cols": [
+     "Praise",
+     "Children",
+     "Choose the hard puzzle again"
+    ],
+    "rows": [
+     [
+      "\"You are so smart!\"",
+      "40",
+      "14"
+     ],
+     [
+      "\"You found a good way!\"",
+      "40",
+      "26"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-initiative-self-concept-1",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement is typical of the self-concept of a four-year-old?",
+   "options": [
+    "\"I am patient with people I trust\"",
+    "\"I am better at math than most of my class, but worse at writing\"",
+    "\"I have a red bike and I can jump\"",
+    "\"I am still finding out who I am\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Early self-descriptions list what can be seen: looks, things, actions.",
+    "options": [
+     "An inner trait with a condition attached comes years later.",
+     "Weighing strengths against weaknesses comes in the school years.",
+     "Right: things I own and things I can do.",
+     "That is a question of the teenage years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-2",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In round 1, by how many hits did the four-year-olds guess too high on average?",
+   "stimulus": "initiative-self-concept-s1",
+   "why": {
+    "correct": "$9.2 - 3.0 = 6.2$ hits too many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9.2,
+      3.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.8,
+        3.4
+       ]
+      },
+      "why": "That is the gap in round 3."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.9,
+        4.6
+       ]
+      },
+      "why": "That is the gap for the six-year-olds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-3",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do rounds 1 and 3 together show about the four-year-olds?",
+   "stimulus": "initiative-self-concept-s1",
+   "options": [
+    "They learned to guess well from practice",
+    "Two rounds of missing hardly changed their guess",
+    "They got worse at throwing as the game went on, so their guesses seem too high",
+    "They did not understand the number ten"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at how much feedback moved the guess, not just at the size of the gap.",
+    "options": [
+     "Their guess fell by 0.4 and was still far too high.",
+     "Right: 9.2 became 8.8, while they landed about 3.",
+     "Their hits rose a little, from 3.0 to 3.4.",
+     "A guess near 9 of 10 suggests that they knew it was a high number."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-4",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change with age do the numbers show most clearly?",
+   "stimulus": "initiative-self-concept-s1",
+   "options": [
+    "The gap between guess and hits shrinks",
+    "Older children become less confident because they throw worse",
+    "Eight-year-olds guess too low",
+    "Skill at throwing stays the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things meet here: skill grows, and guesses come down to earth.",
+    "options": [
+     "Right: 6.2, then 3.3, then 0.6 in round 1.",
+     "They throw better: 5.5 hits against 3.0.",
+     "6.1 is still a little above 5.5.",
+     "It nearly doubles from 4 to 8 years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-5",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What good may come of such a rosy view at age 4?",
+   "stimulus": "initiative-self-concept-s1",
+   "options": [
+    "It makes children throw more accurately",
+    "It helps teachers to find children with special talent in throwing and other sports",
+    "It proves that they had loving parents",
+    "It keeps them trying at things they cannot do yet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Much of what a preschooler tries goes wrong. Hope is useful.",
+    "options": [
+     "Thinking high did not raise the number of hits.",
+     "Nearly all of them rate themselves high, so it tells us little about talent.",
+     "The study did not look at parents.",
+     "Right: a beginner who knew the odds might stop."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-6",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the first parent do that the second does not?",
+   "stimulus": "initiative-self-concept-s2",
+   "options": [
+    "She asks questions, so that the child has to speak",
+    "She adds details and builds a story with the child",
+    "She corrects mistakes in the grammar of the child",
+    "She tests whether the child remembers the names of the people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers call this an elaborate style of talking about the past.",
+    "options": [
+     "Both parents ask questions.",
+     "Right: she takes up each answer, adds to it and asks about feelings.",
+     "Neither parent corrects grammar.",
+     "That is what the second parent does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-7",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Studies follow such pairs for a year or more. What do they tend to find in children who had many talks like the first?",
+   "stimulus": "initiative-self-concept-s2",
+   "options": [
+    "They remember less, since the parent does the remembering for them",
+    "They speak earlier, at about 10 months",
+    "They stop confusing dreams and real events",
+    "They tell longer and richer stories of their own lives"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Robyn Fivush, Elaine Reese and others found this link. In training studies, parents who learned the style had children who told more.",
+    "options": [
+     "The findings point the other way.",
+     "The children were already 3 when the talks took place.",
+     "These studies did not deal with dreams.",
+     "Right: the shape of a story is learned in shared talk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-8",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is a story such as \"the frog jumped and I was sad\" part of a self-concept?",
+   "stimulus": "initiative-self-concept-s2",
+   "options": [
+    "It proves that the event took place as told",
+    "It uses a word for a feeling, and children who know such words behave better",
+    "It ties past events to the person I am now",
+    "It is stored in sensory memory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A list says what I am like. A story says how I came to be me.",
+    "options": [
+     "Stories of one's life can be wrong in many details.",
+     "Feeling words are useful, but this is not the reason here.",
+     "Right: the same \"I\" was at the lake and is telling it today.",
+     "Sensory memory holds things for about a second or less."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-9",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the children who heard \"You found a good way!\" chose the hard puzzle again?",
+   "stimulus": "initiative-self-concept-s3",
+   "why": {
+    "correct": "$\\frac{26}{40} = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      26,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        40
+       ]
+      },
+      "why": "That is the group that heard \"You are so smart!\""
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        26,
+        80
+       ]
+      },
+      "why": "Divide by the 40 children of this group, not by all 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-10",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the difference best?",
+   "stimulus": "initiative-self-concept-s3",
+   "options": [
+    "If success means \"I am smart\", failure can mean \"I am not\"",
+    "Children who hear \"smart\" are less able",
+    "Children do not understand the word \"smart\" until about the age of nine or ten",
+    "The second group had an easier puzzle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Praise for a method points to something the child can use again.",
+    "options": [
+     "Right: praise for a trait turns the next mistake into a verdict.",
+     "A lot formed the groups, so ability should be about equal.",
+     "Five-year-olds know it well.",
+     "Both groups had the same puzzles."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-11",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this experiment not tell us?",
+   "stimulus": "initiative-self-concept-s3",
+   "options": [
+    "Whether praise caused the difference in this game",
+    "Which group chose the hard puzzle more often",
+    "Whether such praise at home changes a child over years",
+    "How many children took part in each of the two groups of the study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Long studies of parents' daily praise point the same way, but they are correlational.",
+    "options": [
+     "Children were assigned by lot, so it speaks to cause.",
+     "The table shows it: 26 against 14.",
+     "Right: this is one sentence, one game, one day.",
+     "40 in each, as the table says."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-12",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Imani, 5, has set up a \"hospital\" for stuffed bears, told her brother he is the patient, and used all the bandages. Her father sighs, then helps her draw a sign for the door. Which stage of Erikson is this, and how does his answer help?",
+   "options": [
+    "Autonomy versus shame and doubt; he lets her dress herself",
+    "Initiative versus guilt; he backs her plan and sets no blame",
+    "Industry versus inferiority; he teaches her a skill that is judged at school",
+    "Trust versus mistrust; he comforts her"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bandages can have a limit too. \"Next time ask first\" keeps the plan and sets the rule.",
+    "options": [
+     "Doing small things alone is the task of the toddler years.",
+     "Right: she makes a plan and leads. His help says that planning is welcome.",
+     "That task belongs to about 6 to 12 years.",
+     "She is not in distress."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-13",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two children describe themselves. Jonah: \"I am Jonah, I am fast, I have a dog.\" Mei: \"I am Grandma's girl, I help my little cousin, I am in the Panda group.\" What do these answers suggest? Select all that apply.",
+   "options": [
+    "Mei has a weaker sense of who she is",
+    "Mei stresses her place among people",
+    "Jonah has no warm ties with others",
+    "Jonah stresses his own traits and things"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "On average, answers like Mei's are more common in studies from East Asia, and answers like Jonah's in studies from the United States. Within each country people differ widely.",
+    "options": [
+     "She has a clear sense. It is built around ties to others.",
+     "Correct: this is an interdependent view of the self.",
+     "A list of traits says nothing about how close he is to his family.",
+     "Correct: this is an independent view of the self."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-14",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description would lead a preschool teacher to talk with the family and the child's doctor? Select all that apply.",
+   "options": [
+    "Omar, 4, says he is the fastest runner in the world",
+    "Lena, 3, tells the story of her birthday in the wrong order",
+    "Ruben, 5, has said for weeks that he is bad and has stopped joining any game",
+    "Aya, 4, plans a parade and is cross when it rains"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It is not a diagnosis. It is a reason to ask what is going on.",
+    "options": [
+     "A rosy view of oneself is typical at 4.",
+     "Stories get their order slowly between about 3 and 5.",
+     "Correct: a lasting dark view of oneself is unusual at this age, and so is giving up play.",
+     "Plans that fail are part of learning to plan."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-15",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary of Erikson's third stage.",
+   "why": {
+    "correct": "Some guilt is useful, since it helps a child to stop. Too much of it stops the planning."
+   },
+   "specific": {
+    "frame": "Between about 3 and 6 years children gain the power to ___. If their plans are often mocked or punished, they may feel too much ___. A good balance leaves them with a sense of ___.",
+    "slots": {
+     "a": {
+      "label": "Gain",
+      "options": [
+       "make plans and lead",
+       "trust a caregiver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Trust is the gain of the first year."
+      }
+     },
+     "b": {
+      "label": "Risk",
+      "options": [
+       "guilt about their wishes",
+       "confusion about a career"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Questions about a career come up in the teenage years."
+      }
+     },
+     "c": {
+      "label": "Strength",
+      "options": [
+       "purpose",
+       "wisdom"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Erikson placed wisdom at the end of life."
+      }
+     }
+    },
+    "model": "Between about 3 and 6 years children gain the power to make plans and lead. If their plans are often mocked or punished, they may feel too much guilt about their wishes. A good balance leaves them with a sense of purpose."
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-16",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kenji, 5, falls off the climbing frame and says, \"I am bad at everything.\" Which reply is closest to process praise for what came before the fall?",
+   "options": [
+    "\"You put your foot on each bar and tested it\"",
+    "\"No, you are a champion climber\"",
+    "\"Your sister fell too when she was five\"",
+    "\"Climbing frames are for bigger boys, so let us go and play in the sand\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Naming a true detail is also more believable than a big word.",
+    "options": [
+     "Right: it names what he did, and he can do it again.",
+     "This is a kind word about what he is. The next fall puts it in doubt.",
+     "This may comfort him. It says nothing about his climbing.",
+     "This tells him that he was wrong to try."
+    ]
+   }
+  },
+  {
+   "id": "dvp-initiative-self-concept-17",
+   "unit": "early-childhood-social",
+   "topic": "initiative-self-concept",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a study of 60 families, children of parents who talk about the past in an elaborate style tell richer stories a year later. No one was assigned to a style. Which other explanation has to be considered?",
+   "options": [
+    "The children were too old to tell stories",
+    "Memory for events does not exist before school age",
+    "The parents used words that the children had not heard before, which shows that the study is invalid",
+    "Talkative children may draw more elaborate talk from their parents"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the training studies, with groups formed by lot, matter so much here.",
+    "options": [
+     "Then no group would have differed from another.",
+     "Children of 3 to 5 tell what happened to them.",
+     "New words may be part of how the style works.",
+     "Right: the effect may run from child to parent as well."
+    ]
+   }
+  }
+ ]
+}
