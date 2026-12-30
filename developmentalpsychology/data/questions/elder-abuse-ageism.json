@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "elder-abuse-ageism-s1": {
+   "kind": "quantitative",
+   "title": "Overheard in one day",
+   "text": "Edmund, 79, a retired engineer, spends a day in town with his grandson. He writes down four remarks.",
+   "invented": true,
+   "table": {
+    "caption": "Four remarks (invented data for practice)",
+    "cols": [
+     "Where",
+     "Remark"
+    ],
+    "rows": [
+     [
+      "Bank",
+      "To the grandson: \"Does he want it in small notes?\""
+     ],
+     [
+      "Hospital",
+      "\"There we go, sweetie, let's pop our little arm in here!\""
+     ],
+     [
+      "Phone shop",
+      "\"At your age you will not need the big one.\""
+     ],
+     [
+      "Bus",
+      "\"Would you like my seat?\""
+     ]
+    ]
+   }
+  },
+  "elder-abuse-ageism-s2": {
+   "kind": "quantitative",
+   "title": "Growing old in the mind",
+   "text": "A town asked 600 healthy people of 50 to 60 how they see their own aging. Twenty years later researchers count who is still alive.",
+   "invented": true,
+   "table": {
+    "caption": "Views and survival (invented data for practice)",
+    "cols": [
+     "View of own aging at the start",
+     "People",
+     "Alive 20 years later"
+    ],
+    "rows": [
+     [
+      "Mostly hopeful",
+      "300",
+      "234"
+     ],
+     [
+      "Mostly gloomy",
+      "300",
+      "189"
+     ]
+    ]
+   }
+  },
+  "elder-abuse-ageism-s3": {
+   "kind": "quantitative",
+   "title": "How common is it?",
+   "text": "The World Health Organization sums up surveys in which people of 60 and over living in the community were asked about the past year.",
+   "source": "World Health Organization, fact sheet Abuse of older people, June 2024",
+   "table": {
+    "caption": "Abuse of people aged 60 and over in the past year",
+    "cols": [
+     "Kind",
+     "Share who reported it"
+    ],
+    "rows": [
+     [
+      "Any kind",
+      "15.7%"
+     ],
+     [
+      "Psychological",
+      "11.6%"
+     ],
+     [
+      "Financial",
+      "6.8%"
+     ],
+     [
+      "Neglect",
+      "4.2%"
+     ],
+     [
+      "Physical",
+      "2.6%"
+     ],
+     [
+      "Sexual",
+      "0.9%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-elder-abuse-ageism-1",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the remark at the hospital an example of?",
+   "stimulus": "elder-abuse-ageism-s1",
+   "options": [
+    "Hostile discrimination",
+    "Elderspeak",
+    "Plain medical language",
+    "Infant-directed speech, which helps people of each age to hear the borders between words"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In care homes, people with dementia resist care more often when they are spoken to in this way.",
+    "options": [
+     "The nurse means to be kind.",
+     "Right: slow, singing baby talk, \"we\" and pet names for a grown man.",
+     "Plain would be: \"Please put your arm in here.\"",
+     "It helps babies. Many adults find it insulting, and a high pitch is harder to hear for older ears."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-2",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At the bank nobody is rude. Why does it still count as ageism?",
+   "stimulus": "elder-abuse-ageism-s1",
+   "options": [
+    "The clerk decides from his age that he cannot speak for himself",
+    "The clerk is younger than Edmund",
+    "Small notes are of less use to old people",
+    "Speaking to a grandson about money is against the law in a bank, whoever asks and whatever the reason"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Talking over a person's head happens at the doctor's as well.",
+    "options": [
+     "Right: a belief about a group is put in place of the person in front of her.",
+     "Age does not make a remark ageist.",
+     "The notes are not the point.",
+     "No such law is named here. The slight lies elsewhere."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-3",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which remark is the least ageist, and why?",
+   "stimulus": "elder-abuse-ageism-s1",
+   "options": [
+    "The one at the phone shop, as it saves him money",
+    "The one at the hospital, as it is friendly",
+    "The one at the bank, as it is about money and not about him",
+    "The one on the bus: it asks, and leaves the answer to him"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A simple test: does the remark ask, or does it assume?",
+    "options": [
+     "It guesses his needs from his age.",
+     "Friendly in tone, and it treats him as a child.",
+     "It is about him, and not said to him.",
+     "Right: he can say yes or no."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-4",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the two groups differ in survival?",
+   "stimulus": "elder-abuse-ageism-s2",
+   "why": {
+    "correct": "$\\frac{234}{300} = 78\\%$ and $\\frac{189}{300} = 63\\%$, so $78 - 63 = 15$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        234,
+        300
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        189,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        234,
+        189
+       ]
+      },
+      "why": "That is the difference in people. Turn both into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-5",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All were healthy at the start. What else should be checked before one says that the view itself matters?",
+   "stimulus": "elder-abuse-ageism-s2",
+   "options": [
+    "Whether they knew each other",
+    "Whether 600 is a round number",
+    "Income, schooling, smoking and loneliness",
+    "Whether the town has changed its name in the twenty years, which would make the two counts differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Becca Levy and colleagues found such a link in an Ohio town and took several of these into account. The gap in average survival was about 7.5 years. It is a correlation, and a careful one.",
+    "options": [
+     "This would hardly explain it.",
+     "It has no meaning.",
+     "Right: people with a harder life have good reasons to be gloomy, and they die earlier.",
+     "A name does not change who is alive."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-6",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How might a gloomy view of aging do harm? Choose the path that Levy's idea describes.",
+   "stimulus": "elder-abuse-ageism-s2",
+   "options": [
+    "\"It is my age anyway,\" so the person walks less and does not see a doctor",
+    "The view changes the date of birth",
+    "Other people avoid gloomy persons, who then have to pay more for the same goods and services",
+    "Gloomy people age faster from birth on because of a gene that causes both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "She calls it stereotype embodiment: what we picked up as children about \"old people\" is turned on ourselves later.",
+    "options": [
+     "Right: a belief taken in over a lifetime turns into habits, and also into stress.",
+     "It cannot.",
+     "Company may play a part, but prices do not.",
+     "No such gene is part of the idea."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-7",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The five kinds add up to 26.1%, and yet \"any kind\" is 15.7%. How is this possible?",
+   "stimulus": "elder-abuse-ageism-s3",
+   "options": [
+    "One of the numbers has to be wrong",
+    "The kinds were asked in different years",
+    "Some people met more than one kind",
+    "The five kinds are shares of the whole population of the world, and \"any kind\" is a share of those over 60 years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Someone who takes a relative's money often threatens or insults as well.",
+    "options": [
+     "They fit together.",
+     "They are all for the past year.",
+     "Right: they are counted once under \"any\" and again in each kind.",
+     "Both are shares of people of 60 and over."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-8",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a city with 40,000 people of 60 and over living at home, how many would have met some kind of abuse in the past year at this rate?",
+   "stimulus": "elder-abuse-ageism-s3",
+   "why": {
+    "correct": "$40{,}000 \\times 0.157 = 6{,}280$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000,
+      0.157
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000,
+        0.116
+       ]
+      },
+      "why": "This is the number for psychological abuse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-9",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the true share probably higher?",
+   "stimulus": "elder-abuse-ageism-s3",
+   "options": [
+    "People like to complain",
+    "Fear, shame, dependence or illness keep people from telling",
+    "The survey was made by the WHO",
+    "The numbers are for people of 60 and over, while abuse is much more frequent among people below 60"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Often the person who does it is a relative, and the one who gives the daily help.",
+    "options": [
+     "Studies find silence far more than false reports.",
+     "Right: and people with severe dementia are mostly missing from such surveys.",
+     "Who sums it up does not make the number lower.",
+     "This would say nothing about the share in this group."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-10",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is elder abuse?",
+   "options": [
+    "Each quarrel in a family with an older member",
+    "Crimes by strangers against old people",
+    "Bad manners toward older people in public, such as failing to offer them a seat on the bus",
+    "Harm to an older person by an act, or a failure to act, where there should be trust"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It occurs in homes and in institutions, in each income group.",
+    "options": [
+     "Quarrels are not abuse.",
+     "A trusted person is part of the usual definition.",
+     "Rude, but not what is meant.",
+     "Right: it can be physical, sexual, psychological or financial, and it includes neglect."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-11",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which should make a bank clerk or a neighbor worry about financial exploitation? Select all that apply.",
+   "options": [
+    "A new \"friend\" speaks for the man and holds his card",
+    "He takes out \\$60 each Friday",
+    "He asks for a larger print of his statement",
+    "Unpaid bills, though he has had enough money, and sudden changes to his will"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Strangers do it as well, by telephone or online. Anyone can be deceived, and shame keeps many from telling.",
+    "options": [
+     "Correct: control by a new person is a common sign.",
+     "A habit, and his own.",
+     "This is a request because of his eyes.",
+     "Correct: money is going somewhere else."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-12",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Honorine, 84, has bruises on her arm and says that she fell. Her nephew, who lives with her and depends on her pension, answers each question for her. What is a good next step for a visiting nurse?",
+   "options": [
+    "Talk with her alone, and report the worry to Adult Protective Services",
+    "Accept the fall as the reason, since she has said so",
+    "Accuse the nephew at the door",
+    "Wait until there is proof, since a report without proof would be unfair to the family"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In most US states nurses and doctors are required to report. The Eldercare Locator (1-800-677-1116) names the local office. In danger, call 911.",
+    "options": [
+     "Right: a reasonable suspicion is enough. Others will look into it.",
+     "She may be afraid to say more.",
+     "This may put her in danger.",
+     "Finding out is the task of the service, not of the nurse."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-13",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which go with a higher risk of elder abuse? Select all that apply.",
+   "options": [
+    "The older person has many friends",
+    "The person who does it depends on the older one for money or housing",
+    "The older person lives alone",
+    "The older person votes and belongs to clubs"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Illness, need of care and dementia raise the risk for the older person. Substance use and mental illness do so on the side of the one who does it.",
+    "options": [
+     "Friends protect.",
+     "Correct: dependence often runs in this direction.",
+     "WHO names living alone as lowering the risk, since it is often someone in the home.",
+     "People who are seen by others are safer."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-14",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"You are twenty-four. What would you know about running a team?\" Is this ageism?",
+   "options": [
+    "No, since ageism is about old people",
+    "No, since it is meant as a question",
+    "Yes: it judges ability by age and not by what the person has shown",
+    "Yes, but it does no harm, because the young have so many years left in which to prove what they can do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One difference remains. The young grow out of the group, and the old do not.",
+    "options": [
+     "The word covers each age.",
+     "It is an answer dressed as a question.",
+     "Right: the young meet it at work and in politics.",
+     "A job refused at 24 is a loss, too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-15",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"People over 65 are wise and warm.\" Why is this still a stereotype?",
+   "options": [
+    "It is not true of anybody",
+    "It judges each person by the group",
+    "Stereotypes are by definition unfriendly",
+    "It would have to be based on a survey in many countries before one could call it a stereotype"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Susan Fiske and Amy Cuddy found that older people are often seen as warm and not very able. The result is pity and help that nobody asked for: benevolent ageism.",
+    "options": [
+     "It is true of some.",
+     "Right: a flattering picture also leaves no room for the person, and it can go with \"but not up to the job.\"",
+     "They can be friendly.",
+     "A stereotype needs no survey. This is rather its weakness."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-16",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What works best against ageism, according to reviews of programs?",
+   "options": [
+    "Telling people to stop",
+    "Putting on a suit that makes the young feel stiff, and nothing else",
+    "Teaching about aging together with real contact between generations",
+    "Keeping age groups apart, so that people have fewer chances to notice what they dislike in the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Laws help as well. In the US a law of 1967 protects workers from the age of 40.",
+    "options": [
+     "Orders change little.",
+     "Such suits may raise pity and fear of age.",
+     "Right: working on something together does more than looking at each other.",
+     "Distance feeds stereotypes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-elder-abuse-ageism-17",
+   "unit": "late-adulthood-social",
+   "topic": "elder-abuse-ageism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Adult Protective Services in the US deal with the first two."
+   },
+   "specific": {
+    "frame": "Leaving a person who needs help without food or medicine is ___. When people no longer look after themselves and nobody else is to blame, this is ___. Doing everything for people because they are old is ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "neglect",
+       "ageism in the media"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a failure to give care."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "self-neglect",
+       "financial exploitation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No one is taking money here."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "benevolent ageism",
+       "respect for their wishes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their wishes were not asked for."
+      }
+     }
+    },
+    "model": "Leaving a person who needs help without food or medicine is neglect. When people no longer look after themselves and nobody else is to blame, this is self-neglect. Doing everything for people because they are old is benevolent ageism."
+   }
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "id": "frq-visits-with-the-apprentices",
+ "type": "problem",
+ "points": 9,
+ "title": "Visits with the apprentices",
+ "units": [
+  "late-adulthood-social"
+ ],
+ "topics": [
+  "integrity-life-review",
+  "successful-aging",
+  "late-relationships",
+  "living-arrangements",
+  "elder-abuse-ageism"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Marcelline and the visiting program",
+  "invented": true,
+  "text": "Marcelline, 83, is a retired bookkeeper. She lives alone. Of the 28 people she named at 65 she now names 9, but 4 of the 5 closest are still there. \"I have no time for people I do not care about,\" she says, and laughs. She washes and dresses by herself. Lately she forgets to pay bills, and shopping has become hard. Her town starts a program: apprentices from a trade school visit older people once a week, and each older person teaches the apprentice something. Of 160 people who signed up, a lot chose 80 to begin now. The others began a year later. Loneliness was scored from 0 to 20.",
+  "table": {
+   "caption": "Mean loneliness score (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "At the start",
+    "After 8 months"
+   ],
+   "rows": [
+    [
+     "Visits now",
+     "80",
+     "11.0",
+     "7.8"
+    ],
+    [
+     "Visits a year later",
+     "80",
+     "10.8",
+     "10.2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much more did loneliness fall in the group with visits than in the waiting group? Show your work.",
+   "rubric": [
+    {
+     "point": "Changes: 11.0 - 7.8 = 3.2 and 10.8 - 10.2 = 0.6.",
+     "accept": [
+      "3.2 and 0.6"
+     ]
+    },
+    {
+     "point": "Difference: 3.2 - 0.6 = 2.6 points.",
+     "accept": [
+      "2.6 points"
+     ]
+    }
+   ],
+   "sample": "With visits the score fell by 11.0 - 7.8 = 3.2 points. In the waiting group it fell by 10.8 - 10.2 = 0.6 points. So the fall was 3.2 - 0.6 = 2.6 points larger with visits.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         11.0,
+         7.8
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         10.8,
+         10.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "points",
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         11.0,
+         7.8
+        ]
+       },
+       "why": "This is the change in one group. Subtract what happened without visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Is Marcelline isolated, lonely, both or neither? Use the text, and say what each word means.",
+   "rubric": [
+    {
+     "point": "Isolated means having few contacts. Hers have fallen from 28 to 9, so she may be moving toward it, though she still has ties.",
+     "accept": [
+      "fewer contacts, but not without any",
+      "isolation is about the number of contacts"
+     ]
+    },
+    {
+     "point": "Lonely means missing closeness. Nothing in the text shows this: her closest people are there, and she is cheerful.",
+     "accept": [
+      "not lonely, as she has the closeness she wants"
+     ]
+    }
+   ],
+   "sample": "Isolation is counted: she names 9 people now and not 28, so she has fewer contacts, though she is not without any. Loneliness is a feeling of missing closeness. She gives no sign of it, since 4 of her 5 closest people are still there and she says that she does not miss the others."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name the theory that explains best why the outer part of her network shrank and the inner part did not. What does the theory see as the cause?",
+   "rubric": [
+    {
+     "point": "Socioemotional selectivity theory.",
+     "accept": [
+      "Carstensen's theory"
+     ]
+    },
+    {
+     "point": "The feeling that time ahead is limited makes people choose ties that are emotionally meaningful.",
+     "accept": [
+      "time horizon, not age itself"
+     ]
+    }
+   ],
+   "sample": "Socioemotional selectivity theory fits. When people feel that the time ahead is limited, they put meaningful ties first and let loose ones go. The cause is the sense of time left and not age itself."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Which kind of daily tasks is Marcelline losing? Suggest one change that would help her to stay in her home and leave her what she can still do.",
+   "rubric": [
+    {
+     "point": "Instrumental activities of daily living (bills, shopping), while activities of daily living (washing, dressing) are fine.",
+     "accept": [
+      "IADL, not ADL"
+     ]
+    },
+    {
+     "point": "A change that fits the gap and does not take over the rest, such as bills paid automatically or with a trusted person once a month, or groceries delivered.",
+     "accept": [
+      "help with shopping",
+      "help with bills",
+      "any fitting help that leaves self-care to her"
+     ]
+    }
+   ],
+   "sample": "Paying bills and shopping are instrumental activities of daily living. Her basic self-care is fine. Fixed bills could be paid automatically, and someone could bring the heavy shopping, while she goes on washing, dressing and cooking by herself."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The older people in this program teach the apprentices something. Explain with one idea from the chapter why this may work better than visits in which they are only helped.",
+   "rubric": [
+    {
+     "point": "An idea with its reason: having a role and a say does people good, whereas pure help can teach dependency or carry benevolent ageism.",
+     "accept": [
+      "generativity: passing something on",
+      "learned dependency",
+      "activity theory: a new role",
+      "avoids benevolent ageism"
+     ]
+    }
+   ],
+   "sample": "Teaching gives the older person a role that somebody counts on. If they were only helped, this could turn into benevolent ageism and teach them to be helpless. Here they are asked for what they can do."
+  }
+ ]
+}
