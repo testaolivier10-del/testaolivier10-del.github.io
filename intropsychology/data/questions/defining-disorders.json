@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "defining-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Four neighbors",
+   "text": "Each of these adults lives on the same street.",
+   "invented": true,
+   "table": {
+    "caption": "What we know about each neighbor (invented data for practice)",
+    "cols": [
+     "Person",
+     "What others notice",
+     "How the person feels",
+     "Effect on daily life"
+    ],
+    "rows": [
+     [
+      "Hana",
+      "Watches stars on her roof most nights, wears a miner’s lamp",
+      "Happy",
+      "Works, sees friends"
+     ],
+     [
+      "Boris",
+      "Has not left his apartment for five months",
+      "Terrified at the thought of the stairs",
+      "Lost his job, cannot see a dentist"
+     ],
+     [
+      "Celia",
+      "Cries often since her husband died three weeks ago",
+      "Very sad",
+      "Took two weeks off, eats with her sister"
+     ],
+     [
+      "Dmitri",
+      "Drives drunk and laughs about it",
+      "Fine",
+      "Has had two accidents and was fired"
+     ]
+    ]
+   }
+  },
+  "defining-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Do two clinicians agree?",
+   "text": "Before the DSM-5 came out, patients were seen twice by different clinicians who did not know each other’s diagnosis. The number kappa tells how well they agreed: 1 is perfect agreement, and 0 is no better than chance.",
+   "source": "DSM-5 Field Trials in the United States and Canada, Part II, American Journal of Psychiatry, 2013",
+   "table": {
+    "caption": "Agreement between two clinicians",
+    "cols": [
+     "Diagnosis",
+     "Kappa"
+    ],
+    "rows": [
+     [
+      "PTSD (after a terrible event)",
+      "0.67"
+     ],
+     [
+      "Bipolar disorder (type I)",
+      "0.56"
+     ],
+     [
+      "Schizophrenia",
+      "0.46"
+     ],
+     [
+      "Depression",
+      "0.28"
+     ],
+     [
+      "Constant strong worry",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "defining-disorders-s3": {
+   "kind": "text",
+   "title": "A famous study under suspicion",
+   "text": "",
+   "source": "Our summary of Rosenhan (1973) and of the search described by Susannah Cahalan (2019)",
+   "passage": "<p>In 1973 the psychologist David Rosenhan published a report that made headlines. Eight people without a disorder, he wrote, had gone to psychiatric hospitals and said that they heard a voice. Once admitted, they behaved as usual. Still, nobody on the staff noticed, and their normal acts were read as signs of illness. The report helped to push for clearer rules of diagnosis.</p><p>Decades later the journalist Susannah Cahalan searched for the people in the study. Apart from Rosenhan himself, she could find two. One of them said that his good experience in the hospital had been left out. In Rosenhan’s own hospital record she found serious symptoms that he had reported to the doctors and had not mentioned in print. Of the other participants she found no trace.</p>"
+  },
+  "defining-disorders-s4": {
+   "kind": "quantitative",
+   "title": "One clinic, one week",
+   "text": "A clinic counts the diagnoses of 160 new clients.",
+   "invented": true,
+   "table": {
+    "caption": "How many diagnoses a client has (invented data for practice)",
+    "cols": [
+     "Diagnoses",
+     "Clients"
+    ],
+    "rows": [
+     [
+      "None",
+      "24"
+     ],
+     [
+      "One",
+      "64"
+     ],
+     [
+      "Two",
+      "48"
+     ],
+     [
+      "Three or more",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-defining-disorders-1",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who is unusual without any sign of a disorder?",
+   "stimulus": "defining-disorders-s1",
+   "options": [
+    "Celia",
+    "Boris",
+    "Dmitri",
+    "Hana"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rare is not the same as ill. Otherwise every chess master would need a diagnosis.",
+    "options": [
+     "Sadness after a death is expected. It is not unusual.",
+     "He suffers, and his life has shrunk to one apartment.",
+     "His behavior puts people at risk and has cost him his job.",
+     "Right: a rare hobby that she enjoys and that harms nobody is not a disorder."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-2",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dmitri says that he feels fine. Why would a professional still take a closer look?",
+   "stimulus": "defining-disorders-s1",
+   "options": [
+    "Anyone who breaks a law has a psychological disorder",
+    "Two accidents in a few years are statistically rare",
+    "Harm to himself and others counts, too",
+    "Feeling fine is itself a symptom"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Distress is the usual sign, not a required one. A closer look may find an alcohol use disorder, or it may not.",
+    "options": [
+     "Crime and disorder are two separate things. Most crimes are committed by people without one.",
+     "Rarity by itself does not decide.",
+     "Right: some people with a disorder feel no distress. Trouble in life and danger are signs as well.",
+     "Most people who feel fine are fine."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-3",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason speaks best against a diagnosis for Celia?",
+   "stimulus": "defining-disorders-s1",
+   "options": [
+    "Sad people do not need any help",
+    "She has a sister who cooks for her in the evening",
+    "She has not lost her job",
+    "Her sadness is an expected answer to a loss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the grief stayed as heavy and as disabling for a year or longer, a professional would look again.",
+    "options": [
+     "She may well want help. One does not need a diagnosis for that.",
+     "Support is good for her, but it does not decide what she has.",
+     "People with a disorder often go on working.",
+     "Right: grief is painful, and it is part of a healthy life. Most people find their way with support."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-4",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does this study test?",
+   "stimulus": "defining-disorders-s2",
+   "options": [
+    "Reliability",
+    "Comorbidity",
+    "Heritability of each disorder in the table",
+    "Validity"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reliability comes first. A label that changes with the clinician cannot guide treatment.",
+    "options": [
+     "Right: do two people who examine the same patient reach the same diagnosis?",
+     "That would ask how many patients have two disorders.",
+     "Nothing in the study is about genes.",
+     "Two clinicians can agree and still both be wrong."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-5",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much is kappa higher for bipolar disorder, type I, than for depression?",
+   "stimulus": "defining-disorders-s2",
+   "why": {
+    "correct": "$0.56 - 0.28 = 0.28$. Agreement was twice as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.56,
+      0.28
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.67,
+        0.28
+       ]
+      },
+      "why": "0.67 belongs to PTSD."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-6",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Low mood and worry had the lowest agreement. Which explanation is the most reasonable?",
+   "stimulus": "defining-disorders-s2",
+   "options": [
+    "They are the rarest of the five, so clinicians had hardly seen them",
+    "Their borders with each other and with normal life are blurry",
+    "They do not exist",
+    "The clinicians did not take the patients seriously enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Research interviews with fixed questions reach better agreement than a free talk.",
+    "options": [
+     "They are among the most common ones.",
+     "Right: many people have both, and both shade into ordinary sadness and worry. That makes a yes or no hard.",
+     "Poor agreement on a border does not mean that nothing is there. Dusk is real, though people disagree on when it starts.",
+     "Then the other three would have low values as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-7",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What did Rosenhan want to show?",
+   "stimulus": "defining-disorders-s3",
+   "options": [
+    "Hospitals make people ill",
+    "Voices are a normal experience",
+    "Nurses are kinder than doctors on the same ward",
+    "A label can color how behavior is seen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Labels do steer what we notice. Better studies have shown it since.",
+    "options": [
+     "He wrote about how normal behavior was read, not about new illnesses.",
+     "In his report the voice was the false complaint that got people admitted.",
+     "This was not his point.",
+     "Right: once someone was \"a patient\", note taking looked like a symptom."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-8",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding of Cahalan harms the study most?",
+   "stimulus": "defining-disorders-s3",
+   "options": [
+    "Cahalan is a journalist and not a psychologist",
+    "The study was already 46 years old",
+    "Its own record contradicts the printed report",
+    "Two of the people could still be found"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doubt here rests on missing people and on facts that do not match.",
+    "options": [
+     "What counts is the evidence, and she had the record.",
+     "Age does not make a study wrong.",
+     "Right: if he told the doctors about serious symptoms, admitting him was reasonable, and the report left that out.",
+     "This supports the study a little, since it shows that some people did take part."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-9",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the fairest way to use this study today?",
+   "stimulus": "defining-disorders-s3",
+   "options": [
+    "Just as before, since it is in most textbooks",
+    "As a famous claim with weak evidence",
+    "As proof that older studies in psychology tend to be fake",
+    "As proof that disorders are inventions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met the same lesson under replication: fame and strength of evidence are two different things.",
+    "options": [
+     "Being repeated often is no evidence.",
+     "Right: tell the story together with the doubts, and look elsewhere for proof that labels matter.",
+     "One doubtful study says little about others.",
+     "Even a sound version of it could not show this."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-10",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of these clients have comorbid disorders?",
+   "stimulus": "defining-disorders-s4",
+   "why": {
+    "correct": "Two or more: $48 + 24 = 72$ clients. $72/160 = 0.45$, or 45%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        48,
+        24
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        48,
+        160
+       ]
+      },
+      "why": "Clients with three or more also have more than one disorder. Add them."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          64,
+          48,
+          24
+         ]
+        },
+        160
+       ]
+      },
+      "why": "You included clients with one disorder. Comorbid means at least two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-11",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper writes, \"85 percent of people have a mental disorder, clinic finds.\" What went wrong?",
+   "stimulus": "defining-disorders-s4",
+   "options": [
+    "The percent was worked out wrongly",
+    "It should have counted diagnoses and not people",
+    "160 people are too few for working out a percent like this",
+    "Clients of a clinic do not stand for all people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To learn the prevalence in a country, one has to ask a representative sample.",
+    "options": [
+     "136 of 160 is 85 percent. The number is right, but the group is wrong.",
+     "The headline is about people, so counting people is right.",
+     "The number of people is not the main trouble here.",
+     "Right: people go to a clinic because something is wrong. Here 136 of 160 have a diagnosis, and that is no surprise."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-12",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The clinic’s director says, \"Comorbidity shows that our clinicians cannot decide.\" Which reply is best?",
+   "stimulus": "defining-disorders-s4",
+   "options": [
+    "Clients with two diagnoses have probably made something up",
+    "Disorders often share causes, so they often occur together",
+    "Two diagnoses mean that both are mild",
+    "One person can have just one disorder at a time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doubt is allowed too: some handbook borders may cut one problem into two names.",
+    "options": [
+     "Nothing here suggests this.",
+     "Right: genes, stress and habits of mind that raise the risk of one disorder can raise the risk of another.",
+     "Having several often goes with more trouble, not with less.",
+     "The table shows the opposite, and so do large surveys."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-13",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the thought about labels.",
+   "why": {
+    "correct": "A diagnosis is a short name for what was seen. Causes have to be found by research."
+   },
+   "specific": {
+    "frame": "\"Ravi avoids people because he has a disorder of avoiding people.\" This explains {a}, since {b}.",
+    "slots": {
+     "a": {
+      "label": "How much",
+      "options": [
+       "nothing",
+       "the cause of his fear",
+       "how to treat him"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No cause is named. The sentence turns in a circle.",
+       "2": "No treatment is named."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "the avoiding is how he got the label",
+       "disorders have no causes",
+       "labels are chosen by chance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They do have causes. The label does not contain them.",
+       "2": "They follow shared rules, even if these are not perfect."
+      }
+     }
+    },
+    "model": "This explains nothing, since the avoiding is how he got the label."
+   }
+  },
+  {
+   "id": "ips-defining-disorders-14",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the DSM-5-TR?",
+   "options": [
+    "A law on the rights of patients in hospitals",
+    "A handbook that lists and describes disorders",
+    "A list of the best treatments",
+    "A test that a client fills in"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most other countries use the ICD-11 of the World Health Organization. The two are similar.",
+    "options": [
+     "Laws are made by states and countries.",
+     "Right: it gives names and signs, so that professionals mean the same thing by the same word.",
+     "It describes disorders. It does not tell how to treat them.",
+     "Tests exist, but the DSM is a book for professionals."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-15",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 a national survey found any mental illness in the past year in 20.6% of US adults (54.6 million people). It found a serious one in 6.9%. About what percent of the adults with any mental illness had a serious one?",
+   "why": {
+    "correct": "$6.9/20.6 = 0.335$, about 33%: one in three. (SAMHSA, 2025 National Survey on Drug Use and Health.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6.9,
+      20.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 6.9,
+      "why": "This is the share of all adults. The question is about those with a mental illness."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20.6,
+        6.9
+       ]
+      },
+      "why": "You subtracted. That gives the share with an illness that is not serious."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-16",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence about a colleague follows the advice on wording?",
+   "options": [
+    "\"He suffers from being a mental case\"",
+    "\"He is crazy, but in a nice way, most of the time\"",
+    "\"He has schizophrenia\"",
+    "\"He is a schizophrenic\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some groups, for example many autistic people, prefer to put the word first. Ask, and use what the person uses.",
+    "options": [
+     "This is an insult, and it guesses at how he feels.",
+     "A friendly tone does not take the sting out.",
+     "Right: the person comes first, and the disorder is something he has.",
+     "This turns the illness into the whole person."
+    ]
+   }
+  },
+  {
+   "id": "ips-defining-disorders-17",
+   "unit": "psychological-disorders",
+   "topic": "defining-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are fair criticisms of diagnosing by a handbook? Select all that apply.",
+   "options": [
+    "It keeps people from getting treatment",
+    "It makes it impossible for researchers to compare studies",
+    "It draws a sharp line where life has shades",
+    "A label can bring stigma"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Its defenders answer: without shared names there would be no shared research and no way to look up what helps.",
+    "options": [
+     "In the United States a diagnosis is often what opens the door to paid care.",
+     "The opposite is true: shared definitions make comparison possible.",
+     "Right: a person just short of the line may suffer as much as one just over it.",
+     "Right: others may see the label first, and so may the person."
+    ]
+   }
+  }
+ ]
+}
