@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "six-nutrients-s1": {
+   "kind": "quantitative",
+   "title": "Three foods, taken apart",
+   "text": "A food lab reports what is in 100 grams of three foods. \"Ash\" is what is left after a sample is burned completely.",
+   "invented": true,
+   "table": {
+    "caption": "What is in 100 g of each food (invented data for practice)",
+    "cols": [
+     "Food (100 g)",
+     "Water (g)",
+     "Protein (g)",
+     "Fat (g)",
+     "Carbohydrate (g)",
+     "Ash (g)"
+    ],
+    "rows": [
+     [
+      "Bean stew",
+      "74",
+      "6",
+      "2",
+      "16",
+      "2"
+     ],
+     [
+      "Hard cheese",
+      "36",
+      "26",
+      "33",
+      "1",
+      "4"
+     ],
+     [
+      "Oat cookie",
+      "6",
+      "7",
+      "18",
+      "67",
+      "2"
+     ]
+    ]
+   }
+  },
+  "six-nutrients-s2": {
+   "kind": "quantitative",
+   "title": "Boiling the greens",
+   "text": "A cook boils 200 g of a leafy vegetable and tests the leaves and the cooking water. The numbers show how much of the starting amount ends up in each place.",
+   "invented": true,
+   "table": {
+    "caption": "Where three nutrients go when greens are boiled (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Left in the leaves (%)",
+     "In the cooking water (%)",
+     "Not found (%)"
+    ],
+    "rows": [
+     [
+      "Vitamin C",
+      "45",
+      "30",
+      "25"
+     ],
+     [
+      "Potassium",
+      "55",
+      "45",
+      "0"
+     ],
+     [
+      "Vitamin K",
+      "95",
+      "0",
+      "5"
+     ]
+    ]
+   }
+  },
+  "six-nutrients-s3": {
+   "kind": "quantitative",
+   "title": "A day of food, by class",
+   "text": "A dietitian adds up everything an invented adult, Marek, ate and drank in one day.",
+   "invented": true,
+   "table": {
+    "caption": "One day of food and drink, by class of nutrient (invented data for practice)",
+    "cols": [
+     "Class",
+     "Amount"
+    ],
+    "rows": [
+     [
+      "Water (in food and drinks)",
+      "2,600 g"
+     ],
+     [
+      "Carbohydrate",
+      "260 g"
+     ],
+     [
+      "Protein",
+      "85 g"
+     ],
+     [
+      "Fat",
+      "75 g"
+     ],
+     [
+      "Minerals",
+      "18 g"
+     ],
+     [
+      "Vitamins",
+      "0.3 g"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-six-nutrients-1",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list holds the three energy-yielding nutrients?",
+   "options": [
+    "Carbohydrates, vitamins and water",
+    "Proteins, minerals and vitamins",
+    "Carbohydrates, lipids and proteins",
+    "Water, minerals and carbohydrates"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three classes carry energy. The other three, vitamins, minerals and water, help the body use it.",
+    "options": [
+     "Vitamins and water are vital, but the body gets no energy from them.",
+     "Of these, protein is the one that can be used as fuel.",
+     "Right: these are the three that can be broken down for energy.",
+     "Of these, carbohydrate is the one that yields energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-2",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of energy-yielding nutrients are in 100 g of the bean stew?",
+   "stimulus": "six-nutrients-s1",
+   "why": {
+    "correct": "Protein, fat and carbohydrate: $6 + 2 + 16 = 24$ g. The rest is mostly water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      2,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "You counted the ash. Minerals give no energy."
+     },
+     {
+      "value": 98,
+      "why": "You counted the water. It gives no energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-3",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ash?",
+   "stimulus": "six-nutrients-s1",
+   "options": [
+    "Vitamins, which are left behind because heat does not harm them",
+    "Minerals, which are elements and do not burn away",
+    "Fiber, which the body does not digest and fire does not burn",
+    "Protein, which turns into a gray powder when it is heated"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fire breaks molecules apart. It does not destroy the elements themselves, so iron, calcium and the rest stay in the ash.",
+    "options": [
+     "Vitamins are built on carbon, so they burn away.",
+     "Right: that is how food labs measure the total mineral content.",
+     "Fiber is a carbohydrate, and it burns like paper.",
+     "Protein burns as well. Its carbon and nitrogen leave as gases."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-4",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The stew is dried until half of its water is gone. What happens to the protein in each 100 g of what is left?",
+   "stimulus": "six-nutrients-s1",
+   "options": [
+    "It rises, since the same protein is in less stew",
+    "It falls, since some of the protein leaves with the steam",
+    "It stays at 6 g, since drying does not make any new protein",
+    "It falls to 3 g, since half of the stew has been taken away"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Water is often the biggest part of a food. When you compare foods by weight, part of what you compare is water.",
+    "options": [
+     "Right: 100 g of stew loses 37 g of water, so 6 g of protein now sits in 63 g of food.",
+     "Protein does not boil off with water.",
+     "No protein is made, but the same amount is packed into a smaller weight.",
+     "Water was taken away, not protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-5",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of protein are in 100 g of the half-dried stew (6 g of protein in 63 g of food)?",
+   "stimulus": "six-nutrients-s1",
+   "why": {
+    "correct": "$\\frac{6}{63} \\times 100 = 9.5$ g in 100 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        63
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is per 63 g now. Scale up to 100 g."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6,
+          37
+         ]
+        },
+        100
+       ]
+      },
+      "why": "You divided by the water that left. Divide by the 63 g that remain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-6",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says that the cookie has more minerals than the cheese, because it is drier. Does the table agree?",
+   "stimulus": "six-nutrients-s1",
+   "options": [
+    "Yes, because a dry food holds more of each nutrient",
+    "Yes, because it holds more carbohydrate than cheese",
+    "No, because foods made by baking lose their minerals",
+    "No, because its ash is 2 g and that of the cheese is 4 g"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Use the column that measures the thing you are asked about.",
+    "options": [
+     "The columns can be checked one by one. This one goes the other way.",
+     "Carbohydrate is a different class from minerals.",
+     "Heat does not destroy minerals, and the cookie has 2 g of ash.",
+     "Right: ash is the measure of minerals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-7",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of vitamins and minerals.",
+   "why": {
+    "correct": "Molecules can be broken. Elements cannot, at least not in a kitchen."
+   },
+   "specific": {
+    "frame": "A vitamin is a ___, so heat can ___. A mineral is ___, so cooking cannot destroy it, though it can wash out into the water.",
+    "slots": {
+     "a": {
+      "label": "Vitamin",
+      "options": [
+       "carbon-based substance",
+       "single element"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes a mineral, such as iron."
+      }
+     },
+     "b": {
+      "label": "Heat",
+      "options": [
+       "break it down",
+       "turn it into a mineral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Heat cannot change a carbon-based molecule into an element like iron."
+      }
+     },
+     "c": {
+      "label": "Mineral",
+      "options": [
+       "an element",
+       "a kind of protein",
+       "a source of energy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Minerals such as calcium are elements. They are not built from amino acids.",
+       "2": "Minerals give no energy."
+      }
+     }
+    },
+    "model": "A vitamin is a carbon-based substance, so heat can break it down. A mineral is an element, so cooking cannot destroy it, though it can wash out into the water."
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-8",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The raw greens held 110 mg of vitamin C. How many milligrams are left in the leaves?",
+   "stimulus": "six-nutrients-s2",
+   "why": {
+    "correct": "$110 \\times 0.45 = 49.5$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      110,
+      0.45
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        110,
+        0.55
+       ]
+      },
+      "why": "That is what left the leaves. The question asks what stayed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-9",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is no potassium missing, while 25% of the vitamin C is?",
+   "stimulus": "six-nutrients-s2",
+   "options": [
+    "Potassium stays in the leaves, and vitamin C leaves them",
+    "Potassium turns into vitamin C while the greens are boiling",
+    "Potassium is an element; heat broke down some vitamin C",
+    "Potassium was measured with a better method than vitamin C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two ways to lose a nutrient in cooking: into the water, or destroyed by heat and air. Minerals can be lost in the first way.",
+    "options": [
+     "Both leave the leaves. The table shows 45% of the potassium in the water.",
+     "An element does not turn into a vitamin.",
+     "Right: the potassium moved, but some of the vitamin C was destroyed.",
+     "Nothing in the table says so, and the chemistry explains the pattern."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-10",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cook makes soup and keeps the water. How much of the starting vitamin C is in the soup?",
+   "stimulus": "six-nutrients-s2",
+   "options": [
+    "45%, the part that stayed in the leaves",
+    "75%, the leaves and the water together",
+    "100%, since the water has been kept",
+    "30%, the part that went into the water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Keeping the water saves what dissolved. It does not save what was destroyed.",
+    "options": [
+     "The cooking water is part of the soup now.",
+     "Right: $45 + 30 = 75\\%$. The missing 25% was destroyed.",
+     "Some was broken down by heat and air. Keeping the water does not bring it back.",
+     "The leaves are in the soup as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-11",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the likeliest reason that no vitamin K turns up in the water?",
+   "stimulus": "six-nutrients-s2",
+   "options": [
+    "It mixes with fat and hardly at all with water",
+    "It is a mineral, and minerals stay in the leaves",
+    "It is broken down by heat before it gets there",
+    "It was missing from the raw greens to begin with"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What dissolves in water washes out. What dissolves in fat stays behind. That one property sorts the vitamins into two groups.",
+    "options": [
+     "Right: vitamins differ in whether they dissolve in water or in fat.",
+     "It is a vitamin. And potassium, which is a mineral, did move.",
+     "95% of it was still in the leaves.",
+     "The leaves kept 95% of it, so it was there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-12",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about water as a nutrient are right? Select all that apply.",
+   "options": [
+    "A person can live for weeks without food but for just days without water",
+    "It gives a small amount of energy when the body breaks it down",
+    "It is nonessential, because the body makes as much as it needs",
+    "It carries nutrients and wastes around the body and helps to cool it"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Water gives no energy and is still the nutrient the body misses first.",
+    "options": [
+     "Right: water is lost all the time, and the body has no real store of it.",
+     "The body does not break water down for energy.",
+     "The body makes a little, far less than it loses.",
+     "Right: blood, urine and sweat are mostly water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-13",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A powder is made of carbon, hydrogen, oxygen and nitrogen. It burns, and it is built from amino acids. Which class is it?",
+   "options": [
+    "Lipid, since it burns and holds a lot of carbon",
+    "Mineral, since nitrogen is one of the elements",
+    "Carbohydrate, since it holds carbon and hydrogen",
+    "Protein, since it is built from amino acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Carbohydrates and fats are made of carbon, hydrogen and oxygen. Proteins hold nitrogen as well.",
+    "options": [
+     "Fats burn too, but they are not built from amino acids and hold little or no nitrogen.",
+     "A mineral is a single element. This is a mixture of large molecules.",
+     "Sugars and starch hold no nitrogen.",
+     "Right: the nitrogen is a second clue."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-14",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the total weight was water? The total is 3,038 g.",
+   "stimulus": "six-nutrients-s3",
+   "why": {
+    "correct": "$\\frac{2600}{3038} \\times 100 = 85.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2600,
+      3038
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2600,
+        438
+       ]
+      },
+      "why": "You divided by everything except the water. Use the whole, 3,038 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-15",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for how many times as much energy-yielding nutrient, by weight, Marek ate as vitamins and minerals together. Then give the number.",
+   "stimulus": "six-nutrients-s3",
+   "why": {
+    "correct": "$\\frac{260 + 85 + 75}{18 + 0.3} = \\frac{420}{18.3} = 23$ times."
+   },
+   "setup": {
+    "answer": "(260+85+75)/(18+0.3)",
+    "mistakes": [
+     {
+      "expr": "(260+85+75)/0.3",
+      "why": "You divided by the vitamins alone. The minerals belong in the total below the line."
+     },
+     {
+      "expr": "(2600+260+85+75)/(18+0.3)",
+      "why": "Water gives no energy, so it is not in the top line."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         260,
+         85,
+         75
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         18,
+         0.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-16",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Vitamins were 0.3 g out of about 3 kg. What follows from this?",
+   "stimulus": "six-nutrients-s3",
+   "options": [
+    "Vitamins matter less to health than the other classes",
+    "A tiny amount is enough, since vitamins are not fuel",
+    "Marek has surely eaten too few vitamins on this day",
+    "Vitamins are too few to be measured in most foods"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Amount and importance are different things. \"Micro\" describes the amount.",
+    "options": [
+     "Leave them out for some months, and people fall ill.",
+     "Right: they help reactions run and can be used again and again, so little is needed.",
+     "A fraction of a gram is the normal scale for a whole day.",
+     "They are measured in milligrams and micrograms every day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-six-nutrients-17",
+   "unit": "nutrition-science",
+   "topic": "six-nutrients",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An advertisement says: \"Our vitamin water gives you energy. It has no sugar, no fat and no protein.\" Which comment is right? Select all that apply.",
+   "options": [
+    "The claim is sound, since vitamins are broken down for energy",
+    "The claim is sound, since plain water yields a little energy",
+    "The drink holds no energy-yielding nutrient, so it brings no energy",
+    "The drink holds no nutrients of any kind, so it is useless"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Without enough of certain vitamins a person can feel weak, because the body then uses fuel badly. That is different from the vitamin being fuel.",
+    "options": [
+     "Vitamins help the body use fuel. They are not fuel.",
+     "Water yields none.",
+     "Right: with no carbohydrate, fat or protein (and no alcohol) there is nothing to burn.",
+     "Water and vitamins are both nutrients."
+    ]
+   }
+  }
+ ]
+}
