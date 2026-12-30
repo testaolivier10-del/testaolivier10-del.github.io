@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "descriptive-research-s1": {
+   "kind": "quantitative",
+   "title": "One festival, two questions",
+   "text": "A town asks about its summer street festival. Half of 500 adults, picked by coin flip, get form A and the other half get form B.",
+   "invented": true,
+   "table": {
+    "caption": "Two forms of one question (invented data for practice)",
+    "cols": [
+     "Form",
+     "Question",
+     "People who want to end it"
+    ],
+    "rows": [
+     [
+      "A",
+      "\"Should the town stop wasting money on the festival?\"",
+      "140 of 250"
+     ],
+     [
+      "B",
+      "\"Should the town stop paying for the festival?\"",
+      "95 of 250"
+     ]
+    ]
+   }
+  },
+  "descriptive-research-s2": {
+   "kind": "quantitative",
+   "title": "Eyes on the picnic tables",
+   "text": "Two students record whether groups leave trash on tables at a riverside park. On some days they stand by the tables with clipboards. On other days they sit far away and look like readers.",
+   "invented": true,
+   "table": {
+    "caption": "Trash left at picnic tables (invented data for practice)",
+    "cols": [
+     "Days",
+     "Groups seen",
+     "Groups that left trash"
+    ],
+    "rows": [
+     [
+      "Observers in plain view",
+      "80",
+      "8"
+     ],
+     [
+      "Observers unnoticed",
+      "120",
+      "42"
+     ]
+    ]
+   }
+  },
+  "descriptive-research-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to study loneliness at work",
+   "text": "Three researchers study people who work alone at night.",
+   "invented": true,
+   "table": {
+    "caption": "Three projects (invented data for practice)",
+    "cols": [
+     "Researcher",
+     "Method"
+    ],
+    "rows": [
+     [
+      "Vera",
+      "Spends eight months with one lighthouse keeper: interviews, letters, medical records"
+     ],
+     [
+      "Will",
+      "Asks 900 night workers to answer the same 15 questions on their phones"
+     ],
+     [
+      "Xena",
+      "Sits in an all-night diner and records how long lone workers stay and whether they talk"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-descriptive-research-1",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of people with form A want to end the festival?",
+   "stimulus": "descriptive-research-s1",
+   "why": {
+    "correct": "140 ÷ 250 = 0.56, or 56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      140,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        140,
+        500
+       ]
+      },
+      "why": "Only 250 people got form A. Divide by them, not by all 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-2",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the two forms differ?",
+   "stimulus": "descriptive-research-s1",
+   "why": {
+    "correct": "56% − 38% = 18 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        140,
+        250
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        95,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the difference in people. Turn both counts into percents of 250."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-3",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What best explains the difference?",
+   "stimulus": "descriptive-research-s1",
+   "options": [
+    "Form A went to people who like festivals less",
+    "The word \"wasting\" pushes people toward yes",
+    "People with form B did not understand the question",
+    "The town changed its mind during the survey"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a wording effect. A small change in phrasing can move many answers.",
+    "options": [
+     "A coin flip decided who got which form, so the two halves should be much alike.",
+     "Right: only the phrasing differed, and \"wasting\" already contains a judgment.",
+     "It is short and clear, and nothing shows confusion.",
+     "Both forms were used in the same survey."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-4",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which question would be the most neutral?",
+   "stimulus": "descriptive-research-s1",
+   "options": [
+    "\"Do you agree that the festival is a tradition worth saving?\"",
+    "\"Should the town keep throwing money at the festival?\"",
+    "\"Should the town pay for the festival, or not pay for it?\"",
+    "\"Would you be sad if children lost the festival?\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Offer both sides, and leave out words that praise or blame.",
+    "options": [
+     "\"Worth saving\" pushes toward yes.",
+     "\"Throwing money\" pushes toward no.",
+     "Right: both answers are offered in plain words.",
+     "This plays on feelings and asks about sadness, not about money."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-5",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of groups left trash when the observers were not noticed?",
+   "stimulus": "descriptive-research-s2",
+   "why": {
+    "correct": "42 ÷ 120 = 0.35, or 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      42,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        42,
+        200
+       ]
+      },
+      "why": "Divide by the 120 groups seen on those days, not by all 200."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        80
+       ]
+      },
+      "why": "That is the percent for the days with observers in plain view."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-6",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the gap between the two kinds of days suggest?",
+   "stimulus": "descriptive-research-s2",
+   "options": [
+    "People act differently when they notice that they are watched",
+    "People at the park became more careless over the summer",
+    "The two students disagree about what counts as trash",
+    "Large groups leave more trash than small groups do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is an observer effect. It is why naturalistic observers try not to be noticed.",
+    "options": [
+     "Right: 10% in plain view and 35% unnoticed.",
+     "The table does not order the days in time.",
+     "The same students worked on both kinds of days.",
+     "The table says nothing about the size of the groups."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-7",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which days give the better picture of what people usually do at the tables?",
+   "stimulus": "descriptive-research-s2",
+   "options": [
+    "The days in plain view, because people behaved better",
+    "Both equally, so the two should be added together",
+    "Neither, since people should be studied in a laboratory",
+    "The unnoticed days, because nobody was acting for an audience"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The aim is to see what would have happened anyway.",
+    "options": [
+     "\"Better\" manners are not the goal. A true picture is.",
+     "Adding them would mix usual behavior with behavior for an audience.",
+     "Studying people in ordinary places is the strength of this method.",
+     "Right: being unnoticed keeps behavior natural."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-8",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Can this study tell us <i>why</i> groups leave trash?",
+   "stimulus": "descriptive-research-s2",
+   "options": [
+    "Yes, because it was done in a natural place",
+    "No, because it records behavior without testing causes",
+    "Yes, because it uses percentages",
+    "No, because 200 groups are too few to learn from"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good descriptions are where good explanations begin.",
+    "options": [
+     "A natural place shows what people do. Reasons need another kind of study.",
+     "Right: description answers \"what\" and \"how often\", not \"why\".",
+     "Percentages describe. They do not explain.",
+     "Two hundred groups show a lot about how often it happens."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-9",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name each method.",
+   "stimulus": "descriptive-research-s3",
+   "why": {
+    "correct": "One in depth, many by questions, or many by watching."
+   },
+   "specific": {
+    "frame": "Vera is doing a ___, Will is doing a ___ and Xena is doing ___.",
+    "slots": {
+     "a": {
+      "label": "Vera",
+      "options": [
+       "case study",
+       "survey",
+       "naturalistic observation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A survey asks many people the same questions. Vera studies one person in depth.",
+       "2": "Vera interviews the keeper and reads records. That is more than watching."
+      }
+     },
+     "b": {
+      "label": "Will",
+      "options": [
+       "survey",
+       "case study",
+       "naturalistic observation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nine hundred people cannot be studied in depth with 15 questions.",
+       "2": "Will does not watch anyone. He relies on their answers."
+      }
+     },
+     "c": {
+      "label": "Xena",
+      "options": [
+       "naturalistic observation",
+       "a survey",
+       "a case study"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Xena asks nothing.",
+       "2": "Xena looks at many people, a little at a time, in their usual place."
+      }
+     }
+    },
+    "model": "Vera is doing a case study, Will is doing a survey and Xena is doing naturalistic observation."
+   }
+  },
+  {
+   "id": "ips-descriptive-research-10",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vera finds that the keeper talks to the radio for company. What is the main limit of this finding?",
+   "stimulus": "descriptive-research-s3",
+   "options": [
+    "It is not real evidence, because it is about feelings",
+    "It is not worth writing up, because the keeper is unusual",
+    "One person may not be like other night workers",
+    "Eight months are too short to learn about a person"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A case study can suggest ideas. Other methods must check whether they hold for others.",
+    "options": [
+     "What the keeper does was recorded over eight months. That is evidence.",
+     "Unusual cases are often the reason for a case study.",
+     "Right: depth is gained, and breadth is lost.",
+     "Eight months allow far more depth than most studies have."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-11",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Will’s survey asks, \"Do you ever feel lonely at work?\" Many workers may feel lonely but answer no. Which problem is this?",
+   "stimulus": "descriptive-research-s3",
+   "options": [
+    "The observer effect, since they are seen by Will",
+    "Hindsight bias, since they look back on their nights",
+    "The Barnum effect, since the question is short",
+    "Social desirability bias, since \"no\" looks stronger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Promising that answers are anonymous, and asking in a neutral way, makes honest answers easier.",
+    "options": [
+     "He does not watch them. They answer on their phones.",
+     "That is the feeling of having known an outcome in advance.",
+     "That concerns vague descriptions that seem personal.",
+     "Right: people shade their answers toward what looks good."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-12",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could Xena learn that Will cannot?",
+   "stimulus": "descriptive-research-s3",
+   "options": [
+    "How lonely the workers say that they are",
+    "What the workers do, even if they are unaware of it",
+    "What the workers dream about at home",
+    "Whether night work causes loneliness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Self-reports show what people say. Observation shows what they do.",
+    "options": [
+     "That is what Will’s questions show.",
+     "Right: watching catches behavior that people forget or would not report.",
+     "Nobody can see that from a diner seat.",
+     "Neither study can show a cause."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-13",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do case studies, surveys and naturalistic observation have in common?",
+   "options": [
+    "They describe behavior without changing anything",
+    "They study one person at a time and in great depth",
+    "They ask people to report on their own lives",
+    "They show which event caused which behavior"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Descriptive research takes the world as it finds it.",
+    "options": [
+     "Right: all three are descriptive methods.",
+     "That is true of case studies only.",
+     "Naturalistic observation asks nothing.",
+     "Describing is not enough to show a cause."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-14",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A surgeon’s patient lost the ability to form new lasting memories after an operation. Scientists studied him for 50 years. Why was this a case study and not a survey?",
+   "options": [
+    "Because his memory was measured with numbers",
+    "Because he was studied in his own home",
+    "Because one rare person was studied in depth",
+    "Because he gave wrong answers to questions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The patient was Henry Molaison, known as H.M. until his death in 2008. You will meet him again in the chapter on memory.",
+    "options": [
+     "Case studies may include many measurements.",
+     "He was mostly studied in laboratories, and the place does not decide the method.",
+     "Right: nobody could damage healthy memories on purpose, so one rare case taught a great deal.",
+     "The accuracy of answers does not make a method a case study."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-15",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would make a survey about drinking alcohol more honest? Select all that apply.",
+   "options": [
+    "Let people answer without giving their names",
+    "Have a boss read each answer aloud",
+    "Ask, \"You do not drink too much, do you?\"",
+    "Ask how many drinks they had on each of the last 7 days"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Privacy, neutral words and specific questions all help.",
+    "options": [
+     "Right: fewer people hide the truth when nobody can link it to them.",
+     "That adds pressure to look good.",
+     "The wording pushes toward \"no\".",
+     "Right: a specific question is easier to answer correctly than \"Do you drink a lot?\""
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-16",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which question is naturalistic observation the best method? Select all that apply.",
+   "options": [
+    "What do parents remember about their first day at school?",
+    "How has one very rare brain injury changed a man’s life?",
+    "How often do strangers help each other with bags at a station?",
+    "What do adults think about a new tax?"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Choose it when the behavior is visible and happens in a place where you can watch without intruding.",
+    "options": [
+     "Memories must be asked about.",
+     "A case study fits a single rare case.",
+     "Right: it happens in public, and you can count it.",
+     "An opinion cannot be seen. A survey fits."
+    ]
+   }
+  },
+  {
+   "id": "ips-descriptive-research-17",
+   "unit": "research-methods",
+   "topic": "descriptive-research",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a survey, 72% of 650 adults say that they always wash their hands after using a public restroom. In one restroom, unnoticed observers saw 129 of 300 adults do so. How many percentage points apart are the two results?",
+   "why": {
+    "correct": "129 ÷ 300 = 43%. 72 − 43 = 29 points. Self-reports and behavior can lie far apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      72,
+      {
+       "fn": "pct",
+       "args": [
+        129,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 43,
+      "why": "That is the observed percent. Now subtract it from the 72% who said so."
+     }
+    ]
+   }
+  }
+ ]
+}
