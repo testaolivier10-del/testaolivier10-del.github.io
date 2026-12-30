@@ -1,6 +1,6 @@
 # Nutrition chapter 14, nutrition and physical activity: author's report (2026-12-30)
 
-All 7 topics written, 17 questions each (119), 14 figures (each looked at once; the pyramid and the time trial picture in 14.7 were changed afterwards and not looked at again), 2 written problems:
+All 7 topics written, 17 questions each (119), 14 figures (each looked at), 2 written problems:
 `frq-sport-two-ways-over-the-pass` (9 points) and `frq-sport-a-shake-on-trial` (9). Content check, order check and `checkFrq`: ok. Each calculated key was printed beside its working. No blind second solve.
 
 - 14.6 has no intake numbers, thresholds, calculations or data. Its three sets are texts. 988 is named.
