@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "fitness-benefits-s1": {
+   "kind": "quantitative",
+   "title": "Who moves enough?",
+   "text": "Adults who met the aerobic guideline in their free time.",
+   "source": "CDC, National Center for Health Statistics, Data Brief 555 (April 2026), National Health Interview Survey 2024",
+   "table": {
+    "caption": "Aerobic activity of US adults in free time, 2024",
+    "cols": [
+     "Group",
+     "Share meeting the guideline"
+    ],
+    "rows": [
+     [
+      "All adults",
+      "47.2%"
+     ],
+     [
+      "18 to 34 years",
+      "54.0%"
+     ],
+     [
+      "65 years and older",
+      "38.4%"
+     ],
+     [
+      "Less than high school",
+      "32.3%"
+     ],
+     [
+      "Bachelor's degree or higher",
+      "58.5%"
+     ],
+     [
+      "With a disability",
+      "22.4%"
+     ],
+     [
+      "Without a disability",
+      "49.8%"
+     ]
+    ]
+   }
+  },
+  "fitness-benefits-s2": {
+   "kind": "quantitative",
+   "title": "Four activities, one yardstick",
+   "text": "One MET is about 1 kcal for each kilogram of body weight in an hour. The people here weigh 60 kg.",
+   "source": "Typical values, rounded from the Compendium of Physical Activities",
+   "table": {
+    "caption": "Effort of four activities in MET (rounded)",
+    "cols": [
+     "Activity",
+     "MET"
+    ],
+    "rows": [
+     [
+      "Sitting and reading",
+      "1.3"
+     ],
+     [
+      "Walking at a brisk pace",
+      "4"
+     ],
+     [
+      "Mowing with a push mower",
+      "5.5"
+     ],
+     [
+      "Running, 6 miles an hour",
+      "10"
+     ]
+    ]
+   }
+  },
+  "fitness-benefits-s3": {
+   "kind": "quantitative",
+   "title": "Sixteen weeks in a warehouse",
+   "text": "A company offers a program to 120 workers with slightly high blood pressure. Half are chosen by lot to start now, the others wait.",
+   "invented": true,
+   "table": {
+    "caption": "Changes after a program of walking and strength work (invented data for practice)",
+    "cols": [
+     "Average after 16 weeks",
+     "Program",
+     "Waiting"
+    ],
+    "rows": [
+     [
+      "Change in upper blood pressure (mm Hg)",
+      "−6",
+      "−1"
+     ],
+     [
+      "Change in body weight (kg)",
+      "−0.8",
+      "0.0"
+     ],
+     [
+      "Time to climb six floors (seconds)",
+      "−14",
+      "−1"
+     ],
+     [
+      "Hours of sleep a night",
+      "+0.4",
+      "+0.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fitness-benefits-1",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points do adults with a bachelor's degree differ from adults without a high school diploma?",
+   "stimulus": "fitness-benefits-s1",
+   "why": {
+    "correct": "$58.5 - 32.3 = 26.2$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      58.5,
+      32.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        58.5,
+        47.2
+       ]
+      },
+      "why": "That compares with all adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-2",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a town of 9,000 people aged 65 and older, how many would not meet the guideline if the national share holds?",
+   "stimulus": "fitness-benefits-s1",
+   "why": {
+    "correct": "$1 - 0.384 = 0.616$, and $9000 \\times 0.616 = 5544$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.384
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9000,
+        0.384
+       ]
+      },
+      "why": "These people do meet it. The question asks for the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-3",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The survey asks about free time. Which group is most likely to look less active than it is?",
+   "stimulus": "fitness-benefits-s1",
+   "options": [
+    "Office workers who run after work",
+    "Retired people",
+    "Roofers and movers",
+    "Students, because sport in a club does not count as free time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Part of the gap between education groups may come from this.",
+    "options": [
+     "Their running is counted.",
+     "They have no work that would be left out.",
+     "Right: their work is hard, and it is not counted.",
+     "A club sport is free time."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-4",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of the gap between people with and without a disability?",
+   "stimulus": "fitness-benefits-s1",
+   "options": [
+    "People with a disability gain nothing from activity",
+    "Places, programs and costs may keep people out",
+    "Activity causes disability",
+    "People with a disability do not care about health, as the low share proves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The table counts people. It does not ask why.",
+    "options": [
+     "The guidelines name benefits for them as well.",
+     "Right: the table shows a gap, and barriers are a likely part of the reason.",
+     "The table cannot show a cause.",
+     "A share does not show a motive."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-5",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilocalories does an adult of 60 kg use in 45 minutes of brisk walking?",
+   "stimulus": "fitness-benefits-s2",
+   "why": {
+    "correct": "$4 \\times 60 = 240$ kcal an hour, and $240 \\times 0.75 = 180$ kcal in 45 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        60
+       ]
+      },
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        60
+       ]
+      },
+      "why": "That is a full hour. 45 minutes is 0.75 of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          60
+         ]
+        },
+        45
+       ]
+      },
+      "why": "Bring the 45 minutes into hours: 0.75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-6",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Moderate intensity means 3 to 5.9 MET, and vigorous means 6 or more. Which activity is vigorous?",
+   "stimulus": "fitness-benefits-s2",
+   "options": [
+    "Mowing with a push mower",
+    "Running at 6 miles an hour",
+    "Brisk walking",
+    "Sitting and reading, if the book is exciting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a person who is unfit, brisk walking can still feel hard.",
+    "options": [
+     "5.5 MET is just below the line.",
+     "Right: 10 MET.",
+     "4 MET is moderate.",
+     "1.3 MET is hardly above rest."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-7",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One minute of vigorous activity counts as two moderate minutes. Lea walks briskly for 90 minutes a week and runs for 35. What is her total in moderate minutes?",
+   "stimulus": "fitness-benefits-s2",
+   "why": {
+    "correct": "$90 + 2 \\times 35 = 160$ minutes, which is above 150."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      90,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        90,
+        35
+       ]
+      },
+      "why": "Vigorous minutes count twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-8",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The body weight hardly changed. What does that tell you about the program?",
+   "stimulus": "fitness-benefits-s3",
+   "options": [
+    "Health can improve without weight loss",
+    "The program failed",
+    "The workers were probably not honest about their training",
+    "Blood pressure depends on weight alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is one of the most useful findings about activity.",
+    "options": [
+     "Right: blood pressure, stamina and sleep all moved.",
+     "Three measures improved more than in the waiting group.",
+     "Better climbing times speak against that.",
+     "Then it could not have fallen by this much."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-9",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the 6 mm Hg can be put down to the program?",
+   "stimulus": "fitness-benefits-s3",
+   "options": [
+    "The full 6",
+    "About 7",
+    "Nothing, since blood pressure changes each day",
+    "About 5"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The waiting group shows what would have happened anyway.",
+    "options": [
+     "The waiting group also changed a little.",
+     "The two changes are not added.",
+     "The average of 60 people is steadier than that.",
+     "Right: the waiting group fell by 1 without it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-10",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "After 16 weeks the workers stop. What will probably happen to their stamina?",
+   "stimulus": "fitness-benefits-s3",
+   "options": [
+    "It stays for life",
+    "It goes on rising for a year",
+    "It fades within weeks to months",
+    "It falls below the level before the program, because the heart has been worn out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a bit of activity each week builds, inactivity takes away.",
+    "options": [
+     "Fitness has to be renewed.",
+     "Without the work there is no reason for it.",
+     "Right: the body adapts back to what is asked of it.",
+     "Training does not wear out a healthy heart."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-11",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the US guidelines advise for adults in a week?",
+   "options": [
+    "60 minutes of vigorous activity each day and no strength work",
+    "10,000 steps a day and one day of rest",
+    "150 to 300 minutes of moderate activity, and strength work on 2 days",
+    "30 minutes a week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "75 to 150 minutes of vigorous activity count the same. The guidelines date from 2018.",
+    "options": [
+     "The hour a day is for children, and it includes several kinds.",
+     "The number of steps is not in the guidelines.",
+     "Right: this is the 2018 edition.",
+     "That is far less than advised, though it is better than nothing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-12",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Amir lifts the same two bags of 5 kg ten times each day for a year. After two months he stops getting stronger. Why?",
+   "options": [
+    "He lifts too often to build any muscle",
+    "The load no longer asks more of him than he is used to",
+    "Muscles grow for two months in a lifetime",
+    "He should have lifted at night, since muscles are built from the food of the evening meal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the idea of progressive overload.",
+    "options": [
+     "He did build strength at first.",
+     "Right: progress needs a slowly growing demand.",
+     "They can adapt at any age.",
+     "The time of day matters little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-13",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest a body needs 5,000 mL of blood a minute. An untrained heart moves 70 mL with each beat, a trained one 100 mL. How many beats a minute does the trained heart save?",
+   "why": {
+    "correct": "$\\frac{5000}{70} = 71$ beats against $\\frac{5000}{100} = 50$ beats. It saves about 21 beats a minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5000,
+        70
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the pulse of the trained heart. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-14",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman of 74 is healthy, walks each day and is afraid of falling. What is the best addition?",
+   "options": [
+    "Strength and balance work",
+    "A second daily walk of the same kind",
+    "Rest, to save her joints",
+    "Swimming in place of walking, since in water her bones are loaded more than on land"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For older adults the guidelines add balance training to the advice for all adults.",
+    "options": [
+     "Right: strong legs and practice in balance prevent falls.",
+     "It is good for the heart and trains balance less.",
+     "Rest weakens muscle and bone.",
+     "Water takes load off the bones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-15",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects can be felt or measured after a single session of brisk activity? Select all that apply.",
+   "options": [
+    "Lower blood pressure for some hours",
+    "Better sleep that night",
+    "Denser bones",
+    "A larger heart muscle"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Less anxiety and better use of insulin follow a single session too.",
+    "options": [
+     "Right: it can last most of the day.",
+     "Right: the CDC lists this among the direct effects.",
+     "Not right: bone needs months.",
+     "Not right: this takes long training."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-16",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which activity trains bones best? Select all that apply.",
+   "options": [
+    "Jumping rope",
+    "Swimming",
+    "Stretching",
+    "Sitting in a sauna"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Walking and strength work load bones as well. Bones answer to load, as muscles do.",
+    "options": [
+     "Right: each landing loads the bones.",
+     "Not right: water carries the body. It is good for the heart.",
+     "Not right: it puts little load on bones.",
+     "Not right: there is no load at all."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fitness-benefits-17",
+   "unit": "sports-nutrition",
+   "topic": "fitness-benefits",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I exercise for an hour each morning, so ten hours of sitting do me no harm.\" What does the evidence say?",
+   "options": [
+    "Right, sitting has no link with health",
+    "The hour is wasted, since sitting cancels it",
+    "Sitting is harmful for office workers, while people who sit to watch TV are not affected by it",
+    "The hour offsets much of the risk, and moving more still helps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first line of the guidelines is: move more and sit less.",
+    "options": [
+     "It has one.",
+     "Active people have a lower risk.",
+     "Both kinds of sitting have been studied.",
+     "Right: long sitting is linked with heart disease, most of all in people who move little."
+    ]
+   }
+  }
+ ]
+}
