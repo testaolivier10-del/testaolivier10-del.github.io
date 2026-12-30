@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "education-inequality-s1": {
+   "kind": "quantitative",
+   "title": "The richest and the poorest fifth",
+   "text": "The United Nations compares children of the poorest fifth of families with those of the richest fifth. A ratio of 1 would mean that both complete a level equally often.",
+   "source": "United Nations, The Sustainable Development Goals Report 2026, Goal 4",
+   "table": {
+    "caption": "School completion in the world, poorest to richest",
+    "cols": [
+     "Level completed",
+     "Poorest compared with richest"
+    ],
+    "rows": [
+     [
+      "Primary",
+      "0.91"
+     ],
+     [
+      "Lower secondary",
+      "0.68"
+     ],
+     [
+      "Upper secondary",
+      "0.34"
+     ]
+    ]
+   }
+  },
+  "education-inequality-s2": {
+   "kind": "quantitative",
+   "title": "Two districts, one state",
+   "text": "School districts in an invented state raise part of their money through a tax on local homes.",
+   "invented": true,
+   "table": {
+    "caption": "Paying for school (invented data for practice)",
+    "cols": [
+     "",
+     "Lakeside",
+     "Millbrook"
+    ],
+    "rows": [
+     [
+      "Taxable property for each pupil",
+      "\\$900,000",
+      "\\$300,000"
+     ],
+     [
+      "Local tax rate",
+      "1.0%",
+      "2.0%"
+     ],
+     [
+      "State aid for each pupil",
+      "\\$3,000",
+      "\\$6,500"
+     ]
+    ]
+   }
+  },
+  "education-inequality-s3": {
+   "kind": "quantitative",
+   "title": "Across one summer",
+   "text": "Researchers in an invented city tested the same children three times on one scale.",
+   "invented": true,
+   "table": {
+    "caption": "Average reading points (invented data for practice)",
+    "cols": [
+     "Group",
+     "September, grade 1",
+     "June, grade 1",
+     "September, grade 2"
+    ],
+    "rows": [
+     [
+      "Higher income",
+      "40",
+      "90",
+      "95"
+     ],
+     [
+      "Lower income",
+      "30",
+      "78",
+      "74"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-education-inequality-1",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do many scholars prefer the term opportunity gap to achievement gap?",
+   "options": [
+    "It points to conditions and not to children",
+    "It is a smaller number",
+    "It shows that children learn at the same speed",
+    "It applies to colleges, and achievement gap to schools"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both terms have a use. One describes the results, the other asks where they come from.",
+    "options": [
+     "Right: results are where unequal chances show up.",
+     "It is not a number at all. It names something else.",
+     "The term makes no claim about speed.",
+     "Both are used for each level."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-2",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose 75 of 100 children from the richest fifth complete upper secondary school. About how many of 100 from the poorest fifth would?",
+   "stimulus": "education-inequality-s1",
+   "why": {
+    "correct": "$75 \\times 0.34 = 25.5$, so about 25 or 26."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      75,
+      0.34
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "The ratio compares the two groups. It is not a share of all poor children."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        75,
+        0.68
+       ]
+      },
+      "why": "That is the ratio for lower secondary school."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-3",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the ratio from the first level to the last?",
+   "stimulus": "education-inequality-s1",
+   "options": [
+    "Poor children catch up as they get older",
+    "The ratio stays about the same",
+    "Inequality grows with each level",
+    "Fewer rich children finish upper secondary school than primary school, so the gap closes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fees, books, distance, a wage that is needed at home, an early marriage: the costs rise with age.",
+    "options": [
+     "Then the ratio would move toward 1.",
+     "It falls from 0.91 to 0.34.",
+     "Right: the poorest fall behind at each step.",
+     "Both groups thin out, and the poorest far more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-4",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ratio for primary school is close to 1. Does this show that poor and rich children learn equally much there?",
+   "stimulus": "education-inequality-s1",
+   "options": [
+    "Yes, since finishing means having learned",
+    "No, it counts who finishes",
+    "Yes, because the same exam is used in each country",
+    "No, because the richest fifth do not attend primary school"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Access and learning are two questions. The first is much closer to being solved than the second.",
+    "options": [
+     "In many countries a large share of children finish primary school without reading a simple text well.",
+     "Right: a child can finish and still read poorly.",
+     "There is no such exam behind these figures.",
+     "They attend it, in public or private schools."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-5",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much money for each pupil does Millbrook have, local tax and state aid together?",
+   "stimulus": "education-inequality-s2",
+   "why": {
+    "correct": "$300{,}000 \\times 0.02 = 6{,}000$. With state aid: $6{,}000 + 6{,}500 = \\$12{,}500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        300000,
+        0.02
+       ]
+      },
+      6500
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6000,
+      "why": "That is the local tax alone. Add the state aid."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          900000,
+          0.01
+         ]
+        },
+        3000
+       ]
+      },
+      "why": "That is Lakeside. Use the column for Millbrook."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-6",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Millbrook taxes itself twice as hard as Lakeside. Why does it still raise less from its own homes?",
+   "stimulus": "education-inequality-s2",
+   "options": [
+    "Its people do not care about schools",
+    "State aid lowers the value of homes",
+    "It has more pupils, and the table counts the money for the whole district",
+    "Its homes are worth a third as much"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the United States localities and states each pay a little under half, and the federal government roughly a tenth, with large differences between states.",
+    "options": [
+     "They accept double the tax rate.",
+     "Aid is paid to schools and is not taken from homes.",
+     "The figures are for each pupil, so size is already dealt with.",
+     "Right: twice the rate on a third of the value gives two thirds of the money."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-7",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which policy would change the link between local house prices and school money most directly?",
+   "stimulus": "education-inequality-s2",
+   "options": [
+    "Lakeside gives its schools a new name",
+    "Parents in Millbrook are asked to volunteer",
+    "The state pays more and local taxes less",
+    "Both districts give the same test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several states have moved this way after lawsuits. Opponents fear a loss of local control. Studies of such reforms found that more money, spent well, raised results, above all for poorer children.",
+    "options": [
+     "Names move no money.",
+     "It may help, and the tax base stays as it is.",
+     "Right: a pupil's money would then depend less on the street.",
+     "This measures a gap. It does not pay for closing it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-8",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did the gap between the two groups change from June to the next September?",
+   "stimulus": "education-inequality-s3",
+   "why": {
+    "correct": "June: $90 - 78 = 12$. September: $95 - 74 = 21$. The gap grew by $21 - 12 = 9$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        74
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        78
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the size of the gap in September. The question asks how much it changed."
+     },
+     {
+      "value": 12,
+      "why": "That is the gap in June."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-9",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the gap in September of grade 2 was already there when the children entered grade 1?",
+   "stimulus": "education-inequality-s3",
+   "why": {
+    "correct": "At the start: $40 - 30 = 10$. At the end: $95 - 74 = 21$. $\\frac{10}{21} = 47.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        30
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        74
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the gap at the start in points. Divide it by the gap at the end."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        21
+       ]
+      },
+      "why": "You used the gap in June. The question asks about the day they entered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-10",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the three columns suggest about school and home?",
+   "stimulus": "education-inequality-s3",
+   "options": [
+    "Schools produce the whole gap",
+    "Lower-income children do not learn at school",
+    "Summer has no effect on either group, since tests measure what was learned in class",
+    "The gap grew mostly over the summer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real studies agree that part of the gap is there at the start of school. They disagree on how much summers add, and newer tests show a smaller effect.",
+    "options": [
+     "The children differed by 10 points when school began.",
+     "They gained nearly as much as the others.",
+     "The groups moved apart between June and September.",
+     "Right: in the school year the groups gained 50 and 48 points."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-11",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Coleman Report of 1966 found that family background went with test scores more strongly than school money did. A mayor concludes, \"So money for schools is wasted.\" What is wrong with this?",
+   "options": [
+    "The report was written by politicians",
+    "Family background was not measured in the report",
+    "A weaker link is not a zero link",
+    "The mayor should have used a report on another country, since schools differ from place to place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Later studies that followed changes in school money over time found gains in schooling and in later pay.",
+    "options": [
+     "It was led by a sociologist and based on some 600,000 pupils.",
+     "It was measured, and it was the main finding.",
+     "Right: and in 1966 few schools for poor children had been given much more money.",
+     "That is not the slip. The step from \"less\" to \"nothing\" is."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-12",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2020-21 more than a third of American public school pupils attended a school in which 75% or more of the pupils were of one race or ethnic group (GAO, 2022). The laws that required segregation ended long ago. Which explanation comes from chapter 11?",
+   "options": [
+    "A new federal law separates pupils by race",
+    "Pupils are assigned by address",
+    "Children choose friends who are like them",
+    "The pupils of these schools have refused to be mixed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same report found that some richer and whiter neighborhoods had broken away from their districts to form new ones.",
+    "options": [
+     "Such laws have been void since 1954.",
+     "Right: homes are segregated, and the school map copies the housing map. This is de facto segregation.",
+     "They tend to, and that happens inside a school.",
+     "Most were assigned and not asked."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-13",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the Supreme Court decide in Brown v. Board of Education in 1954?",
+   "options": [
+    "Separate public schools are unequal",
+    "Schools for Black and white children need the same number of books",
+    "Private schools are against the law",
+    "Each school has to mirror the racial makeup of the country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many districts resisted for years. Segregation fell sharply after the late 1960s, most of all in the South.",
+    "options": [
+     "Right: school segregation by law broke the promise of equal protection.",
+     "That would have kept the old rule of \"separate but equal\". The Court dropped it.",
+     "The case was about public schools.",
+     "The decision ended separation by law and set no such quota."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-14",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Alondra is good at school. At sixteen she works twenty-five hours a week, because her father's hours were cut. Her grades drop, and a counselor notes \"lost motivation\". What does this note miss?",
+   "options": [
+    "Working teaches responsibility",
+    "Counselors are not allowed to write notes",
+    "Girls lose interest in school at sixteen",
+    "A family's money problem became a grade"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The note puts the trouble inside the person. Mills would ask how many pupils in the building work the same hours.",
+    "options": [
+     "It may. It does not explain the grades or the note.",
+     "They are.",
+     "There is no such rule, and girls get better grades on average.",
+     "Right: the cause lies in lost pay, not in her will."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-15",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A country ends school fees. In three years the number of children in school rises by half, and average reading scores fall. A minister calls the reform a failure. What does the minister overlook?",
+   "options": [
+    "Reading scores have nothing to do with school",
+    "Fees should have been raised in place of being ended",
+    "Many of the new pupils would not have been tested before",
+    "The rise by half is too small to matter for an average"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Crowded classes may have lowered learning too. To find out, compare children who would have been in school either way.",
+    "options": [
+     "They do. The group behind the average has changed.",
+     "This is a policy wish and not an answer to the puzzle.",
+     "Right: the average fell because more children are now counted.",
+     "A rise by half is large enough to move it a good deal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-16",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings describe an opportunity gap and not an achievement gap? Select all that apply.",
+   "options": [
+    "In one school a third of the math teachers have no training in math",
+    "Pupils of one school score 20 points lower on a test",
+    "One district offers physics and another does not",
+    "Fewer pupils of one group graduate on time"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The two are linked. Naming them apart helps to look for causes.",
+    "options": [
+     "Right: this is about what pupils are given.",
+     "Not right: this is a result.",
+     "Right: a course that does not exist cannot be taken.",
+     "Not right: graduation is a result as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-inequality-17",
+   "unit": "education",
+   "topic": "education-inequality",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on gaps, money and the law.",
+   "why": {
+    "correct": "Results, money, law."
+   },
+   "specific": {
+    "frame": "A difference in test scores between groups is an ___ gap. Money spent in a year divided by the number of children in school is ___ spending. The case that struck down separate schools by law is ___ v. Board of Education.",
+    "slots": {
+     "a": {
+      "label": "Scores",
+      "options": [
+       "achievement",
+       "opportunity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about conditions such as teachers and books."
+      }
+     },
+     "b": {
+      "label": "Money",
+      "options": [
+       "per-pupil",
+       "conspicuous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is Veblen's word for buying things to show off."
+      }
+     },
+     "c": {
+      "label": "1954",
+      "options": [
+       "Brown",
+       "Coleman",
+       "Loving"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the name of a report from 1966.",
+       "2": "That case, of 1967, was about marriage."
+      }
+     }
+    },
+    "model": "A difference in test scores between groups is an achievement gap. Money spent in a year divided by the number of children in school is per-pupil spending. The case that struck down separate schools by law is Brown v. Board of Education."
+   }
+  }
+ ]
+}
