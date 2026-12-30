@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "language-structure-s1": {
+   "kind": "quantitative",
+   "title": "Letters are not sounds",
+   "text": "English spelling hides how many sounds a word has. \"Ph\" stands for one sound, and \"x\" for two (k and s).",
+   "source": "LevlPrep, standard American pronunciation",
+   "table": {
+    "caption": "Letters and sounds in four English words",
+    "cols": [
+     "Word",
+     "Letters",
+     "Sounds"
+    ],
+    "rows": [
+     [
+      "shoe",
+      "4",
+      "sh, oo"
+     ],
+     [
+      "knee",
+      "4",
+      "n, ee"
+     ],
+     [
+      "fox",
+      "3",
+      "f, o, k, s"
+     ],
+     [
+      "thick",
+      "5",
+      "?"
+     ]
+    ]
+   }
+  },
+  "language-structure-s2": {
+   "kind": "quantitative",
+   "title": "A small made-up language",
+   "text": "A linguist writes down words and sentences of a language that was invented for this exercise.",
+   "invented": true,
+   "table": {
+    "caption": "Words and sentences (invented data for practice)",
+    "cols": [
+     "Expression",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "lomi",
+      "bird"
+     ],
+     [
+      "lomika",
+      "birds"
+     ],
+     [
+      "talomi",
+      "small bird"
+     ],
+     [
+      "benu",
+      "fish"
+     ],
+     [
+      "rovi lomi benu",
+      "the bird sees the fish"
+     ],
+     [
+      "rovi benu lomi",
+      "the fish sees the bird"
+     ]
+    ]
+   }
+  },
+  "language-structure-s3": {
+   "kind": "text",
+   "title": "Three patients after a stroke",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>A speech therapist shows each patient a picture: a boy on a stool reaches for a jar while water runs over the edge of a sink.</p><p><b>Mr. Abel</b> speaks with great effort. \"Boy... stool. Uh... jar. Water... floor.\" He nods when the therapist says, \"The boy may fall.\" He is upset that the words do not come.</p><p><b>Ms. Brandt</b> speaks quickly and with a normal melody. \"Well, he is doing the fenner up there and it goes all along where she put the morning.\" Asked to point to the sink, she smiles and goes on talking.</p><p><b>Mr. Castro</b> says, \"The boy wants a jar, and the sink is overflowing.\" His right arm is weak.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-language-structure-1",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a phoneme?",
+   "options": [
+    "A rule for the order of words",
+    "The smallest sound unit that can change a word",
+    "The smallest unit that has a meaning",
+    "A letter of the alphabet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A phoneme has no meaning of its own, but it makes a difference to meaning.",
+    "options": [
+     "That belongs to syntax.",
+     "Right: swap the first sound of \"ship\" and you get \"chip\".",
+     "That is a morpheme.",
+     "Letters and sounds do not match one to one. \"Sh\" is two letters and one sound."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-2",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many phonemes does \"thick\" have?",
+   "stimulus": "language-structure-s1",
+   "why": {
+    "correct": "The sounds are th, i and k. \"Th\" is one sound, and so is \"ck\": 3 phonemes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "phonemes",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the number of letters."
+     },
+     {
+      "value": 4,
+      "why": "Count \"th\" as one sound and \"ck\" as one sound."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-3",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more phonemes than letters does \"fox\" have?",
+   "stimulus": "language-structure-s1",
+   "why": {
+    "correct": "It has 4 sounds and 3 letters, so 1 more. The letter x stands for two sounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of sounds. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-4",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair of words differs in exactly one phoneme?",
+   "stimulus": "language-structure-s1",
+   "options": [
+    "\"Shoe\" and \"hoes\"",
+    "\"Fox\" and \"box office\"",
+    "\"Thick\" and \"thicker\"",
+    "\"Knee\" and \"tea\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Say the words aloud and ignore the spelling.",
+    "options": [
+     "These share letters, yet the sounds sh-oo and h-o-z are quite different.",
+     "\"Office\" adds several sounds.",
+     "A sound group is added at the end. Nothing is swapped.",
+     "Right: n-ee and t-ee. The spelling looks very different, but one sound changes."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-5",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many morphemes does the word for \"small birds\", <i>talomika</i>, have?",
+   "stimulus": "language-structure-s2",
+   "why": {
+    "correct": "<i>Ta</i> means small, <i>lomi</i> means bird, and <i>ka</i> marks more than one: 3 morphemes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "morphemes",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "It is one word, but it has several parts with a meaning."
+     },
+     {
+      "value": 4,
+      "why": "Syllables are not morphemes. \"Lomi\" has two syllables and one meaning."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-6",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would you say \"the small fish sees the birds\"?",
+   "stimulus": "language-structure-s2",
+   "options": [
+    "<i>tabenu rovi lomika</i>",
+    "<i>rovi lomika tabenu</i>",
+    "<i>rovi benuta lomika</i>",
+    "<i>rovi tabenu lomika</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You have just built a sentence that is not in the table. That is generativity.",
+    "options": [
+     "This is English word order. In this language the verb comes first.",
+     "This says that the birds see the small fish.",
+     "\"Ta\" goes in front of the noun, as in <i>talomi</i>.",
+     "Right: verb first, then the one who sees, then the one who is seen."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-7",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The last two sentences of the table have the same words. What makes the meaning change?",
+   "stimulus": "language-structure-s2",
+   "options": [
+    "The morpheme <i>ka</i>, which marks the plural",
+    "Syntax: the order shows who sees whom",
+    "The phonemes, since the words sound different in each sentence",
+    "Pragmatics: the speaker is being polite in one of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Not all languages use order for this. Some mark the role of a noun with an ending.",
+    "options": [
+     "Neither sentence contains it.",
+     "Right: the first noun after the verb is the one who sees.",
+     "The three words are the same in both.",
+     "Nothing shows the situation or the speaker."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-8",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Mr. Abel have?",
+   "stimulus": "language-structure-s3",
+   "options": [
+    "No aphasia, but a weak arm on the right side",
+    "Broca's aphasia",
+    "A loss of hearing",
+    "Wernicke's aphasia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Damage around Broca's area in the left frontal lobe is the usual cause. For lasting trouble the damage has to reach beyond the area itself.",
+    "options": [
+     "That fits Mr. Castro.",
+     "Right: slow, broken speech with few small words, while understanding is fairly good.",
+     "He reacts correctly to what the therapist says.",
+     "In that case speech flows but makes little sense, and understanding is poor."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-9",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observation points most clearly to poor understanding in Ms. Brandt?",
+   "stimulus": "language-structure-s3",
+   "options": [
+    "She speaks quickly",
+    "She smiles at the therapist during the conversation",
+    "Her speech has a normal melody",
+    "She does not point to the sink when asked"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good test of understanding asks for an action and not for words.",
+    "options": [
+     "Fast speech alone says nothing about understanding.",
+     "A smile is friendly and does not test understanding.",
+     "Melody can be intact while the meaning is lost.",
+     "Right: she could move, and the task needed no speech. She did not grasp the request."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-10",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mr. Abel's son says, \"He talks like a small child now, so he thinks like one.\" What is the best answer?",
+   "stimulus": "language-structure-s3",
+   "options": [
+    "Trouble with speaking is not a loss of intelligence",
+    "He will speak normally again within a few days",
+    "That is right, because thinking is nothing but speaking",
+    "That is right for Broca's aphasia but wrong for a weak arm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Families can help by giving time, asking yes or no questions and using pictures.",
+    "options": [
+     "Right: he understands the picture and the risk. He knows what he wants to say.",
+     "Recovery differs a lot and may take months of therapy.",
+     "His reactions show thinking without fluent speech.",
+     "Broca's aphasia harms speech production far more than understanding."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-11",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "At dinner the host says, \"Wow, it is getting late.\" The guests stand up and look for their coats. Which part of language did they use?",
+   "options": [
+    "Morphemes",
+    "Phonemes",
+    "Syntax",
+    "Pragmatics"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A remark about the clock can be a request.",
+    "options": [
+     "The meaning of the word parts does not explain why the guests got up.",
+     "They heard the sounds, but the sounds do not contain the hint.",
+     "The order of the words says that it is late. It does not say \"please go\".",
+     "Right: they understood what the host meant in that situation, which is more than the words say."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-12",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I photographed the tourist with the camera.\" Who has the camera? Why does this sentence have two meanings?",
+   "options": [
+    "The word \"camera\" has two different meanings that fit",
+    "Its words can be grouped in two ways",
+    "It breaks the rules of English",
+    "It has too many morphemes to be understood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We rarely notice such cases, since the situation tells us which reading is meant.",
+    "options": [
+     "It means the same thing both times.",
+     "Right: \"photographed with the camera\", or \"the tourist with the camera\". The syntax is open.",
+     "Both readings follow the rules.",
+     "The number of morphemes is ordinary."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-13",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bee dances in the hive, and the dance shows other bees the direction and the distance of food. Why do many scientists hesitate to call this a language?",
+   "options": [
+    "It carries no information about places far away from the hive",
+    "It has no sound, and a language needs sounds that can be heard and repeated",
+    "It cannot be used to build messages on new topics",
+    "The other bees do not react to it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Vervet monkeys have different calls for different predators, and some apes have learned many signs. How close this comes to language is debated. An open system of rules is what they lack or show weakly.",
+    "options": [
+     "That is exactly what it carries.",
+     "Sign languages have no sound either, and they are full languages.",
+     "Right: the dance is precise, but its subject is where something is. Human language has no such limit.",
+     "They do, and they often find the food."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-14",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A toy grammar has the rule: noun, verb, noun. It knows 12 nouns and 5 verbs, and a noun may be used twice. How many different sentences can it make?",
+   "why": {
+    "correct": "There are 12 choices for the first noun, 5 for the verb and 12 for the second noun: $12 \\times 5 \\times 12 = 720$ sentences from 17 words."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "sentences",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "You added the choices. Each choice can go with each other choice, so multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        5
+       ]
+      },
+      "why": "You left out the second noun."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-15",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many adults who grew up with Japanese find it hard to hear the difference between \"rock\" and \"lock\". What is the best explanation?",
+   "options": [
+    "Their ears are weaker for high sounds than those of other people",
+    "The two words mean the same thing in English",
+    "The two sounds do not separate words in Japanese",
+    "Japanese has no phonemes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each language sorts the same stream of sound in its own way. Practice can improve the ability later on.",
+    "options": [
+     "Their hearing is the same. The difference is in how the sounds are sorted.",
+     "A rock and a lock are different things.",
+     "Right: they are not two phonemes there, so there was no need to tell them apart.",
+     "Each spoken language has phonemes. The sets differ."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-16",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about sign languages such as American Sign Language are true? Select all that apply.",
+   "options": [
+    "They are the same in each country",
+    "They have their own syntax",
+    "Damage to the left hemisphere can cause aphasia in people who sign",
+    "They are gestures without rules"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Language is a system in the mind. Speech is one way to send it, and signs are another.",
+    "options": [
+     "There are many sign languages. ASL and British Sign Language are not understood by each other's users without learning.",
+     "Right: ASL has rules of its own and does not copy English word order.",
+     "Right: this shows that the left side serves language and not just speech.",
+     "Hand shape, place and movement combine by rules, much as sounds do in speech."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-structure-17",
+   "unit": "thinking-language",
+   "topic": "language-structure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "The sentence is by the linguist Noam Chomsky (1957), who used it to show that syntax and meaning are different things."
+   },
+   "specific": {
+    "frame": "\"Farmers\" has ___ morphemes. \"Colorless green ideas sleep furiously\" follows the rules of ___, but it makes no sense, so its ___ fails.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "3",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number of syllables. Farm, -er and -s each carry meaning."
+      }
+     },
+     "b": {
+      "label": "Rules of word order",
+      "options": [
+       "syntax",
+       "pragmatics"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pragmatics is about the use of language in a situation."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "semantics",
+       "phonology"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sounds of the sentence are fine."
+      }
+     }
+    },
+    "model": "Farm + er + s makes three morphemes. The famous sentence has good syntax and no sensible meaning."
+   }
+  }
+ ]
+}
