@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "kidney-disease-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "A silent disease",
+   "text": "Kidney disease often causes no complaints until late.",
+   "source": "CDC, Chronic Kidney Disease in the United States (fact sheet, March 2026)",
+   "table": {
+    "caption": "Chronic kidney disease in US adults",
+    "cols": [
+     "United States, August 2021 to August 2023",
+     ""
+    ],
+    "rows": [
+     [
+      "Adults with chronic kidney disease",
+      "14% (about 37 million)"
+     ],
+     [
+      "Adults with it who did not know (age 20 and over)",
+      "87%"
+     ],
+     [
+      "Among adults with diabetes",
+      "38%"
+     ],
+     [
+      "Among adults with high blood pressure",
+      "21%"
+     ]
+    ]
+   }
+  },
+  "kidney-disease-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Before and after the machine",
+   "text": "Ms. Quist has no kidney function left. Three times a week a machine cleans her blood. Here is one session.",
+   "invented": true,
+   "table": {
+    "caption": "One session of hemodialysis (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Weight (kg)",
+      "74.8",
+      "72.0"
+     ],
+     [
+      "Urea nitrogen in blood (mg/dL)",
+      "64",
+      "19"
+     ],
+     [
+      "Potassium (mmol/L)",
+      "5.8",
+      "3.9"
+     ],
+     [
+      "Phosphate (mg/dL)",
+      "6.4",
+      "3.1"
+     ]
+    ]
+   }
+  },
+  "kidney-disease-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Stones and calcium",
+   "text": "In Italy, 120 men who had had calcium oxalate stones more than once were placed by lot. One group ate little calcium. The other ate the usual amount of calcium with less salt and less animal protein. Both were told to drink plenty of water.",
+   "source": "Borghi and others, New England Journal of Medicine, 2002; percentages as summarized by MDedge",
+   "table": {
+    "caption": "Two diets against stones",
+    "cols": [
+     "",
+     "Low calcium",
+     "Usual calcium, less salt and animal protein"
+    ],
+    "rows": [
+     [
+      "New stone within five years",
+      "38%",
+      "20%"
+     ],
+     [
+      "Oxalate in urine",
+      "rose",
+      "fell"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-kidney-disease-nutrition-1",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many million adults with the disease knew that they had it? (Use 37 million and 87%.)",
+   "stimulus": "kidney-disease-nutrition-s1",
+   "why": {
+    "correct": "$37 \\times (1 - 0.87) = 4.8$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      37,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.87
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        37,
+        0.87
+       ]
+      },
+      "why": "That is the number who did not know."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-2",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A clinic cares for 450 adults with diabetes. If the national share holds, how many have chronic kidney disease?",
+   "stimulus": "kidney-disease-nutrition-s1",
+   "why": {
+    "correct": "$450 \\times 0.38 = 171$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      450,
+      0.38
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        450,
+        0.14
+       ]
+      },
+      "why": "14% is the share among all adults. For people with diabetes it is 38%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-3",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows <b>not</b> prove?",
+   "stimulus": "kidney-disease-nutrition-s1",
+   "options": [
+    "That it is more common with diabetes than in adults as a whole",
+    "That it is common in people with high blood pressure",
+    "That the survey asked adults",
+    "That diabetes or high blood pressure causes it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other evidence does show harm in both directions: high pressure hurts kidneys, and sick kidneys raise pressure.",
+    "options": [
+     "38% against 14% shows it.",
+     "21% shows it.",
+     "The title says so.",
+     "Right: kidney disease also raises blood pressure, and other studies are needed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-4",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "She did not eat or drink during the session. About how many liters of fluid did the machine remove?",
+   "stimulus": "kidney-disease-nutrition-s2",
+   "why": {
+    "correct": "$74.8 - 72.0 = 2.8$ kg, and 1 kg of water is 1 L, so 2.8 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      74.8,
+      72
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5.8,
+        3.9
+       ]
+      },
+      "why": "That is the fall in potassium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-5",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent did urea nitrogen fall?",
+   "stimulus": "kidney-disease-nutrition-s2",
+   "why": {
+    "correct": "$\\frac{64 - 19}{64} \\times 100 = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        19
+       ]
+      },
+      64
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        64
+       ]
+      },
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-6",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Her sessions are on Monday, Wednesday and Friday. On which morning is potassium likely to be highest?",
+   "stimulus": "kidney-disease-nutrition-s2",
+   "options": [
+    "Wednesday",
+    "Friday",
+    "Monday",
+    "It is the same each time, because she eats the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Healthy kidneys work all week. A machine works in bursts, and between them everything adds up.",
+    "options": [
+     "Two days have passed since the last session.",
+     "Two days have passed since the last session.",
+     "Right: the gap since Friday is the longest.",
+     "The time to collect differs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-7",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance also leaves with each session, though she needs it?",
+   "stimulus": "kidney-disease-nutrition-s2",
+   "options": [
+    "Red blood cells",
+    "Amino acids",
+    "Body fat",
+    "Albumin in large amounts, since a filter keeps nothing back from the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why people on dialysis need more protein than before it.",
+    "options": [
+     "They are far too large for the pores.",
+     "Right: they are small enough to cross the membrane.",
+     "It is not in the blood in a form that crosses.",
+     "Most albumin is too large."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-8",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points lower was the share with a new stone in the second group?",
+   "stimulus": "kidney-disease-nutrition-s3",
+   "why": {
+    "correct": "$38 - 20 = 18$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      38,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          38,
+          20
+         ]
+        },
+        38
+       ]
+      },
+      "why": "That is the relative fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-9",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many men have to follow the second diet for five years to spare one of them a stone?",
+   "stimulus": "kidney-disease-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{100}{18} = 5.6$, so 5 to 6 men."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        38,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        38,
+        20
+       ]
+      },
+      "why": "That many of 100 are spared. Divide 100 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-10",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The stones contain calcium. Why did <i>less</i> calcium in food lead to more stones?",
+   "stimulus": "kidney-disease-nutrition-s3",
+   "options": [
+    "The bones drank up the water",
+    "Calcium in the gut holds oxalate back",
+    "Less calcium makes the kidneys stop working",
+    "Men who eat little calcium eat more sugar, and sugar crystals form the core of the stones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You know the pair from spinach: calcium and oxalate bind, and neither is absorbed well.",
+    "options": [
+     "Bones do not take up much water.",
+     "Right: without it more oxalate gets into blood and urine.",
+     "The kidneys went on working.",
+     "The stones are calcium oxalate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-11",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The second diet changed three things at once: calcium, salt and animal protein. What follows?",
+   "stimulus": "kidney-disease-nutrition-s3",
+   "options": [
+    "We cannot tell how much each part did",
+    "The trial was useless",
+    "Salt was the cause of the stones in the first group and calcium played no part",
+    "Water prevented the stones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More sodium in urine takes more calcium along, so salt is a likely part of the answer.",
+    "options": [
+     "Right: it was tested as a package.",
+     "It answers whether the package beats the old advice.",
+     "The design cannot show this.",
+     "Both groups drank plenty."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-12",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before dialysis many teams advise against a lot of protein. Once dialysis has begun they advise more. Why the change?",
+   "options": [
+    "Dialysis turns protein into energy",
+    "The kidneys recover when dialysis begins",
+    "Protein no longer forms urea after the start of dialysis, so any amount is without effect",
+    "Now a machine clears the urea, and amino acids are lost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "NIDDK, the US kidney institute, gives the same two pieces of advice. Too little protein before dialysis is a danger of its own.",
+    "options": [
+     "It removes small molecules from the blood.",
+     "They do not.",
+     "It forms urea as before.",
+     "Right: the reason to hold back is gone, and the need is higher."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-13",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mr. Rao has advanced kidney disease and high potassium. Which item in his kitchen is the most urgent to ask about? Select all that apply.",
+   "options": [
+    "A salt substitute",
+    "White rice",
+    "Table salt",
+    "Olive oil"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Such products say \"low sodium\" on the front. The potassium is in the small print.",
+    "options": [
+     "Right: it is potassium chloride.",
+     "Not right: it has little potassium.",
+     "Not right: it matters for pressure and fluid, but it has no potassium to speak of.",
+     "Not right: it has almost none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-14",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which words in an ingredient list point to phosphate that is absorbed almost fully? Select all that apply.",
+   "options": [
+    "Sodium phosphate",
+    "Phosphoric acid",
+    "Whole wheat flour",
+    "Dried beans"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Look for \"phos\". The label does not have to give an amount.",
+    "options": [
+     "Right: phosphate additives dissolve easily.",
+     "Right: it is the acid in cola.",
+     "Not right: much of its phosphorus is locked in phytate.",
+     "Not right: they keep part of it locked as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-15",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the chain when kidneys filter less.",
+   "why": {
+    "correct": "The kidneys also make less active vitamin D. Then the gut absorbs less calcium, and PTH rises further."
+   },
+   "specific": {
+    "frame": "Phosphate [a] in the blood. PTH [b]. Bone [c].",
+    "slots": {
+     "a": {
+      "label": "phosphate",
+      "options": [
+       "rises",
+       "falls",
+       "turns into urea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Less leaves with the urine, so it rises.",
+       "2": "Urea has nitrogen and no phosphorus."
+      }
+     },
+     "b": {
+      "label": "PTH",
+      "options": [
+       "goes up",
+       "goes down",
+       "leaves with the urine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "High phosphate and low calcium both raise it.",
+       "2": "It is a hormone that acts on bone and kidney."
+      }
+     },
+     "c": {
+      "label": "bone",
+      "options": [
+       "loses mineral",
+       "gets denser",
+       "makes insulin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PTH takes mineral out.",
+       "2": "The pancreas makes insulin."
+      }
+     }
+    },
+    "model": "Phosphate rises in the blood. PTH goes up. Bone loses mineral."
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-16",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do phosphate binders have to be taken with food?",
+   "options": [
+    "They work in the kidney, which is active after meals",
+    "They would dissolve the bones if they were taken alone at night",
+    "They catch phosphate from the meal in the gut",
+    "They need fat to be absorbed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Enzyme capsules for the pancreas follow the same logic: the medicine must meet the meal.",
+    "options": [
+     "They act in the gut.",
+     "They stay in the gut.",
+     "Right: what is caught leaves with the stool.",
+     "They are not meant to be absorbed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-kidney-disease-nutrition-17",
+   "unit": "clinical-nutrition",
+   "topic": "kidney-disease-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mr. Sato, 78, on dialysis, was told to avoid salt, potassium, phosphorus and too much fluid. He now eats plain rice and has lost weight. What is the best next step?",
+   "options": [
+    "Add another limit",
+    "Praise him, because his blood values will be low now that he eats so little",
+    "Go over the list with a kidney dietitian and drop what he does not need",
+    "Stop dialysis for a month to improve his appetite"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Limits follow blood values. If potassium is in range, there is no reason to forbid tomatoes.",
+    "options": [
+     "Each new limit takes more food away.",
+     "Low values from hunger are a bad sign.",
+     "Right: undernutrition is a larger danger now.",
+     "Without it he would die."
+    ]
+   }
+  }
+ ]
+}
