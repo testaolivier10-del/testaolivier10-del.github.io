@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "obesity-health-s1": {
+   "kind": "quantitative",
+   "title": "Who has metabolic syndrome?",
+   "text": "US experts use these lines: waist 102 cm or more (men) or 88 cm or more (women); triglycerides 150 mg/dL or more; HDL cholesterol under 40 (men) or 50 (women); blood pressure 130/85 or more in either number; fasting glucose 100 mg/dL or more. Three count. The people are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Three check-ups (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Mr. Aziz",
+     "Ms. Brandt",
+     "Mr. Cole"
+    ],
+    "rows": [
+     [
+      "BMI",
+      "33",
+      "24",
+      "31"
+     ],
+     [
+      "Waist (cm)",
+      "100",
+      "93",
+      "108"
+     ],
+     [
+      "Triglycerides (mg/dL)",
+      "120",
+      "185",
+      "140"
+     ],
+     [
+      "HDL cholesterol (mg/dL)",
+      "48",
+      "41",
+      "44"
+     ],
+     [
+      "Blood pressure (mm Hg)",
+      "122/78",
+      "134/82",
+      "136/84"
+     ],
+     [
+      "Fasting glucose (mg/dL)",
+      "92",
+      "97",
+      "95"
+     ]
+    ]
+   }
+  },
+  "obesity-health-s2": {
+   "kind": "quantitative",
+   "title": "New cases of type 2 diabetes",
+   "text": "An invented study follows 9,000 adults for 10 years.",
+   "invented": true,
+   "table": {
+    "caption": "BMI and type 2 diabetes (invented data for practice)",
+    "cols": [
+     "BMI at the start",
+     "People",
+     "New cases"
+    ],
+    "rows": [
+     [
+      "Under 25",
+      "3,000",
+      "60"
+     ],
+     [
+      "25 to under 30",
+      "3,000",
+      "135"
+     ],
+     [
+      "30 or more",
+      "3,000",
+      "330"
+     ]
+    ]
+   }
+  },
+  "obesity-health-s3": {
+   "kind": "text",
+   "title": "The same knee, two visits",
+   "text": "Read the notes of a patient. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>First visit.</b> I told the doctor that my left knee had hurt since I fell off a ladder. He looked at my chart and said that it was my weight. He did not touch the knee. I went home with a leaflet and did not go back for a year.</p><p><b>Second visit.</b> The new doctor asked how it had started, moved the knee and ordered a scan. There was a tear. She treated it. Then she asked whether I would like to talk about anything else, my weight included, or leave that for another day. I said yes to a talk about walking again.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-obesity-health-1",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many of the five signs make up metabolic syndrome?",
+   "options": [
+    "One",
+    "Two",
+    "Three or more",
+    "Exactly five"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The five are waist, triglycerides, HDL cholesterol, blood pressure and fasting glucose.",
+    "options": [
+     "A single sign is treated by itself.",
+     "One more is needed.",
+     "Right: any three of the five.",
+     "Three are enough."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-2",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the five signs does Ms. Brandt have?",
+   "stimulus": "obesity-health-s1",
+   "why": {
+    "correct": "Waist over 88, triglycerides over 150, HDL under 50 and blood pressure from 130 up: 4 signs. Her glucose is under 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Check each line for women: waist 88 and HDL 50."
+     },
+     {
+      "value": 5,
+      "why": "Her glucose is 97, under the line of 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-3",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has metabolic syndrome?",
+   "stimulus": "obesity-health-s1",
+   "options": [
+    "Mr. Aziz",
+    "Ms. Brandt",
+    "Mr. Cole",
+    "Mr. Aziz and Mr. Cole"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The BMI is not one of the five signs.",
+    "options": [
+     "None of his five values crosses its line.",
+     "Right: four signs, with a BMI of 24.",
+     "He has two: waist and blood pressure.",
+     "Neither of them has three signs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-4",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this table teach about BMI and health?",
+   "stimulus": "obesity-health-s1",
+   "options": [
+    "A higher BMI means more signs",
+    "BMI is one of the five signs",
+    "BMI and health have no link in groups",
+    "BMI can mislead in both directions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Risk in a group and the state of one person are two questions.",
+    "options": [
+     "The person with the lowest BMI has the most.",
+     "It is not on the list.",
+     "In large groups they do. Three people cannot show that.",
+     "Right: Mr. Aziz has BMI 33 and good values, and Ms. Brandt has BMI 24 and four signs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-5",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the five signs have in common?",
+   "stimulus": "obesity-health-s1",
+   "options": [
+    "A link with insulin resistance",
+    "They come from an infection of the blood",
+    "They are cured by one vitamin",
+    "They are found in men alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Together they raise the risk of type 2 diabetes and heart disease.",
+    "options": [
+     "Right: visceral fat and a weak answer to insulin stand behind most of them.",
+     "No germ is behind them.",
+     "There is no such vitamin.",
+     "Women have them as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-6",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for a BMI of 30 or more, compared with under 25?",
+   "stimulus": "obesity-health-s2",
+   "why": {
+    "correct": "$\\frac{330}{3000} = 11\\%$ and $\\frac{60}{3000} = 2\\%$. The ratio is $\\frac{11}{2} = 5.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      330,
+      3000,
+      60,
+      3000
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        135,
+        3000,
+        60,
+        3000
+       ]
+      },
+      "why": "That is the middle group. Use the last line."
+     },
+     {
+      "value": 9,
+      "why": "That is the difference in percentage points. The ratio is a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-7",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the people with a BMI of 30 or more did not get diabetes in the 10 years?",
+   "stimulus": "obesity-health-s2",
+   "why": {
+    "correct": "$3000 - 330 = 2670$, and $\\frac{2670}{3000} \\times 100 = 89\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3000,
+        330
+       ]
+      },
+      3000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        330,
+        3000
+       ]
+      },
+      "why": "That is the share that did get it. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-8",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How should both numbers be told to the public?",
+   "stimulus": "obesity-health-s2",
+   "options": [
+    "Just the ratio, since it gets attention",
+    "Just the 89%, since it calms people",
+    "Both, since each alone misleads",
+    "Neither, since the data are about groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fair message gives the relative and the absolute risk.",
+    "options": [
+     "It hides that most people did not fall ill.",
+     "It hides a risk that is more than five times as high.",
+     "Right: the risk is clearly higher, and most people did not get the disease.",
+     "Groups are what public health works with."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-9",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What went wrong at the first visit?",
+   "stimulus": "obesity-health-s3",
+   "options": [
+    "The patient came too early",
+    "The doctor did not examine it",
+    "The leaflet was too long",
+    "The scan was read wrongly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is an example of weight stigma in health care.",
+    "options": [
+     "The knee had been hurt in a fall. That is a good reason to come.",
+     "Right: he judged before looking. The weight on the chart took the place of an examination.",
+     "The leaflet was not the main problem.",
+     "There was no scan at the first visit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-10",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What harm followed from it?",
+   "stimulus": "obesity-health-s3",
+   "options": [
+    "The tear was found a year late",
+    "The knee healed too fast",
+    "The patient got the wrong medicine",
+    "The second doctor refused to help"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People who feel judged avoid care, and so illness is found later.",
+    "options": [
+     "Right: the patient stayed away, and the injury went untreated.",
+     "It still needed treatment.",
+     "No medicine is mentioned.",
+     "The second doctor found the cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-11",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the second doctor do well?",
+   "stimulus": "obesity-health-s3",
+   "options": [
+    "She decided to keep quiet about weight for good",
+    "She blamed the ladder company",
+    "She sent the patient home at once",
+    "She treated the knee and asked first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Asking first is now part of good practice guidelines.",
+    "options": [
+     "She offered to talk about it and left the choice to the patient.",
+     "The passage does not say so.",
+     "She examined the knee and ordered a scan.",
+     "Right: she took the complaint seriously and asked permission before she raised the topic of weight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-12",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the path from visceral fat to type 2 diabetes.",
+   "why": {
+    "correct": "Not everyone goes down this path. Genes and the place where fat is stored matter."
+   },
+   "specific": {
+    "frame": "Enlarged fat cells send out ___ and signals of inflammation. Liver and muscle then answer ___ to insulin. When the pancreas can no longer keep up, blood ___ rises.",
+    "slots": {
+     "a": {
+      "label": "Sent out",
+      "options": [
+       "fatty acids",
+       "vitamin C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fat cells do not send out vitamin C, and it would do no harm here."
+      }
+     },
+     "b": {
+      "label": "The answer",
+      "options": [
+       "weakly",
+       "strongly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A strong answer would lower glucose. The problem is resistance."
+      }
+     },
+     "c": {
+      "label": "What rises",
+      "options": [
+       "glucose",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxygen in the blood is set by lungs and heart."
+      }
+     }
+    },
+    "model": "Enlarged fat cells send out fatty acids and signals of inflammation. Liver and muscle then answer weakly to insulin. When the pancreas can no longer keep up, blood glucose rises."
+   }
+  },
+  {
+   "id": "ntr-obesity-health-13",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented group of 500 adults with obesity, 140 have good blood pressure, glucose and blood fats. What percent is that?",
+   "why": {
+    "correct": "$\\frac{140}{500} \\times 100 = 28\\%$, more than one in four."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      140,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        360,
+        500
+       ]
+      },
+      "why": "That is the share with at least one value off. The question asks for the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-14",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A poster shows a sad person on a scale and the words \"Fat kills\". Which effect is best supported by research?",
+   "options": [
+    "People who see it lose weight and keep it off",
+    "Stigma grows, and some people avoid care",
+    "It lowers blood pressure in the whole town",
+    "It has no effect on anybody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Messages about action, such as safe parks, work better than messages about bodies.",
+    "options": [
+     "No good evidence shows that shame does this.",
+     "Right: stress, low mood and later visits to a doctor are the usual results.",
+     "A poster does not do that.",
+     "Studies find effects on mood and behavior, mostly bad ones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-15",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man with a large neck snores loudly, stops breathing in his sleep and dozes off at work. What should he be checked for?",
+   "options": [
+    "Lactose intolerance",
+    "Too little fiber",
+    "Sleep apnea",
+    "Low blood cholesterol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is treatable. Thin people can have it too.",
+    "options": [
+     "That affects the gut.",
+     "It does not stop breathing at night.",
+     "Right: the throat closes in sleep, and a sleep study can show it.",
+     "It has no such signs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-16",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fitness was measured in a large group. Which findings would show that BMI is not the whole story? Select all that apply.",
+   "options": [
+    "Fit people with a high BMI live longer than unfit people with the same BMI",
+    "People with a high BMI weigh more than others",
+    "Unfit people with a low BMI have more heart disease than fit people with a higher one",
+    "Fit people sleep eight hours"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Being active brings health gains with or without a change in weight.",
+    "options": [
+     "Right: then fitness matters at a given BMI.",
+     "Not right: that is what BMI says anyway.",
+     "Right: this has been seen in many studies.",
+     "Not right: this says nothing about BMI."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-health-17",
+   "unit": "energy-weight",
+   "topic": "obesity-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these risks goes up through the load on the body, more than through metabolism? Select all that apply.",
+   "options": [
+    "Type 2 diabetes",
+    "Osteoarthritis of the knee",
+    "Fatty liver disease",
+    "High triglycerides"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Two roads lead to harm: the effects of fat tissue as an organ, and plain weight and space.",
+    "options": [
+     "Not right: it works mainly through insulin resistance.",
+     "Right: each step presses harder on the joint, though inflammation adds to it.",
+     "Not right: this is about how fat and glucose are handled.",
+     "Not right: they come from the liver."
+    ]
+   }
+  }
+ ]
+}
