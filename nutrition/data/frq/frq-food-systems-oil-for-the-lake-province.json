@@ -1,0 +1,204 @@
+{
+ "id": "frq-food-systems-oil-for-the-lake-province",
+ "type": "problem",
+ "points": 9,
+ "title": "Oil for the lake province",
+ "units": [
+  "food-systems"
+ ],
+ "topics": [
+  "global-malnutrition",
+  "micronutrient-deficiencies-world"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A program after two years",
+  "invented": true,
+  "text": "In a province by a lake, vitamin A is added to cooking oil that is sold in shops. The aim is 150 mcg RAE a day for a child who eats 12 g of oil. After two years children from 1 to 4 years are tested in the town and on the islands. Island families press their own oil from palm nuts and seldom go to shops.",
+  "table": {
+   "caption": "Results (invented data for practice)",
+   "cols": [
+    "",
+    "Town",
+    "Islands"
+   ],
+   "rows": [
+    [
+     "Families who buy the oil",
+     "91%",
+     "12%"
+    ],
+    [
+     "Low vitamin A before",
+     "28%",
+     "30%"
+    ],
+    [
+     "Low vitamin A after two years",
+     "11%",
+     "29%"
+    ],
+    [
+     "Children with stunting",
+     "24%",
+     "39%"
+    ],
+    [
+     "Families with safe water",
+     "81%",
+     "22%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many mcg RAE must be in each gram of oil when it is eaten, and how many must be added if 25% is lost before? Type the second number to check it.",
+   "rubric": [
+    {
+     "point": "At the plate: $\\frac{150}{12} = 12.5$ mcg in a gram.",
+     "accept": [
+      "12.5"
+     ]
+    },
+    {
+     "point": "Added: $\\frac{12.5}{0.75} = 16.7$ mcg in a gram.",
+     "accept": [
+      "16.7",
+      "about 17"
+     ]
+    }
+   ],
+   "sample": "A gram has to bring $\\frac{150}{12} = 12.5$ mcg. Since 75% is left, $\\frac{12.5}{0.75} = 16.7$ mcg must be added to each gram.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         150,
+         12
+        ]
+       },
+       0.75
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         12.5,
+         1.25
+        ]
+       },
+       "why": "Adding 25% is not enough: 75% of the added amount has to equal 12.5. Divide by 0.75."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         150,
+         12
+        ]
+       },
+       "why": "That is what is needed at the plate. More must be added, since a quarter is lost."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent did low vitamin A fall in the town? Why did it hardly change on the islands?",
+   "rubric": [
+    {
+     "point": "Town: $\\frac{28 - 11}{28} \\times 100 = 61\\%$.",
+     "accept": [
+      "61%",
+      "17 of 28"
+     ]
+    },
+    {
+     "point": "Just 12% of island families buy the oil, so the carrier food does not reach them.",
+     "accept": [
+      "they press their own oil"
+     ]
+    }
+   ],
+   "sample": "In the town it fell by $\\frac{17}{28} \\times 100 = 61\\%$. On the islands families press their own oil, and just 12% buy the fortified one."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Propose one other way to bring vitamin A to the islands. Give one advantage and one drawback.",
+   "rubric": [
+    {
+     "point": "A fitting way, such as capsules, orange sweet potatoes, powder packets or gardens, with an advantage.",
+     "accept": [
+      "capsules: fast",
+      "orange sweet potato: no shop needed"
+     ]
+    },
+    {
+     "point": "A real drawback of this way.",
+     "accept": [
+      "capsules: need health workers each time",
+      "crops: slow start, people must like them"
+     ]
+    }
+   ],
+   "sample": "Orange sweet potatoes could be planted there. Families would not depend on shops, and the plants go on after the program ends. The start is slow, and people have to like the taste. Capsules would act faster but need health workers twice a year."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A visitor sees the stunting on the islands and says: \"They need more food.\" Use the table to name another cause, and explain how it leads to stunting.",
+   "rubric": [
+    {
+     "point": "Unsafe water: just 22% have safe water.",
+     "accept": [
+      "dirty water"
+     ]
+    },
+    {
+     "point": "It brings repeated diarrhea and infections, so nutrients are lost and energy is used up.",
+     "accept": [
+      "illness and poor diet feed each other"
+     ]
+    }
+   ],
+   "sample": "Just 22% of island families have safe water. Dirty water brings diarrhea again and again. Nutrients are lost, the child eats less, and infections use up energy, so the child grows less."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The province also starts to give out capsules and to fortify sugar. What has to be watched, and how?",
+   "rubric": [
+    {
+     "point": "Some children could get more vitamin A than the UL.",
+     "accept": [
+      "too much vitamin A",
+      "toxicity"
+     ]
+    }
+   ],
+   "sample": "Three sources can add up, so some children in the town could get more than the UL. Diets and blood values should be checked, above all in children who eat much oil and sugar."
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "frq-food-systems-the-canteen-of-the-ferry-line",
+ "type": "problem",
+ "points": 8,
+ "title": "The canteen of the ferry line",
+ "units": [
+  "food-systems"
+ ],
+ "topics": [
+  "sustainable-food",
+  "food-waste",
+  "food-assistance",
+  "food-insecurity"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two plans for one kitchen",
+  "invented": true,
+  "text": "The canteen of a ferry company serves 250 meals a day on 240 days a year. On average 110 g of each meal are thrown away. The manager compares two plans. Plan A serves beans instead of beef on two days a week, which is 96 days a year. Each beef meal brings 20 g of protein. Plan B weighs the trash, offers two plate sizes and cuts the waste by 40% on all days.",
+  "table": {
+   "caption": "Facts for the comparison (invented, rounded for practice)",
+   "cols": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Beef, kg of carbon dioxide for 100 g of protein",
+     "25"
+    ],
+    [
+     "Beans, kg of carbon dioxide for 100 g of protein",
+     "0.65"
+    ],
+    [
+     "Thrown away food, kg of carbon dioxide for each kg",
+     "2.5"
+    ],
+    [
+     "Cost of the food that is thrown away, for each kg",
+     "4 dollars"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many kilograms of carbon dioxide does plan A save in a year? Type the number to check it.",
+   "rubric": [
+    {
+     "point": "Protein: $250 \\times 20 = 5{,}000$ g a day, or 50 portions of 100 g.",
+     "accept": [
+      "50 portions"
+     ]
+    },
+    {
+     "point": "Saved: $50 \\times (25 - 0.65) \\times 96 = 116{,}880$ kg.",
+     "accept": [
+      "about 117,000 kg",
+      "117 tonnes"
+     ]
+    }
+   ],
+   "sample": "A day needs 5,000 g of protein, or 50 portions of 100 g. $50 \\times 24.35 = 1{,}217.5$ kg a day, and $1{,}217.5 \\times 96 = 116{,}880$ kg a year.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         50,
+         {
+          "fn": "sub",
+          "args": [
+           25,
+           0.65
+          ]
+         }
+        ]
+       },
+       96
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "askUnit": false,
+     "tol": 400,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           50,
+           24.35
+          ]
+         },
+         240
+        ]
+       },
+       "why": "Beans are served on 96 days, not on each of the 240 days."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many kilograms of food does plan B save in a year, and how many kilograms of carbon dioxide?",
+   "rubric": [
+    {
+     "point": "Food: $250 \\times 0.110 \\times 240 \\times 0.40 = 2{,}640$ kg.",
+     "accept": [
+      "2,640 kg"
+     ]
+    },
+    {
+     "point": "Carbon dioxide: $2{,}640 \\times 2.5 = 6{,}600$ kg.",
+     "accept": [
+      "6.6 tonnes"
+     ]
+    }
+   ],
+   "sample": "The canteen throws away $250 \\times 0.110 = 27.5$ kg a day, or 6,600 kg a year. 40% of this is 2,640 kg of food. $2{,}640 \\times 2.5 = 6{,}600$ kg of carbon dioxide."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which plan saves more greenhouse gases? Give one reason why the manager might still start with plan B.",
+   "rubric": [
+    {
+     "point": "Plan A saves about 18 times as much.",
+     "accept": [
+      "A saves far more"
+     ]
+    },
+    {
+     "point": "Plan B saves about 10,560 dollars a year, and nobody has to give up a favorite dish.",
+     "accept": [
+      "saves money",
+      "no change of menu"
+     ]
+    }
+   ],
+   "sample": "Plan A saves about 18 times as much. Plan B saves $2{,}640 \\times 4 = 10{,}560$ dollars a year and does not change the menu. The two plans can also be joined."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A deckhand with a low wage skips lunch in the last week of each month because the money is gone. What is this called, and which of the two plans helps the deckhand?",
+   "rubric": [
+    {
+     "point": "Very low food security: food intake is cut because of money.",
+     "accept": [
+      "food insecurity"
+     ]
+    },
+    {
+     "point": "Neither. A lower price, higher pay or a program such as SNAP would act on the cause.",
+     "accept": [
+      "neither, the cause is money"
+     ]
+    }
+   ],
+   "sample": "It is very low food security, since the deckhand eats less because of money. Neither plan changes that. Help with money would, such as SNAP, better pay or cheaper meals."
+  }
+ ]
+}
