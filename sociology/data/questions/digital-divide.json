@@ -1,0 +1,726 @@
+{
+ "stimuli": {
+  "digital-divide-s1": {
+   "kind": "quantitative",
+   "title": "Connected at home, by income",
+   "text": "Adults in the United States, 2025. \"Phone only\" means a smartphone but no home broadband.",
+   "source": "Pew Research Center, January 8, 2026 (survey of 5,022 adults, February 5 to June 18, 2025)",
+   "table": {
+    "caption": "Home internet by household income",
+    "cols": [
+     "Household income",
+     "Home broadband",
+     "Phone only"
+    ],
+    "rows": [
+     [
+      "Under \\$30,000",
+      "54%",
+      "34%"
+     ],
+     [
+      "\\$30,000 to \\$69,999",
+      "75%",
+      "19%"
+     ],
+     [
+      "\\$70,000 to \\$99,999",
+      "88%",
+      "10%"
+     ],
+     [
+      "\\$100,000 or more",
+      "94%",
+      "4%"
+     ]
+    ]
+   }
+  },
+  "digital-divide-s2": {
+   "kind": "quantitative",
+   "title": "Who in the world is online?",
+   "text": "Share of people who used the internet in 2026.",
+   "source": "International Telecommunication Union, Facts and Figures 2026 (November 3, 2026)",
+   "table": {
+    "caption": "Internet use, 2026",
+    "cols": [
+     "Group",
+     "Share online"
+    ],
+    "rows": [
+     [
+      "World",
+      "76%"
+     ],
+     [
+      "High-income countries",
+      "93%"
+     ],
+     [
+      "Low-income countries",
+      "32%"
+     ],
+     [
+      "Cities and towns",
+      "82%"
+     ],
+     [
+      "Rural areas",
+      "63%"
+     ],
+     [
+      "Men",
+      "79%"
+     ],
+     [
+      "Women",
+      "74%"
+     ]
+    ]
+   }
+  },
+  "digital-divide-s3": {
+   "kind": "quantitative",
+   "title": "After the flood campaign",
+   "text": "An invented river town put a guide to floods on its website and in the paper. Before and a year later the same people took a test of 100 points.",
+   "invented": true,
+   "table": {
+    "caption": "What people knew about floods (invented data for practice)",
+    "cols": [
+     "Schooling",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Left school early",
+      "30",
+      "45"
+     ],
+     [
+      "Finished college",
+      "50",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-digital-divide-1",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the second-level digital divide refer to?",
+   "options": [
+    "Owning a second device at home",
+    "Countries that rank second in the world for speed of the internet",
+    "Skills and use among people online",
+    "People who gave up the internet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "First level: are you connected? Second: what can you do with it? Third: what do you get out of it?",
+    "options": [
+     "This would still be about access.",
+     "It is not a ranking of countries.",
+     "Right: it starts where the question of access ends.",
+     "They would be counted under access."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-2",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does home broadband differ between the lowest and the highest income group?",
+   "stimulus": "digital-divide-s1",
+   "why": {
+    "correct": "$94 - 54 = 40$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      94,
+      54
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        94,
+        54
+       ]
+      },
+      "why": "That is a ratio. Subtract to get percentage points."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        94,
+        75
+       ]
+      },
+      "why": "You used the second group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-3",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the lowest income group has neither home broadband nor a smartphone?",
+   "stimulus": "digital-divide-s1",
+   "why": {
+    "correct": "$54 + 34 = 88$. $100 - 88 = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        54,
+        34
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        54
+       ]
+      },
+      "why": "This includes people with a smartphone. Take off the 34% as well."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        34
+       ]
+      },
+      "why": "This includes people with broadband at home."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-4",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Poor households are online too: 88% have broadband or a phone.\" What does this sentence hide?",
+   "stimulus": "digital-divide-s1",
+   "options": [
+    "That rich households have no phones",
+    "That the figures are for a single month and leave out most of the country",
+    "That broadband is slower than a phone",
+    "That a third rely on a phone alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A yes or no question about access makes unequal access look equal.",
+    "options": [
+     "The table does not say this, and 94% have broadband.",
+     "The survey ran from February to June and covers the country.",
+     "Usually it is the other way round.",
+     "Right: a form of ten pages or an essay is hard on a small screen with limited data."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-5",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Celia applies for jobs from her phone in the bus shelter, where the signal is free. She fails to finish three forms. \"I give up too easily,\" she says. How would a sociologist reframe this?",
+   "stimulus": "digital-divide-s1",
+   "options": [
+    "As a sign that she does not want a job",
+    "As a proof that forms on the internet are a mistake",
+    "As a pattern: smartphone dependence",
+    "As a lack of effort that a better attitude would cure"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trouble and issue again, from Chapter 1.",
+    "options": [
+     "She has started three applications at a bus stop.",
+     "Forms may be useful and still shut some people out.",
+     "Right: a third of the lowest income group is in her place.",
+     "No attitude makes a screen larger or data cheaper."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-6",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gap in the table is the widest?",
+   "stimulus": "digital-divide-s2",
+   "options": [
+    "Between city and country, since rural areas lack cables",
+    "Between rich and poor countries",
+    "Between men and women",
+    "The three gaps are equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The three overlap. A woman in a village of a poor country stands on the wrong side of each.",
+    "options": [
+     "The gap is 19 points.",
+     "Right: 93 against 32 is 61 points. City and country differ by 19, men and women by 5.",
+     "It is the smallest of the three, 5 points.",
+     "They are 61, 19 and 5 points."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-7",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 6.3 billion people were online, 76% of the world. How many billion were offline?",
+   "stimulus": "digital-divide-s2",
+   "why": {
+    "correct": "$\\frac{6.3}{0.76} \\approx 8.3$ billion people in all. $8.3 - 6.3 = 2.0$ billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6.3,
+        0.76
+       ]
+      },
+      6.3
+     ]
+    },
+    "prob": false,
+    "unit": "billion",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.3,
+        0.24
+       ]
+      },
+      "why": "24% is the share of all people, not of those online."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.3,
+        0.76
+       ]
+      },
+      "why": "That is the whole population. Subtract those online."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-8",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mobile signal reaches 97% of the world's people, but only 76% go online. What does this suggest?",
+   "stimulus": "digital-divide-s2",
+   "options": [
+    "The signal is counted wrongly, since each person in reach of it would go online",
+    "Three in four people have no wish to be online",
+    "More masts would bring the rest online by themselves",
+    "Cost, skills and content matter, not just cables"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the least developed countries a basic mobile plan costs about 6% of average income, against 1.2% worldwide (ITU, 2026).",
+    "options": [
+     "Being in reach and being able to pay or to read are different things.",
+     "Three in four are online.",
+     "A mast helps those out of reach. Most of the others are in reach.",
+     "Right: most of those offline live within reach of a signal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-9",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points did the gap between the two groups grow?",
+   "stimulus": "digital-divide-s3",
+   "why": {
+    "correct": "Before: $50 - 30 = 20$. After: $80 - 45 = 35$. Growth: $15$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        45
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        80,
+        45
+       ]
+      },
+      "why": "That is the gap after the campaign. Compare it with the gap before."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        80,
+        50
+       ]
+      },
+      "why": "That is how much one group learned."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-10",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence sums up the campaign?",
+   "stimulus": "digital-divide-s3",
+   "options": [
+    "The campaign failed, since people who left school early learned nothing",
+    "Both groups learned, and the gap widened",
+    "The campaign closed the gap, since both groups learned",
+    "The better schooled learned less, since they knew more to begin with"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Phillip Tichenor, George Donohue and Clarice Olien stated the hypothesis in 1970, about newspapers.",
+    "options": [
+     "They went from 30 to 45.",
+     "Right: this is what the knowledge gap hypothesis expects.",
+     "The gap grew from 20 to 35 points.",
+     "They gained 30 points, the others 15."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-11",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What might have kept the gap from growing?",
+   "stimulus": "digital-divide-s3",
+   "options": [
+    "Talks and visits in the streets with the least schooling",
+    "More text on the website",
+    "A harder test at the end",
+    "A prize for the household that reads the most pages of the guide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a danger is near and everyone talks about it, gaps can even shrink. Interest matters as well as schooling.",
+    "options": [
+     "Right: the message then goes to those who seldom read the site.",
+     "Those who already read it would gain most.",
+     "This changes the measure and not what people know.",
+     "Good readers would win it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-12",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town gives each family a laptop and free internet. Families with college degrees go on to compare schools and book checkups. Many others mostly watch videos. Which gap is left?",
+   "options": [
+    "The first-level divide, since access is still unequal",
+    "None, since the gap is closed",
+    "The homework gap",
+    "The second-level and third-level divide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Eszter Hargittai showed in 2002 how widely web skills differ. Note that watching videos is no fault. Advantage online often follows advantage offline.",
+    "options": [
+     "Each family got the same.",
+     "Equal tools were put to unequal use.",
+     "This is about pupils without a good connection.",
+     "Right: use and benefit still differ, though access is equal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-13",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented district 1,800 of 2,400 pupils have a good connection at home. Teachers set online homework on 3 nights a week. How many pupils are in the homework gap?",
+   "why": {
+    "correct": "$2400 - 1800 = 600$ pupils."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2400,
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "pupils",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        600
+       ]
+      },
+      "why": "The same 600 pupils are hit three times a week. Count each once."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        600,
+        2400
+       ]
+      },
+      "why": "That is the percent. The question asks for a number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-14",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"The market will close the divide. Phones were for the rich once, and now most people have one.\" What is the strongest reply?",
+   "options": [
+    "Phones are still owned by the rich alone",
+    "By then the rich have something newer",
+    "Prices for technology do not fall",
+    "Markets have no effect on access to technology in any country of the world"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The speaker has a point about spread, which follows the S-curve from Chapter 4. The reply is about who sits at the front of each new curve.",
+    "options": [
+     "91% of American adults have a smartphone.",
+     "Right: those who start first are again a step ahead.",
+     "They often do. This is the good part of the argument.",
+     "Falling prices have brought many people online."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-15",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these deal with skills or use rather than access? Select all that apply.",
+   "options": [
+    "A library class on spotting false job offers",
+    "A new cable to a mountain village",
+    "A volunteer who shows older people how to see a doctor by video",
+    "A cheaper monthly plan for families on aid"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Good programs join the two. A cable without a teacher helps least those who need it most.",
+    "options": [
+     "Right: it teaches judgment online.",
+     "Not right: this brings access.",
+     "Right: the line is there, and the skill was missing.",
+     "Not right: price is part of access."
+    ]
+   }
+  },
+  {
+   "id": "sgy-digital-divide-16",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on the three levels of the divide.",
+   "why": {
+    "correct": "Each level can stay unequal after the one before it has been closed."
+   },
+   "specific": {
+    "frame": "The first level asks who is ___. The second asks what people can ___. The third asks what they ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "connected",
+       "famous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fame plays no part in the first level."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "do online",
+       "pay for a phone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Price belongs to the first level."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "gain from it",
+       "own at home"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Owning devices belongs to the first level."
+      }
+     }
+    },
+    "model": "The first level asks who is connected. The second asks what people can do online. The third asks what they gain from it."
+   }
+  },
+  {
+   "id": "sgy-digital-divide-17",
+   "unit": "media-technology",
+   "topic": "digital-divide",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A city office shuts its counter and moves its forms online. It reports savings of 9%. What does the report leave out?",
+   "options": [
+    "The price of the paper that the office no longer has to buy for its forms",
+    "The number of staff who worked there",
+    "The costs passed on to residents",
+    "The speed of the city's own connection"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A saving for one side can be an externality for the other. Ask who used the counter.",
+    "options": [
+     "This is a saving, and probably part of the 9%.",
+     "It may be in the report, and it does not touch the main gap.",
+     "Right: trips to a library, help from a grandchild and lost benefits do not show up in the city's books.",
+     "Residents' connections matter more here."
+    ]
+   }
+  }
+ ]
+}
