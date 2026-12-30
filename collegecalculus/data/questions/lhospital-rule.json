@@ -545,11 +545,11 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "For $\\lim_{x \\to \\infty} \\frac{x + \\sin x}{x}$ the rule leads to $\\lim_{x \\to \\infty} (1 + \\cos x)$, which does not exist. What follows?",
+   "q": "For $\\lim_{x \\to \\infty} \\frac{3x + \\cos x}{x}$ the rule leads to $\\lim_{x \\to \\infty} (3 - \\sin x)$, which does not exist. What follows?",
    "options": [
     "The original limit does not exist either",
-    "The original limit is 2, the largest value of $1 + \\cos x$",
-    "Nothing. Another way shows that the limit is 1",
+    "The original limit is 4, the largest value of $3 - \\sin x$",
+    "Nothing. Another way shows that the limit is 3",
     "The form was not indeterminate"
    ],
    "correct": 2,
@@ -557,8 +557,8 @@
     "correct": "The rule needs the second limit to exist or to be infinite. Otherwise go back and try algebra.",
     "options": [
      "The rule works in one direction. It says nothing when the new limit fails to exist.",
-     "The new expression swings between 0 and 2 and settles nowhere.",
-     "Right: divide by $x$. Then $1 + \\frac{\\sin x}{x}$ goes to 1.",
+     "The new expression swings between 2 and 4 and settles nowhere.",
+     "Right: divide by $x$. Then $3 + \\frac{\\cos x}{x}$ goes to 3.",
      "It was $\\frac{\\infty}{\\infty}$, so trying the rule was fine."
     ]
    }
