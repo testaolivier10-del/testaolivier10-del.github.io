@@ -58,3 +58,6 @@ Doubts for a person, one line each.
 - Sociology 11.4, 11.5 and 11.9: white privilege, color-blind racism, critical race theory, affirmative action and housing remedies are told as positions with their critics. Please read the wording once.
 - Sociology 11.2 and 11.3: two real tables (two or more races in 2010 and 2020; LaPiere 1934) were written from general knowledge. Confirm the figures before launch.
 - Sociology chapters 10 and 11: other facts written from general knowledge are listed in the two self reports; the World Bank income limits (10.1) come from a secondary copy.
+- Developmental Psychology 13.6, 14.5 and 14.6 (trauma, childhood depression, eating disorders, substance use): a clinician should read each once. Check the helpline numbers (988, ANAD, SAMHSA) on the day of launch.
+- Developmental Psychology 14.2: the note on Black girls being judged as older than they are. Please read the wording once.
+- Developmental Psychology chapters 13 and 14: which figures were read in a source and which come from memory is listed in the two self reports.
