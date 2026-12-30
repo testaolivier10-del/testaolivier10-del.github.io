@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "integral-test-p-series-s1": {
+   "kind": "visual",
+   "title": "Stopping after five terms",
+   "text": "The sum $S = \\sum_{n=1}^{\\infty} \\frac{1}{n^4}$ is to be found with a few terms. The first five terms add up to $S_5 = 1.080352$. Use $f(x) = \\frac{1}{x^4}$ to see how much is missing.",
+   "invented": true,
+   "figure": "integral-test-p-series-remainder"
+  },
+  "integral-test-p-series-s2": {
+   "kind": "quantitative",
+   "title": "Powers in different clothes",
+   "text": "Rewrite each term as a power of $n$ if you can. All series start at $n = 1$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Powers in different clothes",
+    "cols": [
+     "Name",
+     "Term"
+    ],
+    "rows": [
+     [
+      "I",
+      "$\\frac{1}{n\\sqrt{n}}$"
+     ],
+     [
+      "II",
+      "$\\frac{4}{n^{0.9}}$"
+     ],
+     [
+      "III",
+      "$\\frac{n^2}{n^e}$"
+     ],
+     [
+      "IV",
+      "$\\frac{1}{(n + 6)^3}$"
+     ],
+     [
+      "V",
+      "$\\frac{1}{n^2 + 9}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-integral-test-p-series-1",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find an upper bound for the remainder $S - S_5$ with an integral. Give five decimals or a fraction.",
+   "stimulus": "integral-test-p-series-s1",
+   "why": {
+    "correct": "$\\int_5^\\infty x^{-4}\\,dx = \\frac{1}{3 \\cdot 5^3} = \\frac{1}{375} \\approx 0.00267$. The bars after the fifth one fit under the curve from 5 on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        125
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1e-05,
+    "mistakes": [
+     {
+      "value": 0.001543,
+      "why": "That is the integral from 6 on. It is a lower bound."
+     },
+     {
+      "value": 0.0016,
+      "why": "That is $f(5)$. You need the area from 5 on."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-2",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a lower bound for the remainder in the same way.",
+   "stimulus": "integral-test-p-series-s1",
+   "why": {
+    "correct": "$\\int_6^\\infty x^{-4}\\,dx = \\frac{1}{3 \\cdot 6^3} = \\frac{1}{648} \\approx 0.00154$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        216
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1e-05,
+    "mistakes": [
+     {
+      "value": 0.002667,
+      "why": "The integral from 5 on is the upper bound. For the lower one start at 6."
+     },
+     {
+      "value": 0.000772,
+      "why": "That is the first missing term, $\\frac{1}{1296}$. It is a lower bound too, but the integral is a better one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-3",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two bounds tell you about $S$?",
+   "stimulus": "integral-test-p-series-s1",
+   "options": [
+    "$S$ lies between 1.0787 and 1.0788",
+    "$S$ lies between 1.0804 and 1.0819, closer to the lower number",
+    "$S$ lies between 1.0819 and 1.0831",
+    "$S = 1.080352$ to six decimals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Add each bound to $S_5$.",
+    "options": [
+     "You subtracted the bounds. The missing terms have to be added.",
+     "The remainder is at least 0.00154, so $S$ is at least 1.0819.",
+     "Right: $1.080352 + 0.001543$ and $1.080352 + 0.002667$. The exact value is about 1.08232.",
+     "The sum of the missing terms is larger than 0.001."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-4",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many terms are enough for a remainder below 0.000001? Give the smallest number that the upper bound guarantees.",
+   "stimulus": "integral-test-p-series-s1",
+   "why": {
+    "correct": "$\\frac{1}{3n^3} \\lt 10^{-6}$ gives $n^3 \\gt 333{,}333$, so $n \\gt 69.3$ and $n = 70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      69,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 69,
+      "why": "$3 \\cdot 69^3 = 985{,}527$ is still below a million."
+     },
+     {
+      "value": 32,
+      "why": "That makes a single term smaller than 0.000001. The remainder contains all later terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-5",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the series I to IV converge? Select all that apply.",
+   "stimulus": "integral-test-p-series-s2",
+   "options": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Find $p$ and compare it with 1.",
+    "options": [
+     "Right: $n\\sqrt{n} = n^{3/2}$, and $p = \\frac{3}{2} \\gt 1$.",
+     "$p = 0.9$ is less than 1. The factor 4 does not matter.",
+     "$n^{2 - e} = \\frac{1}{n^{e - 2}}$, and $p = e - 2 \\approx 0.72$.",
+     "Right: it is the p-series with $p = 3$ without its first six terms."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-6",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For series V, find the exact value of $\\int_3^\\infty \\frac{1}{x^2 + 9}\\,dx$.",
+   "stimulus": "integral-test-p-series-s2",
+   "why": {
+    "correct": "$\\Big[\\frac{1}{3}\\arctan\\frac{x}{3}\\Big]_3^\\infty = \\frac{1}{3}\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4}\\right) = \\frac{\\pi}{12}$."
+   },
+   "expr": {
+    "answer": "pi/12",
+    "mistakes": [
+     {
+      "expr": "pi/4",
+      "why": "The factor $\\frac{1}{3}$ in front of the arctangent is missing."
+     },
+     {
+      "expr": "pi/6",
+      "why": "That is the integral from 0 on. At $x = 3$ the arctangent is $\\frac{\\pi}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-7",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows from this for series V?",
+   "stimulus": "integral-test-p-series-s2",
+   "options": [
+    "It converges",
+    "It converges, and its sum is $\\frac{\\pi}{12}$",
+    "Nothing, because the test needs the integral from 1 on",
+    "It diverges, because the integral is not 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The function is positive, continuous and decreasing for $x \\gt 0$.",
+    "options": [
+     "Right: a finite integral from 3 on is enough. The terms before it do not matter.",
+     "The integral decides, but it is not the sum.",
+     "You may start at any place from which $f$ is positive and decreasing.",
+     "The question is whether the integral is finite."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-8",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $k$ does $\\sum \\frac{1}{n^{2k - 1}}$ converge?",
+   "stimulus": "integral-test-p-series-s2",
+   "options": [
+    "$k \\gt \\frac{1}{2}$",
+    "$k \\gt 1$",
+    "$k \\ge 1$",
+    "$k \\gt 2$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Set the exponent larger than 1.",
+    "options": [
+     "Then the exponent is positive, and the terms go to 0. That is not enough.",
+     "Right: you need $2k - 1 \\gt 1$.",
+     "For $k = 1$ it is the harmonic series.",
+     "For $k = 1.5$ the exponent is 2, and the series converges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-9",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "single",
+   "practice": "5",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which conditions does the integral test need, from some place on?",
+   "options": [
+    "$f$ is differentiable and has an elementary antiderivative",
+    "$f$ is positive and goes to 0",
+    "$f$ is continuous and increasing, with $f(n) = a_n$",
+    "$f$ is positive, continuous and decreasing, with $f(n) = a_n$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each condition is used in the picture with the bars.",
+    "options": [
+     "An antiderivative helps you to find the integral. It is not a condition.",
+     "It could go up and down between the whole numbers.",
+     "If a positive $f$ increases, the terms do not go to 0.",
+     "Right: then the bars and the curve stay in order."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-10",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "specific",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use the picture to explain why $\\sum \\frac{1}{n}$ diverges.",
+   "why": {
+    "correct": "The integral lies below the bars, so an infinite integral forces an infinite sum."
+   },
+   "specific": {
+    "frame": "Set a bar of height 1/n on the interval from n to n + 1. Since 1/x decreases, the bar is ___ the curve there. So the first N bars have an area of at least ___. This ___, and so do the partial sums.",
+    "slots": {
+     "a": {
+      "label": "Bar",
+      "options": [
+       "at least as high as",
+       "at most as high as"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At the left end the curve has its largest value on the interval."
+      }
+     },
+     "b": {
+      "label": "Area",
+      "options": [
+       "ln(N + 1)",
+       "ln N − 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The N bars reach from 1 to N + 1."
+      }
+     },
+     "c": {
+      "label": "For large N",
+      "options": [
+       "grows without bound",
+       "has the limit 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The logarithm has no ceiling."
+      }
+     }
+    },
+    "model": "The bar is at least as high as the curve there. So the first N bars have an area of at least ln(N + 1). This grows without bound, and so do the partial sums."
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-11",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact value of $\\int_1^\\infty \\frac{e^{-\\sqrt{x}}}{\\sqrt{x}}\\,dx$, which decides the series $\\sum \\frac{e^{-\\sqrt{n}}}{\\sqrt{n}}$.",
+   "why": {
+    "correct": "$u = \\sqrt{x}$, $du = \\frac{1}{2\\sqrt{x}}\\,dx$: $\\int_1^\\infty 2e^{-u}\\,du = 2e^{-1}$. The integral is finite, so the series converges."
+   },
+   "expr": {
+    "answer": "2/e",
+    "mistakes": [
+     {
+      "expr": "1/e",
+      "why": "$\\frac{1}{\\sqrt{x}}\\,dx = 2\\,du$. The factor 2 is missing."
+     },
+     {
+      "expr": "-2/e",
+      "why": "The antiderivative $-2e^{-u}$ is taken at infinity minus at 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-12",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "To use the test on $\\sum \\frac{\\ln n}{n^2}$, find the exact $x$ from which on $f(x) = \\frac{\\ln x}{x^2}$ decreases.",
+   "why": {
+    "correct": "$f'(x) = \\frac{x - 2x\\ln x}{x^4} = \\frac{1 - 2\\ln x}{x^3}$. This is negative for $\\ln x \\gt \\frac{1}{2}$, so from $\\sqrt{e} \\approx 1.65$ on. All terms from $n = 2$ on are in this range."
+   },
+   "expr": {
+    "answer": "sqrt(e)",
+    "mistakes": [
+     {
+      "expr": "e",
+      "why": "That is right for $\\frac{\\ln x}{x}$. Here the derivative has the top $1 - 2\\ln x$."
+     },
+     {
+      "expr": "e^2",
+      "why": "Solve $1 - 2\\ln x = 0$: $\\ln x = \\frac{1}{2}$, not 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-13",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_1^\\infty \\frac{\\ln x}{x^2}\\,dx$.",
+   "why": {
+    "correct": "By parts: $\\Big[-\\frac{\\ln x}{x} - \\frac{1}{x}\\Big]_1^\\infty = 0 - (0 - 1) = 1$. So $\\sum \\frac{\\ln n}{n^2}$ converges."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "At $x = 1$ the bracket is $-1$, not 0."
+     },
+     {
+      "value": -1,
+      "why": "Upper value minus lower value: $0 - (-1)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-14",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Let $f$ be positive, continuous and decreasing, with $f(1) = 3$ and $\\int_1^\\infty f(x)\\,dx = 4$. What do you know about $\\sum_{n=1}^\\infty f(n)$?",
+   "options": [
+    "It is equal to 4",
+    "It is equal to 7",
+    "It lies between 4 and 7",
+    "It is less than 4, since a series has gaps"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\int_1^\\infty f \\le \\sum f(n) \\le f(1) + \\int_1^\\infty f$.",
+    "options": [
+     "The bars and the curve do not cover the same area.",
+     "7 is only an upper bound.",
+     "Right: the bars set to the right cover the curve, so the sum is at least 4. Without the first bar they fit under the curve, so it is at most $3 + 4$.",
+     "Set the bars to the right of the whole numbers. Then they lie above the curve."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-15",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can you not use the integral test directly on $\\sum \\frac{2 + \\sin n}{n^2}$?",
+   "options": [
+    "The function does not decrease all the way",
+    "The terms are not positive",
+    "The function is not continuous",
+    "The series diverges, and the test works for convergent series"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Go through the three conditions.",
+    "options": [
+     "Right: the sine makes it rise again and again, and far out the bars and the curve lose their order. (Another test works well here.)",
+     "$2 + \\sin n$ is at least 1.",
+     "It is continuous for $x \\gt 0$.",
+     "It converges, and the test works in both cases."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-16",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "From $H_n \\le 1 + \\int_1^n \\frac{1}{x}\\,dx$, find an upper bound for the sum of the first 5,000 terms of the harmonic series. Round to one decimal.",
+   "why": {
+    "correct": "$1 + \\ln 5000 \\approx 1 + 8.517 = 9.5$. The true value is about 9.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "ln",
+       "args": [
+        5000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 8.5,
+      "why": "The first bar has the area 1 and does not fit under the curve. Add it."
+     },
+     {
+      "value": 4.7,
+      "why": "That uses the logarithm with base 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-17",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $\\sum \\frac{1}{n^2}$ the first ten terms add up to 1.549768. Improve this by adding the middle of the two remainder bounds. Give four decimals.",
+   "why": {
+    "correct": "The remainder lies between $\\frac{1}{11} = 0.09091$ and $\\frac{1}{10} = 0.1$. The middle is 0.09545, so $S \\approx 1.6452$. The exact value is $\\frac{\\pi^2}{6} \\approx 1.6449$. Ten terms alone miss it by 0.095."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.549768,
+      {
+       "fn": "average",
+       "args": [
+        [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           10
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           11
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 1.6498,
+      "why": "You added the upper bound. Take the middle of both bounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-18",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$\\sum \\frac{1}{n^{1.1}}$ converges. By the bound $\\int_n^\\infty x^{-1.1}\\,dx$, how many terms guarantee a remainder below 0.1? You may type 1e6 for a million.",
+   "why": {
+    "correct": "The bound is $\\frac{1}{0.1n^{0.1}} = \\frac{10}{n^{0.1}}$. For 0.1 you need $n^{0.1} = 100$, so $n = 100^{10} = 10^{20}$. No computer adds that many terms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      20
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is $n^{0.1}$. Raise it to the power 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-test-p-series-19",
+   "unit": "convergence-tests",
+   "topic": "integral-test-p-series",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about p-series is right? Select all that apply.",
+   "options": [
+    "$\\sum \\frac{1}{n^p}$ converges for $p \\ge 1$",
+    "$\\sum \\frac{1}{n^{1.0001}}$ converges",
+    "$\\sum \\frac{1}{3^n}$ is a p-series with $p = 3$",
+    "$\\sum \\frac{1}{\\sqrt[3]{n}}$ converges, since the terms go to 0"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The border lies at $p = 1$, and the border itself diverges.",
+    "options": [
+     "At $p = 1$ it is the harmonic series, and that diverges.",
+     "Right: any $p$ larger than 1 is enough.",
+     "There the $n$ is in the exponent. It is a geometric series.",
+     "$p = \\frac{1}{3}$ is too small. The test for divergence is silent, but the series diverges."
+    ]
+   }
+  }
+ ]
+}
