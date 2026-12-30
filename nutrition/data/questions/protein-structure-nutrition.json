@@ -4,9 +4,9 @@
    "kind": "quantitative",
    "title": "Why egg white sets in steps",
    "text": "Egg white is mostly water with about 10% protein. Each of its proteins unfolds at a temperature of its own.",
-   "source": "Food science reference values, rounded",
+   "source": "Table of egg white proteins in a journal review (PubMed Central, PMC4452139)",
    "table": {
-    "caption": "Three proteins of egg white",
+    "caption": "Four proteins of egg white",
     "cols": [
      "Protein",
      "Share of the protein (%)",
@@ -20,8 +20,13 @@
      ],
      [
       "Lysozyme",
-      "3.5",
+      "3.4",
       "75"
+     ],
+     [
+      "Ovomucoid",
+      "11",
+      "79"
      ],
      [
       "Ovalbumin",
@@ -71,7 +76,7 @@
    "kind": "quantitative",
    "title": "Counting chains and bonds",
    "text": "A peptide bond joins each amino acid to the next in the same chain.",
-   "source": "Protein sequence data",
+   "source": "Commonly given values",
    "table": {
     "caption": "Three proteins",
     "cols": [
@@ -134,17 +139,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "An egg is held at 78 °C until nothing changes any more. What percent of the protein of the white, among the three in the table, has unfolded?",
+   "q": "An egg is held at 78 °C until nothing changes any more. What percent of the protein of the white, among the four in the table, has unfolded?",
    "stimulus": "protein-structure-nutrition-s1",
    "why": {
-    "correct": "Ovotransferrin and lysozyme unfold below 78 °C: $12 + 3.5 = 15.5\\%$. Ovalbumin does not."
+    "correct": "Ovotransferrin and lysozyme unfold below 78 °C: $12 + 3.4 = 15.4\\%$. The other two do not."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
       12,
-      3.5
+      3.4
      ]
     },
     "prob": false,
@@ -160,13 +165,13 @@
          "fn": "add",
          "args": [
           12,
-          3.5
+          3.4
          ]
         },
-        54
+        11
        ]
       },
-      "why": "Ovalbumin unfolds near 84 °C, and the egg stays below that."
+      "why": "Ovomucoid unfolds near 79 °C, and the egg stays just below that."
      },
      {
       "value": 12,
