@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "weight-management-s1": {
+   "kind": "quantitative",
+   "title": "Low fat or low carbohydrate?",
+   "text": "A US trial placed 609 adults at random into one of two groups for a year. Both groups were coached to choose vegetables and whole foods. The trial also tested whether a person's genes or insulin could tell who does better on which diet.",
+   "source": "Gardner and others, JAMA, 2018 (DIETFITS)",
+   "table": {
+    "caption": "One year on two diets",
+    "cols": [
+     "Result after 12 months",
+     "Healthy low-fat",
+     "Healthy low-carbohydrate"
+    ],
+    "rows": [
+     [
+      "Average change in weight",
+      "−5.3 kg",
+      "−6.0 kg"
+     ],
+     [
+      "Range within the group",
+      "about −30 to +10 kg",
+      "about −30 to +10 kg"
+     ],
+     [
+      "Finished the trial",
+      "79%",
+      "79%"
+     ]
+    ]
+   }
+  },
+  "weight-management-s2": {
+   "kind": "quantitative",
+   "title": "Three years after",
+   "text": "An invented trial gives 400 adults a program of 12 months with weekly meetings. After that, half of them go on with a monthly meeting, drawn by lot. The other half get no more support.",
+   "invented": true,
+   "table": {
+    "caption": "Average change from the starting weight (invented data for practice)",
+    "cols": [
+     "Time",
+     "Change with monthly support (%)",
+     "Change with no more support (%)"
+    ],
+    "rows": [
+     [
+      "12 months",
+      "−7.0",
+      "−7.0"
+     ],
+     [
+      "24 months",
+      "−5.6",
+      "−3.9"
+     ],
+     [
+      "36 months",
+      "−4.9",
+      "−2.1"
+     ]
+    ]
+   }
+  },
+  "weight-management-s3": {
+   "kind": "quantitative",
+   "title": "Four advertisements",
+   "text": "A student collects claims from the internet. All of them are invented.",
+   "invented": true,
+   "table": {
+    "caption": "What the ads promise (invented data for practice)",
+    "cols": [
+     "Claim",
+     "Words used"
+    ],
+    "rows": [
+     [
+      "1",
+      "\"Lose 10 kilos in 10 days, guaranteed\""
+     ],
+     [
+      "2",
+      "\"Our tea flushes fat out of your body\""
+     ],
+     [
+      "3",
+      "\"12 weeks of group meetings with a dietitian. Results differ. Talk with your doctor first\""
+     ],
+     [
+      "4",
+      "\"Never eat fruit again: the food doctors fear\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-weight-management-1",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens to weight in most trials of weight loss programs after the program ends?",
+   "options": [
+    "It keeps falling for years",
+    "It stays at the lowest point",
+    "It rises far above the start in most people",
+    "Part of the lost weight comes back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Biology pushes back: more hunger, less energy used.",
+    "options": [
+     "That is rare.",
+     "Some people manage that. The average does not.",
+     "Some end up higher. On average the return is partial.",
+     "Right: this is the most constant finding in this field."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-2",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many kilograms did the two averages differ?",
+   "stimulus": "weight-management-s1",
+   "why": {
+    "correct": "$6.0 - 5.3 = 0.7$ kg. The 95% range ran from −0.2 to 1.6, so chance can explain it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.0,
+      5.3
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        6.0,
+        5.3
+       ]
+      },
+      "why": "You added the two. A difference is a subtraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-3",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which difference was the largest?",
+   "stimulus": "weight-management-s1",
+   "options": [
+    "Between people in the same group",
+    "Between the two diets",
+    "Between those who finished in each group",
+    "Between men and women"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The name of the diet explained little. The person and the circumstances explained a lot.",
+    "options": [
+     "Right: about 40 kg from one end to the other, against 0.7 kg between the diets.",
+     "That was 0.7 kg on average.",
+     "The shares were equal.",
+     "The table does not show this."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-4",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company sells a gene test that \"finds your best diet\". What does the trial say?",
+   "stimulus": "weight-management-s1",
+   "options": [
+    "The test works for the low-fat diet",
+    "The test works if insulin is high",
+    "The genes tested did not predict who did better",
+    "The trial did not look at genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The idea was sensible. The result was no.",
+    "options": [
+     "No link was found for either diet.",
+     "Insulin did not predict it either.",
+     "Right: neither genes nor insulin told who would lose more on which diet.",
+     "It did, and that was one of its aims."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-5",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "21% of the people left the trial. Why does that matter?",
+   "stimulus": "weight-management-s1",
+   "options": [
+    "It makes the trial too short",
+    "Leavers may have done worse",
+    "It shows that both diets are harmful",
+    "It means that the groups were not random"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask of each trial: what happened to those who left?",
+    "options": [
+     "The length was one year for all who stayed.",
+     "Right: if they are ignored, the result looks too good. Good trials count them in.",
+     "People leave for many reasons.",
+     "They were drawn at random at the start."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-6",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the loss at 12 months was still there at 36 months in the group with monthly support? Give a percent.",
+   "stimulus": "weight-management-s2",
+   "why": {
+    "correct": "$\\frac{4.9}{7.0} \\times 100 = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4.9,
+      7.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.1,
+        7.0
+       ]
+      },
+      "why": "That is the group with no more support."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.0,
+        4.9
+       ]
+      },
+      "why": "That is the regain in points. Divide what is left by what was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-7",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "And in the group with no more support? Give a percent.",
+   "stimulus": "weight-management-s2",
+   "why": {
+    "correct": "$\\frac{2.1}{7.0} \\times 100 = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.1,
+      7.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.9,
+        7.0
+       ]
+      },
+      "why": "That is the group with monthly support."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-8",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion?",
+   "stimulus": "weight-management-s2",
+   "options": [
+    "The first year was useless",
+    "Monthly meetings cause weight loss by themselves",
+    "People without support had less character",
+    "Longer support slows the regain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Treating a lasting condition for one year gives a one-year effect.",
+    "options": [
+     "Part of the change lasted, more so with support.",
+     "All had a full year of weekly meetings before.",
+     "The groups were drawn by lot, so they were alike.",
+     "Right: that is what real trials find as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-9",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one shows signs of a serious offer?",
+   "stimulus": "weight-management-s3",
+   "options": [
+    "Number 1",
+    "Number 3",
+    "Number 2",
+    "Number 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Modest words are a good sign in this field.",
+    "options": [
+     "A guarantee of a fast result is a warning sign.",
+     "Right: trained staff, honest limits and medical advice.",
+     "Fat does not leave the body through tea.",
+     "It bans a whole food group and uses fear."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-10",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Claim 1 may even come true on a scale for a few days. What would the loss mostly be?",
+   "stimulus": "weight-management-s3",
+   "options": [
+    "Water, glycogen and gut contents",
+    "Fat",
+    "Bone",
+    "Toxins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such crash plans are also unsafe.",
+    "options": [
+     "Right: these change fast and return just as fast.",
+     "Ten kilograms of fat cannot be used in ten days by a living person.",
+     "Bone changes over months and years.",
+     "The word is not defined in such ads. Liver and kidneys clear waste."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-11",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Claim 2 says that fat is flushed out. How does stored fat really leave the body?",
+   "stimulus": "weight-management-s3",
+   "options": [
+    "With the stool",
+    "With sweat",
+    "As carbon dioxide and water",
+    "As muscle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You know the path: lipolysis, beta-oxidation, citric acid cycle.",
+    "options": [
+     "Stored fat does not pass into the gut.",
+     "Sweat is water and salt.",
+     "Right: it is burned, and most of its weight is breathed out.",
+     "Fat does not turn into muscle."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-12",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sum up what trials of popular diets show.",
+   "why": {
+    "correct": "A way of eating that a person likes, can pay for and can share with family lasts longer."
+   },
+   "specific": {
+    "frame": "After one year the average differences between named diets are ___. What predicts the result best is ___. After the program, weight on average ___.",
+    "slots": {
+     "a": {
+      "label": "Differences",
+      "options": [
+       "small",
+       "very large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In large trials the averages lie within a kilogram or two."
+      }
+     },
+     "b": {
+      "label": "Predictor",
+      "options": [
+       "how well people keep to it",
+       "the name of the diet"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The names explain little of the result."
+      }
+     },
+     "c": {
+      "label": "Later",
+      "options": [
+       "rises again in part",
+       "goes on falling"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is seen in few people and not in the average."
+      }
+     }
+    },
+    "model": "After one year the average differences between named diets are small. What predicts the result best is how well people keep to it. After the program, weight on average rises again in part."
+   }
+  },
+  {
+   "id": "ntr-weight-management-13",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person starts walking daily and eating more vegetables. After half a year the weight is the same, and blood pressure and glucose are lower. How should this be read?",
+   "options": [
+    "As a failure, since the scale did not move",
+    "As a gain in health",
+    "As an error made in the blood tests",
+    "As a reason to stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The scale is one measure among many.",
+    "options": [
+     "The goal was health, and health improved.",
+     "Right: activity and food act on blood pressure and glucose by themselves.",
+     "Such changes are common without weight loss.",
+     "It is a reason to go on."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-14",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do programs that help people for longer have in common? Select all that apply.",
+   "options": [
+    "Regular contact over a year or more",
+    "A ban on whole food groups",
+    "Shame as a motive",
+    "Physical activity that people enjoy"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Sleep, stress and money problems belong in the talk as well.",
+    "options": [
+     "Right: long support is the best known feature.",
+     "Not right: strict bans are hard to keep and can lead to gaps in nutrients.",
+     "Not right: shame makes things worse.",
+     "Right: it helps with keeping weight steady and with health in general."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-15",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can be said about weight cycling, going down and up again and again? Select all that apply.",
+   "options": [
+    "It has been proven harmless",
+    "It is a sign of weakness",
+    "It is common after strict diets",
+    "It happens to people with obesity and to nobody else"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "For this reason many experts ask first whether weight loss is the right goal at all.",
+    "options": [
+     "Not right: studies disagree, and some link it with more illness.",
+     "Not right: regain is what biology pushes for.",
+     "Right: a strict diet is hard to keep, and the body defends its stores.",
+     "Not right: people of all sizes diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-management-16",
+   "unit": "energy-weight",
+   "topic": "weight-management",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an invented trial, 30 of 150 adults in a program kept off at least 5% of their weight after 4 years. In the group without a program it was 15 of 150. How many more of 100 people reached this with the program?",
+   "why": {
+    "correct": "$\\frac{30}{150} = 20\\%$ and $\\frac{15}{150} = 10\\%$. That is $20 - 10 = 10$ more in 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        30,
+        150
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        15,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in people out of 150. Turn both into percent first."
+     },
+     {
+      "value": 2,
+      "why": "That is the ratio. The question asks for a difference per 100."
+     }
+    ]
+   }
+  }
+ ]
+}
