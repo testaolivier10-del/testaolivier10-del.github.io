@@ -118,3 +118,5 @@ Doubts for a person, one line each.
 - Nutrition 19.2: names the famine findings of 2024 and 2025 for parts of Sudan and Gaza, with the objection of the Israeli government. Please read this line once.
 - Nutrition 19.4: SNAP amounts hold from October 2026 to September 2027; work rules, food limits and court cases change. Please read the wording once.
 - Nutrition chapters 18 and 19: facts written from memory are listed in `college-courses-4-reviews/nutrition-food-safety-self.md`.
+- Calculus 19 (written problem "A loop of icing"): the curve is a scaled member of a well known family whose loop length is a common exercise. Keep it, or choose another loop.
+- Calculus 20 and 21: the facts from general knowledge (orbits of Mars and Earth, Halley's dates, early roller coaster loops) are listed in the two self reports. Please check them once.

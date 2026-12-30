@@ -591,14 +591,25 @@
    "practice": "1",
    "level": "recall",
    "diff": 1,
-   "q": "Explain the formula for the length.",
+   "q": "What does the integral of √(x′(t)² + y′(t)²) tell you?",
    "why": {
     "correct": "Distance is speed times time, added up over tiny pieces of time."
    },
    "specific": {
-    "frame": "In the short time dt the point moves dx to the side and dy up. By ___ the step has the length √(dx² + dy²). Take out dt, and you get ___ times dt. The integral of this is the length, if ___.",
+    "frame": "The root is ___ of the moving point. It comes from the two rates by ___. Integrated over the time, it gives the distance traveled. This equals the length of the curve if ___.",
     "slots": {
      "a": {
+      "label": "Root",
+      "options": [
+       "the speed",
+       "the slope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is dy/dt divided by dx/dt. Here the squares are added."
+      }
+     },
+     "b": {
       "label": "Theorem",
       "options": [
        "the Pythagorean theorem",
@@ -607,17 +618,6 @@
       "correct": 0,
       "why": {
        "1": "That theorem compares a chord with a tangent. Here you need the long side of a right triangle."
-      }
-     },
-     "b": {
-      "label": "Factor",
-      "options": [
-       "the speed",
-       "the slope"
-      ],
-      "correct": 0,
-      "why": {
-       "1": "The slope is dy/dt divided by dx/dt. Here the squares are added."
       }
      },
      "c": {
@@ -632,7 +632,7 @@
       }
      }
     },
-    "model": "In the short time dt the point moves dx to the side and dy up. By the Pythagorean theorem the step has the length √(dx² + dy²). Take out dt, and you get the speed times dt. The integral of this is the length, if no part is run twice."
+    "model": "The root is the speed of the moving point. It comes from the two rates by the Pythagorean theorem. Integrated over the time, it gives the distance traveled. This equals the length of the curve if no part is run twice."
    }
   }
  ]
