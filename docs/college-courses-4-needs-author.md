@@ -61,3 +61,5 @@ Doubts for a person, one line each.
 - Developmental Psychology 13.6, 14.5 and 14.6 (trauma, childhood depression, eating disorders, substance use): a clinician should read each once. Check the helpline numbers (988, ANAD, SAMHSA) on the day of launch.
 - Developmental Psychology 14.2: the note on Black girls being judged as older than they are. Please read the wording once.
 - Developmental Psychology chapters 13 and 14: which figures were read in a source and which come from memory is listed in the two self reports.
+- Developmental Psychology 15.2 (ethnic, gender and sexual identity), 15.5 (romance, consent) and 15.6 (depression and suicide prevention): a clinician or counselor should read all three once. 15.2 names the debate on medical care for transgender minors in one sentence.
+- Developmental Psychology 15 and 16: helpline numbers were written from memory (listed in the two self reports). Check each on the day of launch.

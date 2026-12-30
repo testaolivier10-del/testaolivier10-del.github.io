@@ -1,0 +1,184 @@
+{
+ "id": "frq-a-nursery-for-the-shipyard",
+ "type": "problem",
+ "points": 9,
+ "title": "A nursery for the shipyard",
+ "units": [
+  "early-adulthood"
+ ],
+ "topics": [
+  "college-work",
+  "partnerships-marriage",
+  "becoming-parents"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Young parents at a shipyard",
+  "invented": true,
+  "text": "A shipyard opens a nursery for the children of its workers. There are places for 60 of the 120 families that apply, and the places are given by lot. A year later both groups are asked about conflict between work and family (1 to 10) and about their hours at home. In an interview Signe, 29, says: \"When I ask Torvald to talk about the plan for the week, he goes to the garage. Then I follow him and ask louder.\" Torvald, 31, says: \"I used to dress the baby in the morning. But it was always the wrong sweater, so I stopped.\"",
+  "table": {
+   "caption": "One year later, averages (invented data for practice)",
+   "cols": [
+    "Measure",
+    "With a place",
+    "Without a place"
+   ],
+   "rows": [
+    [
+     "Conflict between work and family, 1 to 10",
+     "4.9",
+     "6.4"
+    ],
+    [
+     "Hours of housework and child care a week, mothers",
+     "30",
+     "36"
+    ],
+    [
+     "Hours of housework and child care a week, fathers",
+     "20",
+     "18"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the pattern that Signe describes and the process that Torvald describes. For each, quote or describe what shows it.",
+   "rubric": [
+    {
+     "point": "Signe: demand and withdraw. She presses, he leaves, and she presses harder.",
+     "accept": [
+      "demand-withdraw",
+      "one pursues, the other withdraws"
+     ]
+    },
+    {
+     "point": "Torvald: gatekeeping (closing the gate). His way was corrected until he stopped.",
+     "accept": [
+      "parental gatekeeping",
+      "he was criticized for the sweater and gave up the task"
+     ]
+    }
+   ],
+   "sample": "Signe describes demand and withdraw: she asks, he goes to the garage, and she follows and asks louder. Torvald describes gatekeeping: his choice of sweater was corrected each time, so he gave the task up."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What share of a couple's hours at home do mothers do in each group? By how many percentage points do the groups differ?",
+   "rubric": [
+    {
+     "point": "30/50 = 60% and 36/54 = 66.7%.",
+     "accept": [
+      "60% and about 67%"
+     ]
+    },
+    {
+     "point": "A difference of about 6.7 percentage points.",
+     "accept": [
+      "about 7 points"
+     ]
+    }
+   ],
+   "sample": "With a place: 30/(30 + 20) = 60%. Without: 36/(36 + 18) = 66.7%. The difference is about 6.7 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         36,
+         54
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         30,
+         50
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         36,
+         30
+        ]
+       },
+       "why": "That is the difference in hours. Find each share of the couple's total first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The manager concludes that the nursery lowered the conflict between work and family. Give one feature of the design that supports this, and one further question that you would ask before you agree.",
+   "rubric": [
+    {
+     "point": "The places were given by lot, so the groups were alike on average at the start.",
+     "accept": [
+      "random assignment",
+      "a comparison group chosen by lot"
+     ]
+    },
+    {
+     "point": "A sensible question, such as: how many families answered after a year in each group, were the scores alike before the nursery opened, or were disappointed families without a place more negative?",
+     "accept": [
+      "dropout or attrition",
+      "was there a measurement before",
+      "disappointment of those without a place",
+      "is a difference of 1.5 larger than chance"
+     ]
+    }
+   ],
+   "sample": "The places were given by lot, so the two groups were alike on average, and a difference a year later speaks for an effect of the nursery. I would ask how many families in each group answered after a year, since those who left the shipyard may have had the most conflict."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Rewrite Signe's request as a soft start, and suggest one change that hands Torvald a whole task and not just a chore. Name the idea from the chapter behind your second suggestion.",
+   "rubric": [
+    {
+     "point": "A soft start: her feeling or need, one matter, a clear wish, no attack.",
+     "accept": [
+      "\"I feel lost with next week. Could we plan it for ten minutes after dinner?\""
+     ]
+    },
+    {
+     "point": "A whole task from planning to finish, for example mornings with the baby, clothes included.",
+     "accept": [
+      "he is responsible for all of the laundry",
+      "he plans and does the mornings"
+     ]
+    },
+    {
+     "point": "The idea: mental load (planning is work too), or opening the gate (she leaves the way to him).",
+     "accept": [
+      "mental load",
+      "gate opening"
+     ]
+    }
+   ],
+   "sample": "\"I get nervous when I do not know who picks up the baby. Could we look at the week for ten minutes after dinner?\" Torvald could take over the mornings completely: waking, clothes, breakfast and the way to the nursery. Then the planning is his as well, which lowers Signe's mental load, and she keeps the gate open by accepting his choice of sweater."
+  }
+ ]
+}
