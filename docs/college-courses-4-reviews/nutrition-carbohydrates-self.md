@@ -1,6 +1,6 @@
 # Nutrition chapter 4, carbohydrates: author's report (2026-12-30)
 
-All 11 topics written, 17 questions each (187), 12 figures, 64 concepts, 2 written problems: `frq-carbohydrates-two-breath-tests` (9 points) and
+All 11 topics written, 17 questions each (187), 12 figures, 67 concepts, 2 written problems: `frq-carbohydrates-two-breath-tests` (9 points) and
 `frq-carbohydrates-rice-and-lentils` (10 points). Content check and order check: ok for every topic of the chapter. Every figure was looked at.
 Every calculated key was printed beside the arithmetic in its explanation. No blind second solve.
 
