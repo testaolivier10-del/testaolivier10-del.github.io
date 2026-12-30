@@ -707,7 +707,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "awareness and its levels explained"
   },
@@ -1819,11 +1820,21 @@
  "everydayWords": {
   "about": "Common words a student already knows. They may be used in their plain meaning before the topic that teaches them; the technical terms of the same concept stay strict.",
   "words": [
+   "color blind",
+   "color-blind",
+   "conscious",
+   "consciousness",
    "gene",
    "genes",
    "hormone",
    "hormones",
-   "identical twins"
+   "identical twins",
+   "perception",
+   "perceptions",
+   "pupil",
+   "pupils",
+   "sensation",
+   "sensations"
   ]
  },
  "concepts": [
@@ -4192,6 +4203,979 @@
    "aliases": [],
    "taughtIn": "evolutionary-psychology",
    "dependsOn": []
+  },
+  {
+   "id": "sensation",
+   "term": "sensation",
+   "aliases": [
+    "sensations"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": []
+  },
+  {
+   "id": "perception",
+   "term": "perception",
+   "aliases": [
+    "perceptions"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "sensation"
+   ]
+  },
+  {
+   "id": "sensory-receptors",
+   "term": "sensory receptor",
+   "aliases": [
+    "sensory receptors"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "sensory-neuron"
+   ]
+  },
+  {
+   "id": "transduction",
+   "term": "transduction",
+   "aliases": [
+    "transduce",
+    "transduces"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "sensory-receptors"
+   ]
+  },
+  {
+   "id": "absolute-threshold",
+   "term": "absolute threshold",
+   "aliases": [
+    "absolute thresholds"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "sensation"
+   ]
+  },
+  {
+   "id": "difference-threshold",
+   "term": "difference threshold",
+   "aliases": [
+    "just noticeable difference",
+    "difference thresholds",
+    "JND"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "sensation"
+   ]
+  },
+  {
+   "id": "weber-law",
+   "term": "Weber's law",
+   "aliases": [
+    "Weber’s law",
+    "Weber fraction"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "difference-threshold"
+   ]
+  },
+  {
+   "id": "signal-detection-theory",
+   "term": "signal detection theory",
+   "aliases": [
+    "signal detection"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "absolute-threshold"
+   ]
+  },
+  {
+   "id": "sensory-adaptation",
+   "term": "sensory adaptation",
+   "aliases": [],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "sensory-receptors"
+   ]
+  },
+  {
+   "id": "subliminal-stimulus",
+   "term": "subliminal",
+   "aliases": [
+    "subliminal stimulus",
+    "subliminal message",
+    "subliminal messages"
+   ],
+   "taughtIn": "sensing-thresholds",
+   "dependsOn": [
+    "absolute-threshold"
+   ]
+  },
+  {
+   "id": "cornea",
+   "term": "cornea",
+   "aliases": [],
+   "taughtIn": "seeing-light",
+   "dependsOn": []
+  },
+  {
+   "id": "pupil",
+   "term": "pupil",
+   "aliases": [
+    "pupils"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": []
+  },
+  {
+   "id": "lens-accommodation",
+   "term": "lens (eye)",
+   "aliases": [
+    "accommodation (eye)"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "cornea"
+   ]
+  },
+  {
+   "id": "retina",
+   "term": "retina",
+   "aliases": [
+    "retinas"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "transduction"
+   ]
+  },
+  {
+   "id": "rods",
+   "term": "rods",
+   "aliases": [
+    "rod cells"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "retina"
+   ]
+  },
+  {
+   "id": "cones",
+   "term": "cones",
+   "aliases": [
+    "cone cells"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "retina"
+   ]
+  },
+  {
+   "id": "fovea",
+   "term": "fovea",
+   "aliases": [],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "cones"
+   ]
+  },
+  {
+   "id": "optic-nerve",
+   "term": "optic nerve",
+   "aliases": [
+    "optic nerves"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "retina"
+   ]
+  },
+  {
+   "id": "blind-spot",
+   "term": "blind spot",
+   "aliases": [
+    "blind spots"
+   ],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "optic-nerve"
+   ]
+  },
+  {
+   "id": "dark-adaptation",
+   "term": "dark adaptation",
+   "aliases": [],
+   "taughtIn": "seeing-light",
+   "dependsOn": [
+    "rods"
+   ]
+  },
+  {
+   "id": "trichromatic-theory",
+   "term": "trichromatic theory",
+   "aliases": [
+    "trichromatic",
+    "Young-Helmholtz theory"
+   ],
+   "taughtIn": "color-form-vision",
+   "dependsOn": [
+    "cones"
+   ]
+  },
+  {
+   "id": "opponent-process-color",
+   "term": "opponent-process theory of color",
+   "aliases": [
+    "opponent-process theory (color)"
+   ],
+   "taughtIn": "color-form-vision",
+   "dependsOn": [
+    "trichromatic-theory"
+   ]
+  },
+  {
+   "id": "afterimage",
+   "term": "afterimage",
+   "aliases": [
+    "afterimages"
+   ],
+   "taughtIn": "color-form-vision",
+   "dependsOn": []
+  },
+  {
+   "id": "color-vision-deficiency",
+   "term": "color vision deficiency",
+   "aliases": [
+    "color blindness",
+    "color blind",
+    "color-blind"
+   ],
+   "taughtIn": "color-form-vision",
+   "dependsOn": [
+    "cones"
+   ]
+  },
+  {
+   "id": "feature-detectors",
+   "term": "feature detector",
+   "aliases": [
+    "feature detectors"
+   ],
+   "taughtIn": "color-form-vision",
+   "dependsOn": [
+    "occipital-lobe"
+   ]
+  },
+  {
+   "id": "prosopagnosia",
+   "term": "prosopagnosia",
+   "aliases": [
+    "face blindness"
+   ],
+   "taughtIn": "color-form-vision",
+   "dependsOn": [
+    "temporal-lobe"
+   ]
+  },
+  {
+   "id": "sound-frequency",
+   "term": "sound frequency",
+   "aliases": [
+    "hertz"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": []
+  },
+  {
+   "id": "decibel",
+   "term": "decibel",
+   "aliases": [
+    "decibels"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": []
+  },
+  {
+   "id": "eardrum",
+   "term": "eardrum",
+   "aliases": [
+    "eardrums",
+    "middle ear"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": []
+  },
+  {
+   "id": "cochlea",
+   "term": "cochlea",
+   "aliases": [
+    "cochleas"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "transduction"
+   ]
+  },
+  {
+   "id": "hair-cells",
+   "term": "hair cells",
+   "aliases": [
+    "hair cell"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "cochlea"
+   ]
+  },
+  {
+   "id": "place-theory",
+   "term": "place theory",
+   "aliases": [],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "hair-cells"
+   ]
+  },
+  {
+   "id": "frequency-theory",
+   "term": "frequency theory",
+   "aliases": [
+    "volley principle"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "hair-cells"
+   ]
+  },
+  {
+   "id": "sound-localization",
+   "term": "sound localization",
+   "aliases": [],
+   "taughtIn": "hearing",
+   "dependsOn": []
+  },
+  {
+   "id": "conductive-hearing-loss",
+   "term": "conductive hearing loss",
+   "aliases": [
+    "conduction hearing loss"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "eardrum"
+   ]
+  },
+  {
+   "id": "sensorineural-hearing-loss",
+   "term": "sensorineural hearing loss",
+   "aliases": [],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "hair-cells"
+   ]
+  },
+  {
+   "id": "cochlear-implant",
+   "term": "cochlear implant",
+   "aliases": [
+    "cochlear implants"
+   ],
+   "taughtIn": "hearing",
+   "dependsOn": [
+    "hair-cells"
+   ]
+  },
+  {
+   "id": "gustation",
+   "term": "gustation",
+   "aliases": [],
+   "taughtIn": "chemical-senses",
+   "dependsOn": []
+  },
+  {
+   "id": "taste-bud",
+   "term": "taste bud",
+   "aliases": [
+    "taste buds"
+   ],
+   "taughtIn": "chemical-senses",
+   "dependsOn": [
+    "gustation"
+   ]
+  },
+  {
+   "id": "umami",
+   "term": "umami",
+   "aliases": [],
+   "taughtIn": "chemical-senses",
+   "dependsOn": [
+    "gustation"
+   ]
+  },
+  {
+   "id": "olfaction",
+   "term": "olfaction",
+   "aliases": [
+    "olfactory"
+   ],
+   "taughtIn": "chemical-senses",
+   "dependsOn": []
+  },
+  {
+   "id": "olfactory-bulb",
+   "term": "olfactory bulb",
+   "aliases": [
+    "olfactory bulbs"
+   ],
+   "taughtIn": "chemical-senses",
+   "dependsOn": [
+    "olfaction"
+   ]
+  },
+  {
+   "id": "flavor-perception",
+   "term": "flavor (perception)",
+   "aliases": [],
+   "taughtIn": "chemical-senses",
+   "dependsOn": [
+    "gustation",
+    "olfaction"
+   ]
+  },
+  {
+   "id": "supertaster",
+   "term": "supertaster",
+   "aliases": [
+    "supertasters"
+   ],
+   "taughtIn": "chemical-senses",
+   "dependsOn": [
+    "taste-bud"
+   ]
+  },
+  {
+   "id": "sensory-interaction",
+   "term": "sensory interaction",
+   "aliases": [
+    "McGurk effect",
+    "multisensory integration"
+   ],
+   "taughtIn": "chemical-senses",
+   "dependsOn": []
+  },
+  {
+   "id": "synesthesia",
+   "term": "synesthesia",
+   "aliases": [],
+   "taughtIn": "chemical-senses",
+   "dependsOn": [
+    "sensory-interaction"
+   ]
+  },
+  {
+   "id": "two-point-threshold",
+   "term": "two-point threshold",
+   "aliases": [
+    "two-point thresholds"
+   ],
+   "taughtIn": "touch-pain-balance",
+   "dependsOn": [
+    "difference-threshold"
+   ]
+  },
+  {
+   "id": "nociceptors",
+   "term": "nociceptor",
+   "aliases": [
+    "nociceptors"
+   ],
+   "taughtIn": "touch-pain-balance",
+   "dependsOn": [
+    "sensory-receptors"
+   ]
+  },
+  {
+   "id": "gate-control-theory",
+   "term": "gate control theory",
+   "aliases": [
+    "gate-control theory"
+   ],
+   "taughtIn": "touch-pain-balance",
+   "dependsOn": [
+    "nociceptors"
+   ]
+  },
+  {
+   "id": "phantom-limb",
+   "term": "phantom limb",
+   "aliases": [
+    "phantom limbs",
+    "phantom limb pain"
+   ],
+   "taughtIn": "touch-pain-balance",
+   "dependsOn": [
+    "cortical-remapping"
+   ]
+  },
+  {
+   "id": "kinesthesis",
+   "term": "kinesthesis",
+   "aliases": [
+    "proprioception",
+    "kinesthetic sense"
+   ],
+   "taughtIn": "touch-pain-balance",
+   "dependsOn": []
+  },
+  {
+   "id": "vestibular-sense",
+   "term": "vestibular sense",
+   "aliases": [
+    "vestibular",
+    "semicircular canals"
+   ],
+   "taughtIn": "touch-pain-balance",
+   "dependsOn": [
+    "hair-cells"
+   ]
+  },
+  {
+   "id": "selective-attention",
+   "term": "selective attention",
+   "aliases": [],
+   "taughtIn": "attention-perception",
+   "dependsOn": []
+  },
+  {
+   "id": "cocktail-party-effect",
+   "term": "cocktail party effect",
+   "aliases": [],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "selective-attention"
+   ]
+  },
+  {
+   "id": "dichotic-listening",
+   "term": "dichotic listening",
+   "aliases": [],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "selective-attention"
+   ]
+  },
+  {
+   "id": "inattentional-blindness",
+   "term": "inattentional blindness",
+   "aliases": [],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "selective-attention"
+   ]
+  },
+  {
+   "id": "change-blindness",
+   "term": "change blindness",
+   "aliases": [],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "selective-attention"
+   ]
+  },
+  {
+   "id": "divided-attention",
+   "term": "divided attention",
+   "aliases": [
+    "multitasking",
+    "task switching",
+    "switch cost"
+   ],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "selective-attention"
+   ]
+  },
+  {
+   "id": "bottom-up-processing",
+   "term": "bottom-up processing",
+   "aliases": [
+    "bottom-up"
+   ],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "sensation"
+   ]
+  },
+  {
+   "id": "top-down-processing",
+   "term": "top-down processing",
+   "aliases": [
+    "top-down"
+   ],
+   "taughtIn": "attention-perception",
+   "dependsOn": [
+    "perception"
+   ]
+  },
+  {
+   "id": "gestalt-principles",
+   "term": "Gestalt principles",
+   "aliases": [
+    "Gestalt principle",
+    "grouping principles",
+    "grouping principle"
+   ],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-psychology"
+   ]
+  },
+  {
+   "id": "figure-ground",
+   "term": "figure-ground",
+   "aliases": [
+    "figure and ground",
+    "figure-ground organization"
+   ],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-principles"
+   ]
+  },
+  {
+   "id": "law-of-proximity",
+   "term": "grouping by proximity",
+   "aliases": [
+    "law of proximity"
+   ],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-principles"
+   ]
+  },
+  {
+   "id": "law-of-similarity",
+   "term": "grouping by similarity",
+   "aliases": [
+    "law of similarity"
+   ],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-principles"
+   ]
+  },
+  {
+   "id": "good-continuation",
+   "term": "good continuation",
+   "aliases": [
+    "law of continuity"
+   ],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-principles"
+   ]
+  },
+  {
+   "id": "closure-principle",
+   "term": "closure (perception)",
+   "aliases": [
+    "law of closure"
+   ],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-principles"
+   ]
+  },
+  {
+   "id": "common-fate",
+   "term": "common fate",
+   "aliases": [],
+   "taughtIn": "perceptual-organization",
+   "dependsOn": [
+    "gestalt-principles"
+   ]
+  },
+  {
+   "id": "depth-perception",
+   "term": "depth perception",
+   "aliases": [],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": []
+  },
+  {
+   "id": "binocular-cue",
+   "term": "binocular cue",
+   "aliases": [
+    "binocular cues",
+    "binocular"
+   ],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "depth-perception"
+   ]
+  },
+  {
+   "id": "retinal-disparity",
+   "term": "retinal disparity",
+   "aliases": [
+    "binocular disparity"
+   ],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "binocular-cue"
+   ]
+  },
+  {
+   "id": "eye-convergence",
+   "term": "convergence (eyes)",
+   "aliases": [],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "binocular-cue"
+   ]
+  },
+  {
+   "id": "monocular-cue",
+   "term": "monocular cue",
+   "aliases": [
+    "monocular cues",
+    "monocular"
+   ],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "depth-perception"
+   ]
+  },
+  {
+   "id": "linear-perspective",
+   "term": "linear perspective",
+   "aliases": [],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "monocular-cue"
+   ]
+  },
+  {
+   "id": "interposition",
+   "term": "interposition",
+   "aliases": [],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "monocular-cue"
+   ]
+  },
+  {
+   "id": "motion-parallax",
+   "term": "motion parallax",
+   "aliases": [],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "monocular-cue"
+   ]
+  },
+  {
+   "id": "visual-cliff",
+   "term": "visual cliff",
+   "aliases": [],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "depth-perception"
+   ]
+  },
+  {
+   "id": "perceptual-constancy",
+   "term": "perceptual constancy",
+   "aliases": [
+    "size constancy",
+    "shape constancy",
+    "color constancy",
+    "lightness constancy"
+   ],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "perception"
+   ]
+  },
+  {
+   "id": "apparent-motion",
+   "term": "apparent motion",
+   "aliases": [
+    "phi phenomenon",
+    "stroboscopic motion"
+   ],
+   "taughtIn": "depth-motion-constancy",
+   "dependsOn": [
+    "perception"
+   ]
+  },
+  {
+   "id": "perceptual-set",
+   "term": "perceptual set",
+   "aliases": [
+    "perceptual sets"
+   ],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "top-down-processing"
+   ]
+  },
+  {
+   "id": "context-effect",
+   "term": "context effect",
+   "aliases": [
+    "context effects"
+   ],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "top-down-processing"
+   ]
+  },
+  {
+   "id": "perceptual-illusion",
+   "term": "perceptual illusion",
+   "aliases": [
+    "perceptual illusions",
+    "visual illusion",
+    "visual illusions"
+   ],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "perception"
+   ]
+  },
+  {
+   "id": "muller-lyer",
+   "term": "Müller-Lyer illusion",
+   "aliases": [
+    "Müller-Lyer"
+   ],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "perceptual-illusion"
+   ]
+  },
+  {
+   "id": "ponzo-illusion",
+   "term": "Ponzo illusion",
+   "aliases": [
+    "Ponzo"
+   ],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "perceptual-illusion"
+   ]
+  },
+  {
+   "id": "perceptual-adaptation",
+   "term": "perceptual adaptation",
+   "aliases": [],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "perception"
+   ]
+  },
+  {
+   "id": "extrasensory-perception",
+   "term": "extrasensory perception",
+   "aliases": [
+    "ESP"
+   ],
+   "taughtIn": "perceptual-set-illusions",
+   "dependsOn": [
+    "confirmation-bias"
+   ]
+  },
+  {
+   "id": "consciousness",
+   "term": "consciousness",
+   "aliases": [
+    "conscious",
+    "conscious awareness"
+   ],
+   "taughtIn": "awareness",
+   "dependsOn": []
+  },
+  {
+   "id": "altered-state",
+   "term": "altered state of consciousness",
+   "aliases": [
+    "altered states of consciousness",
+    "altered state",
+    "altered states"
+   ],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "consciousness"
+   ]
+  },
+  {
+   "id": "unconscious-processing",
+   "term": "unconscious processing",
+   "aliases": [
+    "nonconscious processing"
+   ],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "consciousness"
+   ]
+  },
+  {
+   "id": "dual-processing",
+   "term": "dual processing",
+   "aliases": [
+    "dual-track processing"
+   ],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "unconscious-processing"
+   ]
+  },
+  {
+   "id": "blindsight",
+   "term": "blindsight",
+   "aliases": [],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "unconscious-processing"
+   ]
+  },
+  {
+   "id": "mind-wandering",
+   "term": "mind wandering",
+   "aliases": [
+    "mind wanders",
+    "mind-wandering"
+   ],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "consciousness"
+   ]
+  },
+  {
+   "id": "vegetative-state",
+   "term": "vegetative state",
+   "aliases": [
+    "unresponsive wakefulness syndrome"
+   ],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "consciousness"
+   ]
+  },
+  {
+   "id": "minimally-conscious-state",
+   "term": "minimally conscious state",
+   "aliases": [],
+   "taughtIn": "awareness",
+   "dependsOn": [
+    "consciousness"
+   ]
   }
  ],
  "circularDependencies": []

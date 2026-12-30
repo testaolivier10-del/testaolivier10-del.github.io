@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "awareness-s1": {
+   "kind": "quantitative",
+   "title": "Awake or aware?",
+   "text": "A nurse checks four people. \"Awake\" means that the eyes open and the body cycles between sleep and waking. \"Aware\" means that there is some sign of experience.",
+   "invented": true,
+   "table": {
+    "caption": "What the nurse sees over one week (invented data for practice)",
+    "cols": [
+     "Person",
+     "Eyes open",
+     "Follows a request",
+     "Follows an object with the eyes"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "Yes",
+      "Each time",
+      "Yes"
+     ],
+     [
+      "Marek",
+      "Yes",
+      "Now and then",
+      "Yes"
+     ],
+     [
+      "Oona",
+      "Yes",
+      "No",
+      "No"
+     ],
+     [
+      "Pim",
+      "No",
+      "No",
+      "No"
+     ]
+    ]
+   }
+  },
+  "awareness-s2": {
+   "kind": "quantitative",
+   "title": "Imagine playing tennis",
+   "text": "A study published in 2024 tested adults with severe brain injuries in six centers. In a scanner or with an EEG, they were asked to do things in their mind, such as opening and closing a hand. Brain activity that rose and fell with the instructions was counted as a response.",
+   "source": "Bodien and colleagues, 2024, New England Journal of Medicine",
+   "table": {
+    "caption": "Hidden responses",
+    "cols": [
+     "What staff saw at the bedside",
+     "People tested",
+     "Brain responded to the instructions"
+    ],
+    "rows": [
+     [
+      "No response to spoken requests",
+      "241",
+      "60"
+     ],
+     [
+      "Some response to spoken requests",
+      "112",
+      "43"
+     ]
+    ]
+   }
+  },
+  "awareness-s3": {
+   "kind": "quantitative",
+   "title": "An arrow too fast to see",
+   "text": "On each trial a computer flashes an arrow for about a hundredth of a second and covers it at once with a pattern. Then a second arrow appears, clearly visible, and the person presses the key for its direction. Afterwards they are asked to guess which way the hidden arrow pointed.",
+   "invented": true,
+   "table": {
+    "caption": "Forty adults; guesses about the hidden arrow were right 51% of the time (invented data for practice)",
+    "cols": [
+     "Hidden and visible arrow",
+     "Average time to press (ms)"
+    ],
+    "rows": [
+     [
+      "Same direction",
+      "372"
+     ],
+     [
+      "Opposite directions",
+      "404"
+     ]
+    ]
+   }
+  },
+  "awareness-s4": {
+   "kind": "quantitative",
+   "title": "Thoughts at work",
+   "text": "A phone app buzzes at random moments and asks two questions: \"Is your mind on what you are doing?\" and \"How do you feel, from 0 to 100?\" A few hundred volunteers answer for two weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Ten thousand answers (invented data for practice)",
+    "cols": [
+     "Mind was",
+     "Answers",
+     "Average feeling"
+    ],
+    "rows": [
+     [
+      "On the task",
+      "5,400",
+      "68"
+     ],
+     [
+      "Elsewhere, on something pleasant",
+      "2,100",
+      "67"
+     ],
+     [
+      "Elsewhere, on something neutral or unpleasant",
+      "2,500",
+      "54"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-awareness-1",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do psychologists mean by consciousness?",
+   "options": [
+    "Awareness of oneself and the surroundings",
+    "Being able to speak about the past",
+    "A high score on a test of attention",
+    "The part of the brain that makes decisions about what to do next"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is private. Other people can see your behavior, but only you have your experience.",
+    "options": [
+     "Right: it covers the coffee you smell, the ache in your foot and the thought you are having.",
+     "A person who cannot speak can be fully aware.",
+     "Attention feeds awareness, but a score is not the experience.",
+     "Consciousness is an experience. No single part of the brain is its home."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-2",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who is in a coma, as far as these signs show?",
+   "stimulus": "awareness-s1",
+   "options": [
+    "Oona",
+    "Marek",
+    "Ines",
+    "Pim"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a coma both are missing: a person cannot be woken and shows no awareness.",
+    "options": [
+     "Oona's eyes open, so there is waking.",
+     "Marek follows a request now and then.",
+     "Ines is awake and responds each time.",
+     "Right: no waking and no sign of awareness."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-3",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which term fits Marek?",
+   "stimulus": "awareness-s1",
+   "options": [
+    "Vegetative state",
+    "Coma",
+    "Ordinary waking consciousness",
+    "Minimally conscious state"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One clear response matters more than ten silent tries. That is why staff test on many days.",
+    "options": [
+     "That label is for people who wake but show no sign of awareness.",
+     "Marek's eyes open.",
+     "An ordinary response would come nearly each time, as it does for Ines.",
+     "Right: the signs are clear when they come, but they come and go."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-4",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oona shows that two things can come apart. Which two?",
+   "stimulus": "awareness-s1",
+   "options": [
+    "Being awake and being aware",
+    "Seeing with the left eye and with the right eye",
+    "Hearing a request and then remembering that request",
+    "Being asleep at night and being asleep by day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think of a lamp and a book. The lamp can be on without anyone reading.",
+    "options": [
+     "Right: the eyes open and close in a daily cycle, but nothing shows that anyone is home.",
+     "The table does not compare the eyes.",
+     "Nothing here tests memory.",
+     "The table says nothing about when Oona sleeps."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-5",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A visitor says, \"The table proves that Oona feels nothing.\" What is the best reply?",
+   "stimulus": "awareness-s1",
+   "options": [
+    "That is wrong, since people with open eyes are aware",
+    "That is right, since awareness can be read directly from the eyes",
+    "No sign of awareness is not proof of no awareness",
+    "A table is the wrong way to describe people who are patients in a hospital"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The next set shows how often this caution turns out to matter.",
+    "options": [
+     "Being awake does not guarantee awareness.",
+     "Open eyes tell us about waking.",
+     "Right: she might be aware and unable to move. Behavior is a clue and not the thing itself.",
+     "A table is fine. The question is what the entries show."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-6",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people with no response at the bedside responded in the brain?",
+   "stimulus": "awareness-s2",
+   "why": {
+    "correct": "$60/241 = 0.249$, about 25%: one in four."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      60,
+      241
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        353
+       ]
+      },
+      "why": "You divided by all people in the study. Use the 241 who gave no response at the bedside."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        43,
+        112
+       ]
+      },
+      "why": "That is the other row, people who did respond at the bedside."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-7",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the second row, 69 people responded at the bedside but not in the scan. What does this tell you about the brain test?",
+   "stimulus": "awareness-s2",
+   "options": [
+    "It reports awareness in people who lack it",
+    "It misses many people who are aware",
+    "It measures how badly the skull was injured",
+    "It works better than looking at behavior in each case"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So the true share of hidden awareness may be higher than one in four.",
+    "options": [
+     "These people did show awareness at the bedside.",
+     "Right: the task is hard, and a tired or confused person may not manage it. A negative result proves little.",
+     "It measures whether activity follows the instructions.",
+     "For these 69 people the bedside check found more."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-8",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the team look for activity that rose and fell with the instructions, and not for any activity at all?",
+   "stimulus": "awareness-s2",
+   "options": [
+    "Scanners are unable to pick up activity that stays level",
+    "Brains are active without awareness too",
+    "Activity stops in people with a brain injury",
+    "Instructions make injured brain cells heal more quickly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pattern does the work here. A match in timing is hard to get by accident.",
+    "options": [
+     "They can. Level activity just says little about awareness.",
+     "Right: a sleeping brain is busy. Following instructions on time suggests that a person heard, understood and chose to act.",
+     "It does not. That is why plain activity is a poor sign.",
+     "The study tested responses, not healing."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-9",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milliseconds slower are people when the two arrows point in opposite directions?",
+   "stimulus": "awareness-s3",
+   "why": {
+    "correct": "$404 - 372 = 32$ ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      404,
+      372
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 776,
+      "why": "You added the two times. The question asks for the gap between them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-10",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the 51% tell the researchers?",
+   "stimulus": "awareness-s3",
+   "options": [
+    "People were not aware of the hidden arrow",
+    "People saw the hidden arrow about half of the time",
+    "People lied about what they had seen",
+    "The hidden arrow had no effect on the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always look for this check. Without it, \"unconscious\" is just a claim.",
+    "options": [
+     "Right: with two directions, pure guessing gives about 50%.",
+     "Then they would be right much more often: each time they saw it, plus half of the guesses.",
+     "Nothing suggests lying, and a forced guess makes hiding it pointless.",
+     "The response times show that it did."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-11",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the time gap and the 51% show together?",
+   "stimulus": "awareness-s3",
+   "options": [
+    "Unconscious processing took place",
+    "The hidden arrow controlled what people chose to do",
+    "Consciousness takes no part in pressing a key",
+    "People can be made to buy things by hidden messages"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Real, but small and short-lived: that is the usual picture for hidden stimuli.",
+    "options": [
+     "Right: the arrow changed behavior although people could not report it.",
+     "It nudged speed by a few hundredths of a second. People still pressed the key for the visible arrow.",
+     "The visible arrow was seen, and people responded to it on purpose.",
+     "A small change in speed is a long way from buying. Claims of that kind have not held up."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-12",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these are altered states of consciousness? Select all that apply.",
+   "options": [
+    "The effect of a drug that changes how time seems to pass",
+    "Being hungry before lunch",
+    "A vivid dream",
+    "Reading a hard page with full attention"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The word \"altered\" compares with ordinary waking. It does not mean better, worse or dangerous.",
+    "options": [
+     "Right: awareness itself has changed, and not just mood or energy.",
+     "The feeling is new, but the state of awareness is the ordinary one.",
+     "Right: there is rich experience, but it is cut off from the room around the sleeper.",
+     "This is ordinary waking at its sharpest."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-13",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stroke destroyed the visual cortex on one side of Bram's brain. Complete the description.",
+   "why": {
+    "correct": "Some visual signals reach other brain areas by side routes. They can guide action without giving an experience of seeing."
+   },
+   "specific": {
+    "frame": "Bram says that he sees ___ on one side. When he is asked to guess where a light is on that side, he is right ___. This is called ___.",
+    "slots": {
+     "a": {
+      "label": "What he reports",
+      "options": [
+       "nothing",
+       "double images"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Double images come from eyes that do not line up. Bram reports no sight on that side."
+      }
+     },
+     "b": {
+      "label": "His guesses",
+      "options": [
+       "far more often than chance",
+       "about as often as chance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then there would be nothing to explain. The surprise is that his guesses are good."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "blindsight",
+       "split brain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That follows from cutting the corpus callosum, which was not damaged here."
+      }
+     }
+    },
+    "model": "Bram reports seeing nothing on one side, yet his guesses about a light there are right far more often than chance. This is called blindsight."
+   }
+  },
+  {
+   "id": "ips-awareness-14",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You drive a familiar road while you plan a birthday party. Which parts are most likely handled without much awareness? Select all that apply.",
+   "options": [
+    "Small corrections of the steering wheel",
+    "Working out how many chairs you need",
+    "Choosing between two dates for the party",
+    "Keeping a steady foot on the pedal"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Then a child runs into the road, and driving takes over your awareness in an instant.",
+    "options": [
+     "Right: practice has moved them to the unconscious track.",
+     "Counting and planning need conscious attention.",
+     "That is what fills your awareness.",
+     "Right: you would struggle to say how you do it."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-15",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what percent of the answers was the mind wandering?",
+   "stimulus": "awareness-s4",
+   "why": {
+    "correct": "$2100 + 2500 = 4600$, and $4600/10000 = 0.46$, or 46%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2100,
+        2500
+       ]
+      },
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the share with the mind on the task. The question asks for the rest."
+     },
+     {
+      "value": 25,
+      "why": "You counted one kind of wandering. Add the pleasant kind as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-16",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine sums up the table as \"A wandering mind makes you unhappy.\" Which part of the table does the magazine leave out?",
+   "stimulus": "awareness-s4",
+   "options": [
+    "Pleasant wandering goes with about the same feeling as staying on task",
+    "Volunteers feel better than other people",
+    "Unpleasant thoughts go with a higher feeling than staying on the task does",
+    "The mind was on the task in most of the answers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Where the mind goes seems to matter more than whether it goes.",
+    "options": [
+     "Right: 67 against 68. The low feeling goes with neutral and unpleasant thoughts.",
+     "The table has no other people in it.",
+     "It is lower: 54 against 68.",
+     "True, but this does not speak to feelings."
+    ]
+   }
+  },
+  {
+   "id": "ips-awareness-17",
+   "unit": "consciousness",
+   "topic": "awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the table not show that unpleasant thoughts cause the low feeling?",
+   "stimulus": "awareness-s4",
+   "options": [
+    "Feelings are too private to be given a number by the person who has them",
+    "People were buzzed at random moments",
+    "A low mood may bring the thoughts",
+    "Ten thousand answers are too few for an average"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A real study of this kind, by Killingsworth and Gilbert in 2010, looked at which came first and found hints that wandering came before the drop. It also left room for doubt.",
+    "options": [
+     "They can be rated, as a self-report with known limits.",
+     "Random moments are a strength: they give a fair picture of the day.",
+     "Right: the arrow could run the other way, or a bad day could cause both.",
+     "It is plenty for an average. Size does not settle cause."
+    ]
+   }
+  }
+ ]
+}
