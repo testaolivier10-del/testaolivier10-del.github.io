@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "lipid-functions-s1": {
+   "kind": "quantitative",
+   "title": "A bird crosses the sea",
+   "text": "An invented shorebird flies from one coast to another without a stop. It is weighed and scanned before and after.",
+   "invented": true,
+   "table": {
+    "caption": "Body of the bird (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Fat (g)",
+      "90",
+      "20"
+     ],
+     [
+      "Everything else (g)",
+      "130",
+      "118"
+     ]
+    ]
+   }
+  },
+  "lipid-functions-s2": {
+   "kind": "quantitative",
+   "title": "Salad with and without oil",
+   "text": "Volunteers eat the same salad with carrots four times, each time with a different amount of oil. The body can make vitamin A from the orange pigment in carrots. A lab measures how much of the pigment reaches the blood.",
+   "invented": true,
+   "table": {
+    "caption": "What oil does for a salad (invented data for practice)",
+    "cols": [
+     "Oil on the salad (g)",
+     "Pigment in chylomicrons (units)"
+    ],
+    "rows": [
+     [
+      "0",
+      "3"
+     ],
+     [
+      "5",
+      "18"
+     ],
+     [
+      "15",
+      "39"
+     ],
+     [
+      "30",
+      "42"
+     ]
+    ]
+   }
+  },
+  "lipid-functions-s3": {
+   "kind": "quantitative",
+   "title": "In cold water",
+   "text": "Four groups of swimmers sit in water of 18 °C for 45 minutes. They have the same height and fitness. The fat under their skin is measured with sound waves.",
+   "invented": true,
+   "table": {
+    "caption": "Fat and heat (invented data for practice)",
+    "cols": [
+     "Fat under the skin (mm)",
+     "Fall in body temperature (°C)"
+    ],
+    "rows": [
+     [
+      "5",
+      "1.9"
+     ],
+     [
+      "10",
+      "1.3"
+     ],
+     [
+      "15",
+      "0.8"
+     ],
+     [
+      "20",
+      "0.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-lipid-functions-1",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cell stores most of the body's fat?",
+   "options": [
+    "The enterocyte",
+    "The red blood cell",
+    "The muscle cell",
+    "The adipocyte"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Adipo\" is fat and \"cyte\" is cell.",
+    "options": [
+     "It absorbs fat and passes it on within hours.",
+     "It carries oxygen and stores no fat.",
+     "It holds small drops of fat, far less than fat tissue does.",
+     "Right: one large drop of triglyceride fills most of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-2",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kcal did the bird get from fat? Use 9 kcal per gram.",
+   "stimulus": "lipid-functions-s1",
+   "why": {
+    "correct": "$90 - 20 = 70$ g, and $70 \\times 9 = 630$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        90
+       ]
+      },
+      "why": "It did not use all its fat. 20 g was left."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        70
+       ]
+      },
+      "why": "Fat gives 9 kcal per gram. Carbohydrate gives 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-3",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glycogen is stored with about 3 g of water for each gram, so 4 g of the wet store give 4 kcal. How many grams of wet glycogen would hold the same 630 kcal?",
+   "stimulus": "lipid-functions-s1",
+   "why": {
+    "correct": "$\\frac{630}{4} = 157.5$ g of glycogen, and with water $157.5 \\times 4 = 630$ g. That is nearly three times the weight of the whole bird."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        630,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 157.5,
+      "why": "That is dry glycogen. Add 3 g of water for each gram."
+     },
+     {
+      "value": 70,
+      "why": "That is the weight of the fat. Glycogen gives fewer kcal per gram and carries water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-4",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this comparison explain?",
+   "stimulus": "lipid-functions-s1",
+   "options": [
+    "Why animals that travel far store fat",
+    "Why birds have no glycogen",
+    "Why fat gives faster energy than glycogen",
+    "Why birds do not need water on the way"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same holds for people: a store of fat lasts for weeks, and glycogen for about a day.",
+    "options": [
+     "Right: fat holds about nine times as much energy per gram as wet glycogen.",
+     "They have some, for quick bursts.",
+     "Glycogen can be used faster. Fat wins on weight.",
+     "The case says nothing about their need for water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-5",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The bird also lost 12 g of other tissue. What is the best reading?",
+   "stimulus": "lipid-functions-s1",
+   "options": [
+    "It turned that tissue into fat before the flight",
+    "It used some protein and glycogen as well",
+    "It lost the weight as heat, since heat is light",
+    "It grew smaller bones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Animals that go long without food spare protein and still lose some.",
+    "options": [
+     "The 12 g was lost during the flight.",
+     "Right: fat gave most of the energy, and a little came from other tissue.",
+     "Heat has no weight of this kind. Matter left as carbon dioxide, water and waste.",
+     "Bone does not change that much in a flight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-6",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits the numbers?",
+   "stimulus": "lipid-functions-s2",
+   "options": [
+    "The more oil, the more pigment, with no limit",
+    "A little oil helps a lot, and more adds less and less",
+    "Oil has no effect on the pigment",
+    "Oil lowers the amount that is absorbed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A curve that flattens is common in nutrition. More is not better forever.",
+    "options": [
+     "From 15 to 30 g the value hardly rises.",
+     "Right: the first 5 g add 15 units and the last 15 g add 3.",
+     "The value rises from 3 to 42.",
+     "It goes up with each step."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-7",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the pigment need oil?",
+   "stimulus": "lipid-functions-s2",
+   "options": [
+    "Oil makes the carrots easier to chew and swallow",
+    "Oil contains the pigment",
+    "It dissolves in fat and travels with it",
+    "Oil turns the pigment into a sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The vitamins A, D, E and K depend on fat in the same way.",
+    "options": [
+     "The salad was the same each time.",
+     "The oil here was the same kind, and the pigment is from carrots.",
+     "Right: with no fat in the meal, few of these packages form.",
+     "It stays a fat-like substance."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-8",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did pigment in the blood rise when oil went from 5 g to 15 g?",
+   "stimulus": "lipid-functions-s2",
+   "why": {
+    "correct": "$\\frac{39 - 18}{18} \\times 100 = 117\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      18,
+      39
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        39
+       ]
+      },
+      "why": "That is one value as a share of the other. Divide the rise by 18."
+     },
+     {
+      "value": 21,
+      "why": "That is the rise in units."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-9",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which function of fat does this test show?",
+   "stimulus": "lipid-functions-s3",
+   "options": [
+    "It slows the loss of heat",
+    "It carries vitamins",
+    "It stores energy",
+    "It protects organs from blows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fat conducts heat only about half as well as muscle, and little blood flows through it in the cold.",
+    "options": [
+     "Right: the thicker the layer, the smaller the fall in temperature.",
+     "No vitamin was measured.",
+     "It does, but the test measures temperature.",
+     "That is another function, and nobody was hit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-10",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large was the fall in the group with 5 mm as in the group with 20 mm?",
+   "stimulus": "lipid-functions-s3",
+   "why": {
+    "correct": "$\\frac{1.9}{0.5} = 3.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.9,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.9,
+        0.5
+       ]
+      },
+      "why": "That is the difference in degrees. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-11",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A swimmer with 20 mm says: \"I stay warmer because I train more.\" What does the study design say about this?",
+   "stimulus": "lipid-functions-s3",
+   "options": [
+    "It supports it, since training adds fat under the skin",
+    "It supports it, since those with 20 mm trained most",
+    "It says little, since the test did not include any people who swim",
+    "The groups were equally fit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Matching is a way to keep a second cause out of a comparison.",
+    "options": [
+     "Training does not add fat as a rule.",
+     "The groups had the same fitness.",
+     "They are the very people who were tested.",
+     "Right: the groups were matched, which removes this confounder."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-12",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the job to the lipid.",
+   "why": {
+    "correct": "Each class of lipid has its own main tasks."
+   },
+   "specific": {
+    "frame": "Cell membranes are built from ___. The largest store of energy is ___. Estrogen and cortisol are made from ___.",
+    "slots": {
+     "a": {
+      "label": "Membranes",
+      "options": [
+       "phospholipids",
+       "triglycerides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have no head that mixes with water."
+      }
+     },
+     "b": {
+      "label": "Store",
+      "options": [
+       "triglyceride",
+       "cholesterol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The body cannot burn cholesterol."
+      }
+     },
+     "c": {
+      "label": "Hormones",
+      "options": [
+       "cholesterol",
+       "linoleic acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the start of eicosanoids, a different kind of signal."
+      }
+     }
+    },
+    "model": "Membranes are built from phospholipids. The largest store of energy is triglyceride. Estrogen and cortisol are made from cholesterol."
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-13",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newborn cannot shiver well, yet its body makes heat in a cool room. Which tissue does this?",
+   "options": [
+    "Fat under the skin of the belly",
+    "Brown fat",
+    "Myelin around the nerves",
+    "The lining of the small intestine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many adults have a small amount too, around the neck and spine.",
+    "options": [
+     "It keeps heat in and makes very little.",
+     "Right: its many mitochondria burn fuel and release the energy as heat.",
+     "It speeds up signals and is not a fuel store.",
+     "It is busy with absorption."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-14",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a disease called multiple sclerosis, patches of myelin are lost. Why do movements become slow and unsteady?",
+   "options": [
+    "Muscles run out of stored fat",
+    "The body can no longer absorb fat",
+    "Nerve signals travel slowly or get lost",
+    "Bones lose their cushion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Myelin is about 70 to 80% lipid by dry weight, with a lot of cholesterol.",
+    "options": [
+     "The damage is in nerves and not in muscle.",
+     "Absorption is not affected.",
+     "Right: the fatty wrapping lets signals jump ahead quickly.",
+     "Myelin does not cushion bones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-15",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two adults have the same amount of body fat. In one, more of it is visceral. What is true? Select all that apply.",
+   "options": [
+    "More of the first person's fat lies around the organs",
+    "The first person has fat just under the skin",
+    "Their risk of disease is the same, since the total is the same",
+    "Visceral fat goes along with a higher risk of type 2 diabetes"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Some fat around organs is normal and useful. It holds the kidneys in place.",
+    "options": [
+     "Right: that is what visceral means.",
+     "Not right: nearly everyone has both kinds.",
+     "Not right: where fat sits also matters.",
+     "Right: it does so even when total body fat is equal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-16",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are jobs of fat in <i>food</i>, as opposed to fat in the body? Select all that apply.",
+   "options": [
+    "Holding the kidneys in place",
+    "Carrying aroma and giving a creamy feel",
+    "Wrapping nerve fibers",
+    "Making heat in newborns"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Fat in food also brings energy and the essential fatty acids.",
+    "options": [
+     "Not right: that is done by fat tissue.",
+     "Right: many smells dissolve in fat, so food without it can taste flat.",
+     "Not right: that is myelin, in the body.",
+     "Not right: that is brown fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipid-functions-17",
+   "unit": "lipids",
+   "topic": "lipid-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happens to fat cells when a person uses more energy than comes in for some months?",
+   "options": [
+    "Most of them die and leave with the urine",
+    "They turn into muscle cells",
+    "They fill up with water and keep their size for years",
+    "They shrink, and most remain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fat itself leaves as fatty acids and glycerol, which other cells burn.",
+    "options": [
+     "Their number changes little.",
+     "One cell type does not become the other.",
+     "The drop shrinks and the cell with it.",
+     "Right: triglyceride leaves the drop, and the cells stay ready to store again."
+    ]
+   }
+  }
+ ]
+}
