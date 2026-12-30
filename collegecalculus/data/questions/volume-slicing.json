@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "volume-slicing-s1": {
+   "kind": "visual",
+   "title": "One base, several solids",
+   "text": "The base of a solid is the region under $y = e^{-x/2}$ from $x = 0$ to $x = 2$. All slices stand at right angles to the $x$-axis. The picture shows square slices.",
+   "invented": true,
+   "figure": "volume-slicing-squares"
+  },
+  "volume-slicing-s2": {
+   "kind": "quantitative",
+   "title": "Under the waterline of a canoe",
+   "text": "A builder measures the canoe below the waterline: at each distance from the bow, the area of the cross section that is under water.",
+   "invented": true,
+   "table": {
+    "caption": "Under the waterline of a canoe (invented data for practice)",
+    "cols": [
+     "Distance (m)",
+     "0",
+     "0.8",
+     "1.6",
+     "2.4",
+     "3.2",
+     "4.0",
+     "4.8"
+    ],
+    "rows": [
+     [
+      "Area (m²)",
+      "0",
+      "0.045",
+      "0.085",
+      "0.100",
+      "0.090",
+      "0.050",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-volume-slicing-1",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the area $A(x)$ of a square slice.",
+   "stimulus": "volume-slicing-s1",
+   "why": {
+    "correct": "The side is $s = e^{-x/2}$. So the area is $s^2 = \\left(e^{-x/2}\\right)^2 = e^{-x}$."
+   },
+   "expr": {
+    "answer": "exp(-x)",
+    "lhs": "A(x) =",
+    "domain": [
+     0,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "exp(-x/2)",
+      "why": "That is the side of the square. Square it."
+     },
+     {
+      "expr": "exp(x^2/4)",
+      "why": "When you square a power, the exponent is doubled, not squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-2",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume of the solid with square slices. Give the exact value.",
+   "stimulus": "volume-slicing-s1",
+   "why": {
+    "correct": "$\\int_0^2 e^{-x}\\,dx = \\left[-e^{-x}\\right]_0^2 = 1 - e^{-2} \\approx 0.86$."
+   },
+   "expr": {
+    "answer": "1-exp(-2)",
+    "mistakes": [
+     {
+      "expr": "2-2exp(-1)",
+      "why": "That is the area of the base. Integrate the area of the slices, not their side."
+     },
+     {
+      "expr": "exp(-2)-1",
+      "why": "Check the sign at the limits: a volume is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-3",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now the slices are half circles, with the diameter on the base. Find the volume. Give the exact value.",
+   "stimulus": "volume-slicing-s1",
+   "why": {
+    "correct": "The radius is $\\frac{s}{2}$, so the area is $\\frac{1}{2}\\pi\\left(\\frac{s}{2}\\right)^2 = \\frac{\\pi}{8}s^2$. Each slice is $\\frac{\\pi}{8}$ of the square, so the volume is $\\frac{\\pi}{8}(1 - e^{-2}) \\approx 0.34$."
+   },
+   "expr": {
+    "answer": "pi/8*(1-exp(-2))",
+    "mistakes": [
+     {
+      "expr": "pi/2*(1-exp(-2))",
+      "why": "You used the diameter as the radius. The radius is half of the side."
+     },
+     {
+      "expr": "pi/4*(1-exp(-2))",
+      "why": "That is a full circle on each diameter. The slice is half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-4",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Next, each slice is a rectangle that is 5 tall. Find the volume. Give the exact value.",
+   "stimulus": "volume-slicing-s1",
+   "why": {
+    "correct": "The area of a slice is $5e^{-x/2}$. $\\int_0^2 5e^{-x/2}\\,dx = \\left[-10e^{-x/2}\\right]_0^2 = 10 - 10e^{-1} \\approx 6.32$. This is 5 times the area of the base."
+   },
+   "expr": {
+    "answer": "10-10exp(-1)",
+    "mistakes": [
+     {
+      "expr": "5-5exp(-2)",
+      "why": "The width counts once here, so do not square it."
+     },
+     {
+      "expr": "5-5exp(-1)",
+      "why": "The antiderivative of $e^{-x/2}$ is $-2e^{-x/2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-5",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the volume under water with three midpoints, in cubic meters.",
+   "stimulus": "volume-slicing-s2",
+   "why": {
+    "correct": "Three pieces are 1.6 m thick, with middles at 0.8, 2.4 and 4.0 m. $1.6(0.045 + 0.100 + 0.050) = 0.312$ m³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.6,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.045,
+          0.1
+         ]
+        },
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.156,
+      "why": "Each piece is 1.6 m thick, not 0.8 m."
+     },
+     {
+      "value": 0.296,
+      "why": "That uses all readings with 0.8 m slices, a left sum. Use the three middles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-6",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A floating boat weighs as much as the water that it pushes aside. Water has a mass of 1000 kg per cubic meter. What is the mass of the loaded canoe, in kg? Use the volume 0.312 m³.",
+   "stimulus": "volume-slicing-s2",
+   "why": {
+    "correct": "$0.312 \\cdot 1000 = 312$ kg, for the canoe with people and bags."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.312,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 3.12,
+      "why": "One cubic meter of water has a mass of 1000 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-7",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second canoe has the same area at each of these distances, but its slices are wide and flat instead of narrow and deep. What follows?",
+   "stimulus": "volume-slicing-s2",
+   "options": [
+    "It carries about the same load",
+    "It carries less, since flat slices push less water aside than deep slices do",
+    "It carries more, since it is wider",
+    "Its volume is unknown without the shapes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is Cavalieri's principle at work.",
+    "options": [
+     "Right: volume depends on the areas and the thickness, not on the shape of the slices.",
+     "Equal areas and equal thickness mean equal volumes.",
+     "The extra width is paid for with less depth.",
+     "The same sum works for it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-8",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pyramid is 10 m tall. Its base is a rectangle of 4 m by 6 m. Use slices to find the volume in cubic meters.",
+   "why": {
+    "correct": "At distance $x$ from the tip both sides are $\\frac{x}{10}$ of the base. So $A(x) = \\frac{4x}{10} \\cdot \\frac{6x}{10} = \\frac{24x^2}{100}$, and $\\int_0^{10} \\frac{24x^2}{100}\\,dx = \\frac{24}{100} \\cdot \\frac{1000}{3} = 80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "24x^2/100",
+      0,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is a box. The slices shrink toward the tip."
+     },
+     {
+      "value": 120,
+      "why": "Both sides shrink, so the area shrinks with $x^2$, not with $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-9",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plane cuts a ball of radius 5 at the distance 3 from its center. Find the volume of the smaller piece. Give the exact value.",
+   "why": {
+    "correct": "A slice at distance $x$ from the center is a disk with the area $\\pi(25 - x^2)$. $\\pi\\int_3^5 (25 - x^2)\\,dx = \\pi\\left[25x - \\frac{x^3}{3}\\right]_3^5 = \\pi\\left(\\frac{250}{3} - 66\\right) = \\frac{52\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "52pi/3",
+    "mistakes": [
+     {
+      "expr": "52/3",
+      "why": "Each slice is a disk, so $\\pi$ belongs to its area."
+     },
+     {
+      "expr": "66pi",
+      "why": "You integrated from 0 to 3. The smaller piece goes from 3 to 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-10",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The base of a solid is the disk $x^2 + y^2 \\le 36$. Slices at right angles to the $x$-axis are right triangles with two equal legs, and the longest side lies on the base. What is the volume?",
+   "why": {
+    "correct": "The longest side is $s = 2\\sqrt{36 - x^2}$. Such a triangle is half as high as it is wide, so its area is $\\frac{1}{2} \\cdot s \\cdot \\frac{s}{2} = \\frac{s^2}{4} = 36 - x^2$. $\\int_{-6}^{6} (36 - x^2)\\,dx = 432 - 144 = 288$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "36-x^2",
+      -6,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 576,
+      "why": "With $s$ as a leg the area would be $\\frac{s^2}{2}$. Here $s$ is the longest side."
+     },
+     {
+      "value": 144,
+      "why": "The base runs from $-6$ to 6. You took one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-11",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The base of a solid is the triangle with the corners $(0, 0)$, $(4, 0)$ and $(0, 2)$. Slices at right angles to the <i>$y$-axis</i> are squares. What is the volume?",
+   "why": {
+    "correct": "The long side is $x = 4 - 2y$. So $A(y) = (4 - 2y)^2$, and $\\int_0^2 (4 - 2y)^2\\,dy = \\left[-\\frac{(4 - 2y)^3}{6}\\right]_0^2 = \\frac{64}{6} \\approx 10.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "(4-2x)^2",
+      0,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 5.333,
+      "why": "That is the solid with slices at right angles to the $x$-axis. Here the side of a square runs parallel to the $x$-axis."
+     },
+     {
+      "value": 64,
+      "why": "Do not forget the inner factor: divide by $3 \\cdot 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-12",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wedge is cut from a round log of radius 3. One cut goes straight across. The other cut meets it along a diameter and rises 2 units for each unit away from that line. Slices at right angles to the diameter are right triangles. What is the volume?",
+   "why": {
+    "correct": "At distance $x$ from the middle of the diameter the triangle is $y = \\sqrt{9 - x^2}$ long and $2y$ high. Its area is $\\frac{1}{2} \\cdot y \\cdot 2y = 9 - x^2$. $\\int_{-3}^{3} (9 - x^2)\\,dx = 54 - 18 = 36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "9-x^2",
+      -3,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "A triangle has half the area of the rectangle around it."
+     },
+     {
+      "value": 18,
+      "why": "That is one half of the wedge, or a cut that rises 1 for each unit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-13",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solid lies between $x = 0$ and $x = 4$. Its cross-sectional area is $A(x) = x\\sqrt{x^2 + 9}$. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "Let $u = x^2 + 9$. Then $\\frac{1}{2}\\int_9^{25} \\sqrt{u}\\,du = \\frac{1}{3}\\left[u^{3/2}\\right]_9^{25} = \\frac{125 - 27}{3} = \\frac{98}{3}$."
+   },
+   "expr": {
+    "answer": "98/3",
+    "mistakes": [
+     {
+      "expr": "98",
+      "why": "The factor $\\frac{1}{3}$ comes from $\\frac{1}{2} \\cdot \\frac{2}{3}$."
+     },
+     {
+      "expr": "125/3",
+      "why": "The lower limit is $u = 9$, not 0. Subtract 27."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-14",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tower has a square floor plan with sides of 12 m on each level. From the ground to the roof at 60 m the square turns by 90 degrees. How large is the volume?",
+   "options": [
+    "More than $8640$ m³, since the walls bulge out",
+    "Less than $8640$ m³, since twisting squeezes each floor",
+    "$8640$ m³",
+    "It depends on how fast the square turns on its way up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$V = \\int_0^{60} 144\\,dx$, whatever the squares do on the way up.",
+    "options": [
+     "The walls are curved, but no level is larger than the others.",
+     "Turning a square does not change its area.",
+     "Right: each level has the area 144 m², and $144 \\cdot 60 = 8640$.",
+     "The angle does not appear in $A(x)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-15",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does $\\int_a^b A(x)\\,dx$ give a volume?",
+   "options": [
+    "Because $A(x)$ is the volume of the part to the left of $x$",
+    "Because the integral of an area is an area under a curve",
+    "Because $A$ is the derivative of the surface of the solid",
+    "Because $A(x)\\,dx$ is one thin slice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Area times length is volume. The integral adds up these thin pieces.",
+    "options": [
+     "That would be an accumulation function. $A(x)$ is an area.",
+     "On the graph of $A$ it is an area, but its unit is a volume.",
+     "No surface is involved here.",
+     "Right: face times thickness, added over all slices."
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-16",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A model gives $A$ in cm² and $x$ in m. What is true about $\\int A(x)\\,dx$? Select all that apply.",
+   "options": [
+    "It comes out in cm³",
+    "It has to be multiplied by 100 to get cm³",
+    "It comes out in m³",
+    "Its unit does not matter"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The unit of the integral is the unit of $A$ times the unit of $x$.",
+    "options": [
+     "For that $x$ would have to be in cm.",
+     "Right: 1 m is 100 cm, so each slice is 100 times as thick in cm.",
+     "For that $A$ would have to be in m².",
+     "A number of cm² times m is hard to compare with anything."
+    ]
+   }
+  },
+  {
+   "id": "ccl-volume-slicing-17",
+   "unit": "area-volume",
+   "topic": "volume-slicing",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find a volume with slices.",
+   "why": {
+    "correct": "The hard part is the second step. The rest is an integral."
+   },
+   "specific": {
+    "frame": "First choose an axis and cut at right angles to it. Then write the ___ of one face as a function of the place of the cut. Multiply it by the ___ of the slice. At last ___ from one end of the solid to the other.",
+    "slots": {
+     "a": {
+      "label": "Face",
+      "options": [
+       "area",
+       "volume",
+       "perimeter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The face is flat. It has an area.",
+       "2": "The edge of the face does not fill the solid."
+      }
+     },
+     "b": {
+      "label": "Slice",
+      "options": [
+       "thickness",
+       "height above the ground"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You need the short distance between the two faces."
+      }
+     },
+     "c": {
+      "label": "Last step",
+      "options": [
+       "integrate",
+       "differentiate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You want to add slices, not to find a rate."
+      }
+     }
+    },
+    "model": "First choose an axis and cut at right angles to it. Then write the area of one face as a function of the place of the cut. Multiply it by the thickness of the slice. At last integrate from one end of the solid to the other."
+   }
+  }
+ ]
+}

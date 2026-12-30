@@ -1,0 +1,71 @@
+{
+ "topic": "volume-slicing",
+ "hook": "A doctor wants to know how large a tumor is, or how much blood a heart chamber holds. A scanner cannot measure a volume. But it can take pictures of slices, a few millimeters apart, and on each picture you can measure an area. Areas and thickness are enough.",
+ "prereq": [
+  {
+   "q": "Find $\\int_0^3 x^2\\,dx$.",
+   "options": [
+    "9",
+    "27",
+    "3"
+   ],
+   "correct": 0,
+   "why": "$\\left[\\frac{x^3}{3}\\right]_0^3 = 9$.",
+   "review": "ftc-part-two"
+  },
+  {
+   "q": "What is the length of a vertical strip between $y = f(x)$ (top) and $y = g(x)$ (bottom)?",
+   "options": [
+    "$f(x) - g(x)$",
+    "$f(x) + g(x)$",
+    "$g(x) - f(x)$"
+   ],
+   "correct": 0,
+   "why": "Top minus bottom.",
+   "review": "area-between-curves"
+  }
+ ],
+ "figure": {
+  "figure": "volume-slicing-squares",
+  "caption": "Look at one orange square. Its side is the width of the green region at that place, so its area is known as soon as you know x."
+ },
+ "chain": [
+  {
+   "cause": "Cut the solid into thin slices",
+   "effect": "each slice is almost a flat plate"
+  },
+  {
+   "cause": "Write the area of the face as A(x)",
+   "effect": "one plate has the volume A(x) times its thickness"
+  },
+  {
+   "cause": "Add the plates and let them get thinner",
+   "effect": "the volume is the integral of A(x)"
+  },
+  {
+   "cause": "Two solids share the same A(x)",
+   "effect": "their volumes are equal, however they lean or twist"
+  }
+ ],
+ "ideas": [
+  "V = ∫ A(x) dx, with slices at right angles to the x-axis. For slices at right angles to the y-axis use A(y) and dy.",
+  "The base tells you one length s of each slice. The shape of the slice turns s into an area.",
+  "Square: s². Half circle on the diameter s: πs²/8. Triangle with equal sides: √3s²/4.",
+  "If you know areas from measurements and not from a formula, use a Riemann sum."
+ ],
+ "misconception": {
+  "wrong": "The volume is the area of the base times the height.",
+  "right": "That works for boxes and other solids whose slices all have the same area. If the slices change, you have to add them with an integral."
+ },
+ "check": [
+  "ccl-volume-slicing-15",
+  "ccl-volume-slicing-1",
+  "ccl-volume-slicing-2",
+  "ccl-volume-slicing-3",
+  "ccl-volume-slicing-8",
+  "ccl-volume-slicing-9",
+  "ccl-volume-slicing-14",
+  "ccl-volume-slicing-17"
+ ],
+ "summary": "To find a volume, cut the solid into thin parallel slices. Write the area of one slice as a function A(x) of its place, and integrate from one end to the other. Often the slices stand on a flat base, and the edges of the base give the length of each slice. Leaning or twisting does not change the volume as long as each area stays the same."
+}
