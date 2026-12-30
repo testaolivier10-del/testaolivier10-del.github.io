@@ -1,0 +1,605 @@
+{
+ "stimuli": {
+  "coping-support-s1": {
+   "kind": "text",
+   "title": "Water through the ceiling",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Three neighbors live on the top floor. After each storm, water drips through their ceilings. The landlord is slow to answer.</p><p><b>Aylin</b> takes photos with dates, looks up the tenants’ rules, and writes to the city housing office.</p><p><b>Bogdan</b> has written as well and is waiting for an answer. On rainy evenings he puts a bowl under the leak, calls his brother, and cooks something good. \"I can do nothing more tonight,\" he says.</p><p><b>Carla</b> has moved her bed to the other side of the room. When the landlord’s name comes up, she leaves. She has not opened the letter from the housing office that came on Tuesday.</p>"
+  },
+  "coping-support-s2": {
+   "kind": "quantitative",
+   "title": "When does support help most?",
+   "text": "Workers at a shipyard answer questions on stress at work, on how much support they can count on, and on low mood, from 0 (none) to 30 (severe).",
+   "invented": true,
+   "table": {
+    "caption": "Average score for low mood (invented data for practice)",
+    "cols": [
+     "Stress at work",
+     "Little support",
+     "Much support"
+    ],
+    "rows": [
+     [
+      "Low",
+      "7.0",
+      "6.0"
+     ],
+     [
+      "High",
+      "17.0",
+      "9.0"
+     ]
+    ]
+   }
+  },
+  "coping-support-s3": {
+   "kind": "quantitative",
+   "title": "Company and years of life",
+   "text": "A review from 2010 put together 148 studies with 308,849 people who were followed for 7.5 years on average. An odds ratio of 1 means no difference in the odds of being alive at the end. A 95% confidence interval that includes 1 means that no difference is still possible.",
+   "source": "Holt-Lunstad, Smith and Layton, PLoS Medicine, 2010",
+   "table": {
+    "caption": "Relationships and survival",
+    "cols": [
+     "Measure of relationships",
+     "Odds ratio",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "All measures together",
+      "1.50",
+      "1.42 to 1.59"
+     ],
+     [
+      "Part of many groups and roles",
+      "1.91",
+      "1.63 to 2.23"
+     ],
+     [
+      "Feels supported",
+      "1.35",
+      "1.22 to 1.49"
+     ],
+     [
+      "Lives with others, not alone",
+      "1.19",
+      "0.99 to 1.44"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-coping-support-1",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of coping does Aylin use?",
+   "stimulus": "coping-support-s1",
+   "options": [
+    "Emotion-focused coping",
+    "Avoidant coping",
+    "Problem-focused coping",
+    "Relaxation training"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what the action is aimed at: the leak or the feeling?",
+    "options": [
+     "That would act on how she feels about the leak.",
+     "She goes toward the problem.",
+     "Right: she acts on the leak and on the person who has to fix it.",
+     "Nothing she does is meant to calm her body."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-2",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bogdan and Carla both do something other than fixing the roof tonight. What is the difference?",
+   "stimulus": "coping-support-s1",
+   "options": [
+    "He works on the leak throughout the evening, and she works on her feelings",
+    "He avoids the problem, and she faces it",
+    "They do the same thing, since the roof still leaks for each of them",
+    "He has done what he can and now looks after his feelings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Whether a rest is coping or avoiding depends on what has been done before it and what comes after.",
+    "options": [
+     "Cooking and calling a brother do not mend a roof. They help him through the evening.",
+     "He has written to the landlord. She has not opened the letter.",
+     "The roof is the same. The way of dealing with it is not.",
+     "Right: emotion-focused coping fits when, for the moment, nothing more can be changed. She keeps away from what could help."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-3",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will most likely be the cost of Carla’s way?",
+   "stimulus": "coping-support-s1",
+   "options": [
+    "Relief now, a bigger problem later",
+    "A loss of friends in the building",
+    "No cost, since worrying does not repair a roof",
+    "More fear tonight, less fear later"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The relief is a reward for avoiding. You know this pattern as negative reinforcement.",
+    "options": [
+     "Right: the letter may contain a deadline or an answer.",
+     "The passage gives no hint of that.",
+     "Opening the letter is not worrying. It is a step.",
+     "Avoiding brings relief at once. This is why it is hard to stop."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-4",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among workers with little support, by how many points is low mood higher under high stress than under low stress?",
+   "stimulus": "coping-support-s2",
+   "why": {
+    "correct": "$17.0 - 7.0 = 10.0$ points. With much support it is $9.0 - 6.0 = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      17.0,
+      7.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the rise with much support."
+     },
+     {
+      "value": 8,
+      "why": "You compared the two groups under high stress. Compare high with low stress in the first column of numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-5",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under high stress, by what percent is low mood lower with much support than with little?",
+   "stimulus": "coping-support-s2",
+   "why": {
+    "correct": "$(17 - 9)/17 = 0.47$, about 47% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        17,
+        9
+       ]
+      },
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          17,
+          9
+         ]
+        },
+        9
+       ]
+      },
+      "why": "Divide by the group with little support, 17."
+     },
+     {
+      "value": 8,
+      "why": "That is the gap in points. Divide it by 17."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-6",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea does the table fit?",
+   "stimulus": "coping-support-s2",
+   "options": [
+    "Support causes stress",
+    "The buffering hypothesis",
+    "Support helps to the same degree at any level of stress",
+    "Support has no link with mood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An umbrella looks useless on a dry day.",
+    "options": [
+     "People with much support do not have more stress in this table. Each row holds stress equal.",
+     "Right: support makes a difference of 1 point under low stress and of 8 points under high stress.",
+     "Then the difference would be alike in both rows.",
+     "Compare 17 with 9."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-7",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Name the best objection to the claim that support kept these workers’ mood up.",
+   "stimulus": "coping-support-s2",
+   "options": [
+    "The numbers in the table differ too little",
+    "Low mood is too private to be turned into a score",
+    "Shipyard workers have less stress than other people",
+    "People in low mood may pull back and lose support"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A study over time, or an experiment that adds support, would tell us more.",
+    "options": [
+     "A gap of 8 points on a scale of 30 is large.",
+     "It can be, with tested questionnaires, though not perfectly.",
+     "Even if this were so, it would not explain the pattern in the table.",
+     "Right: the arrow could point the other way. Asking once cannot settle it."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-8",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which measure had the strongest link with survival?",
+   "stimulus": "coping-support-s3",
+   "options": [
+    "Feeling supported",
+    "The average over the measures",
+    "Living with others",
+    "Being part of many groups and roles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A partner, a choir, a job, a neighbor: a net with many knots holds best.",
+    "options": [
+     "1.35 lies in the middle.",
+     "1.50 lies between the strong and the weak ones.",
+     "At 1.19 it was the weakest here.",
+     "Right: 1.91 is the highest odds ratio."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-9",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you say about living alone?",
+   "stimulus": "coping-support-s3",
+   "options": [
+    "It is the greatest danger in the table",
+    "It has been shown to be harmless",
+    "It lowers the odds of survival by 19 percent for each person",
+    "A clear link was not shown"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Being alone and being lonely are two things. You saw this in an earlier chapter.",
+    "options": [
+     "It had the smallest odds ratio.",
+     "The interval also allows a real difference. \"Not shown\" is not \"shown to be zero\".",
+     "An average over groups does not tell what happens to each person, and the interval includes 1.",
+     "Right: the interval runs from 0.99 to 1.44, so \"no difference\" is still possible."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-10",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Friends make you live longer: proved,\" writes a magazine. What is the careful version?",
+   "stimulus": "coping-support-s3",
+   "options": [
+    "Friends have no effect, since the studies were not experiments",
+    "Long life gives people more friends, and that explains the result",
+    "The result holds for people who are married",
+    "Strong relationships go along with longer life, and they may be a cause"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Go through the usual list: direction, third variables, size of the effect.",
+    "options": [
+     "Many such studies point the same way. This is good evidence, if not proof.",
+     "Relationships were measured first.",
+     "The review covered many kinds of ties.",
+     "Right: starting health was taken into account, which helps. But nobody can assign friends at random for years."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-11",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jin fails a driving test. Rewrite his first thought in an optimistic explanatory style.",
+   "why": {
+    "correct": "The new thought is passing, narrow and open to change. It also has to be true. He did practice it just twice."
+   },
+   "specific": {
+    "frame": "\"I am stupid and always will be\" becomes: \"I had {a}, in {b}, because {c}.\"",
+    "slots": {
+     "a": {
+      "label": "How long?",
+      "options": [
+       "a bad day",
+       "a bad life",
+       "no talent, ever"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This makes the cause last for good.",
+       "2": "This is lasting as well."
+      }
+     },
+     "b": {
+      "label": "Where?",
+      "options": [
+       "parking",
+       "everything I try",
+       "anything with rules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This spreads one failure over the whole of life.",
+       "2": "This is still far too wide."
+      }
+     },
+     "c": {
+      "label": "Why?",
+      "options": [
+       "I had practiced it twice",
+       "I am a failure",
+       "the world hates me"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This puts the cause into his whole person and leaves nothing to do.",
+       "2": "It takes the blame off him, but it gives him no way to act."
+      }
+     }
+    },
+    "model": "I had a bad day, in parking, because I had practiced it twice."
+   }
+  },
+  {
+   "id": "ips-coping-support-12",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two groups solve puzzles during bursts of loud noise. One group has a button that stops the noise, and is asked not to press it unless they have to. Nobody presses it. Afterward this group makes fewer mistakes on a new task. What helped?",
+   "options": [
+    "Less noise",
+    "Practice with buttons",
+    "Knowing that they could stop it",
+    "More time for the puzzles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "David Glass and Jerome Singer did experiments like this around 1970.",
+    "options": [
+     "Nobody pressed the button, so the noise was the same.",
+     "The new task had nothing to do with buttons.",
+     "Right: perceived control, although it was never used.",
+     "Nothing says that the time differed."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-13",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Elena’s father has an illness that has no cure. Which mix of coping fits best?",
+   "options": [
+    "Wait until the feelings have passed, and then plan",
+    "Plan his care, and make room for her grief",
+    "Search for a cure day and night",
+    "Act as if nothing were wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Match the tool to the part of the problem.",
+    "options": [
+     "The care is needed now, and grief may last long.",
+     "Right: the care can be changed and the illness cannot. Each part gets the coping that suits it.",
+     "Problem-focused coping aimed at what cannot be changed wears people out.",
+     "Avoiding leaves the care undone and her alone."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-14",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are forms of social support? Select all that apply.",
+   "options": [
+    "You remind yourself that you have managed before",
+    "A colleague explains how to fill in the form",
+    "A friend listens without giving advice",
+    "A bank charges you a fee",
+    "A neighbor drives you to the hospital",
+    "A stranger likes your photo"
+   ],
+   "correct": [
+    1,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "The best kind is the one that is needed. Advice for someone who wants to be heard can miss the mark.",
+    "options": [
+     "This helps, but it comes from you and not from others.",
+     "Right: information.",
+     "Right: emotional support.",
+     "This is a hassle.",
+     "Right: practical help.",
+     "A click offers little help, knowledge or care."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-15",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company offers an app with breathing exercises to nurses who have had two people missing on each shift for a year. What would a psychologist of stress point out?",
+   "options": [
+    "The app gives them too much control",
+    "Breathing exercises have no effect on the body",
+    "It treats the feeling and leaves the stressor",
+    "Nurses should avoid thinking about the shifts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Emotion-focused help for a problem that others could solve can look like blame.",
+    "options": [
+     "It gives them little control over what strains them.",
+     "They do calm the body for a while.",
+     "Right: breathing may ease the evening. Two more nurses would remove the cause.",
+     "Avoiding would change nothing about the staff."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-16",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is emotion-focused coping? Select all that apply.",
+   "options": [
+    "Learning to use the software that caused the trouble",
+    "Comparing three repair shops for a broken car",
+    "Going for a walk with a friend after a sad phone call",
+    "Asking the teacher for a new date for the exam"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask what would be different afterward: the situation or how you feel?",
+    "options": [
+     "This raises your means, so it is problem-focused.",
+     "This works on the problem.",
+     "Right: it changes the feeling and not the news.",
+     "This changes the stressor."
+    ]
+   }
+  },
+  {
+   "id": "ips-coping-support-17",
+   "unit": "stress-health",
+   "topic": "coping-support",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People with headaches watch a display of the tension in their forehead and learn to lower it. After eight weeks they have 40 percent fewer headaches. What has to be known before biofeedback gets the credit?",
+   "options": [
+    "How many colors the display has",
+    "How long their worst headache lasted in the year before the study",
+    "How the people felt about computers",
+    "How a group with plain relaxation did"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Headaches also come and go by themselves. Such comparisons often find that simple relaxation does about as well.",
+    "options": [
+     "This hardly matters for the question.",
+     "One extreme value does not tell what caused the change.",
+     "A comparison group would make this unimportant.",
+     "Right: if it improved as much, the display adds nothing."
+    ]
+   }
+  }
+ ]
+}
