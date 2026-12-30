@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "confounds-bias-s1": {
+   "kind": "quantitative",
+   "title": "Bright rats, dull rats",
+   "text": "Robert Rosenthal and Kermit Fode gave 12 student experimenters five ordinary rats each. By chance, half of the students were told that their rats had been bred to be bright in mazes, and half that theirs had been bred to be dull. The table gives the average correct choices per rat.",
+   "source": "Rosenthal and Fode (1963), Behavioral Science",
+   "table": {
+    "caption": "Correct maze choices per rat",
+    "cols": [
+     "Day",
+     "Rats labeled bright",
+     "Rats labeled dull"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.33",
+      "0.73"
+     ],
+     [
+      "3",
+      "2.60",
+      "2.23"
+     ],
+     [
+      "5",
+      "3.26",
+      "1.83"
+     ]
+    ]
+   }
+  },
+  "confounds-bias-s2": {
+   "kind": "quantitative",
+   "title": "A cream for sore knees",
+   "text": "A team assigns 300 adults with sore knees at random to three groups for four weeks. The placebo cream looks and smells the same but has no active ingredient.",
+   "invented": true,
+   "table": {
+    "caption": "Sore knees after four weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Much better after 4 weeks"
+    ],
+    "rows": [
+     [
+      "No cream",
+      "100",
+      "12"
+     ],
+     [
+      "Placebo cream",
+      "100",
+      "30"
+     ],
+     [
+      "Active cream",
+      "100",
+      "44"
+     ]
+    ]
+   }
+  },
+  "confounds-bias-s3": {
+   "kind": "quantitative",
+   "title": "Coaching the worst sellers",
+   "text": "A company finds the 40 people with the lowest sales in May. It assigns 20 of them at random to a coaching course. The other 20 carry on as before.",
+   "invented": true,
+   "table": {
+    "caption": "Sales per person (invented data for practice)",
+    "cols": [
+     "Group",
+     "Average sales, May",
+     "Average sales, June"
+    ],
+    "rows": [
+     [
+      "Coached",
+      "11.0",
+      "18.5"
+     ],
+     [
+      "Not coached",
+      "11.0",
+      "17.5"
+     ],
+     [
+      "Whole company",
+      "20.0",
+      "20.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-confounds-bias-1",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On day 5, how many more correct choices did the rats labeled bright make, on average?",
+   "stimulus": "confounds-bias-s1",
+   "why": {
+    "correct": "3.26 − 1.83 = 1.43 more correct choices."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.26,
+      1.83
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.33,
+        0.73
+       ]
+      },
+      "why": "That is the gap on day 1. Read the last row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-2",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The rats were all ordinary and had been labeled by chance. What made the difference?",
+   "stimulus": "confounds-bias-s1",
+   "options": [
+    "The bright rats came from cleverer parents",
+    "The expectations of the students",
+    "The dull rats had been given a harder maze",
+    "The rats knew which label they had"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is experimenter bias. The students did not mean to cheat, and most had no idea that it was happening.",
+    "options": [
+     "No such breeding had taken place. The labels were made up.",
+     "Right: students who expected bright rats handled them, or recorded them, differently.",
+     "All rats ran the same kind of maze.",
+     "A rat cannot read a label or know what students believe."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-3",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would remove this problem?",
+   "stimulus": "confounds-bias-s1",
+   "options": [
+    "Using many more rats for each student",
+    "Asking the students to be as honest as they can",
+    "Telling each student that the rats are bright",
+    "Not telling the students which group a rat is in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People who do not know the condition cannot lean toward it.",
+    "options": [
+     "More rats would be handled by students with the same expectations.",
+     "They were trying to be honest. The bias is not on purpose.",
+     "Then all would share one wrong expectation, and the counts would still be shaded.",
+     "Right: without a label there is nothing to expect."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-4",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points better did the active cream do than the placebo cream?",
+   "stimulus": "confounds-bias-s2",
+   "why": {
+    "correct": "44% − 30% = 14 percentage points. This is the part that belongs to the active ingredient."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      44,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        44,
+        12
+       ]
+      },
+      "why": "That compares it with no cream at all, so it still includes what people expected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-5",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the placebo cream beat no cream?",
+   "stimulus": "confounds-bias-s2",
+   "why": {
+    "correct": "30% − 12% = 18 points. This is the placebo effect in this study."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Some of those people would have improved without any cream. Subtract the 12%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-6",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why include a group with no cream?",
+   "stimulus": "confounds-bias-s2",
+   "options": [
+    "To have someone to give the cream to later",
+    "To make the study double-blind",
+    "To see how many get better by themselves",
+    "To see how many people dislike creams"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many aches fade with time. Without this group, fading would be counted as a placebo effect.",
+    "options": [
+     "That may be a kind thing to do, but it is not why the group is needed.",
+     "People without a cream know that they have none.",
+     "Right: 12% improved with time alone.",
+     "Nobody is asked about that."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-7",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An ad says, \"44% felt much better with our cream!\" What is the best comment?",
+   "stimulus": "confounds-bias-s2",
+   "options": [
+    "True, but 30% did so with a fake cream",
+    "False, since the real number is 14%",
+    "False, since 100 people are too few",
+    "True, and it shows that the cream works for 44%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compared with what? With a placebo, always.",
+    "options": [
+     "Right: only the difference of 14 points can be credited to the ingredient.",
+     "44% did feel much better. The question is what caused it.",
+     "A percent can be worked out for 100 people, and the count is correct.",
+     "Many of those people would have felt better with a placebo or with nothing."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-8",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much did the average of the group that was <i>not</i> coached rise?",
+   "stimulus": "confounds-bias-s3",
+   "why": {
+    "correct": "17.5 − 11.0 = 6.5 sales, with no coaching at all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      17.5,
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        18.5,
+        11
+       ]
+      },
+      "why": "That is the coached group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-9",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the group without coaching improve?",
+   "stimulus": "confounds-bias-s3",
+   "options": [
+    "They were coached in secret by the other group",
+    "Many had an unusually bad May, and June was more normal",
+    "Working without a course gives people more energy",
+    "June is a much better month for sales than May was in this company"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is regression toward the mean. Bad luck in May does not repeat for everyone in June.",
+    "options": [
+     "The table gives no sign of this, and there is a simpler reason.",
+     "Right: people picked for a very low score tend to score closer to the average next time.",
+     "The whole company, which had no course either, did not change.",
+     "The average for the whole company stayed at 20."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-10",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How large is the improvement that can be credited to the coaching?",
+   "stimulus": "confounds-bias-s3",
+   "why": {
+    "correct": "Coached: +7.5. Not coached: +6.5. The difference is 1.0 sale."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        18.5,
+        11
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        17.5,
+        11
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That includes the rise that happened without coaching. Subtract 6.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-11",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a confounding variable?",
+   "options": [
+    "The variable that the experimenter sets on purpose",
+    "The variable that is measured at the end",
+    "A variable that is hard to define in numbers and so is left out of the report",
+    "A second difference between groups that could explain the result"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Confounded\" means mixed together.",
+    "options": [
+     "That is the independent variable.",
+     "That is the dependent variable.",
+     "Being hard to measure is a different problem.",
+     "Right: it travels together with the independent variable, so the two cannot be told apart."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-12",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "People test a new chair on Monday morning and an old chair on Friday afternoon. They rate the new chair as more comfortable. What is the confound?",
+   "options": [
+    "The day and time of the test",
+    "The rating of comfort",
+    "The type of chair",
+    "The number of people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for what changed along with the chair.",
+    "options": [
+     "Right: new chair always went with Monday morning, when people are less tired.",
+     "That is the dependent variable.",
+     "That is the independent variable.",
+     "It does not differ between the two conditions."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-13",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study of \"helpful colors\", each person sees a poster that says HELPING IS GOOD and is then asked for help. What is the main worry?",
+   "options": [
+    "Attrition, since people leave early",
+    "Regression toward the mean",
+    "Demand characteristics, since the goal is easy to guess",
+    "A placebo effect, since a poster is not a drug"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers often hide the true purpose until the end, or measure something that people do not notice.",
+    "options": [
+     "Nothing says that anyone left.",
+     "Nobody was picked for an extreme score.",
+     "Right: people may help because the study seems to ask for it.",
+     "The worry is that people play along, not that they feel better."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-14",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial of a sleep pill, patients do not know whether their pill is real, but the nurse who rates their sleep does. What should be changed?",
+   "options": [
+    "Tell the patients, so that the groups are equally informed",
+    "Keep the nurse from knowing too",
+    "Let the nurse choose who gets the real pill",
+    "Drop the group with the fake pill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Double-blind: neither side knows. A code kept by a third person is opened at the end.",
+    "options": [
+     "Then expectations would differ between the groups.",
+     "Right: the study is single-blind and should be double-blind.",
+     "That would end random assignment and add a new bias.",
+     "Then expectation could not be separated from the drug."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-15",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student scores 99% on one quiz, far above her usual 85%. Her teacher praises her, and she scores 87% on the next. \"Praise makes students lazy,\" says the teacher. What is the best explanation?",
+   "options": [
+    "The placebo effect: she expected to do badly",
+    "Attrition: she had stopped trying after the praise",
+    "Regression toward the mean: 99% was partly luck",
+    "Experimenter bias: the teacher graded unfairly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It works in both directions: very high scores fall and very low scores rise.",
+    "options": [
+     "Nothing suggests that, and no fake treatment was given.",
+     "Attrition means leaving a study. She took both quizzes.",
+     "Right: after an unusually high score, one nearer to her usual 85% is what we expect.",
+     "There is no sign of that, and none is needed."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-16",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 12 week exercise program begins with 60 people and ends with 25. Those 25 are much fitter. The control group kept 58 of its 60. Which worries are reasonable? Select all that apply.",
+   "options": [
+    "The control group is too large to be compared",
+    "Those for whom the program was not working may have left",
+    "Random assignment was not possible for this question",
+    "Fitness should not be a dependent variable"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This is attrition, and it was very different in the two groups.",
+    "options": [
+     "Unequal sizes can be compared. Who left matters more.",
+     "Right: then the 25 who stayed make it look better than it is.",
+     "It was possible: people could be put in either group by chance.",
+     "It can be measured well."
+    ]
+   }
+  },
+  {
+   "id": "ips-confounds-bias-17",
+   "unit": "research-methods",
+   "topic": "confounds-bias",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a double-blind design protect against? Select all that apply.",
+   "options": [
+    "Raters who see what they hope to see",
+    "A sample that is not like the population",
+    "A question that nobody can test",
+    "Participants who feel better because they expect to"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It deals with expectations on both sides.",
+    "options": [
+     "Right: they do not know what to hope for.",
+     "Blinding does not change who is in the study.",
+     "A design cannot repair an untestable idea.",
+     "Right: all have the same expectation, so it cannot separate the groups."
+    ]
+   }
+  }
+ ]
+}
