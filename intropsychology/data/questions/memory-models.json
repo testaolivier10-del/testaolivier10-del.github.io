@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "memory-models-s1": {
+   "kind": "quantitative",
+   "title": "Three things that went wrong",
+   "text": "Each person fails to remember something. Ask at which point the information was lost.",
+   "invented": true,
+   "table": {
+    "caption": "Three things that went wrong (invented data for practice)",
+    "cols": [
+     "Person",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "Ilan",
+      "Is introduced to a woman while he looks for his keys. A minute later he has no idea what her name is, and he cannot pick it from a list."
+     ],
+     [
+      "Joy",
+      "Studied the bones of the hand and passed the test. Fifteen years later she recognizes none of the names, even when she sees them."
+     ],
+     [
+      "Kerem",
+      "Cannot think of the title of a film in the shop. In the car a friend hums the music and the title is there."
+     ]
+    ]
+   }
+  },
+  "memory-models-s2": {
+   "kind": "quantitative",
+   "title": "A flash of twelve letters",
+   "text": "In 1960 George Sperling flashed twelve letters, in three rows of four, for a twentieth of a second. Asked for all of them, people could name four or five. Then he played a high, middle or low tone just after the letters had vanished, to say which row to report. The table shows results of this kind.",
+   "invented": true,
+   "table": {
+    "caption": "Average from one row (invented data for practice)",
+    "cols": [
+     "Tone comes after",
+     "Letters reported from the row (of 4)"
+    ],
+    "rows": [
+     [
+      "0 seconds",
+      "3.0"
+     ],
+     [
+      "0.15 seconds",
+      "2.5"
+     ],
+     [
+      "0.3 seconds",
+      "2.1"
+     ],
+     [
+      "1 second",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "memory-models-s3": {
+   "kind": "quantitative",
+   "title": "Three stores",
+   "text": "The table sums up the classic three-stage model of 1968. The limits are typical values from many studies.",
+   "source": "Atkinson and Shiffrin, 1968, with later estimates of the limits",
+   "table": {
+    "caption": "The three stores",
+    "cols": [
+     "Store",
+     "How much",
+     "How long"
+    ],
+    "rows": [
+     [
+      "Sensory memory",
+      "Nearly all that reaches the senses",
+      "Less than a second for sights, a few seconds for sounds"
+     ],
+     [
+      "Short-term memory",
+      "A few items, about 4 to 7",
+      "Less than half a minute without repeating"
+     ],
+     [
+      "Long-term memory",
+      "No known limit",
+      "Minutes to a lifetime"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-memory-models-1",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where did memory fail for Ilan?",
+   "stimulus": "memory-models-s1",
+   "options": [
+    "Storage",
+    "Echoic memory, which keeps sounds for good",
+    "Retrieval",
+    "Encoding"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many cases of \"I forgot\" are really \"I never took it in\".",
+    "options": [
+     "To be lost from storage, the name would have to be there first.",
+     "Echoic memory keeps sounds for a few seconds.",
+     "With a list to choose from, a stored name would probably be found.",
+     "Right: his attention was on the keys, so the name never got in."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-2",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kerem’s memory of the title was fine all along. What shows this?",
+   "stimulus": "memory-models-s1",
+   "options": [
+    "Titles are stored for a lifetime once they are learned",
+    "The title came back when the music gave him a hint",
+    "He had seen the film with the same friend",
+    "He forgot the title in the shop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It was a failure of retrieval. The library had the book, and he was looking on the wrong shelf.",
+    "options": [
+     "Some are and some are not. The hint is the evidence here.",
+     "Right: what comes back must have been stored. In the shop he could not get at it.",
+     "The story does not say so, and it would not prove it.",
+     "This shows the problem, not that the memory was there."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-3",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone objects: \"Maybe Joy still has the names stored and cannot find them.\" Is this possible?",
+   "stimulus": "memory-models-s1",
+   "options": [
+    "No, since the bones of the hand are not long-term memories",
+    "Yes, failing to find something does not prove that it is gone",
+    "No, since a person who recognizes nothing has stored nothing",
+    "Yes, since long-term memory loses nothing over a lifetime"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Psychologists can see what comes out of memory. What is still in it they have to infer.",
+    "options": [
+     "She knew them well enough for a test, so they were.",
+     "Right: storage loss is likely after 15 years, but it is hard to prove. Quick relearning would be a sign that something is left.",
+     "Recognition is a better test than recall, but it can miss traces too.",
+     "This was once a popular belief. The evidence does not support it."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-4",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "People did not know in advance which row would be asked for. If they could report 3 of 4 letters from any row, how many of the 12 letters must have been available right after the flash?",
+   "stimulus": "memory-models-s2",
+   "why": {
+    "correct": "Any of the three rows would have given 3 letters, so $3 \\times 3 = 9$ letters were available."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is one row. Since each row could have been asked for, each must have held about as many."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        3
+       ]
+      },
+      "why": "That would mean 4 of 4 letters from each row. The table says 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-5",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do people name just four or five letters when they are asked for all twelve?",
+   "stimulus": "memory-models-s2",
+   "options": [
+    "The tone disturbs them",
+    "The eye can take in no more than five letters in a flash",
+    "The rest fade while they are naming the first ones",
+    "They have not learned the letters well enough"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The lesson: we see more than we can report.",
+    "options": [
+     "In this condition there was no tone.",
+     "The tone shows that about nine were there.",
+     "Right: the picture is gone within a second, and speaking takes longer.",
+     "They know the alphabet. The problem is time."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-6",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the advantage of the tone when it comes a full second late?",
+   "stimulus": "memory-models-s2",
+   "options": [
+    "It stays the same at each delay",
+    "It turns into a disadvantage of several letters",
+    "It is nearly gone",
+    "It gets larger, since people have had time to think"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So iconic memory lasts well under a second.",
+    "options": [
+     "Look down the column: the numbers fall.",
+     "It falls to the level without a tone and not below it.",
+     "Right: 1.5 letters a row is $1.5 \\times 3 = 4.5$ in all, the same as without a tone.",
+     "The number falls from 3.0 to 1.5."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-7",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You are reading when your roommate asks something. You say \"What?\" and then answer before it is repeated. Which store made this possible?",
+   "stimulus": "memory-models-s3",
+   "options": [
+    "Echoic memory, a part of sensory memory",
+    "Long-term memory",
+    "Short-term memory for sentences from the book",
+    "Iconic memory, a part of sensory memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The record of sounds lasts longer than the record of sights.",
+    "options": [
+     "Right: the sound was still there for a few seconds, and you turned to it in time.",
+     "The question had not been stored there. You had hardly noticed it.",
+     "The book was in your mind, and that is why you missed the question at first.",
+     "That is for what you see."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-8",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A code of four digits is on the screen for two seconds. You are then asked about your weekend, and after a minute the code is gone. What does the model say?",
+   "stimulus": "memory-models-s3",
+   "options": [
+    "It was lost from sensory memory before you noticed it",
+    "It is still in short-term memory, because four items fit",
+    "It was in long-term memory and has worn out",
+    "It was in short-term memory and was not kept up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small and short: both limits of short-term memory matter in daily life.",
+    "options": [
+     "You read it, so it had got further than that.",
+     "They fit, but they do not last without some work.",
+     "A code seen once for two seconds rarely gets there.",
+     "Right: talking stopped you from repeating it, and it faded."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-9",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What moves information from sensory memory to short-term memory?",
+   "stimulus": "memory-models-s3",
+   "options": [
+    "Retrieval from long-term memory",
+    "A good night of sleep",
+    "Repeating it many times",
+    "Attention"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met the filter in Chapter 4. Here you see what it guards.",
+    "options": [
+     "This brings old knowledge to mind.",
+     "Sleep helps memories last. It does not decide what you notice.",
+     "This can keep something in short-term memory once it is there.",
+     "Right: you pick out a small part of what the senses offer, and the rest is lost."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-10",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some patients have a very poor short-term memory for spoken words and still learn new facts well. Why is this a problem for the classic model?",
+   "stimulus": "memory-models-s3",
+   "options": [
+    "In the model, facts must pass through short-term memory to reach the long-term store",
+    "The model says that long-term memory is in one place in the brain",
+    "The model says that patients should not be studied",
+    "In the model, short-term memory has no limit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Findings like this led to the idea of a working memory with several parts, which comes in Topic 7.3.",
+    "options": [
+     "Right: if that gate is nearly shut, little should get through. So there must be more than one route.",
+     "The model is about stores and flow. It names no places.",
+     "It says nothing of the kind.",
+     "It has a tight limit in the model."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-11",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put memory into computer words, as many psychologists did.",
+   "why": {
+    "correct": "The comparison helps with the words. It fails in one way that matters: a file opens unchanged, and a memory does not."
+   },
+   "specific": {
+    "frame": "Typing in a text is like ___. Saving the file is like ___. Opening it a week later is like ___.",
+    "slots": {
+     "a": {
+      "label": "Typing",
+      "options": [
+       "encoding",
+       "retrieval"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Retrieval gets something out. Typing puts it in."
+      }
+     },
+     "b": {
+      "label": "Saving",
+      "options": [
+       "storage",
+       "encoding"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Encoding was the typing."
+      }
+     },
+     "c": {
+      "label": "Opening",
+      "options": [
+       "retrieval",
+       "storage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Storage is the time in between."
+      }
+     }
+    },
+    "model": "Typing is like encoding, saving is like storage, and opening the file is like retrieval."
+   }
+  },
+  {
+   "id": "ips-memory-models-12",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In what way is human memory least like a computer file?",
+   "options": [
+    "Each time you use a memory, it can change a little",
+    "Human memory can lose things",
+    "Human memory can hold pictures as well as words",
+    "Human memory has to take information in first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A model is useful for what it gets right and for what it makes you notice when it fails.",
+    "options": [
+     "Right: remembering is partly rebuilding. Topic 7.7 shows how far this can go.",
+     "Files can get lost as well.",
+     "So can a computer.",
+     "So does a computer."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-13",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements describe long-term memory? Select all that apply.",
+   "options": [
+    "You hold a door number in mind while you look for the door",
+    "You can say what you did an hour ago",
+    "You see a trail of light behind a sparkler",
+    "You know how to ride a bike"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Many people say \"short-term memory\" for the last few days. Psychologists mean seconds.",
+    "options": [
+     "This is short-term memory.",
+     "Right: \"long-term\" begins after about half a minute. An hour is far beyond that.",
+     "This is iconic memory: each spot lingers for a moment.",
+     "Right: skills are kept there for years."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-14",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study, 25 people hear three consonants, such as \"KRF\", and count backward aloud by threes. After 3 seconds they recall them in 20 of 25 trials. After 18 seconds they do so in 2 of 25. By how many percentage points has recall dropped?",
+   "why": {
+    "correct": "$20/25 = 80\\%$ and $2/25 = 8\\%$. The drop is 72 percentage points in 15 seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        20,
+        25
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        2,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the drop in trials. Turn each count into a percent of 25."
+     },
+     {
+      "value": 8,
+      "why": "That is what is left after 18 seconds. Subtract it from the 80% at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-15",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do people in such a study have to count backward?",
+   "options": [
+    "To help them move the letters into long-term memory",
+    "To make sure that they can hear the letters",
+    "To keep them from repeating the letters",
+    "To find out how good they are at arithmetic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It shows how short short-term memory is when it gets no help. John Brown, and Lloyd and Margaret Peterson, did such studies in the late 1950s.",
+    "options": [
+     "It does the opposite.",
+     "Counting starts after the letters have been heard.",
+     "Right: with silent repeating, three letters could be kept for minutes.",
+     "Their counting is not what is measured."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-16",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An app promises, \"We fill the empty 90% of your long-term memory.\" What is wrong with this?",
+   "options": [
+    "An app has no way to put information into long-term memory",
+    "Long-term memory is full by the age of 20 in most people",
+    "Long-term memory has no known limit, so nobody can say what share is empty",
+    "Long-term memory holds about seven items, so it is full at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Exact numbers make a claim sound scientific. Ask how the number could have been measured.",
+    "options": [
+     "Learning with an app can work like learning with a book.",
+     "People go on learning throughout life.",
+     "Right: a percent needs a total, and there is none.",
+     "That number belongs to short-term memory."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-models-17",
+   "unit": "memory",
+   "topic": "memory-models",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "What is true of sensory memory? Select all that apply.",
+   "options": [
+    "It works for sight but for no other sense",
+    "It holds a great deal for a very short time",
+    "You can make it last by repeating it",
+    "It keeps the few items you are thinking about"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "It smooths the world. Without it, each blink would be a break.",
+    "options": [
+     "There is one for sounds, and probably for touch as well.",
+     "Right: large and short, the opposite of a filing cabinet.",
+     "Repeating works on short-term memory.",
+     "That is short-term memory."
+    ]
+   }
+  }
+ ]
+}
