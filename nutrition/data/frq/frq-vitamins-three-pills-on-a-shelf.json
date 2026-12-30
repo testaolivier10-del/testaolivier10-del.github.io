@@ -1,0 +1,194 @@
+{
+ "id": "frq-vitamins-three-pills-on-a-shelf",
+ "type": "problem",
+ "points": 9,
+ "title": "Three pills on a kitchen shelf",
+ "units": [
+  "vitamins-overview"
+ ],
+ "topics": [
+  "vitamins-introduction",
+  "b6-pantothenic-biotin",
+  "vitamin-k",
+  "choline"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "What a couple takes each day",
+  "invented": true,
+  "text": "Noor and Emil, both 52, take several supplements. Emil also takes warfarin, and his INR has been steady between 2 and 3 for a year. For the ages of 51 and up, the RDA of vitamin B6 is 1.5 mg for women and 1.7 mg for men. The UL is 100 mg.",
+  "table": {
+   "caption": "Three products (invented data for practice)",
+   "cols": [
+    "Product",
+    "Who takes it",
+    "One pill holds",
+    "Pills a day",
+    "Claim on the label"
+   ],
+   "rows": [
+    [
+     "Nerve Calm",
+     "Noor, for a year",
+     "Vitamin B6, 75 mg",
+     "2",
+     "\"Water-soluble, so extra is harmless\""
+    ],
+    [
+     "Hair Glow",
+     "Noor",
+     "Biotin, 5,000 mcg",
+     "1",
+     "\"Clinically tested\""
+    ],
+    [
+     "Green Power",
+     "Emil, since last week",
+     "Vitamin K, 250 mcg",
+     "1",
+     "\"Natural energy\""
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much vitamin B6 does Noor get from the pills in a day, and how many times the RDA is that?",
+   "rubric": [
+    {
+     "point": "$2 \\times 75 = 150$ mg.",
+     "accept": [
+      "150 mg"
+     ]
+    },
+    {
+     "point": "$\\frac{150}{1.5} = 100$ times the RDA.",
+     "accept": [
+      "100 times"
+     ]
+    }
+   ],
+   "sample": "Two pills give $2 \\times 75 = 150$ mg. That is $\\frac{150}{1.5} = 100$ times the RDA of 1.5 mg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       150,
+       1.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         75,
+         1.5
+        ]
+       },
+       "why": "That is one pill. She takes two a day."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         150,
+         100
+        ]
+       },
+       "why": "That compares with the UL. Divide by the RDA of 1.5 mg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Judge the claim on Nerve Calm. Name the harm that can follow.",
+   "rubric": [
+    {
+     "point": "It is wrong: 150 mg is above the UL of 100 mg, although the vitamin is water-soluble.",
+     "accept": [
+      "above the UL"
+     ]
+    },
+    {
+     "point": "Long use can damage nerves: numb hands and feet, unsteady walk.",
+     "accept": [
+      "sensory neuropathy"
+     ]
+    }
+   ],
+   "sample": "The claim is wrong. B6 dissolves in water, and still 150 mg a day is above the UL of 100 mg. Over months such doses can damage the nerves of feeling, with numb feet and an unsteady walk."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Noor has a blood test for her thyroid next week. What should she tell the doctor, and why?",
+   "rubric": [
+    {
+     "point": "That she takes biotin in a high dose.",
+     "accept": [
+      "the biotin pill"
+     ]
+    },
+    {
+     "point": "Many lab tests use biotin, so the extra can make a result falsely high or low.",
+     "accept": [
+      "biotin interference"
+     ]
+    }
+   ],
+   "sample": "She should say that she takes 5,000 mcg of biotin. Many lab tests use biotin inside the test, and the extra can falsify the result."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Predict what happens to Emil's INR, and explain it with the way warfarin works.",
+   "rubric": [
+    {
+     "point": "The INR falls, so clots form more easily.",
+     "accept": [
+      "lower INR",
+      "faster clotting"
+     ]
+    },
+    {
+     "point": "Warfarin blocks the reuse of vitamin K. New vitamin K gets around the block, and clotting proteins are finished again.",
+     "accept": [
+      "vitamin K works against warfarin"
+     ]
+    }
+   ],
+   "sample": "His INR will fall, and the risk of clots rises. Warfarin blocks the reuse of vitamin K in the liver. The pill brings new vitamin K, which gets around the block. He should call the clinic."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Is \"Natural energy\" a fair claim for Green Power?",
+   "rubric": [
+    {
+     "point": "No: vitamins give no kilocalories, and vitamin K does not take part in releasing energy. It helps blood to clot.",
+     "accept": [
+      "vitamin K has 0 kcal",
+      "vitamin K is for clotting"
+     ]
+    }
+   ],
+   "sample": "No. Vitamins give no energy. Vitamin K finishes clotting proteins and is not one of the vitamins that help to release energy from food."
+  }
+ ]
+}

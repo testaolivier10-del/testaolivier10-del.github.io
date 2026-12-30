@@ -1,0 +1,238 @@
+{
+ "id": "frq-vitamins-flour-for-the-valley",
+ "type": "problem",
+ "points": 10,
+ "title": "Flour for the valley",
+ "units": [
+  "vitamins-overview"
+ ],
+ "topics": [
+  "thiamin-riboflavin-niacin",
+  "folate",
+  "vitamin-b12"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A valley that lives on corn",
+  "invented": true,
+  "text": "After two bad harvests the people of a remote valley live mostly on corn meal that was not treated with lime. A health team measures what an average adult eats in a day. The team can choose between two flours to send. The RDA of niacin is 14 to 16 mg NE. The RDA of folate is 400 mcg DFE.",
+  "table": {
+   "caption": "Present diet and two flours (invented data for practice)",
+   "cols": [
+    "",
+    "Diet now (a day)",
+    "Flour 1 (200 g)",
+    "Flour 2 (200 g)"
+   ],
+   "rows": [
+    [
+     "Niacin that can be absorbed (mg)",
+     "3",
+     "2",
+     "11"
+    ],
+    [
+     "Tryptophan (mg)",
+     "180",
+     "240",
+     "240"
+    ],
+    [
+     "Food folate (mcg)",
+     "90",
+     "50",
+     "50"
+    ],
+    [
+     "Folic acid (mcg)",
+     "0",
+     "0",
+     "280"
+    ],
+    [
+     "Vitamin B12 (mcg)",
+     "0.3",
+     "0",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many mg NE does the present diet give, and does it reach the RDA?",
+   "rubric": [
+    {
+     "point": "$3 + \\frac{180}{60} = 6$ mg NE.",
+     "accept": [
+      "6 mg NE"
+     ]
+    },
+    {
+     "point": "No, it is less than half of 14 to 16.",
+     "accept": [
+      "far below the RDA"
+     ]
+    }
+   ],
+   "sample": "The present diet gives $3 + \\frac{180}{60} = 6$ mg NE. That is less than half of the RDA.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       3,
+       {
+        "fn": "div",
+        "args": [
+         180,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 3,
+       "why": "Count the tryptophan as well: 60 mg make 1 mg NE."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         3,
+         180
+        ]
+       },
+       "why": "Divide the tryptophan by 60 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the disease that the team should look for, and two of its signs.",
+   "rubric": [
+    {
+     "point": "Pellagra.",
+     "accept": [
+      "pellagra"
+     ]
+    },
+    {
+     "point": "Two of: rough, dark skin where the sun falls; diarrhea; confusion or other changes of the mind.",
+     "accept": [
+      "dermatitis, diarrhea, dementia"
+     ]
+    }
+   ],
+   "sample": "Pellagra. Its signs are rough, dark skin where the sun falls, diarrhea and confusion."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The diet stays the same, and 200 g of Flour 2 are added each day. How many mcg DFE of folate does a person get in all?",
+   "rubric": [
+    {
+     "point": "Food folate: $90 + 50 = 140$ mcg.",
+     "accept": [
+      "140 mcg from food folate"
+     ]
+    },
+    {
+     "point": "Folic acid: $1.7 \\times 280 = 476$ mcg DFE, so the total is 616 mcg DFE.",
+     "accept": [
+      "616 mcg DFE"
+     ]
+    }
+   ],
+   "sample": "Food folate is $90 + 50 = 140$ mcg. The folic acid counts $1.7 \\times 280 = 476$ mcg DFE. Together that is 616 mcg DFE, above the RDA of 400.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       140,
+       {
+        "fn": "mul",
+        "args": [
+         1.7,
+         280
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mcg",
+     "tol": 2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         140,
+         280
+        ]
+       },
+       "why": "Folic acid counts 1.7 times. Multiply it first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Why does Flour 2 matter most for people who might become pregnant, and why must it come early?",
+   "rubric": [
+    {
+     "point": "Folic acid lowers the risk of a neural tube defect.",
+     "accept": [
+      "spina bifida is less likely"
+     ]
+    },
+    {
+     "point": "The neural tube closes by about day 28, before many know that they are pregnant.",
+     "accept": [
+      "closes in the first four weeks"
+     ]
+    }
+   ],
+   "sample": "Folic acid makes a neural tube defect less likely. The tube closes within four weeks of conception, often before the pregnancy is known, so the folate has to be there already."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "After a year on Flour 2, an older man has normal blood counts and numb feet. What may be missing, and why was it overlooked?",
+   "rubric": [
+    {
+     "point": "Vitamin B12: neither the diet nor the flour brings enough.",
+     "accept": [
+      "B12 lack"
+     ]
+    },
+    {
+     "point": "Folic acid repaired the anemia and hid the lack, while the nerves went on suffering.",
+     "accept": [
+      "masking"
+     ]
+    }
+   ],
+   "sample": "Vitamin B12 may be missing. The diet has 0.3 mcg and the flour none. The folic acid kept his red blood cells normal and so hid the lack, while his nerves were damaged."
+  }
+ ]
+}

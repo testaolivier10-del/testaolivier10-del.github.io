@@ -1,0 +1,234 @@
+{
+ "id": "frq-water-hay-on-the-hill",
+ "type": "problem",
+ "points": 10,
+ "title": "Hay on the hill",
+ "units": [
+  "water-electrolytes"
+ ],
+ "topics": [
+  "fluid-balance",
+  "dehydration-overhydration",
+  "sodium-chloride"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two helpers on a hot day",
+  "invented": true,
+  "text": "Two people help to bring in hay on a mountain farm for six hours. They are weighed in dry clothes with an empty bladder before and after. A sample shows that a liter of their sweat holds about 900 mg of sodium. A liter of water weighs 1 kg.",
+  "table": {
+   "caption": "Weight, drinks and urine (invented data for practice)",
+   "cols": [
+    "Helper",
+    "Before (kg)",
+    "After (kg)",
+    "Drank (L)",
+    "Urine (L)",
+    "How they feel"
+   ],
+   "rows": [
+    [
+     "Annika",
+     "68.0",
+     "66.3",
+     "2.0",
+     "0.3",
+     "Thirsty, a little dizzy"
+    ],
+    [
+     "Jorge",
+     "72.0",
+     "73.3",
+     "6.5 (plain water)",
+     "0.6",
+     "Headache, sick, confused"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the change in body weight of each helper in percent. To check your number, type the loss of Annika.",
+   "rubric": [
+    {
+     "point": "Annika: $\\frac{68.0 - 66.3}{68.0} \\times 100 = 2.5\\%$ lost.",
+     "accept": [
+      "2.5% lost"
+     ]
+    },
+    {
+     "point": "Jorge: $\\frac{73.3 - 72.0}{72.0} \\times 100 = 1.8\\%$ gained.",
+     "accept": [
+      "1.8% gained"
+     ]
+    }
+   ],
+   "sample": "Annika lost 1.7 kg, which is $\\frac{1.7}{68.0} \\times 100 = 2.5\\%$. Jorge gained 1.3 kg, which is $\\frac{1.3}{72.0} \\times 100 = 1.8\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         68,
+         66.3
+        ]
+       },
+       68
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         68,
+         66.3
+        ]
+       },
+       "why": "That is the loss in kilograms. Divide by 68.0 and multiply by 100."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many liters did Annika sweat, and about how much sodium did she lose with it?",
+   "rubric": [
+    {
+     "point": "Sweat: $1.7 + 2.0 - 0.3 = 3.4$ L.",
+     "accept": [
+      "3.4 L"
+     ]
+    },
+    {
+     "point": "Sodium: $3.4 \\times 900 = 3060$ mg.",
+     "accept": [
+      "about 3,060 mg",
+      "about 3.1 g"
+     ]
+    }
+   ],
+   "sample": "She lost 1.7 kg although she drank 2.0 L, and 0.3 L was urine: $1.7 + 2.0 - 0.3 = 3.4$ L of sweat. That held $3.4 \\times 900 = 3060$ mg of sodium.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         1.7,
+         2
+        ]
+       },
+       0.3
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         1.7,
+         2
+        ]
+       },
+       "why": "Take away the urine. It was not sweat."
+      },
+      {
+       "value": 1.7,
+       "why": "That is the loss after drinking. Add what was drunk, and take away the urine."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name one hormone that is raised in Annika, and say what it makes the kidneys do.",
+   "rubric": [
+    {
+     "point": "ADH (or aldosterone).",
+     "accept": [
+      "antidiuretic hormone",
+      "vasopressin",
+      "aldosterone"
+     ]
+    },
+    {
+     "point": "ADH: they keep water, so the urine is little and dark. (Aldosterone: they keep sodium, and water follows.)",
+     "accept": [
+      "less urine",
+      "water is taken back",
+      "sodium is kept"
+     ]
+    }
+   ],
+   "sample": "ADH is high. It makes the kidneys take back water, so she passes little, dark urine. Aldosterone is also raised and makes them keep sodium."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain, with osmosis, why Jorge has a headache and is confused.",
+   "rubric": [
+    {
+     "point": "Much plain water thinned the sodium in his blood (hyponatremia).",
+     "accept": [
+      "low blood sodium",
+      "diluted sodium"
+     ]
+    },
+    {
+     "point": "Water moves by osmosis into the brain cells, where more is dissolved, and they swell in the hard skull.",
+     "accept": [
+      "water enters brain cells and they swell"
+     ]
+    }
+   ],
+   "sample": "He drank far more than he lost, so the sodium in his blood got thin. Water then moves by osmosis into the cells, where more is dissolved. The brain cells swell, and the skull leaves them no room."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A neighbor wants to give both of them another liter of water. What is right for each?",
+   "rubric": [
+    {
+     "point": "Annika: fluid is right, since she is short of water, with food or a salty snack.",
+     "accept": [
+      "she should drink"
+     ]
+    },
+    {
+     "point": "Jorge: no more water. He needs medical help at once.",
+     "accept": [
+      "call for help",
+      "emergency"
+     ]
+    }
+   ],
+   "sample": "Annika may drink, best with some food that has salt. Jorge must not get more water. His confusion is an emergency, so they should call for medical help."
+  }
+ ]
+}
