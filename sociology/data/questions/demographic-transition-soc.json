@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "demographic-transition-soc-s1": {
+   "kind": "quantitative",
+   "title": "A hundred and fifty years in Tavire",
+   "text": "Births and deaths for each 1,000 people in an invented country.",
+   "invented": true,
+   "table": {
+    "caption": "Births and deaths in Tavire (invented data for practice)",
+    "cols": [
+     "Year",
+     "Births",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "1875",
+      "42",
+      "40"
+     ],
+     [
+      "1915",
+      "41",
+      "27"
+     ],
+     [
+      "1955",
+      "34",
+      "12"
+     ],
+     [
+      "1995",
+      "17",
+      "8"
+     ],
+     [
+      "2025",
+      "9",
+      "11"
+     ]
+    ]
+   }
+  },
+  "demographic-transition-soc-s2": {
+   "kind": "text",
+   "title": "Three women at a sink",
+   "text": "Read what three generations of an invented family say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Benedita, 91: ‘I had eight and buried three. You had many so that some would stay. The boys carried water at six.’ Her daughter Luz, 64: ‘I had three. The nurse came to the village, and none of mine died. School cost money, shoes cost money.’ Her granddaughter Iris, 33: ‘I have a boy. I finished college, I like my work, and our flat has two rooms. Perhaps one more. Perhaps not.’"
+  },
+  "demographic-transition-soc-s3": {
+   "kind": "quantitative",
+   "title": "Who has to be supported?",
+   "text": "Share of the people of an invented country by age.",
+   "invented": true,
+   "table": {
+    "caption": "Age groups in three years (invented data for practice)",
+    "cols": [
+     "Year",
+     "Under 15",
+     "15 to 64",
+     "65 and over"
+    ],
+    "rows": [
+     [
+      "1980",
+      "45%",
+      "50%",
+      "5%"
+     ],
+     [
+      "2010",
+      "25%",
+      "68%",
+      "7%"
+     ],
+     [
+      "2040",
+      "17%",
+      "60%",
+      "23%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-demographic-transition-soc-1",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens first in a typical demographic transition?",
+   "options": [
+    "Birth rates fall",
+    "Large numbers of people move to other countries in search of better pay",
+    "Death rates fall",
+    "Death rates rise"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gap between the two curves is where the growth is.",
+    "options": [
+     "They follow, often after decades.",
+     "This may happen. It is not a stage of the model.",
+     "Right: children survive, and births stay high for a time.",
+     "They may rise late, once a population is old."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-2",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the rate of natural increase in 1955, in percent a year?",
+   "stimulus": "demographic-transition-soc-s1",
+   "why": {
+    "correct": "$34 - 12 = 22$ for each 1,000. $\\frac{22}{10} = 2.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "naturalIncrease",
+     "args": [
+      34,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34,
+        12
+       ]
+      },
+      "why": "That is for each 1,000 people. Divide by 10 to get percent."
+     },
+     {
+      "from": {
+       "fn": "naturalIncrease",
+       "args": [
+        41,
+        27
+       ]
+      },
+      "why": "That is the rate of 1915. Use the row for 1955."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-3",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the rate of 1955, in about how many years would the population double? Use 70 divided by the percent.",
+   "stimulus": "demographic-transition-soc-s1",
+   "why": {
+    "correct": "$\\frac{70}{2.2} \\approx 32$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "doublingYears",
+     "args": [
+      2.2
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "doublingYears",
+       "args": [
+        22
+       ]
+      },
+      "why": "The rate is 2.2 percent, not 22."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        2.2
+       ]
+      },
+      "why": "New people have children too, so growth builds on itself. Use 70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-4",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which year was Tavire in the stage where deaths have fallen and births have hardly moved?",
+   "stimulus": "demographic-transition-soc-s1",
+   "options": [
+    "1875",
+    "1995",
+    "2025",
+    "1915"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 1955 births had begun to fall, and the gap was at its widest. Growth can be fastest after births have started down.",
+    "options": [
+     "Both rates are still high.",
+     "Both rates have fallen a good deal.",
+     "Both rates are low, and there are more deaths than births.",
+     "Right: deaths went from 40 to 27, and births from 42 to 41."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-5",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Deaths rose from 8 in 1995 to 11 in 2025. What is the most likely reason?",
+   "stimulus": "demographic-transition-soc-s1",
+   "options": [
+    "Medicine in the country has become worse",
+    "The birth rate has risen",
+    "The population has grown older",
+    "A war fought between 1875 and 1915"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the trap of the crude death rate from the last topic.",
+    "options": [
+     "The table gives no sign of this, and a crude rate does not measure it.",
+     "It fell from 17 to 9.",
+     "Right: after decades of few births a larger share is in the ages at which people die.",
+     "That would show up in those years."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-6",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change stands behind Luz's smaller family?",
+   "stimulus": "demographic-transition-soc-s2",
+   "options": [
+    "Luz disliked children",
+    "Children survived and began to cost more",
+    "Women in the village could no longer have children",
+    "The government had forbidden families to have more than three children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "John Caldwell put it this way: wealth used to flow from children to parents, as work. Now it flows from parents to children.",
+    "options": [
+     "Nothing in her words says so.",
+     "Right: none of hers died, and school had to be paid for.",
+     "She had three by choice.",
+     "She speaks of a nurse, of school and of shoes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-7",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Iris stands for a later pattern. Which idea fits her best?",
+   "stimulus": "demographic-transition-soc-s2",
+   "options": [
+    "The second demographic transition",
+    "Population momentum",
+    "The first fall in deaths",
+    "The baby boom, in which births went up for about twenty years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ron Lesthaeghe and Dirk van de Kaa described it in the 1980s for Europe: later marriage, more living together, fewer children. How far it holds elsewhere is debated.",
+    "options": [
+     "Right: births drop below replacement as people weigh children against other goals.",
+     "That is growth left over from the past.",
+     "This was in her great-grandparents' time.",
+     "Iris has one child."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-8",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can the three voices not show?",
+   "stimulus": "demographic-transition-soc-s2",
+   "options": [
+    "Which reasons people give",
+    "That one family changed over time",
+    "What the nurse's visits meant to a mother in the village of those days",
+    "How common each story was"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Interviews give reasons, and rates give numbers. The study of the transition needs both.",
+    "options": [
+     "They do show reasons, in the women's own words.",
+     "Eight, three and one children show it.",
+     "Luz speaks about this.",
+     "Right: three women from one family are no sample."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-9",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many people outside working age were there for each 100 people of 15 to 64 in 1980?",
+   "stimulus": "demographic-transition-soc-s3",
+   "why": {
+    "correct": "$\\frac{45 + 5}{50} \\times 100 = 100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dependencyRatio",
+     "args": [
+      45,
+      5,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dependencyRatio",
+       "args": [
+        0,
+        5,
+        50
+       ]
+      },
+      "why": "You left out the children."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        45,
+        5
+       ]
+      },
+      "why": "That is their share of all people. Divide by those of working age."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-10",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And how many in 2010?",
+   "stimulus": "demographic-transition-soc-s3",
+   "why": {
+    "correct": "$\\frac{25 + 7}{68} \\times 100 \\approx 47$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dependencyRatio",
+     "args": [
+      25,
+      7,
+      68
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        25,
+        7
+       ]
+      },
+      "why": "That is their share of all people. Divide by 68 and multiply by 100."
+     },
+     {
+      "from": {
+       "fn": "dependencyRatio",
+       "args": [
+        17,
+        23,
+        60
+       ]
+      },
+      "why": "That is 2040, with 67."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-11",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An official calls the years around 2010 \"our golden chance\". What must be true for the chance to be used?",
+   "stimulus": "demographic-transition-soc-s3",
+   "options": [
+    "There are jobs and schools for the many young adults",
+    "Birth rates go back up to their level of 1980",
+    "The share of people of 65 and over grows quickly",
+    "The young adults move abroad"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "South Korea and Taiwan used such years well. In other places many young people found no work, and anger grew.",
+    "options": [
+     "Right: hands without work bring no growth, and the window closes as the group ages.",
+     "The share of children would grow again, and with it the load on workers.",
+     "This ends the good years.",
+     "They may send money home. The dividend at home would be smaller."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-12",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a country each woman now has 2.0 children on average. Its population will grow for forty more years, without migration. Why?",
+   "options": [
+    "Two children for each woman is far above replacement",
+    "Death rates are about to rise sharply",
+    "The statistics office counts each newborn child twice",
+    "Many people are still young"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is population momentum. Like a heavy train, a young population goes on after the engine is off.",
+    "options": [
+     "It is slightly below 2.1.",
+     "This would slow the growth.",
+     "Nothing suggests such an error.",
+     "Right: they have yet to have their children, and small families times many parents add up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-13",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is replacement about 2.1 and not 2.0?",
+   "options": [
+    "Some parents have twins",
+    "Each couple needs a spare child in case of divorce",
+    "Some girls die before they can have children",
+    "People who move in have to be counted as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where many children die, replacement can be close to 3.",
+    "options": [
+     "Twins are in the count of births already.",
+     "Divorce does not change how many people there are.",
+     "Right: and slightly more boys than girls are born.",
+     "The measure leaves migration out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-14",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The world's total fertility rate was 3.3 in 1990 and 2.3 in 2024 (United Nations). How large was the fall, as a percent of the value of 1990?",
+   "why": {
+    "correct": "$\\frac{3.3 - 2.3}{3.3} = 30.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.3,
+        2.3
+       ]
+      },
+      3.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.3,
+          2.3
+         ]
+        },
+        2.3
+       ]
+      },
+      "why": "Divide by the earlier value, 3.3."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.3,
+        3.3
+       ]
+      },
+      "why": "That is what was left, as a percent. Subtract from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-15",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding is hardest for the model to explain?",
+   "options": [
+    "Births fell in some poor farming regions before any factories came",
+    "Births fell in Britain after it had become industrial",
+    "Deaths fell before births in most countries",
+    "Rich countries of today have lower birth rates than they had two hundred years ago"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Historians found that in Europe births often fell at the same time in places that shared a language. Ideas about family travel along ties, as in cultural diffusion.",
+    "options": [
+     "Right: the model ties the fall to an industrial economy.",
+     "This is the case that the model was built on.",
+     "The model says so.",
+     "This fits the model."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-16",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes tend to bring birth rates down? Select all that apply.",
+   "options": [
+    "Girls stay in school for more years",
+    "Fewer infants die",
+    "Children start to work on the farm at a younger age",
+    "Harvests need more hands, and there are no machines"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Access to birth control matters as well. It works best where people already want fewer children.",
+    "options": [
+     "Right: they marry later and have other plans open to them.",
+     "Right: parents no longer have many children in order to keep some.",
+     "Not right: this makes a large family pay.",
+     "Not right: this too speaks for more children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demographic-transition-soc-17",
+   "unit": "population-environment",
+   "topic": "demographic-transition-soc",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on the course of the transition.",
+   "why": {
+    "correct": "Slow growth at the start hides many births and many deaths. Slow growth at the end hides few of each."
+   },
+   "specific": {
+    "frame": "At first birth and death rates are both ___. In the middle ___ fall ahead of births, and the population grows. At the end both rates are ___.",
+    "slots": {
+     "a": {
+      "label": "At first",
+      "options": [
+       "high",
+       "falling"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At the start neither is falling."
+      }
+     },
+     "b": {
+      "label": "First to fall",
+      "options": [
+       "deaths",
+       "marriages"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Marriage is not one of the two curves."
+      }
+     },
+     "c": {
+      "label": "At the end",
+      "options": [
+       "low",
+       "equal to those of the start"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Growth is again slow, at a much lower level."
+      }
+     }
+    },
+    "model": "At first birth and death rates are both high. In the middle deaths fall ahead of births, and the population grows. At the end both rates are low."
+   }
+  }
+ ]
+}
