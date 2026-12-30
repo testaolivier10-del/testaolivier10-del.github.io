@@ -351,33 +351,47 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What is the energy density of walnuts, in kcal per gram?",
+   "q": "How many times as energy-dense is the bread as the boiled potato?",
    "stimulus": "nutrient-density-s2",
    "why": {
-    "correct": "$\\frac{200}{31} = 6.5$ kcal per gram."
+    "correct": "Bread: $\\frac{200}{75} = 2.67$ kcal per gram. Potato: $\\frac{200}{230} = 0.87$. The ratio is $\\frac{2.67}{0.87} = 3.1$. The energy is the same, so the weights alone give it too: $\\frac{230}{75} = 3.1$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      200,
-      31
+      {
+       "fn": "div",
+       "args": [
+        200,
+        75
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        200,
+        230
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "kcal/g",
-    "askUnit": false,
     "tol": 0.1,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        31,
-        200
+        75,
+        230
        ]
       },
-      "why": "You divided grams by kilocalories. Turn it over."
+      "why": "That compares the potato with the bread. Less weight for the same energy means a higher energy density."
+     },
+     {
+      "value": 155,
+      "why": "That is the difference in grams. \"How many times\" asks for a ratio."
      }
     ]
    }
@@ -458,7 +472,7 @@
      "They answer different questions and can go together.",
      "Right: magnesium, vitamin E, protein and fiber come with it.",
      "Vitamins and minerals weigh next to nothing.",
-     "Seeds, nuts, eggs and oily fish are examples from nature."
+     "Seeds and nuts are examples from nature."
     ]
    }
   },
