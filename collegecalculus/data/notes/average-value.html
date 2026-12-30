@@ -1,0 +1,56 @@
+<p>What was the average temperature yesterday? A weather station can add 24 hourly readings and divide by 24. With readings each minute the answer gets better, and with readings each second better still. You can guess what a calculus book will do next.</p>
+
+<h2>From samples to an integral</h2>
+<p>Take $n$ evenly spaced inputs $x_1, \dots, x_n$ in $[a, b]$, a distance $\Delta x = \frac{b - a}{n}$ apart. The average of the outputs is</p>
+<p>$$\frac{f(x_1) + \dots + f(x_n)}{n} = \frac{1}{b - a}\sum_{k=1}^{n} f(x_k)\,\Delta x$$</p>
+<p>because $\frac{1}{n} = \frac{\Delta x}{b - a}$. On the right stands a Riemann sum. Let $n$ go to infinity, and you get the <b>average value of a function</b>:</p>
+<p>$$f_{\text{avg}} = \frac{1}{b - a}\int_a^b f(x)\,dx$$</p>
+<p>In words: total divided by length. The unit is the unit of $f$. An average temperature is in degrees, not in degree-hours. Some books call it the mean value and write $\bar{f}$.</p>
+
+<h2>The picture</h2>
+<p>Multiply by $b - a$ and read the equation again: $f_{\text{avg}} \cdot (b - a) = \int_a^b f(x)\,dx$. On the left is a rectangle with the height $f_{\text{avg}}$. So the average value is the height at which a rectangle has the same area as the region under the curve.</p>
+<figure id="fig-tank" data-fig="average-value-tank"><figcaption>Water in a glass tank finds the average height by itself.</figcaption></figure>
+<p>A single moment does not count for anything here. If the temperature jumps up for one second, the average of the day hardly moves. What counts is how long each height lasts. A function that stays near 10 for most of the interval has an average near 10, even if it shoots up to 50 for a short while. In the picture of the tank, a narrow crest contains little water.</p>
+<div class="worked">
+<p><b>Worked problem: an average and where it is taken.</b> Find the average value of $f(x) = \sqrt{x}$ on $[1, 4]$. Where does $f$ take this value?</p>
+<p><b>1. Integral:</b> $\int_1^4 \sqrt{x}\,dx = \left[\frac{2}{3}x^{3/2}\right]_1^4 = \frac{2}{3}(8 - 1) = \frac{14}{3}$.</p>
+<p><b>2. Divide by the length 3:</b> $f_{\text{avg}} = \frac{14}{9} \approx 1.56$.</p>
+<p><b>3. Where:</b> $\sqrt{c} = \frac{14}{9}$, so $c = \frac{196}{81} \approx 2.42$.</p>
+<p><b>4. Plausible?</b> The heights run from 1 to 2, and 1.56 is between them. It is a little more than the middle, 1.5, because the curve bends above the line that joins its ends.</p>
+</div>
+
+<h2>The value is really taken</h2>
+<p>The average of the numbers 1 and 6 is 3.5, and neither of them is 3.5. With continuous functions this cannot happen. The <b>mean value theorem for integrals</b> says:</p>
+<p>If $f$ is continuous on $[a, b]$, then there is a number $c$ in $[a, b]$ with</p>
+<p>$$f(c) = \frac{1}{b - a}\int_a^b f(x)\,dx$$</p>
+<p>The reason: the average lies between the smallest and the largest output. A continuous function takes every height in between, by the intermediate value theorem. If the function has a jump, it may leap over its average.</p>
+<p>The name reminds you of the mean value theorem for derivatives, and with good reason. Use that theorem for the accumulation function $A(x) = \int_a^x f(t)\,dt$. Its average rate of change on $[a, b]$ is $\frac{A(b) - A(a)}{b - a}$, which is the average value of $f$. Its derivative is $f$. So it is the same statement, seen from the other side. This also shows that you can find such a $c$ strictly between $a$ and $b$.</p>
+
+<h2>Average value or average rate?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Average value of $f$</th><th>Average rate of change of $f$</th></tr></thead>
+<tbody>
+<tr><th>Formula</th><td>$\frac{1}{b - a}\int_a^b f(x)\,dx$</td><td>$\frac{f(b) - f(a)}{b - a}$</td></tr>
+<tr><th>Picture</th><td>height of a rectangle</td><td>slope of a secant line</td></tr>
+<tr><th>Unit</th><td>unit of $f$</td><td>unit of $f$ per unit of $x$</td></tr>
+<tr><th>For a temperature</th><td>how warm it was on average</td><td>how fast it got warmer on average</td></tr>
+</tbody>
+</table>
+<p>The two are related: the average rate of change of $f$ is the average value of $f'$. For motion this says that the average velocity, displacement divided by time, is the average value of the velocity.</p>
+
+<h2>Combining averages</h2>
+<div class="worked">
+<p><b>Worked problem: a long and a short stretch.</b> A river was 2.0 m deep on average during 20 dry days and 3.2 m on average during the next 10 rainy days. What was the average depth in the whole month?</p>
+<p><b>1. Integrals:</b> $2.0 \cdot 20 = 40$ and $3.2 \cdot 10 = 32$ meter-days.</p>
+<p><b>2. Add and divide:</b> $\frac{40 + 32}{30} = 2.4$ m.</p>
+</div>
+<p>The plain average of 2.0 and 3.2 would be 2.6 m. That is wrong, since the dry period lasted twice as long. Averages may be averaged only if the intervals have the same length.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to divide.</b> The integral is a total. Check the unit.</li>
+<li><b>Dividing by $b$ and not by $b - a$.</b></li>
+<li><b>Averaging the two ends.</b> This works for lines.</li>
+<li><b>Taking the middle input for $c$.</b> Solve $f(c) = f_{\text{avg}}$.</li>
+<li><b>Losing solutions or keeping wrong ones.</b> $c$ has to lie in the interval, and there can be more than one.</li>
+</ul>

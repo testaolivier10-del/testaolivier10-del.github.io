@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "average-value-s1": {
+   "kind": "visual",
+   "title": "A hill and a rectangle",
+   "text": "The picture shows $f(x) = 4 - (x - 1)^2$ on $[0, 3]$. The dashed rectangle has the same area as the region under the curve.",
+   "invented": true,
+   "figure": "average-value-hill"
+  },
+  "average-value-s2": {
+   "kind": "quantitative",
+   "title": "Chlorine in a pool",
+   "text": "After a pool has been treated, the chlorine in the water breaks down. In a model its concentration is $c(t) = 3e^{-0.2t}$ milligrams per liter, $t$ hours later. The table shows some values.",
+   "invented": true,
+   "table": {
+    "caption": "Chlorine in a pool (invented data for practice)",
+    "cols": [
+     "$t$ (h)",
+     "0",
+     "2",
+     "5",
+     "8",
+     "10"
+    ],
+    "rows": [
+     [
+      "$c$ (mg/L)",
+      "3.00",
+      "2.01",
+      "1.10",
+      "0.61",
+      "0.41"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-average-value-1",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the average value of $f$ on $[0, 3]$.",
+   "stimulus": "average-value-s1",
+   "why": {
+    "correct": "$\\int_0^3 (4 - (x - 1)^2)\\,dx = 12 - \\left[\\frac{(x - 1)^3}{3}\\right]_0^3 = 12 - \\left(\\frac{8}{3} + \\frac{1}{3}\\right) = 9$. Divide by the length 3: the average is 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        3
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the integral. Divide by the length of the interval."
+     },
+     {
+      "value": 1.5,
+      "why": "That is the average of the two end heights, 3 and 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-2",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which input $c$ with $0 \\lt c \\lt 3$ does $f$ take its average value?",
+   "stimulus": "average-value-s1",
+   "why": {
+    "correct": "$4 - (c - 1)^2 = 3$ gives $(c - 1)^2 = 1$, so $c = 0$ or $c = 2$. Only 2 lies inside the interval."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "At 0 the height is 3 as well, but 0 is an end of the interval."
+     },
+     {
+      "value": 1.5,
+      "why": "The middle of the interval is not special. Solve $f(c) = 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-3",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true about the regions between the curve and the top of the rectangle?",
+   "stimulus": "average-value-s1",
+   "options": [
+    "The region above the top is larger, since the hill reaches 4",
+    "The region below the top is larger, since the curve falls to 0",
+    "Both have the same area",
+    "They have nothing to do with the average"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The rectangle and the region under $f$ have equal areas. Remove what they share.",
+    "options": [
+     "It is higher, but both have to balance.",
+     "Then the rectangle would have more area than the region under $f$.",
+     "Right: what sticks out above fills the gap below.",
+     "They show why the average is where it is."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-4",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The end heights 3 and 0 have the average 1.5. Why is this not the average value of $f$?",
+   "stimulus": "average-value-s1",
+   "options": [
+    "It ignores all heights between the ends",
+    "The end points are not part of the interval",
+    "One has to add $f(1) = 4$ and divide by 3",
+    "$f$ is not continuous at the ends"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The average value takes each input into account.",
+    "options": [
+     "Right: the curve stays above 1.5 for most of the interval.",
+     "They are, but two points out of infinitely many carry no weight.",
+     "Three points are better than two, but they are still a sample.",
+     "It is a polynomial."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-5",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the average concentration over the first 10 hours, in mg/L. Round to two decimals.",
+   "stimulus": "average-value-s2",
+   "why": {
+    "correct": "$\\frac{1}{10}\\int_0^{10} 3e^{-0.2t}\\,dt = \\frac{1}{10}\\Big[-15e^{-0.2t}\\Big]_0^{10} = 1.5(1 - e^{-2}) \\approx 1.30$ mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 12.97,
+      "why": "That is the integral. Divide by 10 hours."
+     },
+     {
+      "value": 1.7,
+      "why": "That is the average of the first and the last value."
+     },
+     {
+      "value": 1.43,
+      "why": "That is the average of the five table values. They are not evenly spaced, and it is only a sample."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-6",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "At what time does the concentration equal this average? Round to one decimal, in hours.",
+   "stimulus": "average-value-s2",
+   "why": {
+    "correct": "$3e^{-0.2t} = 1.5(1 - e^{-2})$ gives $e^{-0.2t} \\approx 0.432$, so $t = -5\\ln 0.432 \\approx 4.2$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -5,
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "exp",
+             "args": [
+              -2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "At the middle of the time the concentration is 1.10. The average is higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-7",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the average below 1.70, the middle between the first and the last value?",
+   "stimulus": "average-value-s2",
+   "options": [
+    "The model is not exact",
+    "The graph is concave up",
+    "The function decreases",
+    "Ten hours are too long for an average"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the curve with the line that joins its two ends.",
+    "options": [
+     "That is a statement about the pool, not about this function.",
+     "Right: it hangs below the straight line from the first to the last point.",
+     "A falling line has exactly the middle as its average.",
+     "Any length works."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-8",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the average over the first 5 hours compare with the average over all 10 hours?",
+   "stimulus": "average-value-s2",
+   "options": [
+    "It is half as large",
+    "It is the same, since the formula has not changed",
+    "It is smaller, since less time has passed",
+    "It is larger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Which part of the curve has the large values?",
+    "options": [
+     "The integral is taken over half the time, but you also divide by half the time.",
+     "The later hours have lower values.",
+     "The early hours have the highest values.",
+     "Right: in the first 5 hours the concentration is higher than later."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-9",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you find the average value of a continuous function $f$ on $[a, b]$?",
+   "options": [
+    "$\\frac{f(a) + f(b)}{2}$",
+    "$\\frac{f(b) - f(a)}{b - a}$",
+    "$\\frac{1}{b - a}\\int_a^b f(x)\\,dx$",
+    "$\\int_a^b f(x)\\,dx$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Add up all heights, then divide by how much you have added.",
+    "options": [
+     "That uses two heights. It is right for lines.",
+     "That is the average rate of change.",
+     "Right: total divided by length.",
+     "That is the total. Divide by the length of the interval."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-10",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the average value of $\\sin x$ on $[0, \\pi]$. Give the exact value.",
+   "why": {
+    "correct": "$\\frac{1}{\\pi}\\Big[-\\cos x\\Big]_0^{\\pi} = \\frac{1}{\\pi}(1 + 1) = \\frac{2}{\\pi} \\approx 0.64$."
+   },
+   "expr": {
+    "answer": "2/pi",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "That is the integral. Divide by $\\pi$."
+     },
+     {
+      "expr": "1/2",
+      "why": "That is the middle between the lowest and the highest height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-11",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the average value of $\\frac{1}{x}$ on $[1, e^2]$. Give the exact value.",
+   "why": {
+    "correct": "$\\frac{1}{e^2 - 1}\\Big[\\ln x\\Big]_1^{e^2} = \\frac{2}{e^2 - 1} \\approx 0.31$."
+   },
+   "expr": {
+    "answer": "2/(e^2-1)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "2/e^2",
+      "why": "The length of the interval is $e^2 - 1$."
+     },
+     {
+      "expr": "2",
+      "why": "That is the integral. Divide by the length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-12",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $b \\gt 0$ is the average value of $3x^2$ on $[0, b]$ equal to 16?",
+   "why": {
+    "correct": "$\\frac{1}{b}\\int_0^b 3x^2\\,dx = \\frac{b^3}{b} = b^2$. So $b^2 = 16$ and $b = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.52,
+      "why": "That solves $b^3 = 16$. You forgot to divide by $b$."
+     },
+     {
+      "value": 2.31,
+      "why": "That solves $3b^2 = 16$, so it is where the function itself is 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-13",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ has the average value 5 on $[0, 2]$ and the average value 1 on $[2, 8]$. What is its average value on $[0, 8]$?",
+   "why": {
+    "correct": "The integrals are $5 \\cdot 2 = 10$ and $1 \\cdot 6 = 6$. Together 16, divided by 8, gives 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          6
+         ]
+        }
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The second interval is three times as long, so it counts more."
+     },
+     {
+      "value": 16,
+      "why": "That is the integral. Divide by 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-14",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The floor function has the average value 0.5 on $[0, 2]$. Why does it never take this value there?",
+   "options": [
+    "Its average has been computed wrongly",
+    "It is not continuous on $[0, 2]$, so the theorem does not apply",
+    "It is not integrable",
+    "It is constant, and the theorem needs a function that changes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check the condition of the mean value theorem for integrals.",
+    "options": [
+     "$\\frac{0 \\cdot 1 + 1 \\cdot 1}{2} = 0.5$ is right.",
+     "Right: it jumps from 0 to 1 at $x = 1$.",
+     "Finitely many jumps are no problem.",
+     "It is not constant on $[0, 2]$. Also, for a constant function the theorem holds at each input."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-15",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$v(t)$ is the velocity of a car on a straight road. What is the average value of $v$ on $[a, b]$?",
+   "options": [
+    "Displacement divided by time, the average velocity",
+    "Total distance divided by time",
+    "The average of the smallest and the largest velocity",
+    "The average acceleration"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The old meaning of \"average velocity\" and the new meaning of \"average value\" agree.",
+    "options": [
+     "Right: $\\frac{1}{b - a}\\int_a^b v(t)\\,dt = \\frac{s(b) - s(a)}{b - a}$.",
+     "That is the average of the speed $|v|$. The two agree if the car never turns around.",
+     "Those are two moments. How long each velocity lasts matters too.",
+     "That is the change of $v$ divided by the time."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-16",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ is continuous on $[a, b]$ with the average value $m$. Which statements are true? Select all that apply.",
+   "options": [
+    "$\\int_a^b (f(x) - m)\\,dx = 0$",
+    "$m = f\\left(\\frac{a + b}{2}\\right)$",
+    "$f(c) = m$ for some $c$ in $[a, b]$",
+    "The average value of $f^2$ is $m^2$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Test each statement with $f(x) = x$ or $f(x) = x^2$.",
+    "options": [
+     "Right: the parts above and below the level $m$ cancel.",
+     "The middle input gives the average for lines, but not in general.",
+     "Right: that is the mean value theorem for integrals.",
+     "Take $f(x) = x$ on $[-1, 1]$: $m = 0$, but the average of $x^2$ is $\\frac{1}{3}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-average-value-17",
+   "unit": "definite-integral",
+   "topic": "average-value",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Prove the mean value theorem for integrals.",
+   "why": {
+    "correct": "Another proof uses the ordinary mean value theorem for the accumulation function."
+   },
+   "specific": {
+    "frame": "f is continuous on [a, b], so it has a smallest output m and a largest output M. By comparison, the integral lies between ___. Divide by b − a: the average value lies between ___. By the ___ theorem, f takes each value between them. So there is a c with f(c) = ___.",
+    "slots": {
+     "a": {
+      "label": "Integral",
+      "options": [
+       "m(b − a) and M(b − a)",
+       "m and M"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A box has a height and a width. The width is b − a."
+      }
+     },
+     "b": {
+      "label": "Average",
+      "options": [
+       "m and M",
+       "a and b"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "a and b are inputs. The average is a height."
+      }
+     },
+     "c": {
+      "label": "Theorem",
+      "options": [
+       "intermediate value",
+       "squeeze"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No limit is taken here. You need to hit a height between two others."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "the average value",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Zero does not have to lie between m and M."
+      }
+     }
+    },
+    "model": "f is continuous on [a, b], so it has a smallest output m and a largest output M. By comparison, the integral lies between m(b − a) and M(b − a). Divide by b − a: the average value lies between m and M. By the intermediate value theorem, f takes each value between them. So there is a c with f(c) = the average value."
+   }
+  }
+ ]
+}
