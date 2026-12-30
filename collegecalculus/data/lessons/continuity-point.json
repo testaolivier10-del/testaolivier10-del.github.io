@@ -1,0 +1,71 @@
+{
+ "topic": "continuity-point",
+ "hook": "A tomato plant is 40 cm tall on Monday and 46 cm on Friday. At some moment in between it was exactly 43 cm, because growing has no jumps. A parking fee is different: it goes from 4 dollars to 7 dollars, and nobody ever owes 5.50. Continuity is the word for that difference.",
+ "prereq": [
+  {
+   "q": "The left-hand limit of $f$ at 3 is 5 and the right-hand limit is 8. What is $\\lim_{x \\to 3} f(x)$?",
+   "options": [
+    "It does not exist",
+    "5",
+    "6.5"
+   ],
+   "correct": 0,
+   "why": "A two-sided limit needs both sides to agree.",
+   "review": "one-sided-limits"
+  },
+  {
+   "q": "What is $\\lim_{x \\to 5} \\frac{x^2 - 25}{x - 5}$?",
+   "options": [
+    "10",
+    "0",
+    "It does not exist"
+   ],
+   "correct": 0,
+   "why": "For $x \\ne 5$ the fraction is $x + 5$, which approaches 10.",
+   "review": "algebraic-limits"
+  }
+ ],
+ "figure": {
+  "figure": "continuity-point-three-questions",
+  "caption": "Ask for a value, then a limit, then whether they agree."
+ },
+ "chain": [
+  {
+   "cause": "Find $f(a)$",
+   "effect": "if there is no value, stop: not continuous"
+  },
+  {
+   "cause": "Find the limit from each side",
+   "effect": "if the sides disagree, stop: not continuous"
+  },
+  {
+   "cause": "Compare the limit with $f(a)$",
+   "effect": "if they are equal, $f$ is continuous at $a$"
+  },
+  {
+   "cause": "Do this at each point of an interval",
+   "effect": "if all of them pass, $f$ is continuous on the interval"
+  }
+ ],
+ "ideas": [
+  "Continuous at $a$ means $\\lim_{x \\to a} f(x) = f(a)$.",
+  "Polynomials, roots, sine, cosine, exponentials and logarithms are continuous wherever they are defined. So are their sums, products, quotients and compositions.",
+  "So trouble can sit only at zeros of a denominator, edges of a domain and joins of a piecewise function.",
+  "When a function is continuous at $a$, find the limit by putting in $a$."
+ ],
+ "misconception": {
+  "wrong": "If $\\lim_{x \\to a} f(x)$ exists, then $f$ is continuous at $a$.",
+  "right": "The limit must also equal $f(a)$. In the graph of a line with one dot moved off it, the limit exists and the function is still not continuous there."
+ },
+ "check": [
+  "ccl-continuity-point-1",
+  "ccl-continuity-point-2",
+  "ccl-continuity-point-3",
+  "ccl-continuity-point-4",
+  "ccl-continuity-point-5",
+  "ccl-continuity-point-8",
+  "ccl-continuity-point-10",
+  "ccl-continuity-point-18"
+ ],
+ "summary": "A function is continuous at $a$ when its value, its left-hand limit and its right-hand limit are all the same number. The common functions are continuous wherever they are defined, so check denominators, domain edges and joins. On an interval with a closed end, test that end from the inside only."
+}
