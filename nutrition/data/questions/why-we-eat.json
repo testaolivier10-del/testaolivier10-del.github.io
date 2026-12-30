@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "why-we-eat-s1": {
+   "kind": "quantitative",
+   "title": "What Americans say drives their choices",
+   "text": "In a yearly survey, US adults are asked how much each of these affects which foods and drinks they buy. The table gives the percent who say that it has a large impact.",
+   "source": "International Food Information Council, Food and Health Survey, 2025 and 2026 (3,005 US adults in 2026), as reported in the trade press in July 2026",
+   "table": {
+    "caption": "Drivers of food purchases, United States",
+    "cols": [
+     "Driver",
+     "2025 (%)",
+     "2026 (%)"
+    ],
+    "rows": [
+     [
+      "Taste",
+      "84",
+      "88"
+     ],
+     [
+      "Price",
+      "71",
+      "78"
+     ],
+     [
+      "Healthfulness",
+      "57",
+      "56"
+     ],
+     [
+      "Convenience",
+      "52",
+      "61"
+     ],
+     [
+      "Environmental sustainability",
+      "27",
+      "30"
+     ]
+    ]
+   }
+  },
+  "why-we-eat-s2": {
+   "kind": "quantitative",
+   "title": "The canteen that moved the fruit",
+   "text": "In this invented trial, a college canteen serves about 800 lunches a day. In week 1 fruit stands at the far end, past the till. In week 2 it stands beside the till. In week 3 it is on each tray unless the student takes it off. Price and kind of fruit stay the same.",
+   "invented": true,
+   "table": {
+    "caption": "Fruit at lunch over three weeks (invented data for practice)",
+    "cols": [
+     "Week",
+     "Where the fruit was",
+     "Lunches",
+     "Fruit taken",
+     "Fruit left uneaten"
+    ],
+    "rows": [
+     [
+      "1",
+      "Past the till",
+      "4,000",
+      "480",
+      "40"
+     ],
+     [
+      "2",
+      "Beside the till",
+      "4,100",
+      "984",
+      "90"
+     ],
+     [
+      "3",
+      "On the tray by default",
+      "3,900",
+      "3,315",
+      "1,600"
+     ]
+    ]
+   }
+  },
+  "why-we-eat-s3": {
+   "kind": "quantitative",
+   "title": "One lunch, four students",
+   "text": "Four invented students explain what they had for lunch.",
+   "invented": true,
+   "table": {
+    "caption": "Four reasons in the students' own words (invented data for practice)",
+    "cols": [
+     "Student",
+     "What they said"
+    ],
+    "rows": [
+     [
+      "Imani",
+      "\"My stomach was growling. I would have eaten anything.\""
+     ],
+     [
+      "Jonas",
+      "\"We were seven at the table and stayed two hours. I kept picking at the bread.\""
+     ],
+     [
+      "Paola",
+      "\"It was raining and I missed home, so I made my grandmother's soup.\""
+     ],
+     [
+      "Tariq",
+      "\"It is Ramadan. I will eat after sunset with my family.\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-why-we-eat-1",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "After a filling dinner, the smell of a fresh pie makes you want a slice. What is this?",
+   "options": [
+    "Hunger, because the stomach has asked for more food",
+    "Hunger, because a sweet smell means the body lacks sugar",
+    "Appetite, because a cue from outside set it off",
+    "Neither, because wanting food is a matter of willpower"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hunger pushes from inside. Appetite pulls from outside, or from memory.",
+    "options": [
+     "The stomach is full. The wish came from the smell.",
+     "A smell does not report what the body lacks.",
+     "Right: appetite can come without any need for food.",
+     "Both hunger and appetite are normal processes, whatever a person then decides."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-2",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which driver changed places in the ranking between 2025 and 2026?",
+   "stimulus": "why-we-eat-s1",
+   "options": [
+    "Taste, which fell behind price for the first time",
+    "Price, which moved from the second place to the first",
+    "Sustainability, which moved ahead of healthfulness",
+    "Convenience, which moved ahead of healthfulness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the order in each column, not the size of the numbers alone.",
+    "options": [
+     "Taste stayed first in both years.",
+     "Price was second in both years.",
+     "It was last in both years.",
+     "Right: 52 against 57 in 2025, then 61 against 56 in 2026."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-3",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many of the 3,005 US adults asked in 2026 named price?",
+   "stimulus": "why-we-eat-s1",
+   "why": {
+    "correct": "$3{,}005 \\times 0.78 = 2{,}344$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3005,
+      0.78
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3005,
+        0.71
+       ]
+      },
+      "why": "That uses the figure for 2025. The question asks about 2026."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-4",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student concludes: \"In 2026, 56% of Americans ate a healthy diet.\" What is wrong?",
+   "stimulus": "why-we-eat-s1",
+   "options": [
+    "The survey was too small to say anything about the country",
+    "It shows what people say guides them, not what they eat",
+    "The figure for healthfulness in 2026 was higher than 56%",
+    "Healthfulness is not a driver of choices, because taste came first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Survey answers are useful and limited. People report intentions, and they like to look good, even to a stranger.",
+    "options": [
+     "About 3,000 people, chosen and weighted with care, can describe a country fairly well.",
+     "Right: saying that health matters and eating in line with it are different things.",
+     "The figure is 56%. The mistake is in what it is said to mean.",
+     "People can name several drivers."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-5",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Food prices rose in these years. Which change in the table fits that best?",
+   "stimulus": "why-we-eat-s1",
+   "options": [
+    "Price was named by more people",
+    "Taste was named by fewer people",
+    "Healthfulness was named by more people",
+    "Convenience was named by fewer people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It fits, but the survey does not prove why people answered as they did.",
+    "options": [
+     "Right: 71% to 78%. When money is tight, price weighs more.",
+     "It rose, from 84% to 88%.",
+     "It fell by one point, which is about the size of survey noise.",
+     "It rose by 9 points."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-6",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cold blocks your nose, and food seems dull. Which statement explains this? Select all that apply.",
+   "options": [
+    "The tongue stops working while a person has a cold",
+    "Most of the flavor of food reaches us through smell",
+    "A cold uses up the nutrients that give food its taste",
+    "Food holds less flavor when the person who eats it is ill"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Taste is a small set of signals from the tongue. Flavor is taste plus smell, texture and temperature.",
+    "options": [
+     "The tongue still picks up sweet, salty, sour, bitter and savory.",
+     "Right: air from the mouth carries the scent up to the nose, and the cold blocks it.",
+     "Taste depends on the food and on the senses, not on the body's stores.",
+     "The food is the same. The sensing has changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-7",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of lunches had fruit in week 2?",
+   "stimulus": "why-we-eat-s2",
+   "why": {
+    "correct": "$\\frac{984}{4100} \\times 100 = 24\\%$, twice the 12% of week 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      984,
+      4100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        984,
+        4000
+       ]
+      },
+      "why": "You used the lunches of week 1. Week 2 had 4,100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-8",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of lunches in week 3 had fruit that was eaten?",
+   "stimulus": "why-we-eat-s2",
+   "why": {
+    "correct": "Eaten: $3{,}315 - 1{,}600 = 1{,}715$. As a share: $\\frac{1715}{3900} \\times 100 = 44\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3315,
+        1600
+       ]
+      },
+      3900
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 85,
+      "why": "That is the share that had fruit on the tray. Take off the fruit left uneaten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-9",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion is best supported?",
+   "stimulus": "why-we-eat-s2",
+   "options": [
+    "Fruit on the tray by default is the best plan, since 85% took it",
+    "Where the fruit stands makes no difference to what is eaten",
+    "Both changes raised fruit eating, and the default raised waste too",
+    "Students who took fruit in week 3 were hungrier than before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judge a change by what is eaten and by its cost, not only by what lands on the tray.",
+    "options": [
+     "Nearly half of that fruit was thrown away.",
+     "The share that ate fruit rose from 11% to 22% when it moved.",
+     "Right: 11%, 22% and 44% ate fruit, while uneaten fruit jumped from 90 to 1,600.",
+     "Nothing about hunger was measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-10",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of the students' surroundings did the canteen change?",
+   "stimulus": "why-we-eat-s2",
+   "options": [
+    "Their food culture, since they learned new beliefs about fruit",
+    "Their food environment, since fruit became easier to get",
+    "Their income, since they now had more money to spend on fruit",
+    "Their genes, since taste for sweet food is partly inherited"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small changes in what is near, visible and automatic can shift what many people do, without a word of advice.",
+    "options": [
+     "Nobody was taught anything. The fruit moved.",
+     "Right: same people, same price, same fruit, new position.",
+     "The price stayed the same, and so did their money.",
+     "Genes do not change from week to week."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-11",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Children were served a new vegetable once. Most pushed it away. What does research on new foods suggest will happen if it is offered again on other days, without pressure?",
+   "options": [
+    "Many will come to accept it after several tries",
+    "Most will dislike it more with each new try",
+    "Nothing will change, since tastes are fixed at birth",
+    "They will accept it on the second day or give it up for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Much of what we like is learned. That is why people raised in different places love different foods.",
+    "options": [
+     "Right: liking grows with calm, repeated contact. It often takes 8 to 10 tries or more.",
+     "Pressure can do that. Calm repeats tend to do the opposite.",
+     "A liking for sweet and a dislike of bitter are inborn. Most of the rest is learned.",
+     "Acceptance usually takes more than two tries."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-12",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose choice was driven mainly by hunger?",
+   "stimulus": "why-we-eat-s3",
+   "options": [
+    "Tariq, who waits until sunset",
+    "Paola, who made soup",
+    "Jonas, who ate bread",
+    "Imani, who had a growling stomach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When any food will do, it is probably hunger. When it has to be that one dish, it is appetite or feeling.",
+    "options": [
+     "He may well be hungry. His faith and family decide when he eats.",
+     "Her reason was a feeling and a memory.",
+     "He kept eating because of the company and the long meal.",
+     "Right: her body needed food, and the kind of food hardly mattered."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-13",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding about groups does Jonas's lunch fit?",
+   "stimulus": "why-we-eat-s3",
+   "options": [
+    "People tend to eat less when others are watching their plates",
+    "People tend to eat more in larger, longer, relaxed meals",
+    "People tend to eat faster when there is a lot of food",
+    "People tend to choose bread when they feel sad"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Who we eat with changes how long we sit, and how long we sit changes how much we eat.",
+    "options": [
+     "That can happen among strangers. It is not what he describes.",
+     "Right: with friends, meals last longer, and food stays within reach.",
+     "He describes a slow meal of two hours.",
+     "Sadness is not mentioned. The company is."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-14",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says that Paola's soup shows a lack of salt in her body, because \"we crave what we need\". What is the best reply?",
+   "stimulus": "why-we-eat-s3",
+   "options": [
+    "That is right, since a craving is the body's way to name a nutrient",
+    "That is right for salt, but it does not work for vitamins",
+    "She gives a different reason, and cravings rarely match a lack",
+    "That is wrong, since soup holds next to no salt or minerals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are odd exceptions, such as some people with low iron who chew ice. They are signs for a doctor, not a guide to eating.",
+    "options": [
+     "If that were so, cravings would be for kale as often as for chocolate.",
+     "Even for salt, most people who like it lack none.",
+     "Right: they follow memory, mood and habit far more than need.",
+     "Soup is often salty. The reason offered is the problem."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-15",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Body, cue, group: three different pushes."
+   },
+   "specific": {
+    "frame": "A growling stomach is a sign of ___. Wanting popcorn because a film is starting is ___. Eating with chopsticks or with bread depends on ___.",
+    "slots": {
+     "a": {
+      "label": "Stomach",
+      "options": [
+       "hunger",
+       "appetite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Appetite is set off by cues. A growling, empty stomach is the body asking for food."
+      }
+     },
+     "b": {
+      "label": "Popcorn",
+      "options": [
+       "appetite",
+       "hunger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The film is the cue. The need for food may be nil."
+      }
+     },
+     "c": {
+      "label": "Table habits",
+      "options": [
+       "food culture",
+       "genes",
+       "nutrient needs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "How a group eats is learned.",
+       "2": "The needs are the same. The habits differ."
+      }
+     }
+    },
+    "model": "A growling stomach is a sign of hunger. Wanting popcorn because a film is starting is appetite. Eating with chopsticks or with bread depends on food culture."
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-16",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A town wants people to eat more vegetables. Which plans change the food environment? Select all that apply.",
+   "options": [
+    "Helping a corner shop buy a cooler and stock fresh produce",
+    "Handing out a leaflet that explains why vegetables are healthy",
+    "Letting food stands at the bus station sell cut vegetables cheaply",
+    "Asking doctors to tell patients to eat more vegetables"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Knowing and being able are different. Plans often need both.",
+    "options": [
+     "Right: it changes what is within reach.",
+     "That gives knowledge. What is near and what it costs stay the same.",
+     "Right: it changes place, ease and price.",
+     "That is advice. It leaves the surroundings as they are."
+    ]
+   }
+  },
+  {
+   "id": "ntr-why-we-eat-17",
+   "unit": "nutrition-science",
+   "topic": "why-we-eat",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lunch hall swaps its 30 cm plates for 25 cm plates and leaves everything else alone. It wants to know whether people eat less. What should it measure?",
+   "options": [
+    "How many people say that they like the new plates",
+    "How much food is cooked in the kitchen each morning",
+    "How much food people put on the plate the first time",
+    "How much food people eat, with second helpings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of plate size give mixed results, partly because people refill. Measure the thing you want to know.",
+    "options": [
+     "Liking a plate does not tell how much is eaten from it.",
+     "Cooked food can be left over.",
+     "They may go back for more or leave some.",
+     "Right: only what is eaten answers the question."
+    ]
+   }
+  }
+ ]
+}
