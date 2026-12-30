@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "perceptual-set-illusions-s1": {
+   "kind": "quantitative",
+   "title": "The secret ingredient",
+   "text": "In a series of tests in a pub, Leonard Lee, Shane Frederick and Dan Ariely let guests compare a normal beer with one that had a few drops of vinegar in it. Some guests were told about the vinegar before they tasted, some after they had tasted but before they chose, and some not at all.",
+   "source": "Lee, Frederick and Ariely, 2006, Psychological Science",
+   "table": {
+    "caption": "Pattern of results, 388 guests in all",
+    "cols": [
+     "When told about the vinegar",
+     "Liking for the vinegar beer"
+    ],
+    "rows": [
+     [
+      "Not at all",
+      "Highest"
+     ],
+     [
+      "After tasting",
+      "Close to those who were not told"
+     ],
+     [
+      "Before tasting",
+      "Clearly lower"
+     ]
+    ]
+   }
+  },
+  "perceptual-set-illusions-s2": {
+   "kind": "quantitative",
+   "title": "Which line is longer?",
+   "text": "Thirty people adjust a plain line until it looks as long as the test line. Each test line is exactly 100 mm long.",
+   "invented": true,
+   "table": {
+    "caption": "Settings for lines of 100 mm (invented data for practice)",
+    "cols": [
+     "Test line",
+     "Mean setting (mm)"
+    ],
+    "rows": [
+     [
+      "No fins",
+      "100"
+     ],
+     [
+      "Fins opening outward, like the end of a feather",
+      "111"
+     ],
+     [
+      "Fins pointing back over the line, like arrowheads",
+      "93"
+     ],
+     [
+      "Outward fins, after being told about the illusion",
+      "110"
+     ]
+    ]
+   }
+  },
+  "perceptual-set-illusions-s3": {
+   "kind": "text",
+   "title": "Is it a matter of culture?",
+   "text": "The passage sums up a debate about the illusion with the fins.",
+   "source": "Our summary of Segall, Campbell and Herskovits, 1966, and Amir and Firestone, 2025, Psychological Review",
+   "passage": "In 1966 Marshall Segall, Donald Campbell and Melville Herskovits reported that people in some small societies saw a weaker Müller-Lyer illusion than people in the city of Evanston, Illinois. They suggested that people who grow up among walls, corners and boxes learn to read such fins as corners at different distances. For decades the study was a favorite example of how culture shapes sight. In 2025 Dorsa Amir and Chaz Firestone gathered the evidence against this explanation. The illusion works with curved lines and with dots in place of lines. Many animals seem to see it. Children who were born blind and gained sight through surgery saw it soon afterward. And results from different cultures had never fitted together well."
+  }
+ },
+ "items": [
+  {
+   "id": "ips-perceptual-set-illusions-1",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the difference between \"before\" and \"after\" suggest?",
+   "stimulus": "perceptual-set-illusions-s1",
+   "options": [
+    "The news changed the taste itself, not just the opinion",
+    "Vinegar tastes better the longer one waits",
+    "The news had no effect on anyone in the pub",
+    "Guests who were told after tasting had forgotten the taste"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Expectation has to be there first to shape the perception.",
+    "options": [
+     "Right: if people had only reasoned \"vinegar is bad\", the news would have worked just as well after the sip.",
+     "The groups differ in what they knew, not in waiting.",
+     "Guests who were told beforehand liked the beer less.",
+     "They chose right after the sip."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-2",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea names what was set up in the \"before\" group?",
+   "stimulus": "perceptual-set-illusions-s1",
+   "options": [
+    "Sensory adaptation",
+    "A perceptual set",
+    "A lower absolute threshold for sour",
+    "A supertaster gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The words came first and the sip was fitted to them.",
+    "options": [
+     "Nothing was tasted for so long that it faded.",
+     "Right: \"vinegar\" made them ready for something sour and unpleasant.",
+     "The guests did not detect weaker vinegar. They read the taste in another way.",
+     "The groups were not chosen by their genes."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-3",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it important that chance decided who was told what, and when?",
+   "stimulus": "perceptual-set-illusions-s1",
+   "options": [
+    "Otherwise the groups might differ in how much they like beer",
+    "Otherwise the vinegar would have to be different for each group",
+    "Otherwise there would be too few guests",
+    "Otherwise the guests would know that vinegar was in the beer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To say that the news caused the difference, everything else has to be alike on average.",
+    "options": [
+     "Right: random assignment spreads such differences evenly.",
+     "The beer can be the same whatever the assignment.",
+     "Assignment does not change the number of people.",
+     "Knowing about it depends on the group, not on how the groups were formed."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-4",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the line with outward fins seem longer than it is?",
+   "stimulus": "perceptual-set-illusions-s2",
+   "why": {
+    "correct": "$111 - 100 = 11$, and $11/100 = 11\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      100,
+      111
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        93,
+        111
+       ]
+      },
+      "why": "You compared it with the other line. Compare it with its true length, 100 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-5",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many millimeters longer does the line with outward fins seem than the one with arrowheads?",
+   "stimulus": "perceptual-set-illusions-s2",
+   "why": {
+    "correct": "$111 - 93 = 18$ mm, though the two are equal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      111,
+      93
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the difference from the plain line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-6",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row tell us?",
+   "stimulus": "perceptual-set-illusions-s2",
+   "options": [
+    "Knowing the truth does not switch the illusion off",
+    "People did not believe what they were told",
+    "The illusion depends on perceptual set, as the taste of the beer did",
+    "Being told made people see the true length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some top-down knowledge reaches perception, and some does not.",
+    "options": [
+     "Right: 110 is almost the same as 111. This step of perception does not wait for what we know.",
+     "They can believe it, and even measure it, and still see the difference.",
+     "A set can be changed with words. This illusion hardly moves.",
+     "Then the setting would be near 100."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-7",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding speaks most directly against \"people learn it by living among corners\"?",
+   "stimulus": "perceptual-set-illusions-s3",
+   "options": [
+    "Children saw it soon after they first gained sight",
+    "The people in Evanston saw a strong illusion",
+    "The study compared several societies",
+    "The study of 1966 was a favorite example for decades"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the case in which the supposed cause is missing and the effect is still there.",
+    "options": [
+     "Right: they had had hardly any time to learn from corners.",
+     "The corner idea predicts this, so it does not count against it.",
+     "That is a feature of the design, not a finding.",
+     "Fame is not evidence for or against an explanation."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-8",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes too far?",
+   "stimulus": "perceptual-set-illusions-s3",
+   "options": [
+    "Results from different cultures were less clear than textbooks said",
+    "Culture has no influence on perception",
+    "A famous finding can be questioned after sixty years",
+    "The corner explanation of this illusion has serious problems"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Expectations, language and training can still shape other kinds of perception. Each case needs its own evidence.",
+    "options": [
+     "The passage says that they never fitted together well.",
+     "Right, this one goes too far: the passage is about one explanation of one illusion.",
+     "It was. That is how science should work.",
+     "That is what the evidence of 2025 points to."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-9",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do findings from animals matter here?",
+   "stimulus": "perceptual-set-illusions-s3",
+   "options": [
+    "Animals without built corners seem to see the illusion too",
+    "Animals have sharper eyes than people",
+    "Animals can describe what they see in more detail",
+    "Animals prove that the illusion is useful for survival"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the same logic as with the children: take the supposed cause away and look again.",
+    "options": [
+     "Right: if they do, a world of walls is not needed for it.",
+     "Sharpness is not the point.",
+     "They cannot describe it. Researchers train them to choose the longer line.",
+     "Nothing in the passage shows this."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-10",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two people look at the same cloud. One has just read about whales and sees a whale. The other has been baking and sees a loaf of bread. What does this show?",
+   "options": [
+    "Perceptual set",
+    "The Ponzo illusion",
+    "Perceptual adaptation",
+    "Retinal disparity"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cloud leaves room, and the mind fills it with what is at hand.",
+    "options": [
+     "Right: what they had in mind made one reading ready.",
+     "That is about bars between lines that come together.",
+     "That is getting used to changed input over time.",
+     "That is a cue to distance."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-11",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gray square looks darker on a white page than on a black one, although it is the same gray. What is the best description?",
+   "options": [
+    "A mistake of the eyes that differs from person to person",
+    "Inattentional blindness",
+    "Closure",
+    "A context effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The visual system compares. It does not measure.",
+    "options": [
+     "Nearly everyone sees it, and in the same direction.",
+     "People do see the square. They judge its lightness.",
+     "No gap is filled in.",
+     "Right: lightness is judged against what lies around it."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-12",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the Ponzo picture, two equal bars lie between lines that come together like railway tracks. Why does the upper bar look longer?",
+   "options": [
+    "It is seen first, and the first thing looks larger",
+    "It casts a longer image on the retina than the lower one",
+    "It seems farther away, and size is corrected for distance",
+    "The lines on both sides move and pull it apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is size constancy at work where it is not needed. Researchers agree that distance cues play a part, though perhaps not the whole part.",
+    "options": [
+     "Order does not explain it. Turn the page upside down and the other bar looks longer.",
+     "The two images are equally long.",
+     "Right: an equal image from farther away would have to come from a larger thing.",
+     "Nothing in the picture moves."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-13",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Marta wears goggles that shift her view to the right. At first she reaches beside each cup. After an hour she takes the cups without trouble. What happens when she takes the goggles off?",
+   "options": [
+    "She sees the world upside down",
+    "She misses to the left for a short while",
+    "She goes on missing to the right",
+    "She reaches correctly at once, since her eyes are now free"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The error after the goggles is the best sign that the brain had changed its settings.",
+    "options": [
+     "The goggles shifted the view. They did not turn it over.",
+     "Right: her movements were tuned to the shifted view and need a moment to tune back.",
+     "That was the error at the start, with the goggles on.",
+     "The brain needs a little time for the way back too."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-14",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the first throws with prism goggles, balls land 24 cm beside a basket. After ten minutes they land 6 cm beside it. By what percent has the error fallen?",
+   "why": {
+    "correct": "$24 - 6 = 18$, and $18/24 = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        6
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        24
+       ]
+      },
+      "why": "That is the share of the error that is left."
+     },
+     {
+      "value": 18,
+      "why": "That is the drop in centimeters. Turn it into a percent of 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-15",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do illusions teach us about perception in general? Select all that apply.",
+   "options": [
+    "Seeing something and knowing better can exist side by side",
+    "Our eyes are too poor to be trusted in daily life",
+    "Perception is just whatever we want to see",
+    "Perception uses rules that work well most of the time"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Failures show how a system works.",
+    "options": [
+     "Right: you can measure the lines and still see them as different.",
+     "The same rules let you catch a ball and cross a street.",
+     "Wishes and expectations have some influence, but the lines look unequal whether you like it or not.",
+     "Right: an illusion shows the rule in a case where it misleads."
+    ]
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-16",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a wine tasting.",
+   "why": {
+    "correct": "Hide the label, rinse the mouth, then judge."
+   },
+   "specific": {
+    "frame": "Guests who are told \"this is the expensive one\" rate it higher, because the words create a ___. The same wine seems sweeter after a bitter bite, which is a ___. To find out what the wine itself is like, the tasting should be ___.",
+    "slots": {
+     "a": {
+      "label": "Words",
+      "options": [
+       "perceptual set",
+       "binocular cue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a sign of distance that needs two eyes."
+      }
+     },
+     "b": {
+      "label": "Bite",
+      "options": [
+       "context effect",
+       "monocular cue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a sign of distance for one eye."
+      }
+     },
+     "c": {
+      "label": "Test",
+      "options": [
+       "blind",
+       "public"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hearing the others would add more expectations, not fewer."
+      }
+     }
+    },
+    "model": "The words create a perceptual set. The influence of the bitter bite is a context effect. A blind tasting removes the expectations."
+   }
+  },
+  {
+   "id": "ips-perceptual-set-illusions-17",
+   "unit": "sensation-perception",
+   "topic": "perceptual-set-illusions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two witnesses watch a man run from a shop. One had heard shouts of \"Thief!\" and reports that he \"clutched something under his coat\". The other had heard nothing and reports \"a man running for the bus\". What is the wisest conclusion?",
+   "options": [
+    "The first witness is right, since shouts sharpen the senses",
+    "What they expected may have shaped what they saw",
+    "The second witness was not paying attention",
+    "The first witness is lying to help the shop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what a person had heard before asking what the person saw.",
+    "options": [
+     "The shouts gave a reading. They did not add any detail to the scene.",
+     "Right: the same scene was read in two ways. Neither report proves what happened.",
+     "Nothing in the report shows this. The witness saw the man run.",
+     "An honest person can perceive in line with an expectation."
+    ]
+   }
+  }
+ ]
+}
