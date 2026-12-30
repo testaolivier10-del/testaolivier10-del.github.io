@@ -1,0 +1,569 @@
+{
+ "stimuli": {
+  "quadric-surfaces-s1": {
+   "kind": "quantitative",
+   "title": "A cooling tower",
+   "text": "The wall of a cooling tower follows $x^2 + y^2 = 400\\left(1 + \\frac{z^2}{900}\\right)$, in meters. The narrowest place, the waist, is at $z = 0$. The ground is at $z = -60$, and the upper edge at $z = 30$.",
+   "invented": true,
+   "table": {
+    "caption": "A cooling tower (invented data for practice)",
+    "cols": [
+     "Height $z$ (m)",
+     "−60",
+     "0",
+     "30"
+    ],
+    "rows": [
+     [
+      "Radius (m)",
+      "?",
+      "20",
+      "28.3"
+     ]
+    ]
+   }
+  },
+  "quadric-surfaces-s2": {
+   "kind": "quantitative",
+   "title": "Four equations, four surfaces",
+   "text": "Try to see each surface with the help of its traces.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four equations, four surfaces",
+    "cols": [
+     "Name",
+     "Equation"
+    ],
+    "rows": [
+     [
+      "E",
+      "$\\frac{x^2}{4} + \\frac{y^2}{9} + z^2 = 1$"
+     ],
+     [
+      "F",
+      "$z = x^2 + 4y^2$"
+     ],
+     [
+      "G",
+      "$z = y^2 - x^2$"
+     ],
+     [
+      "H",
+      "$y^2 + z^2 = 4$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-quadric-surfaces-1",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of surface is the wall?",
+   "stimulus": "quadric-surfaces-s1",
+   "options": [
+    "A hyperboloid of one sheet",
+    "An ellipsoid",
+    "A cone",
+    "A hyperboloid of two sheets"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bring all variables to the left side and look at the signs.",
+    "options": [
+     "Right: $\\frac{x^2}{400} + \\frac{y^2}{400} - \\frac{z^2}{900} = 1$: one minus sign, and a 1 on the right.",
+     "That needs three plus signs.",
+     "That needs a 0 instead of the 1. It would have the radius 0 at $z = 0$.",
+     "That has two minus signs, and no points near $z = 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-2",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of the tower at the ground, in meters? Round to one decimal.",
+   "stimulus": "quadric-surfaces-s1",
+   "why": {
+    "correct": "$400\\left(1 + \\frac{3600}{900}\\right) = 400 \\cdot 5 = 2000$, and $\\sqrt{2000} \\approx 44.7$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "20*sqrt(1+x^2/900)",
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "That is the square of the radius."
+     },
+     {
+      "value": 60,
+      "why": "The root of a sum is not the sum of the roots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-3",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How large is the space inside the tower? Give the exact value in cubic meters.",
+   "stimulus": "quadric-surfaces-s1",
+   "why": {
+    "correct": "Level cuts are disks with the area $400\\pi\\left(1 + \\frac{z^2}{900}\\right)$. $V = 400\\pi\\left[z + \\frac{z^3}{2700}\\right]_{-60}^{30} = 400\\pi\\left((30 + 10) - (-60 - 80)\\right) = 72{,}000\\pi \\approx 226{,}000$."
+   },
+   "expr": {
+    "answer": "72000pi",
+    "mistakes": [
+     {
+      "expr": "36000pi",
+      "why": "That is a cylinder with the radius of the waist. The tower is wider above and below."
+     },
+     {
+      "expr": "-40000pi",
+      "why": "Subtract the value at $z = -60$. It is negative, so the parts add up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-4",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plane $x = 0$ cuts the tower. What do you see on this cut?",
+   "stimulus": "quadric-surfaces-s1",
+   "options": [
+    "A circle",
+    "Two slanted straight lines",
+    "An ellipse",
+    "A hyperbola"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put $x = 0$ into the equation and look at what is left.",
+    "options": [
+     "Level planes give circles. This plane is upright.",
+     "That is the case for the plane $x = 20$, which touches the waist.",
+     "The two squares have different signs.",
+     "Right: $\\frac{y^2}{400} - \\frac{z^2}{900} = 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-5",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is E in the direction of the $y$-axis, from end to end?",
+   "stimulus": "quadric-surfaces-s2",
+   "why": {
+    "correct": "$x = z = 0$ gives $y = \\pm 3$. So it is 6 long."
+   },
+   "expr": {
+    "answer": "6",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That is from the center to one end."
+     },
+     {
+      "expr": "9",
+      "why": "Take the root of 9, then double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-6",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The plane $z = 4$ cuts F in an ellipse. How long is its major axis?",
+   "stimulus": "quadric-surfaces-s2",
+   "why": {
+    "correct": "$x^2 + 4y^2 = 4$, so $\\frac{x^2}{4} + y^2 = 1$. The half axes are 2 and 1, and the major axis is 4 long."
+   },
+   "expr": {
+    "answer": "4",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "That is one half of the major axis."
+     },
+     {
+      "expr": "8",
+      "why": "Take the root: $x^2 = 4$ gives $x = \\pm 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-7",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the trace of G in the plane $x = 1$?",
+   "stimulus": "quadric-surfaces-s2",
+   "options": [
+    "A parabola that opens downward",
+    "A parabola that opens upward",
+    "A hyperbola",
+    "A straight line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the $y$-direction this saddle curves up, in the $x$-direction down.",
+    "options": [
+     "That is the trace for a fixed $y$: $z = c^2 - x^2$.",
+     "Right: $z = y^2 - 1$.",
+     "Level cuts are hyperbolas. Here $x$ is fixed.",
+     "$z = y^2 - 1$ has a square in it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-8",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does H look like?",
+   "stimulus": "quadric-surfaces-s2",
+   "options": [
+    "A circle in the $yz$-plane",
+    "A tube along the $x$-axis",
+    "A sphere with the radius 2",
+    "A round tube along the $z$-axis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missing variable means: the surface runs on in this direction.",
+    "options": [
+     "That is its trace for $x = 0$. In space $x$ is free.",
+     "Right: $x$ is missing, so each cut $x = c$ is the same circle with the radius 2.",
+     "Then $x^2$ would have to be in the equation too.",
+     "That would be $x^2 + y^2 = 4$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-9",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pieces does the surface $x^2 + y^2 - z^2 = -1$ have?",
+   "options": [
+    "One, with a waist at $z = 0$",
+    "Two that touch at the origin",
+    "No piece, since a sum of squares is not negative",
+    "Two, one above and one below the $xy$-plane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask for which $z$ the level cut has points at all.",
+    "options": [
+     "That is the case with $+1$ on the right.",
+     "That is the cone, with 0 on the right.",
+     "$-z^2$ makes the left side negative for large $z$.",
+     "Right: $x^2 + y^2 = z^2 - 1$ needs $z^2 \\ge 1$. Between $z = -1$ and $z = 1$ there are no points."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-10",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the surface $z = \\sin y$ in space?",
+   "options": [
+    "A wavy sheet, like corrugated metal",
+    "A sine curve in the $yz$-plane",
+    "A sphere with waves",
+    "A round tube"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such surfaces are called cylinders, whichever curve they are built on.",
+    "options": [
+     "Right: $x$ is missing. The sine curve is moved along the $x$-axis.",
+     "In space $x$ is free, so you get a whole surface.",
+     "Such a surface needs all three variables.",
+     "The cross section is a sine curve, not a circle."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-11",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The parabola $z = 3x^2$ in the $xz$-plane turns about the $z$-axis. Find the equation of the surface. Type $z$ in terms of $x$ and $y$.",
+   "why": {
+    "correct": "Replace the distance $x$ from the axis by $\\sqrt{x^2 + y^2}$: $z = 3(x^2 + y^2)$."
+   },
+   "expr": {
+    "answer": "3x^2+3y^2",
+    "lhs": "z =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "3x^2+y^2",
+      "why": "Both squares need the factor 3. Otherwise level cuts are not circles."
+     },
+     {
+      "expr": "9x^2+9y^2",
+      "why": "The 3 is not squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-12",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the volume inside $\\frac{x^2}{4} + \\frac{y^2}{9} + z^2 = 1$. Give the exact value.",
+   "why": {
+    "correct": "At the height $z$ the cut is an ellipse with the half axes $2\\sqrt{1 - z^2}$ and $3\\sqrt{1 - z^2}$, so its area is $6\\pi(1 - z^2)$. $\\int_{-1}^{1} 6\\pi(1 - z^2)\\,dz = 6\\pi \\cdot \\frac{4}{3} = 8\\pi$."
+   },
+   "expr": {
+    "answer": "8pi",
+    "mistakes": [
+     {
+      "expr": "4pi",
+      "why": "Integrate from $-1$ to 1, not from 0."
+     },
+     {
+      "expr": "48pi",
+      "why": "The half axes are 2, 3 and 1. The volume is $\\frac{4}{3}\\pi \\cdot 2 \\cdot 3 \\cdot 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-13",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dish has the shape $z = \\frac{x^2 + y^2}{8}$, in meters, and it is 0.5 m deep. How wide is its opening, in meters?",
+   "why": {
+    "correct": "$0.5 = \\frac{r^2}{8}$ gives $r^2 = 4$ and $r = 2$. The opening is 4 m wide."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sqrt",
+       "args": [
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the radius of the opening."
+     },
+     {
+      "value": 8,
+      "why": "From $r^2 = 4$ you get $r = 2$, so the width is 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-14",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You stand on the saddle $z = y^2 - x^2$ at the origin. What do you see?",
+   "options": [
+    "Up in each direction you look",
+    "Down in each direction you look",
+    "Up in front and behind, down to the left and right",
+    "Flat ground in each direction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is like a mountain pass: the lowest point of the path over the ridge, and the highest point of the road through it.",
+    "options": [
+     "That is the bowl $z = x^2 + y^2$.",
+     "That is a hilltop such as $z = -x^2 - y^2$.",
+     "Right: if you look along the $y$-axis. Along $y$ the surface rises on both sides, along $x$ it falls.",
+     "The tangent plane is level, but the surface bends away from it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-15",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The plane $x = 1$ cuts the surface $x^2 + y^2 - z^2 = 5$ in a hyperbola. How far apart are its two vertices?",
+   "why": {
+    "correct": "$y^2 - z^2 = 4$. For $z = 0$, $y = \\pm 2$, so the distance is 4."
+   },
+   "expr": {
+    "answer": "4",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "That is the distance from the center to one vertex."
+     },
+     {
+      "expr": "2sqrt(5)",
+      "why": "Put in $x = 1$ first: $5 - 1 = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-16",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All level cuts $z = c$ of a surface are circles or empty. Which surfaces fit? Select all that apply.",
+   "options": [
+    "$z = 5 - x^2 - y^2$",
+    "$z = x^2 - y^2$",
+    "$x^2 + y^2 = 1 + 4z^2$",
+    "$x^2 + z^2 = 9$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Put $z = c$ and look for $x^2 + y^2$ with equal factors.",
+    "options": [
+     "Right: $x^2 + y^2 = 5 - c$.",
+     "Its level cuts are hyperbolas.",
+     "Right: circles with the radius $\\sqrt{1 + 4c^2}$.",
+     "For $z = c$ this gives two straight lines, $x = \\pm\\sqrt{9 - c^2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-quadric-surfaces-17",
+   "unit": "three-dimensions",
+   "topic": "quadric-surfaces",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you recognize a surface from its equation?",
+   "why": {
+    "correct": "Traces turn a surface in space into curves that you know."
+   },
+   "specific": {
+    "frame": "Put a constant in place of one variable. The curve that you get is called a ___. Do this for all three directions. If a variable is missing in the equation, the surface is a ___. If all three appear with plus signs and squares, it is an ___.",
+    "slots": {
+     "a": {
+      "label": "Curve",
+      "options": [
+       "trace",
+       "tangent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A tangent is a line that touches a curve."
+      }
+     },
+     "b": {
+      "label": "Missing variable",
+      "options": [
+       "cylinder",
+       "sphere"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sphere has all three variables."
+      }
+     },
+     "c": {
+      "label": "Three plus signs",
+      "options": [
+       "ellipsoid",
+       "hyperboloid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That has at least one minus sign."
+      }
+     }
+    },
+    "model": "Put a constant in place of one variable. The curve that you get is called a trace. Do this for all three directions. If a variable is missing in the equation, the surface is a cylinder. If all three appear with plus signs and squares, it is an ellipsoid."
+   }
+  }
+ ]
+}

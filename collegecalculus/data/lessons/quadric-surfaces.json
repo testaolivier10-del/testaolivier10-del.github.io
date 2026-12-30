@@ -1,0 +1,72 @@
+{
+ "topic": "quadric-surfaces",
+ "hook": "Doctors look into a body without cutting it. A scanner shows one thin slice after the other, and from the slices they see the whole organ. You can do the same with an equation in three variables: cut it with planes, and look at the curves.",
+ "prereq": [
+  {
+   "q": "Which curve is $x^2 + 4y^2 = 4$?",
+   "options": [
+    "An ellipse with the half axes 2 and 1",
+    "A circle with the radius 2",
+    "A hyperbola"
+   ],
+   "correct": 0,
+   "why": "$\\frac{x^2}{4} + y^2 = 1$.",
+   "review": "ellipses-hyperbolas"
+  },
+  {
+   "q": "What is $z = 3$ in space?",
+   "options": [
+    "A level plane",
+    "A point on the $z$-axis",
+    "A line"
+   ],
+   "correct": 0,
+   "why": "$x$ and $y$ are free.",
+   "review": "space-vectors"
+  }
+ ],
+ "figure": {
+  "figure": "quadric-surfaces-traces",
+  "caption": "One surface, five cuts. Together they show a bowl."
+ },
+ "chain": [
+  {
+   "cause": "Fix one variable",
+   "effect": "you get a curve in a plane, a trace"
+  },
+  {
+   "cause": "Do it for z = c with several c",
+   "effect": "you see how the level cuts grow or shrink"
+  },
+  {
+   "cause": "Do it for x = 0 and y = 0",
+   "effect": "you see the profile from two sides"
+  },
+  {
+   "cause": "Put the curves together",
+   "effect": "you know the surface"
+  }
+ ],
+ "ideas": [
+  "A missing variable means a cylinder: the same curve, moved along the missing direction.",
+  "Bowl: $z = x^2 + y^2$. Saddle: $z = x^2 - y^2$.",
+  "Three squares equal to 1: no minus sign is an ellipsoid, one is a hyperboloid of one sheet, two are a hyperboloid of two sheets.",
+  "With 0 instead of 1 you get a cone.",
+  "The odd one out shows the axis: the variable with the different sign, or the one without a square."
+ ],
+ "misconception": {
+  "wrong": "$x^2 + y^2 = 4$ is a circle, also in space.",
+  "right": "In space $z$ is free. So the same circle stands at each height, and together they form a tube."
+ },
+ "check": [
+  "ccl-quadric-surfaces-14",
+  "ccl-quadric-surfaces-1",
+  "ccl-quadric-surfaces-2",
+  "ccl-quadric-surfaces-3",
+  "ccl-quadric-surfaces-9",
+  "ccl-quadric-surfaces-10",
+  "ccl-quadric-surfaces-11",
+  "ccl-quadric-surfaces-15"
+ ],
+ "summary": "To understand a surface, cut it with planes. The curves are called traces. If a variable is missing, the surface is a cylinder. Surfaces of degree 2 are called quadric surfaces: ellipsoids, paraboloids, saddles, hyperboloids and cones. Their traces are conic sections, and the signs in the equation tell you which kind you have."
+}

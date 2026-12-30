@@ -1,0 +1,56 @@
+<p>You know planes and spheres. This page is about the next kind of surfaces, those with squares in the equation. You need not learn their pictures by heart. One idea is enough to find each of them yourself.</p>
+
+<h2>Cut it into slices</h2>
+<p>Cut a surface with a plane that is parallel to a coordinate plane. The curve on the cut is called a <b>trace</b>. To find it, replace one variable by a constant. For example, take $z = x^2 + 2y^2$.</p>
+<ul>
+<li>$z = c$: $x^2 + 2y^2 = c$. For $c \gt 0$ this is an ellipse, for $c = 0$ a point, for $c \lt 0$ there is nothing.</li>
+<li>$x = 0$: $z = 2y^2$, a parabola that opens upward.</li>
+<li>$y = 0$: $z = x^2$, also a parabola that opens upward, but a wider one.</li>
+</ul>
+<p>So the surface sits at the origin, opens upward and has oval level cuts. It is a bowl.</p>
+<figure id="fig-traces" data-fig="quadric-surfaces-traces"><figcaption>A bowl of this kind. The level cuts are larger the higher you go.</figcaption></figure>
+
+<h2>Cylinders: one variable is missing</h2>
+<p>In space, $x^2 + y^2 = 4$ says nothing about $z$. So each point above or below the circle fits too, and you get a tube. In mathematics every surface that is made of parallel lines through a curve is called a <b>cylinder</b>. The surface $z = x^2$ is a cylinder as well, a parabolic one. It looks like a long gutter that runs along the $y$-axis.</p>
+<p>The missing variable tells you the direction in which the surface runs on.</p>
+
+<h2>The quadric surfaces</h2>
+<p>If the equation has degree 2 in $x$, $y$ and $z$, the surface is called a <b>quadric surface</b>. All its traces are conic sections (or lines, points, or empty). In simple position there are six types that you should be able to tell apart.</p>
+<figure id="fig-gallery" data-fig="quadric-surfaces-gallery"><figcaption>All six are drawn from their equations. The two hyperboloids differ in the number of pieces.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Surface</th><th>Equation</th><th>Level cuts</th><th>Upright cuts</th></tr></thead>
+<tbody>
+<tr><td>Ellipsoid</td><td>$\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$</td><td>ellipses</td><td>ellipses</td></tr>
+<tr><td>Paraboloid</td><td>$z = \frac{x^2}{a^2} + \frac{y^2}{b^2}$</td><td>ellipses</td><td>parabolas</td></tr>
+<tr><td>Saddle</td><td>$z = \frac{y^2}{b^2} - \frac{x^2}{a^2}$</td><td>hyperbolas</td><td>parabolas, up and down</td></tr>
+<tr><td>Hyperboloid, one sheet</td><td>$\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1$</td><td>ellipses</td><td>hyperbolas</td></tr>
+<tr><td>Hyperboloid, two sheets</td><td>$\frac{z^2}{c^2} - \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$</td><td>ellipses</td><td>hyperbolas</td></tr>
+<tr><td>Cone</td><td>$\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}$</td><td>ellipses</td><td>lines, hyperbolas</td></tr>
+</tbody>
+</table>
+<p>The official name of the saddle is hyperbolic paraboloid. If the letters are swapped, the surface lies along another axis. For example, $x = y^2 + z^2$ is a bowl that opens along the $x$-axis.</p>
+<div class="worked">
+<p><b>Worked problem: which surface?</b> Identify $4x^2 - y^2 + z^2 = 4$.</p>
+<p><b>1. Make a 1:</b> $x^2 - \frac{y^2}{4} + \frac{z^2}{4} = 1$.</p>
+<p><b>2. Count minus signs:</b> one. So it is a hyperboloid of one sheet.</p>
+<p><b>3. Axis:</b> the minus sign belongs to $y$, so the $y$-axis runs through the hole.</p>
+<p><b>4. Check with traces:</b> $y = c$ gives $x^2 + \frac{z^2}{4} = 1 + \frac{c^2}{4}$. That is an ellipse for each $c$, and the smallest one is at $c = 0$. That is the waist.</p>
+</div>
+
+<h2>A surface from a turning curve</h2>
+<p>You made solids by turning a region about an axis. The surface has an equation. If the curve $z = f(x)$ turns about the $z$-axis, then the distance from the axis, $\sqrt{x^2 + y^2}$, takes the place of $x$. The parabola $z = x^2$ gives the round bowl $z = x^2 + y^2$, and the line $z = 2x$ gives a cone.</p>
+<p>And your slices help with volumes, too.</p>
+<div class="worked">
+<p><b>Worked problem: the volume of a bowl.</b> How much water fits into the bowl $z = x^2 + 2y^2$ up to the height $z = 8$?</p>
+<p><b>1. Level cut:</b> at the height $z$, $\frac{x^2}{z} + \frac{y^2}{z/2} = 1$. The half axes are $\sqrt{z}$ and $\sqrt{\frac{z}{2}}$.</p>
+<p><b>2. Area:</b> $\pi ab = \frac{\pi z}{\sqrt{2}}$.</p>
+<p><b>3. Integrate:</b> $V = \int_0^8 \frac{\pi z}{\sqrt{2}}\,dz = \frac{32\pi}{\sqrt{2}} \approx 71.1$.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Seeing only the curve.</b> $x^2 + y^2 = 4$ is a tube in space, not a circle.</li>
+<li><b>Counting signs too early.</b> First bring all squares to the left and make the right side $+1$.</li>
+<li><b>One sheet or two?</b> Ask whether the surface has points at $z = 0$ (or whichever axis is special).</li>
+<li><b>One trace is not enough.</b> A bowl, a cone and a hyperboloid can all have circles as level cuts.</li>
+</ul>
