@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "triglycerides-s1": {
+   "kind": "quantitative",
+   "title": "Building one molecule of fat",
+   "text": "A chemist weighs the parts of a triglyceride with three stearic acids. Weights are in units used for single molecules. Each time a fatty acid joins glycerol, one water comes off.",
+   "source": "Molecular weights, rounded",
+   "table": {
+    "caption": "Weights of the parts",
+    "cols": [
+     "Part",
+     "Weight of one"
+    ],
+    "rows": [
+     [
+      "Glycerol",
+      "92"
+     ],
+     [
+      "Stearic acid",
+      "284"
+     ],
+     [
+      "Water",
+      "18"
+     ]
+    ]
+   }
+  },
+  "triglycerides-s2": {
+   "kind": "quantitative",
+   "title": "A test tube of fat and lipase",
+   "text": "A tube starts with 100 triglyceride molecules (think of a tiny sample). After half an hour with lipase, the lab counts what is there.",
+   "invented": true,
+   "table": {
+    "caption": "Molecules in the tube (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "At the start",
+     "After 30 minutes"
+    ],
+    "rows": [
+     [
+      "Triglyceride",
+      "100",
+      "20"
+     ],
+     [
+      "Diglyceride",
+      "0",
+      "15"
+     ],
+     [
+      "Monoglyceride",
+      "0",
+      "60"
+     ],
+     [
+      "Glycerol alone",
+      "0",
+      "5"
+     ],
+     [
+      "Free fatty acid",
+      "0",
+      "?"
+     ]
+    ]
+   }
+  },
+  "triglycerides-s3": {
+   "kind": "quantitative",
+   "title": "Oils on the shelf",
+   "text": "Two oils are kept for ten weeks. A lab measures substances that form when fat reacts with oxygen. Above 20 units, most people taste that the oil has gone off.",
+   "invented": true,
+   "table": {
+    "caption": "Reaction with oxygen after ten weeks (units) (invented data for practice)",
+    "cols": [
+     "How it was kept",
+     "Walnut oil",
+     "Coconut oil"
+    ],
+    "rows": [
+     [
+      "Open, sunny shelf",
+      "96",
+      "9"
+     ],
+     [
+      "Closed, sunny shelf",
+      "41",
+      "5"
+     ],
+     [
+      "Closed, dark cupboard",
+      "18",
+      "3"
+     ],
+     [
+      "Closed, refrigerator",
+      "6",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-triglycerides-1",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a triglyceride made of?",
+   "options": [
+    "Three glycerols and one fatty acid",
+    "Three sugars and one fatty acid",
+    "One glycerol and three fatty acids",
+    "Three saturated fatty acids in a row"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Tri\" is three, and \"glyceride\" points to glycerol.",
+    "options": [
+     "The numbers are the other way around.",
+     "There is no sugar in it.",
+     "Right: glycerol has three places, and each holds one fatty acid.",
+     "Fatty acids are not joined to each other, and they can be of any kind."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-2",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the weight of the finished triglyceride?",
+   "stimulus": "triglycerides-s1",
+   "why": {
+    "correct": "$92 + 3 \\times 284 - 3 \\times 18 = 92 + 852 - 54 = 890$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        92,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          284
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        92,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          284
+         ]
+        }
+       ]
+      },
+      "why": "Three waters leave when the links form. Subtract $3 \\times 18$."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          92,
+          284
+         ]
+        },
+        18
+       ]
+      },
+      "why": "That is glycerol with one fatty acid. A triglyceride has three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-3",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lipase cuts this molecule completely into its four parts. What does it use up?",
+   "stimulus": "triglycerides-s1",
+   "options": [
+    "Three molecules of glycerol",
+    "Three molecules of water",
+    "Three molecules of oxygen",
+    "Three molecules of bile acid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is hydrolysis, the same kind of cut as in starch and protein.",
+    "options": [
+     "Glycerol is one of the products.",
+     "Right: each cut puts back the water that left when the link was made.",
+     "Cutting with water needs no oxygen. Burning does.",
+     "Bile spreads the fat out and is not used up in the cut."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-4",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the weight of the four separate parts is fatty acid?",
+   "stimulus": "triglycerides-s1",
+   "why": {
+    "correct": "Three fatty acids weigh $852$ and glycerol weighs $92$: $\\frac{852}{944} \\times 100 = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        284
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        92,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          284
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "Three of the four parts are fatty acids, but the parts do not weigh the same. Compare weights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-5",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many free fatty acids are in the tube after 30 minutes?",
+   "stimulus": "triglycerides-s2",
+   "why": {
+    "correct": "At the start there are $3 \\times 100 = 300$. Still attached: $3 \\times 20 + 2 \\times 15 + 1 \\times 60 = 150$. So $300 - 150 = 150$ are free."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      300,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3,
+            20
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            15
+           ]
+          }
+         ]
+        },
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the number of triglycerides that were cut. Count fatty acids, up to three from each."
+     },
+     {
+      "value": 240,
+      "why": "You assumed that each of the 80 lost all three. Most kept one or two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-6",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does lipase mostly leave behind?",
+   "stimulus": "triglycerides-s2",
+   "options": [
+    "Monoglycerides",
+    "Diglycerides",
+    "Glycerol alone",
+    "Uncut triglycerides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pancreatic lipase cuts off the two outer fatty acids. The middle one mostly stays on.",
+    "options": [
+     "Right: 60 of the 80 cut molecules still hold one fatty acid.",
+     "There are just 15 of them. Most lost a second fatty acid.",
+     "Only 5 molecules lost all three.",
+     "Those are the 20 that lipase has not reached."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-7",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same test is run with oil as one big layer on top, without shaking. What do you expect after 30 minutes?",
+   "stimulus": "triglycerides-s2",
+   "options": [
+    "No free fatty acids in the tube",
+    "More free fatty acids, since the oil is pure",
+    "The same number of free fatty acids",
+    "Fewer free fatty acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the gut, churning and bile make the surface large.",
+    "options": [
+     "Lipase still works where oil and water meet.",
+     "The oil is just as pure in both tubes. Contact differs.",
+     "That would be true if lipase could work inside the oil.",
+     "Right: lipase works at the surface, and one layer has little of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-8",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect if the lab waited another 30 minutes?",
+   "stimulus": "triglycerides-s2",
+   "options": [
+    "More triglycerides, as the pieces join again",
+    "The same counts, since lipase is used up",
+    "Fewer diglycerides and more free fatty acids",
+    "More diglycerides than monoglycerides"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Diglycerides are made and cut at the same time, so they stay few.",
+    "options": [
+     "With lipase and water present, cutting wins.",
+     "An enzyme is not used up by its reaction.",
+     "Right: diglycerides are a stop on the way and get cut as well.",
+     "Each diglyceride soon loses one more fatty acid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-9",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows the effect of air alone?",
+   "stimulus": "triglycerides-s3",
+   "options": [
+    "Closed and sunny with closed and dark",
+    "Open and sunny with closed and sunny",
+    "Open and sunny with the refrigerator",
+    "Closed and dark with the refrigerator"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change one thing at a time. For walnut oil, air took the value from 41 to 96.",
+    "options": [
+     "Those two differ in light.",
+     "Right: the light is the same, and one bottle has fresh air.",
+     "Air, light and temperature all differ here.",
+     "Those two differ mainly in temperature."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-10",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does walnut oil spoil so much faster than coconut oil?",
+   "stimulus": "triglycerides-s3",
+   "options": [
+    "It comes from a nut that grows on a tree",
+    "It holds more water",
+    "It has many more double bonds",
+    "It has longer fatty acids, which break more easily"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More than half of walnut oil is polyunsaturated. Coconut oil has very little.",
+    "options": [
+     "Both do, in a way. The origin is not the cause.",
+     "Both are pure fat with almost no water.",
+     "Right: oxygen attacks next to double bonds, and polyunsaturated chains have the most.",
+     "Length matters little here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-11",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the refrigerator lower the value for walnut oil, compared with the closed bottle in the dark cupboard?",
+   "stimulus": "triglycerides-s3",
+   "why": {
+    "correct": "$\\frac{18 - 6}{18} \\times 100 = 67\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        18,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        6,
+        18
+       ]
+      },
+      "why": "Divide by the value you start from, 18, and not by the lower one."
+     },
+     {
+      "value": 12,
+      "why": "That is the drop in units. Divide it by 18 to get a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-12",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the count.",
+   "why": {
+    "correct": "Mono, di and tri count the fatty acids on the glycerol."
+   },
+   "specific": {
+    "frame": "A triglyceride that loses two fatty acids becomes a ___. The two fatty acids are now ___, and glycerol still holds ___.",
+    "slots": {
+     "a": {
+      "label": "Name",
+      "options": [
+       "monoglyceride",
+       "diglyceride"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That has two fatty acids left. Here one is left."
+      }
+     },
+     "b": {
+      "label": "State",
+      "options": [
+       "free",
+       "saturated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cutting does not change their double bonds."
+      }
+     },
+     "c": {
+      "label": "Left",
+      "options": [
+       "one fatty acid",
+       "no fatty acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Three minus two leaves one."
+      }
+     }
+    },
+    "model": "A triglyceride that loses two fatty acids becomes a monoglyceride. The two fatty acids are now free, and glycerol still holds one fatty acid."
+   }
+  },
+  {
+   "id": "ntr-triglycerides-13",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A loaf of bread lists \"mono- and diglycerides\" among its ingredients. What are they doing there?",
+   "options": [
+    "They help fat and water stay mixed",
+    "They sweeten the bread",
+    "They replace the flour for people with celiac disease",
+    "They add vitamins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "They are partly built fats, used as emulsifiers.",
+    "options": [
+     "Right: with fewer fatty acids, part of the glycerol is free to mix with water. The crumb stays soft for longer.",
+     "They have no sweet taste, although glycerol alone does.",
+     "They have nothing to do with gluten.",
+     "They are fats and give energy, and no vitamins."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-14",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone claims: \"This oil is all triglyceride, so all its fatty acids are the same.\" What is the flaw?",
+   "options": [
+    "Oils contain no triglycerides",
+    "Triglycerides hold two fatty acids",
+    "Fatty acids in an oil are free and not attached",
+    "One triglyceride can hold three different fatty acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The word triglyceride tells you the structure. It does not tell you which fatty acids are on it.",
+    "options": [
+     "They are nearly all triglyceride.",
+     "They hold three.",
+     "In a fresh oil almost all are attached.",
+     "Right: and different molecules in the oil hold different sets."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-15",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps slow the spoiling of an oil rich in polyunsaturated fatty acids? Select all that apply.",
+   "options": [
+    "Keeping the bottle closed",
+    "Leaving it beside the stove",
+    "Pouring it into a clear glass jar",
+    "Keeping it in the cold"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Air, light, heat and time are the four things to keep down.",
+    "options": [
+     "Right: less fresh oxygen reaches the oil.",
+     "Not right: warmth speeds the reaction up.",
+     "Not right: light speeds the reaction up.",
+     "Right: the reaction runs more slowly in the cold."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-16",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about triglycerides are right? Select all that apply.",
+   "options": [
+    "They carry an electric charge and dissolve in water",
+    "They are the main fat in butter and also in olive oil",
+    "Each one has three glycerols",
+    "They are found in animal foods and not in plants"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Fats and oils are both triglycerides with different fatty acids.",
+    "options": [
+     "Not right: the acid ends are tied up in the links, so they mix with water even less than free fatty acids.",
+     "Right: a solid fat and an oil have the same basic structure.",
+     "Not right: it has one glycerol.",
+     "Not right: seeds, nuts and olives are rich in them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-triglycerides-17",
+   "unit": "lipids",
+   "topic": "triglycerides",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pan of frying oil is used ten times, and it now smokes at 190 °C instead of 230 °C. What is the likely reason?",
+   "options": [
+    "Its triglycerides have become longer",
+    "Heat and water have set fatty acids free",
+    "The oil has picked up sugar from the food and turned sweet",
+    "Its fatty acids have become saturated by the frying"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A falling smoke point is one sign that oil has broken down.",
+    "options": [
+     "Heat and water from the food break them into pieces.",
+     "Right: free fatty acids and other small pieces smoke at a lower temperature.",
+     "Sugar can brown in the pan, but it does not dissolve in oil.",
+     "Frying does not add hydrogen in this way."
+    ]
+   }
+  }
+ ]
+}
