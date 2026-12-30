@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "exercise-fuels-s1": {
+   "kind": "quantitative",
+   "title": "Eight cyclists, three speeds",
+   "text": "Trained cyclists rode at 44%, 57% and 72% of their maximal oxygen uptake. Tracers showed where the energy came from.",
+   "source": "Van Loon and others, Journal of Physiology 2001, eight male cyclists",
+   "table": {
+    "caption": "Share of energy from each fuel",
+    "cols": [
+     "Fuel",
+     "44%",
+     "57%",
+     "72%"
+    ],
+    "rows": [
+     [
+      "Fatty acids from the blood",
+      "31%",
+      "25%",
+      "15%"
+     ],
+     [
+      "Fat droplets in muscle and other fat",
+      "24%",
+      "24%",
+      "9%"
+     ],
+     [
+      "Glucose from the blood",
+      "10%",
+      "13%",
+      "18%"
+     ],
+     [
+      "Muscle glycogen",
+      "35%",
+      "38%",
+      "58%"
+     ]
+    ]
+   }
+  },
+  "exercise-fuels-s2": {
+   "kind": "quantitative",
+   "title": "How long can each engine run?",
+   "text": "A lab estimates three ways of making ATP in an invented athlete.",
+   "invented": true,
+   "table": {
+    "caption": "Speed and stamina of three energy systems (invented data for practice)",
+    "cols": [
+     "Way",
+     "Fastest ATP supply (units per second)",
+     "Runs dry after"
+    ],
+    "rows": [
+     [
+      "Phosphocreatine",
+      "9",
+      "about 10 seconds"
+     ],
+     [
+      "Glucose to lactate",
+      "4.5",
+      "about 2 minutes"
+     ],
+     [
+      "Fuel with oxygen",
+      "2.5",
+      "hours"
+     ]
+    ]
+   }
+  },
+  "exercise-fuels-s3": {
+   "kind": "quantitative",
+   "title": "The same hour, before and after",
+   "text": "Pia trains for ten weeks. Before and after, she cycles for an hour at the same power.",
+   "invented": true,
+   "table": {
+    "caption": "One hour of cycling at the same power (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Heart rate at the end",
+      "168",
+      "146"
+     ],
+     [
+      "Energy from fat",
+      "30%",
+      "45%"
+     ],
+     [
+      "Muscle glycogen used",
+      "high",
+      "lower"
+     ],
+     [
+      "Maximal oxygen uptake (mL per kg a minute)",
+      "36",
+      "42"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-exercise-fuels-1",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the energy came from fat at the highest speed?",
+   "stimulus": "exercise-fuels-s1",
+   "why": {
+    "correct": "$15 + 9 = 24\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      15,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        31,
+        24
+       ]
+      },
+      "why": "That is the lowest speed."
+     },
+     {
+      "value": 15,
+      "why": "Add the fat from the muscle as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-2",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between which two speeds did carbohydrate take over for good?",
+   "stimulus": "exercise-fuels-s1",
+   "options": [
+    "Below 44%",
+    "Between 44% and 57%, where muscle glycogen fell to almost nothing",
+    "At no speed, since fat led at each of the three",
+    "Between 57% and 72%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At 57% the two were nearly even: 49% fat and 51% carbohydrate.",
+    "options": [
+     "At 44% fat gave 55%.",
+     "Muscle glycogen rose a little.",
+     "At 72% it gave 24%.",
+     "Right: from about half to 76%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-3",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the lowest speed a cyclist uses about 12 kcal a minute, at the highest 20. How many kcal a minute come from fat at the highest speed?",
+   "stimulus": "exercise-fuels-s1",
+   "why": {
+    "correct": "$20 \\times 0.24 = 4.8$ kcal a minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      0.24
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        0.55
+       ]
+      },
+      "why": "That is the lowest speed: 6.6 kcal a minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-4",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gym poster says: \"Stay slow. In the fat burning zone you lose more body fat.\" What do the data and the energy balance say?",
+   "stimulus": "exercise-fuels-s1",
+   "options": [
+    "It is right, since fat burned in the gym is gone for good",
+    "It is right, since hard work burns no fat",
+    "A larger share of fat burned now does not decide about body fat",
+    "It is wrong, since slow riding uses carbohydrate alone, and fat is used at high speed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Slow riding has its own good sides. It can go on for a long time, and it is gentle.",
+    "options": [
+     "It is stored again when more energy comes in than goes out.",
+     "At 72% fat still gave 24%.",
+     "Right: over days, total energy in and out does.",
+     "The table shows the opposite."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-5",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way supplies most of the ATP in a single jump to head a ball?",
+   "stimulus": "exercise-fuels-s2",
+   "options": [
+    "Fuel with oxygen",
+    "Phosphocreatine",
+    "Glucose to lactate",
+    "Fat droplets in muscle, since they lie next to the fibers that lift the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ATP that is already there covers the first moment.",
+    "options": [
+     "It is too slow for a single jump.",
+     "Right: it is the fastest, and the jump is over in a second.",
+     "It needs some seconds to get up to speed.",
+     "Fat needs oxygen and is the slowest fuel."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-6",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern does the table show?",
+   "stimulus": "exercise-fuels-s2",
+   "options": [
+    "The faster the supply, the longer it lasts",
+    "The faster the supply, the sooner it ends",
+    "Speed and stamina are not linked",
+    "Oxygen makes each way faster, so the third way is the best for a sprint"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why muscles keep more than one way.",
+    "options": [
+     "The columns run in opposite directions.",
+     "Right: 9, 4.5 and 2.5 units against seconds, minutes and hours.",
+     "They are, in reverse.",
+     "The third is the slowest here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-7",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A swimmer races flat out for 60 seconds. Which mix is most likely?",
+   "stimulus": "exercise-fuels-s2",
+   "options": [
+    "Much glucose to lactate, with help from the other two",
+    "Phosphocreatine alone",
+    "Fat alone",
+    "Fuel with oxygen alone, since a swimmer breathes at each second stroke"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The three ways overlap. They do not take turns like runners in a relay.",
+    "options": [
+     "Right: one minute is too long for the first and too short for the third alone.",
+     "It fades after about 10 seconds.",
+     "Fat is far too slow for this.",
+     "Breathing helps, but the supply is too slow for a sprint."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-8",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did her maximal oxygen uptake rise?",
+   "stimulus": "exercise-fuels-s3",
+   "why": {
+    "correct": "$\\frac{42 - 36}{36} \\times 100 = 16.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      36,
+      42
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        42,
+        36
+       ]
+      },
+      "why": "Start from the value before the training."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-9",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does she use more fat at the same power after ten weeks?",
+   "stimulus": "exercise-fuels-s3",
+   "options": [
+    "She has more fat in her food",
+    "Her heart beats more slowly, and a slow heart sends out fat in place of glucose",
+    "She has used up her carbohydrate for good",
+    "Her muscles have more mitochondria and capillaries"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gain: glycogen lasts longer.",
+    "options": [
+     "The table says nothing about food.",
+     "The heart pumps blood. It does not choose the fuel.",
+     "Glycogen is refilled with each day of eating.",
+     "Right: fat needs both, and the same power is now easier for her."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-10",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She now races against her old self at the highest speed each can hold for an hour. What will the new Pia burn?",
+   "stimulus": "exercise-fuels-s3",
+   "options": [
+    "Mostly fat, since she is trained",
+    "Protein, since her stores are empty",
+    "Mostly carbohydrate, at a higher speed",
+    "Lactate from food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Training moves the crossover to a higher speed. It does not remove it.",
+    "options": [
+     "That holds for easy efforts.",
+     "They are not empty after an hour, and protein gives little.",
+     "Right: near the limit carbohydrate leads in trained people too.",
+     "Lactate is made in her own muscles."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-11",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which fuel can muscle use without oxygen?",
+   "options": [
+    "Fatty acids",
+    "Ketones",
+    "Glucose",
+    "Amino acids from muscle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why hard efforts depend on carbohydrate.",
+    "options": [
+     "Beta-oxidation and the later steps need oxygen.",
+     "They are burned in mitochondria.",
+     "Right: glycolysis turns it into lactate and gives a little ATP.",
+     "They are burned with oxygen as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-12",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"My legs were sore two days after the race because of lactate.\" What is wrong with that?",
+   "options": [
+    "Lactate forms two days after a race",
+    "Lactate is gone within an hour or two",
+    "Lactate is made in the heart, not in the legs",
+    "Muscles do not make lactate if a person has warmed up for long enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lactate is even a fuel. The heart and slow fibers burn it, and the liver turns it back into glucose.",
+    "options": [
+     "It forms during hard work.",
+     "Right: the soreness comes from tiny damage and repair.",
+     "Working leg muscles make it.",
+     "Hard work makes it, warmed up or not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-13",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do slow muscle fibers have more of than fast ones? Select all that apply.",
+   "options": [
+    "Mitochondria",
+    "Myoglobin",
+    "Speed",
+    "Lactate from glucose"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The dark meat of a chicken leg is rich in slow fibers. The breast is made for short flights.",
+    "options": [
+     "Right: they burn fuel with oxygen for hours.",
+     "Right: it holds oxygen and makes them red.",
+     "Not right: fast fibers contract faster.",
+     "Not right: fast fibers make more of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-14",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What raises the share of energy from carbohydrate during exercise? Select all that apply.",
+   "options": [
+    "Working harder",
+    "A meal rich in carbohydrate some hours before",
+    "Going on for a third and fourth hour at the same easy pace",
+    "Ten weeks of endurance training, at the same power"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Effort, food, time and training decide together.",
+    "options": [
+     "Right: this has the largest effect.",
+     "Right: insulin and full stores favor glucose.",
+     "Not right: glycogen falls, and fat takes a larger share.",
+     "Not right: training shifts the mix toward fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-15",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fill in the first minute of a hard run.",
+   "why": {
+    "correct": "Breathing takes a minute or two to catch up with the demand."
+   },
+   "specific": {
+    "frame": "In the first seconds ATP is rebuilt by [a]. Then splitting glucose without oxygen gives fast ATP and [b]. After a minute or two, most ATP comes from [c].",
+    "slots": {
+     "a": {
+      "label": "first",
+      "options": [
+       "phosphocreatine",
+       "fatty acids",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are the slowest to start.",
+       "2": "It gives little energy in exercise."
+      }
+     },
+     "b": {
+      "label": "product",
+      "options": [
+       "lactate",
+       "oxygen",
+       "urea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxygen is brought by the blood, not made.",
+       "2": "Urea comes from amino acids."
+      }
+     },
+     "c": {
+      "label": "place",
+      "options": [
+       "mitochondria",
+       "the stomach",
+       "red blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Food in the stomach has to be digested first.",
+       "2": "They bring oxygen and have no mitochondria."
+      }
+     }
+    },
+    "model": "In the first seconds ATP is rebuilt by phosphocreatine. Then splitting glucose without oxygen gives fast ATP and lactate. After a minute or two, most ATP comes from mitochondria."
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-16",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented runner has 60 kcal of energy in blood glucose, 380 kcal in liver glycogen, 1,600 kcal in muscle glycogen and 90,000 kcal in body fat. How many percent of all that is carbohydrate?",
+   "why": {
+    "correct": "$60 + 380 + 1600 = 2040$ kcal. All together: $2040 + 90000 = 92040$ kcal. $\\frac{2040}{92040} \\times 100 = 2.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2040,
+      92040
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2040,
+        90000
+       ]
+      },
+      "why": "Divide by all of it, carbohydrate included."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1600,
+        92040
+       ]
+      },
+      "why": "Count the liver and the blood as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-exercise-fuels-17",
+   "unit": "sports-nutrition",
+   "topic": "exercise-fuels",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "After a sprint, phosphocreatine is down to 20% of its full level. In each 30 seconds of rest half of the missing part comes back. What percent is there after 60 seconds?",
+   "why": {
+    "correct": "80% is missing. After 30 seconds 40% is missing, after 60 seconds 20%. So $100 - 20 = 80\\%$ is there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the level after 30 seconds."
+     },
+     {
+      "value": 100,
+      "why": "Half of the missing part comes back each time, so it gets close to 100% step by step."
+     }
+    ]
+   }
+  }
+ ]
+}
