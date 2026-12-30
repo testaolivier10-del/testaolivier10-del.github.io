@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "sequences-s1": {
+   "kind": "visual",
+   "title": "An inbox that never empties",
+   "text": "An inbox holds 20 messages. Each day 40% of the messages in it are answered and removed, and after that 60 new ones arrive. Let $a_n$ be the number after $n$ days. So $a_0 = 20$ and $a_{n+1} = 0.6a_n + 60$. The model allows parts of a message.",
+   "invented": true,
+   "figure": "sequences-inbox"
+  },
+  "sequences-s2": {
+   "kind": "quantitative",
+   "title": "Four rules",
+   "text": "All four sequences start at $n = 1$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four rules",
+    "cols": [
+     "Sequence",
+     "Rule"
+    ],
+    "rows": [
+     [
+      "$a_n$",
+      "$\\frac{8n - 3}{2n + 5}$"
+     ],
+     [
+      "$b_n$",
+      "$(-1)^n\\frac{n}{n + 3}$"
+     ],
+     [
+      "$c_n$",
+      "$n^2e^{-n}$"
+     ],
+     [
+      "$d_n$",
+      "$\\left(1 + \\frac{3}{n}\\right)^n$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-sequences-1",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many messages does the rule give after two days?",
+   "stimulus": "sequences-s1",
+   "why": {
+    "correct": "$a_1 = 0.6 \\cdot 20 + 60 = 72$, and $a_2 = 0.6 \\cdot 72 + 60 = 103.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        72
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is $a_1$. Use the rule once more."
+     },
+     {
+      "value": 87.2,
+      "why": "You kept 40% of the messages each day. 40% are removed, so 60% stay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-2",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The picture shows that the numbers settle. Which number do they approach?",
+   "stimulus": "sequences-s1",
+   "why": {
+    "correct": "If $a_n \\to L$, then $a_{n+1} \\to L$ as well. So $L = 0.6L + 60$, which gives $0.4L = 60$ and $L = 150$. At 150 messages, the 60 answered and the 60 new ones balance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Bring the $0.6L$ to the left side first: $L - 0.6L = 0.4L$."
+     },
+     {
+      "value": 60,
+      "why": "That is the number of new messages a day, not the level."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-3",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The distance from 150 shrinks by the same factor each day. Use this to write a formula for $a_n$.",
+   "stimulus": "sequences-s1",
+   "why": {
+    "correct": "The distance starts at $150 - 20 = 130$ and is multiplied by 0.6 each day. So $a_n = 150 - 130(0.6)^n$. Check: $n = 1$ gives $150 - 78 = 72$."
+   },
+   "expr": {
+    "answer": "150-130*0.6^n",
+    "lhs": "a_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     0,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "150-130*0.4^n",
+      "why": "Each day 60% of the distance is left, not 40%."
+     },
+     {
+      "expr": "150-20*0.6^n",
+      "why": "The distance at the start is $150 - 20$, not 20."
+     },
+     {
+      "expr": "20*0.6^n+60",
+      "why": "The 60 arrive each day, and older ones are removed in part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-4",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens if the inbox starts with 300 messages?",
+   "stimulus": "sequences-s1",
+   "options": [
+    "It grows without bound, since 60 new ones arrive each day",
+    "It falls toward 0",
+    "It falls toward 150",
+    "It stays at 300"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The limit of this rule does not depend on the start.",
+    "options": [
+     "On day 1 it loses 120 messages and gains 60.",
+     "Near 0 almost nothing is removed, and 60 still arrive.",
+     "Right: the distance from 150 starts at 150 and shrinks by the factor 0.6 each day.",
+     "That would need 120 new messages a day."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-5",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{n \\to \\infty} a_n$.",
+   "stimulus": "sequences-s2",
+   "why": {
+    "correct": "Divide the top and the bottom by $n$: $\\frac{8 - 3/n}{2 + 5/n} \\to \\frac{8}{2} = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      2
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": -0.6,
+      "why": "For large $n$ the constants do not count. Compare the terms with $n$."
+     },
+     {
+      "value": 8,
+      "why": "The denominator grows like $2n$, not like $n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-6",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the terms $b_n$ do?",
+   "stimulus": "sequences-s2",
+   "options": [
+    "They approach 1",
+    "They have no limit",
+    "They approach 0, the middle between the two values",
+    "They grow without bound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The size $\\frac{n}{n + 3}$ goes to 1, but the sign keeps changing.",
+    "options": [
+     "Only the terms with even $n$ do.",
+     "Right: the even terms approach 1 and the odd ones approach $-1$. No single number fits both.",
+     "No term with large $n$ is near 0. The average of the terms does not matter.",
+     "Each term lies between $-1$ and 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-7",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which argument finds $\\lim_{n \\to \\infty} c_n$?",
+   "stimulus": "sequences-s2",
+   "options": [
+    "L'Hôpital's rule for $\\frac{x^2}{e^x}$, used twice, gives 0",
+    "$n^2$ goes to infinity, so the product does too",
+    "L'Hôpital's rule for $\\frac{x^2}{e^x}$, used once, gives $\\frac{2}{e}$",
+    "$e^{-n}$ goes to 0, so each product with it goes to 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Exponential growth beats each power.",
+    "options": [
+     "Right: the function has the limit 0, so its values at whole numbers have the same limit.",
+     "The other factor goes to 0. A product of this kind is indeterminate.",
+     "After one step you have $\\frac{2x}{e^x}$. That is still infinity over infinity.",
+     "This does not hold for all products. $e^{-n} \\cdot e^{2n}$ is one that grows."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-8",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact value of $\\lim_{n \\to \\infty} d_n$.",
+   "stimulus": "sequences-s2",
+   "why": {
+    "correct": "Take logarithms: $n\\ln\\left(1 + \\frac{3}{n}\\right) = \\frac{\\ln(1 + 3/n)}{1/n} \\to 3$. So $d_n \\to e^3 \\approx 20.1$."
+   },
+   "expr": {
+    "answer": "e^3",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "The base goes to 1, but the exponent goes to infinity. That form is indeterminate."
+     },
+     {
+      "expr": "e",
+      "why": "That is the limit with 1 in place of 3."
+     },
+     {
+      "expr": "3",
+      "why": "That is the limit of $\\ln d_n$. Undo the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-9",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula for $a_n$, starting at $n = 1$: $\\frac{2}{5}, \\frac{4}{8}, \\frac{6}{11}, \\frac{8}{14}, \\dots$",
+   "why": {
+    "correct": "The tops go up by 2 and start at 2: $2n$. The bottoms go up by 3 and start at 5: $3n + 2$."
+   },
+   "expr": {
+    "answer": "2n/(3n+2)",
+    "lhs": "a_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "2n/(5n)",
+      "why": "This has the bottoms 5, 10, 15. The step is 3, not 5."
+     },
+     {
+      "expr": "2n/(3n+5)",
+      "why": "For $n = 1$ this gives the bottom 8. The first one is 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-10",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sequence has $a_1 = 3$ and $a_{n+1} = 2a_n - 1$. Find $a_5$.",
+   "why": {
+    "correct": "$3, 5, 9, 17, 33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        17
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is $a_4$. The list starts with $a_1 = 3$."
+     },
+     {
+      "value": 65,
+      "why": "That is $a_6$. You went one step too far."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-11",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $\\frac{(n + 2)!}{n!}$ without factorials.",
+   "why": {
+    "correct": "$(n + 2)! = (n + 2)(n + 1) \\cdot n!$, and $n!$ cancels. Test with $n = 3$: $\\frac{120}{6} = 20 = 4 \\cdot 5$."
+   },
+   "expr": {
+    "answer": "(n+1)*(n+2)",
+    "lhs": "=",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     8
+    ],
+    "forbid": [
+     "!"
+    ],
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "Factorials do not cancel like factors. Write out the last factors."
+     },
+     {
+      "expr": "n+2",
+      "why": "$(n + 2)!$ has two factors more than $n!$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-12",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can you show that $\\frac{\\sin n}{\\sqrt{n}}$ has the limit 0?",
+   "options": [
+    "L'Hôpital's rule, since top and bottom both go to infinity",
+    "$\\sin n$ goes to 0 as $n$ grows",
+    "Both $\\sin n$ and $\\sqrt{n}$ have a limit, so use the quotient law",
+    "It lies between $-\\frac{1}{\\sqrt{n}}$ and $\\frac{1}{\\sqrt{n}}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A top that stays between fixed numbers over a bottom that grows without bound: squeeze.",
+    "options": [
+     "$\\sin n$ stays between $-1$ and 1.",
+     "The values keep moving between $-1$ and 1.",
+     "Neither of the two has a limit.",
+     "Right: both of these go to 0, and the squeeze theorem does the rest."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-13",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For which $r$ does the geometric sequence $r^n$ converge?",
+   "options": [
+    "$-1 \\lt r \\lt 1$",
+    "$-1 \\le r \\le 1$",
+    "$-1 \\lt r \\le 1$",
+    "$0 \\le r \\le 1$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Test the two ends by writing out some terms.",
+    "options": [
+     "One more value works: $1, 1, 1, \\dots$ has the limit 1.",
+     "For $r = -1$ the terms are $-1, 1, -1, 1$ and so on.",
+     "Right: the limit is 0 inside, and 1 for $r = 1$.",
+     "Try $r = -\\frac{1}{2}$: the terms change sign, but they shrink to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-14",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sequence $a_1 = 1$, $a_{n+1} = \\sqrt{2a_n + 15}$ converges. Find its limit.",
+   "why": {
+    "correct": "The limit solves $L = \\sqrt{2L + 15}$, so $L^2 - 2L - 15 = 0$ and $(L - 5)(L + 3) = 0$. All terms are positive, so $L = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "It solves the squared equation, but a square root is not negative."
+     },
+     {
+      "value": 4.1231,
+      "why": "That is $a_2 = \\sqrt{17}$, the next term and not the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-15",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $a_1 = 3$ and $a_{n+1} = 3a_n - 4$. A student solves $L = 3L - 4$, gets 2, and says that the sequence converges to 2. What is wrong?",
+   "options": [
+    "The equation has the solution $L = 1$",
+    "The method assumes that a limit exists",
+    "A limit has to be larger than the first term $a_1 = 3$",
+    "The rule needs $a_0$ to get started"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The equation says: if there is a limit, it is 2. It does not say that there is one.",
+    "options": [
+     "$3 \\cdot 2 - 4 = 2$, so 2 does solve it.",
+     "Right: the terms are 3, 5, 11, 29. The distance from 2 triples in each step.",
+     "A sequence may fall. Its limit can lie below the first term.",
+     "The first term $a_1 = 3$ is enough."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-16",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sequences converge? Select all that apply.",
+   "options": [
+    "$\\frac{(-1)^n}{n^2}$",
+    "$\\frac{n!}{5^n}$",
+    "$\\ln(n + 1) - \\ln n$",
+    "$\\sin\\frac{n\\pi}{2}$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Rewrite before you judge.",
+    "options": [
+     "Right: it lies between $-\\frac{1}{n^2}$ and $\\frac{1}{n^2}$.",
+     "Once $n$ is larger than 5, each step multiplies by more than 1, and by more and more.",
+     "Right: it is $\\ln\\frac{n + 1}{n}$, and this goes to $\\ln 1 = 0$.",
+     "The terms repeat 1, 0, $-1$, 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-17",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sequence $a_n$ converges to 6. What must be true? Select all that apply.",
+   "options": [
+    "Some term is equal to 6",
+    "From some place on, the terms lie between 5.9 and 6.1",
+    "Each term is closer to 6 than the one before it",
+    "The first 1,000 terms lie near 6"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A limit is a promise about the far end of the list.",
+    "options": [
+     "$6 + \\frac{1}{n}$ is never equal to 6.",
+     "Right: this is what a limit means, for this band and for each narrower one.",
+     "The way to the limit may go back and forth.",
+     "The start can be anything. Only the far end counts."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sequences-18",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "May you use L'Hôpital's rule on a sequence such as $\\frac{\\ln n}{n}$?",
+   "why": {
+    "correct": "The way back does not work: $\\sin(\\pi n)$ is 0 for all whole numbers, but $\\sin(\\pi x)$ has no limit."
+   },
+   "specific": {
+    "frame": "A sequence has ___, so there is nothing to differentiate. Replace n by x and look at ___. If this function has the limit L, then ___.",
+    "slots": {
+     "a": {
+      "label": "Problem",
+      "options": [
+       "no slope, only separate points",
+       "no limit in most cases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many sequences have a limit. The trouble is that a derivative needs neighbors on both sides."
+      }
+     },
+     "b": {
+      "label": "Function",
+      "options": [
+       "ln x / x for x > 0",
+       "ln x / x for whole numbers x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then it would still be the same list of separate points."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "the sequence has the limit L too",
+       "the sequence has a limit, but maybe another one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The terms are values of the function, so they go where the function goes."
+      }
+     }
+    },
+    "model": "A sequence has only separate points, so there is nothing to differentiate. Replace n by x and look at ln x / x for x > 0. By the rule it behaves like 1/x, which goes to 0. So the sequence has the limit 0 too."
+   }
+  },
+  {
+   "id": "ccl-sequences-19",
+   "unit": "sequences-series",
+   "topic": "sequences",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$a_n = \\frac{5n + 1}{n + 2}$ has the limit 5. What is the smallest $n$ for which $a_n$ is less than 0.01 away from 5?",
+   "why": {
+    "correct": "$5 - \\frac{5n + 1}{n + 2} = \\frac{9}{n + 2}$. This is less than 0.01 when $n + 2 \\gt 900$, so $n \\gt 898$. The smallest whole number is 899."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          9,
+          0.01
+         ]
+        },
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 898,
+      "why": "There the distance is exactly 0.01. It has to be less."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+<p>An inbox holds 20 messages. Each day you answer 40% of what is there, and then 60 new messages come in. After one day there are 72, after two days about 103, then 122, then 133. The pile grows, but more and more slowly. Does it stop somewhere? To answer this we have to look at the whole list, and not only at the next day.</p>
+
+<h2>A list that never ends</h2>
+<p>A <b>sequence</b> is a list of numbers in a fixed order, and it goes on forever. The numbers are its <i>terms</i>. We write $a_1, a_2, a_3, \dots$, and $a_n$ stands for the term at place $n$. You can also think of a function that accepts only whole numbers. Its graph is not a curve but a row of separate dots. Many lists start with $a_1$, others with $a_0$. The start makes no difference to where the list is going.</p>
+<p>There are two ways to write a rule.</p>
+<ul>
+<li><b>A formula for each place.</b> With $a_n = \frac{2n}{3n + 2}$ you can jump straight to the term with number 1,000.</li>
+<li><b>A step from one term to the next.</b> This is a <b>recursive sequence</b>. The inbox is one: $a_0 = 20$ and $a_{n+1} = 0.6a_n + 60$. You need the first term, and you have to walk.</li>
+</ul>
+<p>Two special lists come up again and again. In a <b>geometric sequence</b> each step multiplies by the same number $r$, as in $3, 6, 12, 24$. And the <b>factorial</b> $n! = 1 \cdot 2 \cdot 3 \cdots n$ multiplies by a larger number each time: $1, 2, 6, 24, 120$. We agree that $0! = 1$. In a fraction of factorials, write out the largest factors until the rest cancels: $\frac{(n + 1)!}{n!} = n + 1$.</p>
+
+<h2>When a list settles</h2>
+<p>We say that $a_n$ has the <b>limit</b> $L$, written $\lim_{n \to \infty} a_n = L$, if the terms get as close to $L$ as you like and stay there. More exactly: choose any band around $L$, however narrow. From some place on, all terms must lie inside this band. A sequence with a limit is <b>convergent</b>. One without a limit is <b>divergent</b>.</p>
+<figure id="fig-band" data-fig="sequences-band"><figcaption>The rule is 2 + 3(−1)ⁿ/n. The terms jump from side to side, and still the limit is 2. A narrower band would only need a later start.</figcaption></figure>
+<p>There are two kinds of divergence. The terms can grow without bound, as in $2, 4, 8, 16$. Then we write $\lim a_n = \infty$, but this is still divergence, since infinity is not a number. Or the terms never make up their mind, as in $1, -1, 1, -1$.</p>
+
+<h2>Finding a limit</h2>
+<p>You already know most of the tools. If $a_n = f(n)$ and $f(x)$ has the limit $L$ as $x \to \infty$, then the terms have it too, since they are values of $f$. The limit laws hold as well.</p>
+<div class="worked">
+<p><b>Worked problem: two limits by way of a function.</b> Find the limits of $a_n = \frac{7n^2 - 4}{3n^2 + n}$ and $b_n = \frac{\ln n}{\sqrt{n}}$.</p>
+<p><b>1. Highest powers:</b> dividing by $n^2$ gives $\frac{7 - 4/n^2}{3 + 1/n}$, so $a_n \to \frac{7}{3}$.</p>
+<p><b>2. Change to a function:</b> $\frac{\ln x}{\sqrt{x}}$ is of the form infinity over infinity.</p>
+<p><b>3. L'Hôpital's rule:</b> $\frac{1/x}{1/(2\sqrt{x})} = \frac{2}{\sqrt{x}} \to 0$, so $b_n \to 0$.</p>
+</div>
+<p>Why the detour in step 2? A sequence consists of separate points, and separate points have no slope. The function between them has one.</p>
+<p>If there is no good function, squeeze. When two lists have the same limit $L$ and your terms lie between them, your terms go to $L$ too. That is the <b>squeeze theorem for sequences</b>. For $\frac{(-1)^n}{n}$ the two lists are $-\frac{1}{n}$ and $\frac{1}{n}$. It also gives a handy fact: if the sizes $|a_n|$ go to 0, then so do the terms.</p>
+<p>For powers, the number $r$ decides:</p>
+<table class="compare">
+<thead><tr><th>$r$</th><th>$r^n$</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>between $-1$ and 1</th><td>goes to 0</td><td>$0.6^n$, $(-0.9)^n$</td></tr>
+<tr><th>equal to 1</th><td>stays 1</td><td>$1, 1, 1$</td></tr>
+<tr><th>larger than 1</th><td>goes to infinity</td><td>$1.01^n$</td></tr>
+<tr><th>$-1$ or less</th><td>keeps jumping, no limit</td><td>$(-1)^n$, $(-2)^n$</td></tr>
+</tbody>
+</table>
+<p>It also helps to know who wins a race. For large $n$, logarithms are slower than powers, powers are slower than exponentials, and factorials are faster than all of these: $\frac{100^n}{n!} \to 0$. The first hundred terms of this list grow. After that each step multiplies by less than 1.</p>
+
+<h2>Limits of recursive rules</h2>
+<div class="worked">
+<p><b>Worked problem: where the inbox settles.</b> Let $a_{n+1} = 0.6a_n + 60$ and $a_0 = 20$. Find the limit, and show that the terms really go there.</p>
+<p><b>1. If there is a limit $L$,</b> then $a_n$ and $a_{n+1}$ both go to $L$. So $L = 0.6L + 60$, and $L = 150$.</p>
+<p><b>2. Look at the distance:</b> $a_{n+1} - 150 = 0.6a_n - 90 = 0.6(a_n - 150)$. Each day it shrinks to 60%.</p>
+<p><b>3. Formula:</b> the distance starts at $-130$, so $a_n = 150 - 130(0.6)^n$.</p>
+<p><b>4. Limit:</b> $0.6^n \to 0$, so $a_n \to 150$.</p>
+</div>
+<figure id="fig-inbox" data-fig="sequences-inbox"><figcaption>At 150 messages, 60 are answered and 60 arrive. Each start leads to this balance.</figcaption></figure>
+<p>Step 1 alone is not a proof. It begins with "if". For $a_{n+1} = 3a_n - 4$ the same step gives $L = 2$, but from $a_1 = 3$ the terms run away: 3, 5, 11, 29. So you need a second argument. A formula, as here, is one way. The next topic has another that works without a formula.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Solving $L = f(L)$ and stopping.</b> You have a candidate, not yet a limit.</li>
+<li><b>Mixing up $a_{n+1}$ and $a_n + 1$.</b> The first is the next term, the second is this term plus one.</li>
+<li><b>Calling $\infty$ a limit in the sense of convergence.</b> A list that goes to infinity diverges.</li>
+<li><b>Trusting the first terms.</b> $\frac{100^n}{n!}$ looks hopeless for a while and still goes to 0.</li>
+<li><b>Canceling factorials like numbers.</b> $\frac{(2n)!}{n!}$ is not $2$.</li>
+</ul>
