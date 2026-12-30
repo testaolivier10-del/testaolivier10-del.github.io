@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "social-institutions-s1": {
+   "kind": "quantitative",
+   "title": "How much trust?",
+   "text": "Each year Gallup asks adults in the United States how much confidence they have in a list of institutions. In June 2026 it asked 1,001 people. The percents are for \"a great deal\" or \"quite a lot\".",
+   "source": "Gallup, June 1 to 15, 2026 (margin of error 4 points)",
+   "table": {
+    "caption": "Confidence in institutions, June 2026",
+    "cols": [
+     "Institution",
+     "Confidence (%)"
+    ],
+    "rows": [
+     [
+      "Small business",
+      "67"
+     ],
+     [
+      "The military",
+      "61"
+     ],
+     [
+      "The police",
+      "45"
+     ],
+     [
+      "The church or organized religion",
+      "33"
+     ],
+     [
+      "The medical system",
+      "28"
+     ],
+     [
+      "Public schools",
+      "27"
+     ],
+     [
+      "Congress",
+      "9"
+     ]
+    ]
+   }
+  },
+  "social-institutions-s2": {
+   "kind": "quantitative",
+   "title": "School starts an hour later",
+   "text": "A county moves the start of high school from 7:20 to 8:20. A year later researchers compare.",
+   "invented": true,
+   "table": {
+    "caption": "One change in school hours (invented data for practice)",
+    "cols": [
+     "What was counted",
+     "Year before",
+     "Year after"
+    ],
+    "rows": [
+     [
+      "Students who sleep seven hours or more",
+      "30%",
+      "48%"
+     ],
+     [
+      "Bus drivers the county needs",
+      "200",
+      "260"
+     ],
+     [
+      "Parents who changed their work hours",
+      "2%",
+      "14%"
+     ],
+     [
+      "Students with a job after school",
+      "900",
+      "630"
+     ]
+    ]
+   }
+  },
+  "social-institutions-s3": {
+   "kind": "text",
+   "title": "Two readings of one decision",
+   "text": "Read what two teachers and a student say.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Ms. Adeyemi:</b> \"Leo chose to leave college. Others with the same grades stayed. He weighed it up and made a decision, and I respect that.\" <b>Mr. Falk:</b> \"Leo's mother lost her job in March. His aid covered tuition but no rent. In this county one student in three with aid like his leaves. In families with savings it is one in twenty.\" <b>Leo:</b> \"Both of them are right. I did decide. I had two choices, and both were bad.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-social-institutions-1",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes something a social institution and not just an organization?",
+   "options": [
+    "It has a building with a sign",
+    "It employs more people than other organizations",
+    "It was set up by a government, with a law and a yearly budget to keep it running",
+    "It is a lasting pattern of statuses, roles and norms around a basic need"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Institution is the pattern. Organization is one body of people inside it.",
+    "options": [
+     "Marriage is an institution and has no building.",
+     "Size does not decide it.",
+     "Family and religion are older than any present government.",
+     "Right: education is an institution. Lincoln High is one organization within it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-2",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many of the 1,001 people had high confidence in public schools?",
+   "stimulus": "social-institutions-s1",
+   "why": {
+    "correct": "$1001 \\times 0.27 = 270$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1001,
+      0.27
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the number out of 100. The survey asked 1,001."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1001,
+        0.73
+       ]
+      },
+      "why": "That is the number who did not report high confidence."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-3",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The average for nine institutions was 48% in 1979 and 27% in 2026. Which reading is right?",
+   "stimulus": "social-institutions-s1",
+   "options": [
+    "Confidence fell by 21 percent",
+    "Confidence fell by 21 percentage points",
+    "Institutions do their work worse than they did in 1979",
+    "Fewer people go to school, see doctors or pray than in 1979"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Trust in an institution and need for it are two things.",
+    "options": [
+     "A drop from 48% to 27% is 21 points. In percent it is about 44%.",
+     "Right: that is a drop of about 44% from where it began.",
+     "The poll measures opinion, not how well the work is done.",
+     "People can use an institution daily and have little confidence in it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-4",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Medical system 28%, public schools 27%. Can you say that Americans trusted schools less?",
+   "stimulus": "social-institutions-s1",
+   "options": [
+    "No, the gap is smaller than the margin of error",
+    "Yes, since 27 is less than 28",
+    "No, since schools and hospitals serve different people",
+    "Yes, since the sample had more than 1,000 people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small gaps in a poll call for caution.",
+    "options": [
+     "Right: one point is well within four.",
+     "In this sample it is. In the whole population it may be the other way round.",
+     "That does not prevent a comparison of trust.",
+     "A sample of that size still leaves about four points of uncertainty."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-5",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the number of students with a job after school fall?",
+   "stimulus": "social-institutions-s2",
+   "why": {
+    "correct": "$\\frac{900 - 630}{900} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        900,
+        630
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "That is the number of students. Divide it by the 900 at the start."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        630,
+        900
+       ]
+      },
+      "why": "That is the share that remains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-6",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the number of drivers that the county needs rise?",
+   "stimulus": "social-institutions-s2",
+   "why": {
+    "correct": "$\\frac{260 - 200}{200} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      200,
+      260
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the number of extra drivers. Compare it with the 200 at the start."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        260
+       ]
+      },
+      "why": "You divided by the later number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-7",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the whole table illustrate?",
+   "stimulus": "social-institutions-s2",
+   "options": [
+    "The decline of education as an institution",
+    "Institutional interdependence",
+    "A latent function of buses in the county",
+    "A shift to a postindustrial society, in which fewer students need to work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pull one thread and see what else moves.",
+    "options": [
+     "More sleep and new bus routes are not a decline.",
+     "Right: a change in school hours is felt in families and in the economy.",
+     "The buses did not cause the other changes.",
+     "One school rule in one county does not change the type of society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-8",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would a conflict theorist ask first about this table?",
+   "stimulus": "social-institutions-s2",
+   "options": [
+    "Which families bear the cost of the change?",
+    "How does the change help the county to stay in balance?",
+    "What does \"being late\" mean to students and teachers?",
+    "How many hours of sleep do the bodies of students of this age need for good health?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The average hides who gains and who pays.",
+    "options": [
+     "Right: parents in jobs with fixed hours may lose pay, while others shift with ease.",
+     "That is closer to a functionalist question.",
+     "That is a question about meaning, which an interactionist would ask.",
+     "That is a question for biology."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-9",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Ms. Adeyemi stress?",
+   "stimulus": "social-institutions-s3",
+   "options": [
+    "Structure",
+    "Path dependence",
+    "Role strain",
+    "Agency"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Words such as chose, decided and weighed are signs of it.",
+    "options": [
+     "She leaves out the conditions around him.",
+     "She says nothing about early choices that lock in later ones.",
+     "She does not mention clashing demands on a student.",
+     "Right: she speaks of weighing and deciding."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-10",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fact in Mr. Falk's answer is the best evidence for structure?",
+   "stimulus": "social-institutions-s3",
+   "options": [
+    "Leo's mother lost her job in March",
+    "Leo decided to leave",
+    "One in three with such aid leaves, against one in twenty with savings",
+    "His aid covered tuition but it did not cover the rent of his room in the town"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A pattern across many people is the mark of structure.",
+    "options": [
+     "This is one family's event. The rates show a pattern.",
+     "That is agency, and Ms. Adeyemi said it.",
+     "Right: the chance of leaving depends on the position a student is in.",
+     "It sets the scene for one student. A pattern needs a comparison of many."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-11",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Leo says, \"I had two choices, and both were bad.\" How does this sum up structure and agency?",
+   "stimulus": "social-institutions-s3",
+   "options": [
+    "Choice is an illusion, since structure decides each act",
+    "People choose, from a list that they did not write",
+    "Structure matters to poor people, and agency matters to rich people",
+    "Structure is an excuse for people who made the wrong choice in their lives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions: what were the options, and what was done with them?",
+    "options": [
+     "He did decide, and others in his place decided otherwise.",
+     "Right: he acted, and structure had set the options.",
+     "Both have options and limits. The lists differ.",
+     "That is a moral judgment. It explains nothing about the two rates."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-12",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A neighbor began to clear snow for an elderly couple. Others joined. Ten years later there is a list, a fixed order and frowns for those who skip. What has happened?",
+   "options": [
+    "The practice has been institutionalized",
+    "The practice has lost its function",
+    "The street has become an agrarian society",
+    "A formal law has replaced the free choice of the people on the street"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lists, turns and frowns are how a habit hardens.",
+    "options": [
+     "Right: a favor has become an expected and lasting pattern.",
+     "The snow is still cleared.",
+     "How people get food has not changed.",
+     "No official rule or court is involved. Frowns do the work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-13",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Railways, sheds and trains in one country were built for narrow tracks. Engineers agree that wide tracks would be better, but nothing changes. What explains this?",
+   "options": [
+    "Structuration, since engineers act each day",
+    "A lack of agency among engineers as people",
+    "The narrow tracks are the more useful ones, since they have lasted for such a long time",
+    "Path dependence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Early steps matter most, even when they were chance.",
+    "options": [
+     "They do, but the point here is the weight of an early choice.",
+     "They can argue and plan. The cost lies in what already stands.",
+     "Lasting is not proof of being best. That is the lesson of the idea.",
+     "Right: so much is built around the early decision that change costs too much."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-14",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about institutions are right? Select all that apply.",
+   "options": [
+    "They change, though often slowly",
+    "They guide behavior even when nobody is watching",
+    "They exist apart from anything that people do",
+    "They serve each group in a society equally well"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "They feel solid, and people hold them up each day.",
+    "options": [
+     "Right: marriage, schooling and work all look different from a century ago.",
+     "Right: people carry the norms with them.",
+     "Not right: if people stopped acting them out, they would be gone.",
+     "Not right: who gains more is an open question, and often some groups do."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-15",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is speaking a language a good example of structuration?",
+   "options": [
+    "Grammar is fixed by experts and people obey it",
+    "Rules guide each sentence, and speaking keeps or shifts the rules",
+    "Each speaker makes up a private language",
+    "A language is a building in which people live, and nobody can move its walls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "New words enter because people use them, and they use them within old rules.",
+    "options": [
+     "Usage changes from below all the time.",
+     "Right: structure is used and remade in the same act.",
+     "Then nobody would understand anyone.",
+     "This picture leaves out how speakers change the language."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-16",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nadia wants to be a violinist and also to earn a steady living. She teaches in a school by day and plays at night. In what way does her case show agency within structure?",
+   "options": [
+    "She combined paths that were open and set up a life of her own",
+    "She had full freedom, since nobody ordered her to teach",
+    "She had no say, since orchestras hire few people",
+    "She proved that hard work beats any limit that a society sets for its musicians"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most lives lie between the free hero and the puppet.",
+    "options": [
+     "Right: the job market set limits, and she worked with them.",
+     "No order was given, yet few orchestra jobs exist. That limit is structure.",
+     "Others in her place chose sales, travel or law.",
+     "One case cannot prove that, and she did adjust to the limit."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-institutions-17",
+   "unit": "society-structure",
+   "topic": "social-institutions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Structure sets the options. Agency works with them."
+   },
+   "specific": {
+    "frame": "The lasting patterns that limit and guide us are ___. Our capacity to act and choose is ___. When family life changes because school hours changed, we see institutional ___.",
+    "slots": {
+     "a": {
+      "label": "Patterns that guide",
+      "options": [
+       "structure",
+       "agency"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the capacity to act."
+      }
+     },
+     "b": {
+      "label": "Capacity to act",
+      "options": [
+       "agency",
+       "structure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what sets the options."
+      }
+     },
+     "c": {
+      "label": "Family and school",
+      "options": [
+       "interdependence",
+       "isolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The example shows a link, not a separation."
+      }
+     }
+    },
+    "model": "The lasting patterns that limit and guide us are structure. Our capacity to act and choose is agency. When family life changes because school hours changed, we see institutional interdependence."
+   }
+  }
+ ]
+}
