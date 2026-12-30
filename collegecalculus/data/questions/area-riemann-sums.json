@@ -125,10 +125,10 @@
    "q": "What do these two results prove about the area $A$ under the curve?",
    "stimulus": "area-riemann-sums-s1",
    "options": [
-    "$A$ is the average of the two, 9.5",
-    "$A$ is 7.5, since these rectangles lie under the curve",
-    "$7.5 \\lt A \\lt 11.5$",
-    "$A \\lt 7.5$"
+    "$A$ is exactly the average of the two",
+    "$A$ equals the first one, since these rectangles lie under the curve",
+    "$A$ lies between the two",
+    "$A$ is smaller than both"
    ],
    "correct": 2,
    "why": {
@@ -467,34 +467,28 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "What is the area under $y = x^2$ from 0 to 3? Use $R_n = \\frac{9(n + 1)(2n + 1)}{2n^2}$.",
+   "q": "What is the area under $y = x^3$ from 0 to 3? Use $R_n = \\frac{81(n + 1)^2}{4n^2}$.",
    "why": {
-    "correct": "$(n + 1)(2n + 1) = 2n^2 + 3n + 1$. So $R_n = 9 + \\frac{27}{2n} + \\frac{9}{2n^2}$, and for $n \\to \\infty$ this goes to 9."
+    "correct": "$(n + 1)^2 = n^2 + 2n + 1$. So $R_n = \\frac{81}{4}\\left(1 + \\frac{2}{n} + \\frac{1}{n^2}\\right)$, and for $n \\to \\infty$ this goes to $\\frac{81}{4} = 20.25$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        9,
-        2
-       ]
-      },
-      2
+      81,
+      4
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 4.5,
-      "why": "The dominant term on top is $9 \\cdot 2n^2$, not $9n^2$."
+      "value": 81,
+      "why": "That is $3 \\cdot f(3)$, one large rectangle. Do not lose the 4 in the denominator."
      },
      {
-      "value": 27,
-      "why": "That is $3 \\cdot f(3)$, one large rectangle."
+      "value": 0,
+      "why": "Top and bottom both grow like $n^2$, so the quotient does not go to 0."
      }
     ]
    }
