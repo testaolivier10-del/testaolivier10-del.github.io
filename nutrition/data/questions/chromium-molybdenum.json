@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "chromium-molybdenum-s1": {
+   "kind": "quantitative",
+   "title": "Chromium for weight?",
+   "text": "A summary of 21 randomized trials with 1,316 adults, compared with a placebo after 9 to 24 weeks.",
+   "source": "Meta-analysis of 2019, as reported by the NIH Office of Dietary Supplements, chromium fact sheet (2 June 2022)",
+   "table": {
+    "caption": "Trials of chromium supplements in adults with a high BMI",
+    "cols": [
+     "Measure",
+     "Difference from placebo"
+    ],
+    "rows": [
+     [
+      "Body weight",
+      "0.75 kg lower"
+     ],
+     [
+      "Waist",
+      "no clear difference"
+     ],
+     [
+      "Share of body fat",
+      "0.68 percentage points lower"
+     ]
+    ]
+   }
+  },
+  "chromium-molybdenum-s2": {
+   "kind": "quantitative",
+   "title": "Is it essential?",
+   "text": "A nutrition panel asks the same three questions about three elements.",
+   "source": "Summary in our own words, after the National Academies (2001), the European Food Safety Authority (2014) and fact sheets of the NIH Office of Dietary Supplements",
+   "table": {
+    "caption": "Three questions about three elements",
+    "cols": [
+     "Question",
+     "Iodine",
+     "Molybdenum",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "Does a lack in the diet make people ill?",
+      "Yes, in many regions",
+      "Seen in one patient fed by vein",
+      "A few old reports, fed by vein"
+     ],
+     [
+      "Does giving it back cure them?",
+      "Yes",
+      "Yes, in that patient",
+      "Reported, but the amounts were far above those from food"
+     ],
+     [
+      "Is its job in the body known?",
+      "Yes: T4 and T3",
+      "Yes: four enzymes",
+      "No enzyme or protein is certain"
+     ]
+    ]
+   }
+  },
+  "chromium-molybdenum-s3": {
+   "kind": "quantitative",
+   "title": "Sulfite in the urine",
+   "text": "A newborn has seizures from the second day. A lab compares the urine with that of a healthy baby.",
+   "invented": true,
+   "table": {
+    "caption": "Three substances in urine (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Healthy baby",
+     "Sick baby"
+    ],
+    "rows": [
+     [
+      "Sulfite",
+      "hardly any",
+      "very high"
+     ],
+     [
+      "Sulfate",
+      "usual",
+      "low"
+     ],
+     [
+      "Uric acid",
+      "usual",
+      "very low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-chromium-molybdenum-1",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The average volunteer weighed about 90 kg. What percent of that is 0.75 kg?",
+   "stimulus": "chromium-molybdenum-s1",
+   "why": {
+    "correct": "$\\frac{0.75}{90} \\times 100 = 0.83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.75,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.75,
+        90
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-2",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The difference in weight was statistically clear. Why do the authors still call it of little use?",
+   "stimulus": "chromium-molybdenum-s1",
+   "options": [
+    "The trials had no placebo",
+    "A difference counts as useful once 5,000 people have been studied",
+    "It is too small to change health",
+    "Weight is hard to measure well enough in a trial that lasts for some months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Significant\" answers whether there is a difference. It does not say whether the difference matters.",
+    "options": [
+     "They did.",
+     "There is no such rule.",
+     "Right: less than 1 kg in up to six months.",
+     "Scales are precise, and the average of many people is more so."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-3",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bottle says: \"Clinically proven to change body weight.\" What would a fair label add?",
+   "stimulus": "chromium-molybdenum-s1",
+   "options": [
+    "The color of the capsule",
+    "By how much, and against what",
+    "The name of a famous person who takes it",
+    "The number of bottles that were sold in the last year, as a sign of trust"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The words can be true and still mislead.",
+    "options": [
+     "That tells nothing about the effect.",
+     "Right: 0.75 kg against a placebo.",
+     "One story is no evidence.",
+     "Sales show good marketing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-4",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which element fails most of the questions?",
+   "stimulus": "chromium-molybdenum-s2",
+   "options": [
+    "Iodine",
+    "Chromium",
+    "Molybdenum",
+    "Iodine and molybdenum together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In 2014 the European panel saw no convincing proof that chromium is essential and set no intake.",
+    "options": [
+     "It passes each of them.",
+     "Right: neither its job nor a lack from food is certain.",
+     "Its enzymes are known, and one patient recovered when it was given.",
+     "Both have a known job."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-5",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Molybdenum deficiency was seen in a single patient. Why do experts still count it as essential?",
+   "stimulus": "chromium-molybdenum-s2",
+   "options": [
+    "Its four enzymes are known, and one of them is vital",
+    "One patient is a large number for a trace mineral",
+    "It is found in most foods",
+    "Its price is low, and it can be added to each multivitamin without a problem"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evidence can come from biochemistry and from genetics as well as from diets.",
+    "options": [
+     "Right: people born without the cofactor are severely ill.",
+     "The number is small. The enzymes make the case.",
+     "Being in food does not make a substance essential.",
+     "That has no bearing on the question."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-6",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose a new study finds a human enzyme that stops working without chromium. What would that change?",
+   "stimulus": "chromium-molybdenum-s2",
+   "options": [
+    "It would prove that supplements lower weight",
+    "It would show that Americans lack chromium",
+    "It would turn chromium into a major mineral, because enzymes are found in each cell",
+    "It would answer the question about its job"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Science keeps such questions open.",
+    "options": [
+     "That was tested on its own, with a small effect.",
+     "An enzyme says nothing about how much people eat.",
+     "The name depends on the amount needed.",
+     "Right: that is the weakest point today."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-7",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme is not working?",
+   "stimulus": "chromium-molybdenum-s3",
+   "options": [
+    "Lactase",
+    "Amylase",
+    "Sulfite oxidase",
+    "Alcohol dehydrogenase, because sulfite is a by-product of alcohol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What builds up is the substance before the blocked step.",
+    "options": [
+     "That would show in milk sugar.",
+     "That digests starch.",
+     "Right: sulfite piles up, and too little sulfate is made.",
+     "Sulfite comes from sulfur amino acids."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-8",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Uric acid is made by a second molybdenum enzyme. What does its low level suggest?",
+   "stimulus": "chromium-molybdenum-s3",
+   "options": [
+    "The baby drinks too little milk",
+    "The kidneys turn uric acid into sulfite",
+    "The cofactor itself is missing",
+    "Two genes for two enzymes broke by chance in the same child, which is the more common event"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One fault that explains two findings is more likely than two faults.",
+    "options": [
+     "That would not raise sulfite.",
+     "One does not become the other.",
+     "Right: then each of the enzymes that need it fails.",
+     "One shared cause explains both far better."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-9",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Would molybdenum in the milk help this baby?",
+   "stimulus": "chromium-molybdenum-s3",
+   "options": [
+    "Yes, since the baby lacks molybdenum",
+    "Probably not",
+    "Yes, if it is given as sulfite",
+    "No, since babies absorb no molybdenum from milk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For one form of the condition there is now a medicine that replaces a building step of the cofactor.",
+    "options": [
+     "Molybdenum is there. Its holder is missing.",
+     "Right: the baby cannot build the molecule that holds it.",
+     "Sulfite is the substance that harms the brain.",
+     "They absorb almost all of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-10",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which foods is molybdenum highest?",
+   "options": [
+    "Beans and peas",
+    "Oils",
+    "Sugar",
+    "Cheese"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The RDA is 45 mcg, so a lack from food is not a concern.",
+    "options": [
+     "Right: half a cup of black-eyed peas has 288 mcg.",
+     "They hold hardly any minerals.",
+     "It holds hardly any minerals.",
+     "An ounce has about 6 mcg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-11",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Half a cup of black-eyed peas holds 288 mcg of molybdenum. How many times the RDA of 45 mcg is that? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{288}{45} = 6.4$ times the RDA, and far below the UL of 2,000 mcg."
+   },
+   "setup": {
+    "answer": "288 / 45",
+    "mistakes": [
+     {
+      "expr": "45 / 288",
+      "why": "That is the RDA as a share of the food. Turn it around."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       288,
+       45
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-12",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man eats 40 mcg of chromium a day and absorbs 1.5%. How many micrograms are absorbed?",
+   "why": {
+    "correct": "$40 \\times 0.015 = 0.60$ mcg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "absorbed",
+     "args": [
+      40,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        40,
+        15
+       ]
+      },
+      "why": "1.5% is 0.015, not 0.15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-13",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A worker in a chrome plating shop hears that chromium is \"a nutrient\" and leaves the mask off. What is the mistake?",
+   "options": [
+    "A nutrient is safe at any dose",
+    "Chromium stays out of the lungs",
+    "The mask protects the metal from the breath of the workers, which would dull its shine",
+    "The fumes hold hexavalent chromium, a different form"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same element can be harmless in one form and dangerous in another.",
+    "options": [
+     "No nutrient is, and here the form differs as well.",
+     "Fumes and mist reach them easily.",
+     "It protects the worker.",
+     "Right: it causes lung cancer."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-14",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man takes insulin for diabetes and wants to add chromium pills. Why should he ask his doctor first?",
+   "options": [
+    "Chromium turns insulin into sugar",
+    "Insulin contains chromium, so he would get a double dose",
+    "Pills with chromium are sold to doctors, and shops are not allowed to carry them",
+    "Together they might push blood sugar too low"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Diabetes groups have found too little proof to advise chromium.",
+    "options": [
+     "It does not.",
+     "It does not hold chromium.",
+     "They are sold freely.",
+     "Right: and the benefit for diabetes is uncertain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-15",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the four molybdenum enzymes do? Select all that apply.",
+   "options": [
+    "Turn sulfite into sulfate",
+    "Help to break down some drugs and old building blocks of genes",
+    "Carry oxygen in muscle",
+    "Build thyroid hormone"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "One of them makes uric acid, which can cause gout when there is much of it.",
+    "options": [
+     "Right: this one is vital.",
+     "Right: the others do this kind of work.",
+     "Not right: myoglobin does.",
+     "Not right: that needs iodine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-16",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about chromium is supported by the evidence? Select all that apply.",
+   "options": [
+    "Its role in the body is still debated",
+    "A lack is common in the US",
+    "Supplements cure type 2 diabetes",
+    "It builds muscle without training"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The AI of 25 to 35 mcg comes from what people ate in balanced menus. It is not a measured need.",
+    "options": [
+     "Right: US and European experts came to different answers.",
+     "Not right: no test can show a lack, and none has been found from usual food.",
+     "Not right: some trials found a small change, others none.",
+     "Not right: trials did not find this."
+    ]
+   }
+  },
+  {
+   "id": "ntr-chromium-molybdenum-17",
+   "unit": "trace-minerals",
+   "topic": "chromium-molybdenum",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Boron, nickel, silicon and vanadium are found in the body. Why is there no RDA for them? Select all that apply.",
+   "options": [
+    "No clear human job is known",
+    "They are poisons in any amount",
+    "They were found last year",
+    "Plants do not take them up"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "For boron, nickel and vanadium there are ULs, because very high amounts did harm to animals.",
+    "options": [
+     "Right: some help certain animals or plants.",
+     "Not right: we eat a little of them daily without harm.",
+     "Not right: they have been studied for decades.",
+     "Not right: plants are the main source."
+    ]
+   }
+  }
+ ]
+}
