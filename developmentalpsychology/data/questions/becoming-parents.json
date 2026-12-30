@@ -1,0 +1,619 @@
+{
+ "stimuli": {
+  "becoming-parents-s1": {
+   "kind": "quantitative",
+   "title": "First-time mothers",
+   "text": "The National Center for Health Statistics calculated the mean age of mothers at their first birth.",
+   "source": "National Center for Health Statistics, National Vital Statistics Reports, 2025",
+   "table": {
+    "caption": "Mean age of mothers at first birth",
+    "cols": [
+     "Group",
+     "Year",
+     "Mean age at first birth"
+    ],
+    "rows": [
+     [
+      "United States",
+      "2016",
+      "26.6"
+     ],
+     [
+      "United States",
+      "2023",
+      "27.5"
+     ],
+     [
+      "Large cities and their suburbs",
+      "2023",
+      "28.5"
+     ],
+     [
+      "Most rural counties",
+      "2023",
+      "24.8"
+     ]
+    ]
+   }
+  },
+  "becoming-parents-s2": {
+   "kind": "quantitative",
+   "title": "Before and after the first baby",
+   "text": "Brian Doss and colleagues followed 218 couples through the first eight years of marriage: 132 had a first child in this time, 86 did not.",
+   "source": "Doss, Rhoades, Stanley and Markman, Journal of Personality and Social Psychology, 2009",
+   "table": {
+    "caption": "Eight years, two groups",
+    "cols": [
+     "Group",
+     "Satisfaction with the relationship"
+    ],
+    "rows": [
+     [
+      "Couples who had a child",
+      "A sudden drop after the birth, small to medium in size, which mostly stayed"
+     ],
+     [
+      "Couples without a child",
+      "A slow, steady fall over the years, without a sudden drop"
+     ]
+    ]
+   }
+  },
+  "becoming-parents-s3": {
+   "kind": "quantitative",
+   "title": "Who does what?",
+   "text": "An invented survey asks 90 couples, both partners working full-time, for their hours of housework and child care per week.",
+   "invented": true,
+   "table": {
+    "caption": "Hours of housework and child care per week (invented data for practice)",
+    "cols": [
+     "Time",
+     "Mothers",
+     "Fathers"
+    ],
+    "rows": [
+     [
+      "Before the birth",
+      "12",
+      "10"
+     ],
+     [
+      "One year after the birth",
+      "38",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-becoming-parents-1",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"childfree\" mean?",
+   "options": [
+    "Not able to have children",
+    "Having children who have moved out",
+    "Having decided not to have children",
+    "Not having to pay for child care, because a relative looks after the children during the week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More young adults in the US say that they do not expect to have children than twenty years ago. Not wanting to and cost are the reasons most often named.",
+    "options": [
+     "This is infertility.",
+     "This comes later, in midlife.",
+     "Right: \"childless\" says just that there are none, whatever the reason.",
+     "These people have children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-2",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many years did the mean age rise in the country from 2016 to 2023?",
+   "stimulus": "becoming-parents-s1",
+   "why": {
+    "correct": "$27.5 - 26.6 = 0.9$ years in seven years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      27.5,
+      26.6
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28.5,
+        24.8
+       ]
+      },
+      "why": "That is the gap between city and country in 2023."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-3",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the gap between large cities and rural counties suggest about the social clock?",
+   "stimulus": "becoming-parents-s1",
+   "options": [
+    "It is set by biology and is the same everywhere",
+    "It runs differently in different places",
+    "Rural mothers are less able to plan",
+    "It runs faster in cities, where people walk and live faster than people in the country do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Schooling, rents, jobs and what one's friends do all differ between the two.",
+    "options": [
+     "A gap of 3.7 years within one country speaks against this.",
+     "Right: 3.7 years between city and country.",
+     "The numbers do not tell what anyone planned.",
+     "First births come later there."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-4",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mean rose by almost a year. Which change could raise it even if nobody waited longer?",
+   "stimulus": "becoming-parents-s1",
+   "options": [
+    "More births in large hospitals",
+    "More twins",
+    "Better counting of the age of fathers in the birth records of the states",
+    "Far fewer first births to teenagers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The teen birth rate did fall a lot in these years. Later births to women over 30 add to it.",
+    "options": [
+     "The place of birth does not change the mother's age.",
+     "A twin birth is one birth event at one age.",
+     "The table is about mothers.",
+     "Right: take away the youngest, and the mean of the others goes up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-5",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the group without children needed?",
+   "stimulus": "becoming-parents-s2",
+   "options": [
+    "To see what time alone does to a marriage",
+    "To show that couples without children are happier",
+    "To have an even number of couples",
+    "To compare the children of the two groups with each other at the age of eight years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without it one would blame the baby for the whole fall. With it one can see the part that is sudden.",
+    "options": [
+     "Right: satisfaction falls slowly for many couples, baby or not.",
+     "The study does not rank them. Both groups fell.",
+     "This has no use.",
+     "One group has no children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-6",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Couples were not assigned to have children. Which feature of the study makes the baby a likely cause of the sudden drop all the same?",
+   "stimulus": "becoming-parents-s2",
+   "options": [
+    "The number of couples",
+    "The couples were married",
+    "The drop came right after the birth, measured in the same couples before and after",
+    "The researchers were married, too, so that they knew what to look for in the couples they studied"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Random assignment is not possible here. Repeated measures around the event are the next best thing.",
+    "options": [
+     "Size makes a result more exact. It does not give the cause.",
+     "This holds for both groups.",
+     "Right: the timing fits, and each couple is its own comparison.",
+     "This would be a worry, not a strength."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-7",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend reads this and says, \"So having a baby ruins a marriage.\" What is the best answer?",
+   "stimulus": "becoming-parents-s2",
+   "options": [
+    "That is right for each couple in the study",
+    "The drop is small to medium on average, and some couples gain",
+    "The study shows the reverse",
+    "Couples should have a second child soon, since this brings satisfaction back to where it was"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many parents say at the same time that the child is the best thing in their lives. Joy in a child and strain in a couple can go together.",
+    "options": [
+     "Averages do not say this, and some couples grew closer.",
+     "Right: about 7% of the mothers and 15% of the fathers were more satisfied than before.",
+     "It shows a drop on average.",
+     "Nothing in the study says so."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-8",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the couple's hours did mothers do one year after the birth?",
+   "stimulus": "becoming-parents-s3",
+   "why": {
+    "correct": "$\\frac{38}{38 + 24} = \\frac{38}{62} = 61\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      38,
+      {
+       "fn": "add",
+       "args": [
+        38,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        {
+         "fn": "add",
+         "args": [
+          12,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That is the share before the birth."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        24,
+        38
+       ]
+      },
+      "why": "This compares fathers with mothers. Divide the hours of mothers by the hours of both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-9",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both added hours. What happened to the split?",
+   "stimulus": "becoming-parents-s3",
+   "options": [
+    "It became more even",
+    "It stayed the same",
+    "Fathers did less than before the birth",
+    "It became less even"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many studies find this step back toward older roles, also in couples who had planned to share equally.",
+    "options": [
+     "The gap grew from 2 hours to 14.",
+     "The share of mothers rose from 55% to 61%.",
+     "They went from 10 to 24 hours.",
+     "Right: from 12 against 10 to 38 against 24."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-10",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hours leave something out. Who knows when the next vaccine is due, that the shoes are too small, and who can take the child on Tuesday? What is this called?",
+   "stimulus": "becoming-parents-s3",
+   "options": [
+    "Mental load",
+    "Working memory",
+    "Gatekeeping",
+    "Overtime, since it is done in the evening after the paid work of the day has ended"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Handing over a whole task, with the thinking in it, relieves more than helping on request.",
+    "options": [
+     "Right: noticing, planning, remembering. It is hard to count and easy to overlook.",
+     "This holds a few things for seconds. Here a whole household is meant.",
+     "This is about letting the other parent take part.",
+     "Nobody pays it by the hour."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-11",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What helps couples through the first year with a baby? Select all that apply.",
+   "options": [
+    "Talking before the birth about who will do what",
+    "Avoiding help from others, so that the family can find its own rhythm",
+    "A good bond before the birth",
+    "A baby in order to save a shaky marriage"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Classes for expecting couples that practice talking and sharing bring small gains.",
+    "options": [
+     "Correct: unmet expectations hurt more than the hours themselves.",
+     "Help from relatives, friends or a nurse lowers the strain.",
+     "Correct: one of the best predictors.",
+     "Shaky marriages tend to become shakier."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-12",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of closing the gate? Select all that apply.",
+   "options": [
+    "A mother goes for a run while the father bathes the baby",
+    "A mother takes the baby from the father: \"You are holding her all wrong.\"",
+    "A father asks how the carrier works",
+    "A mother and a father take turns at night"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Fathers can close the gate as well, for example by staying out until a task is done.",
+    "options": [
+     "She leaves the task to him: the gate is open.",
+     "Correct: he learns that his way is not wanted, and steps back.",
+     "He wants to take part.",
+     "They share the task."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-13",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What often differs between a first-time parent of 19 and one of 38?",
+   "options": [
+    "The one of 19 does not love the child",
+    "The one of 38 has a child who develops faster",
+    "Energy at 19, and money, schooling and patience at 38",
+    "Nothing, because a baby asks the same of each parent, whatever the age may be"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On average, children of older parents do well at school, mostly because their parents had more schooling and income.",
+    "options": [
+     "Nothing supports this.",
+     "No such effect is found.",
+     "Right: each age has its own strengths. Risks in pregnancy and trouble with conceiving rise with age.",
+     "The baby's needs are alike. What parents bring differs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-14",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two months after the birth Aurelio, a new father, is irritable, sleeps badly even when the baby sleeps, and has lost interest in his friends and his guitar. What would you tell him?",
+   "options": [
+    "\"Men do not get depressed after a birth.\"",
+    "\"This has gone on for weeks. See a doctor, and let us find some help at home.\"",
+    "\"This is the baby blues and will be gone in a day.\"",
+    "\"You should spend less time with the baby, because babies make people ill.\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the US the National Maternal Mental Health Hotline, 1-833-852-6262, helps families by phone and text.",
+    "options": [
+     "About one new father in ten has signs of depression in the first year.",
+     "Right: weeks, loss of interest, daily life. Fathers and adoptive parents can have it, too.",
+     "The baby blues last days, up to about two weeks.",
+     "Time with the baby is not the illness."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-15",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Countries differ in what they offer after a birth. In several Nordic countries a part of the paid leave is reserved for each parent. What was the main effect on fathers?",
+   "options": [
+    "They left their jobs",
+    "No father used it",
+    "They took the leave at the same time as the mothers, went on trips and spent it as a vacation",
+    "Many more took leave, and many stayed more involved later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The United States has no national law on paid leave for all workers. Some states and employers offer it. How much a country should offer is a political question.",
+    "options": [
+     "They returned after the leave.",
+     "Most fathers there now take it.",
+     "Some time is shared. The main change lies elsewhere.",
+     "Right: \"use it or lose it\" changed what is normal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-16",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two years ago Quentin and Beatrix decided not to have children. Relatives say, \"You will be lonely and regret it.\" What do studies of childfree adults say?",
+   "options": [
+    "Their satisfaction with life is about as high as that of parents",
+    "They change their minds in nearly each case",
+    "They are less able to love",
+    "They are much happier than parents, since they have more money and sleep better at night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In old age what counts is the number of good bonds. Children can be among them, and so can friends, brothers, sisters and neighbors.",
+    "options": [
+     "Right: and most do not report regret in later life.",
+     "Some do. Most who are sure at 30 or 35 stay with it.",
+     "Nothing supports this.",
+     "Money and sleep differ, and the averages for satisfaction are close."
+    ]
+   }
+  },
+  {
+   "id": "dvp-becoming-parents-17",
+   "unit": "early-adulthood",
+   "topic": "becoming-parents",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Compare the shape of the two lines, not just where they end."
+   },
+   "specific": {
+    "frame": "After the first birth satisfaction with the relationship often shows ___. Couples without a baby show ___. Strain is lower when partners ___.",
+    "slots": {
+     "a": {
+      "label": "With baby",
+      "options": [
+       "a sudden drop",
+       "a steady rise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The average goes down, not up."
+      }
+     },
+     "b": {
+      "label": "Without",
+      "options": [
+       "a slow fall",
+       "a sudden drop in the same year"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No sudden step was found in this group."
+      }
+     },
+     "c": {
+      "label": "Lower strain",
+      "options": [
+       "agree on how to share the work",
+       "wait and see who does the work"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then old roles tend to come back."
+      }
+     }
+    },
+    "model": "After the first birth satisfaction with the relationship often shows a sudden drop. Couples without a baby show a slow fall. Strain is lower when partners agree on how to share the work."
+   }
+  }
+ ]
+}
