@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "midlife-family-s1": {
+   "kind": "quantitative",
+   "title": "Divorce after fifty",
+   "text": "The table shows divorces in one year for each 1,000 married people in the United States.",
+   "source": "Brown and Lin, Journals of Gerontology B, 2022",
+   "table": {
+    "caption": "Divorce after fifty",
+    "cols": [
+     "Year",
+     "Aged 50 to 64",
+     "Aged 65 and older"
+    ],
+    "rows": [
+     [
+      "1990",
+      "6.90",
+      "1.79"
+     ],
+     [
+      "2010",
+      "13.05",
+      "4.84"
+     ],
+     [
+      "2019",
+      "12.72",
+      "5.60"
+     ]
+    ]
+   }
+  },
+  "midlife-family-s2": {
+   "kind": "quantitative",
+   "title": "One Wednesday",
+   "text": "Constance, 50, writes down one day. She sleeps for 7 hours.",
+   "invented": true,
+   "table": {
+    "caption": "The 17 waking hours of one day (invented data for practice)",
+    "cols": [
+     "What she does",
+     "Hours"
+    ],
+    "rows": [
+     [
+      "Paid work and the trip there",
+      "9.5"
+     ],
+     [
+      "Helping her father: shopping, tablets, a bath",
+      "2.5"
+     ],
+     [
+      "Her son, 14: dinner, math, a talk",
+      "1.5"
+     ],
+     [
+      "Housework",
+      "2"
+     ],
+     [
+      "Time for herself",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "midlife-family-s3": {
+   "kind": "text",
+   "title": "The room upstairs",
+   "text": "Three parents tell what happened after the last child had moved out. Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Silvio, 55:</b> “I missed the noise for a month. Then we took dancing lessons. We had not talked that much in twenty years.”</p><p><b>Estrid, 52:</b> “I had been a mother and nothing else. Now it is so quiet that I hear the fridge. That was in spring, and it has not got better.”</p><p><b>Percival, 58:</b> “Our daughter came back after eleven months, with a dog. She pays for food and does the garden. We had to talk about rules once.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-midlife-family-1",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the word \"gray\" in gray divorce stand for?",
+   "options": [
+    "The age of the couple, 50 or older",
+    "A divorce without a clear reason",
+    "A divorce that was not made official",
+    "The mood after it, which researchers describe as neither good nor bad for most people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It covers first marriages of thirty years as well as young second marriages.",
+    "options": [
+     "Right: gray as in hair.",
+     "The reasons can be quite clear.",
+     "It is an ordinary legal divorce.",
+     "The word is about age and not about mood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-2",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high was the rate for people of 65 and older in 2019 as in 1990?",
+   "stimulus": "midlife-family-s1",
+   "why": {
+    "correct": "$\\frac{5.60}{1.79} = 3.1$ times as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5.6,
+      1.79
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5.6,
+        1.79
+       ]
+      },
+      "why": "That is the difference in divorces per 1,000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12.72,
+        6.9
+       ]
+      },
+      "why": "That is the younger group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-3",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened between 2010 and 2019?",
+   "stimulus": "midlife-family-s1",
+   "options": [
+    "Both rates went on rising",
+    "Both rates fell",
+    "One leveled off, the other rose",
+    "Gray divorce came to an end, since people had learned from the experience of the years before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At younger ages divorce became rarer in the same years.",
+    "options": [
+     "The rate of the younger group fell a little.",
+     "The rate of those of 65 and older went up.",
+     "Right: 13.05 to 12.72 for the younger, 4.84 to 5.60 for the older.",
+     "A rate of about 12 or 13 per 1,000 is no end."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-4",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is a likely reason why the rate doubled after 1990?",
+   "stimulus": "midlife-family-s1",
+   "options": [
+    "Laws made divorce free of cost",
+    "Marriages last just twenty years by nature",
+    "People of 50 have become younger in body, so that they now act as people of 30 did in the past",
+    "More people are in a second or third marriage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Longer lives, women with their own income and new ideas of what a marriage should give also count.",
+    "options": [
+     "It still costs money, and often a good deal.",
+     "Many last for life.",
+     "Better health plays a part, but this is not what it means.",
+     "Right: such marriages end more often, and many of this cohort divorced young."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-5",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of her waking hours goes to her father and her son together?",
+   "stimulus": "midlife-family-s2",
+   "why": {
+    "correct": "$2.5 + 1.5 = 4$ hours. $\\frac{4}{17} = 23.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2.5,
+        1.5
+       ]
+      },
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        24
+       ]
+      },
+      "why": "The question asks for waking hours, 17 and not 24."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.5,
+        17
+       ]
+      },
+      "why": "That is her father alone. Add her son."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-6",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Constance's situation called?",
+   "stimulus": "midlife-family-s2",
+   "options": [
+    "Empty nest",
+    "Sandwich generation",
+    "Gray divorce",
+    "Boomerang child, since she goes back to the house of her father to help him in the evening"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a US report of 2025, nearly one in three family caregivers also had children under 18 at home.",
+    "options": [
+     "Her son is 14 and at home.",
+     "Right: she cares in both directions at once.",
+     "Nothing is said about her marriage.",
+     "The term is for grown children who move back in."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-7",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would be a warning sign of too much strain?",
+   "stimulus": "midlife-family-s2",
+   "options": [
+    "She skips her own doctor's visits and cries often",
+    "She asks her brother to take over Fridays",
+    "She laughs with her father about old times",
+    "She buys a box that sorts tablets by day, because she is afraid of mixing them up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The number of hours counts, and so does whether others share them. In the US the Eldercare Locator, 1-800-677-1116, helps to find support.",
+    "options": [
+     "Right: caregivers tend to notice their own trouble last.",
+     "This is good planning.",
+     "Caring has bright sides as well.",
+     "A tool that prevents mistakes is a sensible step."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-8",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which report is closest to what studies find for most parents?",
+   "stimulus": "midlife-family-s3",
+   "options": [
+    "Estrid's",
+    "Silvio's",
+    "Percival's",
+    "No report, since the mood of parents does not depend on whether children live with them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word \"syndrome\" in \"empty nest syndrome\" promises more trouble than most people have.",
+    "options": [
+     "A minority has a long hard time.",
+     "Right: some sadness at first, then more time and a better marriage on average.",
+     "Many children come back for a time, though not most.",
+     "Studies do find a change, mostly for the better."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-9",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What put Estrid at greater risk?",
+   "stimulus": "midlife-family-s3",
+   "options": [
+    "Her age",
+    "The number of rooms in her house",
+    "That her child left at an age when most young people in her country leave home",
+    "She had one central role"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It has lasted since spring. A talk with a doctor or counselor makes sense, along with new tasks.",
+    "options": [
+     "Silvio and Percival are about as old.",
+     "The quiet is a sign and not the cause.",
+     "Leaving on time tends to be easier for parents.",
+     "Right: with it, the center of the day and of her self-concept has gone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-10",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the return of Percival's daughter go well?",
+   "stimulus": "midlife-family-s3",
+   "options": [
+    "She pays the full rent of an apartment",
+    "Her parents treat her as they did when she was 15",
+    "Shares and rules were talked about",
+    "She came back with a dog, and pets lower the stress of each member of a family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Moving back is often a matter of rent, study or a separation. In many cultures living together until marriage is the usual thing.",
+    "options": [
+     "She pays for food and helps.",
+     "Then conflict would be likely.",
+     "Right: she lives there as an adult among adults.",
+     "They may be fun. The agreement matters more."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-11",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tasks are typical of a kinkeeper? Select all that apply.",
+   "options": [
+    "Repairing the car of the family",
+    "Remembering birthdays and calling the aunts",
+    "Planning the yearly reunion",
+    "Earning most of the money"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Middle-aged women do this more often than men. The work is noticed mainly when it stops.",
+    "options": [
+     "Useful, but it does not tie relatives together.",
+     "Correct: contact does not keep itself alive.",
+     "Correct: somebody has to choose the day and the place.",
+     "This is another role."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-12",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What tends to make a remarriage at 50 different from a first marriage at 25? Select all that apply.",
+   "options": [
+    "Children and former partners are part of the picture",
+    "It lasts longer on average",
+    "Money plays no role",
+    "Men and women do it equally often"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Some couples of this age choose to live together without marrying, or to keep two homes.",
+    "options": [
+     "Correct: grown stepchildren, inheritance and old ties come along.",
+     "Second marriages end somewhat more often than first ones.",
+     "Homes, savings and pensions make it more complicated.",
+     "Men marry again more often than women do."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-13",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study compares 200 people who care for a parent with 200 who do not. The caregivers are in worse health. What should one ask first?",
+   "options": [
+    "Do they like their parents?",
+    "Is 200 a round number?",
+    "How was their health before they began?",
+    "Why did the study not ask the parents, who know best how healthy their children are?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies that follow people into caregiving find strain on mood above all. The effects on the body are smaller than was once thought, except under heavy load.",
+    "options": [
+     "It may matter for the strain. It is not the first question.",
+     "It is, and it does not matter.",
+     "Right: poorer people are ill more often and less often able to pay for help, so the groups may have differed before.",
+     "A measure of health would be better than that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-14",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which direction does help flow, on average, between parents of 55 and children of 25 in the United States?",
+   "options": [
+    "More from parents to children",
+    "More from children to parents",
+    "Hardly in either direction",
+    "It is balanced to the dollar, because grown children pay back what they have received"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In countries with weak pensions, and in many immigrant families, more flows upward and earlier.",
+    "options": [
+     "Right: money, a room, advice and child care flow mostly downward.",
+     "This turns around much later, if parents need care.",
+     "Most families give a good deal.",
+     "Few families keep such accounts."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-15",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two brothers live near their mother, and their sister lives an hour away. The sister does most of the care. Which reading is supported by research?",
+   "options": [
+    "Women are born with a wish to care for the old",
+    "Expectations about gender shape who is asked first",
+    "Distance has no influence",
+    "The brothers have quarreled with their mother, since sons who get along with her would help"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sons more often handle money and repairs. More and more men do hands-on care, today about four in ten family caregivers in the US.",
+    "options": [
+     "A pattern in who does the work is not proof of a wish.",
+     "Right: daughters do more care on average, even with a job and a longer trip.",
+     "It has. Gender can outweigh it.",
+     "Many sons get along well with their mothers and still do less."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-16",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gudrun, 57, marries again. Her new husband has a daughter of 26, who stays polite and cold. What does research on such families suggest?",
+   "options": [
+    "The daughter should call Gudrun \"Mom\" soon",
+    "Gudrun should stay out of the way for good",
+    "Her husband should choose between the two of them, so that everybody knows where he stands",
+    "Time and small shared things"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The daughter may still be loyal to her mother. Being a friendly older person is a role that both can live with.",
+    "options": [
+     "A demand like this mostly makes the distance larger.",
+     "Then no bond can grow.",
+     "This makes rivals out of people who have to share him.",
+     "Right: such bonds grow over years, if nobody is forced to replace anybody."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-family-17",
+   "unit": "middle-adulthood",
+   "topic": "midlife-family",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on families in midlife.",
+   "why": {
+    "correct": "Midlife is the time in which most people hold the most family roles at once."
+   },
+   "specific": {
+    "frame": "After the last child leaves, the satisfaction of most couples ___. Adults who care for children and parents at once are the ___. Divorce after 50 has become ___ since 1990.",
+    "slots": {
+     "a": {
+      "label": "Couples",
+      "options": [
+       "rises a little",
+       "collapses"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This happens in some couples, not in most."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "sandwich generation",
+       "boomerang children"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are grown children who move back home."
+      }
+     },
+     "c": {
+      "label": "Trend",
+      "options": [
+       "more frequent",
+       "less frequent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The rate about doubled."
+      }
+     }
+    },
+    "model": "After the last child leaves, the satisfaction of most couples rises a little. Adults who care for children and parents at once are the sandwich generation. Divorce after 50 has become more frequent since 1990."
+   }
+  }
+ ]
+}
