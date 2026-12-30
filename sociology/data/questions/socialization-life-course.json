@@ -1,0 +1,601 @@
+{
+ "stimuli": {
+  "socialization-life-course-s1": {
+   "kind": "quantitative",
+   "title": "Growing up, 1975 and 2024",
+   "text": "The Census Bureau looks at four milestones among people aged 25 to 34: living outside the parents' home, working, having married, and living with a child.",
+   "source": "U.S. Census Bureau, August 2025 (Current Population Survey)",
+   "table": {
+    "caption": "Patterns of early adulthood in the United States",
+    "cols": [
+     "Milestones reached by ages 25 to 34",
+     "1975",
+     "2024"
+    ],
+    "rows": [
+     [
+      "All four",
+      "about 45%",
+      "less than 25%"
+     ],
+     [
+      "Living on their own and working, but not married and no child",
+      "not among the most common patterns",
+      "about 28%"
+     ]
+    ]
+   }
+  },
+  "socialization-life-course-s2": {
+   "kind": "text",
+   "title": "The night of the lamp",
+   "text": "Read about a ceremony in an invented valley of glassmakers.",
+   "source": "Invented passage for practice",
+   "passage": "For three years Sefa has swept the workshop and watched. On an autumn evening she hands back her gray apron and leaves by the rear door. She spends the night alone in the cold furnace house. People who meet her do not use her name, and she may not touch any tool. At dawn she blows her first lamp before the whole valley. They call her \"Master Sefa\" and give her a blue apron, and she eats at the long table for the first time."
+  },
+  "socialization-life-course-s3": {
+   "kind": "quantitative",
+   "title": "Three cohorts and a hard year",
+   "text": "A region's main industry collapsed in 2009. Researchers follow three groups of residents and compare them in 2024.",
+   "invented": true,
+   "table": {
+    "caption": "Same event, different ages (invented data for practice)",
+    "cols": [
+     "Age in 2009",
+     "People followed",
+     "Moved away by 2012",
+     "Own a home in 2024"
+    ],
+    "rows": [
+     [
+      "8",
+      "200",
+      "not counted",
+      "not counted"
+     ],
+     [
+      "22",
+      "200",
+      "90",
+      "70"
+     ],
+     [
+      "45",
+      "200",
+      "20",
+      "150"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-socialization-life-course-1",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the life course view add to the idea of aging?",
+   "options": [
+    "Bodies change as the years go by",
+    "Ages are shaped by society and history",
+    "People pass through one fixed list of stages",
+    "Children learn faster than older people do in school and at home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same birthday cake, different century: another life.",
+    "options": [
+     "That is aging in the biological sense.",
+     "Right: growing older is biology. What each age means is not.",
+     "The view stresses how much paths differ.",
+     "That is a claim about learning, not about how lives are shaped."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-2",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Take 45% for 1975 and 24% for 2024. How many fewer people out of 1,000 aged 25 to 34 had reached all four milestones in 2024?",
+   "stimulus": "socialization-life-course-s1",
+   "why": {
+    "correct": "$1000 \\times (0.45 - 0.24) = 210$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        0.45,
+        0.24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the number out of 100. Here it is out of 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-3",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the table is most careful?",
+   "stimulus": "socialization-life-course-s1",
+   "options": [
+    "Young people have become lazy",
+    "Young people no longer want children",
+    "People in 1975 were more mature, since they reached the four milestones sooner",
+    "The common path has changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High rents, longer schooling and new norms may all have a part.",
+    "options": [
+     "Living alone and working is the most common pattern of 2024. That is no sign of laziness.",
+     "The table shows what people have done by a certain age. It does not show their wishes.",
+     "That makes one set of dates into the measure of maturity.",
+     "Right: one pattern has lost ground, and another has become the most common."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-4",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dana is 29, works, rents a room and is told, \"At your age I had two kids.\" What would a sociologist say?",
+   "stimulus": "socialization-life-course-s1",
+   "options": [
+    "Dana has missed a stage that is lost for good",
+    "Dana's relatives grew up faster because of better character",
+    "Dana is judged by the age norms of an older cohort",
+    "Dana should pay no attention to relatives, since age has no meaning in a modern society"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A private remark at supper holds a piece of social history.",
+    "options": [
+     "Many people have children after 30, or have none and live well.",
+     "The change runs through a whole society. It does not rest on character.",
+     "Right: the timetable that fits 1975 is no longer the usual one.",
+     "Ages still carry strong expectations. They have shifted."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-5",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this event?",
+   "stimulus": "socialization-life-course-s2",
+   "options": [
+    "A breaching experiment",
+    "A rite of passage",
+    "An example of primary socialization",
+    "A sanction for a mistake that Sefa made during her three years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Weddings, graduations and funerals are of the same kind.",
+    "options": [
+     "No rule is broken to study it.",
+     "Right: it marks her move from apprentice to master.",
+     "That took place years ago in her family.",
+     "She is honored at the end, not punished."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-6",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Arnold van Gennep found three phases in such rites: leaving, in between, and joining. Which detail belongs to the middle phase?",
+   "stimulus": "socialization-life-course-s2",
+   "options": [
+    "People do not use her name",
+    "She hands back the gray apron",
+    "She eats at the long table",
+    "She blows a lamp before the whole valley at dawn and gets the blue apron"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the middle a person has, for a moment, no place on the map.",
+    "options": [
+     "Right: she is no longer an apprentice and not yet a master.",
+     "With this she leaves the old status.",
+     "With this she joins the new one.",
+     "This is the joining phase."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-7",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a functionalist say that the ceremony does for the valley?",
+   "stimulus": "socialization-life-course-s2",
+   "options": [
+    "It keeps the number of masters small, to keep prices high",
+    "It shows what the blue apron means to Sefa",
+    "It improves the quality of the glass that is made in the valley's workshops",
+    "It makes the new status clear and ties people together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Someone may also ask who is never allowed to blow the lamp.",
+    "options": [
+     "That is closer to a conflict view.",
+     "That is closer to an interactionist view.",
+     "Her three years of practice did that. The ceremony adds something else.",
+     "Right: from now on each knows how to treat her."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-8",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of those aged 22 in 2009 had moved away by 2012?",
+   "stimulus": "socialization-life-course-s3",
+   "why": {
+    "correct": "$\\frac{90}{200} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the number of people. Divide by 200."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        200
+       ]
+      },
+      "why": "That is the share among those who were 45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-9",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How old are the people of the first group in 2024?",
+   "stimulus": "socialization-life-course-s3",
+   "why": {
+    "correct": "$2024 - 2009 = 15$, and $8 + 15 = 23$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      {
+       "fn": "sub",
+       "args": [
+        2024,
+        2009
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the number of years that have passed. Add it to their age in 2009."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-10",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main lesson of the table?",
+   "stimulus": "socialization-life-course-s3",
+   "options": [
+    "An event marks people differently, depending on their age at the time",
+    "The event had the same effect on each age group",
+    "Older people are better at buying homes",
+    "People who move away do badly in life, since fewer of the younger group own a home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glen Elder found the same kind of pattern among children of the 1930s Depression.",
+    "options": [
+     "Right: at 22 many had no job or house to hold them, and at 45 many did.",
+     "90 against 20 moved away.",
+     "They had had 23 more years to buy one.",
+     "The table does not say who among them owns a home, those who moved or those who stayed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-11",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2024 fewer of the 22-year-old group own a home than of the older group. Why is this a weak proof that the crash hurt them?",
+   "stimulus": "socialization-life-course-s3",
+   "options": [
+    "Owning a home is a poor thing to ask about",
+    "Two hundred people are too few for a percent",
+    "The older group lived through the same crash, so there is no reason to compare the two groups here",
+    "They are 23 years younger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Is it age, cohort or the period? Three things move at once.",
+    "options": [
+     "It is a common measure. The trouble is the comparison.",
+     "A percent can be taken of 200, and the gap is large.",
+     "A better comparison exists: people who were 37 in another year.",
+     "Right: age alone could explain a good part of the gap."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-12",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of anticipatory socialization?",
+   "options": [
+    "A retired nurse misses her uniform",
+    "A nurse learns the unwritten rules from coworkers in the first month",
+    "A nursing student practices a calm voice on her roommate",
+    "A nurse is torn between a night shift and her son's birthday party on the same day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Playing house, internships and trying on a wedding dress belong here.",
+    "options": [
+     "She looks back at a role she has left.",
+     "She holds the job already. That is occupational socialization.",
+     "Right: she tries out the role before she holds it.",
+     "That is role conflict."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-13",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What speaks for the claim that childhood is partly a social invention? Select all that apply.",
+   "options": [
+    "Seven-year-olds worked in mills in the early 1800s and sit in school now",
+    "\"Teenager\" became a common word only in the 1900s",
+    "Children are smaller than adults in each society",
+    "Babies need care in each society"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Look for what shifts between times and places.",
+    "options": [
+     "Right: the body at seven is the same. What a society does with it has changed.",
+     "Right: longer schooling and a market for youth made a new age.",
+     "Not right: this is biology, and it does not vary in this way.",
+     "Not right: this holds everywhere, so it does not show variation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-14",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is a common criticism of emerging adulthood as a stage of life?",
+   "options": [
+    "It fits some classes and countries better than others",
+    "It is too short to be studied",
+    "It was made up by young people to avoid work",
+    "It claims that people stop to develop once they are past their late twenties"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pattern of one time and place should not be sold as a law of nature.",
+    "options": [
+     "Right: a person who works full time from 17 may see little of it.",
+     "It covers up to ten years or more.",
+     "A psychologist, Jeffrey Arnett, proposed it in 2000 on the basis of interviews.",
+     "It makes no such claim."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-15",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In an invented survey 144 of 180 people aged 60 to 65 have thought in detail about how they will spend their days in retirement. What percent is that?",
+   "why": {
+    "correct": "$\\frac{144}{180} = 80\\%$. Many rehearse the role before they hold it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      144,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 144,
+      "why": "That is the number of people. Divide by 180."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-16",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Reading glasses are more common among people of 60 than among people of 25. Smartphone skills are more common at 25 than at 60. Which gap is more likely a cohort effect?",
+   "options": [
+    "The gap in reading glasses",
+    "Both gaps to the same degree",
+    "The gap in smartphone skills",
+    "Neither, since a cohort effect concerns values and does not concern skills or bodies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask: would today's 25-year-olds be the same at 60?",
+    "options": [
+     "Eyes change with age in each cohort. That is an effect of age.",
+     "One rests on the aging eye, and the other on what was there to learn.",
+     "Right: the older people grew up before such phones existed.",
+     "A cohort can differ in skills too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-socialization-life-course-17",
+   "unit": "socialization",
+   "topic": "socialization-life-course",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Birth years, expectations and ceremonies: choose the right term for each.",
+   "why": {
+    "correct": "When were you born, what is expected now, and how is the step marked?"
+   },
+   "specific": {
+    "frame": "People born in the same years form a ___. \"You should be married by 30\" is an age ___. A quinceañera and a graduation are ___.",
+    "slots": {
+     "a": {
+      "label": "Born in the same years",
+      "options": [
+       "cohort",
+       "peer group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Peers know one another. Millions born in one year do not."
+      }
+     },
+     "b": {
+      "label": "Married by 30",
+      "options": [
+       "norm",
+       "grade"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is an expectation, not a mark or a level at school."
+      }
+     },
+     "c": {
+      "label": "Quinceañera, graduation",
+      "options": [
+       "rites of passage",
+       "formal sanctions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They mark a new status. They do not punish or reward an act."
+      }
+     }
+    },
+    "model": "People born in the same years form a cohort. \"You should be married by 30\" is an age norm. A quinceañera and a graduation are rites of passage."
+   }
+  }
+ ]
+}
