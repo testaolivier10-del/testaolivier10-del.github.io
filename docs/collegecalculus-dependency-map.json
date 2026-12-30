@@ -1236,7 +1236,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "cylindrical shells explained"
   },
@@ -4891,6 +4895,55 @@
    "taughtIn": "disk-washer",
    "dependsOn": [
     "axis-of-revolution"
+   ]
+  },
+  {
+   "id": "cylindrical-shell",
+   "term": "cylindrical shell",
+   "aliases": [
+    "cylindrical shells"
+   ],
+   "taughtIn": "cylindrical-shells",
+   "dependsOn": [
+    "solid-of-revolution"
+   ]
+  },
+  {
+   "id": "shell-method",
+   "term": "shell method",
+   "aliases": [
+    "volume by shells"
+   ],
+   "taughtIn": "cylindrical-shells",
+   "dependsOn": [
+    "cylindrical-shell",
+    "definite-integral"
+   ]
+  },
+  {
+   "id": "shell-radius",
+   "term": "shell radius",
+   "aliases": [
+    "radius of the shell",
+    "radius of a shell"
+   ],
+   "taughtIn": "cylindrical-shells",
+   "dependsOn": [
+    "cylindrical-shell",
+    "axis-of-revolution"
+   ]
+  },
+  {
+   "id": "shell-height",
+   "term": "shell height",
+   "aliases": [
+    "height of the shell",
+    "height of a shell"
+   ],
+   "taughtIn": "cylindrical-shells",
+   "dependsOn": [
+    "cylindrical-shell",
+    "vertical-strip"
    ]
   }
  ],

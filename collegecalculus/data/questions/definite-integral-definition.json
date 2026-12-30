@@ -325,21 +325,21 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Which integral is $\\lim_{n \\to \\infty} \\sum_{k=1}^{n} \\left(2 + \\frac{3k}{n}\\right)^2 \\cdot \\frac{3}{n}$?",
+   "q": "Which integral has the right sums $\\sum_{k=1}^{n} \\frac{5}{n}\\sqrt{3 + \\frac{5k}{n}}$?",
    "options": [
-    "$\\int_2^5 x^2\\,dx$",
-    "$\\int_0^3 x^2\\,dx$",
-    "$\\int_2^3 x^2\\,dx$",
-    "$\\int_2^5 (2 + 3x)^2\\,dx$"
+    "$\\int_3^8 \\sqrt{x}\\,dx$",
+    "$\\int_0^5 \\sqrt{x}\\,dx$",
+    "$\\int_3^5 \\sqrt{x}\\,dx$",
+    "$\\int_3^8 \\sqrt{3 + 5x}\\,dx$"
    ],
    "correct": 0,
    "why": {
     "correct": "Look for $\\Delta x$ first. Then ask where the sample points begin and end, and what is done to them.",
     "options": [
-     "Right: the width is $\\frac{3}{n}$, the sample points $2 + \\frac{3k}{n}$ run from 2 to 5, and each one is squared.",
-     "The sample points start at 2, not at 0.",
-     "The length of the interval is 3, so the upper end is $2 + 3$.",
-     "You used the shift by 2 twice, in the limits and in the function."
+     "Right: the width is $\\frac{5}{n}$, the sample points $3 + \\frac{5k}{n}$ run from 3 to 8, and you take the root of each one.",
+     "The sample points start at 3, not at 0.",
+     "The length of the interval is 5, so the upper end is $3 + 5$.",
+     "You used the shift by 3 twice, in the limits and in the function."
     ]
    }
   },
