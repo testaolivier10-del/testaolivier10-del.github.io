@@ -55,3 +55,17 @@ allowed in the map only when the word is a concept's term or alias there; otherw
 - In notes write `\lt` and `\gt` inside math (a bare < is read as a tag by the word count). Use raw strings for notes.
 - Formulas do not count toward the 700 words of a notes page, so a page that looks long can fail.
 - Numeric keys: `R('value', 'arctan(x)', 0.5)` evaluates any expression at a number, and arguments nest.
+
+## Notes for Developmental Psychology
+(first author, chapters 1 and 2, 2026-12-30)
+- **Helper:** `scripts/college_developmental.py` (header is the guide): people of any age drawn to scale, plots from data, text sets (`t.passage`), `done(t)` for all checks, and the commit.
+- **Taught in chapters 1 and 2, so use them and do not claim them again** (one line of reminder is enough): plasticity, the period names, critical and sensitive period, mean-level change and rank-order
+  stability, cohort, SES, correlation, experiment words, the four designs, attrition, assent; Freud's and Erikson's stage names ("trust versus mistrust" and the rest are aliases of psychosocial stages);
+  conditioning, reinforcement, punishment, observational learning, self-efficacy; Maslow's and Rogers's terms; schema, assimilation, accommodation and Piaget's four stage names; zone of proximal development,
+  scaffolding, private speech; sensory, working and long-term memory, processing speed; the five systems; imprinting; dynamic systems theory.
+- **Left for later chapters, in plain words here:** attachment, temperament, identity, object permanence, conservation, egocentrism, theory of mind, executive function, habituation, self-concept, rehearsal, metacognition.
+- **Length:** the content check allows the right option to be the longest in 40% of the single-answer items, and first drafts run at 70%. Write the key short and give one wrong option the extra words.
+- **Avoid "all", "only", "must", "cannot", "never", "always" in wrong options** (the bank limit is 2.4%), "last answer" and "last choice" in explanations, and a `setup` mistake without an operation the parser can evaluate.
+- A slot explanation in `fill` needs 20 characters or more. A set has 3 to 5 items.
+- Fixed: preview boxes were looked for under another course's class name in `scripts/lib/developmentalpsychology-map.mjs`.
+- Practices: 1 explain, 2 apply, 3 evaluate a study, 4 data, 5 compare ages, 6 variation or warning sign. Use 5 and 6 where the topic allows; chapters 1 and 2 have few of them.
