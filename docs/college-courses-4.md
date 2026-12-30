@@ -34,6 +34,11 @@ About ten authors at a time (two cores). The lead alone changes the topic lists,
 - Developmental Psychology: 1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-14, 15-16, 17, 18-19, 20.
 - Nutrition: 1-2, 3, 4, 5, 6, 7-8, 9-10, 11-12, 13-14, 15-16, 17, 18-19.
 
+## Must be source checked in the second read (written while page reading was off, 2026-12-30)
+Their real figures carry source lines but were written from memory: Nutrition 5 and 6; Developmental Psychology 5 to 8; Sociology 7 and 8 (part of 5 and 6); Introductory Psychology 6 to 8. Calculus is not affected
+beyond a few constants. Each self report lists what to check. A figure that cannot be confirmed loses its source line or is replaced by invented data marked so.
+Also: `infant-health` vaccine schedule (changed several times in 2026); `infant-growth` should say "catch-up growth" (chapter 8's alias blocks it).
+
 ## Left, in order
 1. Outline check: done 2026-12-30, applied (`docs/college-courses-4-reviews/<key>-outline.md`: what each topic must fold in, order traps). Calculus chapter 21 and Nutrition chapter 17
    are in on the owner's "include every topic" rule: one college of 11 teaches the first in Calculus 2, only nursing courses teach the second.

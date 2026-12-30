@@ -35,9 +35,9 @@ the reader's own numbers. Supplements: evidence and safety, never a dose to take
 **Eating disorders, suicide, substance use (all three courses).** Warning signs in general words, causes, treatment that works, how to help, and where to get help (988 in the US). Never
 weights, calorie amounts, methods, or tips that could be copied; no data sets, calculations or cases built on them. If a safety check stops you, skip the topic and say so.
 
-**Web (changed 2026-12-30, 12:00): WebSearch only, at most 15 searches an author. Never use WebFetch or any other web tool:** opening a page stops you until the owner answers a prompt.
-Judge a fact from the text in the search results and name that source; if the results do not settle it, soften or drop the claim, or list it as not confirmed. Spend searches on health facts,
-statistics and study results first. Keep 3 for lookalikes of your written problems.
+**Web (2026-12-30, 12:20; replaces every earlier web rule):** at most 15 WebSearch calls an author. A helper's search returns only titles and addresses, so **open the page with WebFetch**: only an address
+your own search returned, exactly as returned, at most 20 pages. If a page is refused or declined, use another source or list the fact as not confirmed; use no other web tool. Never put a source line under a
+number you did not read there: give the number without a precise source, soften it, or make the data invented and marked so. Health facts, statistics and study results first. Keep 2 searches for lookalikes.
 **Shared folder:** ten authors commit here at once. Commit only your own paths, never `git add -A`, never push, stash, reset or switch branches. Never add, rename or reorder a topic: ask in your reply.
 Map edits go through `concepts(...)` (it locks the file) or a short script holding the same lock.
 **Outline file:** read `docs/college-courses-4-reviews/<key>-outline.md` before you write: the points each topic must fold in, the order traps and the dated reference facts. Its `everydayWords` are
