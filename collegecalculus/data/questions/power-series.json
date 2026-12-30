@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "power-series-s1": {
+   "kind": "quantitative",
+   "title": "Read a power series",
+   "text": "Look at the power series $\\sum_{n=0}^\\infty \\frac{n + 2}{3^n}(x - 4)^n$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Read a power series",
+    "cols": [
+     "Part",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "$\\frac{n + 2}{3^n}$",
+      "the coefficient $c_n$"
+     ],
+     [
+      "$(x - 4)^n$",
+      "the power"
+     ]
+    ]
+   }
+  },
+  "power-series-s2": {
+   "kind": "visual",
+   "title": "Partial sums as graphs",
+   "text": "The picture shows partial sums of $\\sum_{n=0}^\\infty \\left(\\frac{x}{2}\\right)^n$ as functions of $x$.",
+   "invented": true,
+   "figure": "power-series-partial"
+  },
+  "power-series-s3": {
+   "kind": "quantitative",
+   "title": "One or two test points",
+   "text": "For four power series we know the center and what happens at one or two points.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "One or two test points",
+    "cols": [
+     "Series",
+     "Center",
+     "Converges at",
+     "Diverges at"
+    ],
+    "rows": [
+     [
+      "A",
+      "3",
+      "7",
+      "−2"
+     ],
+     [
+      "B",
+      "0",
+      "−6",
+      "not known"
+     ],
+     [
+      "C",
+      "−5",
+      "−3",
+      "−1"
+     ],
+     [
+      "D",
+      "2",
+      "not known",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-power-series-1",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the center of this power series?",
+   "stimulus": "power-series-s1",
+   "why": {
+    "correct": "The powers are $(x - 4)^n$, so the center is $a = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "The powers are $(x - a)^n$. With $a = 4$ you get $x - 4$."
+     },
+     {
+      "value": 0,
+      "why": "The center is 0 only if the powers are plain $x^n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-2",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the coefficient $c_2$. You may type a fraction.",
+   "stimulus": "power-series-s1",
+   "why": {
+    "correct": "Put $n = 2$: $c_2 = \\frac{2 + 2}{3^2} = \\frac{4}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is $c_1 = \\frac{3}{3}$. The number of the coefficient is the exponent of the power."
+     },
+     {
+      "value": 1.3333,
+      "why": "The bottom is $3^2 = 9$, not 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-3",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sum of the series at $x = 4$?",
+   "stimulus": "power-series-s1",
+   "why": {
+    "correct": "At the center $x - 4 = 0$. Only the term for $n = 0$ is left: $c_0 = \\frac{2}{1} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The term for $n = 0$ is $c_0 \\cdot 1$. It does not contain $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-4",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Add the terms for $n = 0$, 1 and 2 at $x = 5$. Round to three decimals.",
+   "stimulus": "power-series-s1",
+   "why": {
+    "correct": "At $x = 5$ all powers $(5 - 4)^n$ are 1. So the partial sum is $2 + 1 + \\frac{4}{9} \\approx 3.444$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partialSum",
+     "args": [
+      "(n+2)/3^n",
+      0,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Three terms are needed: $n = 0$, 1 and 2."
+     },
+     {
+      "value": 1.444,
+      "why": "The series starts at $n = 0$, and that term is 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-5",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the sum as a function of $x$, for $|x| \\lt 2$.",
+   "stimulus": "power-series-s2",
+   "why": {
+    "correct": "This is a geometric series with the ratio $\\frac{x}{2}$ and the first term 1. Its sum is $\\frac{1}{1 - x/2} = \\frac{2}{2 - x}$."
+   },
+   "expr": {
+    "answer": "2/(2-x)",
+    "domain": [
+     -1.8,
+     1.8
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(1-x)",
+      "why": "The ratio is $\\frac{x}{2}$, not $x$."
+     },
+     {
+      "expr": "x/(2-x)",
+      "why": "The first term is 1, since the series starts at $n = 0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-6",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the value of the partial sum of degree 3 at $x = -4$?",
+   "stimulus": "power-series-s2",
+   "why": {
+    "correct": "The ratio is $-2$: $1 - 2 + 4 - 8 = -5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partialSum",
+     "args": [
+      "(-2)^n",
+      0,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.3333,
+      "why": "You used the formula $\\frac{2}{2 - x}$. It holds only for $|x| \\lt 2$."
+     },
+     {
+      "value": 15,
+      "why": "The powers of $-2$ change their signs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-7",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the graphs show to the left of $x = -2$?",
+   "stimulus": "power-series-s2",
+   "options": [
+    "The partial sums come close to the sum, but slowly",
+    "The partial sums settle at $\\frac{2}{2 - x}$",
+    "The partial sums are 0 there",
+    "The partial sums fly apart as the degree grows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For $|x| \\gt 2$ the ratio is larger than 1 in size.",
+    "options": [
+     "The curves move farther from each other as the degree grows.",
+     "They do so only between $-2$ and 2.",
+     "The curves leave the picture. They are far from 0.",
+     "Right: each new power is larger than the one before."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-8",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The formula $\\frac{2}{2 - x}$ has a value at $x = -3$, namely $\\frac{2}{5}$. What does the power series do there?",
+   "stimulus": "power-series-s2",
+   "options": [
+    "It diverges",
+    "It has the sum $\\frac{2}{5}$ as well",
+    "It converges to a sum other than the value of the formula",
+    "It converges conditionally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A formula can be defined at more places than the series.",
+    "options": [
+     "Right: the ratio is $-\\frac{3}{2}$. The formula and the series agree only where the series converges.",
+     "The ratio $-\\frac{3}{2}$ is larger than 1 in size, so there is no sum.",
+     "It does not converge at all.",
+     "Its terms grow in size, so the test for divergence settles it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-9",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which point does series A certainly converge?",
+   "stimulus": "power-series-s3",
+   "options": [
+    "$x = 8$",
+    "$x = -1$",
+    "$x = 0$",
+    "$x = -3$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare distances from the center.",
+    "options": [
+     "Its distance from 3 is 5. This is as far as the bad point $-2$. Nothing is certain.",
+     "Its distance is 4, just as far as 7. The rule needs a smaller distance.",
+     "Right: its distance from 3 is 3, and that is less than 4.",
+     "Its distance is 6, farther than the bad point $-2$. There it diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-10",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows for series B? Select all that apply.",
+   "stimulus": "power-series-s3",
+   "options": [
+    "It converges at $x = 6$",
+    "It converges absolutely at $x = 5$",
+    "It diverges at $x = 7$",
+    "The series of numbers $\\sum c_n(-2)^n$ converges"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Convergence passes to points that are strictly closer.",
+    "options": [
+     "The distance is the same as for $-6$, not smaller. Both cases happen.",
+     "Right: 5 is closer to 0 than $-6$ is.",
+     "No point of divergence is known.",
+     "Right: this is the series at $x = -2$, and that is closer than $-6$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-11",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which points of series C does the information leave the question open?",
+   "stimulus": "power-series-s3",
+   "options": [
+    "For $x = -4$, for example",
+    "For $x = -2$, for example",
+    "For $x = 1$ and the points to the right of it",
+    "For no point"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Distances from 2 to 4 are not decided.",
+    "options": [
+     "It is closer to $-5$ than $-3$ is, so the series converges.",
+     "Right: the distance is 3. The good point has the distance 2 and the bad one 4.",
+     "The distance is 6 or more, farther than the bad point.",
+     "Two points leave a gap between their distances."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-12",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Series D diverges at 10. It diverges for all $x$ below some number, too. What is the largest such number you can be sure of?",
+   "stimulus": "power-series-s3",
+   "why": {
+    "correct": "10 has the distance 8 from the center 2. All points with a larger distance are bad: $x \\gt 10$ and $x \\lt 2 - 8 = -6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": -10,
+      "why": "Mirror at the center 2, not at 0."
+     },
+     {
+      "value": -8,
+      "why": "8 is the distance. Go 8 to the left of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-13",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a power series in $x$?",
+   "options": [
+    "$\\sum \\frac{1}{n^x}$",
+    "$\\sum \\frac{x^n}{n^2 + 1}$",
+    "$\\sum \\frac{\\sin(nx)}{n^2}$",
+    "$\\sum \\frac{1}{x^n}$, which also has $n$ as exponent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Numbers times $(x - a)^n$ with $n = 0, 1, 2, \\dots$",
+    "options": [
+     "Here $x$ is the exponent. In a power series the exponent is $n$.",
+     "Right: the coefficients are $\\frac{1}{n^2 + 1}$ and the center is 0.",
+     "The terms are sines, not powers of $x$.",
+     "These are powers of $\\frac{1}{x}$, that is, negative powers of $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-14",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is true for every power series with center $a$? Select all that apply.",
+   "options": [
+    "It converges for each real $x$",
+    "It diverges for large $x$",
+    "It converges at $x = a$",
+    "Its sum is a polynomial"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "At the center all powers from $n = 1$ on are 0.",
+    "options": [
+     "The geometric series $\\sum x^n$ does not.",
+     "Some converge for all $x$, for example $\\sum \\frac{x^n}{n!}$.",
+     "Right: there only $c_0$ is left.",
+     "Partial sums are polynomials. The sum need not be one."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-15",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which value of $x$ is $\\sum_{n=0}^\\infty c_n(2x + 7)^n$ certain to converge, whatever the numbers $c_n$ are? Give the exact value.",
+   "why": {
+    "correct": "$2x + 7 = 2\\left(x + \\frac{7}{2}\\right)$, so this is a power series with center $-\\frac{7}{2}$. There all terms after the first are 0."
+   },
+   "expr": {
+    "answer": "-7/2",
+    "mistakes": [
+     {
+      "expr": "-7",
+      "why": "Solve $2x + 7 = 0$. The factor 2 matters."
+     },
+     {
+      "expr": "7/2",
+      "why": "The sign: $2x + 7 = 0$ gives a negative $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-16",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does convergence at a point pass to closer points? Take the center 0 and let the series converge at x = 5.",
+   "why": {
+    "correct": "Direct comparison then gives absolute convergence at 4."
+   },
+   "specific": {
+    "frame": "At x = 5 the terms go to 0, so from some place on their size is ___. At x = 4 the n-th term is the one at 5 times ___. So the sizes at 4 stay below those of ___.",
+    "slots": {
+     "a": {
+      "label": "Bound",
+      "options": [
+       "less than 1",
+       "less than 4/5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Terms that go to 0 are soon below 1. The number 4/5 comes in with the next step."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "(4/5)ⁿ",
+       "4/5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each of the n factors x changes from 5 to 4, so the quotient appears n times."
+      }
+     },
+     "c": {
+      "label": "Ceiling",
+      "options": [
+       "a geometric series with the ratio 4/5",
+       "the harmonic series"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That series diverges. It would be no help as a ceiling."
+      }
+     }
+    },
+    "model": "From some place on the sizes at 5 are less than 1. The n-th term at 4 is the one at 5 times (4/5)ⁿ. So the sizes at 4 stay below a geometric series with the ratio 4/5, and that converges."
+   }
+  },
+  {
+   "id": "ccl-power-series-17",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A power series with center 0 has $c_n = \\frac{(-1)^n}{n!}$. Write its partial sum with the powers up to $x^3$.",
+   "why": {
+    "correct": "$c_0 = 1$, $c_1 = -1$, $c_2 = \\frac{1}{2}$, $c_3 = -\\frac{1}{6}$."
+   },
+   "expr": {
+    "answer": "1-x+x^2/2-x^3/6",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "1-x+x^2/2-x^3/3",
+      "why": "The coefficient $c_3$ has $3! = 6$ below, not 3."
+     },
+     {
+      "expr": "1+x+x^2/2+x^3/6",
+      "why": "The factor $(-1)^n$ makes the odd coefficients negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-series-18",
+   "unit": "power-taylor-series",
+   "topic": "power-series",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Written with powers of $x - 1$, the polynomial $x^2$ is $1 + 2(x - 1) + (x - 1)^2$. Why is this a power series?",
+   "options": [
+    "It is not, since it stops",
+    "Because its graph is a parabola",
+    "Because $x^2$ has two different centers, 0 and 1",
+    "Its coefficients are 1, 2, 1, 0, 0, …"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A power series may end.",
+    "options": [
+     "Coefficients may be 0. From $n = 3$ on they all are.",
+     "The shape of the graph does not matter here.",
+     "Any number can be the center. That is a choice.",
+     "Right: a polynomial is a power series with finitely many coefficients that are not 0."
+    ]
+   }
+  }
+ ]
+}
