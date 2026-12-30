@@ -35,8 +35,9 @@ the reader's own numbers. Supplements: evidence and safety, never a dose to take
 **Eating disorders, suicide, substance use (all three courses).** Warning signs in general words, causes, treatment that works, how to help, and where to get help (988 in the US). Never
 weights, calorie amounts, methods, or tips that could be copied; no data sets, calculations or cases built on them. If a safety check stops you, skip the topic and say so.
 
-**Web:** at most 15 searches an author (the session has 1,000 for everyone). Open with WebFetch only an address your own WebSearch returned, exactly as returned; if it is refused, use another source or
-list the fact as not confirmed. Spend searches on health facts, statistics and study results first, then on lookalikes of written problems.
+**Web (changed 2026-12-30, 12:00): WebSearch only, at most 15 searches an author. Never use WebFetch or any other web tool:** opening a page stops you until the owner answers a prompt.
+Judge a fact from the text in the search results and name that source; if the results do not settle it, soften or drop the claim, or list it as not confirmed. Spend searches on health facts,
+statistics and study results first. Keep 3 for lookalikes of your written problems.
 **Shared folder:** ten authors commit here at once. Commit only your own paths, never `git add -A`, never push, stash, reset or switch branches. Never add, rename or reorder a topic: ask in your reply.
 Map edits go through `concepts(...)` (it locks the file) or a short script holding the same lock.
 **Outline file:** read `docs/college-courses-4-reviews/<key>-outline.md` before you write: the points each topic must fold in, the order traps and the dated reference facts. Its `everydayWords` are
@@ -120,3 +121,5 @@ From the first author (chapters 1 and 2, 2026-12-30).
   registered dietitian, subclinical deficiency, 24-hour recall, EAR, RDA, AI, UL, CDRR, AMDR, added sugars, whole and refined grain, Daily Value, serving size, nutrient density.
 - **Quote guidelines with their years.** Current: Dietary Guidelines for Americans, 2025-2030 (January 2026). Protein 1.2 to 1.6 g per kg is in the guidelines; the RDA is still 0.8. Daily Values: FDA table
   in `nutrition-facts-label`. A DV is not an RDA. MyPlate was not formally ended, and the new pyramid has replaced it as the lead picture.
+**From the first authors:** `college_overlap.py` prints mostly stock phrases: read the longest runs first. The content check does not read written problems of unpublished chapters: run `checkFrq` and the
+term order scan on yours directly. If a map or check file has another author's uncommitted edit, commit only your paths and leave it. A second author's term that you need: use plain words.
