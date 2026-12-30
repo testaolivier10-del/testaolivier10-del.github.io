@@ -183,9 +183,9 @@
    "q": "When is barrel 2 empty, by this model?",
    "stimulus": "improper-discontinuity-s1",
    "options": [
-    "After about 276 minutes, twice the time for the first 99 cm",
+    "After twice the time that the first 99 cm take",
     "Never: $30\\ln\\frac{100}{a}$ grows without bound as $a \\to 0^+$",
-    "After 138 minutes, since the last centimeter hardly counts",
+    "Right after the first 99 cm, since the last centimeter hardly counts",
     "It has no answer, since the time is negative near 0"
    ],
    "correct": 1,
@@ -280,7 +280,7 @@
    "q": "What follows for row 2?",
    "stimulus": "improper-discontinuity-s2",
    "options": [
-    "It diverges, since $\\ln(1 - b) \\to -\\infty$ as $b \\to 1^-$",
+    "It diverges, since the left piece goes to $-\\infty$ as $b \\to 1^-$",
     "The value is $\\ln 8$, since the infinite parts on the two sides of 1 cancel each other",
     "The value is 0, since the function is odd",
     "It converges, but the right piece is needed for the value"
@@ -357,12 +357,12 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "Let $p \\lt 1$. Find $\\int_0^1 \\frac{1}{x^p}\\,dx$ in terms of $p$.",
+   "q": "Let $p \\lt 1$. Find $\\int_0^4 \\frac{1}{x^p}\\,dx$ in terms of $p$.",
    "why": {
-    "correct": "$\\Big[\\frac{x^{1 - p}}{1 - p}\\Big]_a^1 = \\frac{1 - a^{1 - p}}{1 - p}$. The exponent $1 - p$ is positive, so $a^{1 - p} \\to 0$."
+    "correct": "$\\Big[\\frac{x^{1 - p}}{1 - p}\\Big]_a^4 = \\frac{4^{1 - p} - a^{1 - p}}{1 - p}$. The exponent $1 - p$ is positive, so $a^{1 - p} \\to 0$. What is left is $\\frac{4^{1 - p}}{1 - p}$."
    },
    "expr": {
-    "answer": "1/(1-p)",
+    "answer": "4^(1-p)/(1-p)",
     "lhs": "=",
     "vars": [
      "p"
@@ -373,12 +373,16 @@
     ],
     "mistakes": [
      {
-      "expr": "1/(p-1)",
-      "why": "That is the value from 1 to infinity for $p \\gt 1$. For $p \\lt 1$ it would be negative."
+      "expr": "1/(1-p)",
+      "why": "That is the value for the upper limit 1."
      },
      {
-      "expr": "1-p",
-      "why": "Dividing by the new exponent puts it below the line."
+      "expr": "4^(1-p)/(p-1)",
+      "why": "The area is positive. For $p \\lt 1$ the denominator $1 - p$ is positive."
+     },
+     {
+      "expr": "4^(1-p)",
+      "why": "Divide by the new exponent, $1 - p$."
      }
     ]
    }
