@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "alcohol-health-s1": {
+   "kind": "quantitative",
+   "title": "Of 100 women, of 100 men",
+   "text": "The US Surgeon General wrote in 2025 about alcohol and cancer. The table shows how many out of 100 people get one of the cancers linked to alcohol by age 80.",
+   "source": "US Surgeon General, Alcohol and Cancer Risk (2025), from an Australian cohort",
+   "table": {
+    "caption": "Risk of an alcohol-related cancer up to age 80",
+    "cols": [
+     "Drinks",
+     "Women (of 100)",
+     "Men (of 100)"
+    ],
+    "rows": [
+     [
+      "Less than 1 a week",
+      "16.5",
+      "10.0"
+     ],
+     [
+      "1 a day",
+      "19.0",
+      "11.4"
+     ],
+     [
+      "2 a day",
+      "21.8",
+      "13.1"
+     ]
+    ]
+   }
+  },
+  "alcohol-health-s2": {
+   "kind": "quantitative",
+   "title": "Who are the nondrinkers?",
+   "text": "An invented cohort of 6,000 adults is followed for 10 years.",
+   "invented": true,
+   "table": {
+    "caption": "Drinking and deaths in a cohort (invented data for practice)",
+    "cols": [
+     "Group at the start",
+     "People",
+     "Deaths in 10 years"
+    ],
+    "rows": [
+     [
+      "Never drank",
+      "2,000",
+      "40"
+     ],
+     [
+      "Used to drink and stopped",
+      "1,000",
+      "60"
+     ],
+     [
+      "Light drinkers",
+      "3,000",
+      "63"
+     ]
+    ]
+   }
+  },
+  "alcohol-health-s3": {
+   "kind": "quantitative",
+   "title": "Three visits to a clinic",
+   "text": "A doctor asks each adult about alcohol. All three are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Drinking in the past week (invented data for practice)",
+    "cols": [
+     "Person",
+     "Standard drinks",
+     "Other facts"
+    ],
+    "rows": [
+     [
+      "Mr. Pham",
+      "2 on Saturday, none on other days",
+      "Feels well"
+     ],
+     [
+      "Ms. Reyes",
+      "6 on Friday evening, none on other days",
+      "Fell on the stairs last month"
+     ],
+     [
+      "Mr. Kovac",
+      "4 to 5 each evening",
+      "Has tried to stop twice; shakes and sweats when he does"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-alcohol-health-1",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which kind of liver damage from alcohol can go away fully if a person stops drinking?",
+   "options": [
+    "Cirrhosis",
+    "Liver cancer",
+    "Severe scars around the liver",
+    "Extra fat in the liver"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first stage gives few signs, so many people do not know about it.",
+    "options": [
+     "The scars do not go away fully, though stopping still helps.",
+     "It needs treatment and does not go away by itself.",
+     "Scars stay to a large degree.",
+     "Right: it often clears within weeks without alcohol."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-2",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many cases per 100 women does the risk rise from less than one drink a week to two a day?",
+   "stimulus": "alcohol-health-s1",
+   "why": {
+    "correct": "$21.8 - 16.5 = 5.3$ more women out of 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21.8,
+      16.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        19.0,
+        16.5
+       ]
+      },
+      "why": "That is the step to one drink a day. Use the line for two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-3",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent is the risk of men higher at two drinks a day than at less than one a week?",
+   "stimulus": "alcohol-health-s1",
+   "why": {
+    "correct": "$\\frac{13.1 - 10.0}{10.0} \\times 100 = 31\\%$ higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      10.0,
+      13.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.1,
+        10.0
+       ]
+      },
+      "why": "That is the difference in cases per 100. Divide it by 10.0 to get the percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-4",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says \"Two drinks a day raise the cancer risk of men by 31%\". What should a reader ask for?",
+   "stimulus": "alcohol-health-s1",
+   "options": [
+    "The brand of the drinks",
+    "The risk in cases per 100",
+    "The number of hospitals in the country",
+    "The price of one drink"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A relative number needs its starting point.",
+    "options": [
+     "Ethanol is what counts, whatever the brand.",
+     "Right: from 10 to 13 in 100 says more than 31% alone.",
+     "That says nothing about the size of this risk.",
+     "The price does not change what the number means."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-5",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does the table show that alcohol is the cause?",
+   "stimulus": "alcohol-health-s1",
+   "options": [
+    "Yes, since the numbers rise in each line",
+    "No, since cancer has just one cause",
+    "Not by itself, but other evidence fits",
+    "No, since cohort studies are worthless"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The World Health Organization lists alcohol as a proven cause of cancer in humans.",
+    "options": [
+     "A rising line can also come from a confounder.",
+     "Cancers have many causes, and alcohol can be one of them.",
+     "Right: the pattern is the same in many studies, and lab work shows how acetaldehyde damages DNA.",
+     "They are weaker than trials for showing cause, and still useful."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-6",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper puts the first two groups together as \"nondrinkers\". How many deaths per 1,000 people does it find among them?",
+   "stimulus": "alcohol-health-s2",
+   "why": {
+    "correct": "$40 + 60 = 100$ deaths in 3,000 people. That is $\\frac{100}{3000} \\times 1000 = 33$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      100,
+      3000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        40,
+        2000,
+        1000
+       ]
+      },
+      "why": "That is for people who never drank. Add those who stopped."
+     },
+     {
+      "value": 100,
+      "why": "That is the count of deaths. Divide by 3,000 people and multiply by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-7",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many deaths per 1,000 were there among light drinkers?",
+   "stimulus": "alcohol-health-s2",
+   "why": {
+    "correct": "$\\frac{63}{3000} \\times 1000 = 21$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      63,
+      3000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That is the count. The group has 3,000 people, so divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-8",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The paper concludes that light drinking protects. What is the main flaw?",
+   "stimulus": "alcohol-health-s2",
+   "options": [
+    "Many former drinkers stopped because they were ill",
+    "The study should have used animals",
+    "The light drinkers are the largest group",
+    "Ten years is too long for such a study"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the sick quitter effect.",
+    "options": [
+     "Right: next to people who never drank, with 20 per 1,000, the light drinkers have no advantage.",
+     "Animals would not solve this problem.",
+     "Rates take the size of a group into account.",
+     "Long follow-up is a strength."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-9",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would be the fairest comparison in this cohort?",
+   "stimulus": "alcohol-health-s2",
+   "options": [
+    "Light drinkers with those who stopped",
+    "People who stopped with the people who had not started",
+    "The drinkers with the national average",
+    "Light drinkers with those who never drank"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even this comparison can be confounded, for example by income.",
+    "options": [
+     "Those who stopped are often ill for other reasons.",
+     "That leaves the light drinkers out.",
+     "The average mixes all the groups.",
+     "Right: neither group includes people who quit because of illness."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-10",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose pattern is binge drinking but not heavy drinking by the CDC numbers?",
+   "stimulus": "alcohol-health-s3",
+   "options": [
+    "Mr. Pham",
+    "Ms. Reyes",
+    "Mr. Kovac",
+    "Nobody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The total of a week can hide a risky evening.",
+    "options": [
+     "Two drinks on one occasion are below the line of 5 for men.",
+     "Right: 6 on one occasion is above 4, and 6 in a week is below 8.",
+     "28 to 35 drinks a week is heavy drinking as well.",
+     "Compare the drinks of one evening with 4 for women."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-11",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mr. Kovac wants to stop tomorrow, on his own. What is the most important point?",
+   "stimulus": "alcohol-health-s3",
+   "options": [
+    "He should have medical help to stop",
+    "He should switch from liquor to beer",
+    "He should wait until he feels ready",
+    "He should prove his strength by doing it alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the US, 1-800-662-4357 is a free line for finding treatment, day and night.",
+    "options": [
+     "Right: with his signs, stopping suddenly can bring on seizures and can be deadly.",
+     "Ethanol is ethanol. His body is used to it in any drink.",
+     "He wants to stop now, and help works.",
+     "This is a medical condition, not a test of character."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-12",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mr. Kovac eats little. Which deficiency is he most at risk of, and what can it harm?",
+   "stimulus": "alcohol-health-s3",
+   "options": [
+    "Vitamin C; his hearing",
+    "Sodium; his skin",
+    "Thiamin; his brain",
+    "Fluoride; his heart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Severe lack of thiamin can damage memory for good. In hospital it is given early.",
+    "options": [
+     "Alcohol is not known for this pair.",
+     "That is not the typical problem here.",
+     "Right: he eats little of it, absorbs it poorly, and the brain needs it to use glucose.",
+     "Fluoride has no such link."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-13",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the stages of liver damage in order.",
+   "why": {
+    "correct": "Stopping helps at every stage, and most at the first."
+   },
+   "specific": {
+    "frame": "First ___ collects in the liver cells. Then the tissue becomes ___. In the end ___ takes the place of working liver.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "fat",
+       "sand"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing like that collects there. Alcohol slows the burning of fat."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "inflamed",
+       "stronger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Alcohol does not strengthen the liver. Immune cells attack damaged cells."
+      }
+     },
+     "c": {
+      "label": "In the end",
+      "options": [
+       "scar tissue",
+       "muscle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The liver does not turn into muscle."
+      }
+     }
+    },
+    "model": "First fat collects in the liver cells. Then the tissue becomes inflamed. In the end scar tissue takes the place of working liver."
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-14",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about alcohol and health fit the evidence today? Select all that apply.",
+   "options": [
+    "Alcohol raises the risk of breast cancer",
+    "Red wine is good for the heart, so doctors tell people to start drinking",
+    "Beer does not harm the liver",
+    "Less alcohol means less risk"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Older studies saw a benefit of light drinking for the heart. Better designs shrink it or remove it.",
+    "options": [
+     "Right: the risk begins to rise at low amounts.",
+     "Not right: no major health body tells anyone to start.",
+     "Not right: ethanol harms it, whatever the drink.",
+     "Right: this is how the guidelines of 2025 to 2030 put it as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-15",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 178,000 people die each year in the US from excessive alcohol use, and about 61,000 of these deaths follow from drinking too much on one occasion (CDC, 2020 to 2021). What percent is that?",
+   "why": {
+    "correct": "$\\frac{61000}{178000} \\times 100 = 34\\%$, about one in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      61,
+      178
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        117,
+        178
+       ]
+      },
+      "why": "That is the share from drinking over many years. The question asks for the other part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-16",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A review compares light drinkers with people who never drank and finds a risk ratio for death of 0.99, with a 95% range from 0.95 to 1.03. What does this say?",
+   "options": [
+    "Light drinking cuts deaths by 99%",
+    "No clear difference was found",
+    "Light drinking raises deaths by 3% for sure",
+    "The review is worthless, since the range is so narrow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A risk ratio of 1 means no difference between the groups. (Invented review.)",
+    "options": [
+     "A risk ratio of 0.99 means almost the same risk.",
+     "Right: the range includes 1, so a small benefit and a small harm are both possible.",
+     "The value 1.03 is just the upper end of the range.",
+     "A narrow range means a precise result."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-health-17",
+   "unit": "metabolism",
+   "topic": "alcohol-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is advised to drink no alcohol at all? Select all that apply.",
+   "options": [
+    "People who are pregnant",
+    "People who eat a varied diet",
+    "People about to drive",
+    "People over 40"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The list also has people under 21 in the US, people who take certain medicines, and people who cannot control how much they drink.",
+    "options": [
+     "Right: alcohol can harm the brain of the unborn child, and no safe amount is known.",
+     "Not right: this alone is no reason.",
+     "Right: driving gets worse well below the legal limit.",
+     "Not right: age 40 is no such line, though older bodies handle alcohol less well."
+    ]
+   }
+  }
+ ]
+}
