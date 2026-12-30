@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "bronfenbrenner-s1": {
+   "kind": "text",
+   "title": "A year with Tendai, 8",
+   "source": "Invented case for practice",
+   "passage": "Tendai lives with his father and sister. In September the factory where his father works moves him to the late shift, so his sister now makes dinner. His teacher and his father write to each other in a small notebook each week. In winter the parliament makes school lunch free for everyone. In spring his grandmother dies, a year after his parents' divorce. On Saturdays he plays drums in a band of children."
+  },
+  "bronfenbrenner-s2": {
+   "kind": "quantitative",
+   "title": "Moving to another neighborhood",
+   "text": "In the 1990s a United States program gave families in very poor neighborhoods a chance, by lottery, to move to a less poor one with a housing voucher. Years later economists looked at what the children earned in their mid-twenties. Children in the control group whose families joined when the children were under 13 earned 11,270 dollars a year on average. Those of the same age whose families moved with the voucher earned 3,477 dollars more. For children older than 13 at the time of the lottery there was no gain, and perhaps a small loss.",
+   "source": "Chetty, Hendren and Katz, 2016 (National Bureau of Economic Research working paper 21156)",
+   "table": {
+    "caption": "Moving to Opportunity",
+    "cols": [
+     "Group",
+     "Mean yearly income in the mid-twenties"
+    ],
+    "rows": [
+     [
+      "Under 13, control group",
+      "11,270 dollars"
+     ],
+     [
+      "Under 13, moved with the voucher",
+      "14,747 dollars"
+     ]
+    ]
+   }
+  },
+  "bronfenbrenner-s3": {
+   "kind": "quantitative",
+   "title": "A law about shift plans",
+   "text": "City A passes a law: shops have to tell workers their hours two weeks ahead. City B, close by, has no such law. Researchers ask parents of children of 6 to 10 how many evenings a week the family eats together.",
+   "invented": true,
+   "table": {
+    "caption": "Family dinners a week (invented data for practice)",
+    "cols": [
+     "City",
+     "Before the law",
+     "One year later"
+    ],
+    "rows": [
+     [
+      "A",
+      "2.8",
+      "3.9"
+     ],
+     [
+      "B",
+      "2.9",
+      "3.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-bronfenbrenner-1",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question tells an exosystem from a microsystem?",
+   "options": [
+    "Is the setting large or small?",
+    "Is the effect on the child good or bad?",
+    "Is the child ever part of the setting?",
+    "Does the setting change over time?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In it: micro. Affected from outside: exo.",
+    "options": [
+     "A family of ten and a tiny office can be either.",
+     "Both kinds can help or harm.",
+     "Right: a microsystem holds the child, and an exosystem does not.",
+     "Each setting can change. Time is the chronosystem."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-2",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which system does the father's factory belong to, from Tendai's point of view?",
+   "stimulus": "bronfenbrenner-s1",
+   "options": [
+    "Microsystem",
+    "Exosystem",
+    "Mesosystem",
+    "Macrosystem"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Follow the effect: factory, father's hours, Tendai's dinner.",
+    "options": [
+     "Tendai is not part of the factory.",
+     "Right: he never goes there, and its shift plan changes his evenings.",
+     "That is a link between two settings in which he takes part.",
+     "That is the society as a whole, with its laws and values."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-3",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the notebook that goes between the teacher and the father?",
+   "stimulus": "bronfenbrenner-s1",
+   "options": [
+    "A chronosystem",
+    "A microsystem of its own",
+    "An exosystem, since adults write in it",
+    "A mesosystem"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Meso means middle: the link between two microsystems.",
+    "options": [
+     "That is about time and change.",
+     "A microsystem is a setting with the child in it, such as the home.",
+     "It connects two settings in which Tendai takes part.",
+     "Right: it links home and school."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-4",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort three more facts of the year.",
+   "stimulus": "bronfenbrenner-s1",
+   "why": {
+    "correct": "Some authors place a single law in the exosystem, because a parliament is an institution, and the values behind it in the macrosystem. Give your reason."
+   },
+   "specific": {
+    "frame": "The band on Saturdays is a ___. Free lunch by law comes from the ___. The divorce and the death within one year belong to the ___.",
+    "slots": {
+     "a": {
+      "label": "The band",
+      "options": [
+       "microsystem",
+       "exosystem",
+       "macrosystem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tendai plays in the band himself.",
+       "2": "A band of children is not a whole society."
+      }
+     },
+     "b": {
+      "label": "The law",
+      "options": [
+       "macrosystem",
+       "mesosystem",
+       "microsystem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A law is not a link between two of his settings.",
+       "2": "The lunch table is one. The law comes from far above."
+      }
+     },
+     "c": {
+      "label": "Events in time",
+      "options": [
+       "chronosystem",
+       "exosystem",
+       "mesosystem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These events touch him directly.",
+       "2": "They are changes over time and not links between settings."
+      }
+     }
+    },
+    "model": "The band on Saturdays is a microsystem. Free lunch by law comes from the macrosystem. The divorce and the death within one year belong to the chronosystem."
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-5",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the income of the younger movers higher than that of the control group?",
+   "stimulus": "bronfenbrenner-s2",
+   "why": {
+    "correct": "$\\frac{3477}{11270} = 0.31$, or 31%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      11270,
+      14747
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3477,
+        14747
+       ]
+      },
+      "why": "You divided by the income of the movers. Compare with the control group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-6",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Age at the move made a difference. Which part of Bronfenbrenner's theory does this bring in?",
+   "stimulus": "bronfenbrenner-s2",
+   "options": [
+    "The chronosystem: when a change comes matters",
+    "The macrosystem: laws and values changed with the move",
+    "The mesosystem: parents and teachers wrote to each other",
+    "The exosystem: the children did not take part in the move"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same change can help at 8 and disturb at 15.",
+    "options": [
+     "Right: years spent in the new place add up, and a move in the teens cuts friendships.",
+     "The families stayed in the same country and culture.",
+     "The program did not deal with this link.",
+     "They moved too, and their own settings changed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-7",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the lottery so useful for the question \"Do neighborhoods matter?\"",
+   "stimulus": "bronfenbrenner-s2",
+   "options": [
+    "It gave the vouchers to the families who needed them most",
+    "It made movers and stayers alike at the start, on average",
+    "It made sure that the families stayed in the new place",
+    "It hid the purpose of the program from the families"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is random assignment, used on a whole setting.",
+    "options": [
+     "A lottery does not look at need.",
+     "Right: without it, families who manage to move may differ from those who stay.",
+     "Families were free to move again.",
+     "They knew that it was about housing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-8",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more dinners a week can be credited to the law, if City B shows what would have happened without it?",
+   "stimulus": "bronfenbrenner-s3",
+   "why": {
+    "correct": "City A gained $3.9 - 2.8 = 1.1$ and City B $3.1 - 2.9 = 0.2$. The difference is 0.9 dinners a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.9,
+        2.8
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        3.1,
+        2.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 1.1,
+      "why": "That is the whole gain in City A. City B gained a little without a law."
+     },
+     {
+      "value": 0.8,
+      "why": "That compares the two cities one year later. They did not start at the same point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-9",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the path of this effect through the systems.",
+   "stimulus": "bronfenbrenner-s3",
+   "options": [
+    "Microsystem to exosystem to macrosystem",
+    "Mesosystem to microsystem to chronosystem",
+    "Macrosystem to exosystem to microsystem",
+    "Exosystem to macrosystem to mesosystem"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What happens far away reaches a child through someone or something close by.",
+    "options": [
+     "That runs from the child outward. Here the law comes first.",
+     "A law is not a link between home and school.",
+     "Right: the law changes the shop, and the shop changes the dinner table.",
+     "The shop did not make the law."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-10",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this study weaker than one with a lottery?",
+   "stimulus": "bronfenbrenner-s3",
+   "options": [
+    "Two cities have too few families for a comparison",
+    "Family dinners are of no importance for children",
+    "The parents in both cities were asked twice",
+    "City A chose the law, so the cities may differ in other ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a quasi-experiment. City B helps, but it cannot rule out everything.",
+    "options": [
+     "A city has a great many families.",
+     "That is a judgment about the measure. It is not the weak point of the design.",
+     "Asking twice is a strength here.",
+     "Right: something else may have changed in City A in the same year."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-11",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are mesosystem links for a 4-year-old? Select all that apply.",
+   "options": [
+    "Her grandmother and her preschool teacher plan her first weeks together",
+    "Her mother argues with her boss about overtime",
+    "Her country raises the age at which school starts",
+    "A friend from preschool comes to play at her home"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A mesosystem link has one of the child's own settings at each end.",
+    "options": [
+     "Right: home and preschool, both her own settings, are connected.",
+     "Not one: the office is not a setting of the child, so this is the exosystem.",
+     "Not one: that comes from the macrosystem.",
+     "Right: the friend joins the two settings."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-12",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For Noor, who is 9, her father's bakery is a microsystem. For her classmate Per it is an exosystem of his friend's family at most. How can both be right?",
+   "options": [
+    "The map is drawn from one person's point of view",
+    "One of them has probably mixed up two of the systems",
+    "A bakery changes its system when it grows larger",
+    "Systems are a matter of taste, so any answer will do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Name the person first, then the system.",
+    "options": [
+     "Right: Noor helps in the bakery each Saturday, and Per has never been inside.",
+     "Each has it right for the child in question.",
+     "Size does not decide it.",
+     "There is a clear test: does this child take part?"
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-13",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two parents with a new work schedule have 95 minutes with their children on a weekday evening. Before it was 125 minutes. By what percent did the time fall? Write the setup, then the number.",
+   "why": {
+    "correct": "$\\frac{125 - 95}{125} \\times 100 = 24\\%$. A change in an exosystem, measured in the microsystem."
+   },
+   "setup": {
+    "answer": "(125 - 95)/125*100",
+    "mistakes": [
+     {
+      "expr": "(125 - 95)/95*100",
+      "why": "You divided by the new time. Compare with the time before."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         125,
+         95
+        ]
+       },
+       125
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-14",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bronfenbrenner later called his theory bioecological. What did he want to stress? Select all that apply.",
+   "options": [
+    "That families matter less than laws",
+    "That the person, with body and temper, is part of the picture",
+    "That animals develop in the same systems",
+    "That the order of the rings is fixed by biology"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "His later formula has four parts: process, person, context and time.",
+    "options": [
+     "Not this: he saw what happens close to the child as the engine.",
+     "Right: a child is not just a point in the middle, but brings something along and acts on others.",
+     "Not this: the theory is about people.",
+     "Not this: the rings describe settings and not organs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-15",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is the best example of a proximal process?",
+   "options": [
+    "A boy and his aunt cook together each Sunday, and he does more each time",
+    "A boy is taken once to a famous museum by his school",
+    "A boy lives in a city with twenty libraries and three theaters",
+    "A boy's family has a higher income than most"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bronfenbrenner's rule of thumb: a child needs steady, more and more complex activity with someone who is committed to him.",
+    "options": [
+     "Right: regular, over a long time, and growing more complex.",
+     "Once is not enough, however fine the museum.",
+     "That is a feature of the place. It works if someone uses it with him.",
+     "Money makes many things easier, and it is not itself an exchange."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-16",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A school wants to raise reading scores and sends a leaflet to each home. Scores do not move. What would Bronfenbrenner most likely say?",
+   "options": [
+    "Reading depends on the child, so settings do not matter for it",
+    "A leaflet changes little in what adults and children do together each day",
+    "The leaflet should have come from the government and not from the school",
+    "Leaflets work in the exosystem but not in the mesosystem"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask of any program: what will be different on a Tuesday evening?",
+    "options": [
+     "He would say the reverse.",
+     "Right: what counts are the regular exchanges close to the child.",
+     "The sender is not the main point.",
+     "The leaflet is a thin link between school and home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bronfenbrenner-17",
+   "unit": "development-theories",
+   "topic": "bronfenbrenner",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a survey, 64% of children whose parents and teachers were in touch each month did their homework regularly, against 40% of the others. In a school of 350 children, 150 had monthly contact. How many children in the school did their homework regularly?",
+   "why": {
+    "correct": "$0.64 \\times 150 = 96$ and $0.40 \\times 200 = 80$, together 176 children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.64,
+        150
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 182,
+      "why": "You averaged the two percents, 52% of 350. The groups differ in size."
+     },
+     {
+      "value": 96,
+      "why": "Those are the children with monthly contact. Add the other 200."
+     }
+    ]
+   }
+  }
+ ]
+}
