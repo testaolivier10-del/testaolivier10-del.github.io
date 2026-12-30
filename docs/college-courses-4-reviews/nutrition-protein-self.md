@@ -1,6 +1,6 @@
 # Nutrition chapter 6, protein: author's report (2026-12-30)
 
-All 11 topics written, 17 questions each (187), 17 figures, 2 written problems: `frq-protein-millet-and-cowpeas` and `frq-protein-after-the-accident`
+All 11 topics written, 17 questions each (187), 18 figures, 2 written problems: `frq-protein-millet-and-cowpeas` and `frq-protein-after-the-accident`
 (9 points each). Content check, order check and `checkFrq`: ok. Every figure was looked at. Every calculated key was printed beside the arithmetic in its
 explanation. No blind second solve.
 
