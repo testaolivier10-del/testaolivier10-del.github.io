@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "adolescence-psych-s1": {
+   "kind": "quantitative",
+   "title": "Two systems, two timetables",
+   "text": "A team tests 600 people aged 10 to 30. One questionnaire measures the liking for strong new experiences. A computer task measures how well a person can hold back a ready answer. Both are scaled from 0 to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Mean scores by age group (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Liking for strong experiences",
+     "Holding back a ready answer"
+    ],
+    "rows": [
+     [
+      "10 to 12",
+      "42",
+      "44"
+     ],
+     [
+      "13 to 15",
+      "68",
+      "52"
+     ],
+     [
+      "16 to 18",
+      "74",
+      "61"
+     ],
+     [
+      "19 to 22",
+      "63",
+      "74"
+     ],
+     [
+      "23 to 30",
+      "49",
+      "83"
+     ]
+    ]
+   }
+  },
+  "adolescence-psych-s2": {
+   "kind": "quantitative",
+   "title": "Who is watching?",
+   "text": "In an invented study 200 people aged 12 to 30 play a game that pays out for taking chances. Each person plays once alone and once while two friends of the same age watch from the next room. The score is the number of chances taken out of 40.",
+   "invented": true,
+   "table": {
+    "caption": "Mean number of chances taken out of 40 (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Alone",
+     "Friends watching"
+    ],
+    "rows": [
+     [
+      "12 to 14",
+      "14",
+      "23"
+     ],
+     [
+      "15 to 17",
+      "15",
+      "24"
+     ],
+     [
+      "18 to 21",
+      "16",
+      "19"
+     ],
+     [
+      "22 to 30",
+      "15",
+      "15"
+     ]
+    ]
+   }
+  },
+  "adolescence-psych-s3": {
+   "kind": "text",
+   "title": "Four answers to one question",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Four students of 19 are asked what they want to do with their lives.</p><p><b>Ines:</b> \"Nursing. I spent a year thinking about it, worked in a care home, hated parts of it, and chose it anyway.\"</p><p><b>Jonah:</b> \"Law. My father is a lawyer, his father was a lawyer. I have never thought about anything else.\"</p><p><b>Kiri:</b> \"No idea. I am trying three different jobs this year and reading about two more.\"</p><p><b>Luc:</b> \"No idea, and I do not think about it.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-adolescence-psych-1",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a secondary sex characteristic?",
+   "options": [
+    "The testes",
+    "The pituitary gland",
+    "A deepening voice",
+    "The ovaries"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Primary means the organs themselves. Secondary means the rest of the changes.",
+    "options": [
+     "Those are reproductive organs, so they are primary.",
+     "It sets puberty going with hormones, and it is not a sex characteristic.",
+     "Right: it comes with puberty and is not needed for reproduction.",
+     "Those are reproductive organs, so they are primary."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-2",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which age group is the gap between the two scores largest, and how large is it?",
+   "stimulus": "adolescence-psych-s1",
+   "why": {
+    "correct": "For 13 to 15 the gap is $68 - 52 = 16$ points, larger than at any other age."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the gap at 16 to 18, which is $74 - 61$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-3",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the holding back score rise from the 13 to 15 group to the 23 to 30 group?",
+   "stimulus": "adolescence-psych-s1",
+   "why": {
+    "correct": "$(83 - 52)/52 = 0.596$, a rise of about 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        83,
+        52
+       ]
+      },
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the rise in points. Divide it by the starting score of 52."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-4",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which account do these data fit best?",
+   "stimulus": "adolescence-psych-s1",
+   "options": [
+    "Control stays flat across these age groups",
+    "Two systems that mature on different schedules",
+    "Liking for strong experiences keeps rising right through adult life",
+    "Teenagers are poor at judging risks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the dual systems model. It explains why the gap, and not either system alone, matters.",
+    "options": [
+     "It rises from 44 to 83 across the table.",
+     "Right: liking for strong experiences peaks in the teens, and control keeps rising into the twenties.",
+     "It falls after the late teens.",
+     "The table says nothing about judging risks, and teenagers rate many risks about as adults do."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-5",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A columnist writes, \"Teenagers take risks because they think they are immortal.\" How do these data bear on that?",
+   "stimulus": "adolescence-psych-s1",
+   "options": [
+    "They refute any role for the brain in risk taking",
+    "They support it, since the 13 to 15 group scores lowest on control",
+    "They show that teenagers do not enjoy strong experiences",
+    "They point to a gap in timing rather than to a belief"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Knowing a risk and acting on that knowledge in the moment are two different things.",
+    "options": [
+     "They are about two psychological systems that mature at different rates.",
+     "That group does not score lowest; the 10 to 12 group does.",
+     "That score peaks in the teens.",
+     "Right: nothing here measures a belief, and surveys find teenagers often rate risks as high or higher than adults do."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-6",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in the law would this model support for new drivers?",
+   "stimulus": "adolescence-psych-s1",
+   "options": [
+    "Raising the pass mark on the written test",
+    "Longer lessons in naming traffic signs",
+    "Limiting passengers of the same age for the first months",
+    "Nothing, since the control system matures at its own pace"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Graduated licensing systems of this kind are linked to fewer crashes among young drivers.",
+    "options": [
+     "Teenagers answer such tests about as well as adults.",
+     "Knowledge of signs is not what is missing.",
+     "Right: the risk rises most when peers are present, so the rule targets the situation.",
+     "Rules can change the situations in which the gap matters."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-7",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more chances did the 12 to 14 group take with friends watching?",
+   "stimulus": "adolescence-psych-s2",
+   "why": {
+    "correct": "$23 - 14 = 9$ more out of 40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      23,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "chances",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9.5,
+      "why": "That is near the figure for 15 to 17, which is $24 - 15$."
+     },
+     {
+      "value": 23,
+      "why": "That is the score with friends. Subtract the score alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-8",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the pattern across the four age groups?",
+   "stimulus": "adolescence-psych-s2",
+   "options": [
+    "Older people take more chances overall",
+    "Peers raise risk taking in the young groups and not in the oldest",
+    "Being watched raises risk taking in each group",
+    "Peers lower risk taking in each group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A study of this kind by Laurence Steinberg and Margo Gardner in 2005 gave much the same pattern, and a later version with brain scanning linked the peer effect in teenagers to reward areas.",
+    "options": [
+     "Scores alone are between 14 and 16 in every group.",
+     "Right: the gap shrinks from 9 to 0 as age rises.",
+     "The 22 to 30 group scored the same both times.",
+     "No group took fewer chances with friends watching."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-9",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each person played both alone and with friends. What does this design do for the comparison?",
+   "stimulus": "adolescence-psych-s2",
+   "options": [
+    "Each person is their own control",
+    "It rules out that the friends talked to the player",
+    "It makes the groups the same size",
+    "It removes any need for several age groups"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order of the two sessions should also be varied, or practice could be mistaken for a peer effect.",
+    "options": [
+     "Right: differences between people in daring cannot explain the gap.",
+     "Order and contact have to be controlled by other means.",
+     "That is settled by whom the team recruits.",
+     "The age groups are what the study is about."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-10",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion goes beyond these data?",
+   "stimulus": "adolescence-psych-s2",
+   "options": [
+    "The effect of friends shrinks with age",
+    "Teenagers are worse than adults at reasoning about danger",
+    "Friends of the same age matter more for younger players",
+    "Playing alone gives similar scores in each group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Stay with what was measured: chances taken, with and without an audience of friends.",
+    "options": [
+     "The gap falls from 9 to 0.",
+     "Right: the study measured behavior in a game, not reasoning.",
+     "This is what the table shows.",
+     "That is in the \"alone\" column."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-11",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name each identity status.",
+   "stimulus": "adolescence-psych-s3",
+   "why": {
+    "correct": "The four statuses come from crossing exploration with commitment. People move between them, and they can hold different statuses for work, beliefs and relationships."
+   },
+   "specific": {
+    "frame": "Ines is in ___. Jonah is in ___. Kiri is in ___. Luc is in ___.",
+    "slots": {
+     "a": {
+      "label": "Ines",
+      "options": [
+       "identity achievement",
+       "foreclosure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She explored for a year before she committed."
+      }
+     },
+     "b": {
+      "label": "Jonah",
+      "options": [
+       "foreclosure",
+       "identity achievement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He committed without exploring."
+      }
+     },
+     "c": {
+      "label": "Kiri",
+      "options": [
+       "moratorium",
+       "diffusion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She is actively exploring, which diffusion is not."
+      }
+     },
+     "d": {
+      "label": "Luc",
+      "options": [
+       "diffusion",
+       "moratorium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Moratorium means searching. He is not searching."
+      }
+     }
+    },
+    "model": "Exploring and then committing is achievement, committing without exploring is foreclosure, exploring without committing yet is moratorium, and doing neither is diffusion."
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-12",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Jonah and Ines both have a firm plan. Why does James Marcia’s scheme still place them differently?",
+   "stimulus": "adolescence-psych-s3",
+   "options": [
+    "One plan pays better than the other",
+    "One of them is more likely to finish the training",
+    "Only one of them examined other options first",
+    "One of them is a year older than the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A foreclosed commitment can be perfectly stable. It tends to be shaken harder when it is challenged.",
+    "options": [
+     "Pay is not part of the scheme.",
+     "The scheme does not predict that.",
+     "Right: the scheme asks about the search as well as the result.",
+     "Both are 19."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-13",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says that these four statuses fit a student who can try three jobs in a year, and fit less well a 19-year-old who supports a family. What is the best response?",
+   "stimulus": "adolescence-psych-s3",
+   "options": [
+    "The statuses are measured on a brain scan, so circumstances do not come into it",
+    "Fair: how much a person can explore depends on their circumstances",
+    "The critic misunderstands, since exploration costs nothing",
+    "Identity is settled by the age of 12, so the point does not matter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Erikson placed identity in the teenage years. In many countries the work of settling it now stretches well into the twenties.",
+    "options": [
+     "They come from interviews.",
+     "Right: the scheme came out of studies of college students in the United States.",
+     "Exploring takes time and money that not everyone has.",
+     "Identity work goes on for years and returns later in life."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-14",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Rosa, 14, is sure that everyone in the cafeteria noticed the mark on her sleeve. What is this an example of?",
+   "options": [
+    "The imaginary audience",
+    "The personal fable",
+    "Stranger anxiety",
+    "Foreclosure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "David Elkind described both of these. They fade as teenagers get more practice in taking other views.",
+    "options": [
+     "Right: her own attention to herself is projected onto everyone else.",
+     "That is the sense that her experience is unique.",
+     "That belongs to the first year of life.",
+     "That is about commitment without exploring."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-15",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 16-year-old says, \"Nobody has ever felt the way I feel about this.\" Which term fits?",
+   "options": [
+    "Moratorium",
+    "The imaginary audience",
+    "The personal fable",
+    "Egocentrism in Piaget’s preschool sense"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is worth saying that the feeling is not foolish. Many experiences of these years really are new to the person having them.",
+    "options": [
+     "That is a position on exploring and committing.",
+     "That is the sense of being watched.",
+     "Right: the sense that one’s own experience is without parallel.",
+     "That is a difficulty of the preschool years with other points of view."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-16",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about puberty and school is best supported?",
+   "options": [
+    "Teenagers need less sleep than children",
+    "Teenagers fall asleep late because they are lazy",
+    "School start times have no bearing on how much teenagers sleep",
+    "Teenagers’ body clocks shift later, so early classes cut into their sleep"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met the body clock in the chapter on consciousness. Puberty moves it.",
+    "options": [
+     "They need about 8 to 10 hours, more than adults.",
+     "The timing of the sleep hormone shifts with puberty.",
+     "Schools that start later report more sleep on school nights.",
+     "Right: the shift is biological, and later start times go along with more sleep."
+    ]
+   }
+  },
+  {
+   "id": "ips-adolescence-psych-17",
+   "unit": "development",
+   "topic": "adolescence-psych",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about adolescence are supported by research? Select all that apply.",
+   "options": [
+    "Conflict with parents is usually about everyday matters, not deep values",
+    "Most teenagers get through these years without serious upheaval",
+    "Puberty beginning earlier than peers brings different social pressures than beginning later",
+    "Peers replace parents as the source of long-term values"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The storm and stress picture comes from clinical samples. Surveys of whole populations look calmer.",
+    "options": [
+     "Right: clothes, rooms and curfews. On big questions most teenagers and parents agree.",
+     "Right: the picture of universal storm and stress is not borne out.",
+     "Right: timing relative to peers matters more than the absolute age.",
+     "Parents remain the stronger influence on values; peers weigh more in day to day style."
+    ]
+   }
+  }
+ ]
+}
