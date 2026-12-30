@@ -1,0 +1,564 @@
+{
+ "stimuli": {
+  "persuasion-s1": {
+   "kind": "quantitative",
+   "title": "Strong or weak reasons",
+   "text": "A town wants to put solar panels on the school. In a study, some residents read three strong reasons and some read three weak ones. Half of each group will pay for the panels through their taxes. The other half live in another town.",
+   "invented": true,
+   "table": {
+    "caption": "Average support for the panels, 0 to 10 (invented data for practice)",
+    "cols": [
+     "Readers",
+     "Strong reasons",
+     "Weak reasons"
+    ],
+    "rows": [
+     [
+      "Will pay for it",
+      "7.8",
+      "3.4"
+     ],
+     [
+      "Live elsewhere",
+      "6.2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  "persuasion-s2": {
+   "kind": "text",
+   "title": "How to ask for two hours",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>A food pantry needs drivers for two hours on Saturday. Three volunteers phone people from a list.</p><p><b>Aki</b> asks right away, \"Could you drive for two hours on Saturday?\"</p><p><b>Bruna</b> first asks, \"Would you put a small sticker on your window?\" A week later she calls again and asks for the two hours.</p><p><b>Cem</b> asks, \"Could you drive every Saturday for a year?\" People laugh and say no. \"Then maybe just this Saturday, for two hours?\"</p>"
+  },
+  "persuasion-s3": {
+   "kind": "quantitative",
+   "title": "A dose of weak doubt",
+   "text": "A health agency expects false claims about a tap water test. By lot, 300 people get one of three messages. A week later each reads the false claims. The table shows how many still trust the true results.",
+   "invented": true,
+   "table": {
+    "caption": "Trust after reading false claims (invented data for practice)",
+    "cols": [
+     "First message",
+     "People",
+     "Still trust the test"
+    ],
+    "rows": [
+     [
+      "None",
+      "100",
+      "52"
+     ],
+     [
+      "Facts about the test",
+      "100",
+      "61"
+     ],
+     [
+      "Facts, plus one weak false claim and how to answer it",
+      "100",
+      "78"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-persuasion-1",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points do strong reasons beat weak ones among the residents who will pay?",
+   "stimulus": "persuasion-s1",
+   "why": {
+    "correct": "$7.8 - 3.4 = 4.4$ points. For the others it is 0.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7.8,
+      3.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the gap for readers who live elsewhere, $6.2 - 5.6$."
+     },
+     {
+      "value": 1.6,
+      "why": "You compared the two groups of readers. The question compares the two sets of reasons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-2",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which route did the people who will pay probably take?",
+   "stimulus": "persuasion-s1",
+   "options": [
+    "Neither, since they already had an attitude about taxes",
+    "Both routes to the same degree",
+    "The central route",
+    "The peripheral route"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People think harder when the matter touches them.",
+    "options": [
+     "They were moved strongly by good reasons.",
+     "The large gap shows that they weighed the arguments.",
+     "Right: the quality of the reasons made a large difference to them.",
+     "Then the quality of the reasons would have mattered little."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-3",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A consultant says, \"Weak reasons do no harm. Better three weak ones than none.\" For whom might this be wrong?",
+   "stimulus": "persuasion-s1",
+   "options": [
+    "For people who care about the topic",
+    "For people who do not read the text",
+    "For no group in the table",
+    "For people who live elsewhere"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "We would need a group without any text to be sure what \"no reasons\" does.",
+    "options": [
+     "Right: they see through weak reasons, and their support was just 3.4.",
+     "A text that nobody reads does no good and no harm.",
+     "The first row speaks against the consultant.",
+     "For them, weak reasons did nearly as well as strong ones."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-4",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The town adds a film star to the leaflet. In which cell would you expect the largest gain?",
+   "stimulus": "persuasion-s1",
+   "options": [
+    "Live elsewhere, weak reasons",
+    "Each of the four cells by the same amount",
+    "Will pay, strong reasons",
+    "Will pay, weak reasons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A star is a peripheral cue, unless she is an expert on solar power.",
+    "options": [
+     "Right: these readers think little about the text, so a cue can move them.",
+     "The theory says that cues matter most where people do not think much.",
+     "They look at the reasons and hardly at the star.",
+     "They have noticed that the reasons are poor. A star would not repair this."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-5",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which technique does Bruna use?",
+   "stimulus": "persuasion-s2",
+   "options": [
+    "Attitude inoculation",
+    "Foot-in-the-door",
+    "A fear appeal",
+    "Door-in-the-face"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After the sticker, people may think, \"I am someone who supports the pantry.\"",
+    "options": [
+     "She does not prepare people for attacks on their views.",
+     "Right: a small yes comes first and the larger request later.",
+     "She does not warn of any danger.",
+     "That begins with a request that is sure to be refused."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-6",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why might Cem’s second request work better than Aki’s?",
+   "stimulus": "persuasion-s2",
+   "options": [
+    "People have forgotten the first request by then",
+    "He seems to have given way, so people feel that they should too",
+    "A year of Saturdays is a strong argument for the pantry",
+    "People enjoy saying no and want to do it again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Contrast helps as well: two hours look small next to a year.",
+    "options": [
+     "It came a moment before, and the contrast with it helps.",
+     "Right: a step down asks for a step in return.",
+     "It is no argument at all. It is a starting point.",
+     "The aim is a yes."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-7",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which theory from the last topic explains Bruna’s success best?",
+   "stimulus": "persuasion-s2",
+   "options": [
+    "The just-world belief",
+    "Self-perception theory",
+    "The self-serving bias",
+    "Post-decision dissonance over two equal choices"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The wish to be consistent plays a part too. Effects of this technique are real and, on average, small.",
+    "options": [
+     "Nobody thinks about who deserves what.",
+     "Right: people see the sticker on their window and conclude that they care.",
+     "No success or failure is being explained.",
+     "They did not choose between two similar things."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-8",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pantry wants to know which volunteer’s method works best. What should it do?",
+   "stimulus": "persuasion-s2",
+   "options": [
+    "Let each volunteer pick the people they know best",
+    "Compare Cem’s results on a holiday with Aki’s on a workday",
+    "Ask the volunteers which method they find most pleasant",
+    "Give each person on the list one of the three methods by chance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It would also be good to let each volunteer use all three methods, since voices differ.",
+    "options": [
+     "Friends say yes for other reasons.",
+     "The day would be mixed up with the method.",
+     "Liking a method is not the same as its success.",
+     "Right: with random assignment the groups are alike except for the method."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-9",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the third message an example of?",
+   "stimulus": "persuasion-s3",
+   "options": [
+    "Attitude inoculation",
+    "The peripheral route",
+    "Subliminal persuasion",
+    "Door-in-the-face"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word is William McGuire’s, from the early 1960s.",
+    "options": [
+     "Right: like a vaccine, a weak attack trains the defense.",
+     "People get facts and practice an answer. This asks them to think.",
+     "The message is read openly.",
+     "Nobody makes a large request."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-10",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the results show about facts alone?",
+   "stimulus": "persuasion-s3",
+   "options": [
+    "They worked better than the third message",
+    "They helped, and practice against a false claim helped more",
+    "They made people trust the test less",
+    "They had the same effect as giving no message"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With 100 people a group, a gap of 9 points could be chance. A gap of 26 is hard to explain that way.",
+    "options": [
+     "61 is less than 78.",
+     "Right: 52, 61 and 78 percent.",
+     "They raised trust by 9 points.",
+     "There is a gap of 9 points, although a small study could show this by luck."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-11",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did everyone get to read the false claims a week later and not at once?",
+   "stimulus": "persuasion-s3",
+   "options": [
+    "To make the groups equal in age",
+    "To give people time to forget the test",
+    "To see whether the protection lasts",
+    "To raise the number of people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In studies of this kind, protection fades over weeks. A reminder brings some of it back.",
+    "options": [
+     "Random assignment takes care of that.",
+     "Forgetting would hurt the study, not help it.",
+     "Right: a defense that is gone the next day helps little.",
+     "The number was fixed at the start."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-12",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the two parts of source credibility?",
+   "options": [
+    "Speed and volume",
+    "Expertise and trustworthiness",
+    "Age and income",
+    "Beauty and fame"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A salesperson may be an expert and still not be trusted, because she gains by your yes.",
+    "options": [
+     "These concern the way of speaking.",
+     "Right: does the speaker know, and does the speaker tell the truth?",
+     "Neither one makes a source reliable by itself.",
+     "These are cues that attract. They do not make a source credible."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-13",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Smoking harms your lungs.\" When does a frightening message like this change behavior best?",
+   "options": [
+    "When it is shown to people who do not smoke",
+    "When it also shows a step that people feel able to take",
+    "When it is spoken quickly",
+    "When it is as frightening as possible and says nothing else"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A free number to call or a first step turns the fear into action.",
+    "options": [
+     "They have nothing to change.",
+     "Right: fear without a way out leads people to look away.",
+     "Speed is a small matter.",
+     "Strong fear without help often ends in denial."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-14",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people changed their view on a bridge tax. Iris compared costs for an evening. Jon liked the singer in the ad. What does the elaboration likelihood model predict?",
+   "options": [
+    "Iris’s new view will last longer",
+    "Both views will be gone the next day, since ads do not work",
+    "Jon’s new view will last longer",
+    "Jon will be better at defending his view"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The central route is slow and lasting. The peripheral route is quick and shallow.",
+    "options": [
+     "Right: views built by thinking are more stable, and they guide acts better.",
+     "Ads can work, and Iris did not even rely on one.",
+     "A cue leaves a weak trace.",
+     "He has a song and no reasons."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-15",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are peripheral cues? Select all that apply.",
+   "options": [
+    "\"Nine out of ten people chose us!\"",
+    "A table compares the interest rates of six banks",
+    "A famous runner praises a bank",
+    "A leaflet explains step by step how the fee is worked out"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The same person can be a cue in one ad and an argument in another. A runner may well judge running shoes.",
+    "options": [
+     "Right: the crowd is a cue. It gives no reason why the product is good.",
+     "This is information to think about.",
+     "Right: running says nothing about banking.",
+     "This invites the central route."
+    ]
+   }
+  },
+  {
+   "id": "ips-persuasion-16",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about two leaflets for a new bus line.",
+   "why": {
+    "correct": "Fit the message to how much the audience will think."
+   },
+   "specific": {
+    "frame": "Commuters who will ride the bus each day get a leaflet with {a}. Tourists who glance at a poster get {b}. In the model, the first group is expected to take the {c} route.",
+    "slots": {
+     "a": {
+      "label": "For the commuters",
+      "options": [
+       "times, prices and reasons",
+       "just a pretty picture",
+       "a famous actor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They care about the matter and want to know more.",
+       "2": "This is a cue. People who care look for reasons."
+      }
+     },
+     "b": {
+      "label": "For the tourists",
+      "options": [
+       "a short, eye-catching picture",
+       "a ten-page report",
+       "a table of costs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They will not read it while they walk past.",
+       "2": "A glance is too short for a table."
+      }
+     },
+     "c": {
+      "label": "The commuters’ route",
+      "options": [
+       "central",
+       "peripheral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the route of people who do not think much about the message."
+      }
+     }
+    },
+    "model": "Commuters get times, prices and reasons, and tourists get a short, eye-catching picture. The commuters are expected to take the central route."
+   }
+  },
+  {
+   "id": "ips-persuasion-17",
+   "unit": "social-psychology",
+   "topic": "persuasion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Flashing a brand name too fast to see makes people buy it.\" How should you judge this claim?",
+   "options": [
+    "It works on people with weak will",
+    "It goes far beyond the evidence",
+    "It is proven, since advertisers use the method",
+    "It is impossible for the brain to react to such signals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met signals below the threshold in the chapter on sensation. Open advertising is far more powerful.",
+    "options": [
+     "There is no evidence for this.",
+     "Right: such signals can have tiny, short effects in a lab. The famous cinema story of the 1950s was made up.",
+     "Use would not be proof, and there is little sign of use.",
+     "The lab shows that it can, a little."
+    ]
+   }
+  }
+ ]
+}
