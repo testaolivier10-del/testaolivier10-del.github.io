@@ -625,10 +625,11 @@
    "options": [
     "The total distance is $\\left|\\int_a^b v(t)\\,dt\\right|$",
     "If the displacement is 0, the object did not move",
-    "The displacement is larger than the total distance if the object turns around",
+    "If the object never turns around, the size of the displacement is the total distance",
     "The size of the displacement is at most $\\int_a^b |v(t)|\\,dt$"
    ],
    "correct": [
+    2,
     3
    ],
    "why": {
@@ -636,7 +637,7 @@
     "options": [
      "That is the size of the displacement. The bars have to be inside the integral.",
      "It may have gone out and back.",
-     "It is the other way round: turning makes the displacement smaller than the way.",
+     "Right: $v$ keeps its sign then, so nothing cancels.",
      "Right: the direct way is never longer than the real one."
     ]
    }
