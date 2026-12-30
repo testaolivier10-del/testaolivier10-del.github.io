@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "depressive-bipolar-s1": {
+   "kind": "quantitative",
+   "title": "Three calendars",
+   "text": "Three adults rate their mood each evening from −5 (as low as can be) over 0 (usual) to +5 (as high as can be). The table shows averages by month.",
+   "invented": true,
+   "table": {
+    "caption": "Mood by month (invented data for practice)",
+    "cols": [
+     "Month",
+     "Wanda",
+     "Xavier",
+     "Yolanda"
+    ],
+    "rows": [
+     [
+      "January",
+      "0",
+      "+1",
+      "−2"
+     ],
+     [
+      "February",
+      "−4",
+      "+5 (slept 3 hours a night, spent his savings)",
+      "−2"
+     ],
+     [
+      "March",
+      "−4",
+      "0",
+      "−2"
+     ],
+     [
+      "April",
+      "−1",
+      "−4",
+      "−1"
+     ],
+     [
+      "May",
+      "0",
+      "−4",
+      "−2"
+     ],
+     [
+      "Before this year",
+      "Steady",
+      "A similar high two years ago",
+      "Like this for four years"
+     ]
+    ]
+   }
+  },
+  "depressive-bipolar-s2": {
+   "kind": "quantitative",
+   "title": "One year in numbers",
+   "text": "A national survey asked adults about the past year. A major depressive episode is a spell of depression that lasts two weeks or longer.",
+   "source": "SAMHSA, 2025 National Survey on Drug Use and Health, released July 2026",
+   "table": {
+    "caption": "Depression among adults",
+    "cols": [
+     "US adults, 2025",
+     "Share",
+     "Number of people"
+    ],
+    "rows": [
+     [
+      "Major depressive episode",
+      "7.4%",
+      "19.7 million"
+     ],
+     [
+      "Major depressive episode with severe impairment (great trouble at home, at work or with people)",
+      "5.2%",
+      "13.8 million"
+     ]
+    ]
+   }
+  },
+  "depressive-bipolar-s3": {
+   "kind": "text",
+   "title": "What keeps the fog in place",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Since his friend moved away, Mateo, 26, has felt low. He turns down invitations. \"I am boring anyway.\" With nobody around, evenings are long and empty. \"Nobody cares about me.\" He stays in bed until noon, misses work, and gets a warning. \"I will never get anywhere.\" He used to play the bass. The case stands unopened behind the door. \"What is the point? I do not feel anything when I play.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-depressive-bipolar-1",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which disorder does each calendar suggest?",
+   "stimulus": "depressive-bipolar-s1",
+   "why": {
+    "correct": "Look at depth, length and direction. A calendar gives a hint. The diagnosis needs a talk with a professional."
+   },
+   "specific": {
+    "frame": "Wanda: {a}. Xavier: {b}. Yolanda: {c}.",
+    "slots": {
+     "a": {
+      "label": "Wanda",
+      "options": [
+       "major depressive disorder",
+       "persistent depressive disorder",
+       "bipolar disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her low mood lasted about two months, not two years.",
+       "2": "There is no high in her calendar."
+      }
+     },
+     "b": {
+      "label": "Xavier",
+      "options": [
+       "bipolar disorder",
+       "major depressive disorder",
+       "persistent depressive disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The high in February rules this out.",
+       "2": "His mood swings far in both directions."
+      }
+     },
+     "c": {
+      "label": "Yolanda",
+      "options": [
+       "persistent depressive disorder",
+       "major depressive disorder",
+       "no disorder, just a quiet person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her mood is less low, but it has lasted for four years.",
+       "2": "Low mood on most days for four years is more than a quiet nature."
+      }
+     }
+    },
+    "model": "Wanda: major depressive disorder. Xavier: bipolar disorder. Yolanda: persistent depressive disorder."
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-2",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In April and May, Xavier looks just like Wanda in March. Why should his doctor ask about February?",
+   "stimulus": "depressive-bipolar-s1",
+   "options": [
+    "February was the coldest month",
+    "Spending money causes depression",
+    "A past high changes the treatment",
+    "A high protects from depression later in the same year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People often seek help when they are low and forget to mention that they were once \"very well\".",
+    "options": [
+     "The season is not the point.",
+     "Debt can weigh on him, but the high itself is the key sign.",
+     "Right: depression in bipolar disorder is treated differently. An antidepressant alone can set off a new high in some people.",
+     "His calendar shows the opposite."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-3",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Xavier’s brother says, \"Everybody has ups and downs.\" What sets Xavier’s apart?",
+   "stimulus": "depressive-bipolar-s1",
+   "options": [
+    "That he has both kinds",
+    "That he wrote them down each evening",
+    "That they come without a reason",
+    "Their height, their length and the damage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"I am so bipolar today\" makes a joke of an illness that can cost jobs, marriages and lives.",
+    "options": [
+     "Everybody has both kinds.",
+     "Keeping a diary is a good idea for anyone.",
+     "Ups and downs without a clear reason are common.",
+     "Right: weeks of three hours of sleep and lost savings are no ordinary good mood."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-4",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the adults with an episode had severe impairment?",
+   "stimulus": "depressive-bipolar-s2",
+   "why": {
+    "correct": "$13.8/19.7 = 0.70$, about 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13.8,
+      19.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 5.2,
+      "why": "This is the share of all adults. The question is about those with an episode."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.2
+       ]
+      },
+      "why": "You subtracted two shares of all adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-5",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the answer say about the phrase \"a bit down\"?",
+   "stimulus": "depressive-bipolar-s2",
+   "options": [
+    "It fits most people with an episode",
+    "It fits, since few adults in a hundred are affected",
+    "For most people with an episode it is far too weak",
+    "Nobody can judge this, since mood was not measured"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Depression is among the leading causes of disability in the world, according to the World Health Organization.",
+    "options": [
+     "Most of them were severely impaired.",
+     "How common something is does not tell how bad it is.",
+     "Right: about seven in ten had great trouble in daily life.",
+     "The survey asked about trouble in life, and this is what counts."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-6",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The survey counts people who report the signs. A clinic counts people who come for help. Which number will be larger, and why?",
+   "stimulus": "depressive-bipolar-s2",
+   "options": [
+    "The clinic, since each patient comes several times",
+    "The clinic, since doctors find more than questions do",
+    "The survey, since many never seek help",
+    "They will match, since both use the same signs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is one more case of a question from the first topic: who is in the sample?",
+    "options": [
+     "Then it would count visits and not people.",
+     "They find it in those who come.",
+     "Right: cost, shame, distance and the illness itself keep people away.",
+     "The same signs do not make the same sample."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-7",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which three thoughts form the cognitive triad?",
+   "stimulus": "depressive-bipolar-s3",
+   "options": [
+    "Low mood, long sleep, missed work",
+    "The bass, the bed and the door of his room",
+    "Boring self, uncaring world, hopeless future",
+    "Boring evenings, a lost friend, a warning at work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Aaron Beck described this in the 1960s. Each thought makes the other two more believable.",
+    "options": [
+     "These are signs of depression.",
+     "These are things in his room.",
+     "Right: himself, the world, the future.",
+     "These are events and not views."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-8",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the word for the unopened bass case?",
+   "stimulus": "depressive-bipolar-s3",
+   "options": [
+    "Habituation to the sound of the bass",
+    "Rumination",
+    "Anhedonia",
+    "Hypomania"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Loss of interest or low mood: at least one of the two is needed for the diagnosis.",
+    "options": [
+     "He does not play it often enough to get used to it.",
+     "This is going over the same thoughts again and again.",
+     "Right: what used to give joy no longer does.",
+     "This is a mild form of a high mood."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-9",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At which point could Mateo break the circle without waiting to feel like it?",
+   "stimulus": "depressive-bipolar-s3",
+   "options": [
+    "Sell the bass to stop feeling guilty about it",
+    "Think harder about why he is so boring",
+    "Accept one invitation a week",
+    "Wait until the mood lifts, then call his friends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is hard work when one is low, so small steps and a helper matter. If low mood lasts for two weeks, a doctor should be asked.",
+    "options": [
+     "It would close a door that he may want to open again.",
+     "This would feed the triad.",
+     "Right: acting first and feeling later is the idea behind one of the best tested treatments.",
+     "In depression the mood often lifts after the action, not before."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-10",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between bipolar I and bipolar II disorder?",
+   "options": [
+    "Type I has mania, type II hypomania with depression",
+    "Type I affects women, type II affects men",
+    "Type I is the milder form of the two and passes more quickly",
+    "Type I is in the genes, type II is learned"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The numbers are not steps on a scale of severity.",
+    "options": [
+     "Right: in type I the highs cause serious trouble or a stay in the hospital.",
+     "Bipolar disorder affects women and men about equally.",
+     "Type II has milder highs, but its long depressions can be just as disabling.",
+     "Both have a strong genetic part."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-11",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For nine days Zadie has slept two hours a night and feels full of energy. She talks without a pause, has started three companies, and shouts at a friend who asks if she is well. Which state is this?",
+   "options": [
+    "Hypomania",
+    "Mania",
+    "A panic attack",
+    "Anhedonia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People in mania often feel better than ever and see no need for help. Friends may have to step in.",
+    "options": [
+     "Her state is severe, and it has lasted longer than a week.",
+     "Right: energy, little need for sleep, racing ideas, risky plans and irritation for more than a week.",
+     "An attack passes in minutes.",
+     "This is a loss of interest. She is interested in far too much."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-12",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A podcast says, \"Depression is a lack of serotonin.\" What is the best comment?",
+   "options": [
+    "False, and so the drugs that act on it are useless",
+    "Too simple: many causes work together",
+    "False, since chemistry has no part in mood",
+    "True, and a blood test for serotonin proves it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Genes, stress hormones, sleep, thinking, loss and loneliness all belong to the story.",
+    "options": [
+     "That a drug helps and why it helps are two questions.",
+     "Right: reviews have not found that people with depression simply have less serotonin. Some drugs that act on it help all the same.",
+     "Brain chemistry has a part in each mood.",
+     "No such test is used for the diagnosis."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-13",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs belong to a major depressive episode when they last for two weeks or more? Select all that apply.",
+   "options": [
+    "Feeling worthless or guilty without good reason",
+    "Three weeks of little sleep and great energy",
+    "Hearing the phone ring and being annoyed",
+    "Waking at four and lying awake, nearly each night",
+    "One sad evening after a lost match",
+    "Being unable to decide what to eat or to follow a page"
+   ],
+   "correct": [
+    0,
+    3,
+    5
+   ],
+   "why": {
+    "correct": "The person does not need all of the signs, but several together, nearly all day, nearly each day.",
+    "options": [
+     "Right: thinking turns against the person.",
+     "This points to a high and not to a low.",
+     "This is daily life.",
+     "Right: too little or too much sleep is one of the signs.",
+     "This is a normal feeling that passes.",
+     "Right: thinking becomes slow and heavy."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-14",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is hypomania?",
+   "options": [
+    "A very deep depression that lasts for years",
+    "Loss of interest in things",
+    "A milder, shorter high than mania",
+    "A high that comes from a drug"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It can feel like the best week of the year. The low that follows is what brings people to a doctor.",
+    "options": [
+     "Hypo means \"under\", but it stands here for \"less than mania\".",
+     "This is anhedonia.",
+     "Right: others notice the change, but it does not lead to serious trouble or a hospital.",
+     "A high from a drug is not counted here."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-15",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Ole, 70, has little energy, sleeps badly and says that nothing matters since he retired. His son says, \"That is just age.\" What is the best reply?",
+   "options": [
+    "Yes, most people over 65 are depressed",
+    "Low mood like this is not a normal part of aging",
+    "He should look for a new job as soon as possible",
+    "Older people do not respond to treatment, so patience is best"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"It is just\" is a phrase that keeps many people from care: just age, just stress, just the baby.",
+    "options": [
+     "They are less often depressed than young adults in most surveys.",
+     "Right: most older people are not depressed. He should be seen, also because some illnesses and medicines cause such signs.",
+     "Activity may help, but first someone should find out what is wrong.",
+     "They do respond, both to talking and to medicine."
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-16",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study of twins, one had depression. The other had it as well in 184 of 460 identical pairs and in 96 of 480 fraternal pairs (invented). How many times as high is the share in identical pairs?",
+   "why": {
+    "correct": "$184/460 = 0.40$ and $96/480 = 0.20$, so it is $0.40/0.20 = 2$ times as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        184,
+        460
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        96,
+        480
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          184,
+          96
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The groups differ in size. Turn both counts into shares first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-depressive-bipolar-17",
+   "unit": "psychological-disorders",
+   "topic": "depressive-bipolar",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Women are diagnosed with depression about twice as often as men. Which reading goes beyond the evidence?",
+   "options": [
+    "\"Men may hide low mood behind anger or alcohol\"",
+    "\"Women more often face abuse and poverty\"",
+    "\"Hormone changes may play a part in some women\"",
+    "\"Women are born to be depressed\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A gap between groups is the beginning of a question.",
+    "options": [
+     "This is a real possibility that researchers study.",
+     "This is one of the explanations with evidence.",
+     "There is evidence for this around birth and menopause.",
+     "Right: this leaps from a difference in numbers to a fate."
+    ]
+   }
+  }
+ ]
+}
