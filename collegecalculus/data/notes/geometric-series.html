@@ -1,0 +1,58 @@
+<p>Push a kitchen door that can swing both ways. The first swing sweeps 90°, the swing back 72°, the next one 57.6°. Friction takes 20% each time. In theory the door swings forever. In fact you can say at once through how many degrees it turns in all: 450. This is the most useful series in calculus, and one of the few whose sum you can write down.</p>
+
+<h2>The same factor each time</h2>
+<p>A <b>geometric series</b> has the form</p>
+<p>$$a + ar + ar^2 + ar^3 + \dots = \sum_{n=0}^{\infty} ar^n = \sum_{n=1}^{\infty} ar^{n-1}$$</p>
+<p>Here $a$ is the first term, and $r$ is the <b>common ratio</b>. Each term is $r$ times the one before it. To find $r$, divide any term by its left neighbor. If the result depends on where you do this, the series is not geometric.</p>
+
+<h2>A formula for the first n terms</h2>
+<p>Write the sum, and below it the same sum times $r$. Everything moves one place to the right:</p>
+<p>$$S_n = a + ar + ar^2 + \dots + ar^{n-1} \qquad rS_n = ar + ar^2 + \dots + ar^{n-1} + ar^n$$</p>
+<p>Subtract. All terms in the middle disappear, and $S_n - rS_n = a - ar^n$. For $r \ne 1$ we may divide by $1 - r$:</p>
+<p>$$S_n = a\,\frac{1 - r^n}{1 - r}$$</p>
+<p>This is the <b>finite geometric sum</b>. It works for each $r$ except 1, also for large ones. Banks use it for savings plans.</p>
+
+<h2>Let n go to infinity</h2>
+<p>Only $r^n$ depends on $n$. We know what it does:</p>
+<ul>
+<li>If $-1 \lt r \lt 1$, then $r^n \to 0$, and the sum is $\frac{a}{1 - r}$.</li>
+<li>If $r \gt 1$ or $r \lt -1$, then $r^n$ grows in size, and the series diverges.</li>
+<li>If $r = 1$, the partial sums are $a, 2a, 3a$. If $r = -1$, they are $a, 0, a, 0$. Both diverge (for $a \ne 0$).</li>
+</ul>
+<p>Learn the result in words: <b>first term over one minus ratio</b>. In formulas with $n$ the start changes from book to book, but the first term is the first term.</p>
+<figure id="fig-thirds" data-fig="geometric-series-thirds"><figcaption>First term 1/4, ratio 1/4, so the sum is (1/4)/(3/4) = 1/3. The picture shows it too: for each green square there is a tan and a blue one of the same size.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: bring it into shape.</b> Find $\sum_{n=1}^{\infty} \frac{3 \cdot 2^{n+1}}{7^n}$.</p>
+<p><b>1. First term,</b> from $n = 1$: $\frac{3 \cdot 4}{7} = \frac{12}{7}$.</p>
+<p><b>2. Ratio:</b> from one $n$ to the next, the top gets a factor 2 and the bottom a factor 7. So $r = \frac{2}{7}$.</p>
+<p><b>3. Size of r:</b> it lies between $-1$ and 1, so the series converges.</p>
+<p><b>4. Sum:</b> $\frac{12/7}{1 - 2/7} = \frac{12/7}{5/7} = \frac{12}{5}$.</p>
+</div>
+<p>Do step 3 each time. The formula also gives a number if $r = 5$, but this number means nothing.</p>
+
+<h2>Back to the door</h2>
+<figure id="fig-door" data-fig="geometric-series-door"><figcaption>The arcs are drawn at different distances from the hinge only so that you can see them. The door has one length.</figcaption></figure>
+<p>With $a = 90$ and $r = 0.8$ the sum is $\frac{90}{0.2} = 450$ degrees. The model has infinitely many swings, the real door does not. After 20 swings the rest of the sum is only $450(0.8)^{20} \approx 5$ degrees. So the model and the door differ very little. In general the rest after $n$ terms is $\frac{ar^n}{1 - r}$. You know the error exactly, which is a rare luxury. Most series in the next chapter converge too, but there you will have to be content with an estimate for the rest.</p>
+
+<h2>Repeating decimals</h2>
+<p>A <b>repeating decimal</b> is a geometric series in disguise.</p>
+<div class="worked">
+<p><b>Worked problem: a decimal as a fraction.</b> Write $2.1454545\dots$ as a fraction.</p>
+<p><b>1. Split off what does not repeat:</b> $2.1 + 0.045 + 0.00045 + \dots$</p>
+<p><b>2. The rest is geometric:</b> first term $0.045$, ratio $\frac{1}{100}$, because the block has two digits.</p>
+<p><b>3. Sum:</b> $\frac{0.045}{0.99} = \frac{45}{990} = \frac{1}{22}$.</p>
+<p><b>4. Together:</b> $\frac{21}{10} + \frac{1}{22} = \frac{231 + 5}{110} = \frac{236}{110} = \frac{118}{55}$.</p>
+</div>
+<p>The same thought settles an old question. $0.999\dots$ has the first term 0.9 and the ratio $\frac{1}{10}$, so it is $\frac{0.9}{0.9} = 1$. Not almost 1, but 1. These are two ways to write the same number.</p>
+
+<h2>A ratio with x in it</h2>
+<p>The ratio may contain a variable. Then the series converges for some $x$ and diverges for others, and its sum is a function of $x$. For example, $\sum_{n=0}^{\infty} \left(\frac{x}{5}\right)^n$ converges if $\frac{x}{5}$ lies between $-1$ and 1. That means $-5 \lt x \lt 5$, and there the sum is $\frac{1}{1 - x/5} = \frac{5}{5 - x}$. Remember this example. A later chapter is built on it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking $a$ from the formula instead of the first term.</b> In $\sum_{n=2}^{\infty} 5\left(\frac{1}{2}\right)^n$ the first term is $\frac{5}{4}$.</li>
+<li><b>Forgetting to check $r$.</b> $\sum 1.02^n$ has no sum, even though 1.02 is close to 1.</li>
+<li><b>Losing the sign.</b> For $r = -\frac{1}{2}$ the bottom is $1 + \frac{1}{2}$.</li>
+<li><b>Reading $\frac{4^n}{3^{2n}}$ as a ratio of $\frac{4}{3}$.</b> $3^{2n} = 9^n$, so $r = \frac{4}{9}$.</li>
+<li><b>Mixing up $r^n$ and $n^r$.</b> $\sum \frac{1}{2^n}$ is geometric, $\sum \frac{1}{n^2}$ is not.</li>
+</ul>
