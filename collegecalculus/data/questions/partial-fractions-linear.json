@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "partial-fractions-linear-s1": {
+   "kind": "visual",
+   "title": "How long does a reaction take?",
+   "text": "Two substances in water react to a product. At the start there are 6 and 2 millimoles per liter of them. When the product has reached the amount $x$, the time for a further small step $dx$ is $\\frac{1}{0.05(6 - x)(2 - x)}\\,dx$ minutes.",
+   "invented": true,
+   "figure": "partial-fractions-linear-reaction"
+  },
+  "partial-fractions-linear-s2": {
+   "kind": "quantitative",
+   "title": "Three ways to split",
+   "text": "For $f(x) = \\frac{8}{x(x + 2)^2}$ three students start with different forms.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Three ways to split",
+    "cols": [
+     "Student",
+     "Form"
+    ],
+    "rows": [
+     [
+      "Kim",
+      "$\\frac{A}{x} + \\frac{C}{(x + 2)^2}$"
+     ],
+     [
+      "Lee",
+      "$\\frac{A}{x} + \\frac{B}{x + 2} + \\frac{C}{(x + 2)^2}$"
+     ],
+     [
+      "Noor",
+      "$\\frac{A}{x} + \\frac{B}{x + 2} + \\frac{C}{x + 2}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-partial-fractions-linear-1",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write $\\frac{1}{(6 - x)(2 - x)} = \\frac{A}{2 - x} + \\frac{B}{6 - x}$. Find $A$. Two decimals or a fraction.",
+   "stimulus": "partial-fractions-linear-s1",
+   "why": {
+    "correct": "Multiply by both factors: $1 = A(6 - x) + B(2 - x)$. At $x = 2$ this is $1 = 4A$, so $A = \\frac{1}{4}$. In the same way $B = -\\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": -0.25,
+      "why": "That is $B$, from $x = 6$."
+     },
+     {
+      "value": 4,
+      "why": "$1 = 4A$. Divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-2",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find a formula for the time $T(x)$ in minutes until the product has reached the amount $x$, for $0 \\le x \\lt 2$.",
+   "stimulus": "partial-fractions-linear-s1",
+   "why": {
+    "correct": "$T(x) = 20\\int_0^x \\frac{1}{4}\\left(\\frac{1}{2 - s} - \\frac{1}{6 - s}\\right)ds = 5\\Big[-\\ln(2 - s) + \\ln(6 - s)\\Big]_0^x = 5\\ln\\frac{6 - x}{2 - x} - 5\\ln 3$."
+   },
+   "expr": {
+    "answer": "5ln((6-x)/(3(2-x)))",
+    "lhs": "T(x) =",
+    "domain": [
+     0.1,
+     1.9
+    ],
+    "mistakes": [
+     {
+      "expr": "5ln((6-x)/(2-x))",
+      "why": "At $x = 0$ the time has to be 0. Subtract the value at the lower limit, $5\\ln 3$."
+     },
+     {
+      "expr": "5ln(3(2-x)/(6-x))",
+      "why": "The integral of $\\frac{1}{2 - s}$ is $-\\ln(2 - s)$. Both signs are turned around here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-3",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many minutes is half of the possible 2 millimoles per liter reached? Round to one decimal.",
+   "stimulus": "partial-fractions-linear-s1",
+   "why": {
+    "correct": "Half is $x = 1$: $5\\ln\\frac{5}{3} \\approx 2.6$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "1/(0.05*(6-x)*(2-x))",
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 8.05,
+      "why": "That is $5\\ln 5$. The value at the lower limit, $5\\ln 3$, has to be subtracted."
+     },
+     {
+      "value": 4,
+      "why": "That is the integrand at 1. You need the area under the curve from 0 to 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-4",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the model say about the full 2 millimoles per liter?",
+   "stimulus": "partial-fractions-linear-s1",
+   "options": [
+    "They are reached after twice the time for half of it",
+    "They are reached after 20 minutes, the reciprocal of 0.05",
+    "They are approached, but $T(x)$ grows without bound",
+    "They are passed, and the product goes on up to 6"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the denominator $2 - x$ inside the logarithm.",
+    "options": [
+     "The second half takes much longer, since the curve rises.",
+     "The constant 0.05 scales all times, but the end does not follow from it alone.",
+     "Right: $\\ln\\frac{6 - x}{3(2 - x)}$ goes to infinity as $x \\to 2^-$.",
+     "One of the substances is used up at 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-5",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which form leads to the goal?",
+   "stimulus": "partial-fractions-linear-s2",
+   "options": [
+    "Kim's, since it has a fraction for each factor",
+    "Lee's",
+    "Noor's",
+    "Any of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count: the denominator has the degree 3, so you need three constants.",
+    "options": [
+     "With two constants you cannot match the coefficients of $x^2$, $x$ and 1.",
+     "Right: a squared factor needs one fraction for each power.",
+     "The last two fractions are of the same kind. Their sum is a single $\\frac{B + C}{x + 2}$.",
+     "Try the first one at a few points. It cannot be made to fit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-6",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $C$, the constant over $(x + 2)^2$.",
+   "stimulus": "partial-fractions-linear-s2",
+   "why": {
+    "correct": "Multiply by $x(x + 2)^2$: $8 = A(x + 2)^2 + Bx(x + 2) + Cx$. At $x = -2$ only $8 = -2C$ is left, so $C = -4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "At $x = -2$ the factor $x$ is negative."
+     },
+     {
+      "value": 2,
+      "why": "That is $A$, from $x = 0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-7",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $B$, the constant over $x + 2$.",
+   "stimulus": "partial-fractions-linear-s2",
+   "why": {
+    "correct": "At $x = 0$: $8 = 4A$, so $A = 2$. The coefficient of $x^2$ on the right is $A + B$, and on the left it is 0. So $B = -2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "$A + B = 0$, so $B$ has the opposite sign of $A$."
+     },
+     {
+      "value": 0,
+      "why": "Then $\\frac{2}{x}$ would have nothing to balance it for large $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-8",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int f(x)\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "stimulus": "partial-fractions-linear-s2",
+   "why": {
+    "correct": "$\\int \\left(\\frac{2}{x} - \\frac{2}{x + 2} - \\frac{4}{(x + 2)^2}\\right)dx = 2\\ln x - 2\\ln(x + 2) + \\frac{4}{x + 2} + C$."
+   },
+   "expr": {
+    "answer": "2ln(x)-2ln(x+2)+4/(x+2)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "2ln(x)-2ln(x+2)-4/(x+2)",
+      "why": "$\\int -4u^{-2}\\,du = 4u^{-1}$. The two minus signs cancel."
+     },
+     {
+      "expr": "2ln(x)-2ln(x+2)-4ln((x+2)^2)",
+      "why": "A logarithm belongs to the first power only. For the square use the reverse power rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-9",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The top of a rational function has the same degree as the bottom. What comes first?",
+   "options": [
+    "Splitting into simple fractions",
+    "Completing the square",
+    "Integrating the top and the bottom one by one",
+    "Long division"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the behavior for large $x$ on both sides.",
+    "options": [
+     "The simple fractions all go to 0 for large $x$. This function does not.",
+     "That may help with a quadratic below, but later.",
+     "A quotient has no such rule.",
+     "Right: it splits off a polynomial and leaves a proper rational function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-10",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int \\frac{4x + 11}{(x + 2)(x + 5)}\\,dx$ for $x \\gt -2$. Include $+ C$.",
+   "why": {
+    "correct": "$4x + 11 = A(x + 5) + B(x + 2)$. At $x = -2$: $3 = 3A$, so $A = 1$. At $x = -5$: $-9 = -3B$, so $B = 3$."
+   },
+   "expr": {
+    "answer": "ln(x+2)+3ln(x+5)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "3ln(x+2)+ln(x+5)",
+      "why": "The constants are swapped. The zero of $x + 2$ gives the constant over $x + 2$."
+     },
+     {
+      "expr": "ln((x+2)(x+5))",
+      "why": "That fits the top $2x + 7$, the derivative of the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-11",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{2x^2 + 8x - 6}{x(x - 1)(x + 3)}\\,dx$ for $x \\gt 1$. Include $+ C$.",
+   "why": {
+    "correct": "Cover each factor once. At 0: $\\frac{-6}{-3} = 2$. At 1: $\\frac{4}{4} = 1$. At $-3$: $\\frac{18 - 24 - 6}{(-3)(-4)} = -1$. So the integrand is $\\frac{2}{x} + \\frac{1}{x - 1} - \\frac{1}{x + 3}$."
+   },
+   "expr": {
+    "answer": "2ln(x)+ln(x-1)-ln(x+3)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     1.3,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "2ln(x)+ln(x-1)+ln(x+3)",
+      "why": "At $x = -3$ the top is $18 - 24 - 6 = -12$, so this constant is negative."
+     },
+     {
+      "expr": "-2ln(x)+ln(x-1)-ln(x+3)",
+      "why": "At $x = 0$ both the top and $(x - 1)(x + 3)$ are negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-12",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{2x^2 + 2x - 9}{x^2 - x - 6}\\,dx$ for $x \\gt 3$. Include $+ C$.",
+   "why": {
+    "correct": "Divide first: $2 + \\frac{4x + 3}{(x - 3)(x + 2)}$. Then $\\frac{4x + 3}{(x - 3)(x + 2)} = \\frac{3}{x - 3} + \\frac{1}{x + 2}$."
+   },
+   "expr": {
+    "answer": "2x+3ln(x-3)+ln(x+2)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     3.4,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "3ln(x-3)+ln(x+2)",
+      "why": "The degrees are equal, so long division gives a 2 in front. Its integral is $2x$."
+     },
+     {
+      "expr": "2x+ln(x-3)+3ln(x+2)",
+      "why": "At $x = 3$ the remainder $4x + 3$ is 15, and $\\frac{15}{5} = 3$ belongs to $x - 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-13",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{x + 1}{(x - 4)^2}\\,dx$ for $x \\gt 4$. Include $+ C$.",
+   "why": {
+    "correct": "$x + 1 = (x - 4) + 5$, so the integrand is $\\frac{1}{x - 4} + \\frac{5}{(x - 4)^2}$."
+   },
+   "expr": {
+    "answer": "ln(x-4)-5/(x-4)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     4.5,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(x-4)+5/(x-4)",
+      "why": "$\\int 5u^{-2}\\,du = -5u^{-1}$. The minus sign is missing."
+     },
+     {
+      "expr": "ln((x-4)^2)",
+      "why": "The top is not the derivative of the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-14",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_3^5 \\frac{6}{(x - 2)(x + 1)}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$\\frac{6}{(x - 2)(x + 1)} = \\frac{2}{x - 2} - \\frac{2}{x + 1}$. So $2\\Big[\\ln\\frac{x - 2}{x + 1}\\Big]_3^5 = 2\\left(\\ln\\frac{1}{2} - \\ln\\frac{1}{4}\\right) = 2\\ln 2 \\approx 1.39$."
+   },
+   "expr": {
+    "answer": "2ln(2)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "ln(2)",
+      "why": "The constants are $\\frac{6}{3} = 2$ and $-2$."
+     },
+     {
+      "expr": "2ln(18)",
+      "why": "The second logarithm is subtracted, since its constant is $-2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-15",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int \\frac{1}{1 + e^x}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "With $u = e^x$, $dx = \\frac{1}{u}\\,du$, it is $\\int \\frac{1}{u(1 + u)}\\,du = \\int \\left(\\frac{1}{u} - \\frac{1}{1 + u}\\right)du = \\ln u - \\ln(1 + u) + C$, and $\\ln e^x = x$."
+   },
+   "expr": {
+    "answer": "x-ln(1+e^x)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(1+e^x)",
+      "why": "Its derivative has $e^x$ on top."
+     },
+     {
+      "expr": "x+ln(1+e^x)",
+      "why": "The constant over $1 + u$ is $-1$: put $u = -1$ into $\\frac{1}{u}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-16",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int \\frac{\\cos x}{\\sin^2 x + 3\\sin x + 2}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "With $u = \\sin x$: $\\int \\frac{1}{(u + 1)(u + 2)}\\,du = \\int \\left(\\frac{1}{u + 1} - \\frac{1}{u + 2}\\right)du$."
+   },
+   "expr": {
+    "answer": "ln(1+sin(x))-ln(2+sin(x))",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.4
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(sin(x)^2+3sin(x)+2)",
+      "why": "For this the top would have to be $(2\\sin x + 3)\\cos x$."
+     },
+     {
+      "expr": "ln(1+sin(x))+ln(2+sin(x))",
+      "why": "At $u = -2$ the other factor is $-1$, so the second constant is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-17",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many constants does the form for $\\frac{5x - 2}{x^3(x - 1)(x + 4)}$ need?",
+   "options": [
+    "Five",
+    "Three",
+    "Two, one for each number on top",
+    "Four"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It equals the degree of the denominator.",
+    "options": [
+     "Right: three for $x^3$, over $x$, $x^2$ and $x^3$, and one for each other factor.",
+     "That counts each factor once, but $x$ is repeated three times.",
+     "The top does not decide how many you need.",
+     "The powers $x$, $x^2$ and $x^3$ each get their own fraction."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-18",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are proper rational functions, so that no division is needed? Select all that apply.",
+   "options": [
+    "$\\frac{x^2 + 1}{x^2 - 1}$",
+    "$\\frac{x^2 + 1}{x^3 - x}$",
+    "$\\frac{x^4}{(x - 1)^3}$",
+    "$\\frac{7}{(x - 1)(x + 6)}$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Compare the degrees. Multiply out the bottom in your head if you need to.",
+    "options": [
+     "Equal degrees. Division gives 1 plus a remainder.",
+     "Right: degree 2 over degree 3.",
+     "Degree 4 over degree 3.",
+     "Right: a constant has the degree 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-19",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the fastest way to find $\\int \\frac{2x - 3}{x^2 - 3x - 10}\\,dx$?",
+   "options": [
+    "Factor the bottom and find two constants",
+    "Divide the top by the bottom",
+    "Take the whole denominator as $u$",
+    "Complete the square and use an arctangent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Differentiate the bottom before you do anything else.",
+    "options": [
+     "It works and gives two ones, but there is a shorter way.",
+     "The degree on top is lower already.",
+     "Right: the top is exactly $du$, so the answer is $\\ln|x^2 - 3x - 10| + C$.",
+     "The bottom has two real zeros, so no arctangent appears."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-linear-20",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-linear",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the integral of 7/((x − 3)(x + 4)).",
+   "why": {
+    "correct": "The equation holds for each x, so you may choose the values that make a bracket 0."
+   },
+   "specific": {
+    "frame": "Write the integrand as A/(x − 3) + B/(x + 4). Multiply by the denominator: 7 = ___. Put x = 3: A = ___. Put x = −4: B = ___. So the integral is ___ + C.",
+    "slots": {
+     "a": {
+      "label": "Equation",
+      "options": [
+       "A(x + 4) + B(x − 3)",
+       "A(x − 3) + B(x + 4)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stands over x − 3. That factor cancels, and x + 4 stays with A."
+      }
+     },
+     "b": {
+      "label": "A",
+      "options": [
+       "1",
+       "7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At x = 3 the factor x + 4 is 7, so 7 = 7A."
+      }
+     },
+     "c": {
+      "label": "B",
+      "options": [
+       "−1",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At x = −4 the factor x − 3 is −7."
+      }
+     },
+     "d": {
+      "label": "Integral",
+      "options": [
+       "ln|x − 3| − ln|x + 4|",
+       "ln|x − 3| + ln|x + 4|"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second constant is negative."
+      }
+     }
+    },
+    "model": "Write the integrand as A/(x − 3) + B/(x + 4). Multiply by the denominator: 7 = A(x + 4) + B(x − 3). Put x = 3: A = 1. Put x = −4: B = −1. So the integral is ln|x − 3| − ln|x + 4| + C."
+   }
+  }
+ ]
+}
