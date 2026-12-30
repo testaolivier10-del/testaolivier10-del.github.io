@@ -1,0 +1,52 @@
+<p>In the last topic we found limits by solving $L = f(L)$, and there was a gap. The equation only tells you where a limit could be. It does not tell you that there is one. This page closes the gap with a picture that you know from daily life: something that always goes up, under a roof.</p>
+
+<h2>One direction</h2>
+<p>A sequence is <b>increasing</b> if $a_{n+1} \ge a_n$ for all $n$, and <b>decreasing</b> if $a_{n+1} \le a_n$ for all $n$. In both cases we call it <b>monotone</b>. Some books say monotonic, and some use "increasing" only for the strict sign $\gt$. For limits this makes no difference.</p>
+<p>How do you show that a sequence never turns back? There are three common ways.</p>
+<table class="compare">
+<thead><tr><th>Method</th><th>What to do</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Difference</th><td>show that $a_{n+1} - a_n$ keeps one sign</td><td>fractions, sums</td></tr>
+<tr><th>Quotient</th><td>compare $\frac{a_{n+1}}{a_n}$ with 1 (only for positive terms)</td><td>powers and factorials</td></tr>
+<tr><th>Derivative</th><td>find the sign of $f'(x)$, where $f(n) = a_n$</td><td>roots, logarithms</td></tr>
+</tbody>
+</table>
+<p>Often a sequence rises at first and then falls for good. That is no problem. A limit does not depend on the first terms, so you may cut them off and start later.</p>
+<div class="worked">
+<p><b>Worked problem: from where on does it fall?</b> Look at $a_n = \frac{n^3}{2^n}$.</p>
+<p><b>1. Quotient:</b> $\frac{a_{n+1}}{a_n} = \frac{(n + 1)^3}{2^{n+1}} \cdot \frac{2^n}{n^3} = \frac{1}{2}\left(1 + \frac{1}{n}\right)^3$.</p>
+<p><b>2. Compare with 1:</b> we need $\left(1 + \frac{1}{n}\right)^3 \lt 2$, so $1 + \frac{1}{n} \lt 2^{1/3} \approx 1.26$. That holds for $n \ge 4$.</p>
+<p><b>3. Result:</b> from $n = 4$ on the sequence decreases: $a_4 = 4$, $a_5 \approx 3.91$, $a_6 \approx 3.38$.</p>
+</div>
+
+<h2>A floor and a ceiling</h2>
+<p>A sequence is <b>bounded above</b> if there is a number $M$ that no term exceeds. It is <b>bounded below</b> if there is a number $m$ that no term falls short of. If both exist, it is a <b>bounded sequence</b>. A ceiling need not be tight. If 4 is one, then so are 5 and 1,000. The lowest of all ceilings is the <b>least upper bound</b>.</p>
+<p>Each convergent sequence is bounded: almost all terms lie near the limit, and the few others have a largest and a smallest one. The reverse fails. $(-1)^n$ stays between $-1$ and 1 and has no limit.</p>
+
+<h2>Both together</h2>
+<figure id="fig-ceiling" data-fig="monotone-bounded-ceiling"><figcaption>The dots may not turn back, and they may not pass 4. So they have to crowd together below the ceiling.</figcaption></figure>
+<p>The <b>monotone convergence theorem</b> says: an increasing sequence that is bounded above converges, and a decreasing sequence that is bounded below converges.</p>
+<p>Why is that true? Take an increasing sequence, and let $L$ be its least upper bound. Choose a narrow band below $L$, say from $L - 0.01$ to $L$. The number $L - 0.01$ is not a ceiling any more, because $L$ was the lowest one. So some term lies above it. All later terms are at least as large, and none passes $L$. So they all lie in the band. The same works for each band, and that is what a limit means.</p>
+<p>The proof uses that a set of numbers with a ceiling always has a <i>lowest</i> ceiling. This is a basic property of the real numbers, and we take it for granted.</p>
+<p>Look at what the theorem gives you and what it does not. You learn that a limit exists. You do not learn its value. But once you know that it exists, $L = f(L)$ is allowed.</p>
+
+<h2>Recursive rules: the bound by induction</h2>
+<p>For a recursive sequence you cannot look at $a_{1000}$ directly. You prove things from one term to the next. This is <b>mathematical induction</b>, and it works like a row of dominoes. First push: the statement holds for the first term. Then the chain: if it holds for one term, it holds for the next one. Together the two steps reach all terms.</p>
+<div class="worked">
+<p><b>Worked problem: a limit without a formula.</b> Let $a_1 = 1$ and $a_{n+1} = \sqrt{3a_n + 4}$. Show that the sequence converges, and find the limit.</p>
+<p><b>1. Guess the ceiling:</b> $L = \sqrt{3L + 4}$ gives $L^2 - 3L - 4 = (L - 4)(L + 1) = 0$. The positive solution is 4.</p>
+<p><b>2. Ceiling, by induction:</b> $a_1 = 1 \lt 4$. If $a_n \lt 4$, then $3a_n + 4 \lt 16$, so $a_{n+1} \lt 4$.</p>
+<p><b>3. Direction:</b> for positive $a_n$ we have $a_{n+1} \gt a_n$ exactly when $3a_n + 4 \gt a_n^2$. This says $(a_n - 4)(a_n + 1) \lt 0$, and it is true for $0 \lt a_n \lt 4$.</p>
+<p><b>4. Theorem:</b> increasing with a ceiling, so a limit exists. By step 1 it is 4.</p>
+</div>
+<p>You can also see such a rule as a staircase. Draw the curve $y = f(x)$ and the line $y = x$. Go up or down to the curve, then across to the line, and so on. Between two crossings the staircase moves in one direction, and it cannot jump over a crossing if the curve is increasing there. That is the theorem as a picture.</p>
+<figure id="fig-steps" data-fig="monotone-bounded-steps"><figcaption>From 4.6 the terms fall: 4.36, 4.00, 3.50 and so on. The floor is the crossing at 1.</figcaption></figure>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using only one of the two conditions.</b> $\sqrt{n}$ is increasing, $(-1)^n$ is bounded, and both diverge.</li>
+<li><b>Checking three terms and writing "increasing".</b> You need an argument for all $n$.</li>
+<li><b>Thinking that a bound is the limit.</b> 5 is a ceiling in the picture, but the limit is 4.</li>
+<li><b>Using the wrong side.</b> For an increasing sequence you need a ceiling. A floor is there anyway: the first term.</li>
+<li><b>Forgetting the first domino.</b> "If one, then the next" proves nothing without a start.</li>
+</ul>

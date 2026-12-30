@@ -1,0 +1,72 @@
+{
+ "topic": "monotone-bounded",
+ "hook": "Imagine an elevator that only goes up, in a building with a roof. You do not know where it is going, and you cannot see the roof exactly. But you know one thing for sure: it cannot rise forever. The same thought proves that a sequence has a limit, even if you cannot find a formula for it.",
+ "prereq": [
+  {
+   "q": "If $a_{n+1} = \\sqrt{a_n + 12}$ has a limit $L$, which equation does $L$ solve?",
+   "options": [
+    "$L = \\sqrt{L + 12}$",
+    "$L = L + 12$",
+    "$L = 0$"
+   ],
+   "correct": 0,
+   "why": "Both $a_n$ and $a_{n+1}$ go to $L$.",
+   "review": "sequences"
+  },
+  {
+   "q": "Where is a differentiable function $f$ decreasing?",
+   "options": [
+    "Where $f'(x) \\lt 0$",
+    "Where $f(x) \\lt 0$",
+    "Where $f''(x) \\lt 0$"
+   ],
+   "correct": 0,
+   "why": "The sign of the slope gives the direction.",
+   "review": "first-derivative-test"
+  }
+ ],
+ "figure": {
+  "figure": "monotone-bounded-ceiling",
+  "caption": "The rule is \"three times the last term plus 4, then the root\". The terms keep rising and never pass 4."
+ },
+ "chain": [
+  {
+   "cause": "The terms never turn back",
+   "effect": "the sequence is monotone"
+  },
+  {
+   "cause": "There is a ceiling that no term passes",
+   "effect": "it is bounded on that side"
+  },
+  {
+   "cause": "Always up, but with no room left",
+   "effect": "the terms pile up at the lowest ceiling"
+  },
+  {
+   "cause": "So a limit exists",
+   "effect": "and now you may solve L = f(L)"
+  }
+ ],
+ "ideas": [
+  "Three ways to show the direction: the sign of $a_{n+1} - a_n$, the quotient $\\frac{a_{n+1}}{a_n}$ compared with 1 (positive terms), or the sign of $f'(x)$.",
+  "Increasing and bounded above: converges. Decreasing and bounded below: converges.",
+  "Bounded alone is not enough. Monotone alone is not enough.",
+  "It is enough that a sequence is monotone from some place on.",
+  "For a recursive rule, prove the bound by induction."
+ ],
+ "misconception": {
+  "wrong": "The sequence is bounded, so it converges.",
+  "right": "$(-1)^n$ is bounded and jumps forever. You need a bound and one direction. Then the terms have nowhere else to go."
+ },
+ "check": [
+  "ccl-monotone-bounded-9",
+  "ccl-monotone-bounded-3",
+  "ccl-monotone-bounded-4",
+  "ccl-monotone-bounded-5",
+  "ccl-monotone-bounded-6",
+  "ccl-monotone-bounded-11",
+  "ccl-monotone-bounded-14",
+  "ccl-monotone-bounded-16"
+ ],
+ "summary": "A sequence that only rises and has a ceiling must have a limit, namely its lowest ceiling. The same holds for a sequence that only falls and has a floor. Show the direction with a difference, a quotient or a derivative. Show the bound directly or by induction. For recursive rules this theorem is what allows you to solve L = f(L)."
+}
