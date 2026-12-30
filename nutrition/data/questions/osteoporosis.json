@@ -14,7 +14,7 @@
     "rows": [
      [
       "A, 67",
-      "0.53"
+      "0.50"
      ],
      [
       "B, 58",
@@ -25,7 +25,7 @@
       "0.80"
      ],
      [
-      "D, 49",
+      "D, 54",
       "0.90"
      ]
     ]
@@ -129,13 +129,13 @@
    "q": "What is the T-score of person A? Write the calculation.",
    "stimulus": "osteoporosis-s1",
    "why": {
-    "correct": "$\\frac{0.53 - 0.86}{0.12} = -2.75$."
+    "correct": "$\\frac{0.50 - 0.86}{0.12} = -3.0$."
    },
    "setup": {
-    "answer": "(0.53 - 0.86) / 0.12",
+    "answer": "(0.50 - 0.86) / 0.12",
     "mistakes": [
      {
-      "expr": "(0.86 - 0.53) / 0.12",
+      "expr": "(0.86 - 0.50) / 0.12",
       "why": "The sign is turned around. A density below the average gives a negative score."
      }
     ],
@@ -143,7 +143,7 @@
      "from": {
       "fn": "zscore",
       "args": [
-       0.53,
+       0.5,
        0.86,
        0.12
       ]
@@ -625,7 +625,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Which step lowers the number of broken hips by making falls less likely? Select all that apply.",
+   "q": "Which of these lower the number of broken hips by making falls less likely? Select all that apply.",
    "options": [
     "A higher dose of vitamin D for healthy adults",
     "A bisphosphonate",
