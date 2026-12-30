@@ -1,0 +1,60 @@
+<p>The derivatives of powers of $x$ are again powers of $x$. Go through the list: $x^3$ gives $3x^2$, $x^2$ gives $2x$, $x$ gives 1, $x^{-1}$ gives $-x^{-2}$. One power never shows up as an answer, and that is $x^{-1}$ itself. So which function has the slope $\frac{1}{x}$? It is the natural logarithm.</p>
+
+<h2>The slope of the natural logarithm</h2>
+<p>Let $y = \ln x$ with $x \gt 0$. Then $e^y = x$. Now differentiate both sides with respect to $x$, treating $y$ as a function of $x$:</p>
+<p>$$e^y\frac{dy}{dx} = 1, \quad \text{so} \quad \frac{dy}{dx} = \frac{1}{e^y} = \frac{1}{x}$$</p>
+<p>That is the <b>derivative of the natural logarithm</b>:</p>
+<p>$$\frac{d}{dx}(\ln x) = \frac{1}{x}, \quad x \gt 0$$</p>
+<figure id="fig-slopes" data-fig="log-derivatives-slopes"><figcaption>Near 0 the curve is steep. At $x = 4$ it climbs by a quarter of a unit for each step to the right.</figcaption></figure>
+<p>The graph agrees. It climbs forever, but more and more slowly. At $x = 100$ the slope is $\frac{1}{100}$.</p>
+<p>With the chain rule you get the form you will use most, for an inside function $u$ that is positive:</p>
+<p>$$\frac{d}{dx}(\ln u) = \frac{u'}{u}$$</p>
+<p>In words: the derivative of the inside, over the inside.</p>
+
+<h2>Simplify first</h2>
+<p>The laws of logarithms turn products into sums, quotients into differences and powers into factors. Use them before you differentiate, and the product and quotient rules often disappear.</p>
+<div class="worked">
+<p><b>Worked problem: laws before rules.</b> Differentiate $y = \ln\frac{x^3}{\sqrt{x^2 + 5}}$ for $x \gt 0$.</p>
+<p><b>1. Take it apart:</b> $y = 3\ln x - \frac{1}{2}\ln(x^2 + 5)$.</p>
+<p><b>2. Differentiate each piece:</b> $\frac{3}{x} - \frac{1}{2} \cdot \frac{2x}{x^2 + 5}$.</p>
+<p><b>3. Tidy up:</b> $\frac{dy}{dx} = \frac{3}{x} - \frac{x}{x^2 + 5}$.</p>
+</div>
+<p>There is no law for the logarithm of a sum, so $\ln(x^2 + 5)$ has to stay whole.</p>
+
+<h2>Negative inputs</h2>
+<p>$\ln x$ needs a positive $x$, but $\ln|x|$ accepts each number except 0. For $x \lt 0$ it is $\ln(-x)$, and the chain rule gives $\frac{-1}{-x} = \frac{1}{x}$. So on both sides of 0</p>
+<p>$$\frac{d}{dx}(\ln|x|) = \frac{1}{x}, \quad x \ne 0$$</p>
+<p>The left half of the graph is the mirror image of the right half. It falls, and there $\frac{1}{x}$ is negative. You will need this version when you run the rule backward.</p>
+
+<h2>Other bases</h2>
+<p>For the base 2 or 10 you do not need a new idea. Rewrite with $e$, because that is the base whose derivative you know. For a base $b \gt 0$ we have $b^x = e^{x\ln b}$. The exponent has the derivative $\ln b$, so the <b>derivative of a general exponential</b> is</p>
+<p>$$\frac{d}{dx}\left(b^x\right) = b^x\ln b$$</p>
+<p>That settles an old question. When you first met exponentials, the slope of $2^x$ at 0 came out near 0.693 and that of $10^x$ near 2.303. Those numbers are $\ln 2$ and $\ln 10$.</p>
+<p>For logarithms, change the base: $\log_b x = \frac{\ln x}{\ln b}$. The bottom is a constant, so the <b>derivative of a general logarithm</b> is</p>
+<p>$$\frac{d}{dx}(\log_b x) = \frac{1}{x\ln b}, \quad b \ne 1$$</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Derivative</th><th>Where does $\ln b$ go?</th></tr></thead>
+<tbody>
+<tr><th>$e^x$</th><td>$e^x$</td><td>$\ln e = 1$, so you do not see it</td></tr>
+<tr><th>$b^x$</th><td>$b^x\ln b$</td><td>on top</td></tr>
+<tr><th>$\ln x$</th><td>$\frac{1}{x}$</td><td>$\ln e = 1$ again</td></tr>
+<tr><th>$\log_b x$</th><td>$\frac{1}{x\ln b}$</td><td>in the bottom</td></tr>
+</tbody>
+</table>
+<p>To remember which is which, think of a large base such as 10. $10^x$ climbs very fast, so $\ln 10 \approx 2.3$ makes the slope larger. $\log_{10} x$ climbs very slowly, so $\ln 10$ makes the slope smaller.</p>
+<div class="worked">
+<p><b>Worked problem: an earthquake scale.</b> The size of a small quake is reported as $M = \log_{10}\frac{A}{A_0}$, where $A$ is the height of the wave on the record and $A_0$ is a fixed reference height. How does $M$ respond to $A$?</p>
+<p><b>1. Split off the constant:</b> $M = \log_{10} A - \log_{10} A_0$.</p>
+<p><b>2. Differentiate:</b> $\frac{dM}{dA} = \frac{1}{A\ln 10}$.</p>
+<p><b>3. Read it:</b> the step in $M$ depends on the step in $A$ compared with $A$ itself. If a wave grows by 1 percent, so that the step is $0.01A$, then $M$ grows by about $\frac{0.01}{\ln 10} \approx 0.004$, no matter how large the wave is.</p>
+</div>
+<p>That is what logarithmic scales are for. Equal percent changes give equal steps.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the power rule on $3^x$.</b> The result $x3^{x - 1}$ is wrong. The variable is in the exponent.</li>
+<li><b>Stopping at one over the inside.</b> For $\ln(x^2 + 5)$ the $2x$ belongs on top.</li>
+<li><b>Mixing up $\ln(x^3)$ and $(\ln x)^3$.</b> The first is $3\ln x$ with the derivative $\frac{3}{x}$. The second needs the chain rule and gives $\frac{3(\ln x)^2}{x}$.</li>
+<li><b>Differentiating a constant.</b> $\ln 7$ is a number. Its derivative is 0, not $\frac{1}{7}$.</li>
+<li><b>Splitting the log of a sum.</b> $\ln(x + 6)$ is not $\ln x + \ln 6$.</li>
+</ul>
