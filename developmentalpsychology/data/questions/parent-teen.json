@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "parent-teen-s1": {
+   "kind": "quantitative",
+   "title": "Whose decision is it?",
+   "text": "In an invented study 150 pairs of parents and teenagers (13 to 15) say who should decide. The table gives the percent who say \"the teenager\".",
+   "invented": true,
+   "table": {
+    "caption": "Percent who say that the teenager should decide (invented data for practice)",
+    "cols": [
+     "Question",
+     "Teenagers",
+     "Parents"
+    ],
+    "rows": [
+     [
+      "Which clothes to wear",
+      "94",
+      "71"
+     ],
+     [
+      "What the bedroom looks like",
+      "91",
+      "38"
+     ],
+     [
+      "Riding a bike without a helmet",
+      "35",
+      "4"
+     ],
+     [
+      "Copying a friend's homework",
+      "8",
+      "5"
+     ]
+    ]
+   }
+  },
+  "parent-teen-s2": {
+   "kind": "text",
+   "title": "How do parents know?",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Household 1.</b> Every evening Mr. Halloran asks where Fergus, 15, has been. He checks the phone and calls other parents. Fergus says, “Out.” At the end of the year Mr. Halloran knows the names of two of his friends.</p><p><b>Household 2.</b> Ms. Baptiste drives Solange, 15, to practice twice a week. In the car Solange talks: who is in love, who cheated, what went wrong. Her mother listens, says little, and now and then says, “That worries me. Here is why.” She knows nine friends by name.</p>"
+  },
+  "parent-teen-s3": {
+   "kind": "quantitative",
+   "title": "Quarrels over the years",
+   "text": "An invented study asks 90 families at three ages to count quarrels in a week and to rate how angry they got, from 1 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Quarrels, anger and closeness (invented data for practice)",
+    "cols": [
+     "Age",
+     "Quarrels per week",
+     "Average anger, 1 to 10",
+     "Closeness, 1 to 10"
+    ],
+    "rows": [
+     [
+      "11 to 12",
+      "5.0",
+      "3.8",
+      "8.1"
+     ],
+     [
+      "14 to 15",
+      "4.2",
+      "5.6",
+      "6.9"
+     ],
+     [
+      "17 to 18",
+      "2.6",
+      "5.1",
+      "7.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-parent-teen-1",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do most studies find about parents and teenagers?",
+   "options": [
+    "Most of them break off contact for some years",
+    "Most of them fight each day about values such as religion and politics",
+    "Teenagers trust their friends and no longer care what parents think",
+    "Most get along well, with small quarrels in between"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Families with deep trouble in the teens often had it before.",
+    "options": [
+     "Very few families do this.",
+     "Daily quarrels are mostly about small things, and values are rarely the subject.",
+     "Parents stay important, above all for big decisions.",
+     "Right: serious and lasting trouble is found in a minority of families."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-2",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which question is most likely to lead to a quarrel, going by the gap?",
+   "stimulus": "parent-teen-s1",
+   "options": [
+    "Clothes",
+    "The bedroom",
+    "The helmet",
+    "Copying homework, since cheating is a serious matter for both sides"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A quarrel needs two views. The most serious matters can bring the fewest quarrels.",
+    "options": [
+     "The gap is 23 points.",
+     "Right: 91% against 38%, a gap of 53 points.",
+     "The gap is 31 points.",
+     "They nearly agree, with a gap of 3 points."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-3",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Judith Smetana sorts such matters into kinds. Into which kind do teenagers put the bedroom, and parents often not?",
+   "stimulus": "parent-teen-s1",
+   "options": [
+    "The personal domain",
+    "Moral matters",
+    "Matters of safety",
+    "Legal matters, since the parents own or rent the home in which the room is"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same sock on the floor is a rule broken for one and a private matter for the other.",
+    "options": [
+     "Right: \"It is my room.\" Parents see order and respect, or hygiene.",
+     "Moral matters are about harm and fairness to others.",
+     "That would be the helmet.",
+     "Few families argue about the lease."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-4",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points apart are the two sides on the helmet?",
+   "stimulus": "parent-teen-s1",
+   "why": {
+    "correct": "$35 - 4 = 31$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      35,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        91,
+        38
+       ]
+      },
+      "why": "That is the gap for the bedroom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-5",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same pairs are asked again when the teenagers are 17. What do you expect, going by studies on autonomy?",
+   "stimulus": "parent-teen-s1",
+   "options": [
+    "Teenagers now leave more to their parents",
+    "No change, since each family has its rules",
+    "Parents let teenagers decide more, but later",
+    "Both sides now say that copying homework is up to the teenager alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Much of the quarreling lives in this delay. It is a talk about pace more than about direction.",
+    "options": [
+     "The claim to decide for oneself grows with age.",
+     "Rules change a lot between 14 and 17.",
+     "Right: they move in the same direction with a delay.",
+     "Moral matters do not turn into private ones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-6",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Ms. Baptiste's knowledge rest on?",
+   "stimulus": "parent-teen-s2",
+   "options": [
+    "Checking the phone",
+    "Strict rules on where to go",
+    "What Solange tells her on her own",
+    "Talks with the coach and with the parents of the other players on the team"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The Swedish researchers Håkan Stattin and Margaret Kerr found this in a large study in 2000: most of what parents know comes from what teenagers choose to tell.",
+    "options": [
+     "This is what the other household does.",
+     "No rule is mentioned.",
+     "Right: disclosure, in a car, where nobody has to look anybody in the eye.",
+     "The passage does not mention any."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-7",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For decades, studies had found that teenagers get into less trouble when parents \"monitor\" them. The questionnaires asked, \"How much do your parents know?\" What is the problem?",
+   "stimulus": "parent-teen-s2",
+   "options": [
+    "Teenagers do not know what their parents know",
+    "Knowing is not the same as checking",
+    "Trouble among teenagers has no measure",
+    "The number of parents who took part in these studies was far too small to say anything"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A question of validity: does the scale measure what its name says?",
+    "options": [
+     "They can judge it fairly well.",
+     "Right: high knowledge may come from trust and talk, and not from control.",
+     "It can be measured with reports from several sides.",
+     "Many of them were large."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-8",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What might Mr. Halloran try, going by this research?",
+   "stimulus": "parent-teen-s2",
+   "options": [
+    "Ask twice each evening",
+    "Stop taking any interest",
+    "Tell Fergus that he will lose his phone unless he talks",
+    "Do things together, and take news calmly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clear limits still matter. Stattin and Kerr did not say \"let go\". They said \"look at where knowledge comes from\".",
+    "options": [
+     "More of the same is likely to bring more of \"Out.\"",
+     "Less interest goes with more trouble, not less.",
+     "Pressure tends to teach hiding.",
+     "Right: teenagers tell more when telling does not cost them much."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-9",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the number of quarrels fall from the youngest to the oldest group?",
+   "stimulus": "parent-teen-s3",
+   "why": {
+    "correct": "$\\frac{5.0 - 2.6}{5.0} = 48\\%$ fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5.0,
+        2.6
+       ]
+      },
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5.0,
+          2.6
+         ]
+        },
+        2.6
+       ]
+      },
+      "why": "Divide by the starting value, 5.0."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5.0,
+        2.6
+       ]
+      },
+      "why": "That is the drop in quarrels. Divide it by 5.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-10",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in the middle years?",
+   "stimulus": "parent-teen-s3",
+   "options": [
+    "Fewer quarrels, but hotter ones",
+    "More quarrels and more anger",
+    "Everything is at its best",
+    "Nothing changes until 17, and then the families calm down in each respect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Brett Laursen and colleagues found such a pattern when they put many studies together in 1998.",
+    "options": [
+     "Right: the count falls while anger rises from 3.8 to 5.6.",
+     "The count falls from 5.0 to 4.2.",
+     "Closeness is lowest at this age.",
+     "Three numbers change between the first two rows."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-11",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column say about the years after 15?",
+   "stimulus": "parent-teen-s3",
+   "options": [
+    "Closeness keeps falling until young people leave home",
+    "Closeness returns to where it was at 11",
+    "Closeness recovers in part",
+    "Closeness and the number of quarrels are measured on one scale and can be added up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The relationship is rebuilt on more equal terms. Many families report warmer talks again at 18.",
+    "options": [
+     "It rises from 6.9 to 7.4.",
+     "It stays below 8.1.",
+     "Right: the low point is in the middle.",
+     "They have different units."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-12",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which kinds of autonomy does the passage \"She decides when to study, and she stood by her view on the war though her friends laughed\" show? Select all that apply.",
+   "options": [
+    "Behavioral: acting on one's own decisions",
+    "Emotional: no longer needing parents for each worry",
+    "Financial: earning one's own money",
+    "Cognitive: having one's own view and standing by it"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Autonomy from friends counts as well. It mostly comes later than autonomy from parents.",
+    "options": [
+     "Correct: she decides when to study.",
+     "The passage says nothing about leaning on her parents.",
+     "This is not one of the three classic kinds, and not mentioned.",
+     "Correct: she holds it against her friends."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-13",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parent gives autonomy support? Select all that apply.",
+   "options": [
+    "\"Do what you like, I do not care.\"",
+    "\"Home by eleven. Do you want to take the bus or shall I pick you up?\"",
+    "\"I do so much for you, and you want to go out?\"",
+    "\"I have decided which club you join.\""
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Autonomy support and limits go together. It is the opposite of control by guilt, not of rules.",
+    "options": [
+     "This is a lack of interest, not support.",
+     "Correct: a clear limit, and a real choice inside it.",
+     "This is psychological control: it works with guilt.",
+     "The choice has been made for the teenager."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-14",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In many families from Latin America and Asia teenagers in the US expect to date, and to decide alone, later than their classmates. What do studies by Andrew Fuligni suggest about these families?",
+   "options": [
+    "They have more conflict and less closeness",
+    "A sense of family obligation goes with ties that are as close as elsewhere",
+    "Their children do not become autonomous",
+    "Their parents do not love them less, but the children feel unhappy for most of their teens"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Helping at home is linked with a sense of purpose. When duties get very heavy, school and mood can suffer.",
+    "options": [
+     "On the whole, he found similar levels of both.",
+     "Right: the timetable differs, and the bond does not suffer from it.",
+     "They do, on another timetable.",
+     "Well-being was not lower in general."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-15",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which situation goes beyond ordinary friction and calls for help from outside?",
+   "options": [
+    "A girl of 13 closes her door and wants to be left alone for an hour",
+    "A boy of 14 rolls his eyes at his father's jokes",
+    "A girl of 16 argues each week about when to be home",
+    "A boy of 15 is afraid to go home, or parents are afraid of him"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A school counselor, a doctor or a family therapist can be the first step.",
+    "options": [
+     "This is usual.",
+     "This is as old as fathers.",
+     "Common, and often a sign that things are being worked out.",
+     "Right: fear and violence are not part of growing up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-16",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When Milena was 6, her mother decided what she wore, when she slept and whom she visited. What would autonomy support look like now that she is 16?",
+   "options": [
+    "Agree on limits for safety and leave clothes and friends to her",
+    "Keep the rules of age 6, since they have worked well for ten years",
+    "Drop the rules and ask her nothing",
+    "Decide for her and tell her that she chose it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The aim is a person who can decide well at 20, when nobody is asking.",
+    "options": [
+     "Right: limits stay where harm is possible, and the rest moves over to her.",
+     "What fits a child of 6 leaves a teenager no room to practice.",
+     "This is a retreat, not support.",
+     "She will notice, and it is a form of control."
+    ]
+   }
+  },
+  {
+   "id": "dvp-parent-teen-17",
+   "unit": "adolescence-social",
+   "topic": "parent-teen",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "The old picture is not worthless: moodiness, quarrels and risks do rise on average. They are not a must."
+   },
+   "specific": {
+    "frame": "G. Stanley Hall called adolescence a time of ___. Later studies found serious turmoil in ___ of families. What parents know depends most on ___.",
+    "slots": {
+     "a": {
+      "label": "Hall",
+      "options": [
+       "storm and stress",
+       "identity achievement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is Marcia's term, and it came sixty years later."
+      }
+     },
+     "b": {
+      "label": "How many",
+      "options": [
+       "a minority",
+       "nearly all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Large surveys do not support this."
+      }
+     },
+     "c": {
+      "label": "Source",
+      "options": [
+       "what teenagers tell",
+       "how often parents check"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Checking explains less than disclosure does."
+      }
+     }
+    },
+    "model": "G. Stanley Hall called adolescence a time of storm and stress. Later studies found serious turmoil in a minority of families. What parents know depends most on what teenagers tell."
+   }
+  }
+ ]
+}
