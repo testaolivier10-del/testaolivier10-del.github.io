@@ -13,7 +13,8 @@ Doubts for a person, one line each.
 - Introductory Psychology 5.7: hallucinogens "are being tested as treatments": check current FDA decisions before launch. 5.7 and 5.8 use 2025 US figures that change every year.
 - Introductory Psychology chapter 5: facts written from memory are listed in `college-courses-4-reviews/intropsychology-consciousness-self.md`.
 - Introductory Psychology `sensation-perception`: facts written from memory are listed in `college-courses-4-reviews/intropsychology-sensation-perception-self.md`; the visual cliff counts come from a secondary page.
-- Developmental Psychology 7 and 8: no fact was confirmed on the web (searches gave titles, no text). Real data tables to check first are listed in the two self reports.
+- Developmental Psychology 7.3: open Hartshorn and others 1998 or Rovee-Collier 1999 for the memory table (2, 6, 9, 12, 15 months); only 3 and 18 months were confirmed, and later texts differ at 2 and 6 months.
+- Developmental Psychology 8.4: look once at Table 1 of van IJzendoorn and Kroonenberg 1988 for the percentages of the five countries; our tools could not read it.
 - Developmental Psychology 8.5: two attachment disorders are described in our own words, and a hotline is named. A clinician should read these lines once.
 - Nutrition chapter 5: real figures (VITAL, Mensink and Katan 1990, Mensink 2016, Cochrane 2020, USDA and NIH food values) were written from general knowledge, since search showed titles only. The list to check before launch is in `college-courses-4-reviews/nutrition-lipids-self.md`.
 - Developmental Psychology 6.7: the US vaccine paragraph is right as of December 2026 (CDC list of January 5 on hold since March 16; the appeal was heard October 6, no decision). Check again on the day of launch, with the measles counts. Two executive orders (May, August) back the January list; the page does not mention them.
