@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "illness-surgery-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Where does the protein go?",
+   "text": "Nitrogen balance is nitrogen in minus nitrogen out. In = protein eaten ÷ 6.25. Out = urea nitrogen in a day's urine plus 4 g for the rest. Three invented adults of about 75 kg are measured for a day.",
+   "invented": true,
+   "table": {
+    "caption": "One day of nitrogen in three adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Protein in (g)",
+     "Urea nitrogen out (g)"
+    ],
+    "rows": [
+     [
+      "Healthy volunteer",
+      "75",
+      "8.0"
+     ],
+     [
+      "Day 3 after a planned hernia repair",
+      "75",
+      "10.0"
+     ],
+     [
+      "Day 3 after a crash, in intensive care",
+      "75",
+      "21.0"
+     ]
+    ]
+   }
+  },
+  "illness-surgery-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Is more protein better?",
+   "text": "In 85 intensive care units in 16 countries, 1,301 patients on breathing machines were placed by lot. One group was to get a high dose of protein, the other a usual dose.",
+   "source": "Heyland and others, The Lancet, 2023, as summarized by The Bottom Line (intensive care reviews)",
+   "table": {
+    "caption": "The EFFORT Protein trial",
+    "cols": [
+     "",
+     "High dose",
+     "Usual dose"
+    ],
+    "rows": [
+     [
+      "Protein really given (g per kg a day)",
+      "1.6",
+      "0.9"
+     ],
+     [
+      "Left the hospital alive within 60 days",
+      "46.1%",
+      "50.2%"
+     ],
+     [
+      "Died within 60 days",
+      "34.6%",
+      "32.1%"
+     ]
+    ]
+   }
+  },
+  "illness-surgery-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Two proteins in the blood",
+   "text": "Mr. Juarez, 58, has a planned bowel operation. He eats well before it and again from the second day. His blood is tested three times.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests around an operation (invented data for practice)",
+    "cols": [
+     "",
+     "Day before",
+     "Day 2 after",
+     "Day 21 after"
+    ],
+    "rows": [
+     [
+      "Albumin (g/dL)",
+      "4.2",
+      "2.9",
+      "4.0"
+     ],
+     [
+      "C-reactive protein (mg/L)",
+      "2",
+      "148",
+      "4"
+     ],
+     [
+      "Weight (kg)",
+      "80.1",
+      "81.0",
+      "79.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-illness-surgery-nutrition-1",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the nitrogen balance of the person in intensive care, in grams?",
+   "stimulus": "illness-surgery-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{75}{6.25} - (21 + 4) = 12 - 25 = -13$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nitrogenBalance",
+     "args": [
+      75,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12,
+        21
+       ]
+      },
+      "why": "Add 4 g for the nitrogen that leaves by other ways."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        75,
+        25
+       ]
+      },
+      "why": "Turn protein into nitrogen first: divide by 6.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-2",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One gram of nitrogen lost stands for about 30 g of lean tissue such as muscle. How many grams of lean tissue does that person lose on this day?",
+   "stimulus": "illness-surgery-nutrition-s1",
+   "why": {
+    "correct": "$13 \\times 30 = 390$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      13
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.25,
+        13
+       ]
+      },
+      "why": "That is the dry protein. Muscle is mostly water, so use 30 g of tissue for each gram of nitrogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-3",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "All three ate the same amount of protein. What do the three rows show?",
+   "stimulus": "illness-surgery-nutrition-s1",
+   "options": [
+    "Protein does not matter in illness",
+    "A planned operation costs as much as a crash, since both are done under anesthesia",
+    "The size of the injury sets the loss",
+    "The healthy volunteer is building muscle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The balances are 0, $-2$ and $-13$ g.",
+    "options": [
+     "The table does not test different amounts.",
+     "The losses are 2 g and 13 g.",
+     "Right: the balance goes from zero to a little below, then far below.",
+     "In and out are equal in that row."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-4",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new doctor says: \"Then triple the protein, and the balance will be zero.\" What is the best answer?",
+   "stimulus": "illness-surgery-nutrition-s1",
+   "options": [
+    "Protein in the gut is turned into fat before it can reach any of the muscles in the body",
+    "Stress signals keep breaking down muscle, so food can slow the loss but not stop it",
+    "The kidneys can store the extra nitrogen until it is needed",
+    "More protein lowers urea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treating the cause and moving the muscles matter as much as food.",
+    "options": [
+     "Amino acids do reach muscle.",
+     "Right: the driver is the illness.",
+     "Kidneys do not store it.",
+     "It raises urea."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-5",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did more patients leave the hospital alive in the usual group?",
+   "stimulus": "illness-surgery-nutrition-s2",
+   "why": {
+    "correct": "$50.2 - 46.1 = 4.1$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50.2,
+      46.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34.6,
+        32.1
+       ]
+      },
+      "why": "That is the gap in deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-6",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For deaths, the risk ratio was 1.08 with a 95% interval from 0.92 to 1.26. What does this say?",
+   "stimulus": "illness-surgery-nutrition-s2",
+   "options": [
+    "The high dose raised deaths by 26% for sure",
+    "No clear difference, since the interval contains 1",
+    "The high dose saved lives",
+    "The trial was badly run, because the interval of a good trial stays clear of 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A trial can be useful by showing that something expected to help does not.",
+    "options": [
+     "1.26 is only the upper edge of the range.",
+     "Right: the true effect could lie on either side.",
+     "The estimate lies above 1, not below.",
+     "An interval that crosses 1 is a normal result."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-7",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before the trial, cohort studies had found that patients who got more protein survived more often. What may explain the gap?",
+   "stimulus": "illness-surgery-nutrition-s2",
+   "options": [
+    "Less ill patients tolerate more formula",
+    "Cohort studies are done on animals",
+    "Protein changed in the years between",
+    "Patients in the cohorts knew their group and tried harder to survive than the ones in the trial"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is confounding, and a lottery breaks it.",
+    "options": [
+     "Right: health led to protein, not protein to health.",
+     "They follow people.",
+     "An amino acid is the same.",
+     "They were on breathing machines."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-8",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In patients whose kidneys had failed at the start, the high dose went with more deaths. Which reason fits what you know?",
+   "stimulus": "illness-surgery-nutrition-s2",
+   "options": [
+    "Protein passes the gut unused when the kidneys fail",
+    "Kidneys need carbohydrate, and protein pushes it out of the cells of the liver",
+    "The formula with more protein has no water",
+    "The liver makes more urea, and weak kidneys cannot clear it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A finding in one subgroup is a hint for the next trial, not a proof.",
+    "options": [
+     "Absorption happens in the gut.",
+     "No such effect is known.",
+     "All formulas contain water.",
+     "Right: this would be a burden, though it is not proven."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-9",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Albumin fell by almost a third in three days. Did he become malnourished in that time?",
+   "stimulus": "illness-surgery-nutrition-s3",
+   "options": [
+    "Yes, since albumin stands for the protein eaten in the last few days",
+    "Yes, since his weight fell",
+    "No, inflammation moved and slowed albumin",
+    "No, since albumin is made of fat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fluid leaks from the vessels, takes albumin along, and dilutes the rest. The liver turns to other proteins.",
+    "options": [
+     "Its half-life is about 20 days, so food acts slowly.",
+     "It rose on day 2.",
+     "Right: C-reactive protein shows how strong it was.",
+     "It is a protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-10",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does he weigh 0.9 kg more on day 2, though he ate little?",
+   "stimulus": "illness-surgery-nutrition-s3",
+   "options": [
+    "He has built muscle",
+    "He has gained fat",
+    "Water has collected in his tissues",
+    "His bones have taken up minerals from the fluid that ran into his vein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weight in the hospital has to be read together with fluid.",
+    "options": [
+     "That takes weeks.",
+     "It would take many thousand kcal.",
+     "Right: fluid given by vein and low albumin both add to it.",
+     "That is slow and light."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-11",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of his weight before surgery is he short of on day 21?",
+   "stimulus": "illness-surgery-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{80.1 - 79.2}{80.1} \\times 100 = 1.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80.1,
+        79.2
+       ]
+      },
+      80.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          81,
+          79.2
+         ]
+        },
+        81
+       ]
+      },
+      "why": "Compare with the day before surgery. Day 2 includes extra water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-12",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In long hunger the loss of muscle slows after some days. In severe infection it does not. Why?",
+   "options": [
+    "Germs eat the muscle",
+    "Stress signals block the switch that saves protein",
+    "Infected people have no body fat left",
+    "Ketones are made from muscle in an infection, so the more ketones, the faster the loss"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Insulin stays high in stress, and it holds down the use of fat and the making of ketones.",
+    "options": [
+     "Muscle is broken down by the body itself.",
+     "Right: cortisol and inflammation keep breakdown high.",
+     "Most have plenty.",
+     "Ketones come from fat, and few are made."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-13",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Indirect calorimetry shows that an invented patient with large burns uses 2,850 kcal a day at rest. For his size, age and sex, 1,900 would be expected. By how many percent is it higher?",
+   "why": {
+    "correct": "$\\frac{2850 - 1900}{1900} \\times 100 = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      1900,
+      2850
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2850,
+        1900
+       ]
+      },
+      "why": "150% is the measured value as a share of the expected one. The rise is what goes beyond 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-14",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which nutrients take a direct part in building new tissue in a wound? Select all that apply.",
+   "options": [
+    "Vitamin C",
+    "Protein",
+    "Zinc",
+    "Fluoride",
+    "Caffeine"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Extra pills help when something is lacking. For people who are well supplied, there is little sign that they speed healing.",
+    "options": [
+     "Right: without it collagen does not hold together.",
+     "Right: it gives the amino acids for collagen and new cells.",
+     "Right: enzymes that copy DNA and build tissue need it.",
+     "Not right: it acts on teeth.",
+     "Not right: it is no building material."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-15",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step lowers the risk of a pressure injury for a man who lies in bed all day? Select all that apply.",
+   "options": [
+    "Turning him and easing the pressure on his heels and lower back",
+    "Rubbing red skin hard",
+    "A diet without protein",
+    "Leaving him still, so that the skin can rest"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Enough energy and protein support this care. Food cannot replace turning.",
+    "options": [
+     "Right: pressure is the cause.",
+     "Not right: rubbing can harm the tissue below.",
+     "Not right: skin repair needs protein.",
+     "Not right: staying in one place is what causes the damage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-16",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How has care around a planned operation changed?",
+   "why": {
+    "correct": "The team tells each patient what holds for them. People whose stomach empties slowly need a longer gap."
+   },
+   "specific": {
+    "frame": "The old rule was nothing by mouth from midnight. Now many patients may take [a] until about two hours before. After the operation, food usually starts [b], and patients [c] early.",
+    "slots": {
+     "a": {
+      "label": "before",
+      "options": [
+       "clear drinks",
+       "a full breakfast",
+       "milk shakes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Solid food leaves the stomach slowly and could come up under anesthesia.",
+       "2": "Milk and fat take longer to leave the stomach."
+      }
+     },
+     "b": {
+      "label": "after",
+      "options": [
+       "within a day",
+       "after a week",
+       "when albumin is back to normal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Waiting this long costs strength and helps few people.",
+       "2": "Albumin follows inflammation. It is no signal to eat."
+      }
+     },
+     "c": {
+      "label": "muscles",
+      "options": [
+       "get up and walk",
+       "stay flat in bed",
+       "take sleeping pills"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Muscle is lost quickly in bed.",
+       "2": "They keep people in bed."
+      }
+     }
+    },
+    "model": "Many patients may take clear drinks until about two hours before. Food usually starts within a day, and patients get up and walk early."
+   }
+  },
+  {
+   "id": "ntr-illness-surgery-nutrition-17",
+   "unit": "clinical-nutrition",
+   "topic": "illness-surgery-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ultrasound shows a thigh muscle of an invented patient at 14.0 cm² on the first day and 11.5 cm² on day 10. What percent of it is gone?",
+   "why": {
+    "correct": "$\\frac{14.0 - 11.5}{14.0} \\times 100 = 18\\%$."
+   },
+   "setup": {
+    "answer": "(14.0-11.5)/14.0*100",
+    "mistakes": [
+     {
+      "expr": "11.5/14.0*100",
+      "why": "That is the share that is left."
+     },
+     {
+      "expr": "(14.0-11.5)/11.5*100",
+      "why": "Divide by the first value."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         14,
+         11.5
+        ]
+       },
+       14
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  }
+ ]
+}
