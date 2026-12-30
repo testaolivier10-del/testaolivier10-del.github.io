@@ -1,0 +1,71 @@
+{
+ "topic": "improper-infinite-interval",
+ "hook": "How much energy does it take to leave the Earth for good? The pull gets weaker with the height, but it never stops. So you have to add up an endless row of ever smaller pieces. Can the total be finite? It can, and rockets are built on that fact. But it does not go well for each row of shrinking pieces.",
+ "prereq": [
+  {
+   "q": "What is $\\lim_{x \\to \\infty} \\frac{5}{x^2}$?",
+   "options": [
+    "0",
+    "5",
+    "It does not exist"
+   ],
+   "correct": 0,
+   "why": "The bottom grows without bound, the top stays at 5.",
+   "review": "limits-at-infinity"
+  },
+  {
+   "q": "What is $\\int_1^4 \\frac{1}{x^2}\\,dx$?",
+   "options": [
+    "$\\frac{3}{4}$",
+    "$\\frac{15}{16}$",
+    "$\\ln 16$"
+   ],
+   "correct": 0,
+   "why": "$\\Big[-\\frac{1}{x}\\Big]_1^4 = -\\frac{1}{4} + 1$.",
+   "review": "ftc-part-two"
+  }
+ ],
+ "figure": {
+  "figure": "improper-infinite-interval-jar",
+  "caption": "Two rates that both fade away. One total has a ceiling, the other one does not."
+ },
+ "chain": [
+  {
+   "cause": "The interval has no end",
+   "effect": "the fundamental theorem cannot be used directly"
+  },
+  {
+   "cause": "Stop at a number b",
+   "effect": "you get an ordinary integral that depends on b"
+  },
+  {
+   "cause": "Let b grow without bound",
+   "effect": "the value settles down, or it does not"
+  },
+  {
+   "cause": "It settles down",
+   "effect": "the integral converges, and the limit is its value"
+  }
+ ],
+ "ideas": [
+  "$\\int_a^\\infty f(x)\\,dx = \\lim_{b \\to \\infty} \\int_a^b f(x)\\,dx$.",
+  "A finite limit: the integral converges. Otherwise it diverges.",
+  "$\\int_1^\\infty \\frac{1}{x^p}\\,dx$ converges for $p \\gt 1$ and diverges for $p \\le 1$.",
+  "For an integral from minus infinity to infinity, cut at some point. Both halves have to converge."
+ ],
+ "misconception": {
+  "wrong": "If the graph goes down to 0, the area under it is finite.",
+  "right": "It has to go down fast enough. $\\frac{1}{x}$ goes to 0, but the area under it from 1 to $b$ is $\\ln b$, and that grows without bound."
+ },
+ "check": [
+  "ccl-improper-infinite-interval-9",
+  "ccl-improper-infinite-interval-5",
+  "ccl-improper-infinite-interval-6",
+  "ccl-improper-infinite-interval-7",
+  "ccl-improper-infinite-interval-10",
+  "ccl-improper-infinite-interval-11",
+  "ccl-improper-infinite-interval-12",
+  "ccl-improper-infinite-interval-15"
+ ],
+ "summary": "An integral over an endless interval is a limit: stop at a number, integrate, and let the number grow. If the result settles at a finite value, the integral converges. For powers of x the border is the exponent 1. An integral over the whole line is cut in two, and both parts have to converge."
+}

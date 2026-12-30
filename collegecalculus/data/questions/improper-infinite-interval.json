@@ -1,0 +1,576 @@
+{
+ "stimuli": {
+  "improper-infinite-interval-s1": {
+   "kind": "visual",
+   "title": "An upside-down honey jar",
+   "text": "You turn an almost empty jar over a bowl. Model A says that honey drips out at the rate $\\frac{8}{(1 + t)^2}$ grams per minute, model B says $\\frac{8}{1 + t}$. The time $t$ is in minutes. The picture shows the total for each model.",
+   "invented": true,
+   "figure": "improper-infinite-interval-jar"
+  },
+  "improper-infinite-interval-s2": {
+   "kind": "visual",
+   "title": "A hill without an end",
+   "text": "The picture shows $y = \\frac{4}{x^2 + 4}$. The limit $b$ can be moved.",
+   "invented": true,
+   "figure": "improper-infinite-interval-two-tails"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-improper-infinite-interval-1",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the number of grams that model A gives for the first $b$ minutes.",
+   "stimulus": "improper-infinite-interval-s1",
+   "why": {
+    "correct": "$\\int_0^b \\frac{8}{(1 + t)^2}\\,dt = \\Big[-\\frac{8}{1 + t}\\Big]_0^b = 8 - \\frac{8}{1 + b}$."
+   },
+   "expr": {
+    "answer": "8-8/(1+b)",
+    "lhs": "\\text{total} =",
+    "vars": [
+     "b"
+    ],
+    "domain": [
+     0.5,
+     20
+    ],
+    "mistakes": [
+     {
+      "expr": "-8/(1+b)",
+      "why": "Subtract the value at the lower limit, which is $-8$."
+     },
+     {
+      "expr": "8/(1+b)",
+      "why": "This falls with time. The total has to rise from 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-2",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams does model A give if you wait without end?",
+   "stimulus": "improper-infinite-interval-s1",
+   "why": {
+    "correct": "$\\lim_{b \\to \\infty}\\left(8 - \\frac{8}{1 + b}\\right) = 8$ grams. The jar drips forever in this model, but the total has a ceiling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "unit": "g",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The rate goes to 0. The total goes to 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-3",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There are 30 grams of honey in the jar. After how many minutes would the jar be empty by model B? One decimal.",
+   "stimulus": "improper-infinite-interval-s1",
+   "why": {
+    "correct": "$\\int_0^b \\frac{8}{1 + t}\\,dt = 8\\ln(1 + b)$. Set it equal to 30: $\\ln(1 + b) = 3.75$, so $b = e^{3.75} - 1 \\approx 41.5$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "exp",
+       "args": [
+        3.75
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3.75,
+      "why": "That is $\\ln(1 + b)$. Undo the logarithm and subtract 1."
+     },
+     {
+      "value": 42.5,
+      "why": "That is $1 + b$. Subtract 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-4",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both rates go to 0. Why does only one of the totals have a ceiling?",
+   "stimulus": "improper-infinite-interval-s1",
+   "options": [
+    "Rate A starts lower than rate B",
+    "Rate B does not really go to 0",
+    "Rate A reaches 0 after some time, and rate B stays above 0",
+    "Rate A goes to 0 fast enough, rate B does not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare $8 - \\frac{8}{1 + b}$ with $8\\ln(1 + b)$ for large $b$.",
+    "options": [
+     "Both start at 8 grams per minute.",
+     "It does: $\\frac{8}{1 + t} \\to 0$.",
+     "Both stay positive forever.",
+     "Right: a height that goes to 0 is not yet enough for a finite area."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-5",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the shaded area from 0 to $b$ as a function of $b$.",
+   "stimulus": "improper-infinite-interval-s2",
+   "why": {
+    "correct": "$\\int_0^b \\frac{4}{x^2 + 4}\\,dx = 4 \\cdot \\frac{1}{2}\\Big[\\arctan\\frac{x}{2}\\Big]_0^b = 2\\arctan\\frac{b}{2}$."
+   },
+   "expr": {
+    "answer": "2arctan(b/2)",
+    "lhs": "A(b) =",
+    "vars": [
+     "b"
+    ],
+    "domain": [
+     0.3,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "4arctan(b/2)",
+      "why": "$\\int \\frac{1}{x^2 + a^2}\\,dx = \\frac{1}{a}\\arctan\\frac{x}{a}$ with $a = 2$. The factor $\\frac{1}{2}$ is missing."
+     },
+     {
+      "expr": "2arctan(b)",
+      "why": "The input of the arctangent is $\\frac{b}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-6",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_{-\\infty}^{\\infty} \\frac{4}{x^2 + 4}\\,dx$. Give the exact value.",
+   "stimulus": "improper-infinite-interval-s2",
+   "why": {
+    "correct": "$\\lim_{b \\to \\infty} 2\\arctan\\frac{b}{2} = 2 \\cdot \\frac{\\pi}{2} = \\pi$. The left half is the mirror image, with the same area. Together: $2\\pi$."
+   },
+   "expr": {
+    "answer": "2pi",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "pi",
+      "why": "That is the right half. The left half has the same area."
+     },
+     {
+      "expr": "4pi",
+      "why": "The arctangent goes to $\\frac{\\pi}{2}$, not to $\\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-7",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far out must $b$ be so that the area from 0 to $b$ is 95% of the area of the whole right half? One decimal.",
+   "stimulus": "improper-infinite-interval-s2",
+   "why": {
+    "correct": "$2\\arctan\\frac{b}{2} = 0.95\\pi$ gives $b = 2\\tan(0.475\\pi) \\approx 25.4$. The tail is long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "2*tan(0.475*pi)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 12.706,
+      "why": "$\\arctan\\frac{b}{2} = 0.475\\pi$, so $b$ is twice the tangent."
+     },
+     {
+      "value": 6.71,
+      "why": "The ceiling for the area is $\\pi$, not a height of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-8",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone says: \"$\\int_{-\\infty}^{\\infty} \\frac{x}{x^2 + 4}\\,dx = 0$, because the function is odd.\" What is right?",
+   "stimulus": "improper-infinite-interval-s2",
+   "options": [
+    "The value is 0, since the two halves cancel",
+    "The integral diverges, because $\\int_0^\\infty \\frac{x}{x^2 + 4}\\,dx$ diverges",
+    "The function is even, so the value is twice the right half",
+    "The value is 0 if you go to $-b$ and $b$ at the same speed, and that is the definition"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at one half alone first.",
+    "options": [
+     "Each half is infinite. You cannot let infinite areas cancel.",
+     "Right: $\\frac{1}{2}\\ln(b^2 + 4)$ grows without bound. Both halves have to converge.",
+     "Changing $x$ to $-x$ changes the sign, so the function is odd.",
+     "The definition uses two separate limits. Other speeds would give other values here."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-9",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $\\int_3^\\infty f(x)\\,dx$ mean?",
+   "options": [
+    "$F(\\infty) - F(3)$ for an antiderivative $F$",
+    "The largest number that the area can reach",
+    "$\\lim_{b \\to \\infty} \\int_3^b f(x)\\,dx$",
+    "$\\lim_{b \\to \\infty} (b - 3)f(b)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An improper integral is a limit.",
+    "options": [
+     "Infinity is not a number that you can put into a function.",
+     "If the area keeps growing, there is no such number, and for a function with changing sign it is not the largest.",
+     "Right: first an ordinary integral, then a limit.",
+     "That is one rectangle. It is not the area."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-10",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int_2^\\infty e^{-x/4}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$\\lim_{b \\to \\infty}\\Big[-4e^{-x/4}\\Big]_2^b = 0 + 4e^{-1/2} \\approx 2.43$."
+   },
+   "expr": {
+    "answer": "4e^(-1/2)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "e^(-1/2)/4",
+      "why": "Dividing by $-\\frac{1}{4}$ is multiplying by $-4$."
+     },
+     {
+      "expr": "4",
+      "why": "That is the area from 0. The lower limit is 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-11",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $p \\gt 1$. Find $\\int_2^\\infty \\frac{1}{x^p}\\,dx$ in terms of $p$.",
+   "why": {
+    "correct": "$\\Big[\\frac{x^{1 - p}}{1 - p}\\Big]_2^b = \\frac{b^{1 - p} - 2^{1 - p}}{1 - p}$. For $p \\gt 1$ the exponent $1 - p$ is negative, so $b^{1 - p} \\to 0$. What is left is $\\frac{2^{1 - p}}{p - 1}$."
+   },
+   "expr": {
+    "answer": "2^(1-p)/(p-1)",
+    "lhs": "=",
+    "vars": [
+     "p"
+    ],
+    "domain": [
+     1.3,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(p-1)",
+      "why": "That is the value for the lower limit 1."
+     },
+     {
+      "expr": "2^(1-p)/(1-p)",
+      "why": "The area is positive. The lower limit brings a minus sign that turns $1 - p$ into $p - 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-12",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_1^\\infty \\frac{\\ln x}{x^2}\\,dx$.",
+   "why": {
+    "correct": "By parts: $\\Big[-\\frac{\\ln x}{x} - \\frac{1}{x}\\Big]_1^b = -\\frac{\\ln b}{b} - \\frac{1}{b} + 1$. By L'Hôpital's rule $\\frac{\\ln b}{b} \\to 0$. The value is 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1,
+      "why": "The integrand is positive for $x \\gt 1$. Check the sign at the lower limit."
+     },
+     {
+      "value": 0,
+      "why": "At the lower limit $-\\frac{1}{x}$ is $-1$, and it is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-13",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int_3^\\infty \\frac{2}{x^2 - 1}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$\\frac{2}{x^2 - 1} = \\frac{1}{x - 1} - \\frac{1}{x + 1}$. So the integral up to $b$ is $\\ln\\frac{b - 1}{b + 1} - \\ln\\frac{2}{4}$. The first logarithm goes to $\\ln 1 = 0$, and the value is $\\ln 2 \\approx 0.69$."
+   },
+   "expr": {
+    "answer": "ln(2)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "-ln(2)",
+      "why": "$-\\ln\\frac{1}{2} = \\ln 2$. The integrand is positive."
+     },
+     {
+      "expr": "2ln(2)",
+      "why": "The two simple fractions have the constants 1 and $-1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-14",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_e^\\infty \\frac{1}{x(\\ln x)^3}\\,dx$.",
+   "why": {
+    "correct": "With $u = \\ln x$ the limits become 1 and $\\infty$: $\\int_1^\\infty u^{-3}\\,du = \\Big[-\\frac{1}{2u^2}\\Big]_1^\\infty = \\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1/2",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "1/(2e^2)",
+      "why": "Change the lower limit too: $\\ln e = 1$."
+     },
+     {
+      "expr": "-1/2",
+      "why": "The upper limit gives 0, and the lower limit is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-15",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these integrals converge? Select all that apply.",
+   "options": [
+    "$\\int_1^\\infty \\frac{1}{\\sqrt[3]{x}}\\,dx$",
+    "$\\int_1^\\infty \\frac{1}{x^{1.01}}\\,dx$",
+    "$\\int_0^\\infty \\cos x\\,dx$",
+    "$\\int_0^\\infty 3^{-x}\\,dx$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "For powers compare $p$ with 1. For the others find the integral up to $b$.",
+    "options": [
+     "Here $p = \\frac{1}{3}$. The area grows like $b^{2/3}$.",
+     "Right: $p$ is just above 1. The value is 100.",
+     "The integral up to $b$ is $\\sin b$. It swings forever and has no limit.",
+     "Right: exponential decay. The value is $\\frac{1}{\\ln 3}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-16",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The region under $y = x^{-2/3}$ for $x \\ge 1$ has an infinite area. Turn it around the $x$-axis. What is the volume?",
+   "why": {
+    "correct": "$\\pi\\int_1^\\infty \\left(x^{-2/3}\\right)^2 dx = \\pi\\int_1^\\infty x^{-4/3}\\,dx = \\pi\\Big[-3x^{-1/3}\\Big]_1^\\infty = 3\\pi$."
+   },
+   "expr": {
+    "answer": "3pi",
+    "lhs": "V =",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "The slices are disks, so there is a factor $\\pi$."
+     },
+     {
+      "expr": "pi/3",
+      "why": "$\\frac{1}{p - 1}$ with $p = \\frac{4}{3}$ is 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-infinite-interval-17",
+   "unit": "numerical-improper",
+   "topic": "improper-infinite-interval",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the integral of 1/(x + 5)² from −1 to infinity.",
+   "why": {
+    "correct": "Keep the limit sign until the step where you take the limit."
+   },
+   "specific": {
+    "frame": "Replace infinity by b. An antiderivative is ___. The integral up to b is ___. As b grows, the term with b goes to ___. So the integral ___.",
+    "slots": {
+     "a": {
+      "label": "Antiderivative",
+      "options": [
+       "−1/(x + 5)",
+       "ln (x + 5)²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The logarithm belongs to the first power below the line."
+      }
+     },
+     "b": {
+      "label": "Up to b",
+      "options": [
+       "1/4 − 1/(b + 5)",
+       "1/6 − 1/(b + 5)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At the lower limit x + 5 is −1 + 5 = 4."
+      }
+     },
+     "c": {
+      "label": "Limit of that term",
+      "options": [
+       "0",
+       "infinity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "b stands below the line, so the fraction shrinks."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "converges to 1/4",
+       "diverges"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A finite limit means that the integral converges."
+      }
+     }
+    },
+    "model": "Replace infinity by b. An antiderivative is −1/(x + 5). The integral up to b is 1/4 − 1/(b + 5). As b grows, the term with b goes to 0. So the integral converges to 1/4."
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<p>Up to now each integral had two finite limits. But some questions have no last moment and no last place. How much honey will ever drip out of a jar? How much energy takes a probe out of the reach of the Earth? You need an area that goes on to the right without end, and it is far from clear that such an area is a number.</p>
+
+<h2>Stop, integrate, then let go</h2>
+<p>The trick is to stop somewhere. Choose a number $b$, and find the ordinary integral up to $b$. Then ask what happens when $b$ grows without bound:</p>
+<p>$$\int_a^\infty f(x)\,dx = \lim_{b \to \infty} \int_a^b f(x)\,dx$$</p>
+<p>An integral of this kind is an <b>improper integral</b>. If the limit is a finite number, we say that the <b>integral converges</b>, and the number is its value. If the limit is infinite or does not exist, the <b>integral diverges</b>. It then has no value. In the same way, $\int_{-\infty}^b f(x)\,dx = \lim_{a \to -\infty} \int_a^b f(x)\,dx$.</p>
+<figure id="fig-jar" data-fig="improper-infinite-interval-jar"><figcaption>The rates are 8/(1 + t)² and 8/(1 + t) grams per minute. Both fade away. What counts is how fast.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two rates that fade.</b> Find the total for the rates $\frac{8}{(1 + t)^2}$ and $\frac{8}{1 + t}$ from $t = 0$ on.</p>
+<p><b>1. First rate, up to $b$:</b> $\int_0^b \frac{8}{(1 + t)^2}\,dt = \Big[-\frac{8}{1 + t}\Big]_0^b = 8 - \frac{8}{1 + b}$.</p>
+<p><b>2. Limit:</b> $\frac{8}{1 + b} \to 0$, so the integral converges to 8.</p>
+<p><b>3. Second rate, up to $b$:</b> $\int_0^b \frac{8}{1 + t}\,dt = 8\ln(1 + b)$.</p>
+<p><b>4. Limit:</b> the logarithm grows without bound, though slowly. The integral diverges.</p>
+</div>
+
+<h2>The powers of x</h2>
+<p>The integrals $\int_1^\infty \frac{1}{x^p}\,dx$ are called <b>p-integrals</b>. You will compare many others with them, so it pays to know them by heart. For $p \ne 1$,</p>
+<p>$$\int_1^b x^{-p}\,dx = \frac{b^{1 - p} - 1}{1 - p}$$</p>
+<p>If $p \gt 1$, the exponent $1 - p$ is negative, $b^{1 - p}$ goes to 0, and the limit is $\frac{1}{p - 1}$. If $p \lt 1$, the exponent is positive, and the power grows without bound. For $p = 1$ you get $\ln b$, which grows as well.</p>
+<table class="compare">
+<thead><tr><th>Integral</th><th>Converges?</th><th>Value</th></tr></thead>
+<tbody>
+<tr><th>$\int_1^\infty \frac{1}{x^p}\,dx$, $p \gt 1$</th><td>yes</td><td>$\frac{1}{p - 1}$</td></tr>
+<tr><th>$\int_1^\infty \frac{1}{x^p}\,dx$, $p \le 1$</th><td>no</td><td>none</td></tr>
+<tr><th>$\int_0^\infty e^{-kx}\,dx$, $k \gt 0$</th><td>yes</td><td>$\frac{1}{k}$</td></tr>
+<tr><th>$\int_0^\infty \sin x\,dx$</th><td>no, it swings between 0 and 2</td><td>none</td></tr>
+</tbody>
+</table>
+<p>The last line shows that an integral can diverge without going to infinity. The lower limit does not decide anything, as long as the function is continuous from there on: a finite piece more or less does not change whether the rest settles down.</p>
+
+<h2>Away from the Earth</h2>
+<div class="worked">
+<p><b>Worked problem: energy to get away.</b> At the distance $r$ from the center of the Earth, the pull on each kilogram is $9.81\frac{R^2}{r^2}$ newtons, where $R \approx 6{,}371{,}000$ m is the radius of the Earth. How much work does it take to carry one kilogram from the ground to an endless distance? (Air is left out.)</p>
+<p><b>1. Work up to the distance $b$:</b> $\int_R^b \frac{9.81R^2}{r^2}\,dr = 9.81R^2\left(\frac{1}{R} - \frac{1}{b}\right)$.</p>
+<p><b>2. Limit:</b> $\frac{1}{b} \to 0$, so the total is $9.81R$.</p>
+<p><b>3. Number:</b> $9.81 \cdot 6{,}371{,}000 \approx 62{,}500{,}000$ joules, or 62.5 million joules per kilogram.</p>
+</div>
+<p>It is the same work as lifting the kilogram by one Earth radius against the full pull at the ground.</p>
+
+<h2>Both ends without a limit</h2>
+<p>For a <b>two-sided improper integral</b> choose any cut point, often 0, and look at the halves separately:</p>
+<p>$$\int_{-\infty}^{\infty} f(x)\,dx = \int_{-\infty}^{0} f(x)\,dx + \int_{0}^{\infty} f(x)\,dx$$</p>
+<p>Both have to converge. If only one of them fails, the whole integral diverges.</p>
+<figure id="fig-hill" data-fig="improper-infinite-interval-two-tails"><figcaption>Up to b the area is 2 arctan(b/2). It never passes π, so the whole hill has the area 2π.</figcaption></figure>
+<p>This matters for odd functions. The halves of $\int_{-\infty}^\infty \frac{x}{x^2 + 4}\,dx$ look as if they cancel. But each half alone is infinite, so the integral diverges. Symmetry helps only after you know that one half converges.</p>
+
+<h2>An endless trumpet</h2>
+<p>Turn the graph of $y = \frac{1}{x}$ for $x \ge 1$ around the $x$-axis. The region has an infinite area, but the solid has the volume $\pi\int_1^\infty \frac{1}{x^2}\,dx = \pi$. Evangelista Torricelli found this in the 1640s, before calculus as we know it, and it caused a long debate. Its surface area is infinite. So you could fill the trumpet with a finite amount of paint, and yet no finite amount would coat its wall evenly. No contradiction: near the tip the trumpet is thinner than any coat of paint.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting in infinity.</b> $F(\infty)$ is not defined. Write the limit until you take it.</li>
+<li><b>"It goes to 0, so it converges."</b> Think of $\frac{1}{x}$.</li>
+<li><b>Splitting too early.</b> $\ln(b - 1) - \ln(b + 1)$ looks like infinity minus infinity. Join the logarithms first.</li>
+<li><b>Forgetting to change the limits.</b> With $u = \ln x$, the lower limit $e$ becomes 1.</li>
+</ul>
