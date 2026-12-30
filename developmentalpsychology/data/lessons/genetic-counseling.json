@@ -1,0 +1,72 @@
+{
+ "topic": "genetic-counseling",
+ "hook": "A letter arrives: the blood test is positive for trisomy 21. For a woman of 25 this result is real about seven times in ten. For a woman of 40 it is real about 97 times in a hundred. The same test, the same laboratory, two different meanings.",
+ "prereq": [
+  {
+   "q": "What is the chance of a child with the condition when both parents carry a recessive allele?",
+   "options": [
+    "1 in 4",
+    "1 in 2",
+    "1 in 8"
+   ],
+   "correct": 0,
+   "why": "Half times half.",
+   "review": "inheritance-patterns-dev"
+  },
+  {
+   "q": "How is the age of a pregnancy counted by doctors?",
+   "options": [
+    "From the first day of the last period",
+    "From conception",
+    "From the first scan"
+   ],
+   "correct": 0,
+   "why": "Gestational age is about two weeks more than the time since conception.",
+   "review": "germinal-embryonic"
+  }
+ ],
+ "figure": {
+  "figure": "dvp-screening-positives",
+  "caption": "Follow both arms down to the box of positive results."
+ },
+ "chain": [
+  {
+   "cause": "A family history or an age raises a question",
+   "effect": "a counselor lays out risks and options"
+  },
+  {
+   "cause": "A screening test is done",
+   "effect": "it sorts pregnancies into higher and lower risk"
+  },
+  {
+   "cause": "A positive screen arrives",
+   "effect": "how likely it is to be real depends on how common the condition is in that group"
+  },
+  {
+   "cause": "A diagnostic test is chosen",
+   "effect": "cells of the fetus or placenta give an answer, with a small risk of loss"
+  }
+ ],
+ "ideas": [
+  "Screening gives a risk. Diagnosis gives an answer.",
+  "Cell-free DNA: from 10 weeks, no risk to the pregnancy, screening only.",
+  "CVS: 10 to 13 weeks, diagnostic, about 1 in 455 risk of loss. Amniocentesis: from 15 weeks, about 1 in 900.",
+  "The share of positives that are real rises when the condition is more common in the group tested.",
+  "The counselor gives information. The family decides."
+ ],
+ "misconception": {
+  "wrong": "A positive screening result means the baby has the condition.",
+  "right": "It means the risk is now much higher. At age 25 about three in ten positive results for trisomy 21 are false."
+ },
+ "check": [
+  "dvp-genetic-counseling-1",
+  "dvp-genetic-counseling-2",
+  "dvp-genetic-counseling-3",
+  "dvp-genetic-counseling-6",
+  "dvp-genetic-counseling-7",
+  "dvp-genetic-counseling-9",
+  "dvp-genetic-counseling-12",
+  "dvp-genetic-counseling-14"
+ ],
+ "summary": "Genetic counseling helps families use information about risk. Carrier screening looks at the parents. In pregnancy, screening tests such as cell-free DNA give a risk without touching the pregnancy, and diagnostic tests such as CVS and amniocentesis give an answer with a small risk of loss. How much a positive screen means depends on how common the condition is in the group being tested."
+}

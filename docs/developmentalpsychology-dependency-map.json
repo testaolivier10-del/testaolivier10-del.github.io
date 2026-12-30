@@ -642,7 +642,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4,
+    6
    ],
    "searchPhrase": "genetic counseling and prenatal testing explained"
   },
@@ -4016,6 +4018,109 @@
    "aliases": [],
    "taughtIn": "maternal-factors",
    "dependsOn": []
+  },
+  {
+   "id": "genetic-counseling",
+   "term": "genetic counseling",
+   "aliases": [
+    "genetic counselor"
+   ],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "dominant-recessive"
+   ]
+  },
+  {
+   "id": "carrier-screening",
+   "term": "carrier screening",
+   "aliases": [],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "carrier"
+   ]
+  },
+  {
+   "id": "screening-test",
+   "term": "screening test",
+   "aliases": [
+    "screening"
+   ],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": []
+  },
+  {
+   "id": "diagnostic-test",
+   "term": "diagnostic test",
+   "aliases": [],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "screening-test"
+   ]
+  },
+  {
+   "id": "cell-free-dna",
+   "term": "cell-free DNA screening",
+   "aliases": [
+    "cfDNA screening"
+   ],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "screening-test",
+    "placenta"
+   ]
+  },
+  {
+   "id": "amniocentesis",
+   "term": "amniocentesis",
+   "aliases": [],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "amniotic-sac",
+    "diagnostic-test"
+   ]
+  },
+  {
+   "id": "cvs",
+   "term": "chorionic villus sampling",
+   "aliases": [
+    "CVS"
+   ],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "placenta",
+    "diagnostic-test"
+   ]
+  },
+  {
+   "id": "ultrasound-prenatal",
+   "term": "ultrasound in pregnancy",
+   "aliases": [
+    "ultrasound"
+   ],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "fetus"
+   ]
+  },
+  {
+   "id": "false-positive",
+   "term": "false positive",
+   "aliases": [
+    "false positives"
+   ],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "screening-test"
+   ]
+  },
+  {
+   "id": "predictive-value",
+   "term": "positive predictive value",
+   "aliases": [],
+   "taughtIn": "genetic-counseling",
+   "dependsOn": [
+    "false-positive"
+   ]
   }
  ],
  "circularDependencies": []

@@ -1,0 +1,594 @@
+{
+ "stimuli": {
+  "genetic-counseling-s1": {
+   "kind": "quantitative",
+   "title": "A positive screen, two patients",
+   "text": "Cell-free DNA screening for trisomy 21 detects about 99.7% of cases and gives a positive result in 0.04% of pregnancies without it. The chance that a fetus has trisomy 21 at 16 weeks depends on the woman's age.",
+   "source": "Table from American Family Physician, 2020",
+   "table": {
+    "caption": "Cell-free DNA screening for trisomy 21",
+    "cols": [
+     "Age",
+     "Chance before the test",
+     "Share of positives that are real"
+    ],
+    "rows": [
+     [
+      "25",
+      "1 in 1,040",
+      "71%"
+     ],
+     [
+      "30",
+      "1 in 700",
+      "78%"
+     ],
+     [
+      "35",
+      "1 in 296",
+      "89%"
+     ],
+     [
+      "40",
+      "1 in 86",
+      "97%"
+     ]
+    ]
+   }
+  },
+  "genetic-counseling-s2": {
+   "kind": "quantitative",
+   "title": "Four tests compared",
+   "text": "A counselor summarizes the options for a woman at 11 weeks of pregnancy.",
+   "source": "American Family Physician, 2020",
+   "table": {
+    "caption": "Prenatal tests",
+    "cols": [
+     "Test",
+     "When (weeks of pregnancy)",
+     "Kind",
+     "Risk of pregnancy loss"
+    ],
+    "rows": [
+     [
+      "Ultrasound",
+      "any time",
+      "imaging",
+      "none known"
+     ],
+     [
+      "Cell-free DNA",
+      "from 10",
+      "screening",
+      "none"
+     ],
+     [
+      "Chorionic villus sampling",
+      "10 to 13",
+      "diagnostic",
+      "about 1 in 455"
+     ],
+     [
+      "Amniocentesis",
+      "from 15",
+      "diagnostic",
+      "about 1 in 900"
+     ]
+    ]
+   }
+  },
+  "genetic-counseling-s3": {
+   "kind": "quantitative",
+   "title": "Carrier screening in a couple",
+   "text": "Both partners are tested before a pregnancy. The table lists what was found. Each condition is recessive and on an autosome.",
+   "invented": true,
+   "table": {
+    "caption": "Results of carrier screening (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Partner A",
+     "Partner B"
+    ],
+    "rows": [
+     [
+      "Cystic fibrosis",
+      "carrier",
+      "not a carrier"
+     ],
+     [
+      "Sickle cell",
+      "not a carrier",
+      "carrier"
+     ],
+     [
+      "Spinal muscular atrophy",
+      "carrier",
+      "carrier"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-genetic-counseling-1",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a screening test and a diagnostic test?",
+   "options": [
+    "Screening gives a risk, diagnosis an answer",
+    "Screening is done later in pregnancy than diagnosis",
+    "Screening looks at the fetus, and diagnosis at the mother",
+    "Screening is accurate, while diagnosis is more of a guess"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The words carry over to the rest of medicine.",
+    "options": [
+     "Right: a positive screen is a reason to consider the next step.",
+     "Screening usually comes first.",
+     "Both are about the fetus.",
+     "It is closer to the other way around."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-2",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which test takes cells from the placenta?",
+   "options": [
+    "Cell-free DNA screening",
+    "Amniocentesis",
+    "Chorionic villus sampling",
+    "Ultrasound of the uterus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The chorionic villi are the finger-like parts of the early placenta.",
+    "options": [
+     "It reads pieces of placental DNA in the mother's blood, without taking tissue.",
+     "It takes fluid from around the fetus.",
+     "Right: a sample of the early placenta at 10 to 13 weeks.",
+     "It uses sound waves and takes no tissue at all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-3",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two women get a positive result, one aged 25 and one aged 40. For whom is it more likely to be real?",
+   "stimulus": "genetic-counseling-s1",
+   "options": [
+    "The woman of 25, because her blood is cleaner",
+    "The woman of 40, since the condition is more common at her age",
+    "Both the same, since the test is the same",
+    "Neither of them, because a screening result says nothing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why a screening result is read together with the risk before the test.",
+    "options": [
+     "Age does not work that way here.",
+     "Right: the same test is more trustworthy in such a group.",
+     "The test is the same, and the share of real positives is not.",
+     "It changes the risk a great deal, from 1 in 86 to 97%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-4",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Imagine 100,000 pregnancies in women aged 25, with 96 affected. The test finds 99.7% of them and gives a false positive in 0.04% of the rest. How many positives are false?",
+   "stimulus": "genetic-counseling-s1",
+   "why": {
+    "correct": "$100{,}000 - 96 = 99{,}904$ unaffected, and $0.0004 \\times 99{,}904 = 40$ false positives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100000,
+        96
+       ]
+      },
+      0.0004
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the number affected, not the number of false positives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-5",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With 96 affected, 95.7 of whom test positive, and 40 false positives, what percent of all positives are real?",
+   "stimulus": "genetic-counseling-s1",
+   "why": {
+    "correct": "$\\frac{95.7}{95.7 + 40} = 70.5\\%$, close to the 71% in the table."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      95.7,
+      {
+       "fn": "add",
+       "args": [
+        95.7,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 99.7,
+      "why": "That is the share of affected pregnancies the test finds, which is a different question."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-6",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A clinic letter says, \"Your test was positive. Your baby has Down syndrome.\" What is wrong with it?",
+   "stimulus": "genetic-counseling-s1",
+   "options": [
+    "Nothing, since the test finds 99.7% of cases",
+    "The test is unable to detect trisomy 21",
+    "A positive result means the chance is now lower",
+    "It gives a result that screening cannot give"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Letters like this cause real harm. Some families have made decisions on a screening result alone.",
+    "options": [
+     "Finding nearly all cases is not the same as being right about each positive.",
+     "It detects it well.",
+     "It is much higher than before.",
+     "Right: the next step is a diagnostic test, after counseling."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-7",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "She wants a definite answer as early as possible. Which test fits?",
+   "stimulus": "genetic-counseling-s2",
+   "options": [
+    "Cell-free DNA at 10 weeks",
+    "Chorionic villus sampling now",
+    "Amniocentesis at 11 weeks",
+    "An ultrasound scan at 12 weeks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Earlier and definite comes with the higher of the two loss risks.",
+    "options": [
+     "It is early and gives a risk, not an answer.",
+     "Right: it is the earlier of the two diagnostic tests.",
+     "It is not done before about 15 weeks.",
+     "It shows structures and cannot count chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-8",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Out of 1,800 women who have chorionic villus sampling, about how many losses would this figure predict?",
+   "stimulus": "genetic-counseling-s2",
+   "why": {
+    "correct": "$\\frac{1800}{455} = 4.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1800,
+      455
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 455,
+      "why": "That is the denominator of the risk, not a count."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1800,
+        900
+       ]
+      },
+      "why": "That uses the amniocentesis figure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-9",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the two diagnostic tests is accurate?",
+   "stimulus": "genetic-counseling-s2",
+   "options": [
+    "They are a routine part of care in most pregnancies",
+    "Their risk of loss is about the same as that of a screening test",
+    "They answer the question, with a small risk",
+    "A positive screen is followed by one of them as a rule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Counseling is meant to support a decision, not to push one.",
+    "options": [
+     "They are offered when there is a reason, and the woman decides.",
+     "Screening from blood carries no such risk.",
+     "Right: that is the trade-off a counselor sets out.",
+     "Some women decline further testing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-10",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "For which condition does each of their children have a 1 in 4 chance?",
+   "stimulus": "genetic-counseling-s3",
+   "options": [
+    "Cystic fibrosis",
+    "Sickle cell",
+    "Spinal muscular atrophy",
+    "Each of the three to the same degree"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For the other two, each child has a 1 in 2 chance of being a carrier and no chance of the condition from these parents.",
+    "options": [
+     "Only one partner carries it.",
+     "Only one partner carries it.",
+     "Right: both carry it, so 1 in 4 per child.",
+     "Both parents must carry the allele."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-11",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance, as a percent, that a child of theirs is a carrier of cystic fibrosis?",
+   "stimulus": "genetic-counseling-s3",
+   "why": {
+    "correct": "Partner A passes on the allele half the time, and partner B has none to pass: 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Cc",
+        "CC",
+        "Cc"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That would be the chance of having the condition if both were carriers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-12",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A negative carrier screen lowers the chance but does not make it zero. Why?",
+   "stimulus": "genetic-counseling-s3",
+   "options": [
+    "A panel covers a set of changes, not all of them",
+    "Carriers can lose the allele with age",
+    "The laboratory tests one partner more carefully",
+    "A negative result means the person had the condition"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is called residual risk, and a counselor can give a number for it.",
+    "options": [
+     "Right: a rare change outside it can be missed.",
+     "Alleles do not disappear.",
+     "Both samples are tested in the same way.",
+     "A carrier does not have the condition, and a negative result says no allele was found."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-13",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are reasons a couple might be offered genetic counseling? Select all that apply.",
+   "options": [
+    "A relative has a condition that may be inherited",
+    "They want a scan to see the face of the fetus",
+    "They want to choose the sex of their baby",
+    "Both are carriers of the same recessive condition"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Counselors give information and support. The decisions belong to the family.",
+    "options": [
+     "Yes: family history is the usual starting point.",
+     "That is imaging, and it is not a reason for counseling.",
+     "Counseling is about health information and decisions, not selection by sex.",
+     "Yes: a counselor explains the 1 in 4 chance and the options."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-14",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A test for a condition is improved so that it detects 99.9% of cases instead of 95%. The chance of a positive result when the condition is absent stays the same. What follows? Select all that apply.",
+   "options": [
+    "More affected pregnancies will be detected",
+    "Fewer positive results will be false",
+    "The test becomes diagnostic",
+    "Positive results become real more often in young women"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Two numbers run a test: how many cases it catches and how often it cries wolf.",
+    "options": [
+     "Follows: that is what the change means.",
+     "The false positives depend on the other number, which did not change.",
+     "Detecting more cases does not make a screening test an answer.",
+     "That depends on how common the condition is and on false positives."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genetic-counseling-15",
+   "unit": "prenatal",
+   "topic": "genetic-counseling",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentence a counselor might say.",
+   "why": {
+    "correct": "Screening sorts. Diagnosis answers."
+   },
+   "specific": {
+    "frame": "Your blood test is a ___ test, so it gives a ___. To know for certain, the next step would be a ___ test such as amniocentesis.",
+    "slots": {
+     "a": {
+      "label": "First word",
+      "options": [
+       "screening",
+       "diagnostic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A diagnostic test gives the answer itself."
+      }
+     },
+     "b": {
+      "label": "What it gives",
+      "options": [
+       "risk",
+       "diagnosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only a diagnostic test can give one."
+      }
+     },
+     "c": {
+      "label": "Next step",
+      "options": [
+       "diagnostic",
+       "screening"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Another screening test would give another risk."
+      }
+     }
+    },
+    "model": "Your blood test is a screening test, so it gives a risk. To know for certain, the next step would be a diagnostic test such as amniocentesis."
+   }
+  }
+ ]
+}
