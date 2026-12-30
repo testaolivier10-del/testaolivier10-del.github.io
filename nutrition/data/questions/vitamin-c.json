@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "vitamin-c-s1": {
+   "kind": "quantitative",
+   "title": "How much gets in?",
+   "text": "Volunteers in a lab take one dose of vitamin C on different days. The researchers measure how much is absorbed.",
+   "invented": true,
+   "table": {
+    "caption": "Vitamin C absorbed from one dose (invented data for practice)",
+    "cols": [
+     "Dose (mg)",
+     "Absorbed (mg)"
+    ],
+    "rows": [
+     [
+      "50",
+      "44"
+     ],
+     [
+      "200",
+      "170"
+     ],
+     [
+      "500",
+      "340"
+     ],
+     [
+      "1,250",
+      "560"
+     ]
+    ]
+   }
+  },
+  "vitamin-c-s2": {
+   "kind": "quantitative",
+   "title": "Vitamin C in the kitchen",
+   "text": "Values for one serving.",
+   "source": "NIH Office of Dietary Supplements, vitamin C fact sheet for health professionals (updated July 2025)",
+   "table": {
+    "caption": "Vitamin C in five foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Vitamin C (mg)"
+    ],
+    "rows": [
+     [
+      "Red pepper, raw",
+      "1/2 cup",
+      "95"
+     ],
+     [
+      "Kiwifruit",
+      "1 medium",
+      "64"
+     ],
+     [
+      "Broccoli, cooked",
+      "1/2 cup",
+      "51"
+     ],
+     [
+      "Potato, baked",
+      "1 medium",
+      "17"
+     ],
+     [
+      "Spinach, cooked",
+      "1/2 cup",
+      "9"
+     ]
+    ]
+   }
+  },
+  "vitamin-c-s3": {
+   "kind": "quantitative",
+   "title": "Does vitamin C help against colds?",
+   "text": "A review sums up many placebo-controlled trials with at least 200 mg a day.",
+   "source": "NIH Office of Dietary Supplements, vitamin C fact sheet for health professionals (updated July 2025)",
+   "table": {
+    "caption": "Vitamin C and the common cold",
+    "cols": [
+     "Question",
+     "Finding"
+    ],
+    "rows": [
+     [
+      "Taken daily by the general population: fewer colds?",
+      "No"
+     ],
+     [
+      "Taken daily by marathon runners, skiers and soldiers in hard conditions: fewer colds?",
+      "About half as many"
+     ],
+     [
+      "Taken daily: shorter colds?",
+      "8% shorter in adults, 14% in children"
+     ],
+     [
+      "Started after the first symptoms: shorter colds?",
+      "No clear effect"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vitamin-c-1",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 200 mg dose is absorbed?",
+   "stimulus": "vitamin-c-s1",
+   "why": {
+    "correct": "$\\frac{170}{200} \\times 100 = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      170,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        170
+       ]
+      },
+      "why": "You divided the dose by the absorbed amount. The absorbed amount goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-2",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dose rises from 500 mg to 1,250 mg. What percent of the extra 750 mg is absorbed?",
+   "stimulus": "vitamin-c-s1",
+   "why": {
+    "correct": "Extra absorbed: $560 - 340 = 220$ mg. $\\frac{220}{750} \\times 100 = 29\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        560,
+        340
+       ]
+      },
+      750
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        560,
+        1250
+       ]
+      },
+      "why": "That is the share of the whole large dose. Look at the extra part alone: 220 mg of 750 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-3",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the share fall as the dose grows?",
+   "stimulus": "vitamin-c-s1",
+   "options": [
+    "Stomach acid destroys most of a large dose",
+    "Vitamin C turns into fat at high doses",
+    "The carriers in the gut wall are fully occupied",
+    "The blood is full after 50 mg"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the pattern of absorption through carriers. The kidneys add a second limit: they let extra vitamin C out.",
+    "options": [
+     "Acid does not remove hundreds of milligrams, and small doses would meet the same acid.",
+     "It is not a fuel and does not become fat.",
+     "Right: once each carrier is busy, more vitamin C has to wait and moves on.",
+     "The amount absorbed still rises after 50 mg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-4",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes the 1,250 mg at once. What is the likely effect of the part that stays in the gut?",
+   "stimulus": "vitamin-c-s1",
+   "options": [
+    "Loose stools and cramps",
+    "A higher level of vitamin E",
+    "Constipation",
+    "A store for the next months"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stomach and gut trouble is the reason for the upper limit of 2,000 mg a day for adults.",
+    "options": [
+     "Right: it holds water in the gut, and bacteria work on it.",
+     "The part that stays in the gut does not reach vitamin E in the tissues.",
+     "Molecules that stay in the gut draw water in, which makes stools softer.",
+     "What is not absorbed leaves within days."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-5",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The RDA is 75 mg for women, and people who smoke need 35 mg more. What percent of the RDA of a woman who smokes does one kiwifruit give? Write the calculation.",
+   "stimulus": "vitamin-c-s2",
+   "why": {
+    "correct": "Her RDA is $75 + 35 = 110$ mg. $\\frac{64}{110} \\times 100 = 58\\%$."
+   },
+   "setup": {
+    "answer": "64 / (75 + 35) * 100",
+    "mistakes": [
+     {
+      "expr": "64 / 75 * 100",
+      "why": "That is the RDA of a woman who does not smoke. Add 35 mg first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       64,
+       {
+        "fn": "add",
+        "args": [
+         75,
+         35
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-6",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milligrams does a lunch of one baked potato and 1/2 cup of cooked broccoli give?",
+   "stimulus": "vitamin-c-s2",
+   "why": {
+    "correct": "$17 + 51 = 68$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      17,
+      51
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        17,
+        95
+       ]
+      },
+      "why": "You took the red pepper. The lunch has broccoli, 51 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-7",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Raw broccoli has more vitamin C than the same weight of boiled broccoli. What is the main reason?",
+   "stimulus": "vitamin-c-s2",
+   "options": [
+    "Boiling turns vitamin C into vitamin A",
+    "Raw broccoli is absorbed without carriers",
+    "Boiling fills broccoli with water, which thins out its nutrients by more than half",
+    "It dissolves in the water and breaks down in heat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Steaming or a microwave with little water keeps more of it.",
+    "options": [
+     "The two are different molecules. One does not become the other.",
+     "Vitamin C uses the same carriers from raw and cooked food.",
+     "It takes up only a little water. That cannot explain such a loss.",
+     "Right: vitamin C is water-soluble and does not stand heat well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-8",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has a cold that would last 7 days. By how many hours is it shorter, on average, with daily vitamin C?",
+   "stimulus": "vitamin-c-s3",
+   "why": {
+    "correct": "$7 \\times 24 = 168$ hours, and $168 \\times 0.08 = 13.4$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7,
+        24
+       ]
+      },
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7,
+        0.08
+       ]
+      },
+      "why": "That is the answer in days. Multiply by 24 to get hours."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          24
+         ]
+        },
+        0.14
+       ]
+      },
+      "why": "That is the figure for children. Adults have 8%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-9",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend buys vitamin C on the second day of a cold. What do the trials say about that?",
+   "stimulus": "vitamin-c-s3",
+   "options": [
+    "It will cut the cold in half",
+    "It will probably not change this cold",
+    "It will make the next cold less likely",
+    "It will make the cold worse"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The small effect on length needs daily use before the cold starts.",
+    "options": [
+     "The half belongs to fewer colds in people under extreme strain, who took it beforehand.",
+     "Right: started after the first symptoms, it showed no clear effect.",
+     "One late dose was not tested for that, and daily use did not lower the number of colds in most people.",
+     "The trials did not find harm to the cold."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-10",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why must the finding for marathon runners not be used for office workers?",
+   "stimulus": "vitamin-c-s3",
+   "options": [
+    "The effect appeared in people under extreme strain",
+    "Runners do not get placebos",
+    "Runners burn vitamin C as a fuel, and people who sit in an office do not",
+    "Office workers do not catch colds from viruses"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask who was studied before you apply a result.",
+    "options": [
+     "Right: in the general population the same pills did not lower the number of colds.",
+     "The trials had placebo groups.",
+     "Vitamin C is not a fuel in anyone.",
+     "They do, like everyone else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-11",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which protein is weak when vitamin C is missing?",
+   "options": [
+    "Hemoglobin",
+    "Insulin",
+    "Amylase",
+    "Collagen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most signs of scurvy are signs of weak collagen.",
+    "options": [
+     "It carries oxygen. A lack of iron shows there first.",
+     "It is made without vitamin C.",
+     "This enzyme digests starch and does not depend on vitamin C.",
+     "Right: it holds skin, gums, bones and blood vessels together."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-12",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man of 58 lives alone and has eaten toast, noodles and coffee for months. His gums bleed, he bruises easily, and an old scar has opened. What explains all three?",
+   "options": [
+    "Too much vitamin A",
+    "Too little vitamin C",
+    "Too little vitamin D",
+    "Too much sodium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Even an old scar is renewed all the time. Without vitamin C it can come apart.",
+    "options": [
+     "That gives headache, dry skin and liver trouble.",
+     "Right: vessels, gums and scars all depend on fresh collagen.",
+     "That weakens bones. It does not open scars.",
+     "That raises blood pressure. It does not make gums bleed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-13",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs does vitamin C do? Select all that apply.",
+   "options": [
+    "It helps enzymes that make collagen strong",
+    "It supplies energy for white blood cells",
+    "It helps the gut to take up iron from plants",
+    "It carries oxygen in the blood"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It also works as an antioxidant and helps to make some signal molecules of the brain.",
+    "options": [
+     "Right: this is its best known job.",
+     "Not right: vitamins give no kcal.",
+     "Right: it keeps this iron in a form that is easy to absorb.",
+     "Not right: hemoglobin does that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-14",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a higher risk of too little vitamin C? Select all that apply.",
+   "options": [
+    "A person who smokes a pack a day",
+    "A baby fed with human milk by a well-fed mother",
+    "A person who eats fruit at breakfast and a salad at dinner",
+    "A teenager who eats raw vegetables instead of cooked ones"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Other groups at risk: people who eat very few foods, people with alcohol use disorder, and people with some gut or kidney diseases.",
+    "options": [
+     "Right: smoke uses up vitamin C, so the RDA is 35 mg higher.",
+     "Not right: this milk holds enough. A baby fed cow's milk would be at risk.",
+     "Not right: this pattern covers the need easily.",
+     "Not right: raw vegetables hold more."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-15",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lentils are eaten with a tomato and red pepper salad. What does the salad change?",
+   "options": [
+    "It lowers the amount of protein in the lentils",
+    "It removes the fiber",
+    "It raises the share of iron that is absorbed",
+    "It makes the lentils a source of vitamin B12"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The effect works within the same meal.",
+    "options": [
+     "The protein stays the same.",
+     "The salad adds some fiber.",
+     "Right: vitamin C in the same meal helps with iron from plants.",
+     "No plant dish does that without fortification."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-16",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Oranges prevent scurvy, so ten times as many oranges make you ten times healthier.\" Where is the error?",
+   "options": [
+    "A nutrient that cures a lack does not keep adding benefit",
+    "Oranges do not hold vitamin C",
+    "Scurvy is caused by a germ",
+    "Vitamin C is stored for years in fat tissue"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "White blood cells are full of vitamin C at about 100 mg a day.",
+    "options": [
+     "Right: once the tissues are full, the extra leaves with the urine.",
+     "One medium orange has about 70 mg.",
+     "It is caused by a lack of vitamin C.",
+     "It is water-soluble. Body stores last weeks to a few months."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-c-17",
+   "unit": "antioxidants-vision",
+   "topic": "vitamin-c",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An invented store: tissues are full at 1,500 mg of vitamin C, and signs of scurvy appear at 300 mg. A person without any intake loses about 3% of the store a day. Why do the signs take weeks and not days?",
+   "options": [
+    "Scurvy is an infection that spreads slowly",
+    "The gut makes vitamin C in an emergency",
+    "The loss grows larger from day to day",
+    "The store shrinks by a small share each day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At 3% a day it takes about 53 days to fall from 1,500 to 300 mg.",
+    "options": [
+     "It is a lack, and no germ is involved.",
+     "Humans have lost this ability.",
+     "It gets smaller, since 3% of a smaller store is less.",
+     "Right: 45 mg on the first day, then a little less each day."
+    ]
+   }
+  }
+ ]
+}
