@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "early-education-s1": {
+   "kind": "quantitative",
+   "title": "Forty years after preschool",
+   "text": "In the 1960s 123 Black children from poor families in Ypsilanti, Michigan, took part in an experiment. Fifty-eight went to a preschool with trained teachers and weekly home visits, and 65 had no program. Researchers met them again and again until they were 40.",
+   "source": "Schweinhart and colleagues, 2005, as reported in Education Week, 2004",
+   "table": {
+    "caption": "Perry Preschool Project",
+    "cols": [
+     "Outcome",
+     "Preschool",
+     "No program"
+    ],
+    "rows": [
+     [
+      "Finished high school on the regular path",
+      "65%",
+      "45%"
+     ],
+     [
+      "Arrested five or more times by age 40",
+      "36%",
+      "55%"
+     ],
+     [
+      "Arrested for a drug crime by age 40",
+      "14%",
+      "34%"
+     ]
+    ]
+   }
+  },
+  "early-education-s2": {
+   "kind": "quantitative",
+   "title": "A surprise in Tennessee",
+   "text": "In 2009 to 2011 more families applied for Tennessee's free preschool than there were places. Chance decided who was offered one, among 2,990 children from families with low incomes. At the end of the year the preschool children were ahead. In sixth grade the picture was different.",
+   "source": "Durkin, Lipsey, Farran and Wiesen, report of 2021, published in Developmental Psychology in 2022",
+   "table": {
+    "caption": "Tennessee preschool study, sixth grade",
+    "cols": [
+     "Sixth grade",
+     "Preschool",
+     "Comparison"
+    ],
+    "rows": [
+     [
+      "Had a special education plan",
+      "11.7%",
+      "8.4%"
+     ],
+     [
+      "Any discipline problem since kindergarten",
+      "27.3%",
+      "23.4%"
+     ],
+     [
+      "State test in math",
+      "a little lower",
+      "a little higher"
+     ]
+    ]
+   }
+  },
+  "early-education-s3": {
+   "kind": "quantitative",
+   "title": "Three rooms at ten in the morning",
+   "text": "A student visits three preschools for children of 3 to 5 and takes notes.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from three rooms (invented data for practice)",
+    "cols": [
+     "Room",
+     "What she saw"
+    ],
+    "rows": [
+     [
+      "A",
+      "Children of 3 to 6 work alone or in pairs. One fits wooden cylinders into holes, and the last one does not fit, so she starts over. The teacher watches."
+     ],
+     [
+      "B",
+      "For the fourth week a group studies shadows. They trace them, act them out and argue. The teacher writes down what they say and hangs it on the wall."
+     ],
+     [
+      "C",
+      "Eighteen children sit on a carpet. The teacher holds up a card. \"What sound?\" All answer. Then the next card."
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-early-education-1",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the preschool group do better in finishing high school?",
+   "stimulus": "early-education-s1",
+   "why": {
+    "correct": "$65 - 45 = 20$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      65,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        65,
+        45
+       ]
+      },
+      "why": "That is a ratio. Percentage points come from subtracting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-2",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of the 58 preschool children finished high school on the regular path?",
+   "stimulus": "early-education-s1",
+   "why": {
+    "correct": "$58 \\times 0.65 = 37.7$, so about 38 people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      58,
+      0.65
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        65,
+        0.65
+       ]
+      },
+      "why": "You used the size of the other group. The preschool group had 58 children."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-3",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes this study stronger than a comparison of children whose parents did and did not choose preschool?",
+   "stimulus": "early-education-s1",
+   "options": [
+    "It lasted for 40 years",
+    "The children came from one city",
+    "Researchers decided who got a place",
+    "The preschool group was smaller, which leaves more time for each child in the tests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The assignment was mostly, not perfectly, by chance: a few children were moved between groups. Later analyses allowed for this and still found effects.",
+    "options": [
+     "Length alone does not make groups alike.",
+     "That limits how far the result reaches.",
+     "Right: so the parents' own choice cannot explain the difference.",
+     "Size does not make a comparison fair."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-4",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"So preschool for each child in the country will cut crime by a third.\" What is the main weakness of this claim?",
+   "stimulus": "early-education-s1",
+   "options": [
+    "One small, intensive program is stretched to all",
+    "The study did not measure crime",
+    "The children were too old when the study began",
+    "Arrests went up in the preschool group, not down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children in the group without a program often stayed at home. Today many of them would be in some kind of care, so the contrast would be smaller.",
+    "options": [
+     "Right: 58 poor children, trained teachers and weekly visits in the 1960s are not each program today.",
+     "It reports arrests.",
+     "They were 3 and 4.",
+     "They were lower: 36% against 55%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-5",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group did better in sixth grade?",
+   "stimulus": "early-education-s2",
+   "options": [
+    "The preschool group on each measure",
+    "The comparison group, by small margins",
+    "There was no difference",
+    "The preschool group in math and the other group in behavior"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The team had expected the opposite and said so openly. That is how science should work.",
+    "options": [
+     "It had more special education plans and discipline problems and lower math scores.",
+     "Right on all three measures.",
+     "Each row shows one.",
+     "In math the preschool group was lower too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-6",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a group of 1,000 children, how many more special education plans would you expect with preschool than in the comparison group, by these numbers?",
+   "stimulus": "early-education-s2",
+   "why": {
+    "correct": "$11.7 - 8.4 = 3.3$ percentage points, and 3.3% of 1,000 is 33 children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          11.7,
+          8.4
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11.7,
+        8.4
+       ]
+      },
+      "why": "That is the gap in percentage points. Take that percent of 1,000."
+     },
+     {
+      "value": 117,
+      "why": "That counts each plan in the preschool group. The question asks how many more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-7",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The early lead was gone by the end of kindergarten. What is this called?",
+   "stimulus": "early-education-s2",
+   "options": [
+    "Attrition",
+    "A practice effect",
+    "Regression, since children tend to go back to what they were before",
+    "Fade-out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In several studies later benefits, such as finishing school, showed up although the test scores had faded.",
+    "options": [
+     "This is when people leave a study.",
+     "That comes from taking a test more than once.",
+     "The word is not used for this, and other children catching up is part of it.",
+     "Right: test score gains often shrink, partly because the others learn the same things in kindergarten."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-8",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation would fit a worse result after preschool?",
+   "stimulus": "early-education-s2",
+   "options": [
+    "Children do not learn anything at the age of 4",
+    "The families who won a place cared less about school",
+    "Too much drill and too little play and talk in class",
+    "The tests were given by people who knew the children and wanted them to do badly in sixth grade"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One study cannot tell which part of a program did what. Studies in Boston and Oklahoma found better long-term results, so what happens inside the room seems to matter.",
+    "options": [
+     "They were ahead at the end of the year.",
+     "A lottery makes the families alike on average.",
+     "Right: this is one idea the team discussed. It is not proven.",
+     "The scores are from ordinary state tests."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-9",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which room follows the Montessori approach?",
+   "stimulus": "early-education-s3",
+   "options": [
+    "Room A",
+    "Room B",
+    "Room C",
+    "Rooms B and C, since both have a teacher who speaks with a group of children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cylinders correct the child, and no adult has to.",
+    "options": [
+     "Right: mixed ages, free choice, and a material that shows the mistake by itself.",
+     "A long project recorded by the teacher fits Reggio Emilia.",
+     "There the teacher leads the whole group.",
+     "Each approach has teachers who speak with children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-10",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is one likely strength of Room C and one likely cost?",
+   "stimulus": "early-education-s3",
+   "options": [
+    "Strength: social play. Cost: the teacher does not know what is taught",
+    "Strength: letter sounds. Cost: little practice in planning and choosing",
+    "Strength: long projects. Cost: noise",
+    "Strength: it is cheap. Cost: children of this age are not able to learn any sounds of letters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good programs often mix: short, lively teaching and long periods of guided play.",
+    "options": [
+     "The teacher picks each card, and there is hardly any play.",
+     "Right: children learn what is practiced.",
+     "There are no projects here.",
+     "Many children of 4 and 5 learn them well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-11",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She writes, \"In Room A the children were calmer, so this approach makes children calm.\" What is missing?",
+   "stimulus": "early-education-s3",
+   "options": [
+    "A longer name for the approach",
+    "More detail about the cylinders",
+    "A fourth room with children of the same age that follows an approach of its own",
+    "Knowing how the children came to be there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Where places are given out by lottery, one can do better. A trial in public Montessori schools across the US, published in 2025, was done in this way and found gains by the end of kindergarten.",
+    "options": [
+     "A name explains nothing.",
+     "The material is not the question.",
+     "One more room would not make the families alike.",
+     "Right: parents choose rooms, and calm children may be sent to calm rooms."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-12",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Head Start offer besides preschool?",
+   "options": [
+    "Free college for the parents",
+    "Meals, health checks and family support",
+    "Private lessons in reading at the age of 10",
+    "A medical treatment that makes children learn faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hunger, bad teeth and untreated ears get in the way of learning. This is an old insight.",
+    "options": [
+     "It is a program for young children and the support of their families.",
+     "Right: from its start in 1965 it was meant to serve the whole child.",
+     "It ends before school begins.",
+     "There is no such treatment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-13",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are part of school readiness? Select all that apply.",
+   "options": [
+    "Waiting for a turn",
+    "Reading whole books",
+    "Following a two-step instruction",
+    "Being tall enough for the desks"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Asked what matters most, many kindergarten teachers name behavior and curiosity before letters.",
+    "options": [
+     "Correct: self-control and getting along count as much as letters.",
+     "Children learn this in school.",
+     "Correct: it takes language and working memory.",
+     "Schools can change desks."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-14",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Joseph Tobin showed films of preschools in Japan, China and the US to teachers in each country. A Japanese teacher let two boys quarrel and did not step in at once. American viewers were worried. Which reading respects both sides?",
+   "options": [
+    "Teachers have different goals",
+    "Japanese teachers do not notice quarrels",
+    "One of the two sides has no good reasons",
+    "Quarrels are good for children, so adults in each country should stay out of them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A preschool shows what a society hopes its children will become.",
+    "options": [
+     "Right: she wanted the children to learn to settle it among themselves, and the viewers put safety and fairness first.",
+     "She had seen it and decided to wait.",
+     "Both could give reasons for what they would do.",
+     "The film shows one view. It does not test what is best."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-15",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A headline says, \"New preschool doubles children's chances.\" Which question should you ask first?",
+   "options": [
+    "How large is the building?",
+    "Does the program have a famous name?",
+    "Compared with which children?",
+    "Is the headline printed in a newspaper that many people in the city read each day?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The second question is \"Chances of what, and at which age?\"",
+    "options": [
+     "Space matters little next to what happens in it.",
+     "Names do not teach.",
+     "Right: with children at home, in other centers, or with those whose parents did not apply? Each gives another number.",
+     "A large audience does not make a claim true."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-education-16",
+   "unit": "early-childhood-cognitive",
+   "topic": "early-education",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary of research on preschool effects.",
+   "why": {
+    "correct": "Good news with small print."
+   },
+   "specific": {
+    "frame": "Good programs bring clear gains at the ___. In test scores these gains often ___. Effects are largest for children from ___, and what counts most is what goes on between ___.",
+    "slots": {
+     "a": {
+      "label": "When",
+      "options": [
+       "end of the year",
+       "age of 40 at the earliest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gains show at once. Whether they last is the question."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "shrink within a few years",
+       "double each year"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No study shows this."
+      }
+     },
+     "c": {
+      "label": "For whom",
+      "options": [
+       "families with little money",
+       "families with many books"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They gain as well, on average less."
+      }
+     },
+     "d": {
+      "label": "What",
+      "options": [
+       "teachers and children",
+       "the building and the street"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A nice building helps, and it does not teach."
+      }
+     }
+    },
+    "model": "Good programs bring clear gains at the end of the year. In test scores these gains often shrink within a few years. Effects are largest for children from families with little money, and what counts most is what goes on between teachers and children."
+   }
+  }
+ ]
+}
