@@ -1806,7 +1806,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "magnesium explained"
   },
@@ -1922,7 +1926,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "iodine explained"
   },
@@ -9623,6 +9631,56 @@
    ]
   },
   {
+   "id": "magnesium-mineral",
+   "term": "magnesium (major mineral)",
+   "aliases": [],
+   "taughtIn": "magnesium",
+   "dependsOn": []
+  },
+  {
+   "id": "cofactor",
+   "term": "cofactor",
+   "aliases": [
+    "cofactors"
+   ],
+   "taughtIn": "magnesium",
+   "dependsOn": [
+    "enzyme",
+    "coenzyme"
+   ]
+  },
+  {
+   "id": "chlorophyll",
+   "term": "chlorophyll",
+   "aliases": [],
+   "taughtIn": "magnesium",
+   "dependsOn": [
+    "magnesium-mineral"
+   ]
+  },
+  {
+   "id": "hypomagnesemia",
+   "term": "hypomagnesemia",
+   "aliases": [
+    "low blood magnesium"
+   ],
+   "taughtIn": "magnesium",
+   "dependsOn": [
+    "magnesium-mineral"
+   ]
+  },
+  {
+   "id": "osmotic-laxative",
+   "term": "osmotic laxative",
+   "aliases": [
+    "osmotic laxatives"
+   ],
+   "taughtIn": "magnesium",
+   "dependsOn": [
+    "osmosis"
+   ]
+  },
+  {
    "id": "bioavailability",
    "term": "bioavailability",
    "aliases": [
@@ -9941,6 +9999,79 @@
    ],
    "taughtIn": "copper-manganese",
    "dependsOn": []
+  },
+  {
+   "id": "t4-t3",
+   "term": "T4 and T3",
+   "aliases": [
+    "thyroxine",
+    "triiodothyronine"
+   ],
+   "taughtIn": "iodine",
+   "dependsOn": []
+  },
+  {
+   "id": "tsh",
+   "term": "TSH (signal to the thyroid)",
+   "aliases": [
+    "thyroid-stimulating hormone"
+   ],
+   "taughtIn": "iodine",
+   "dependsOn": [
+    "t4-t3",
+    "negative-feedback"
+   ]
+  },
+  {
+   "id": "goiter",
+   "term": "goiter",
+   "aliases": [
+    "goiters"
+   ],
+   "taughtIn": "iodine",
+   "dependsOn": [
+    "tsh"
+   ]
+  },
+  {
+   "id": "hypothyroidism",
+   "term": "hypothyroidism",
+   "aliases": [],
+   "taughtIn": "iodine",
+   "dependsOn": [
+    "t4-t3"
+   ]
+  },
+  {
+   "id": "congenital-iodine-deficiency",
+   "term": "congenital iodine deficiency syndrome",
+   "aliases": [],
+   "taughtIn": "iodine",
+   "dependsOn": [
+    "hypothyroidism"
+   ]
+  },
+  {
+   "id": "goitrogen",
+   "term": "goitrogen",
+   "aliases": [
+    "goitrogens"
+   ],
+   "taughtIn": "iodine",
+   "dependsOn": [
+    "goiter"
+   ]
+  },
+  {
+   "id": "salt-iodization",
+   "term": "salt iodization",
+   "aliases": [
+    "iodization of salt"
+   ],
+   "taughtIn": "iodine",
+   "dependsOn": [
+    "goiter"
+   ]
   }
  ],
  "circularDependencies": []

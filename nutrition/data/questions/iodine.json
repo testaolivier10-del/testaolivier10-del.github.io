@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "iodine-s1": {
+   "kind": "quantitative",
+   "title": "An early trial in Ohio",
+   "text": "From 1917 on, more than 2,100 schoolgirls in an Ohio city took part. Some received iodine, the others did not.",
+   "source": "Leung, Braverman and Pearce, History of U.S. iodine fortification and supplementation, Nutrients 2012",
+   "table": {
+    "caption": "Goiter in schoolgirls with and without iodine",
+    "cols": [
+     "Group",
+     "New or larger goiters"
+    ],
+    "rows": [
+     [
+      "Given iodine",
+      "0.2%"
+     ],
+     [
+      "Not given iodine",
+      "more than 25%"
+     ]
+    ]
+   }
+  },
+  "iodine-s2": {
+   "kind": "quantitative",
+   "title": "Bread, milk, salt",
+   "text": "Amounts in one serving. The RDA for adults is 150 mcg.",
+   "source": "NIH Office of Dietary Supplements, iodine fact sheet for health professionals (5 November 2024)",
+   "table": {
+    "caption": "Iodine in seven foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Iodine (mcg)"
+    ],
+    "rows": [
+     [
+      "White bread made with an iodine-based dough conditioner",
+      "2 slices",
+      "296"
+     ],
+     [
+      "White bread without it",
+      "2 slices",
+      "2"
+     ],
+     [
+      "Cod, baked",
+      "3 oz",
+      "146"
+     ],
+     [
+      "Milk, nonfat",
+      "1 cup",
+      "84"
+     ],
+     [
+      "Iodized table salt",
+      "1/4 teaspoon",
+      "78"
+     ],
+     [
+      "Egg",
+      "1 large",
+      "31"
+     ],
+     [
+      "Sea salt without added iodine",
+      "1/4 teaspoon",
+      "0"
+     ]
+    ]
+   }
+  },
+  "iodine-s3": {
+   "kind": "quantitative",
+   "title": "Which way does the arrow point?",
+   "text": "Three invented adults have their blood tested. The usual range is 0.4 to 4.0 for TSH and 0.8 to 1.8 for free T4.",
+   "invented": true,
+   "table": {
+    "caption": "Thyroid tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "TSH",
+     "Free T4",
+     "How they feel"
+    ],
+    "rows": [
+     [
+      "Rosa",
+      "14",
+      "0.5",
+      "cold, tired, slow"
+     ],
+     [
+      "Sven",
+      "0.05",
+      "3.4",
+      "warm, restless, losing weight"
+     ],
+     [
+      "Tilda",
+      "2.1",
+      "1.2",
+      "well"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-iodine-1",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "If 25% had held for a group of 1,200 girls without iodine, how many would have had a goiter?",
+   "stimulus": "iodine-s1",
+   "why": {
+    "correct": "$1200 \\times 0.25 = 300$ girls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1200,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1200,
+        0.2
+       ]
+      },
+      "why": "0.2% belongs to the group with iodine, and it is 0.002, not 0.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-2",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as common was goiter without iodine? Use 25% and 0.2%.",
+   "stimulus": "iodine-s1",
+   "why": {
+    "correct": "$\\frac{25}{0.2} = 125$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        25,
+        0.2
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-3",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who took iodine was decided by the families and not by chance. How much does this weaken the result?",
+   "stimulus": "iodine-s1",
+   "options": [
+    "So much that the numbers say nothing",
+    "Hardly, since the groups were chosen by lot",
+    "It turns the result around",
+    "Somewhat, but a gap this wide is hard to explain by other differences"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Later work with iodized salt in many countries gave the same answer.",
+    "options": [
+     "A weaker design still counts, above all with such a large effect.",
+     "They were not.",
+     "The direction of the result stays the same.",
+     "Right: chance or habits rarely make a gap of more than a hundred times."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-4",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A man drinks 1 cup of milk, eats 2 eggs and uses 1/4 teaspoon of iodized salt. What percent of the RDA is that?",
+   "stimulus": "iodine-s2",
+   "why": {
+    "correct": "$84 + 2 \\times 31 + 78 = 224$ mcg, and $\\frac{224}{150} \\times 100 = 149\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          84,
+          62
+         ]
+        },
+        78
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            84,
+            31
+           ]
+          },
+          78
+         ]
+        },
+        150
+       ]
+      },
+      "why": "He eats two eggs. Count 31 mcg twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-5",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two loaves look the same. One gives 296 mcg in two slices, the other 2. What should a shopper look at?",
+   "stimulus": "iodine-s2",
+   "options": [
+    "The color of the crust",
+    "The sodium line on the label",
+    "The ingredient list, for iodate",
+    "The date on the bag, since iodine fades within a few days of baking"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fewer US bakeries use iodate than in the past.",
+    "options": [
+     "Iodate does not change it.",
+     "Bread makers in the US mostly use salt without iodine.",
+     "Right: potassium iodate or calcium iodate is the dough conditioner.",
+     "It does not fade like that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-6",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vegan cooks with sea salt and eats no seaweed, milk, eggs or fish. What is a sensible concern?",
+   "stimulus": "iodine-s2",
+   "options": [
+    "Too much iodine",
+    "Too little iodine",
+    "Too little sodium",
+    "Too much copper from vegetables, which would block the thyroid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Iodized salt or a supplement with iodine closes the gap.",
+    "options": [
+     "None of the rich sources is eaten.",
+     "Right: each of the usual sources is missing.",
+     "Sea salt holds as much sodium as table salt.",
+     "Vegetables do not bring such amounts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-7",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading fits Rosa?",
+   "stimulus": "iodine-s3",
+   "options": [
+    "Too much thyroid hormone, and the brain has stopped calling",
+    "Too little thyroid hormone, and the brain calls for more",
+    "A thyroid that works as it should",
+    "A brain that sends no signal, so that the thyroid rests"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "High TSH with low T4 is the pattern of hypothyroidism.",
+    "options": [
+     "That is Sven.",
+     "Right: T4 is low, and TSH is high.",
+     "That is Tilda.",
+     "Her TSH is far above the usual range."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-8",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is TSH so low in Sven?",
+   "stimulus": "iodine-s3",
+   "options": [
+    "His T4 is high, and that shuts the signal off",
+    "He eats too little iodine",
+    "He has a goiter from lack of iodine",
+    "TSH is used up in making T4, which is why a high T4 leaves little of it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gland under the brain compares the level with its target, like a thermostat.",
+    "options": [
+     "Right: this is negative feedback.",
+     "A lack would raise TSH.",
+     "Then TSH would be high.",
+     "TSH is a signal, not a raw material."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-9",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa lives in the US and gets plenty of iodine. Would more iodine help her?",
+   "stimulus": "iodine-s3",
+   "options": [
+    "Yes, since hypothyroidism is due to a lack of iodine in each country",
+    "Yes, since iodine is T4",
+    "No, since iodine is stored in bones",
+    "Probably not, and it may make things worse"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Her doctor would replace the hormone itself.",
+    "options": [
+     "Where iodine is plentiful, other causes lead.",
+     "T4 is built from iodine and an amino acid.",
+     "It is stored in the thyroid gland.",
+     "Right: here the usual cause is an attack of the immune system on the gland."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-10",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Complete the chain that leads to a goiter.",
+   "why": {
+    "correct": "The larger gland catches more iodine from the blood. It is an attempt to cope."
+   },
+   "specific": {
+    "frame": "Too little iodine means too little [a]. The gland under the brain answers with more [b]. Under this constant signal the thyroid [c].",
+    "slots": {
+     "a": {
+      "label": "hormone",
+      "options": [
+       "thyroid hormone",
+       "insulin",
+       "vitamin D"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin is made in the pancreas without iodine.",
+       "2": "Vitamin D does not need iodine."
+      }
+     },
+     "b": {
+      "label": "signal",
+      "options": [
+       "TSH",
+       "T4",
+       "hepcidin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "T4 is what is missing.",
+       "2": "Hepcidin controls iron."
+      }
+     },
+     "c": {
+      "label": "gland",
+      "options": [
+       "grows",
+       "shrinks",
+       "turns into bone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gland that is pushed to work gets larger.",
+       "2": "It stays gland tissue."
+      }
+     }
+    },
+    "model": "Too little iodine means too little thyroid hormone. The gland under the brain answers with more TSH. Under this constant signal the thyroid grows."
+   }
+  },
+  {
+   "id": "ntr-iodine-11",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does thyroid hormone do?",
+   "options": [
+    "It carries oxygen",
+    "It clots blood",
+    "It sets the pace of energy use in most cells",
+    "It digests iodine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With too little of it a person feels cold and slow. With too much, warm and restless.",
+    "options": [
+     "Hemoglobin does that.",
+     "Clotting proteins do that.",
+     "Right: and it guides the growth of brain and bones.",
+     "Iodine is a building part of the hormone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-12",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a lack of iodine most serious in pregnancy?",
+   "options": [
+    "The mother loses her hair",
+    "The baby takes the iodine to build its bones",
+    "The brain of the baby needs thyroid hormone",
+    "Iodine is needed to make milk fat, and without it the baby is born too early"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A severe lack in pregnancy is the most common cause of brain damage that can be prevented.",
+    "options": [
+     "That is not the main harm.",
+     "Bones are built from calcium and phosphate.",
+     "Right: in the first months all of it comes from the mother.",
+     "Its role is in the hormone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-13",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which places have had goiter because the soil holds little iodine? Select all that apply.",
+   "options": [
+    "High mountains such as the Alps and the Andes",
+    "The region of the Great Lakes in the US",
+    "Fishing villages in Japan",
+    "Coral islands where people eat fish daily"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Iodine ends up in the sea, and food from the sea is rich in it.",
+    "options": [
+     "Right: rain and ice washed iodine out of the soil.",
+     "Right: it was once called the goiter belt.",
+     "Not right: seaweed and fish bring plenty.",
+     "Not right: fish brings iodine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-14",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about salt iodization is right? Select all that apply.",
+   "options": [
+    "It gives people a reason to eat more salt",
+    "It costs very little per person",
+    "It works in rich countries and fails in poor ones",
+    "It uses the word iodized for sea salt of any kind"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In the US the label has to say whether salt supplies iodine.",
+    "options": [
+     "Not right: the amount of iodine is set for usual intakes, and it can be raised when people eat less salt.",
+     "Right: about 5 to 10 cents a year.",
+     "Not right: about 88% of households in the world use it.",
+     "Not right: sea salt has hardly any iodine unless it is added."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-15",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Iodized salt holds 45 mcg of iodine per gram. How many grams would hold 150 mcg? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{150}{45} = 3.3$ g, a little more than half a teaspoon."
+   },
+   "setup": {
+    "answer": "150 / 45",
+    "mistakes": [
+     {
+      "expr": "150 * 45",
+      "why": "Divide the amount you need by the amount in one gram."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       150,
+       45
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-iodine-16",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I stopped eating broccoli because it causes goiter.\" What is the best answer?",
+   "options": [
+    "Broccoli holds so much iodine that it swells the gland",
+    "With enough iodine, usual amounts do no harm",
+    "Right, since a single serving stops the thyroid for a day",
+    "It applies to raw milk, not to vegetables"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In regions that live on cassava and lack iodine, the same substances do add to the harm.",
+    "options": [
+     "It has hardly any iodine.",
+     "Right: goitrogens matter when iodine is short.",
+     "No study shows such an effect.",
+     "The substances meant here are in plants of the cabbage family and in cassava."
+    ]
+   }
+  },
+  {
+   "id": "ntr-iodine-17",
+   "unit": "trace-minerals",
+   "topic": "iodine",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The RDA is 150 mcg for adults and 220 mcg in pregnancy. By what percent does it rise?",
+   "why": {
+    "correct": "$\\frac{220 - 150}{150} \\times 100 = 47\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      150,
+      220
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        220
+       ]
+      },
+      "why": "That is one value as a share of the other. Divide the increase by 150."
+     }
+    ]
+   }
+  }
+ ]
+}
