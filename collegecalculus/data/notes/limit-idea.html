@@ -1,0 +1,60 @@
+<p>In the last topic, average velocities settled on a number that we could not reach by dividing. "Settle on" needs a name and a clear meaning. The name is <b>limit</b>, and it is the idea that everything else in calculus rests on.</p>
+
+<h2>Looking at the neighbors</h2>
+<p>Take $f(x) = \frac{x^2 - 4}{x - 2}$. At $x = 2$ you get $\frac{0}{0}$, so $f(2)$ does not exist. But look at the inputs around 2:</p>
+<table class="compare">
+<thead><tr><th>$x$</th><th>1.9</th><th>1.99</th><th>1.999</th><th>2.001</th><th>2.01</th><th>2.1</th></tr></thead>
+<tbody>
+<tr><th>$f(x)$</th><td>3.9</td><td>3.99</td><td>3.999</td><td>4.001</td><td>4.01</td><td>4.1</td></tr>
+</tbody>
+</table>
+<p>The outputs come closer and closer to 4, from both sides. We write</p>
+<p>$$\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4$$</p>
+<p>and say "the limit of $f(x)$ as $x$ approaches 2 is 4".</p>
+<figure id="fig-window" data-fig="limit-idea-window"><figcaption>Inputs near 2 give outputs near 4. The missing point does not matter.</figcaption></figure>
+
+<h2>What the words mean</h2>
+<p>$\lim_{x \to a} f(x) = L$ means: you can make $f(x)$ as close to $L$ as you like by taking $x$ close enough to $a$, on either side, but not equal to $a$.</p>
+<p>Think of it as a promise. You name a distance, say 0.01. The limit promises that near $a$ all outputs are within 0.01 of $L$. If you ask for 0.0001, the promise still holds, perhaps closer to $a$. The last topic of this chapter turns this into an exact definition.</p>
+<p>Two things follow from "not equal to $a$":</p>
+<ul>
+<li>The value $f(a)$ has no say. It may be missing, or different from $L$, or equal to $L$.</li>
+<li>If you change the function at the one point $a$, no limit changes.</li>
+</ul>
+
+<h2>Limits from a graph</h2>
+<p>Put a finger on the curve to the left of $a$ and one to the right. Slide both toward $a$. If they head for the same height, that height is the limit. Ignore any filled dot that sits elsewhere.</p>
+<div class="worked">
+<p><b>Worked problem: one graph, three inputs.</b> Read $\lim_{x \to 1} g(x)$, $g(1)$ and $\lim_{x \to 3} g(x)$ from the graph below.</p>
+<p><b>1. At 1:</b> both fingers head for the open circle at height 3. So the limit is 3.</p>
+<p><b>2. The value at 1:</b> the filled dot is at height 1, so $g(1) = 1$. It differs from the limit, and that is allowed.</p>
+<p><b>3. At 3:</b> the left finger heads for 1 and the right finger for 3. There is no single number, so the limit does not exist.</p>
+</div>
+<figure id="fig-surprises" data-fig="limit-idea-hole-and-jump"><figcaption>The graph of $g$: a hole at 1 and a jump at 3.</figcaption></figure>
+
+<h2>Limits from a table</h2>
+<div class="worked">
+<p><b>Worked problem: estimate and round.</b> Estimate $\lim_{x \to 0} \frac{\sqrt{x + 9} - 3}{x}$.</p>
+<p><b>1. Inputs from both sides:</b> $f(-0.01) = 0.16671$, $f(-0.001) = 0.16667$, $f(0.001) = 0.16666$, $f(0.01) = 0.16662$.</p>
+<p><b>2. Compare the sides:</b> they squeeze in on 0.1667 or so.</p>
+<p><b>3. Suggest a value:</b> $\frac{1}{6} = 0.16666...$ fits. In Finding limits with algebra you will be able to prove it.</p>
+</div>
+<p>Tables can mislead you in two ways. A calculator rounds: with $x = 0.00000000000001$ it may print 0 for the quotient above, because the top is rounded to 0. And your inputs may be unlucky. For $\sin\frac{\pi}{x}$ the inputs 0.1, 0.01 and 0.001 all give 0, although the function swings between −1 and 1 all the time.</p>
+
+<h2>When there is no limit</h2>
+<p>So far you have seen two ways to fail:</p>
+<ul>
+<li><b>The sides disagree.</b> The graph jumps from one height to another.</li>
+<li><b>The outputs keep swinging.</b> $\sin\frac{\pi}{x}$ near 0 reaches 1 and −1 again and again, however close you come.</li>
+</ul>
+<p>A third way, outputs that grow without end, has a topic of its own later in this chapter. In each case we say that the limit does not exist. Many teachers accept the short form DNE.</p>
+
+<p>Notice what is <i>not</i> on the list. A missing value is no reason, and neither is a value in the wrong place. If a student writes "no limit, because $f(2)$ is undefined", the answer is wrong, even when the limit really does not exist.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving the value instead of the limit.</b> Look where the curve heads.</li>
+<li><b>Saying "no value, so no limit".</b> A hole has a limit.</li>
+<li><b>Testing one side only.</b> Both sides have to agree.</li>
+<li><b>Leaving out the symbol.</b> Write $\lim_{x \to 2}$ until you have really taken the limit. $\frac{x^2 - 4}{x - 2}$ is not equal to 4. Its limit is.</li>
+</ul>

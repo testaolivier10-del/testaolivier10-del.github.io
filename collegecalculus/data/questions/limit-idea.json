@@ -1,0 +1,604 @@
+{
+ "stimuli": {
+  "limit-idea-s1": {
+   "kind": "visual",
+   "title": "A graph with surprises",
+   "text": "The graph shows a function $g$. Filled dots are values and open circles are missing points.",
+   "invented": true,
+   "figure": "limit-idea-hole-and-jump"
+  },
+  "limit-idea-s2": {
+   "kind": "quantitative",
+   "title": "A limit from a table",
+   "text": "The function $f(x) = \\frac{3^x - 1}{x}$ has no value at 0. A calculator gives these outputs.",
+   "invented": true,
+   "table": {
+    "caption": "Outputs of f near 0 (invented data for practice)",
+    "cols": [
+     "$x$",
+     "−0.1",
+     "−0.01",
+     "−0.001",
+     "0.001",
+     "0.01",
+     "0.1"
+    ],
+    "rows": [
+     [
+      "$f(x)$",
+      "1.0404",
+      "1.0926",
+      "1.0980",
+      "1.0992",
+      "1.1047",
+      "1.1612"
+     ]
+    ]
+   }
+  },
+  "limit-idea-s3": {
+   "kind": "quantitative",
+   "title": "A table that fools you",
+   "text": "Let $w(x) = \\sin\\frac{\\pi}{x}$. A student tries to find the limit as $x \\to 0$ with a table.",
+   "invented": true,
+   "table": {
+    "caption": "Outputs of w (invented data for practice)",
+    "cols": [
+     "$x$",
+     "0.1",
+     "0.01",
+     "0.001",
+     "0.0001"
+    ],
+    "rows": [
+     [
+      "$w(x)$",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-limit-idea-1",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $\\lim_{x \\to 5} f(x) = 8$ say?",
+   "options": [
+    "$f(5) = 8$",
+    "$f(x)$ is as close to 8 as you like when $x$ is close enough to 5",
+    "$f(x)$ gets closer to 8 but does not reach it",
+    "$f(x)$ is 8 for each $x$ near 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A limit describes the neighbors of 5, not 5 itself.",
+    "options": [
+     "The limit says nothing about the value at 5. That value may be different or missing.",
+     "Right: and $x = 5$ itself is left out.",
+     "It may reach 8. For $f(x) = 8$, a constant, the limit is 8 as well.",
+     "The outputs come close to 8. They do not have to equal it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-2",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{x \\to 1} g(x)$ ?",
+   "stimulus": "limit-idea-s1",
+   "why": {
+    "correct": "From the left and from the right the curve heads for height 3, the open circle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is $g(1)$, the filled dot. The limit looks at the points nearby."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-3",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $g(1)$ ?",
+   "stimulus": "limit-idea-s1",
+   "why": {
+    "correct": "The filled dot above $x = 1$ is at height 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the limit at 1. The open circle is not a value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-4",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to 3} g(x)$ ?",
+   "stimulus": "limit-idea-s1",
+   "options": [
+    "3, because $g(3) = 3$",
+    "1, because the curve ends there",
+    "2, the number halfway between 1 and 3",
+    "It does not exist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A limit is one number for both sides. If the sides disagree, there is no limit.",
+    "options": [
+     "The value at 3 does not decide the limit.",
+     "That is where the outputs go from the left. From the right they go to 3.",
+     "No outputs near $x = 3$ are close to 2.",
+     "Right: from the left the outputs settle on 1, from the right on 3. There is no single number."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-5",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to -1} g(x)$ ? The curve on the left is $y = 3 - \\frac{1}{2}(x - 1)^2$.",
+   "stimulus": "limit-idea-s1",
+   "why": {
+    "correct": "Nothing special happens at −1. The curve passes through $(-1, 1)$, and the points nearby are close to it: $3 - \\frac{1}{2} \\cdot 4 = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "3-(x-1)^2/2",
+      -1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Square first: $(-1 - 1)^2 = 4$, and half of 4 is subtracted from 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-6",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\lim_{x \\to 0} f(x)$ to two decimals.",
+   "stimulus": "limit-idea-s2",
+   "why": {
+    "correct": "The nearest outputs on the two sides are 1.0980 and 1.0992. Both round to 1.10, and so does everything between them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ln",
+     "args": [
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The top goes to 0, but so does the bottom. Look at the quotients in the table."
+     },
+     {
+      "value": 1,
+      "why": "The outputs stay near 1.1, a little more than 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-7",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the table leave out $x = 0$ ?",
+   "stimulus": "limit-idea-s2",
+   "options": [
+    "$f(0)$ would be $\\frac{0}{0}$",
+    "The output there is too large to print",
+    "The limit at 0 does not exist",
+    "The output there is 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the usual case. The limits that matter most in calculus are at points where the function has no value.",
+    "options": [
+     "Right: and the limit does not need one.",
+     "The outputs nearby are about 1.1. Nothing is large here.",
+     "The two sides agree, so it seems to exist.",
+     "The top is 0, but dividing 0 by 0 does not give 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-8",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does the table <b>prove</b> what the limit is?",
+   "stimulus": "limit-idea-s2",
+   "options": [
+    "Yes, because the outputs on both sides agree to one decimal and more",
+    "Yes, because a calculator does not make mistakes",
+    "No, it is evidence, and the exact value needs an argument",
+    "No, because $f(0)$ is missing from the table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tables and graphs suggest a limit. Algebra or a theorem settles it.",
+    "options": [
+     "Agreement in six rows says nothing about the inputs you did not try.",
+     "It rounds. For very tiny $x$ it may even print 0 for this quotient.",
+     "Right: the exact value is $\\ln 3 \\approx 1.0986$, and you will learn why later.",
+     "The value at 0 has no part in the limit, so that is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-9",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $w\\left(\\frac{2}{101}\\right)$, an input near 0.02.",
+   "stimulus": "limit-idea-s3",
+   "why": {
+    "correct": "$\\frac{\\pi}{x} = \\frac{101\\pi}{2} = 50\\pi + \\frac{\\pi}{2}$. After 25 full turns that is the angle $\\frac{\\pi}{2}$, so the sine is 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sin(pi/x)",
+      {
+       "fn": "div",
+       "args": [
+        2,
+        101
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "$\\frac{101}{2}$ is not a whole number, so the angle is not a multiple of $\\pi$."
+     },
+     {
+      "value": -1,
+      "why": "$50\\pi$ is a whole number of full turns. What is left is $\\frac{\\pi}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-10",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the table show only zeros?",
+   "stimulus": "limit-idea-s3",
+   "options": [
+    "Because $w(x)$ settles on 0",
+    "Because $\\frac{1}{x}$ is a whole number for each input chosen",
+    "Because the calculator was in degree mode",
+    "Because sine is small for small angles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Try inputs of different kinds, such as 0.03 and 0.007, before you trust a pattern.",
+    "options": [
+     "Between these inputs $w$ goes up to 1 and down to −1 again and again.",
+     "Right: $\\sin(10\\pi)$, $\\sin(100\\pi)$ and so on are all 0. The inputs were unlucky.",
+     "In degree mode the outputs would not be exactly 0.",
+     "The angle is $\\frac{\\pi}{x}$, which is large when $x$ is small."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-11",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is $\\lim_{x \\to 0} \\sin\\frac{\\pi}{x}$ ?",
+   "stimulus": "limit-idea-s3",
+   "options": [
+    "0, as the table suggests",
+    "Between −1 and 1",
+    "1, the highest output nearby",
+    "It does not exist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Swinging without end is a second way for a limit to fail, next to two sides that disagree.",
+    "options": [
+     "However close to 0 you go, there are inputs with output 1.",
+     "That is where the outputs lie. A limit is one number.",
+     "There are inputs just as close to 0 where the output is −1.",
+     "Right: the outputs swing between −1 and 1 without settling, however close you go."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-12",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = \\frac{x^2 - 4}{x - 2}$. Complete the statement.",
+   "why": {
+    "correct": "The limit does not care about the missing point."
+   },
+   "specific": {
+    "frame": "$f(2)$ is ___ . For $x \\ne 2$, $f(x)$ equals ___ . So the limit of $f(x)$ as $x \\to 2$ is ___ .",
+    "slots": {
+     "a": {
+      "label": "Value at 2",
+      "options": [
+       "undefined",
+       "0",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Top and bottom are both 0, and $\\frac{0}{0}$ is not 0.",
+       "2": "4 is the limit. The function itself has no value there."
+      }
+     },
+     "b": {
+      "label": "Simplified form",
+      "options": [
+       "$x + 2$",
+       "$x - 2$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$x^2 - 4 = (x - 2)(x + 2)$. The factor $x - 2$ cancels."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "4",
+       "2",
+       "undefined"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2 is the input. Put it into $x + 2$.",
+       "2": "The value is undefined, but the outputs nearby settle on a number."
+      }
+     }
+    },
+    "model": "$f(2)$ is undefined. For $x \\ne 2$, $f(x)$ equals $x + 2$. So the limit of $f(x)$ as $x \\to 2$ is 4."
+   }
+  },
+  {
+   "id": "ccl-limit-idea-13",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\lim_{x \\to 2} f(x) = 6$. Someone changes the value $f(2)$ from 6 to 100. What happens to the limit?",
+   "options": [
+    "It stays 6",
+    "It becomes 100",
+    "It becomes 53, the average",
+    "It no longer exists"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You could even remove the point. The limit would still be 6.",
+    "options": [
+     "Right: the outputs for $x$ near 2, but not at 2, are the same as before.",
+     "The limit does not look at the value at 2.",
+     "Limits do not average the value with its neighbors.",
+     "The neighbors still settle on 6."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-14",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\lim_{x \\to 3}(2x + 1) = 7$. How close to 3 does $x$ have to be so that $2x + 1$ is within 0.1 of 7?",
+   "why": {
+    "correct": "The output moves twice as far as the input: $|2x + 1 - 7| = 2|x - 3|$. For that to be less than 0.1, $x$ has to be within 0.05 of 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "An input 0.1 away from 3 moves the output by 0.2."
+     },
+     {
+      "value": 0.2,
+      "why": "Divide by the slope 2. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-15",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement follows from $\\lim_{x \\to 4} f(x) = 9$ ? Select all that apply.",
+   "options": [
+    "$f(4) = 9$",
+    "$f(4.1)$ is closer to 9 than $f(4.2)$ is",
+    "$f(x)$ is between 8.9 and 9.1 for $x$ close enough to 4, $x \\ne 4$",
+    "$f(x)$ is not equal to 9 near 4"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Read the limit as a promise: name any small distance, and near 4 the outputs stay within it.",
+    "options": [
+     "Does not follow: the value at 4 may be anything, or missing.",
+     "Does not follow: the outputs may wobble on the way in.",
+     "Follows: \"as close as you like\" includes \"within 0.1\".",
+     "Does not follow: the outputs may be equal to 9."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-16",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = x^2 + 1$ for $x \\ne 3$ and $f(3) = 0$. Find $\\lim_{x \\to 3} f(x)$.",
+   "why": {
+    "correct": "For $x$ near 3 but not at 3 the first rule applies, and $x^2 + 1$ is close to 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^2+1",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the value $f(3)$. The limit uses the inputs around 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-idea-17",
+   "unit": "limits",
+   "topic": "limit-idea",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the inputs 0.99 and 1.01 to estimate $\\lim_{x \\to 1} \\frac{x^5 - 1}{x - 1}$ to the nearest whole number.",
+   "why": {
+    "correct": "The outputs are 4.901 and 5.101. They lie on both sides of 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The top goes to 0, but the bottom does too. Compute the quotient at 0.99 and 1.01."
+     },
+     {
+      "value": 1,
+      "why": "Compute the whole quotient, including the division by $x - 1$."
+     }
+    ]
+   }
+  }
+ ]
+}
