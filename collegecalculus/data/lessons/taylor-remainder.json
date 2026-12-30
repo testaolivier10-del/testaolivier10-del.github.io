@@ -1,0 +1,76 @@
+{
+ "topic": "taylor-remainder",
+ "hook": "An estimate without an error is a rumor. \"The root of 7 is about 2.648\" could be off by 0.1 or by 0.0001. This topic gives you a sentence you can sign: \"and I am not off by more than 0.0039\".",
+ "prereq": [
+  {
+   "q": "What is the coefficient of $(x - a)^3$ in $T_3$?",
+   "options": [
+    "$\\frac{f'''(a)}{3!}$",
+    "$f'''(a)$",
+    "$\\frac{f'''(a)}{3}$"
+   ],
+   "correct": 0,
+   "why": "Divide by the factorial.",
+   "review": "taylor-polynomials"
+  },
+  {
+   "q": "The slope of $f$ is at most 5 between 2 and 4. How much can $f$ grow there?",
+   "options": [
+    "At most 10",
+    "At most 5",
+    "At most 2.5"
+   ],
+   "correct": 0,
+   "why": "Slope times length, by the mean value theorem.",
+   "review": "mean-value-theorem"
+  }
+ ],
+ "figure": {
+  "figure": "taylor-remainder-cosine",
+  "caption": "The true error of T₄ for the cosine, and the bound from Taylor's inequality."
+ },
+ "chain": [
+  {
+   "cause": "Choose center and degree",
+   "effect": "an estimate Tₙ(x)"
+  },
+  {
+   "cause": "Look at the next derivative, number n + 1",
+   "effect": "it measures what Tₙ does not know"
+  },
+  {
+   "cause": "Find its largest size between a and x",
+   "effect": "the number M"
+  },
+  {
+   "cause": "Put it into the next term",
+   "effect": "M|x − a|ⁿ⁺¹/(n + 1)!"
+  },
+  {
+   "cause": "Go this far to both sides of the estimate",
+   "effect": "an interval that surely contains f(x)"
+  }
+ ],
+ "ideas": [
+  "$R_n(x) = f(x) - T_n(x)$",
+  "$|R_n(x)| \\le \\frac{M|x - a|^{n+1}}{(n + 1)!}$ if $|f^{(n+1)}| \\le M$ between $a$ and $x$.",
+  "It looks like the next term, with $M$ in place of the derivative at $a$.",
+  "Any true ceiling is allowed for $M$. A smaller one gives a better bound.",
+  "Alternating with falling sizes? Then the first missing term also bounds the error."
+ ],
+ "misconception": {
+  "wrong": "M is the value of the next derivative at the center.",
+  "right": "$M$ is a ceiling for its size on the whole stretch from $a$ to $x$. The largest value is often at the other end."
+ },
+ "check": [
+  "ccl-taylor-remainder-11",
+  "ccl-taylor-remainder-1",
+  "ccl-taylor-remainder-2",
+  "ccl-taylor-remainder-3",
+  "ccl-taylor-remainder-5",
+  "ccl-taylor-remainder-8",
+  "ccl-taylor-remainder-13",
+  "ccl-taylor-remainder-16"
+ ],
+ "summary": "The remainder is the true value minus the Taylor polynomial. Its size is at most M times the distance to the power n + 1, divided by (n + 1)!. Here M is a ceiling for the size of the derivative number n + 1 between the center and x. With this you can guarantee an accuracy or find the degree you need."
+}

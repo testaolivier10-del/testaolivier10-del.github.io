@@ -1,0 +1,69 @@
+<p>With $T_2$ and the center 8 we found $\sqrt[3]{9} \approx 2.07986$. How good is this? If you have to look up the true value to find out, the estimate was useless. We need a guarantee that does not use the true value.</p>
+
+<h2>What is missing</h2>
+<p>The <b>Taylor remainder</b> is the part that the polynomial does not reach:</p>
+<p>$$R_n(x) = f(x) - T_n(x)$$</p>
+<p>$T_n$ knows the first $n$ derivatives at $a$. It does not know derivative number $n + 1$. If that one were 0 between $a$ and $x$, then $f$ would be a polynomial of degree $n$ there, and the error would be 0. If it is small, the error should be small. This is what <b>Taylor's inequality</b> says:</p>
+<p><b>If $|f^{(n+1)}| \le M$ between $a$ and $x$, then $|R_n(x)| \le \frac{M|x - a|^{n+1}}{(n + 1)!}$.</b></p>
+<p>Many books and exams call this the <b>Lagrange error bound</b>. It is easy to remember: write down the next term of the Taylor polynomial, put $M$ in place of the derivative, and take the size.</p>
+<figure id="fig-cosine" data-fig="taylor-remainder-cosine"><figcaption>For the cosine all derivatives are at most 1 in size. The bound with M = 1 stays above the true error, and close to 0 both are tiny.</figcaption></figure>
+
+<h2>Where does it come from?</h2>
+<p><b>Taylor's theorem</b> says a little more. If $f$ has $n + 1$ derivatives between $a$ and $x$, then there is a point $z$ between $a$ and $x$ with</p>
+<p>$$R_n(x) = \frac{f^{(n+1)}(z)}{(n + 1)!}(x - a)^{n+1}$$</p>
+<p>This is the <b>Lagrange form</b> of the remainder. For $n = 0$ it reads $f(x) - f(a) = f'(z)(x - a)$, and that is the mean value theorem. As there, nobody tells you where $z$ is. So you take the worst case, and the worst case is $M$. (Some books write $c$ for this point.)</p>
+
+<h2>Finding M</h2>
+<p>This is the only step that needs thought. Look at $|f^{(n+1)}|$ on the stretch from $a$ to $x$, and find a ceiling.</p>
+<ul>
+<li>Sine and cosine: $M = 1$ always works.</li>
+<li>A derivative that only falls or only grows: the largest value is at one end.</li>
+<li>Otherwise any safe number will do. For $e^x$ up to 1 you may take $M = 3$, since $e \lt 3$.</li>
+</ul>
+<figure id="fig-where" data-fig="taylor-remainder-where"><figcaption>For the square root with center 9 and x = 7, the third derivative is largest at 7. The value at the center would be too small for M.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how good is the cube root?</b> Bound the error of $T_2(9) = 2.07986$ for $\sqrt[3]{x}$ with center 8.</p>
+<p><b>1. Next derivative:</b> $n = 2$, so take $f'''(x) = \frac{10}{27}x^{-8/3}$.</p>
+<p><b>2. M:</b> it falls as $x$ grows. On $[8, 9]$ the largest value is at 8: $\frac{10}{27 \cdot 256} \approx 0.00145$.</p>
+<p><b>3. Bound:</b> $\frac{0.00145 \cdot 1^3}{3!} \approx 0.00024$.</p>
+<p><b>4. Result:</b> $\sqrt[3]{9}$ lies between 2.0796 and 2.0801. The true error is 0.00022, so the bound is close.</p>
+</div>
+
+<h2>Three kinds of questions</h2>
+<p>The inequality ties together the degree, the distance and the error. Two are given, and you look for the third. In the last problem it was the error. Now the degree.</p>
+<div class="worked">
+<p><b>Worked problem: which degree?</b> Find $\cos 0.5$ with an error below 0.00001.</p>
+<p><b>1. M:</b> 1.</p>
+<p><b>2. Try degrees:</b> the bound is $\frac{0.5^{n+1}}{(n + 1)!}$. For $n = 5$ it is $\frac{0.5^6}{720} \approx 0.000022$, too large. For $n = 6$ it is $\frac{0.5^7}{5040} \approx 0.0000016$, small enough.</p>
+<p><b>3. Calculate:</b> $T_6(0.5) = 1 - \frac{0.25}{2} + \frac{0.0625}{24} - \frac{0.015625}{720} = 0.877582$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: for which x?</b> Where does $x - \frac{x^3}{6}$ give $\sin x$ with an error of at most 0.001?</p>
+<p><b>1. Degree:</b> $x - \frac{x^3}{6}$ is $T_3$, but also $T_4$, since the sine has no $x^4$. Take $n = 4$.</p>
+<p><b>2. Bound:</b> $\frac{|x|^5}{5!} \le 0.001$, so $|x|^5 \le 0.12$.</p>
+<p><b>3. Solve:</b> $|x| \le 0.12^{1/5} \approx 0.654$. So for angles up to about 37 degrees two terms are enough.</p>
+</div>
+
+<h2>What the bound is good for</h2>
+<p>A computer that prints $\cos 0.5$ to ten decimals has to know when it may stop. It cannot compare with the true value, because it is just about to calculate it. The bound tells it in advance: this many terms, and the last digit is safe. An engineer reads the same formula in the other direction. The formula in use is a short polynomial. For which inputs is it good enough?</p>
+<p>Look also at how fast things improve. If you halve the distance $|x - a|$, the bound for $T_2$ shrinks to one eighth, and the bound for $T_4$ to one thirty-second. Moving the center closer often helps more than adding a term.</p>
+
+<h2>Two bounds, which one?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Taylor's inequality</th><th>Alternating series estimation</th></tr></thead>
+<tbody>
+<tr><th>Needs</th><td>a ceiling $M$ for the next derivative</td><td>alternating signs, sizes that fall to 0</td></tr>
+<tr><th>Error at most</th><td>$\frac{M|x - a|^{n+1}}{(n + 1)!}$</td><td>the first missing term</td></tr>
+<tr><th>Works for $e^{0.4}$?</th><td>yes</td><td>no, all terms are positive</td></tr>
+<tr><th>Tells the sign of the error?</th><td>not by itself</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>For $\sin x$ and $\cos x$ at small $x$ both work, and they give the same number.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking derivative number $n$.</b> For $T_2$ you need the third.</li>
+<li><b>Taking $M$ at the center out of habit.</b> For $\sqrt{7}$ from 9 this gives a "bound" of 0.0021, and the true error is 0.0024.</li>
+<li><b>Leaving out the size signs.</b> For $x \lt a$ the power $(x - a)^3$ is negative. The bound uses $|x - a|$.</li>
+<li><b>Calling the bound the error.</b> The error is at most this large. Usually it is smaller.</li>
+</ul>

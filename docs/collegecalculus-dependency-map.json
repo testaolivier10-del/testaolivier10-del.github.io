@@ -1964,8 +1964,10 @@
    "chapter": "power-taylor-series",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "the taylor remainder explained"
   },
@@ -1977,7 +1979,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "taylor and maclaurin series explained"
   },
@@ -2013,7 +2017,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "parametric curves explained"
   },
@@ -7377,6 +7384,150 @@
    "taughtIn": "taylor-polynomials",
    "dependsOn": [
     "taylor-polynomial"
+   ]
+  },
+  {
+   "id": "taylor-remainder",
+   "term": "Taylor remainder",
+   "aliases": [
+    "remainder of a Taylor polynomial"
+   ],
+   "taughtIn": "taylor-remainder",
+   "dependsOn": [
+    "taylor-polynomial"
+   ]
+  },
+  {
+   "id": "taylors-inequality",
+   "term": "Taylor's inequality",
+   "aliases": [
+    "Lagrange error bound"
+   ],
+   "taughtIn": "taylor-remainder",
+   "dependsOn": [
+    "taylor-remainder",
+    "higher-derivative"
+   ]
+  },
+  {
+   "id": "lagrange-form",
+   "term": "Lagrange form of the remainder",
+   "aliases": [
+    "Lagrange form"
+   ],
+   "taughtIn": "taylor-remainder",
+   "dependsOn": [
+    "taylor-remainder",
+    "mean-value-theorem"
+   ]
+  },
+  {
+   "id": "taylors-theorem",
+   "term": "Taylor's theorem",
+   "aliases": [],
+   "taughtIn": "taylor-remainder",
+   "dependsOn": [
+    "lagrange-form"
+   ]
+  },
+  {
+   "id": "taylor-series",
+   "term": "Taylor series",
+   "aliases": [],
+   "taughtIn": "taylor-maclaurin-series",
+   "dependsOn": [
+    "taylor-polynomial",
+    "power-series",
+    "radius-of-convergence"
+   ]
+  },
+  {
+   "id": "maclaurin-series",
+   "term": "Maclaurin series",
+   "aliases": [],
+   "taughtIn": "taylor-maclaurin-series",
+   "dependsOn": [
+    "taylor-series",
+    "maclaurin-polynomial"
+   ]
+  },
+  {
+   "id": "uniqueness-of-power-series",
+   "term": "uniqueness of a power series",
+   "aliases": [
+    "unique power series"
+   ],
+   "taughtIn": "taylor-maclaurin-series",
+   "dependsOn": [
+    "taylor-series",
+    "term-by-term-differentiation"
+   ]
+  },
+  {
+   "id": "equal-to-its-taylor-series",
+   "term": "equal to its Taylor series",
+   "aliases": [
+    "equals its Taylor series"
+   ],
+   "taughtIn": "taylor-maclaurin-series",
+   "dependsOn": [
+    "taylor-series",
+    "taylors-inequality"
+   ]
+  },
+  {
+   "id": "parameter",
+   "term": "parameter (of a curve)",
+   "aliases": [],
+   "taughtIn": "parametric-curves",
+   "dependsOn": [
+    "function"
+   ]
+  },
+  {
+   "id": "parametric-equations",
+   "term": "parametric equations",
+   "aliases": [
+    "parametric equation",
+    "parametric curve",
+    "parametric curves"
+   ],
+   "taughtIn": "parametric-curves",
+   "dependsOn": [
+    "parameter",
+    "function"
+   ]
+  },
+  {
+   "id": "eliminating-the-parameter",
+   "term": "eliminating the parameter",
+   "aliases": [
+    "eliminate the parameter"
+   ],
+   "taughtIn": "parametric-curves",
+   "dependsOn": [
+    "parametric-equations"
+   ]
+  },
+  {
+   "id": "direction-of-a-parametric-curve",
+   "term": "direction of a parametric curve",
+   "aliases": [],
+   "taughtIn": "parametric-curves",
+   "dependsOn": [
+    "parametric-equations"
+   ]
+  },
+  {
+   "id": "cycloid",
+   "term": "cycloid",
+   "aliases": [
+    "cycloids"
+   ],
+   "taughtIn": "parametric-curves",
+   "dependsOn": [
+    "parametric-equations",
+    "radian"
    ]
   }
  ],
