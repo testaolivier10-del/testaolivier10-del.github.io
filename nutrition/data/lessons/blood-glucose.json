@@ -1,0 +1,71 @@
+{
+ "topic": "blood-glucose",
+ "hook": "All the glucose in your blood would fit in a teaspoon. Your brain alone uses that much in about an hour. Yet the level hardly moves all day.",
+ "prereq": [
+  {
+   "q": "What is negative feedback?",
+   "options": [
+    "A response that reduces its own cause",
+    "A signal that grows without end",
+    "A reflex of the stomach"
+   ],
+   "correct": 0,
+   "why": "Insulin lowers the very glucose that called it out.",
+   "review": "digestive-control"
+  },
+  {
+   "q": "Which glycogen can feed the blood?",
+   "options": [
+    "The glycogen of the liver",
+    "The glycogen of muscle",
+    "Both to the same degree"
+   ],
+   "correct": 0,
+   "why": "Muscle keeps its glucose for its own work.",
+   "review": "starch-glycogen"
+  }
+ ],
+ "figure": {
+  "figure": "blood-glucose-one-day",
+  "caption": "What do the two hormones do after each meal? What does glucose do next?"
+ },
+ "chain": [
+  {
+   "cause": "A meal brings glucose into the blood",
+   "effect": "beta cells release insulin"
+  },
+  {
+   "cause": "Muscle and fat cells take in glucose, and the liver stores it",
+   "effect": "blood glucose falls, and insulin falls with it"
+  },
+  {
+   "cause": "Hours pass without food",
+   "effect": "alpha cells release more glucagon"
+  },
+  {
+   "cause": "The liver breaks down glycogen and makes new glucose",
+   "effect": "blood glucose stays steady for the brain"
+  }
+ ],
+ "ideas": [
+  "<b>Insulin</b> (beta cells): take in, store. Lowers glucose.",
+  "<b>Glucagon</b> (alpha cells): acts on the liver. Raises glucose.",
+  "<b>Typical values</b> without diabetes: 70 to 99 mg/dL fasting, usually under 140 two hours after a meal.",
+  "<b>Hypoglycemia</b>, below 70 mg/dL in a person with diabetes: shaky, sweating, confused. Fast sugar helps, and a severe case is an emergency."
+ ],
+ "misconception": {
+  "wrong": "Blood glucose is zero before breakfast, because there is no food.",
+  "right": "It stays near 80 to 90 mg/dL overnight. The liver feeds the blood from its glycogen and makes new glucose."
+ },
+ "check": [
+  "ntr-blood-glucose-1",
+  "ntr-blood-glucose-3",
+  "ntr-blood-glucose-4",
+  "ntr-blood-glucose-5",
+  "ntr-blood-glucose-6",
+  "ntr-blood-glucose-9",
+  "ntr-blood-glucose-14",
+  "ntr-blood-glucose-15"
+ ],
+ "summary": "The pancreas keeps blood glucose in a narrow range. After a meal insulin lets muscle and fat cells take glucose in and the liver store it. Between meals glucagon makes the liver release glucose. Both are loops of negative feedback. When glucose falls too low the brain suffers first, and when it stays too high the damage builds up over years."
+}

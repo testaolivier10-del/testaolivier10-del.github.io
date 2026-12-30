@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "blood-glucose-s1": {
+   "kind": "quantitative",
+   "title": "A morning in the clinic",
+   "text": "An adult without diabetes eats breakfast at 8:00. Blood is taken at intervals. Hormones are given as percent of the value at 8:00.",
+   "invented": true,
+   "table": {
+    "caption": "One breakfast (invented data for practice)",
+    "cols": [
+     "Time",
+     "Glucose (mg/dL)",
+     "Insulin (%)",
+     "Glucagon (%)"
+    ],
+    "rows": [
+     [
+      "8:00",
+      "86",
+      "100",
+      "100"
+     ],
+     [
+      "8:45",
+      "132",
+      "740",
+      "62"
+     ],
+     [
+      "10:00",
+      "104",
+      "380",
+      "75"
+     ],
+     [
+      "12:00",
+      "84",
+      "110",
+      "98"
+     ]
+    ]
+   }
+  },
+  "blood-glucose-s2": {
+   "kind": "quantitative",
+   "title": "Which signal, which cell?",
+   "text": "A lab adds one hormone at a time to dishes of cells and measures what happens to glucose around them.",
+   "invented": true,
+   "table": {
+    "caption": "Results from five dishes (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Hormone added",
+     "Glucose in the fluid"
+    ],
+    "rows": [
+     [
+      "Liver cells with glycogen",
+      "glucagon",
+      "rises"
+     ],
+     [
+      "Liver cells with glycogen",
+      "insulin",
+      "falls a little"
+     ],
+     [
+      "Muscle cells",
+      "glucagon",
+      "no change"
+     ],
+     [
+      "Muscle cells",
+      "insulin",
+      "falls a lot"
+     ],
+     [
+      "Brain cells",
+      "insulin",
+      "no extra fall"
+     ]
+    ]
+   }
+  },
+  "blood-glucose-s3": {
+   "kind": "quantitative",
+   "title": "Three calls to a nurse line",
+   "text": "Three adults with diabetes describe how they feel and read their meters.",
+   "invented": true,
+   "table": {
+    "caption": "Three callers (invented data for practice)",
+    "cols": [
+     "Caller",
+     "Glucose (mg/dL)",
+     "What happened before",
+     "Feels"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "58",
+      "Took insulin, then lunch was delayed",
+      "shaky, sweating, hungry"
+     ],
+     [
+      "Bo",
+      "310",
+      "Missed insulin for a day",
+      "thirsty, tired, passes a lot of urine"
+     ],
+     [
+      "Cy",
+      "112",
+      "Ate dinner 3 hours ago",
+      "well"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-blood-glucose-1",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which hormone lowers blood glucose?",
+   "options": [
+    "Glucagon",
+    "Epinephrine",
+    "Insulin",
+    "Gastrin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several hormones can raise glucose. One main hormone brings it down.",
+    "options": [
+     "It raises blood glucose.",
+     "It raises blood glucose under stress.",
+     "Right: it is the only hormone that lowers it in any major way.",
+     "It works on the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-2",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mg/dL did glucose rise from 8:00 to 8:45?",
+   "stimulus": "blood-glucose-s1",
+   "why": {
+    "correct": "$132 - 86 = 46$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      132,
+      86
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 132,
+      "why": "That is the value reached. Subtract the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-3",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What brought glucose down between 8:45 and 12:00?",
+   "stimulus": "blood-glucose-s1",
+   "options": [
+    "Glucagon, which was above its starting value",
+    "Insulin, which moved glucose into cells",
+    "The kidneys, which let glucose out in urine",
+    "The gut, which took glucose back from the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Muscle, fat and liver take up the glucose that breakfast brought.",
+    "options": [
+     "It was below its starting value.",
+     "Right: insulin was far above its starting value.",
+     "At these values healthy kidneys take back practically all of it.",
+     "The gut brings glucose in."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-4",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is insulin almost back to its starting value at noon?",
+   "stimulus": "blood-glucose-s1",
+   "options": [
+    "Its signal, high glucose, is gone",
+    "The beta cells have run out of it",
+    "Glucagon has destroyed it",
+    "It has been stored in muscle for later"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The response removes its own cause, so the system settles.",
+    "options": [
+     "Right: once glucose is down, beta cells slow their release. This is negative feedback.",
+     "They hold a reserve and are ready for lunch.",
+     "The two hormones have opposite effects, but one does not break down the other.",
+     "Insulin is not stored there. It is cleared from the blood within minutes."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-5",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same adult skips lunch and works until 16:00. What do you expect at 16:00?",
+   "stimulus": "blood-glucose-s1",
+   "options": [
+    "Glucose near 40 mg/dL and high insulin",
+    "Glucose near 130 mg/dL and low glucagon",
+    "Glucose near 84 mg/dL and insulin at 700%",
+    "Glucose near 80 mg/dL and more glucagon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Between meals the liver feeds the blood.",
+    "options": [
+     "A healthy adult holds glucose steady for many hours.",
+     "No food has come in to raise it.",
+     "High insulin would push glucose down.",
+     "Right: the liver releases glucose and keeps the level steady."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-6",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does glucagon have no effect on the muscle cells?",
+   "stimulus": "blood-glucose-s2",
+   "options": [
+    "Muscle cells have no glycogen that could be used",
+    "They have no receptor for it",
+    "Muscle cells use up the hormone in seconds",
+    "Glucagon acts in the gut and not on glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So glucagon empties the store of the liver and leaves the store of the muscles alone.",
+    "options": [
+     "They have a good store of it.",
+     "Right: a hormone acts only on cells with a matching receptor.",
+     "The cells simply do not respond to it.",
+     "It works on the liver, as the first dish shows."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-7",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Brain cells take up glucose without a push from insulin. Why is this useful?",
+   "stimulus": "blood-glucose-s2",
+   "options": [
+    "It lets the brain store glucose for the night",
+    "It lowers blood glucose after a meal",
+    "It keeps the brain fed when insulin is low",
+    "It lets the brain do without glucose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low insulin works like a rule that says: leave the glucose for the brain.",
+    "options": [
+     "The brain stores very little.",
+     "Muscle and liver do most of that.",
+     "Right: between meals insulin is low, and the brain still needs glucose.",
+     "The brain is the largest user of glucose at rest."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-8",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the glucagon receptor on liver cells. What happens to blood glucose between meals?",
+   "stimulus": "blood-glucose-s2",
+   "options": [
+    "It is lower than before",
+    "It is higher than before",
+    "It rises after a meal and stays up",
+    "It stays the same, since muscle takes over"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what the hormone does, then take that away.",
+    "options": [
+     "Right: the liver gets a weaker signal to release glucose.",
+     "Glucagon raises glucose. Blocking it does the opposite.",
+     "Insulin still works.",
+     "Muscle does not release glucose to the blood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-9",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has hypoglycemia?",
+   "stimulus": "blood-glucose-s3",
+   "options": [
+    "Ana",
+    "Bo",
+    "Cy",
+    "Ana and Bo"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Insulin without food is a common cause.",
+    "options": [
+     "Right: 58 mg/dL is below 70, and the signs fit.",
+     "310 mg/dL is far too high.",
+     "112 mg/dL is no reason for concern 3 hours after dinner.",
+     "Bo has the opposite problem."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-10",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does Ana feel shaky and sweaty?",
+   "stimulus": "blood-glucose-s3",
+   "options": [
+    "Insulin acts on the sweat glands",
+    "Her muscles have too much glucose",
+    "Epinephrine is released to raise glucose",
+    "Her kidneys are losing water with the glucose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The warning signs are part of the rescue.",
+    "options": [
+     "Insulin is not what makes people sweat.",
+     "The problem is too little glucose in the blood.",
+     "Right: this stress hormone frees glucose from the liver and also causes shaking.",
+     "That happens when glucose is very high."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-11",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does Bo pass a lot of urine?",
+   "stimulus": "blood-glucose-s3",
+   "options": [
+    "Insulin makes the kidneys work faster than usual",
+    "Drinking a lot is what started the problem",
+    "Low blood glucose lets water leak into the urine",
+    "Glucose spills into urine and takes water along"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water follows the glucose, so the person gets thirsty.",
+    "options": [
+     "Bo has too little insulin.",
+     "The thirst comes from the loss of water.",
+     "Bo has high glucose.",
+     "Right: above about 180 mg/dL the kidneys cannot take all of it back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-12",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has 5.0 liters of blood with 90 mg of glucose in each deciliter. How many grams of glucose is that? One liter is 10 deciliters.",
+   "why": {
+    "correct": "$50 \\times 90 = 4{,}500$ mg, or 4.5 g. That is about one teaspoon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        10,
+        90
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        10,
+        90
+       ]
+      },
+      "why": "That is in milligrams. Divide by 1,000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          90
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Turn 5.0 liters into 50 deciliters first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-13",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Many countries give glucose in mmol/L. One mmol/L equals 18 mg/dL. What is 126 mg/dL in mmol/L?",
+   "why": {
+    "correct": "$\\frac{126}{18} = 7.0$ mmol/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      126,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        126,
+        18
+       ]
+      },
+      "why": "Going from mg/dL to mmol/L makes the number smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-14",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "During 8 hours of sleep the liver of an adult releases 9 g of glucose an hour. In this example 60% comes from glycogen and the rest is newly made. How many grams are newly made?",
+   "why": {
+    "correct": "$8 \\times 9 = 72$ g in all. $72 \\times 0.40 = 28.8$ g is newly made."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      9,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        9,
+        0.6
+       ]
+      },
+      "why": "That is the part from glycogen."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        9
+       ]
+      },
+      "why": "That is all the glucose released."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-15",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Between meals.",
+   "why": {
+    "correct": "Glucagon: when the glucose is gone."
+   },
+   "specific": {
+    "frame": "When blood glucose falls, ___ cells of the pancreas release ___. The ___ then sends glucose into the blood.",
+    "slots": {
+     "a": {
+      "label": "Cells",
+      "options": [
+       "alpha",
+       "beta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Beta cells release insulin when glucose is high."
+      }
+     },
+     "b": {
+      "label": "Hormone",
+      "options": [
+       "glucagon",
+       "insulin",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin would lower glucose further.",
+       "2": "Glycogen is a store and not a hormone."
+      }
+     },
+     "c": {
+      "label": "Organ",
+      "options": [
+       "liver",
+       "muscle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Muscle keeps its glucose for itself."
+      }
+     }
+    },
+    "model": "When blood glucose falls, alpha cells of the pancreas release glucagon. The liver then sends glucose into the blood."
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-16",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does insulin tell cells to do? Select all that apply.",
+   "options": [
+    "Muscle: take in glucose",
+    "Liver: make new glucose",
+    "Fat tissue: release fat",
+    "Liver: build glycogen"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Insulin is the hormone of plenty: take in, store, and stop releasing.",
+    "options": [
+     "Right: more carriers move to the cell surface.",
+     "Not right: insulin slows this down.",
+     "Not right: insulin tells it to keep fat.",
+     "Right: glucose is put into store."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-glucose-17",
+   "unit": "carbohydrates",
+   "topic": "blood-glucose",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens during a sudden scare? Select all that apply.",
+   "options": [
+    "Insulin rises, so that muscles can store glucose",
+    "Blood glucose falls, since the brain uses it up",
+    "Epinephrine makes the liver release glucose",
+    "Glucagon falls to its lowest level"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Illness and stress can raise blood glucose even when a person eats nothing.",
+    "options": [
+     "Not right: stress holds insulin back.",
+     "Not right: it rises.",
+     "Right: fuel is ready before you run.",
+     "Not right: it tends to rise."
+    ]
+   }
+  }
+ ]
+}
