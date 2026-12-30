@@ -1,0 +1,72 @@
+{
+ "topic": "functions-as-power-series",
+ "hook": "You know that 1 + r + r² + … adds up to 1/(1 − r). Read this from right to left. Now a fraction turns into a polynomial without an end. With a little algebra, this one formula covers a whole family of functions.",
+ "prereq": [
+  {
+   "q": "What is $2 + 2r + 2r^2 + \\dots$ for $|r| \\lt 1$?",
+   "options": [
+    "$\\frac{2}{1 - r}$",
+    "$\\frac{1}{1 - 2r}$",
+    "$\\frac{2}{1 + r}$"
+   ],
+   "correct": 0,
+   "why": "First term over 1 minus the ratio.",
+   "review": "geometric-series"
+  },
+  {
+   "q": "A power series with center 3 has the radius 2. Where does it surely converge?",
+   "options": [
+    "Between 1 and 5",
+    "Between $-2$ and 2",
+    "Between 3 and 5 only"
+   ],
+   "correct": 0,
+   "why": "Measure from the center.",
+   "review": "radius-interval"
+  }
+ ],
+ "figure": {
+  "figure": "functions-as-power-series-bell",
+  "caption": "The curve has no break at all. Still its power series with center 0 works only between −2 and 2."
+ },
+ "chain": [
+  {
+   "cause": "Make the bottom start with 1",
+   "effect": "divide top and bottom by the number in front"
+  },
+  {
+   "cause": "Write the bottom as 1 minus something",
+   "effect": "that something is the ratio"
+  },
+  {
+   "cause": "Write first term times powers of the ratio",
+   "effect": "a power series"
+  },
+  {
+   "cause": "Set the size of the ratio below 1",
+   "effect": "the interval where the two are equal"
+  }
+ ],
+ "ideas": [
+  "$\\frac{1}{1 - u} = 1 + u + u^2 + \\dots$ for $|u| \\lt 1$. You may put anything in for $u$.",
+  "$\\frac{1}{b - x} = \\frac{1/b}{1 - x/b}$: divide by $b$ first.",
+  "A factor like $x^3$ in front just multiplies each term.",
+  "Other center: write the bottom with $(x - a)$, as in $5 - x = 3 - (x - 2)$.",
+  "The series and the function are equal only inside the interval."
+ ],
+ "misconception": {
+  "wrong": "If a function has a value at x, its power series has it as a sum there.",
+  "right": "$\\frac{4}{4 + x^2}$ has a value for each $x$. Its series with center 0 has a sum only for $|x| \\lt 2$."
+ },
+ "check": [
+  "ccl-functions-as-power-series-12",
+  "ccl-functions-as-power-series-1",
+  "ccl-functions-as-power-series-2",
+  "ccl-functions-as-power-series-5",
+  "ccl-functions-as-power-series-6",
+  "ccl-functions-as-power-series-9",
+  "ccl-functions-as-power-series-13",
+  "ccl-functions-as-power-series-16"
+ ],
+ "summary": "The sum formula of the geometric series, read backward, writes fractions as power series. Bring the function to the form first term over 1 minus ratio, then write out the powers. The ratio has to be less than 1 in size, and this gives the interval. For another center, write the bottom with x − a."
+}

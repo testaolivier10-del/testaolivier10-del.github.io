@@ -1,0 +1,59 @@
+<p>In the last two topics a power series was given, and we asked where it converges. Now we go the other way. A function is given, and we look for its power series. For some functions no new theory is needed. The geometric series is enough.</p>
+
+<h2>One formula, read backward</h2>
+<p>For $|u| \lt 1$,</p>
+<p>$$\frac{1}{1 - u} = 1 + u + u^2 + u^3 + \dots = \sum_{n=0}^\infty u^n$$</p>
+<p>From left to right this turns a fraction into a series. We say that the series is a <b>power series representation</b> of the function. You may put any expression in for $u$, as long as its size stays below 1. For example, $u = -x^3$ gives</p>
+<p>$$\frac{1}{1 + x^3} = 1 - x^3 + x^6 - x^9 + \dots \quad \text{for } |x| \lt 1$$</p>
+<p>Two things have changed: the powers and the signs. The condition was $|-x^3| \lt 1$, and that means $|x| \lt 1$.</p>
+
+<h2>Bring the fraction into shape</h2>
+<p>The bottom has to be "1 minus something". If it starts with another number, divide top and bottom by this number.</p>
+<div class="worked">
+<p><b>Worked problem: a number other than 1.</b> Write $\frac{6}{3 + x}$ as a power series with center 0.</p>
+<p><b>1. Divide by 3:</b> $\frac{6}{3 + x} = \frac{2}{1 + x/3} = \frac{2}{1 - (-x/3)}$.</p>
+<p><b>2. Read off:</b> first term 2, ratio $-\frac{x}{3}$.</p>
+<p><b>3. Write the series:</b> $2 - \frac{2x}{3} + \frac{2x^2}{9} - \dots = \sum_{n=0}^\infty \frac{2(-1)^n}{3^n}x^n$.</p>
+<p><b>4. Interval:</b> $\left|-\frac{x}{3}\right| \lt 1$, so $-3 \lt x \lt 3$. A geometric series diverges at both ends.</p>
+<p><b>5. Check at $x = 0$:</b> $\frac{6}{3} = 2$, and the series gives 2.</p>
+</div>
+<p>If there is a power of $x$ on top, leave it outside until the end.</p>
+<div class="worked">
+<p><b>Worked problem: x on top, x² below.</b> Write $\frac{x}{4 + x^2}$ as a power series.</p>
+<p><b>1. Take out $\frac{x}{4}$:</b> $\frac{x}{4} \cdot \frac{1}{1 + x^2/4}$.</p>
+<p><b>2. Ratio $-\frac{x^2}{4}$:</b> $\frac{x}{4}\left(1 - \frac{x^2}{4} + \frac{x^4}{16} - \dots\right) = \frac{x}{4} - \frac{x^3}{16} + \frac{x^5}{64} - \dots$</p>
+<p><b>3. Interval:</b> $x^2 \lt 4$, so $|x| \lt 2$.</p>
+</div>
+
+<h2>Function and series are not the same thing</h2>
+<figure id="fig-bell" data-fig="functions-as-power-series-bell"><figcaption>All partial sums follow the curve near 0. Outside of −2 and 2, a higher degree makes things worse.</figcaption></figure>
+<p>The function $\frac{4}{4 + x^2}$ is defined for all $x$. Its power series with center 0 has a sum only for $|x| \lt 2$. So always write the interval next to the series. The formula without the interval is only half of the answer.</p>
+<p>Why does the radius end at 2, when the curve has no trouble there? With real numbers alone you cannot see the reason. The bottom $4 + x^2$ is 0 for the complex numbers $\pm 2i$, and these also have the distance 2 from 0. A later course explains this.</p>
+
+<h2>Another center</h2>
+<p>For $\frac{1}{5 - x}$ and the center 0 the ratio is $\frac{x}{5}$, and the series works up to a distance of 5. For another center, write the bottom with powers of $x - a$.</p>
+<div class="worked">
+<p><b>Worked problem: move the center to 2.</b> Write $\frac{1}{5 - x}$ with powers of $x - 2$.</p>
+<p><b>1. Bring in $x - 2$:</b> $5 - x = 3 - (x - 2)$. Check: $3 - x + 2 = 5 - x$.</p>
+<p><b>2. Divide by 3:</b> $\frac{1/3}{1 - (x - 2)/3}$.</p>
+<p><b>3. Series:</b> $\sum_{n=0}^\infty \frac{(x - 2)^n}{3^{n+1}}$ for $|x - 2| \lt 3$, so $-1 \lt x \lt 5$.</p>
+</div>
+<figure id="fig-centers" data-fig="functions-as-power-series-centers"><figcaption>The radius is the distance from the center to 5, where the function has no value.</figcaption></figure>
+<p>For fractions like these, the radius is the distance to the nearest place where the bottom is 0. That is a quick check for your answer.</p>
+
+<h2>What may you do with these series?</h2>
+<p>Inside their intervals you can treat power series with the same center much like polynomials. Add them coefficient by coefficient. Multiply one by a number or by a power of $x$. Put $x^2$ or $5x$ in place of $x$. After each step ask two questions. Which powers are there now? And for which $x$ is it still allowed? A quick test helps, too: put a small number such as $x = 0.1$ into the function and into the first three terms. The two values should agree to about two or three decimals.</p>
+
+<h2>Several factors below</h2>
+<p>With a product in the bottom, split the function into partial fractions first. For example,</p>
+<p>$$\frac{3}{(1 - x)(1 + 2x)} = \frac{1}{1 - x} + \frac{2}{1 + 2x} = \sum_{n=0}^\infty \left(1 + 2(-2)^n\right)x^n$$</p>
+<p>The first part needs $|x| \lt 1$, the second $|x| \lt \frac{1}{2}$. The sum of two series needs both, so the smaller radius counts: $|x| \lt \frac{1}{2}$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to divide the top.</b> $\frac{6}{3 + x}$ has the first term 2, not 6.</li>
+<li><b>Losing the sign.</b> $1 + u = 1 - (-u)$, so the ratio is negative.</li>
+<li><b>Writing $\left(\frac{x}{3}\right)^n = \frac{x^n}{3}$.</b> The 3 gets the exponent, too.</li>
+<li><b>Keeping the old condition.</b> After putting $x^2$ in for $u$, solve $|x^2| \lt 1$ again.</li>
+<li><b>Mixing centers.</b> A series in powers of $x - 2$ has the first term $f(2)$, not $f(0)$.</li>
+</ul>
