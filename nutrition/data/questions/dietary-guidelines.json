@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "dietary-guidelines-s1": {
+   "kind": "quantitative",
+   "title": "Two editions side by side",
+   "text": "A new edition replaces the last one. The table compares some points of the last two.",
+   "source": "USDA and HHS, Dietary Guidelines for Americans, 2020-2025 (December 2020) and 2025-2030 (January 2026)",
+   "table": {
+    "caption": "Selected advice for healthy people",
+    "cols": [
+     "Point",
+     "2020 to 2025 edition",
+     "2025 to 2030 edition"
+    ],
+    "rows": [
+     [
+      "Added sugars",
+      "Under 10% of energy from age 2; none before age 2",
+      "No amount recommended; no more than 10 g in one meal; none through age 10"
+     ],
+     [
+      "Saturated fat",
+      "Under 10% of energy",
+      "No more than 10% of energy"
+     ],
+     [
+      "Sodium, from age 14",
+      "Under 2,300 mg a day",
+      "Under 2,300 mg a day"
+     ],
+     [
+      "Protein",
+      "Followed the RDA and AMDR",
+      "1.2 to 1.6 g per kg of body weight a day"
+     ],
+     [
+      "Dairy",
+      "Mostly fat-free or low-fat",
+      "Full-fat, without added sugars"
+     ],
+     [
+      "Alcohol",
+      "Up to 2 drinks a day (men) or 1 (women)",
+      "Consume less; no number"
+     ]
+    ]
+   }
+  },
+  "dietary-guidelines-s2": {
+   "kind": "quantitative",
+   "title": "Can one day fit?",
+   "text": "The guidelines for 2025 to 2030 advise full-fat dairy and also keep saturated fat at or below 10% of energy. Nutrition scientists at Harvard checked a day of 2,000 kcal.",
+   "source": "Harvard T.H. Chan School of Public Health, The Nutrition Source, January 2026 (dairy and butter); olive oil from standard food tables, rounded",
+   "table": {
+    "caption": "Saturated fat in some foods",
+    "cols": [
+     "Food",
+     "Saturated fat (g)"
+    ],
+    "rows": [
+     [
+      "1 cup whole milk, 3/4 cup full-fat Greek yogurt and 1 ounce cheddar (three dairy servings)",
+      "17"
+     ],
+     [
+      "1 tablespoon of butter",
+      "7"
+     ],
+     [
+      "1 tablespoon of olive oil",
+      "2"
+     ]
+    ]
+   }
+  },
+  "dietary-guidelines-s3": {
+   "kind": "quantitative",
+   "title": "What people eat and what is advised",
+   "text": "An invented survey of 4,000 adults compares usual intakes with the guidelines for 2025 to 2030.",
+   "invented": true,
+   "table": {
+    "caption": "Adults who meet each point (invented data for practice)",
+    "cols": [
+     "Item",
+     "Advice",
+     "Adults who meet it"
+    ],
+    "rows": [
+     [
+      "Sodium",
+      "under 2,300 mg",
+      "480"
+     ],
+     [
+      "Vegetables",
+      "3 servings",
+      "520"
+     ],
+     [
+      "Fruit",
+      "2 servings",
+      "760"
+     ],
+     [
+      "Saturated fat",
+      "10% of energy or less",
+      "1,240"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-dietary-guidelines-1",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Who issues the Dietary Guidelines for Americans?",
+   "options": [
+    "The USDA and HHS, two departments of the government",
+    "The National Academies, a private science organization",
+    "The Food and Drug Administration, which checks food labels",
+    "The World Health Organization, for each member country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "DRIs are numbers for nutrients. The guidelines turn science into advice about food and drinks.",
+    "options": [
+     "Right: a law asks for a new edition at least every five years.",
+     "The National Academies set the DRIs.",
+     "The FDA is part of HHS and handles labels. The guidelines come from the two departments.",
+     "The WHO gives its own global advice. Countries write their own guidelines."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-2",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which point stayed the same in both editions?",
+   "stimulus": "dietary-guidelines-s1",
+   "options": [
+    "The advice on protein",
+    "The advice on alcohol",
+    "The limit for sodium",
+    "The kind of dairy food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Editions differ, and textbooks take years to catch up. Check which edition a source is using.",
+    "options": [
+     "It rose from the RDA of 0.8 to a goal of 1.2 to 1.6 g per kg.",
+     "The older edition named a number of drinks. The newer one does not.",
+     "Right: under 2,300 mg a day from age 14, which is also the CDRR.",
+     "It moved from low-fat to full-fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-3",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For an invented adult who eats 2,200 kcal a day, how many grams of added sugars did the 2020 to 2025 limit of 10% allow?",
+   "stimulus": "dietary-guidelines-s1",
+   "why": {
+    "correct": "$0.10 \\times 2200 = 220$ kcal, and $\\frac{220}{4} = 55$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gramsFor",
+     "args": [
+      10,
+      2200,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 220,
+      "why": "Those are kilocalories. Divide by 4 kcal per gram of sugar."
+     },
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        10,
+        2200,
+        9
+       ]
+      },
+      "why": "You divided by 9. Sugar gives 4 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-4",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same adult eats three meals a day. What is the most added sugar the 2025 to 2030 per-meal limit would allow in the three meals, as a percent of 2,200 kcal?",
+   "stimulus": "dietary-guidelines-s1",
+   "why": {
+    "correct": "$3 \\times 10 = 30$ g, which is 120 kcal, and $\\frac{120}{2200} \\times 100 = 5.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      30,
+      4,
+      2200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        10,
+        4,
+        2200
+       ]
+      },
+      "why": "That is one meal. There are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-5",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student writes in 2027: \"The guidelines limit women to one drink a day.\" What is the best correction?",
+   "stimulus": "dietary-guidelines-s1",
+   "options": [
+    "They limit women to two drinks a day and men to one",
+    "They have no advice about alcohol for anyone",
+    "They tell each adult to stop drinking alcohol",
+    "That was the 2020 edition; the current one gives no number"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Give the edition whenever you quote a guideline. The date is part of the fact.",
+    "options": [
+     "That turns the older edition around.",
+     "The current text says to consume less, and names people who should avoid it.",
+     "It says so only for some, such as people who are pregnant.",
+     "Right: the edition for 2025 to 2030 says to consume less."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-6",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is 10% of 2,000 kcal in grams of saturated fat?",
+   "stimulus": "dietary-guidelines-s2",
+   "why": {
+    "correct": "$\\frac{0.10 \\times 2000}{9} = \\frac{200}{9} = 22$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gramsFor",
+     "args": [
+      10,
+      2000,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        10,
+        2000,
+        4
+       ]
+      },
+      "why": "You divided by 4. Saturated fat is fat, at 9 kcal per gram."
+     },
+     {
+      "value": 200,
+      "why": "Those are kilocalories. Divide by 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-7",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The day has the three dairy servings and one tablespoon of butter, before any meat, eggs or other food. Where does it stand?",
+   "stimulus": "dietary-guidelines-s2",
+   "options": [
+    "At 17 g, below the limit of 22 g",
+    "At 24 g, already above the limit",
+    "At 19 g, below the limit",
+    "At 24 g, below the limit of 50 g"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Three full-fat servings use up about three quarters of the limit.",
+    "options": [
+     "That leaves out the butter.",
+     "Right: $17 + 7 = 24$ g.",
+     "That uses olive oil in place of butter.",
+     "Fifty grams is the Daily Value for added sugars, a different thing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-8",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statement describes the debate fairly?",
+   "stimulus": "dietary-guidelines-s2",
+   "options": [
+    "Both sides want nutrient-rich food; they differ on fat sources",
+    "Critics say that the 10% limit was dropped, and it was",
+    "Critics say that dairy foods hold no useful nutrients",
+    "The two sides agree on dairy and differ about vegetables"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You can describe a debate without taking a side: say what each side claims, and on what evidence.",
+    "options": [
+     "Right: critics say that the foods shown make the 10% limit hard to keep. The authors stress whole foods with few additives.",
+     "The limit is still there. That is why critics see a conflict.",
+     "They hold protein, calcium and more. The question is about the fat.",
+     "Both advise plenty of vegetables."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-9",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the sugars.",
+   "why": {
+    "correct": "Ask whether someone put it in. \"Natural\" on the jar does not matter."
+   },
+   "specific": {
+    "frame": "The sugar in a whole orange is ___. The honey stirred into tea is ___. The syrup in canned peaches is ___.",
+    "slots": {
+     "a": {
+      "label": "Orange",
+      "options": [
+       "natural sugar, not counted",
+       "an added sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sugar inside a whole fruit was not put there by anyone."
+      }
+     },
+     "b": {
+      "label": "Honey",
+      "options": [
+       "an added sugar",
+       "natural sugar, not counted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Honey comes from nature, but it is added to the tea, and that is what counts."
+      }
+     },
+     "c": {
+      "label": "Syrup",
+      "options": [
+       "an added sugar",
+       "natural sugar, not counted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The peaches bring natural sugar. The syrup was added."
+      }
+     }
+    },
+    "model": "The sugar in a whole orange is natural sugar and is not counted. The honey stirred into tea is an added sugar. The syrup in canned peaches is an added sugar."
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-10",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is lost when brown rice is milled into white rice?",
+   "options": [
+    "The starch, which sits in the outer layer",
+    "The water, which leaves as the grain is polished",
+    "The bran and germ, with much of the fiber",
+    "The protein, which is washed out of the grain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US, enriched white flour gets some vitamins and iron back. The fiber is not put back.",
+    "options": [
+     "Starch fills the inside, and it stays.",
+     "Milling is not drying.",
+     "Right: many vitamins and minerals go with them.",
+     "Some is lost, and most of it stays in the inside."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-11",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The current guidelines give 1.2 to 1.6 g of protein per kg. For an invented adult of 65 kg, how many grams a day is the lower end above the RDA of 0.8 g per kg?",
+   "why": {
+    "correct": "$(1.2 - 0.8) \\times 65 = 0.4 \\times 65 = 26$ g more: 78 g against 52 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.8
+       ]
+      },
+      65
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "That is the lower end itself. The question asks how far it is above the RDA."
+     },
+     {
+      "value": 52,
+      "why": "That is the RDA for 65 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-12",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can the RDA for protein be 0.8 g per kg while the guidelines say 1.2 to 1.6?",
+   "options": [
+    "The RDA was raised to 1.2 g per kg in January 2026",
+    "The RDA is for animals, and the guidelines are for people",
+    "One of the two is a mistake that will soon be corrected",
+    "The RDA prevents a lack; the other is a goal for a food pattern"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When two official numbers differ, ask who set each one, for what purpose, and when.",
+    "options": [
+     "The DRI has not changed. The two numbers come from different documents.",
+     "Both are for people.",
+     "They answer different questions.",
+     "Right: scientists differ on how much healthy adults gain from the higher amounts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-13",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the adults keep sodium under 2,300 mg?",
+   "stimulus": "dietary-guidelines-s3",
+   "why": {
+    "correct": "$\\frac{480}{4000} \\times 100 = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      480,
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "That is the share who do not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-14",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A columnist writes: \"People follow the guidelines and are still ill, so the guidelines are wrong.\" What does the table say?",
+   "stimulus": "dietary-guidelines-s3",
+   "options": [
+    "It agrees, since many adults meet each of the four points",
+    "Most adults do not follow them, so the first part fails",
+    "It disagrees, since adults who follow them are healthy",
+    "It is of no use, since 4,000 people is too few"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Advice that is not followed has not been tested by what happens to people. Studies compare those who eat in line with it and those who do not.",
+    "options": [
+     "The highest share is 31%.",
+     "Right: between 12% and 31% meet each point.",
+     "The table holds nothing about health.",
+     "That is a fair size for a survey."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-15",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would do most to lower sodium across the whole group?",
+   "stimulus": "dietary-guidelines-s3",
+   "options": [
+    "Less salt in bread, sauces and restaurant meals",
+    "Smaller salt shakers on the kitchen tables at home",
+    "A new edition with a lower limit for sodium",
+    "More fruit in place of vegetables at dinner"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A guideline can also speak to food makers and schools, not just to single eaters.",
+    "options": [
+     "Right: most sodium in the US comes from packaged and restaurant food.",
+     "Salt added at the table is a small part of the total.",
+     "The limit is there, and 88% are above it.",
+     "Neither has much sodium when plain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-16",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about US nutrition policy are right? Select all that apply.",
+   "options": [
+    "The Advisory Committee writes the final text of the guidelines",
+    "Healthy People 2030 sets national goals with numbers and a date",
+    "The guidelines are a law that each citizen has to follow",
+    "A new edition of the guidelines is due at least every five years"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Advice for people, rules for federal programs, goals for the nation: three different things.",
+    "options": [
+     "It writes a scientific report. The USDA and HHS write and decide the final text.",
+     "Right: some are about added sugars, sodium and food insecurity.",
+     "They are advice to people. They do bind some programs, such as school meals.",
+     "Right: this comes from a law of 1990."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-guidelines-17",
+   "unit": "diet-planning",
+   "topic": "dietary-guidelines",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would most people who study diets call highly processed?",
+   "options": [
+    "Frozen peas in a plain bag",
+    "Dried beans from a bulk bin",
+    "Plain yogurt made from milk",
+    "A cheese flavored corn snack"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Almost all food is processed in some way. The term is about how far the product is from the food it came from.",
+    "options": [
+     "They are picked, cooked briefly and frozen. That is light processing.",
+     "Drying keeps the food whole.",
+     "It is milk and bacteria.",
+     "Right: refined starch and oil with salt, flavors and colors, ready to eat."
+    ]
+   }
+  }
+ ]
+}
