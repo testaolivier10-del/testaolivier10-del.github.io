@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "modernization-dependency-s1": {
+   "kind": "quantitative",
+   "title": "Tea and tractors",
+   "text": "The country of Sorrel sells tea and buys tractors. All prices are in dollars of the year.",
+   "invented": true,
+   "table": {
+    "caption": "What Sorrel sells and buys (invented data for practice)",
+    "cols": [
+     "Year",
+     "Price of a ton of tea",
+     "Price of a tractor"
+    ],
+    "rows": [
+     [
+      "1970",
+      "\\$1,600",
+      "\\$8,000"
+     ],
+     [
+      "1990",
+      "\\$2,000",
+      "\\$24,000"
+     ],
+     [
+      "2010",
+      "\\$2,800",
+      "\\$42,000"
+     ]
+    ]
+   }
+  },
+  "modernization-dependency-s2": {
+   "kind": "text",
+   "title": "Two speeches at a jubilee",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>The country of Halvane is sixty years independent. At the jubilee two people speak.</p><p>Professor Adeyo: ‘Our grandparents had oxen and stories. We have laboratories and a stock exchange. We learned to save, to plan, to judge people by their work and not by their clan. The rich nations once stood where we stood. We are on the same stairs.’</p><p>Mrs. Tolan, of the dockers’ union: ‘The stairs? They built their stairs with our timber. The flag has changed. The timber firm has not, and its head office is still in the old capital overseas. We ship logs and buy back chairs. When the price of logs drops, we borrow, and then the lenders write our budget.’</p>"
+  },
+  "modernization-dependency-s3": {
+   "kind": "quantitative",
+   "title": "The colony of Maroa, 1955",
+   "text": "A historian finds these figures in the last yearbook before independence. The colony had 6 million people.",
+   "invented": true,
+   "table": {
+    "caption": "From the yearbook of 1955 (invented data for practice)",
+    "cols": [
+     "Item",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Railway, miles",
+      "560"
+     ],
+     [
+      "Of these, linking mines and plantations to the port",
+      "532"
+     ],
+     [
+      "Senior posts in the administration",
+      "420"
+     ],
+     [
+      "Of these, held by people born in Maroa",
+      "21"
+     ],
+     [
+      "Pupils in secondary school",
+      "4,800"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-modernization-dependency-1",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does dependency theory look first for the causes of poverty in a country?",
+   "options": [
+    "In its ties to richer countries",
+    "In the values and habits of its own people",
+    "In its climate, soil and distance from the sea",
+    "In the size of the families that live there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The theory grew in Latin America in the 1950s and 1960s.",
+    "options": [
+     "Right: those ties took wealth out and shaped what the country makes.",
+     "Modernization theory gives values a large place.",
+     "Geography is another explanation, and not the point of this theory.",
+     "Population is a separate debate."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-2",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many tons of tea did Sorrel have to sell to buy one tractor in 1970?",
+   "stimulus": "modernization-dependency-s1",
+   "why": {
+    "correct": "$\\frac{8{,}000}{1{,}600} = 5$ tons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8000,
+      1600
+     ]
+    },
+    "prob": false,
+    "unit": "tons",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1600,
+        8000
+       ]
+      },
+      "why": "That is the part of a tractor that one ton buys. Turn the ratio around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-3",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much tea did a tractor cost in 2010 as in 1970?",
+   "stimulus": "modernization-dependency-s1",
+   "why": {
+    "correct": "2010: $\\frac{42{,}000}{2{,}800} = 15$ tons. $\\frac{15}{5} = 3$ times as much tea."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        42000,
+        2800
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        8000,
+        1600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the number of tons in 2010. Compare it with the 5 tons of 1970."
+     },
+     {
+      "value": 5.25,
+      "why": "That compares the price of tractors in dollars. The question is about tea."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-4",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The minister of trade says, \"The price of our tea has gone up by three quarters.\" Why may Sorrel still be worse off?",
+   "stimulus": "modernization-dependency-s1",
+   "options": [
+    "Tea farmers have stopped growing tea",
+    "The things it buys went up by more",
+    "The price of tea has fallen since 1990",
+    "A higher price for tea makes a country poor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare what you sell with what you buy. One price alone says little.",
+    "options": [
+     "The table says nothing about how much is grown.",
+     "Right: the terms of trade have turned against it.",
+     "It rose from \\$2,000 to \\$2,800.",
+     "A higher price helps. It did not rise enough to keep up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-5",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would a dependency theorist and a defender of free markets each advise Sorrel?",
+   "stimulus": "modernization-dependency-s1",
+   "options": [
+    "Make more at home; or find a product that the world pays well for",
+    "Sell more tea; or stop selling goods abroad",
+    "Return to colonial rule; or give up the use of money",
+    "Buy more tractors; or have larger families on the farms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both see the same table. They differ on whether the tie itself is the trouble.",
+    "options": [
+     "Right: one wants weaker ties, the other wants better use of them.",
+     "More of the same is what the first warns of, and the second favors trade.",
+     "Neither view asks for this.",
+     "These do not follow from either view."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-6",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which view does Professor Adeyo express?",
+   "stimulus": "modernization-dependency-s2",
+   "options": [
+    "Dependency theory",
+    "Symbolic interactionism",
+    "Cultural relativism",
+    "Modernization theory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Listen for the stairs: one path, with rich countries further up.",
+    "options": [
+     "Mrs. Tolan speaks for that view.",
+     "That looks at meaning in face-to-face life.",
+     "That asks us to understand a culture by its own standards.",
+     "Right: new values and tools lead up a path that others have climbed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-7",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which term fits Mrs. Tolan's sentence \"The flag has changed. The timber firm has not\"?",
+   "stimulus": "modernization-dependency-s2",
+   "options": [
+    "Import substitution",
+    "Structural mobility",
+    "Neocolonialism",
+    "Culture lag"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Kwame Nkrumah, the first president of Ghana, made the term well known in 1965.",
+    "options": [
+     "That would mean making the chairs in Halvane.",
+     "That is about people moving because the mix of jobs changes.",
+     "Right: the country is free by law and still steered from outside.",
+     "That is about beliefs that trail behind a new technology."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-8",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"We ship logs and buy back chairs.\" Why does this matter to dependency theorists?",
+   "stimulus": "modernization-dependency-s2",
+   "options": [
+    "Logs are hard to load on ships",
+    "Most of the value is added abroad",
+    "Chairs are a luxury for the rich",
+    "Trade in wood is against the law"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Raw materials leave cheap, and finished goods come back dear.",
+    "options": [
+     "Transport is not their point.",
+     "Right: design, work and profit from the chair stay in the richer country.",
+     "They would say the same about shoes or tools.",
+     "Nothing in the speech says so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-9",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would best help to settle which speaker is closer to the truth about Halvane?",
+   "stimulus": "modernization-dependency-s2",
+   "options": [
+    "Figures on who gets the income from its timber over the years",
+    "A count of how many guests clapped after each of the speeches",
+    "The number of years since the flag was first raised",
+    "The speakers' own incomes and the size of their homes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each theory can be turned into a claim that evidence could go against.",
+    "options": [
+     "Right: they could show whether wealth stays or leaves.",
+     "Applause shows what people like, not what is true.",
+     "Both agree on that.",
+     "Their position may shape their view. It does not decide the facts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-10",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the railway ran between mines or plantations and the port?",
+   "stimulus": "modernization-dependency-s3",
+   "why": {
+    "correct": "$\\frac{532}{560} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      532,
+      560
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the share of the other lines."
+     },
+     {
+      "value": 532,
+      "why": "That is the number of miles. Divide it by 560."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-11",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two inland cities in Maroa had no line between them. How could this shape the country after independence?",
+   "stimulus": "modernization-dependency-s3",
+   "options": [
+    "The cities will grow into one, as people move closer",
+    "The country will have no exports after the rulers leave",
+    "Trade inside the country stays hard, and exports stay easy",
+    "The effect ends on the day of independence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is path dependence: early choices make later ones cheap or costly.",
+    "options": [
+     "Poor links do not draw cities together.",
+     "The lines to the port are still there.",
+     "Right: the network was built to carry things out.",
+     "Rails, roads and ports last for generations."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-12",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many secondary pupils were there for every 1,000 people?",
+   "stimulus": "modernization-dependency-s3",
+   "why": {
+    "correct": "$\\frac{4{,}800}{6{,}000{,}000} \\times 1{,}000 = 0.8$ per 1,000. Fewer than one person in a thousand was in secondary school."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      4800,
+      6000000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "tol": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1250,
+      "why": "That is the number of people for each pupil. Turn the ratio around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-13",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says, \"Railways and schools were gifts of the empire.\" Which reply uses the table best?",
+   "stimulus": "modernization-dependency-s3",
+   "options": [
+    "They were few, and they mostly served the export trade",
+    "They were useless, since no one in Maroa ever rode on a train",
+    "They were many, so the critic is right about a gift",
+    "They are hard to judge, since the yearbook is so old"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The question is what a thing was built for and who could use it.",
+    "options": [
+     "Right: 95% of the track led to the port, and 21 of 420 senior posts went to local people.",
+     "The table does not say that, and some people surely did.",
+     "560 miles and 4,800 pupils for 6 million people is little.",
+     "An old source can be used with care."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-14",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts are hard for a strict version of dependency theory to explain? Select all that apply.",
+   "options": [
+    "South Korea, once a colony of Japan, grew rich through exports",
+    "Ethiopia was mostly free of colonial rule and has long been poor",
+    "Profits of a foreign mine are paid out abroad",
+    "A country that lives from cocoa suffers when its price falls"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Good critics of a theory look for the cases it did not expect.",
+    "options": [
+     "Right: it stayed tied to rich buyers and rose.",
+     "Right: poverty came without a long colonial past.",
+     "Not right: this is what the theory expects.",
+     "Not right: this fits the theory well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-15",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which criticism is aimed at modernization theory?",
+   "options": [
+    "It says too little about schooling and new technology",
+    "It blames rich countries for nearly each problem",
+    "It treats the Western path as the path for all",
+    "It denies that any country has grown rich"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It can also seem to blame poor countries for their own culture.",
+    "options": [
+     "These are at the center of the theory.",
+     "That is said of dependency theory.",
+     "Right: other routes, and the harm done by colonial rule, drop out of sight.",
+     "It was built to explain growth."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-16",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A government takes in \\$900 million a year. It pays \\$270 million to foreign lenders and \\$180 million for health. How many times as much goes to the lenders as to health?",
+   "why": {
+    "correct": "$\\frac{270}{180} = 1.5$ times. Debt takes $\\frac{270}{900} = 30\\%$ of all that the government collects."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      270,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the difference in millions of dollars. Divide to compare."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the share of the budget that goes to lenders."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modernization-dependency-17",
+   "unit": "global-inequality",
+   "topic": "modernization-dependency",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two theories.",
+   "why": {
+    "correct": "Many researchers today take something from each."
+   },
+   "specific": {
+    "frame": "For modernization theory, ties to rich countries ___ poor ones. For dependency theory, the same ties ___. So the first sees the main causes of poverty ___ the country, and the second sees them outside.",
+    "slots": {
+     "a": {
+      "label": "Ties, first view",
+      "options": [
+       "help",
+       "drain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how the other theory sees them."
+      }
+     },
+     "b": {
+      "label": "Ties, second view",
+      "options": [
+       "keep them poor",
+       "bring in modern values"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a hope of the first theory."
+      }
+     },
+     "c": {
+      "label": "Where the causes lie",
+      "options": [
+       "inside",
+       "above"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The theory looks at values, savings and institutions within the country."
+      }
+     }
+    },
+    "model": "For modernization theory ties to rich countries help. For dependency theory they keep poor countries poor. The first sees the causes inside the country, the second outside."
+   }
+  }
+ ]
+}
