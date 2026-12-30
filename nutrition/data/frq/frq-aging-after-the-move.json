@@ -1,0 +1,228 @@
+{
+ "id": "frq-aging-after-the-move",
+ "type": "problem",
+ "points": 10,
+ "title": "After the move",
+ "units": [
+  "childhood-aging-nutrition"
+ ],
+ "topics": [
+  "older-adult-nutrition",
+  "food-drug-interactions"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Teresa in her new apartment",
+  "invented": true,
+  "text": "Teresa, 81, moved to be near her daughter after her husband died. She lives on toast, tea and soup, and drinks a large glass of juice from the grapefruit tree in the yard each morning. For years she has taken simvastatin for cholesterol and a strong acid-lowering medicine. Lately her legs ache.",
+  "table": {
+   "caption": "Teresa before and after the move (invented data for practice)",
+   "cols": [
+    "",
+    "Before the move",
+    "Five months later"
+   ],
+   "rows": [
+    [
+     "Weight (kg)",
+     "64",
+     "58"
+    ],
+    [
+     "Protein (g a day)",
+     "66",
+     "36"
+    ],
+    [
+     "Rises from a chair five times",
+     "11 seconds",
+     "19 seconds"
+    ],
+    [
+     "Vitamin B12 in blood (usual 200 to 900 pg/mL)",
+     "290",
+     "170"
+    ],
+    [
+     "Simvastatin in the blood (before = 1)",
+     "1",
+     "3.4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of her weight has Teresa lost? Does it pass the line at which doctors look for a cause?",
+   "rubric": [
+    {
+     "point": "$\\frac{64 - 58}{64} \\times 100 = 9.4\\%$.",
+     "accept": [
+      "9%",
+      "9.4%"
+     ]
+    },
+    {
+     "point": "Yes: more than 5% within half a year without trying.",
+     "accept": [
+      "above 5%"
+     ]
+    }
+   ],
+   "sample": "She has lost $\\frac{64 - 58}{64} \\times 100 = 9.4\\%$ in five months. That is well above 5% in half a year, so the cause has to be found.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         64,
+         58
+        ]
+       },
+       64
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         6,
+         58
+        ]
+       },
+       "why": "Divide by the weight at the start, 64 kg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many grams of protein per kg did she eat before, and how many now? Compare the second number with the RDA.",
+   "rubric": [
+    {
+     "point": "Before: $\\frac{66}{64} = 1.03$ g per kg. Now: $\\frac{36}{58} = 0.62$ g per kg.",
+     "accept": [
+      "1.0 and 0.6"
+     ]
+    },
+    {
+     "point": "0.62 is below the RDA of 0.8 g per kg.",
+     "accept": [
+      "less than 0.8"
+     ]
+    }
+   ],
+   "sample": "Before, it was $\\frac{66}{64} = 1.03$ g per kg. Now it is $\\frac{36}{58} = 0.62$, which is below the RDA of 0.8 g per kg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       36,
+       58
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         36,
+         64
+        ]
+       },
+       "why": "Use her weight now, 58 kg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which condition does the chair test suggest? Explain two causes in her case.",
+   "rubric": [
+    {
+     "point": "Sarcopenia: loss of muscle strength and mass.",
+     "accept": [
+      "sarcopenia"
+     ]
+    },
+    {
+     "point": "Two causes, such as too little protein and energy, less movement, grief and eating alone, and a weaker response of old muscle.",
+     "accept": [
+      "little protein and little movement",
+      "anabolic resistance"
+     ]
+    }
+   ],
+   "sample": "The slower rise from the chair suggests sarcopenia. She eats too little protein and energy, and she probably moves less since the move. Old muscle also builds less from the same meal."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain why the simvastatin in her blood has risen to 3.4 times the old value. Would it help to drink the juice at noon and take the tablet at night?",
+   "rubric": [
+    {
+     "point": "Grapefruit blocks the enzyme CYP3A4 in the gut wall, so less of the medicine is broken down. This may be behind the aching legs.",
+     "accept": [
+      "less breakdown in the gut"
+     ]
+    },
+    {
+     "point": "No, the block lasts more than a day, until the gut has made new enzyme.",
+     "accept": [
+      "spacing does not help"
+     ]
+    }
+   ],
+   "sample": "Grapefruit blocks CYP3A4 in the gut wall, so more simvastatin reaches the blood, and muscle pain is a known sign of too much. Spacing within a day does not help, because the enzyme stays blocked for more than a day."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "What explains her low vitamin B12? Name one more step, besides treating it, that would help Teresa to eat better.",
+   "rubric": [
+    {
+     "point": "The acid-lowering medicine: B12 in food is bound to protein and needs acid to be set free. She also eats little food with B12.",
+     "accept": [
+      "too little stomach acid"
+     ]
+    },
+    {
+     "point": "One step such as shared lunches at a center, home-delivered meals, meals with her daughter, a dental check, or a review of her medicines.",
+     "accept": [
+      "company at meals",
+      "a dietitian visit"
+     ]
+    }
+   ],
+   "sample": "Stomach acid sets B12 free from the protein in food. Her medicine lowers the acid, and toast and tea bring no B12. Lunch at a senior center would bring better food and company."
+  }
+ ]
+}
