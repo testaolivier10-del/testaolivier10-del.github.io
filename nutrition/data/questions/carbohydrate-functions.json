@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "carbohydrate-functions-s1": {
+   "kind": "quantitative",
+   "title": "What runs on what?",
+   "text": "Rounded shares of fuel for an adult the morning after dinner.",
+   "invented": true,
+   "table": {
+    "caption": "Fuel used by five parts (invented data for practice)",
+    "cols": [
+     "Part of the body",
+     "Glucose (%)",
+     "Fat (%)"
+    ],
+    "rows": [
+     [
+      "Brain",
+      "almost 100",
+      "0"
+     ],
+     [
+      "Red blood cells",
+      "100",
+      "0"
+     ],
+     [
+      "Heart",
+      "25",
+      "70"
+     ],
+     [
+      "Leg muscle at rest",
+      "15",
+      "85"
+     ],
+     [
+      "Leg muscle in a sprint",
+      "95",
+      "5"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-functions-s2": {
+   "kind": "quantitative",
+   "title": "Rations for a lifeboat",
+   "text": "In the 1940s scientists asked what to pack in a lifeboat. In a test of this kind, resting volunteers get water and a set amount of sugar each day, and the protein that their bodies lose is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Average of six volunteers (invented data for practice)",
+    "cols": [
+     "Sugar a day (g)",
+     "Protein lost a day (g)"
+    ],
+    "rows": [
+     [
+      "0",
+      "72"
+     ],
+     [
+      "50",
+      "50"
+     ],
+     [
+      "100",
+      "38"
+     ],
+     [
+      "200",
+      "36"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-functions-s3": {
+   "kind": "quantitative",
+   "title": "Where dinner goes",
+   "text": "A dinner has 100 g of carbohydrate labeled with a harmless form of carbon that can be tracked. After six hours it is found in these places.",
+   "invented": true,
+   "table": {
+    "caption": "Fate of 100 g of carbohydrate in a typical adult (invented data for practice)",
+    "cols": [
+     "Place",
+     "Grams"
+    ],
+    "rows": [
+     [
+      "Burned for energy",
+      "42"
+     ],
+     [
+      "Glycogen in muscle",
+      "28"
+     ],
+     [
+      "Glycogen in liver",
+      "19"
+     ],
+     [
+      "Still in the gut or blood",
+      "9"
+     ],
+     [
+      "Body fat",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-carbohydrate-functions-1",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that carbohydrate \"spares\" protein?",
+   "options": [
+    "It replaces protein in muscles and enzymes",
+    "It keeps protein in food from being digested",
+    "It turns into amino acids when protein is short",
+    "Protein is not needed as a source of glucose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Protein can be turned into glucose. It is an expensive way to get it.",
+    "options": [
+     "Sugar units cannot take over those jobs.",
+     "Digestion of protein goes on as usual.",
+     "Sugar has no nitrogen, which amino acids need.",
+     "Right: with enough carbohydrate the liver does not have to make so much glucose from it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-2",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Red blood cells have no mitochondria. How does that fit the table?",
+   "stimulus": "carbohydrate-functions-s1",
+   "options": [
+    "Without mitochondria they need no fuel",
+    "Fat can only be burned in mitochondria",
+    "They store fat in place of mitochondria",
+    "They get energy from the oxygen they carry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Glucose can give a little energy without mitochondria and without oxygen. Fat cannot.",
+    "options": [
+     "They need energy to pump salts and keep their shape.",
+     "Right: so these cells depend on glucose.",
+     "They store neither.",
+     "Oxygen alone is not a fuel, and these cells do not use what they carry."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-3",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the fuel of leg muscle when rest turns into a sprint?",
+   "stimulus": "carbohydrate-functions-s1",
+   "options": [
+    "It shifts from fat to glucose",
+    "It shifts from glucose to fat",
+    "It stays the same and is used faster",
+    "It shifts from fat to protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glucose from muscle glycogen can be used much faster than fat.",
+    "options": [
+     "Right: from 15% to 95% glucose.",
+     "It goes the other way.",
+     "The shares change a great deal.",
+     "Protein is not in the table and is a small part of the fuel."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-4",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest a leg uses 20 kcal in an hour. How many of these come from fat?",
+   "stimulus": "carbohydrate-functions-s1",
+   "why": {
+    "correct": "$20 \\times 0.85 = 17$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.15
+       ]
+      },
+      "why": "That is the part from glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-5",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did 100 g of sugar lower the loss of protein, compared with none?",
+   "stimulus": "carbohydrate-functions-s2",
+   "why": {
+    "correct": "$\\frac{72 - 38}{72} \\times 100 = 47\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        72,
+        38
+       ]
+      },
+      72
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        38,
+        72
+       ]
+      },
+      "why": "That is the share still lost."
+     },
+     {
+      "value": 34,
+      "why": "That is the fall in grams. Divide by 72."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-6",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the loss fall so much with the first 100 g and hardly after that?",
+   "stimulus": "carbohydrate-functions-s2",
+   "options": [
+    "The gut can absorb no more than 100 g of sugar a day",
+    "Sugar turns into protein until 100 g is reached",
+    "The need of the brain for glucose is then nearly met",
+    "Volunteers stopped moving when they had more sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The curve levels off where the need is covered.",
+    "options": [
+     "It can absorb several times that.",
+     "Sugar cannot become protein by itself.",
+     "Right: the brain uses about that much, so less has to be made from protein.",
+     "They rested at every level."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-7",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Even with 200 g of sugar, 36 g of protein is lost. What would bring the loss down further?",
+   "stimulus": "carbohydrate-functions-s2",
+   "options": [
+    "More sugar",
+    "Some protein in the ration",
+    "More water without salt",
+    "A smaller sugar ration"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sparing protein is not the same as supplying it.",
+    "options": [
+     "The last step from 100 to 200 g changed almost nothing.",
+     "Right: the body wears out protein each day, and sugar cannot replace it.",
+     "Water does not stop the wear.",
+     "That would raise the loss."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-8",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kcal were put away as glycogen? Use 4 kcal per gram.",
+   "stimulus": "carbohydrate-functions-s3",
+   "why": {
+    "correct": "$(28 + 19) \\times 4 = 188$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        28,
+        19
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28,
+        4
+       ]
+      },
+      "why": "The liver stores glycogen too."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        28,
+        19
+       ]
+      },
+      "why": "That is in grams. Multiply by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-9",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Carbs turn straight into body fat.\" What do these data say?",
+   "stimulus": "carbohydrate-functions-s3",
+   "options": [
+    "Just 2 of 100 g did so within six hours",
+    "Nearly half did so within six hours",
+    "They agree, since glycogen is a kind of fat",
+    "They leave it open, since fat was not measured"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There is a catch. While the body burns glucose, it burns less fat. If total energy is more than you use, fat is stored all the same, mainly the fat you ate.",
+    "options": [
+     "Right: most was burned or stored as glycogen.",
+     "42 g was burned, not stored as fat.",
+     "Glycogen is a carbohydrate.",
+     "It was: 2 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-10",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same person eats this dinner with glycogen stores already full. Which number would you expect to rise?",
+   "stimulus": "carbohydrate-functions-s3",
+   "options": [
+    "Glycogen in muscle",
+    "Glycogen in liver",
+    "Loss in the stool",
+    "Burned for energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body has a large store for fat, a small one for glucose and none to speak of for alcohol.",
+    "options": [
+     "There is little room left.",
+     "There is little room left.",
+     "Absorption does not depend on the stores.",
+     "Right: with the stores full, the body burns more of the glucose, and some more becomes fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-11",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The recommendation and its reason.",
+   "why": {
+    "correct": "A diet with 45 to 65% of energy from carbohydrate usually has far more than 130 g."
+   },
+   "specific": {
+    "frame": "The RDA for carbohydrate is ___ g a day for children and adults. It rests on the glucose used by the ___. It is a ___.",
+    "slots": {
+     "a": {
+      "label": "Grams",
+      "options": [
+       "130",
+       "28",
+       "300"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "28 g is the Daily Value for fiber.",
+       "2": "Many diets hold about that much, but it is not the RDA."
+      }
+     },
+     "b": {
+      "label": "Organ",
+      "options": [
+       "brain",
+       "liver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The liver releases glucose. It is not the reason for this number."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "minimum for health",
+       "target for weight loss"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The RDA has nothing to do with weight loss."
+      }
+     }
+    },
+    "model": "The RDA for carbohydrate is 130 g a day for children and adults. It rests on the glucose used by the brain. It is a minimum for health."
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-12",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult uses 1,700 kcal a day at rest. The brain takes 20% of that. How many grams of glucose would supply it at 4 kcal per gram?",
+   "why": {
+    "correct": "$1700 \\times 0.20 = 340$ kcal, and $\\frac{340}{4} = 85$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1700,
+        0.2
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1700,
+        0.2
+       ]
+      },
+      "why": "That is in kcal. Divide by 4 for grams."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1700,
+        4
+       ]
+      },
+      "why": "Take 20% for the brain first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-13",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The liver has to make 45 g of glucose from protein. About 1.6 g of protein is needed for each gram of glucose. How many grams of protein does that cost?",
+   "why": {
+    "correct": "$45 \\times 1.6 = 72$ g of protein."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      45,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        1.6
+       ]
+      },
+      "why": "Protein gives less than its own weight in glucose, so you need more grams, not fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-14",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult eats 2,000 kcal a day with 52% from carbohydrate. How many times the RDA of 130 g is that?",
+   "why": {
+    "correct": "$\\frac{0.52 \\times 2000}{4} = 260$ g, and $\\frac{260}{130} = 2.0$ times the RDA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "gramsFor",
+       "args": [
+        52,
+        2000,
+        4
+       ]
+      },
+      130
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        52,
+        2000,
+        4
+       ]
+      },
+      "why": "That is the amount in grams. Divide it by 130."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-15",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs does carbohydrate do in the body? Select all that apply.",
+   "options": [
+    "Give fuel to the brain",
+    "Form chains on the surface of cells",
+    "Speed up reactions as enzymes",
+    "Carry oxygen in the blood"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Fuel first, then store, then building material in small amounts.",
+    "options": [
+     "Right: glucose is its main fuel.",
+     "Right: cells use them to recognize each other.",
+     "Not right: enzymes are proteins.",
+     "Not right: a protein with iron does that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-16",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone eats very little carbohydrate for a week. Which changes are expected? Select all that apply.",
+   "options": [
+    "Blood glucose falls to near zero",
+    "The liver sends out acids made from fat as a fuel",
+    "Red blood cells switch to fat",
+    "Muscle glycogen fills up"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The next chapters explain this fuel. The body adapts, and the brain still needs some glucose.",
+    "options": [
+     "Not right: the liver makes glucose from other molecules.",
+     "Right: the brain can use them for a part of its energy.",
+     "Not right: they have no mitochondria and stay with glucose.",
+     "Not right: it runs low."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-functions-17",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood type A and type B differ in one sugar unit at the end of a chain on red blood cells. What does this example show?",
+   "options": [
+    "That people of type B eat more sugar",
+    "That red blood cells store glucose on their surface",
+    "That sugar units carry information",
+    "That sugar in the blood changes a blood type"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A protein that carries such chains is a glycoprotein.",
+    "options": [
+     "Blood type is inherited and has nothing to do with diet.",
+     "These chains are tags, not a store.",
+     "Right: the immune system reads the end of the chain.",
+     "It does not."
+    ]
+   }
+  }
+ ]
+}
