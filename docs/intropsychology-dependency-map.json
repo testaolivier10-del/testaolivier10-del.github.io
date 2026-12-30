@@ -587,7 +587,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "thresholds and sensory adaptation explained"
   },
@@ -720,7 +721,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "circadian rhythms explained"
   },
@@ -4825,9 +4827,8 @@
   },
   {
    "id": "gestalt-principles",
-   "term": "Gestalt principles",
+   "term": "Gestalt principles of grouping",
    "aliases": [
-    "Gestalt principle",
     "grouping principles",
     "grouping principle"
    ],
@@ -5081,17 +5082,6 @@
    ]
   },
   {
-   "id": "extrasensory-perception",
-   "term": "extrasensory perception",
-   "aliases": [
-    "ESP"
-   ],
-   "taughtIn": "perceptual-set-illusions",
-   "dependsOn": [
-    "confirmation-bias"
-   ]
-  },
-  {
    "id": "consciousness",
    "term": "consciousness",
    "aliases": [
@@ -5175,6 +5165,92 @@
    "taughtIn": "awareness",
    "dependsOn": [
     "consciousness"
+   ]
+  },
+  {
+   "id": "circadian-rhythm",
+   "term": "circadian rhythm",
+   "aliases": [
+    "circadian rhythms",
+    "circadian",
+    "body clock"
+   ],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": []
+  },
+  {
+   "id": "suprachiasmatic-nucleus",
+   "term": "suprachiasmatic nucleus",
+   "aliases": [
+    "SCN"
+   ],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": [
+    "circadian-rhythm",
+    "hypothalamus"
+   ]
+  },
+  {
+   "id": "time-cue",
+   "term": "time cue",
+   "aliases": [
+    "time cues",
+    "zeitgeber"
+   ],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": [
+    "circadian-rhythm"
+   ]
+  },
+  {
+   "id": "sleep-pressure",
+   "term": "sleep pressure",
+   "aliases": [
+    "sleep drive"
+   ],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": []
+  },
+  {
+   "id": "adenosine",
+   "term": "adenosine",
+   "aliases": [],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": [
+    "sleep-pressure"
+   ]
+  },
+  {
+   "id": "chronotype",
+   "term": "chronotype",
+   "aliases": [
+    "chronotypes"
+   ],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": [
+    "circadian-rhythm"
+   ]
+  },
+  {
+   "id": "jet-lag",
+   "term": "jet lag",
+   "aliases": [
+    "jet-lagged"
+   ],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": [
+    "circadian-rhythm",
+    "time-cue"
+   ]
+  },
+  {
+   "id": "social-jet-lag",
+   "term": "social jet lag",
+   "aliases": [],
+   "taughtIn": "circadian-rhythms",
+   "dependsOn": [
+    "jet-lag",
+    "chronotype"
    ]
   }
  ],
