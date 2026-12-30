@@ -1,0 +1,154 @@
+{
+ "id": "frq-power-taylor-series-one-series",
+ "type": "problem",
+ "points": 10,
+ "title": "One power series, four questions",
+ "units": [
+  "power-taylor-series"
+ ],
+ "topics": [
+  "radius-interval",
+  "differentiate-integrate-series",
+  "functions-as-power-series"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": "<p>A function is given by $f(x) = \\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n \\cdot 9^n}x^{2n} = \\frac{x^2}{9} - \\frac{x^4}{162} + \\frac{x^6}{2187} - \\dots$</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the interval of convergence. Show how you decide the endpoints.",
+   "rubric": [
+    {
+     "point": "The limit of the ratios is $\\frac{x^2}{9}$.",
+     "accept": [
+      "root test with the same limit"
+     ]
+    },
+    {
+     "point": "Radius 3: converges for $|x| \\lt 3$.",
+     "accept": [
+      "$x^2 \\lt 9$ solved correctly"
+     ]
+    },
+    {
+     "point": "At $x = 3$ and at $x = -3$ the series is $\\sum \\frac{(-1)^{n+1}}{n}$. It converges, so the interval is $[-3, 3]$.",
+     "accept": [
+      "both endpoints named, with the alternating series test"
+     ]
+    }
+   ],
+   "sample": "The ratio of neighboring terms, without signs, is $\\frac{n}{n + 1} \\cdot \\frac{x^2}{9} \\to \\frac{x^2}{9}$. This is less than 1 for $|x| \\lt 3$, and larger than 1 for $|x| \\gt 3$. For $x = \\pm 3$ we have $x^{2n} = 9^n$, so both times the series is $\\sum \\frac{(-1)^{n+1}}{n}$. Its signs alternate and its sizes fall to 0, so it converges. The interval is $[-3, 3]$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 9,
+       "why": "9 is the bound for $x^2$. The radius is the bound for $|x|$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the power series of $f'(x)$ and write it as a fraction.",
+   "rubric": [
+    {
+     "point": "$f'(x) = \\sum_{n=1}^\\infty \\frac{2(-1)^{n+1}}{9^n}x^{2n-1} = \\frac{2x}{9} - \\frac{2x^3}{81} + \\dots$",
+     "accept": [
+      "at least three correct terms, or the general term"
+     ]
+    },
+    {
+     "point": "Geometric with first term $\\frac{2x}{9}$ and ratio $-\\frac{x^2}{9}$.",
+     "accept": [
+      "both named or used"
+     ]
+    },
+    {
+     "point": "$f'(x) = \\frac{2x}{9 + x^2}$.",
+     "accept": [
+      "$\\frac{2x/9}{1 + x^2/9}$"
+     ]
+    }
+   ],
+   "sample": "Differentiate term by term: $f'(x) = \\sum \\frac{(-1)^{n+1} \\cdot 2n}{n \\cdot 9^n}x^{2n-1} = \\frac{2x}{9} - \\frac{2x^3}{81} + \\frac{2x^5}{729} - \\dots$ This is a geometric series with the first term $\\frac{2x}{9}$ and the ratio $-\\frac{x^2}{9}$. For $|x| \\lt 3$ its sum is $\\frac{2x/9}{1 + x^2/9} = \\frac{2x}{9 + x^2}$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find a formula for $f(x)$ without a series.",
+   "rubric": [
+    {
+     "point": "$f(x) = \\ln(9 + x^2) + C$.",
+     "accept": [
+      "substitution $u = 9 + x^2$",
+      "direct use of the series of $\\ln(1 + u)$ with $u = \\frac{x^2}{9}$"
+     ]
+    },
+    {
+     "point": "$f(0) = 0$ gives $C = -\\ln 9$, so $f(x) = \\ln\\left(1 + \\frac{x^2}{9}\\right)$.",
+     "accept": [
+      "$\\ln(9 + x^2) - \\ln 9$"
+     ]
+    }
+   ],
+   "sample": "Integrate with $u = 9 + x^2$: $f(x) = \\ln(9 + x^2) + C$. The series shows $f(0) = 0$, so $C = -\\ln 9$. Then $f(x) = \\ln(9 + x^2) - \\ln 9 = \\ln\\left(1 + \\frac{x^2}{9}\\right)$ for $|x| \\lt 3$."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Estimate $f(1)$ with the first two terms and bound the error, without using part c.",
+   "rubric": [
+    {
+     "point": "$f(1) \\approx \\frac{1}{9} - \\frac{1}{162} = \\frac{17}{162} \\approx 0.1049$.",
+     "accept": [
+      "0.105"
+     ]
+    },
+    {
+     "point": "The signs alternate and the sizes fall to 0, so the error is at most $\\frac{1}{2187} \\approx 0.0005$.",
+     "accept": [
+      "0.00046, with the reason"
+     ]
+    }
+   ],
+   "sample": "$f(1) \\approx \\frac{1}{9} - \\frac{1}{162} \\approx 0.10494$. At $x = 1$ the signs alternate and the sizes $\\frac{1}{n \\cdot 9^n}$ fall to 0. So the error is at most the first missing term, $\\frac{1}{3 \\cdot 729} = \\frac{1}{2187} \\approx 0.00046$. (With part c: $\\ln\\frac{10}{9} \\approx 0.10536$.)",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       17,
+       162
+      ]
+     },
+     "prob": false,
+     "tol": 0.0005,
+     "mistakes": [
+      {
+       "value": 0.1111,
+       "why": "That is the first term only."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

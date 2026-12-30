@@ -1,0 +1,220 @@
+{
+ "id": "frq-power-taylor-series-straight-tunnel",
+ "type": "problem",
+ "points": 10,
+ "title": "A straight tunnel on a round Earth",
+ "units": [
+  "power-taylor-series"
+ ],
+ "topics": [
+  "taylor-polynomials",
+  "taylor-remainder",
+  "using-taylor-series"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>Two stations are $s$ kilometers apart, measured along the curved ground. A perfectly straight tunnel joins them. Treat the Earth as a ball with the radius $R = 6371$ km. With $x = \\frac{s}{2R}$ (in radians) the tunnel has the length $L = 2R\\sin x$, and its middle lies $d = R(1 - \\cos x)$ below the ground.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the Maclaurin polynomial of degree 3 for $\\sin x$ and for $\\cos x$.",
+   "rubric": [
+    {
+     "point": "$\\sin x \\approx x - \\frac{x^3}{6}$.",
+     "accept": [
+      "$3!$ in place of 6"
+     ]
+    },
+    {
+     "point": "$\\cos x \\approx 1 - \\frac{x^2}{2}$ (the term with $x^3$ is 0).",
+     "accept": [
+      "says that $T_2$ and $T_3$ are equal"
+     ]
+    }
+   ],
+   "sample": "The derivatives of the sine at 0 are $0, 1, 0, -1$, so $T_3(x) = x - \\frac{x^3}{6}$. Those of the cosine are $1, 0, -1, 0$, so $T_3(x) = 1 - \\frac{x^2}{2}$."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Show that the tunnel is shorter than the way along the ground by about $\\frac{s^3}{24R^2}$. How many meters is this for $s = 100$ km?",
+   "rubric": [
+    {
+     "point": "$L \\approx 2R\\left(\\frac{s}{2R} - \\frac{s^3}{6 \\cdot 8R^3}\\right)$.",
+     "accept": [
+      "$x$ replaced correctly in both terms"
+     ]
+    },
+    {
+     "point": "Simplified: $L \\approx s - \\frac{s^3}{24R^2}$.",
+     "accept": [
+      "the difference $s - L$ stated"
+     ]
+    },
+    {
+     "point": "About 0.00103 km, so 1.03 m.",
+     "accept": [
+      "1 m with correct units"
+     ]
+    }
+   ],
+   "sample": "$L = 2R\\sin x \\approx 2R\\left(\\frac{s}{2R} - \\frac{1}{6} \\cdot \\frac{s^3}{8R^3}\\right) = s - \\frac{s^3}{24R^2}$. For $s = 100$ the difference is $\\frac{1{,}000{,}000}{24 \\cdot 6371^2} \\approx 0.00103$ km, about 1 m.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "div",
+        "args": [
+         1000000,
+         {
+          "fn": "mul",
+          "args": [
+           24,
+           {
+            "fn": "pow",
+            "args": [
+             6371,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "unit": "m",
+     "mistakes": [
+      {
+       "value": 0.00103,
+       "why": "That is in kilometers. Multiply by 1000."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find a formula for the depth $d$ with the polynomial from part a, and its value in meters for $s = 100$ km.",
+   "rubric": [
+    {
+     "point": "$d \\approx R \\cdot \\frac{x^2}{2} = \\frac{s^2}{8R}$.",
+     "accept": [
+      "not simplified, but correct"
+     ]
+    },
+    {
+     "point": "About 0.196 km, so 196 m.",
+     "accept": [
+      "between 195 and 197 m"
+     ]
+    }
+   ],
+   "sample": "$d = R(1 - \\cos x) \\approx R \\cdot \\frac{x^2}{2} = \\frac{R}{2} \\cdot \\frac{s^2}{4R^2} = \\frac{s^2}{8R}$. For $s = 100$: $\\frac{10{,}000}{50{,}968} \\approx 0.196$ km, about 196 m. The tunnel saves only one meter, but it is almost 200 m deep.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "div",
+        "args": [
+         10000,
+         {
+          "fn": "mul",
+          "args": [
+           8,
+           6371
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "unit": "m",
+     "mistakes": [
+      {
+       "value": 0.196,
+       "why": "That is in kilometers. Multiply by 1000."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use Taylor's inequality to show that the depth from part c is off by about a millimeter at most.",
+   "rubric": [
+    {
+     "point": "All derivatives of the cosine are at most 1 in size, so with $n = 3$ the error of the cosine is at most $\\frac{x^4}{4!}$.",
+     "accept": [
+      "$n = 3$ is allowed, since the term with $x^3$ is 0"
+     ]
+    },
+    {
+     "point": "$R \\cdot \\frac{x^4}{24}$ with $x = \\frac{100}{12{,}742} \\approx 0.00785$ gives about $1.0 \\cdot 10^{-6}$ km, which is 1 mm.",
+     "accept": [
+      "the factor $R$ included, units converted"
+     ]
+    }
+   ],
+   "sample": "The polynomial for the cosine is $T_2 = T_3$, so take $n = 3$ and $M = 1$: the error of $\\cos x$ is at most $\\frac{x^4}{24}$. The depth has the factor $R$. With $x = \\frac{100}{12{,}742} \\approx 0.00785$ this is $6371 \\cdot \\frac{0.00785^4}{24} \\approx 1.0 \\cdot 10^{-6}$ km, so about 1 mm."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Up to which distance $s$ is the middle of the tunnel at most 50 m deep?",
+   "rubric": [
+    {
+     "point": "$\\frac{s^2}{8R} \\le 0.05$ gives $s \\le \\sqrt{0.4 \\cdot 6371} \\approx 50.5$ km.",
+     "accept": [
+      "50 km, with 50 m written as 0.05 km"
+     ]
+    }
+   ],
+   "sample": "$50$ m is $0.05$ km. From $\\frac{s^2}{8R} = 0.05$ we get $s^2 = 0.4 \\cdot 6371 \\approx 2548$, so $s \\approx 50.5$ km. Half the distance gives a quarter of the depth.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.4,
+         6371
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "unit": "km",
+     "mistakes": [
+      {
+       "value": 1596,
+       "why": "Write 50 m as 0.05 km before you solve."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

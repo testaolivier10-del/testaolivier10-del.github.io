@@ -2050,7 +2050,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "length and speed of parametric curves explained"
   },
@@ -7536,7 +7539,7 @@
    "dependsOn": [
     "term-by-term-integration",
     "elementary-function",
-    "alternating-series-estimation-theorem"
+    "alternating-series-estimate"
    ]
   },
   {
@@ -7672,6 +7675,51 @@
    "dependsOn": [
     "parametric-equations",
     "definite-integral"
+   ]
+  },
+  {
+   "id": "parametric-arc-length",
+   "term": "length of a parametric curve",
+   "aliases": [
+    "parametric arc length"
+   ],
+   "taughtIn": "parametric-length",
+   "dependsOn": [
+    "parametric-equations",
+    "arc-length-graph",
+    "length-element"
+   ]
+  },
+  {
+   "id": "speed-along-a-path",
+   "term": "speed along a path",
+   "aliases": [
+    "speed on a path"
+   ],
+   "taughtIn": "parametric-length",
+   "dependsOn": [
+    "parametric-equations",
+    "speed-as-size"
+   ]
+  },
+  {
+   "id": "length-and-distance-traveled",
+   "term": "curve length versus distance traveled",
+   "aliases": [],
+   "taughtIn": "parametric-length",
+   "dependsOn": [
+    "parametric-arc-length",
+    "total-distance"
+   ]
+  },
+  {
+   "id": "parametric-surface-area",
+   "term": "surface area from parametric equations",
+   "aliases": [],
+   "taughtIn": "parametric-length",
+   "dependsOn": [
+    "parametric-arc-length",
+    "surface-area-formula"
    ]
   }
  ],
