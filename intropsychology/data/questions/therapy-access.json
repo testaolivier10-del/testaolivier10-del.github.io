@@ -1,0 +1,598 @@
+{
+ "stimuli": {
+  "therapy-access-s1": {
+   "kind": "quantitative",
+   "title": "Who was treated in 2025?",
+   "text": "A national survey asked adults about their mental health and their treatment in the past year.",
+   "source": "SAMHSA, 2025 National Survey on Drug Use and Health, released July 2026",
+   "table": {
+    "caption": "Mental illness and treatment",
+    "cols": [
+     "US adults, past year",
+     "Number of people",
+     "Received mental health treatment"
+    ],
+    "rows": [
+     [
+      "Any mental illness",
+      "54.6 million",
+      "50.9%"
+     ],
+     [
+      "Serious mental illness (part of the group above)",
+      "18.2 million",
+      "67.7%"
+     ]
+    ]
+   }
+  },
+  "therapy-access-s2": {
+   "kind": "quantitative",
+   "title": "Three doors",
+   "text": "Three adults look for help in the same week.",
+   "invented": true,
+   "table": {
+    "caption": "What keeps them from help (invented data for practice)",
+    "cols": [
+     "Person",
+     "Trouble",
+     "What stands in the way"
+    ],
+    "rows": [
+     [
+      "Ngozi",
+      "Low mood since a move",
+      "Nearest clinic is 90 miles away, no car"
+     ],
+     [
+      "Oskar",
+      "Panic attacks",
+      "\"Men in my family do not talk to doctors\""
+     ],
+     [
+      "Pia",
+      "Fear of driving after a crash",
+      "Works days, clinic closes at five, high cost per visit"
+     ]
+    ]
+   }
+  },
+  "therapy-access-s3": {
+   "kind": "text",
+   "title": "What a therapist may tell",
+   "text": "A licensed therapist meets three situations in one month.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>1.</b> A client’s boss calls and asks, \"Is he coming to you? Is he well enough for a promotion?\"</p><p><b>2.</b> A client says calmly that he will hurt his neighbor, names the neighbor, and says when.</p><p><b>3.</b> A client tells her that he cheated on a tax form eight years ago.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-therapy-access-1",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many million adults with any mental illness received <i>no</i> treatment?",
+   "stimulus": "therapy-access-s1",
+   "why": {
+    "correct": "$100 - 50.9 = 49.1\\%$ were not treated. $54.6 \\times 0.491 = 26.8$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        54.6,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.509
+         ]
+        }
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          54.6,
+          0.509
+         ]
+        },
+        1
+       ]
+      },
+      "why": "These are the people who were treated."
+     },
+     {
+      "value": 49.1,
+      "why": "This is the percent. The question asks for a number of people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-2",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group was treated more often?",
+   "stimulus": "therapy-access-s1",
+   "options": [
+    "The table does not say",
+    "Both groups to the same degree",
+    "People with a serious mental illness",
+    "People with any mental illness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Need and care go together in part. A gap remains even where the need is greatest.",
+    "options": [
+     "The last column shows it.",
+     "The gap is about 17 points.",
+     "Right: 67.7 percent. Still, about one in three went without.",
+     "50.9 percent is less than 67.7 percent."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-3",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A columnist writes, \"Half of them went untreated, so half of them suffered for nothing.\" What goes too far?",
+   "stimulus": "therapy-access-s1",
+   "options": [
+    "The survey counted children as well",
+    "Half is a number that one should not use",
+    "Treatment does not help",
+    "Some mild problems pass without treatment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The figure for serious illness is the more worrying one.",
+    "options": [
+     "It is about adults.",
+     "49.1 percent may be rounded to half.",
+     "Much evidence says that it does.",
+     "Right: \"any mental illness\" includes mild forms, and some people get help from friends or find their own way. Many others did need care."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-4",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a fitting step for each.",
+   "stimulus": "therapy-access-s2",
+   "why": {
+    "correct": "Distance, shame, time and money call for different keys."
+   },
+   "specific": {
+    "frame": "Ngozi: {a}. Oskar: {b}. Pia: {c}.",
+    "slots": {
+     "a": {
+      "label": "Ngozi",
+      "options": [
+       "therapy by video",
+       "an evening group in the city",
+       "a brochure on low mood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She cannot get there.",
+       "2": "It does not bring her closer to a helper."
+      }
+     },
+     "b": {
+      "label": "Oskar",
+      "options": [
+       "a talk with a man who has been helped",
+       "a larger clinic",
+       "a lower price"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Distance is not his problem.",
+       "2": "Money is not what stops him."
+      }
+     },
+     "c": {
+      "label": "Pia",
+      "options": [
+       "a clinic with evening hours and fees by income",
+       "a speech against stigma",
+       "a clinic farther away"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Shame is not what keeps her away.",
+       "2": "This adds a new obstacle, above all for someone who fears driving."
+      }
+     }
+    },
+    "model": "Ngozi: therapy by video. Oskar: a talk with a man who has been helped. Pia: a clinic with evening hours and fees by income."
+   }
+  },
+  {
+   "id": "ips-therapy-access-5",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which profession can prescribe medicine in each US state?",
+   "stimulus": "therapy-access-s2",
+   "options": [
+    "Clinical psychologist",
+    "Clinical social worker",
+    "Psychiatrist",
+    "Marriage and family therapist"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Family doctors and nurse practitioners write many of these prescriptions as well.",
+    "options": [
+     "In a few states some psychologists with extra training may prescribe, but not in most.",
+     "They offer therapy and help with housing, work and benefits.",
+     "Right: psychiatrists are medical doctors.",
+     "They work with couples and families by talking."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-6",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oskar goes at last. The first therapist is kind, but he does not feel understood after four sessions. What is a sensible step?",
+   "stimulus": "therapy-access-s2",
+   "options": [
+    "Stop and tell nobody",
+    "Conclude that therapy does not work for him",
+    "Say so, and change if needed",
+    "Stay, since changing would be rude"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Questions to ask at the start: Are you licensed? What experience do you have with my problem? How will we know if it helps?",
+    "options": [
+     "Then the therapist cannot learn from it or help him to find another.",
+     "One therapist is not all of therapy.",
+     "Right: good therapists want to hear it, and changing is normal.",
+     "It is his treatment. The relationship is part of what works."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-7",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What should the therapist tell the boss?",
+   "stimulus": "therapy-access-s3",
+   "options": [
+    "The truth, since an employer has a right to it",
+    "That he is a client, but no details",
+    "Nothing, not even that he is a client",
+    "That he is well, since this would help him"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If people had to fear such calls, few would speak openly.",
+    "options": [
+     "An employer has no such right.",
+     "Even this belongs to the client.",
+     "Right: confidentiality covers the fact of the treatment as well. The client can allow more in writing.",
+     "Good intentions do not give her the right."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-8",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changes in the second situation?",
+   "stimulus": "therapy-access-s3",
+   "options": [
+    "She should end the treatment and forget what she heard",
+    "She may now tell the client’s boss as well",
+    "Danger can outweigh secrecy",
+    "She has to keep silent, as before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The idea goes back to a California case of the 1970s, Tarasoff. A good therapist explains such limits in the first session.",
+    "options": [
+     "The danger would remain.",
+     "Just as much as is needed goes to those who can prevent harm.",
+     "Right: this is the duty to protect. Depending on the state, she may have to warn the neighbor, call the police or arrange a hospital stay.",
+     "In many states she would break the law by doing nothing."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-9",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "And the third?",
+   "stimulus": "therapy-access-s3",
+   "options": [
+    "It stays in the room",
+    "She should write it in a public file",
+    "She has to tell his wife",
+    "She has to call the tax office"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The usual limits are serious danger to oneself or others, abuse of a child or a dependent adult, and certain court orders.",
+    "options": [
+     "Right: a past offense without present danger to someone is covered by confidentiality.",
+     "Her notes are protected as well.",
+     "She is not a messenger between them.",
+     "There is no such duty."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-10",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the treatment gap?",
+   "options": [
+    "The difference in price between two clinics",
+    "The years between a first and a second episode of illness",
+    "The time between two therapy sessions",
+    "Those who could use care, minus those who get it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In many poorer countries more than three out of four people are in the gap.",
+    "options": [
+     "Cost is one reason for the gap.",
+     "This would be a time without illness.",
+     "This is the schedule and not the gap.",
+     "Right: in 2025 about half of US adults with a mental illness fell into it."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-11",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A county of 45,000 adults has 18 licensed therapists. How many therapists is this per 10,000 adults?",
+   "why": {
+    "correct": "$18/45{,}000 \\times 10{,}000 = 4$ per 10,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      18,
+      45000,
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45000,
+        18
+       ]
+      },
+      "why": "This is the number of adults per therapist, 2,500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-12",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a campaign against stigma, the share of townspeople who say \"I would see a therapist\" rises from 40 to 60 percent. The clinic sees no more clients than before. Which explanation fits both facts?",
+   "options": [
+    "Words changed, and the waiting list did not",
+    "The campaign made people healthier",
+    "Stigma had no part in the matter",
+    "The survey counted clients of the clinic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Measure what people do, and not just what they say.",
+    "options": [
+     "Right: willingness helps little if there is no free place. It may also be easier to say yes in a survey than to call.",
+     "Then they would not need to say that they would go.",
+     "It may have had one. It was not the only obstacle.",
+     "It asked townspeople."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-13",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How do psychotherapy and biomedical treatment differ?",
+   "options": [
+    "One is for mild disorders, one for severe ones",
+    "One is tested in studies, the other is not",
+    "One uses talk, one acts on the body",
+    "One takes years, one takes days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many therapists are integrative: they choose from several schools what fits the person.",
+    "options": [
+     "Both are used for both, often together.",
+     "Both are tested.",
+     "Right: both change the brain in the end, since each kind of learning does.",
+     "Many talking treatments last three to five months, and some medicines need weeks."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-14",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "From the 1950s on, US state hospitals were emptied. Why did many people end up on the street or in jail?",
+   "options": [
+    "They had been healthy from the start",
+    "The hospitals had been too comfortable",
+    "The promised care was missing",
+    "The new medicines had no effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Freedom without support is half a reform.",
+    "options": [
+     "Many were severely ill, though some had been locked up for no good reason.",
+     "Many were crowded and cruel. Closing them was not the mistake.",
+     "Right: beds were closed faster than clinics, housing and jobs were created.",
+     "They reduced voices for many people, and this made leaving possible."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-15",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When may a person usually be kept in a hospital against their will?",
+   "options": [
+    "In serious danger, for a short time",
+    "Whenever a person refuses medicine",
+    "Whenever a person has a diagnosis",
+    "Whenever two close relatives ask for it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two goods stand against each other here, freedom and safety. This is why the law sets a high bar.",
+    "options": [
+     "Right: details differ by state. Some also include people who cannot meet their basic needs.",
+     "Adults may refuse treatment as long as there is no such danger.",
+     "A diagnosis by itself is no reason.",
+     "This was once possible in some places and was widely abused."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-16",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial changes a tested therapy for Somali refugees: sessions in Somali, examples from their lives, elders invited. The control group gets the standard form through an interpreter. The new form helps more. What cannot be told from this?",
+   "options": [
+    "If culture can matter in treatment",
+    "Which of the changes did the work",
+    "If the groups were compared fairly",
+    "If the new form helps this group more on average"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Meta-analyses find that adapted treatments help such groups somewhat more than treatments that are not adapted.",
+    "options": [
+     "The result speaks for it.",
+     "Right: language, examples and elders came together.",
+     "With random assignment they were.",
+     "This is just what the trial shows."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-access-17",
+   "unit": "treatment",
+   "topic": "therapy-access",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which claims about online therapy by video fit the evidence? Select all that apply.",
+   "options": [
+    "It makes confidentiality unnecessary",
+    "It works for each person and each problem",
+    "For depression and anxiety it often works about as well as meeting in one room",
+    "It is free of charge"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "An app without a human is a different thing. Few of the thousands on offer have been tested.",
+    "options": [
+     "The same rules hold, and a secure line is needed.",
+     "In a severe crisis or without a private room, meeting in person is better.",
+     "Right: many trials have compared the two.",
+     "Prices are often similar."
+    ]
+   }
+  }
+ ]
+}
