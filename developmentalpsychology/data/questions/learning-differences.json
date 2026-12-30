@@ -1,0 +1,569 @@
+{
+ "stimuli": {
+  "learning-differences-s1": {
+   "kind": "quantitative",
+   "title": "Who gets help under the law?",
+   "text": "In the school year 2022-23 about 7.5 million students of 3 to 21 years in the United States received special education under IDEA. That is about 15% of public school students.",
+   "source": "National Center for Education Statistics, Condition of Education",
+   "table": {
+    "caption": "Students served under IDEA, 2022-23",
+    "cols": [
+     "Main reason",
+     "Share of these students"
+    ],
+    "rows": [
+     [
+      "Specific learning disability",
+      "32%"
+     ],
+     [
+      "Speech or language impairment",
+      "19%"
+     ],
+     [
+      "Other health impairment (includes many children with ADHD)",
+      "15%"
+     ],
+     [
+      "Autism",
+      "13%"
+     ],
+     [
+      "All others together",
+      "about 21%"
+     ]
+    ]
+   }
+  },
+  "learning-differences-s2": {
+   "kind": "text",
+   "title": "Two pupils, two notes",
+   "text": "A school psychologist reads notes on two children in third grade.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Tilda.</b> Smart answers in class talk. Reads 40 words a minute when others read about 100. Mixes up words that look alike. Spells “brige” and “frend”. Loves math until there is a word problem. Her father reads slowly as well.</p><p><b>Jamal.</b> Reads well for five minutes. Then he looks out of the window, loses his place, forgets his folder on the bus. At home, at soccer and in class adults say, “He hears me, and two minutes later it is gone.” It has been like this since kindergarten.</p>"
+  },
+  "learning-differences-s3": {
+   "kind": "quantitative",
+   "title": "How often is ADHD diagnosed?",
+   "text": "Parents in a US national survey were asked whether a doctor or another health professional had ever said that the child has ADHD.",
+   "source": "National Center for Health Statistics, Data Brief 499, 2024",
+   "table": {
+    "caption": "Ever diagnosed with ADHD, 2020 to 2022",
+    "cols": [
+     "Age",
+     "Boys",
+     "Girls"
+    ],
+    "rows": [
+     [
+      "5 to 11 years",
+      "11.3%",
+      "5.9%"
+     ],
+     [
+      "12 to 17 years",
+      "17.9%",
+      "10.4%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-learning-differences-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a specific learning disorder?",
+   "options": [
+    "Lasting trouble with one school skill that ability and teaching do not explain",
+    "A low score on an intelligence test",
+    "Not wanting to learn any more after a long row of bad marks and of failed tests",
+    "Trouble with learning because of poor sight"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The most frequent form concerns reading.",
+    "options": [
+     "Right: \"specific\" means that other abilities can be quite ordinary or high.",
+     "Low ability across the board has another name.",
+     "Lost interest can follow from the trouble. It is not the disorder.",
+     "Then glasses would solve it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many million students had a specific learning disability as their main reason?",
+   "stimulus": "learning-differences-s1",
+   "why": {
+    "correct": "$7.5 \\times 0.32 = 2.4$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7.5,
+      0.32
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7.5,
+        0.15
+       ]
+      },
+      "why": "15% is the share for other health impairments, and also the share of all students. Use 32%."
+     },
+     {
+      "value": 32,
+      "why": "That is the percent. Take 32% of 7.5 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of <i>all</i> public school students is that, roughly?",
+   "stimulus": "learning-differences-s1",
+   "options": [
+    "32%",
+    "5%",
+    "15%",
+    "47%, the sum of the two percents that are named in the text and in the table"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A percent of a percent: multiply, $0.32 \\times 0.15 = 0.048$.",
+    "options": [
+     "This is the share among students served under IDEA.",
+     "Right: 32% of 15% is 4.8%.",
+     "This is the share served for any reason.",
+     "The percents refer to different wholes and cannot be added."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the same data 18% of male and 10% of female students received such help. Which conclusion goes beyond the numbers?",
+   "stimulus": "learning-differences-s1",
+   "options": [
+    "Male students receive help more often",
+    "About one female student in ten receives help",
+    "Girls with similar problems may be overlooked",
+    "Males are born with weaker abilities"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Quiet trouble is easier to miss than loud trouble.",
+    "options": [
+     "This is what the numbers say.",
+     "10% is one in ten.",
+     "\"May\" makes this a question to look into.",
+     "Right, this goes too far: who is noticed and referred matters too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the notes on Tilda point to?",
+   "stimulus": "learning-differences-s2",
+   "options": [
+    "Intellectual disability",
+    "ADHD",
+    "Dyslexia",
+    "Dyscalculia, since she has trouble with word problems in math"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the simple view of reading: strong language, weak decoding.",
+    "options": [
+     "Her talk and her math speak against it.",
+     "Nothing is said about attention in general.",
+     "Right: slow, inaccurate word reading and spelling, with good spoken language.",
+     "Her math is fine until she has to read."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the notes on Jamal matters most for the question of ADHD?",
+   "stimulus": "learning-differences-s2",
+   "options": [
+    "It shows in several places and has lasted for years",
+    "He forgot his folder",
+    "He looks out of the window",
+    "He reads well for five minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An evaluation also asks about sleep, hearing, worry and events at home, since they can look the same.",
+    "options": [
+     "Right: a pattern in one place alone points to that place.",
+     "Many children do so at times.",
+     "Many children do this too, above all in long lessons.",
+     "This tells us that his reading as such is fine."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jamal is not restless. A teacher says, \"Then it cannot be ADHD.\" What is the answer?",
+   "stimulus": "learning-differences-s2",
+   "options": [
+    "She is right, because the H stands for hyperactivity",
+    "She is right, but he will become restless as he gets older and has harder work to do",
+    "It depends on his marks",
+    "ADHD can show mainly as inattention"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clinicians speak of three pictures: mainly inattentive, mainly hyperactive and impulsive, and combined.",
+    "options": [
+     "The name covers more than one picture.",
+     "Restlessness tends to decrease with age.",
+     "Marks can be good for years.",
+     "Right: this form is more often overlooked, above all in girls."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At 5 to 11 years, how many times as often had boys been diagnosed as girls?",
+   "stimulus": "learning-differences-s3",
+   "why": {
+    "correct": "$\\frac{11.3}{5.9} = 1.9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11.3,
+      5.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17.9,
+        10.4
+       ]
+      },
+      "why": "This is the ratio for ages 12 to 17."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11.3,
+        5.9
+       ]
+      },
+      "why": "This is the difference in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the numbers higher at 12 to 17 years?",
+   "stimulus": "learning-differences-s3",
+   "options": [
+    "ADHD starts at 12 in most children",
+    "The question asks for \"ever\", so cases add up with age",
+    "Teenagers are less attentive than children",
+    "More boys than girls take part in surveys once they have become teenagers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the exact question before you read the number.",
+    "options": [
+     "By definition signs are there before 12.",
+     "Right: some are noticed late, and nobody drops out of \"ever\".",
+     "Attention improves on average between these ages.",
+     "The rates are given within each sex."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In several countries the youngest children in a class are diagnosed with ADHD more often than the oldest. What does this suggest?",
+   "stimulus": "learning-differences-s3",
+   "options": [
+    "Birthdays in summer cause ADHD",
+    "The oldest children hide their signs",
+    "Some young children are just less mature than their classmates",
+    "ADHD does not exist, and doctors have made it up for the sake of teachers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Compared with whom?\" is a question about age, too.",
+    "options": [
+     "Cutoff dates differ between places, and the pattern moves with them.",
+     "There is no hint of that.",
+     "Right: they are compared with children up to a year older.",
+     "Such errors exist beside true cases with clear trouble."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child with good teaching for all still falls behind. She now gets 30 minutes in a group of four, three times a week, and her reading is checked every two weeks. What is this?",
+   "options": [
+    "The least restrictive environment",
+    "A second step in response to intervention",
+    "A Section 504 plan",
+    "An individualized education program, since she is taught in a group of her own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If this is not enough, the third step follows: daily work in twos or threes, often with an evaluation.",
+    "options": [
+     "This rule is about where a child learns.",
+     "Right: more help, small group, frequent checks.",
+     "This would remove barriers and would not add teaching.",
+     "That is a legal plan after a full evaluation."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about dyslexia are supported by research? Select all that apply.",
+   "options": [
+    "Children with dyslexia see letters backward",
+    "It runs in families",
+    "It disappears by itself in the teenage years",
+    "Planned, intensive work on sounds and letters helps"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Colored glasses and eye exercises have not been shown to help.",
+    "options": [
+     "Reversals such as b and d are common in all beginners. The main trouble is with sounds.",
+     "Correct: genes play a clear part. A parent with it raises the odds.",
+     "Reading improves with teaching, but it often stays slower.",
+     "Correct: this has the best support, and early help works best."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change is an example of removing a barrier and not of teaching a skill? Select all that apply.",
+   "options": [
+    "Daily work on linking letters and sounds",
+    "Practice in planning the homework with a list",
+    "A recorded version of the history book for a child with dyslexia",
+    "Praise and points for each finished step"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Children usually need both: help with the skill, and a way around it for the time being.",
+    "options": [
+     "This teaches the skill.",
+     "This teaches a way of working.",
+     "Correct: history can be learned while reading is still slow.",
+     "This strengthens a behavior."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does ADHD often look at 5, 10 and 16 years?",
+   "options": [
+    "The same at each age",
+    "First inattentive, later more and more restless",
+    "It is gone by 16, because the brain has matured by then",
+    "First restless, later forgetful and disorganized"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The demands grow: from sitting still to managing one's own work.",
+    "options": [
+     "The picture shifts with age and with what is asked.",
+     "It tends to go the other way.",
+     "In more than half of the children some signs last into the teenage years or adulthood.",
+     "Right: running turns into fidgeting, and planning becomes the problem."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suri, 10, has dyslexia and is reading at grade level after two years of special teaching. She is still slow and needs more time in tests, but no special lessons. Which plan fits now?",
+   "options": [
+    "A Section 504 plan",
+    "An IEP with new reading goals",
+    "No plan, because she reads at grade level",
+    "A special class for all subjects, so that she can work at her own speed all day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plans change as children change.",
+    "options": [
+     "Right: it removes a barrier, here the clock, without special teaching.",
+     "This is for children who need special teaching.",
+     "Slow reading still gets in her way in a timed test.",
+     "This is far from the least restrictive environment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which note about a child of 7 most suggests that an evaluation for a learning disorder makes sense?",
+   "options": [
+    "\"He writes his b and d the wrong way round now and then\"",
+    "\"She came to this country in the fall and reads little English\"",
+    "\"After a year of extra help he still sounds out the same short words each time\"",
+    "\"She prefers drawing to reading and says that books are boring\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "How a child responds to good help is itself a piece of evidence.",
+    "options": [
+     "Common in many beginners.",
+     "She is learning a new language. Look at her reading in her first language.",
+     "Right: good help over a long time brought little change.",
+     "A preference. It could hide trouble, but by itself it says little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-differences-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "learning-differences",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the treatment of ADHD are fair? Select all that apply.",
+   "options": [
+    "Medicine lowers the signs in most children while they take it",
+    "Courses for parents and teachers help, above all with younger children",
+    "A diet without sugar removes the signs",
+    "Strict punishment teaches children with ADHD to concentrate"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "What suits one child is decided with a clinician.",
+    "options": [
+     "Correct: this is shown in many trials.",
+     "Correct: clear steps and quick feedback are at the center.",
+     "Trials have not found that sugar causes them.",
+     "The trouble is steering attention, not lack of will. Harsh reactions tend to make things worse."
+    ]
+   }
+  }
+ ]
+}
