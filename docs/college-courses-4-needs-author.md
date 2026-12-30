@@ -13,3 +13,5 @@ Doubts for a person, one line each.
 - Introductory Psychology 5.7: hallucinogens "are being tested as treatments": check current FDA decisions before launch. 5.7 and 5.8 use 2025 US figures that change every year.
 - Introductory Psychology chapter 5: facts written from memory are listed in `college-courses-4-reviews/intropsychology-consciousness-self.md`.
 - Introductory Psychology `sensation-perception`: facts written from memory are listed in `college-courses-4-reviews/intropsychology-sensation-perception-self.md`; the visual cliff counts come from a secondary page.
+- Developmental Psychology 7 and 8: no fact was confirmed on the web (searches gave titles, no text). Real data tables to check first are listed in the two self reports.
+- Developmental Psychology 8.5: two attachment disorders are described in our own words, and a hotline is named. A clinician should read these lines once.
