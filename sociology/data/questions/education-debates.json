@@ -1,0 +1,633 @@
+{
+ "stimuli": {
+  "education-debates-s1": {
+   "kind": "quantitative",
+   "title": "Two kinds of public schools",
+   "text": "The government describes the public schools of the country.",
+   "source": "National Center for Education Statistics, Condition of Education, characteristics of public schools, 2021-22",
+   "table": {
+    "caption": "Charter and other public schools, 2021-22",
+    "cols": [
+     "Share of schools",
+     "Charter schools",
+     "Other public schools"
+    ],
+    "rows": [
+     [
+      "In cities",
+      "56%",
+      "25%"
+     ],
+     [
+      "In rural areas",
+      "12%",
+      "29%"
+     ],
+     [
+      "High share of poor pupils",
+      "34%",
+      "21%"
+     ]
+    ]
+   }
+  },
+  "education-debates-s2": {
+   "kind": "quantitative",
+   "title": "The draw",
+   "text": "An invented charter school had 800 applicants and 300 seats. A lottery decided. Three years later researchers tested all 800.",
+   "invented": true,
+   "table": {
+    "caption": "Applicants to one school, three years later (invented data for practice)",
+    "cols": [
+     "Group",
+     "Pupils",
+     "Average math score",
+     "Reached the state goal"
+    ],
+    "rows": [
+     [
+      "Won a seat",
+      "300",
+      "74",
+      "186"
+     ],
+     [
+      "Lost the draw",
+      "500",
+      "69",
+      "250"
+     ]
+    ]
+   }
+  },
+  "education-debates-s3": {
+   "kind": "text",
+   "title": "Seven o'clock in the gym",
+   "text": "A town discusses a plan: any family may take \\$8,000 of public money a year and use it for a private school.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Ms. Adeyemi.</b> My son gets bullied. Rich people can leave a bad school. I want the same key.<br><b>Mr. Falk.</b> I teach at the public school. When thirty pupils leave from six grades, I cannot close a classroom or turn off a sixth of the heating. The money goes and the costs stay.<br><b>Ms. Oyelaran.</b> And may the private school say no to my daughter in her wheelchair?<br><b>Mr. Strand.</b> A school that can lose pupils will listen to parents. Mine does not."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-education-debates-1",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a charter school in the United States?",
+   "options": [
+    "A private school that charges fees",
+    "A public school run under a contract",
+    "A school run by a church with public money",
+    "A school for the pupils with the best test scores"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In 2021-22 there were about 7,800, or 8% of all public schools (National Center for Education Statistics).",
+    "options": [
+     "Charter schools charge no tuition.",
+     "Right: it is free of charge and free of some rules.",
+     "Charter schools are to be nonreligious. Vouchers can pay for church schools.",
+     "They have to take applicants, by lottery if there are too many."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-2",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common are city locations among charter schools as among other public schools?",
+   "stimulus": "education-debates-s1",
+   "why": {
+    "correct": "$\\frac{56}{25} = 2.24$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      56,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        56,
+        25
+       ]
+      },
+      "why": "That is the gap in percentage points. Divide the shares."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        34,
+        21
+       ]
+      },
+      "why": "That is the row on poor pupils."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-3",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A report compares the average scores of all charter schools with those of all other public schools. Why is this a poor test of what charter schools do?",
+   "stimulus": "education-debates-s1",
+   "options": [
+    "Charter schools do not give tests",
+    "Public schools are not to be compared with each other",
+    "There are too few charter schools for an average",
+    "The pupils differ"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The table shows the difference in advance. A fair test compares like pupils.",
+    "options": [
+     "They take the same state tests.",
+     "They may be. The question is how.",
+     "There are thousands.",
+     "Right: charter schools have more poor pupils and city pupils, which changes the average before a lesson is taught."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-4",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The table shows many charter schools in cities with many poor pupils. Which reading is safe?",
+   "stimulus": "education-debates-s1",
+   "options": [
+    "Charter schools make cities poor",
+    "Rural families have no interest in schools",
+    "Many opened where families were unhappy with their schools",
+    "Charter schools take no pupils from better-off homes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The laws of each state also limit how many may open, and where.",
+    "options": [
+     "The table shows where they are, not what they cause.",
+     "A thin population makes it hard to offer several schools.",
+     "Right: it fits, though the table alone does not prove the reason.",
+     "The row counts schools with many poor pupils. The others exist too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-5",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did winners reach the state goal more often than losers?",
+   "stimulus": "education-debates-s2",
+   "why": {
+    "correct": "$\\frac{186}{300} = 62\\%$ and $\\frac{250}{500} = 50\\%$. $62 - 50 = 12$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        186,
+        300
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        250,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        74,
+        69
+       ]
+      },
+      "why": "That is the gap in the average score. The question asks about the state goal."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62,
+        50
+       ]
+      },
+      "why": "That is a ratio. Subtract for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-6",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the losers of the draw a better comparison than pupils who did not apply?",
+   "stimulus": "education-debates-s2",
+   "options": [
+    "Their families had applied as well",
+    "They are more pupils, so their average is right",
+    "They are angry and will work harder",
+    "They went to private schools afterward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The logic is that of random assignment in chapter 3.",
+    "options": [
+     "Right: chance, and not drive, separates the two groups.",
+     "Size helps with precision. Likeness is what counts here.",
+     "If so, it would spoil the comparison and not improve it.",
+     "Nothing says so, and it would blur the comparison."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-7",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this result not tell us?",
+   "stimulus": "education-debates-s2",
+   "options": [
+    "Whether the winners did better than the losers after three years",
+    "Whether the draw was used to give out seats",
+    "How many applicants there were",
+    "What the school would do for those who did not apply"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Schools with long waiting lists may be the best of their kind. Lottery studies of city charter schools have often found gains. Studies of charter schools of all kinds find average results close to those of other public schools, with a wide spread.",
+    "options": [
+     "It tells us exactly this.",
+     "The text says that it was.",
+     "There were 800.",
+     "Right: the lottery covers applicants to one popular school."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-8",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which value does Ms. Adeyemi appeal to?",
+   "stimulus": "education-debates-s3",
+   "options": [
+    "The common good of one shared school",
+    "Tradition",
+    "Equal freedom to choose",
+    "Savings for taxpayers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same value can support plans limited to poorer families. Plans for all families also pay for those who were in private schools already.",
+    "options": [
+     "That is closer to Mr. Falk's side.",
+     "She does not argue from how things used to be.",
+     "Right: what the rich can buy should be open to others.",
+     "She speaks of a key and not of costs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-9",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which concern does Ms. Oyelaran raise?",
+   "stimulus": "education-debates-s3",
+   "options": [
+    "Credential inflation",
+    "Cream skimming",
+    "The Pygmalion effect",
+    "Campbell's law"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rules differ by state. Some programs let private schools turn pupils away, and some give more money for pupils with disabilities.",
+    "options": [
+     "That is about certificates that lose value.",
+     "Right: schools that may pick will tend to leave out pupils who need more.",
+     "That is about what teachers expect.",
+     "That is about a number that gets bent when much depends on it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-10",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact would help most to judge Mr. Falk's claim?",
+   "stimulus": "education-debates-s3",
+   "options": [
+    "How costs change when pupils leave",
+    "How many people in the gym agree with him",
+    "Whether private schools have better gyms",
+    "How long he has been a teacher"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Economists speak of fixed costs. In the long run a school can adjust more than in the first year.",
+    "options": [
+     "Right: he says that they hardly fall, and this can be checked.",
+     "A vote shows opinions. It does not show costs.",
+     "It has no bearing on his claim.",
+     "It may earn him respect and does not test the claim."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-11",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mr. Strand and Mr. Falk disagree in part on what schools are like. How does each see them?",
+   "stimulus": "education-debates-s3",
+   "options": [
+    "As a prison, and as a family",
+    "As a private matter, and as a matter for the courts",
+    "As a place for the gifted, and as a place for the slow",
+    "As a service, and as a shared institution"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Behind many debates on schools stands the question whether education is mostly for the child or mostly for all of us.",
+    "options": [
+     "Neither uses such a picture.",
+     "Neither speaks of courts.",
+     "Ability is not what they argue about.",
+     "Right: one trusts exit, the other common duty."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-12",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A state says that schools with low scores will be closed. In one city, teachers are found to have changed answers on the tests. In others, art and science are cut to make time for test practice. Which idea covers both?",
+   "options": [
+    "Social loafing",
+    "The free rider problem",
+    "Campbell's law",
+    "Culture lag"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Changed answers were proved in Atlanta after 2009. Cutting subjects is legal, and it bends the number as well: scores rise more than learning does.",
+    "options": [
+     "The teachers were busy, in the wrong way.",
+     "That is taking a benefit without doing one's part.",
+     "Right: the more hangs on a number, the more it is bent.",
+     "That is when rules trail behind new tools."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-13",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the strongest case for yearly tests, as their supporters state it?",
+   "options": [
+    "Tests make children happy",
+    "Without them, gaps between groups stay out of sight",
+    "Teachers are not to be trusted with children",
+    "Pupils who are tested more often become smarter by being tested"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A federal law of 2002 made states report scores by race, income and disability for that reason. A law of 2015 kept the tests and gave states more say over what follows from them.",
+    "options": [
+     "Supporters do not claim this.",
+     "Right: a school's good average can hide pupils who do not learn to read.",
+     "This is unfair to the position. It asks for a check, as in other fields.",
+     "Practice at recall helps a little. It is not the main argument for state tests."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-14",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "School A has three pupils with scores of 90, 80 and 70. School B has scores of 60, 50 and 40. The pupil with 70 moves from A to B. By how many points does the average of school B rise?",
+   "why": {
+    "correct": "B before: $\\frac{60 + 50 + 40}{3} = 50$. After: $\\frac{70 + 60 + 50 + 40}{4} = 55$. It rises by 5. A rises too, from 80 to 85, and nobody has learned anything."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         70,
+         60,
+         50,
+         40
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         60,
+         50,
+         40
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the rise in the total for each of seven pupils. Work out the average of B with four pupils."
+     },
+     {
+      "value": 55,
+      "why": "That is the new average. The question asks how much it rose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-15",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Religious families pay taxes for schools they do not use, so the state should pay for theirs.\" \"Public money should go to schools that are open to all.\" What kind of disagreement is this?",
+   "options": [
+    "One about facts, which a lottery study could settle",
+    "A misunderstanding, since both mean the same",
+    "One about numbers, since the two sides count taxes in different ways",
+    "One about values"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both principles are held in good faith by many people. Courts and voters have drawn the line in different places.",
+    "options": [
+     "A lottery could show effects on learning. It would not touch either sentence.",
+     "The two principles lead to different laws.",
+     "Neither sentence depends on a count.",
+     "Right: no test score can decide which principle weighs more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-16",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which would be fair ways to test whether a phone ban in class raises learning? Select all that apply.",
+   "options": [
+    "Compare grades in schools with and without a ban, whatever else differs",
+    "Let chance decide which of forty schools start the ban this year",
+    "Compare the same schools before and after, along with schools without a ban",
+    "Ask teachers whether they like the ban"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "By 2026 many states and countries had limited phones in school. Early studies found less distraction and mixed effects on scores.",
+    "options": [
+     "Not right: strict schools may differ in many ways.",
+     "Right: the groups are then alike at the start.",
+     "Right: the second group shows what would have changed anyway.",
+     "Not right: this measures opinion."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-debates-17",
+   "unit": "education",
+   "topic": "education-debates",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on choice, numbers and draws.",
+   "why": {
+    "correct": "Three tools for reading any news story about schools."
+   },
+   "specific": {
+    "frame": "Public money that a family spends on a private school is a ___. When much depends on a score, people bend the score: this is ___ law. A draw for seats creates two groups that are alike by ___.",
+    "slots": {
+     "a": {
+      "label": "Private school",
+      "options": [
+       "voucher",
+       "charter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A charter school is public and charges no fee."
+      }
+     },
+     "b": {
+      "label": "Bent scores",
+      "options": [
+       "Campbell's",
+       "Coleman's"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Coleman wrote the report of 1966 on family background."
+      }
+     },
+     "c": {
+      "label": "Alike by",
+      "options": [
+       "chance",
+       "choice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If families chose the group, the groups would differ."
+      }
+     }
+    },
+    "model": "Public money that a family spends on a private school is a voucher. When much depends on a score, people bend the score: this is Campbell's law. A draw for seats creates two groups that are alike by chance."
+   }
+  }
+ ]
+}

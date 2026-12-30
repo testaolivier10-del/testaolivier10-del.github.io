@@ -1,0 +1,169 @@
+{
+ "id": "frq-tutors-at-wexley-school",
+ "type": "problem",
+ "points": 9,
+ "title": "Tutors at Wexley School",
+ "units": [
+  "education"
+ ],
+ "topics": [
+  "education-debates",
+  "tracking-expectations",
+  "hidden-curriculum",
+  "education-inequality"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A draw for tutors",
+  "invented": true,
+  "text": "Wexley School has money for 100 tutoring places. 250 families of fifth graders applied, and a draw decided. After a year the school compared three groups. The principal tells the paper, \"Tutored children pass at 70%, the ones whose parents did not apply at 40%. Tutoring adds 30 points.\" In class the untutored pupils are called \"group C\". One teacher says, \"Why give C the hard book? They won't get through it.\"",
+  "table": {
+   "caption": "Fifth graders at Wexley after one year (invented data for practice)",
+   "cols": [
+    "Group",
+    "Pupils",
+    "Passed the reading test"
+   ],
+   "rows": [
+    [
+     "Won a place in the draw",
+     "100",
+     "70"
+    ],
+    [
+     "Lost in the draw",
+     "150",
+     "84"
+    ],
+    [
+     "Did not apply",
+     "200",
+     "80"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the pass rate of the pupils who lost in the draw. How many percentage points did tutoring add, by the best comparison in the table?",
+   "rubric": [
+    {
+     "point": "84 ÷ 150 = 56%.",
+     "accept": [
+      "56%"
+     ]
+    },
+    {
+     "point": "The best comparison is winners against losers: 70 − 56 = 14 points.",
+     "accept": [
+      "14 points"
+     ]
+    }
+   ],
+   "sample": "Of those who lost in the draw 84 of 150 passed, which is 56%. Winners passed at 70%. The best estimate for tutoring is 70 − 56 = 14 points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       70,
+       {
+        "fn": "pct",
+        "args": [
+         84,
+         150
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That compares winners with families who did not apply. Compare them with those who lost in the draw."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why the principal's 30 points are misleading, and why the draw makes a fairer comparison possible.",
+   "rubric": [
+    {
+     "point": "Families who applied differ from families who did not, for example in time, know-how or interest.",
+     "accept": [
+      "selection",
+      "applicants differ from the start"
+     ]
+    },
+    {
+     "point": "Among applicants chance decided, so winners and losers were alike on average at the start.",
+     "accept": [
+      "random assignment"
+     ]
+    }
+   ],
+   "sample": "Families who applied may have more time, know-how or worry about reading than those who did not, so the pupils differed before the first lesson. Part of the 30 points comes from that. Among applicants chance decided who got a tutor. Winners and losers were alike on average, and a later gap can be traced to tutoring."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Which two ideas from this chapter fit the name \"group C\" and the teacher's remark? Explain how the remark could make itself true.",
+   "rubric": [
+    {
+     "point": "The name teaches a rank without any lesson about it: hidden curriculum (or tracking).",
+     "accept": [
+      "ability grouping",
+      "hidden curriculum"
+     ]
+    },
+    {
+     "point": "The remark is a low expectation: teacher expectancy effect, or self-fulfilling prophecy.",
+     "accept": [
+      "Pygmalion effect"
+     ]
+    },
+    {
+     "point": "The chain: a low expectation leads to easier work, and easier work leads to weaker reading, which seems to prove the teacher right.",
+     "accept": [
+      "belief, treatment, result"
+     ]
+    }
+   ],
+   "sample": "The name \"group C\" is part of the hidden curriculum: it teaches the children where they stand. The remark shows a low expectation. If the teacher gives group C the easy book, they read less and learn fewer words. In the spring they do worse, and the teacher seems to have been right. This is a self-fulfilling prophecy, or teacher expectancy effect."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Next year the state will pay schools by the pass rate of their tutored pupils. Name the law that warns against this, and describe one way in which the number could rise while learning does not.",
+   "rubric": [
+    {
+     "point": "Campbell's law.",
+     "accept": [
+      "Campbell"
+     ]
+    },
+    {
+     "point": "An example: give places to pupils who would pass anyway, drill for the test, or push weak pupils out of the program.",
+     "accept": [
+      "cream skimming",
+      "teaching to the test"
+     ]
+    }
+   ],
+   "sample": "Campbell's law says that a number used for decisions gets bent. The school could drop the draw and give places to pupils who are close to passing or would pass anyway. The pass rate of tutored pupils would go up, though nobody learned more."
+  }
+ ]
+}
