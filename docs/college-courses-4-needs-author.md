@@ -111,3 +111,5 @@ Doubts for a person, one line each.
 - Sociology 21.3, 21.8: coerced birth control in India and China, and the federal order on environmental justice (1994, ended January 2025), are told in a few neutral lines. Please read the wording once.
 - Sociology 20.4, 21.6, 22.3: social media and young people, rent limits, and rival slogans on abortion are told as positions, no side taken. Please read the wording once.
 - Sociology chapters 20 to 22: theorists' dates and findings written from general knowledge are listed in the three self reports. Pew and ITU publish new figures each year (20.2, 20.3).
+- Introductory Psychology 9.8: the notes say that Kübler-Ross later said she had not meant her five responses as a fixed order. From memory: open her last book (On Grief and Grieving, 2005) to confirm.
+- Introductory Psychology chapters 9 and 10: what still comes from memory is listed in `college-courses-4-reviews/intropsychology-development-accuracy.md` and `intropsychology-motivation-emotion-accuracy.md`.

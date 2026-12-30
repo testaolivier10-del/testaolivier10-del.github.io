@@ -55,11 +55,11 @@
   },
   "late-adulthood-s3": {
    "kind": "quantitative",
-   "title": "Three paths after a loss",
+   "title": "Four paths after a loss or a shock",
    "text": "A review of 54 studies of people who had been through a death or another potentially traumatic event sorted them into patterns of distress over the following years.",
    "source": "Galatzer-Levy, Huang and Bonanno, review, 2018",
    "table": {
-    "caption": "Pooled estimates across 54 studies",
+    "caption": "Pooled estimates across 54 studies (each estimated separately, so they add to more than 100%)",
     "cols": [
      "Pattern",
      "Share of people"
@@ -76,6 +76,10 @@
      [
       "Chronic: high distress that lasts",
       "10.6%"
+     ],
+     [
+      "Delayed: distress that rises only later",
+      "8.9%"
      ]
     ]
    }
@@ -374,27 +378,31 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What share of people followed either the low distress or the recovery pattern?",
+   "q": "By how many percentage points was the low distress pattern more common than the recovery pattern?",
    "stimulus": "late-adulthood-s3",
    "why": {
-    "correct": "$65.7 + 20.8 = 86.5\\%$."
+    "correct": "$65.7 - 20.8 = 44.9$ percentage points. The four shares add to 106%, since each was estimated on its own from a different set of studies. Do not read them as slices of one pie."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "sub",
      "args": [
       65.7,
       20.8
      ]
     },
     "prob": false,
-    "unit": "%",
+    "unit": "percentage points",
     "askUnit": false,
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 65.7,
-      "why": "That is the first row alone. Add the recovery group to it."
+      "value": 86.5,
+      "why": "That is the sum of the two rows. The question asks for the difference."
+     },
+     {
+      "value": 55.1,
+      "why": "That is the difference from the chronic pattern. Use the row for recovery."
      }
     ]
    }
@@ -471,11 +479,11 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "Kübler-Ross described what she heard from dying patients. Her stages were later applied to grief, which she had not studied, and treated as a schedule, which she did not intend.",
+    "correct": "Her stages came from talks with dying patients. They were later applied to grief and treated as a schedule, which she said she had not meant.",
     "options": [
      "Denial is not measured here.",
      "Many describe reaching it, by many routes.",
-     "Right: three different courses were found, and within each, feelings come in waves.",
+     "Right: four different courses were found, and within each, feelings come in waves.",
      "No stage order appears in the table."
     ]
    }
@@ -566,7 +574,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "About 12 million family members and friends in the United States provided roughly 19.2 billion hours of unpaid care in 2024. On average, how many hours a year is that for each carer?",
+   "q": "About 12 million family members and friends in the United States provided roughly 19.2 billion hours of unpaid care in 2024. On average, how many hours a year is that for each caregiver?",
    "why": {
     "correct": "$19{,}200{,}000{,}000 / 12{,}000{,}000 = 1{,}600$ hours a year, about 31 a week."
    },
@@ -607,19 +615,21 @@
    "q": "Which statements about memory in later life are supported? Select all that apply.",
    "options": [
     "Forgetting a name and remembering it an hour later is an early sign of dementia",
+    "Memory training has been shown to prevent Alzheimer’s disease",
     "Recognizing something is easier than recalling it unaided",
     "Taking longer on a timed task is a common change, and not by itself a sign of disease",
     "Getting lost on a familiar route is a reason to see a doctor"
    ],
    "correct": [
-    1,
     2,
-    3
+    3,
+    4
    ],
    "why": {
     "correct": "The useful question is whether the changes interfere with daily life.",
     "options": [
      "Most people of every age do this.",
+     "No training has been shown to do this. In the ACTIVE trial, memory training made no clear difference to later diagnoses.",
      "Right: the gap widens with age.",
      "Right: speed falls gradually from early adulthood.",
      "Right: this goes beyond the usual changes."

@@ -72,7 +72,7 @@
    "title": "Three people at 26",
    "text": "Read the passage. Then answer the questions.",
    "source": "Invented passage for practice",
-   "passage": "<p><b>Ola</b> finished an apprenticeship at 20, married at 22, has two children and owns a van.</p><p><b>Bea</b> is in the fourth year of a doctorate, shares a flat with three people and says she will think about children \"later, if at all\".</p><p><b>Tariq</b> has had five jobs in six years, lives with his mother to save money, and is not sure what he wants.</p>"
+   "passage": "<p><b>Ola</b> finished an apprenticeship at 20, married at 22, has two children and owns a van.</p><p><b>Bea</b> is in the fourth year of a doctorate, shares an apartment with three people and says she will think about children \"later, if at all\".</p><p><b>Tariq</b> has had five jobs in six years, lives with his mother to save money, and is not sure what he wants.</p>"
   }
  },
  "items": [
@@ -110,31 +110,49 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By how many years did the median age at first marriage for women rise?",
+   "q": "By what percent did the share of one-person households rise, compared with its level in 1975?",
    "stimulus": "adulthood-aging-s1",
    "why": {
-    "correct": "$28.4 - 21.1 = 7.3$ years."
+    "correct": "$(29 - 20)/20 = 0.45$, a rise of 45%. In percentage points it is 9."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "pct",
      "args": [
-      28.4,
-      21.1
+      {
+       "fn": "sub",
+       "args": [
+        29,
+        20
+       ]
+      },
+      20
      ]
     },
     "prob": false,
-    "unit": "years",
+    "unit": "%",
     "askUnit": false,
-    "tol": 0.05,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 7.3999,
-      "why": "Check the subtraction: 28.4 minus 21.1."
+      "value": 9,
+      "why": "That is the rise in percentage points. Divide it by the starting share, 20%."
      },
      {
-      "value": 28.4,
-      "why": "That is the 2025 figure. Subtract the 1975 figure."
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          29,
+          20
+         ]
+        },
+        29
+       ]
+      },
+      "why": "You divided by the 2025 share. Divide by the share in 1975."
      }
     ]
    }
@@ -471,7 +489,7 @@
    "options": [
     "Most parents fall into a lasting depression",
     "The empty nest arrives earlier than it did fifty years ago",
-    "For most parents satisfaction rises after the last child leaves",
+    "Satisfaction tends to hold or rise after the last child leaves",
     "Parents in paid work go through no adjustment when a child leaves"
    ],
    "correct": 2,
@@ -480,7 +498,7 @@
     "options": [
      "A minority have a hard time, often where other losses come at once.",
      "Children leave later now in many countries.",
-     "Right: more time together and fewer daily demands.",
+     "Right: on average there is more time together and there are fewer daily demands.",
      "Everyone adjusts, in different ways."
     ]
    }
@@ -562,7 +580,8 @@
     "Knowledge of words and facts holds up or grows into later middle age",
     "Speed of processing declines gradually from early adulthood",
     "Expertise in a familiar field falls as fast as speed does",
-    "Cross-sectional studies make the decline look steeper than it is"
+    "Cross-sectional studies make the decline look steeper than it is",
+    "Vocabulary shrinks steadily from about the age of 30"
    ],
    "correct": [
     0,
@@ -575,7 +594,8 @@
      "Right: crystallized abilities behave differently from fluid ones.",
      "Right: it shows up most on tasks done against the clock.",
      "Experts hold their level in their own field far longer.",
-     "Right: cohort differences in schooling add to the gap."
+     "Right: cohort differences in schooling add to the gap.",
+     "Vocabulary holds up or grows into the sixties. It is speed that slips early."
     ]
    }
   }

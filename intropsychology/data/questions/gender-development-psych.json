@@ -56,7 +56,7 @@
       "One of the larger gaps"
      ],
      [
-      "Self-reported sensitivity to pain",
+      "Reaction to something painful",
       "Women higher on average"
      ]
     ]
@@ -91,7 +91,7 @@
     "correct": "A transgender man may be attracted to women, to men, to both or to nobody.",
     "options": [
      "Either can be private or public.",
-     "Right: knowing one tells you nothing about the other.",
+     "Right: knowing the answer to one question does not give you the answer to the other.",
      "Neither is chosen in the way a hobby is, and both involve development.",
      "They describe different things and can combine in any way."
     ]
@@ -105,23 +105,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many times higher is the share among 18- to 29-year-olds than among those 65 and over?",
+   "q": "How many times higher is the share among 18- to 29-year-olds than among those aged 50 to 64?",
    "stimulus": "gender-development-psych-s1",
    "why": {
-    "correct": "$23.0/2.3 = 10$ times."
+    "correct": "$23.0/3.1 = 7.4$ times."
    },
    "numeric": {
     "from": {
-     "fn": "round",
+     "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        23,
-        2.3
-       ]
-      },
-      1
+      23,
+      3.1
      ]
     },
     "prob": false,
@@ -130,8 +124,12 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 20.7,
-      "why": "That is the difference in percentage points. The question asks how many times."
+      "value": 19.9,
+      "why": "This is a gap in percentage points. Divide the two shares."
+     },
+     {
+      "value": 10,
+      "why": "You used the row for 65 and over. Take 50 to 64."
      }
     ]
    }
@@ -573,12 +571,13 @@
     "Children raised by same-sex parents differ markedly from other children in well-being",
     "A person’s gender identity and their sexual orientation can combine in any way",
     "Most psychological measures show heavy overlap between women and men",
+    "One gene that decides sexual orientation has been found",
     "Efforts to change a person’s sexual orientation are ineffective and linked with harm"
    ],
    "correct": [
     1,
     2,
-    3
+    4
    ],
    "why": {
     "correct": "Where a difference is found in these studies, it usually tracks the family’s stability and resources, as in other families.",
@@ -586,6 +585,7 @@
      "Studies find no such difference in children’s adjustment.",
      "Right: they are separate.",
      "Right: this is the gender similarities hypothesis, from large reviews.",
+     "Large genetic studies find many variants, each with a tiny effect, and nothing like a single gene.",
      "Right: the major professional bodies oppose them on this basis."
     ]
    }
