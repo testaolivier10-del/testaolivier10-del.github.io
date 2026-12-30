@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "intelligence-children-s1": {
+   "kind": "quantitative",
+   "title": "Four children, one test",
+   "text": "Results of a test with an average of 100 and a standard deviation of 15. The children are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Scores and daily life (invented data for practice)",
+    "cols": [
+     "Child",
+     "Age",
+     "Total score",
+     "Everyday skills, by parents and teacher"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "8",
+      "115",
+      "typical for age"
+     ],
+     [
+      "Ben",
+      "8",
+      "68",
+      "dresses, shops and plays with others like most eight-year-olds"
+     ],
+     [
+      "Cleo",
+      "10",
+      "66",
+      "needs help with washing, money and the way to school"
+     ],
+     [
+      "Dmitri",
+      "9",
+      "136",
+      "typical for age"
+     ]
+    ]
+   }
+  },
+  "intelligence-children-s2": {
+   "kind": "quantitative",
+   "title": "Old test, new children",
+   "text": "In an invented country a test was normed in 1990 so that the average was 100. In 2020 a new, large group of ten-year-olds takes the <i>same old</i> test with the <i>old</i> norms.",
+   "invented": true,
+   "table": {
+    "caption": "Thirty years apart (invented data for practice)",
+    "cols": [
+     "Part of the test",
+     "Average in 1990",
+     "Average in 2020, old norms"
+    ],
+    "rows": [
+     [
+      "Finding patterns in figures",
+      "100",
+      "112"
+     ],
+     [
+      "Vocabulary",
+      "100",
+      "103"
+     ],
+     [
+      "Whole test",
+      "100",
+      "108"
+     ]
+    ]
+   }
+  },
+  "intelligence-children-s3": {
+   "kind": "quantitative",
+   "title": "A test in a second language",
+   "text": "For an invented study 60 children whose families speak Tigrinya at home, and who have been in an English-speaking school for one year, take the same kind of test in two forms.",
+   "invented": true,
+   "table": {
+    "caption": "One group, three results (invented data for practice)",
+    "cols": [
+     "Form",
+     "Average score"
+    ],
+    "rows": [
+     [
+      "Spoken questions in English",
+      "84"
+     ],
+     [
+      "Figures and patterns, shown without words",
+      "98"
+     ],
+     [
+      "Spoken questions in Tigrinya, with a trained tester",
+      "99"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-intelligence-children-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an IQ of 100 mean on a modern test?",
+   "options": [
+    "The questions were answered correctly",
+    "100% of the possible intelligence",
+    "An average result for the person's age",
+    "A mental age of 100 months, whatever the age of the child who takes the test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"IQ\" stands for intelligence quotient. Today no quotient is calculated any more.",
+    "options": [
+     "The score is not a number of right answers.",
+     "There is no such total.",
+     "Right: 100 is set as the average of each age group.",
+     "Mental age was used in early tests and is no longer part of the score."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many standard deviations above the average is Ada's score?",
+   "stimulus": "intelligence-children-s1",
+   "why": {
+    "correct": "$\\frac{115 - 100}{15} = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zscore",
+     "args": [
+      115,
+      100,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        115,
+        100
+       ]
+      },
+      "why": "That is the distance in points. Divide it by 15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what percent of children of her age score lower than Ada?",
+   "stimulus": "intelligence-children-s1",
+   "options": [
+    "15%",
+    "50%",
+    "115%",
+    "84%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On a bell curve about 68% lie within one standard deviation of the average, 34% on each side.",
+    "options": [
+     "15 is the distance in points.",
+     "Half score below 100, the average.",
+     "No percent of a group can be above 100.",
+     "Right: 50% lie below the average and 34% between 100 and 115."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ben and Cleo have almost the same score. For whom is a diagnosis of intellectual disability more likely, and why?",
+   "stimulus": "intelligence-children-s1",
+   "options": [
+    "Ben, since he is younger",
+    "Cleo, since her everyday skills are limited as well",
+    "Both, since both are below 70",
+    "Neither, because scores of children under 12 years are of no use for a diagnosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ben's low score needs another look: language, illness, fear or a poor day.",
+    "options": [
+     "The score already takes age into account.",
+     "Right: both ability and daily life have to be affected.",
+     "A score alone is not enough.",
+     "Scores from about 6 years on are fairly useful, though not perfect."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would most schools consider for Dmitri?",
+   "stimulus": "intelligence-children-s1",
+   "options": [
+    "More demanding work in the fields he is strong in",
+    "Nothing, since gifted children look after themselves",
+    "Testing for a disorder",
+    "Skipping three grades at once, because he will be bored with children of his own age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies on moving gifted children ahead find good results on average, also with friends.",
+    "options": [
+     "Right: 136 is more than two standard deviations above the average.",
+     "Some lose interest or hide what they can do.",
+     "High ability is not a disorder.",
+     "Skipping can work well in many cases, usually one grade and after a careful look."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points per decade did the whole test rise?",
+   "stimulus": "intelligence-children-s2",
+   "why": {
+    "correct": "$\\frac{108 - 100}{3} = 2.7$ points per decade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        108,
+        100
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        108,
+        100
+       ]
+      },
+      "why": "That is the rise in 30 years. Divide it by 3 decades."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          112,
+          100
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That is the part with patterns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is this rise called, and why can genes not explain it?",
+   "stimulus": "intelligence-children-s2",
+   "options": [
+    "Reaction range; genes set a range",
+    "Practice effect; the children took the test twice",
+    "Flynn effect; genes do not change this fast",
+    "Cohort effect; the genes of a cohort are the same as those of its parents and teachers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Better food, less lead, smaller families, more schooling and more practice with abstract tasks are the usual suspects. In some rich countries the rise has stopped or turned.",
+    "options": [
+     "This is about what one genotype can become.",
+     "They were different children.",
+     "Right: 30 years are about one generation.",
+     "It is a difference between cohorts, but this reason makes no sense."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child scored 100 in 2020 with norms from 1990. What would he probably have got with new norms?",
+   "stimulus": "intelligence-children-s2",
+   "options": [
+    "Exactly 100, since a score is a score",
+    "About 92",
+    "About 108",
+    "About 130, because the children of 2020 are much more intelligent than those of 1990"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This can decide who gets help at school. So tests are normed again every 10 to 20 years.",
+    "options": [
+     "A score depends on whom you compare with.",
+     "Right: today's average on the old norms is 108, so he is 8 points below it.",
+     "Newer norms are harder, not easier.",
+     "He is compared with children of 2020."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many points lower was the average with spoken English than with spoken Tigrinya?",
+   "stimulus": "intelligence-children-s3",
+   "why": {
+    "correct": "$99 - 84 = 15$ points, one whole standard deviation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      99,
+      84
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        98,
+        84
+       ]
+      },
+      "why": "That is the gap to the form without words."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the English form measure in these children, besides thinking?",
+   "stimulus": "intelligence-children-s3",
+   "options": [
+    "Their motor skills",
+    "Their temperament",
+    "How well their parents had prepared them for a test in a foreign country",
+    "How much English they knew after one year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test is biased if it measures something else in one group than in another.",
+    "options": [
+     "No movement was asked for.",
+     "A shy child may talk less, but the 15 points point elsewhere.",
+     "The table has nothing on this.",
+     "Right: so 84 would be an unfair label."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A school wants to use the score of 84 to put such children into special classes. What is the best objection?",
+   "stimulus": "intelligence-children-s3",
+   "options": [
+    "The form does not measure ability fairly here",
+    "Special classes are harmful for each child",
+    "Test scores are secret",
+    "Children should not be tested in the first year of school or at any other time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "US law requires tests in a child's own language where possible, and more than one source of information.",
+    "options": [
+     "Right: validity depends on the use and the group.",
+     "They help some children. The point is who is sent there.",
+     "Schools may use them within rules.",
+     "Good tests have their uses."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What speaks for a general factor, Spearman's <i>g</i>? Select all that apply.",
+   "options": [
+    "People who do well on one kind of task tend to do well on others",
+    "Some people are superb at music and weak at math",
+    "Tests are given in many countries",
+    "Children differ in their interests"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A general factor and special abilities can both exist. Most tests today report a total and several part scores.",
+    "options": [
+     "Correct: this is the finding that <i>g</i> sums up.",
+     "This speaks for separate abilities.",
+     "Wide use is not evidence about its structure.",
+     "Interests are another matter."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are fair criticisms of Gardner's multiple intelligences? Select all that apply.",
+   "options": [
+    "It says that people have different strengths",
+    "There are few good tests of it",
+    "Several of his abilities are linked with each other in studies",
+    "It proved that teaching to a \"learning style\" helps"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The idea is popular in schools. The evidence for it is thin.",
+    "options": [
+     "This is hardly a criticism. Most psychologists agree.",
+     "Correct: this makes it hard to check.",
+     "Correct: he had said that they are separate.",
+     "Gardner did not claim this, and studies have not found that matching lessons to a style helps."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Omar, 11, sells phone covers at the market. He knows whom to offer a discount and when to pack up before rain. At school his marks are average. Which part of Sternberg's theory describes his strength?",
+   "options": [
+    "Analytical",
+    "Creative",
+    "Musical",
+    "Practical"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Whether practical intelligence is separate from <i>g</i> is debated.",
+    "options": [
+     "This is what school tests ask for most.",
+     "New ideas may be part of it, but not what is described.",
+     "This belongs to Gardner's list.",
+     "Right: solving the problems of daily life in one's own setting."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children adopted from poor into better-off homes gained about 12 points in one study, compared with brothers and sisters who stayed. What does this comparison show?",
+   "options": [
+    "Genes have no influence on scores",
+    "Living conditions can raise scores",
+    "Each adopted child gains 12 points",
+    "Poor parents are less intelligent than others, and this harms their children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the families had picked the brighter siblings, the gain would be too high. So one asks how children were chosen.",
+    "options": [
+     "Siblings share genes in part. The study was not built to measure the share of genes.",
+     "Right: siblings are similar in genes, and their homes differed.",
+     "12 is an average. Some gained more, some nothing.",
+     "The comparison is about homes and not about the ability of parents."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Intelligence is 60% heritable, so extra lessons are a waste.\" What is wrong with this?",
+   "options": [
+    "Heritability is higher than 60% in each group that was studied",
+    "Lessons change the genes",
+    "Heritability is about differences, not about what can change",
+    "60% is less than 100%, so 40% of each child's score comes from the lessons at school"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met this limit in the topic on twin and adoption studies.",
+    "options": [
+     "It varies with age and living conditions.",
+     "They do not need to.",
+     "Right: height is highly heritable, and children still grow taller with better food.",
+     "The share is about a group. It cannot be split up inside one child."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intelligence-children-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "intelligence-children",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which age does a test score tell us most about the score at 18?",
+   "options": [
+    "6 months",
+    "2 years",
+    "It makes no difference, because scores are fixed from birth on",
+    "10 years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is rank-order stability. It grows with age.",
+    "options": [
+     "Early tests of babies are about movement and senses and predict little.",
+     "The link is still weak.",
+     "They are not, and early scores predict poorly.",
+     "Right: from the school years on, scores keep their order fairly well."
+    ]
+   }
+  }
+ ]
+}
