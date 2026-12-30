@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "education-functions-s1": {
+   "kind": "text",
+   "title": "The boiler",
+   "text": "In January the boiler of the only school in Tarn Falls broke, and the school closed for two weeks. A local reporter collected remarks.",
+   "source": "Invented passage for practice",
+   "passage": "<b>A baker.</b> Four of my nine people stayed home with their kids. I closed at noon.<br><b>A nurse.</b> Thirty-one children eat breakfast at school. We found out who they were.<br><b>A boy of fifteen.</b> I read more than usual, actually. I missed my friends.<br><b>A judge.</b> In two weeks not one teacher called us with a worry about a child. That is what worries me.<br><b>A teacher.</b> People asked when we would open. Nobody asked about fractions."
+  },
+  "education-functions-s2": {
+   "kind": "quantitative",
+   "title": "Who finishes school?",
+   "text": "The table shows the share of young people in the world who completed each level.",
+   "source": "United Nations, The Sustainable Development Goals Report 2026, Goal 4",
+   "table": {
+    "caption": "Completion of school in the world",
+    "cols": [
+     "Level",
+     "2015",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Primary",
+      "85%",
+      "88%"
+     ],
+     [
+      "Lower secondary",
+      "75%",
+      "78%"
+     ],
+     [
+      "Upper secondary",
+      "53%",
+      "61%"
+     ]
+    ]
+   }
+  },
+  "education-functions-s3": {
+   "kind": "quantitative",
+   "title": "Who gets into the academic school?",
+   "text": "In an invented city children of eleven are sorted into an academic and a general school. Here are 400 children who all had an average grade of B.",
+   "invented": true,
+   "table": {
+    "caption": "Same grade, different school (invented data for practice)",
+    "cols": [
+     "Parents' schooling",
+     "Children with a B",
+     "Sent to the academic school"
+    ],
+    "rows": [
+     [
+      "College degree",
+      "200",
+      "130"
+     ],
+     [
+      "No college degree",
+      "200",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-education-functions-1",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is a manifest function of schools?",
+   "options": [
+    "Letting parents go to work",
+    "Helping people find a husband or wife",
+    "Keeping teenagers out of the job market",
+    "Teaching children to read"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Manifest means intended and recognized. Latent means a side effect that often goes unnoticed.",
+    "options": [
+     "This happens, and few schools name it as their aim. It is latent.",
+     "That is a by-product, so it is latent.",
+     "This is an effect that few would list as a goal.",
+     "Right: it is an intended and stated aim."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-2",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which function does the baker's remark show?",
+   "stimulus": "education-functions-s1",
+   "options": [
+    "Social placement",
+    "Teaching of knowledge and skills",
+    "The custodial function",
+    "The civic function"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The function became visible when it stopped. Many countries saw the same in the spring of 2020.",
+    "options": [
+     "That is sorting into later positions.",
+     "The baker misses workers, not lessons.",
+     "Right: school looks after children while adults work.",
+     "That would be about making citizens."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-3",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the nurse and the judge add?",
+   "stimulus": "education-functions-s1",
+   "options": [
+    "Schools should be run by nurses and judges",
+    "Schools also feed and watch over children",
+    "Children are safer when school is closed",
+    "Meals and worries take time from lessons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other institutions lean on the school. This is the interdependence of institutions from chapter 5.",
+    "options": [
+     "Neither says so. They describe what fell away.",
+     "Right: a mandated reporter sees each child on weekdays.",
+     "The judge fears the reverse: fewer eyes.",
+     "That may be so, and it is not what the remarks add."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-4",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The teacher says, \"Nobody asked about fractions.\" How would a functionalist explain this without calling the parents careless?",
+   "stimulus": "education-functions-s1",
+   "options": [
+    "The latent functions were the first to hurt",
+    "Parents do not value learning",
+    "Fractions are no longer useful",
+    "The school had no manifest function, so parents had nothing to ask about"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A function is judged by its effects and not by what people mention.",
+    "options": [
+     "Right: lost lessons show later, lost child care by nine o'clock.",
+     "The remark is about two weeks, and other explanations fit.",
+     "Nothing suggests it.",
+     "It has several. They were less urgent that week."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-5",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the completion of upper secondary school rise?",
+   "stimulus": "education-functions-s2",
+   "why": {
+    "correct": "$61 - 53 = 8$ points. The two lower levels rose by 3 points each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      61,
+      53
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        53,
+        61
+       ]
+      },
+      "why": "That is the percent change. The question asks for points."
+     },
+     {
+      "value": 3,
+      "why": "That is the rise for the other levels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-6",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2024, of each 100 who completed primary school, about how many went on to complete upper secondary school? Assume the rates describe one group of children.",
+   "stimulus": "education-functions-s2",
+   "why": {
+    "correct": "$\\frac{61}{88} = 69.3$, so about 69 of each 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      61,
+      88
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That is out of all young people. The question starts from those who completed primary school."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        88,
+        61
+       ]
+      },
+      "why": "That is how many points are lost. Divide 61 by 88."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-7",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the last question have to say \"assume the rates describe one group of children\"?",
+   "stimulus": "education-functions-s2",
+   "options": [
+    "The rates were measured in different countries",
+    "The rates come from different age groups",
+    "Percents may not be divided by percents",
+    "Primary school is not a level of education"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A real cohort would have to be followed for about twelve years.",
+    "options": [
+     "They cover the world as a whole.",
+     "Right: those of primary age in 2024 have not reached the last level yet.",
+     "They may, if both refer to the same whole.",
+     "It is the first one in the table."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-8",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the children whose parents have no degree were sent to the academic school?",
+   "stimulus": "education-functions-s3",
+   "why": {
+    "correct": "$\\frac{70}{200} = 35\\%$. For children of parents with a degree it was 65%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      70,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        130,
+        200
+       ]
+      },
+      "why": "That is the other group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        70,
+        400
+       ]
+      },
+      "why": "You divided by all children. Divide by the 200 in this group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-9",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If children of parents without a degree had been placed at the same rate as the others, how many more of these 200 would have gone to the academic school?",
+   "stimulus": "education-functions-s3",
+   "why": {
+    "correct": "At 65% it would be $200 \\times 0.65 = 130$ children. $130 - 70 = 60$ more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      130,
+      70
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "That is the number in all. Subtract the 70 who were sent there."
+     },
+     {
+      "value": 30,
+      "why": "That is the gap in percentage points. The question asks for children."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-10",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a conflict theorist make of this table?",
+   "stimulus": "education-functions-s3",
+   "options": [
+    "Placement by talent works as it should",
+    "Teachers in the city are bad people",
+    "Placement follows class, dressed as merit",
+    "Sorting children is of no interest to society"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Counselors may have relied on their \"feeling\" about a family, or parents with degrees may have pushed harder. The table does not say which.",
+    "options": [
+     "With equal grades the shares should be close.",
+     "The theory looks at how the system works, not at character.",
+     "Right: equal grades led to unequal schools.",
+     "The theory says that it matters a great deal, and to whom."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-11",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could a functionalist answer without denying the numbers?",
+   "stimulus": "education-functions-s3",
+   "options": [
+    "The numbers are invented, so they do not matter",
+    "Sorting is needed, and here it works badly",
+    "Parents with degrees pay more taxes",
+    "Children without a B should be sorted too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Here the two views come close. They differ on whether the fault lies in the machine or in its purpose.",
+    "options": [
+     "They are a practice case. The question is how the theory would handle such a result.",
+     "Right: bias wastes talent, so it is a dysfunction to repair.",
+     "This does not speak to talent or to function.",
+     "They surely are, and it does not answer the point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-12",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the 1800s many states built schools at the same time as they built railways and armies. In class, children from many regions learned one language and one map. Which function does this show?",
+   "options": [
+    "The civic function",
+    "The custodial function",
+    "Social placement",
+    "Cultural diffusion from other countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same policy could be brutal. Native American children were sent to boarding schools that punished them for speaking their languages.",
+    "options": [
+     "Right: schools turned villagers and newcomers into citizens.",
+     "Child care was a side effect. The shared map points elsewhere.",
+     "Learning one language makes people alike. Placement sorts them.",
+     "The model did spread, and the detail here is about unity within a country."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-13",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I'm good at math because I worked hard,\" says Wen. What would a sociologist add without taking anything away from the hard work?",
+   "options": [
+    "Hard work plays no part in grades",
+    "Wen was born with a gift for numbers, which explains the grade",
+    "Wen should thank the government in public",
+    "Someone made math class possible for Wen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 1870 a child in much of the world with the same mind and will would have been in a field at that hour.",
+    "options": [
+     "It does. It is one part.",
+     "This swaps effort for nature and leaves society out.",
+     "That is advice and not an explanation.",
+     "Right: a law, a teacher, a free seat and a fed morning came first."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-14",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about compulsory education in the United States is accurate?",
+   "options": [
+    "The Constitution of 1787 introduced it for the whole country",
+    "It began when factories no longer existed",
+    "States adopted it one by one, from 1852 to 1918",
+    "It requires each child to attend a public school"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The Supreme Court decided in 1925 that a state may require schooling and may not require public schooling.",
+    "options": [
+     "The Constitution does not mention schools. They are a matter of the states.",
+     "It grew up along with factories and with laws against child labor.",
+     "Right: Massachusetts was first and Mississippi last of the states of that time.",
+     "Since 1925 parents may choose private schools, and home teaching is allowed in all states."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-15",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A state raises the school leaving age from 15 to 16. Researchers compare people born just before and just after the date at which the rule began. Thirty years later the second group earns a little more. Why is this better evidence than comparing people who chose to stay with people who chose to leave?",
+   "options": [
+    "People born later earn more in each case",
+    "A birthday sorted them, not their own choice",
+    "The first group had no schooling, so any gain is easy to see",
+    "Those who chose to stay are too few to study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a natural experiment. Studies of this kind in several countries found gains, some large and some small.",
+    "options": [
+     "They were born weeks apart, which leaves little room for that.",
+     "Right: so the groups were alike at the start.",
+     "Both groups had about ten years of it.",
+     "There are many. The trouble is that they differ in other ways."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-16",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are latent functions of college? Select all that apply.",
+   "options": [
+    "Students find friends who later help them to jobs",
+    "Students learn chemistry",
+    "Towns gain coffee shops and renters",
+    "The college awards degrees"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Once a college prints \"lifelong networks\" in its brochure, that function has become manifest.",
+    "options": [
+     "Right: this is a side effect that lasts for decades.",
+     "Not right: this is a stated aim.",
+     "Right: few colleges list this in a mission statement.",
+     "Not right: this is done on purpose and in public."
+    ]
+   }
+  },
+  {
+   "id": "sgy-education-functions-17",
+   "unit": "education",
+   "topic": "education-functions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on what schools do besides teaching.",
+   "why": {
+    "correct": "One building, many jobs."
+   },
+   "specific": {
+    "frame": "Looking after children while parents work is the ___ function. Sorting people into later jobs is social ___. Teaching the anthem and how to vote is the ___ function.",
+    "slots": {
+     "a": {
+      "label": "While parents work",
+      "options": [
+       "custodial",
+       "expressive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a word for a role in a small group."
+      }
+     },
+     "b": {
+      "label": "Sorting",
+      "options": [
+       "placement",
+       "mobility"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is movement between classes, which schooling may or may not bring."
+      }
+     },
+     "c": {
+      "label": "Anthem and voting",
+      "options": [
+       "civic",
+       "utilitarian"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes a type of organization that people join for pay."
+      }
+     }
+    },
+    "model": "Looking after children while parents work is the custodial function. Sorting people into later jobs is social placement. Teaching the anthem and how to vote is the civic function."
+   }
+  }
+ ]
+}

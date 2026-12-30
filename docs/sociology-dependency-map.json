@@ -1742,7 +1742,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "what schools do explained"
   },
@@ -1754,7 +1758,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "inequality in education explained"
   },
@@ -1766,7 +1773,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "tracking and teacher expectations explained"
   },
@@ -1926,7 +1937,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "the labor market and job quality explained"
   },
@@ -9179,6 +9194,201 @@
    ]
   },
   {
+   "id": "mass-education",
+   "term": "mass education",
+   "aliases": [
+    "mass schooling"
+   ],
+   "taughtIn": "education-functions",
+   "dependsOn": [
+    "social-institution"
+   ]
+  },
+  {
+   "id": "compulsory-education",
+   "term": "compulsory education",
+   "aliases": [
+    "compulsory schooling"
+   ],
+   "taughtIn": "education-functions",
+   "dependsOn": [
+    "mass-education"
+   ]
+  },
+  {
+   "id": "social-placement",
+   "term": "social placement",
+   "aliases": [
+    "sorting function"
+   ],
+   "taughtIn": "education-functions",
+   "dependsOn": [
+    "mass-education"
+   ]
+  },
+  {
+   "id": "custodial-function",
+   "term": "custodial function",
+   "aliases": [
+    "custodial"
+   ],
+   "taughtIn": "education-functions",
+   "dependsOn": [
+    "mass-education"
+   ]
+  },
+  {
+   "id": "political-socialization-school",
+   "term": "civic function of schools",
+   "aliases": [
+    "civic function"
+   ],
+   "taughtIn": "education-functions",
+   "dependsOn": [
+    "mass-education"
+   ]
+  },
+  {
+   "id": "achievement-gap",
+   "term": "achievement gap",
+   "aliases": [
+    "achievement gaps"
+   ],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "socioeconomic-status"
+   ]
+  },
+  {
+   "id": "opportunity-gap",
+   "term": "opportunity gap",
+   "aliases": [
+    "opportunity gaps"
+   ],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "achievement-gap"
+   ]
+  },
+  {
+   "id": "per-pupil-spending",
+   "term": "per-pupil spending",
+   "aliases": [
+    "spending per pupil"
+   ],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "opportunity-gap"
+   ]
+  },
+  {
+   "id": "school-segregation",
+   "term": "school segregation (education)",
+   "aliases": [],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "residential-segregation"
+   ]
+  },
+  {
+   "id": "brown-v-board",
+   "term": "Brown v. Board of Education",
+   "aliases": [
+    "Brown decision"
+   ],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "school-segregation"
+   ]
+  },
+  {
+   "id": "coleman-report",
+   "term": "Coleman Report",
+   "aliases": [],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "achievement-gap"
+   ]
+  },
+  {
+   "id": "summer-learning-gap",
+   "term": "summer learning gap",
+   "aliases": [
+    "summer slide"
+   ],
+   "taughtIn": "education-inequality",
+   "dependsOn": [
+    "achievement-gap"
+   ]
+  },
+  {
+   "id": "school-tracking",
+   "term": "school tracking",
+   "aliases": [
+    "tracking in schools",
+    "tracked classes",
+    "ability grouping"
+   ],
+   "taughtIn": "tracking-expectations",
+   "dependsOn": [
+    "social-placement"
+   ]
+  },
+  {
+   "id": "detracking",
+   "term": "detracking",
+   "aliases": [
+    "detracked"
+   ],
+   "taughtIn": "tracking-expectations",
+   "dependsOn": [
+    "school-tracking"
+   ]
+  },
+  {
+   "id": "expectancy-effect",
+   "term": "teacher expectancy effect",
+   "aliases": [
+    "expectancy effect",
+    "Pygmalion effect"
+   ],
+   "taughtIn": "tracking-expectations",
+   "dependsOn": [
+    "self-fulfilling-prophecy"
+   ]
+  },
+  {
+   "id": "stereotype-threat",
+   "term": "stereotype threat",
+   "aliases": [],
+   "taughtIn": "tracking-expectations",
+   "dependsOn": [
+    "stereotype-soc"
+   ]
+  },
+  {
+   "id": "gifted-program",
+   "term": "gifted program",
+   "aliases": [
+    "gifted programs"
+   ],
+   "taughtIn": "tracking-expectations",
+   "dependsOn": [
+    "school-tracking"
+   ]
+  },
+  {
+   "id": "course-gatekeeping",
+   "term": "gateway course",
+   "aliases": [
+    "gateway courses"
+   ],
+   "taughtIn": "tracking-expectations",
+   "dependsOn": [
+    "school-tracking"
+   ]
+  },
+  {
    "id": "religion-soc",
    "term": "religion (sociology)",
    "aliases": [],
@@ -9735,6 +9945,84 @@
    "taughtIn": "work-history",
    "dependsOn": [
     "fordism"
+   ]
+  },
+  {
+   "id": "labor-force",
+   "term": "labor force (statistics)",
+   "aliases": [
+    "labor market (sociology)"
+   ],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "economic-system"
+   ]
+  },
+  {
+   "id": "unemployment-rate",
+   "term": "unemployment rate (statistics)",
+   "aliases": [],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "labor-force"
+   ]
+  },
+  {
+   "id": "discouraged-worker",
+   "term": "discouraged worker",
+   "aliases": [
+    "discouraged workers"
+   ],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "unemployment-rate"
+   ]
+  },
+  {
+   "id": "underemployment",
+   "term": "underemployment",
+   "aliases": [
+    "underemployed"
+   ],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "unemployment-rate"
+   ]
+  },
+  {
+   "id": "dual-labor-market",
+   "term": "dual labor market",
+   "aliases": [
+    "primary labor market",
+    "secondary labor market",
+    "segmented labor market"
+   ],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "labor-force"
+   ]
+  },
+  {
+   "id": "collective-bargaining",
+   "term": "collective bargaining",
+   "aliases": [
+    "bargain collectively"
+   ],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "labor-force"
+   ]
+  },
+  {
+   "id": "informal-economy",
+   "term": "informal economy",
+   "aliases": [
+    "informal employment",
+    "informal work"
+   ],
+   "taughtIn": "labor-market",
+   "dependsOn": [
+    "labor-force"
    ]
   }
  ],
