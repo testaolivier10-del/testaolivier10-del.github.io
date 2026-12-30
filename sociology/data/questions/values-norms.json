@@ -1,0 +1,589 @@
+{
+ "stimuli": {
+  "values-norms-s1": {
+   "kind": "quantitative",
+   "title": "Three broken rules",
+   "text": "On a commuter train an actor breaks one of three unwritten rules, chosen by chance for each trip. An observer notes how the nearest passengers react.",
+   "invented": true,
+   "table": {
+    "caption": "Reactions to a broken rule (invented data for practice)",
+    "cols": [
+     "Rule broken",
+     "Trips",
+     "Someone stared or moved away",
+     "Someone spoke up"
+    ],
+    "rows": [
+     [
+      "Sang aloud",
+      "40",
+      "30",
+      "2"
+     ],
+     [
+      "Sat down beside a stranger in a nearly empty car",
+      "40",
+      "26",
+      "0"
+     ],
+     [
+      "Pushed ahead of a person with a walking stick",
+      "40",
+      "38",
+      "24"
+     ]
+    ]
+   }
+  },
+  "values-norms-s2": {
+   "kind": "quantitative",
+   "title": "What people say and what they do",
+   "text": "A student union asks 500 students whether it is important to thank bus drivers. The next week observers watch 500 students get off the bus.",
+   "invented": true,
+   "table": {
+    "caption": "Thanking the driver (invented data for practice)",
+    "cols": [
+     "",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Said that it is important",
+      "430 of 500"
+     ],
+     [
+      "Thanked the driver when alone",
+      "290 of 500"
+     ],
+     [
+      "Of these, thanked in words",
+      "240 of 290"
+     ]
+    ]
+   }
+  },
+  "values-norms-s3": {
+   "kind": "text",
+   "title": "First week on the farm",
+   "text": "Read this account.",
+   "source": "Invented passage for practice",
+   "passage": "On my first morning at the communal farm I took a second helping of bread before the milkers had come in. Nobody spoke. A woman moved the basket to the far end of the table. The next day I waited, and an old man pushed the butter toward me and nodded. The house rules by the door say nothing about bread. They say that smoking in the barn means leaving the farm that same day. One evening I asked who owned the red jacket on the hook. The talk stopped. Later a girl told me that it had belonged to a man who sold the group's seed money to pay his debts. \"We do not say his name,\" she said."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-values-norms-1",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a value and a norm?",
+   "options": [
+    "A value says what is good, and a norm says how to act",
+    "A value is written down, and a norm is spoken",
+    "A value belongs to one person, and a norm belongs to a country",
+    "A value is about money, and a norm is about manners"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Values are general. Norms are what they look like on a Tuesday.",
+    "options": [
+     "Right: honesty is a value. \"Do not copy another student's test\" is a norm.",
+     "Either can be written or unwritten.",
+     "In a culture both are shared, and groups of any size have norms.",
+     "Here \"value\" means what people hold to be good, not a price."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-2",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of trips did someone speak up when the actor pushed ahead of a person with a walking stick?",
+   "stimulus": "values-norms-s1",
+   "why": {
+    "correct": "$\\frac{24}{40} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the number of trips. Divide by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-3",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as often did someone speak up in that case as when the actor sang?",
+   "stimulus": "values-norms-s1",
+   "why": {
+    "correct": "24 trips against 2, out of 40 each: 12 times as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "You subtracted. The question asks how many times as often."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-4",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rule comes closest to being part of the mores?",
+   "stimulus": "values-norms-s1",
+   "options": [
+    "Do not sing aloud on a train",
+    "Do not push ahead of a person with a walking stick",
+    "Do not sit beside a stranger when the car is nearly empty",
+    "The three have equal weight, since each was broken in public"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The strength of the reaction shows the weight of the norm.",
+    "options": [
+     "People looked, and hardly anyone spoke. It seems odd or annoying, not wicked.",
+     "Right: it touches on respect and harm, and people were ready to object aloud.",
+     "Nobody said a word. It is a small custom of distance.",
+     "The reactions differ a great deal in strength."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-5",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A passenger stares and shifts away from the singer. What is this?",
+   "stimulus": "values-norms-s1",
+   "options": [
+    "An informal negative sanction",
+    "A formal negative sanction",
+    "An informal positive sanction",
+    "A folkway of its own that singers have to follow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Formal or informal, positive or negative: two separate questions.",
+    "options": [
+     "Right: it is a small unofficial penalty.",
+     "A fine from a conductor would be formal.",
+     "A smile or applause would be positive.",
+     "The folkway is the quiet. The stare is the reaction to breaking it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-6",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does what students say exceed what they do?",
+   "stimulus": "values-norms-s2",
+   "why": {
+    "correct": "$86\\% - 58\\% = 28$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        430,
+        500
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        290,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is the difference in students. Work out the percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-7",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair of terms describes this gap?",
+   "stimulus": "values-norms-s2",
+   "options": [
+    "Folkways and mores",
+    "Formal and informal norms",
+    "Ideal culture and real culture",
+    "Material and nonmaterial culture"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each group has such a gap. Its size is worth studying.",
+    "options": [
+     "Both of these are kinds of norm. The gap here is between words and deeds.",
+     "Thanking a driver is an informal norm throughout.",
+     "Right: what people hold up as right, and what they do.",
+     "No objects are involved."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-8",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other explanation for the gap should the student union consider?",
+   "stimulus": "values-norms-s2",
+   "options": [
+    "Students do not know what is important to them",
+    "The students who were asked and those who were watched were not the same people",
+    "Bus drivers do not like to be thanked",
+    "A gap of this kind is unknown in other groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some gap is real, some comes from wanting to look good, and some from method.",
+    "options": [
+     "They answered the question. Doubting that they can answer goes far beyond the data.",
+     "Right: two samples can differ, and some of the gap may come from that.",
+     "That would not make students say one thing and do another.",
+     "It is found nearly everywhere."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-9",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which rule on the farm is a formal norm?",
+   "stimulus": "values-norms-s3",
+   "options": [
+    "No smoking in the barn",
+    "Wait for the milkers before you take more bread",
+    "Do not say the name of the man with the red jacket",
+    "Pass the butter to a person who has waited"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for writing and for a set penalty.",
+    "options": [
+     "Right: it is written down, with a stated penalty.",
+     "It is known and not written.",
+     "Nobody wrote it down. People simply avoid it.",
+     "That was a friendly act, not a rule with a penalty."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-10",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the old man doing when he pushed the butter over and nodded?",
+   "stimulus": "values-norms-s3",
+   "options": [
+    "Breaking a folkway",
+    "Applying a formal norm",
+    "Stating a value in general terms",
+    "Giving a positive sanction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most sanctions are tiny. That is why we hardly notice how many we receive.",
+    "options": [
+     "He supported one.",
+     "Nothing written was involved, and no office.",
+     "He showed approval of one act and said nothing general.",
+     "Right: he rewarded the newcomer for following the norm about bread."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-11",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do people go silent about the red jacket?",
+   "stimulus": "values-norms-s3",
+   "options": [
+    "He broke a folkway about where to hang jackets",
+    "The house rules by the door forbid talk about people who left",
+    "Selling the seed money broke the mores, and naming him has become a taboo",
+    "The group has forgotten who he was"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Note how the group's survival, its values and its strongest norms hang together.",
+    "options": [
+     "A misplaced jacket would not silence a room.",
+     "The rules mentioned are about smoking.",
+     "Right: he betrayed what the group depends on.",
+     "They remember very well. That is why they fall silent."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-12",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the newcomer learn from in the first week?",
+   "stimulus": "values-norms-s3",
+   "options": [
+    "Written rules, more than small reactions",
+    "Small reactions, more than written rules",
+    "A course for newcomers given by the owners",
+    "Books about how farms are run"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We learn most norms by bumping into them.",
+    "options": [
+     "The rules by the door did not mention bread.",
+     "Right: the basket and the butter taught what the notice did not say.",
+     "No course is mentioned.",
+     "The learning came from people at the table."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-13",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are folkways in most of the United States? Select all that apply.",
+   "options": [
+    "Facing the door in an elevator",
+    "Covering your mouth when you yawn",
+    "Not harming a child",
+    "Paying income tax"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Would people laugh, or would they be outraged? That is a quick test.",
+    "options": [
+     "Right: facing the back would seem odd, not evil.",
+     "Right: it is a matter of manners.",
+     "Not right: this belongs to the mores and to the law.",
+     "Not right: this is a law, a formal norm."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-14",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the account.",
+   "why": {
+    "correct": "Value, norm, sanction: from idea to rule to reaction."
+   },
+   "specific": {
+    "frame": "A town values ___. From this comes the ___ that people wave to neighbors. Someone who does not wave gets a cool look, which is a ___.",
+    "slots": {
+     "a": {
+      "label": "General idea",
+      "options": [
+       "friendliness",
+       "waving"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Waving is an act. The value is the general idea behind it."
+      }
+     },
+     "b": {
+      "label": "Rule",
+      "options": [
+       "folkway",
+       "taboo",
+       "law"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody is disgusted when a person forgets to wave.",
+       "2": "No office enforces waving."
+      }
+     },
+     "c": {
+      "label": "Reaction",
+      "options": [
+       "negative sanction",
+       "positive sanction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cool look is a penalty, though a small one."
+      }
+     }
+    },
+    "model": "A town values friendliness. From this comes the folkway that people wave to neighbors. Someone who does not wave gets a cool look, which is a negative sanction."
+   }
+  },
+  {
+   "id": "sgy-values-norms-15",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One country praises both equal chances for all and the right to pass wealth on to one's children. What does this show?",
+   "options": [
+    "One of these is not really a value of that country",
+    "The country has two separate cultures",
+    "The values of one culture can pull against each other",
+    "Values do not affect what people do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Much public argument is about how to rank shared values.",
+    "options": [
+     "People can hold both, and often do.",
+     "The same person may hold both ideas.",
+     "Right: a tax on inheritance sets the two in conflict, and people disagree about it.",
+     "The disputes over such a tax show that they do."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-16",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one city it is against the law to park within five meters of a corner. Drivers who do it get a fine, and nobody thinks less of them. What is this rule?",
+   "options": [
+    "Part of the mores, since it is a law",
+    "A formal norm with little moral weight",
+    "A taboo, since breaking it is punished",
+    "An informal norm, since nobody is upset by it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How a norm is kept and how much it matters are two different questions.",
+    "options": [
+     "Laws and mores overlap, but not here. People feel no outrage.",
+     "Right: it is written and enforced, and breaking it seems careless, not wicked.",
+     "A taboo brings disgust. This brings a parking ticket.",
+     "Informal means unwritten. This rule is in the law."
+    ]
+   }
+  },
+  {
+   "id": "sgy-values-norms-17",
+   "unit": "culture",
+   "topic": "values-norms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher wants to find the unwritten rules of a gym. Which method would reveal them fastest?",
+   "options": [
+    "Note what happens when newcomers get something wrong",
+    "Read the list of rules on the wall",
+    "Ask the owner how many members the gym has",
+    "Survey people who have not been to a gym"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Broken rules are visible. Kept rules look like nothing at all.",
+    "options": [
+     "Right: a rule shows itself in the reaction to a mistake.",
+     "That gives the formal norms, which are the easy part.",
+     "A number of members says nothing about rules.",
+     "They would not know the rules of this one."
+    ]
+   }
+  }
+ ]
+}
