@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "food-insecurity-s1": {
+   "kind": "quantitative",
+   "title": "Who is affected?",
+   "text": "The table shows the share of US households that were food insecure at some time in 2024.",
+   "source": "USDA Economic Research Service, Household Food Security in the United States in 2024 (ERR-358)",
+   "table": {
+    "caption": "Food insecurity in 2024",
+    "cols": [
+     "Households",
+     "Food insecure"
+    ],
+    "rows": [
+     [
+      "All",
+      "13.7%"
+     ],
+     [
+      "Married couples with children",
+      "10.9%"
+     ],
+     [
+      "Mothers without a partner, with children",
+      "36.8%"
+     ],
+     [
+      "Income below the poverty line",
+      "39.4%"
+     ],
+     [
+      "Income of at least 1.85 times the poverty line",
+      "7.9%"
+     ]
+    ]
+   }
+  },
+  "food-insecurity-s2": {
+   "kind": "quantitative",
+   "title": "The last week of the month",
+   "text": "Dana works in a warehouse and lives with two children. Here is the money for one month.",
+   "invented": true,
+   "table": {
+    "caption": "One month (invented case for practice) (invented data for practice)",
+    "cols": [
+     "Item",
+     "Dollars"
+    ],
+    "rows": [
+     [
+      "Pay after taxes",
+      "2,480"
+     ],
+     [
+      "Rent",
+      "1,240"
+     ],
+     [
+      "Electricity, water, phone",
+      "265"
+     ],
+     [
+      "Car and gas",
+      "390"
+     ],
+     [
+      "Childcare",
+      "310"
+     ],
+     [
+      "Medicine and clothes",
+      "95"
+     ]
+    ]
+   }
+  },
+  "food-insecurity-s3": {
+   "kind": "quantitative",
+   "title": "Eighteen questions",
+   "text": "The US survey asks up to 18 questions, such as whether people worried that food would run out, or skipped meals. In a household without children there are 10. Each \"yes\" to a problem counts one. For households without children: 3 to 5 mean low, 6 to 10 mean very low food security.",
+   "invented": true,
+   "table": {
+    "caption": "Four answers (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Household without children",
+     "Problems reported"
+    ],
+    "rows": [
+     [
+      "P",
+      "1"
+     ],
+     [
+      "Q",
+      "4"
+     ],
+     [
+      "R",
+      "7"
+     ],
+     [
+      "S",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-insecurity-1",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a city with 40,000 households like the US average, how many would be food insecure?",
+   "stimulus": "food-insecurity-s1",
+   "why": {
+    "correct": "$40{,}000 \\times 0.137 = 5{,}480$ households."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000,
+      0.137
+     ]
+    },
+    "prob": false,
+    "unit": "households",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000,
+        1.37
+       ]
+      },
+      "why": "13.7% is 0.137 as a decimal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-2",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is the share among mothers without a partner as among married couples with children?",
+   "stimulus": "food-insecurity-s1",
+   "why": {
+    "correct": "$\\frac{36.8}{10.9} = 3.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36.8,
+      10.9
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36.8,
+        10.9
+       ]
+      },
+      "why": "That is the gap in percentage points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-3",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rows about income show together?",
+   "stimulus": "food-insecurity-s1",
+   "options": [
+    "Food insecurity is found below the poverty line and not above it",
+    "Income has no influence",
+    "Low income raises the risk, but does not decide it alone",
+    "Most poor households do not have enough food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A lost job, a hospital bill or a broken car can push a household over the edge at many incomes.",
+    "options": [
+     "7.9% of better-off households had it too.",
+     "39.4% is five times 7.9%.",
+     "Right: six in ten poor households were food secure.",
+     "39.4% is less than half."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-4",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many dollars are left for food?",
+   "stimulus": "food-insecurity-s2",
+   "why": {
+    "correct": "$1{,}240 + 265 + 390 + 310 + 95 = 2{,}300$. $2{,}480 - 2{,}300 = 180$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2480,
+      2300
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2480,
+        1240
+       ]
+      },
+      "why": "That takes off the rent alone. Take off each item."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-5",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The food that Dana buys costs 170 dollars a week. After which week does the money run out?",
+   "stimulus": "food-insecurity-s2",
+   "options": [
+    "In the second week",
+    "In the fourth week",
+    "It lasts for the month",
+    "In the third week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rent is fixed. Food is the part of a budget that can be cut, so it is cut first.",
+    "options": [
+     "Right: one week costs 170, and 180 are there.",
+     "Four weeks would cost 680.",
+     "It covers 26% of what is needed.",
+     "Two weeks already cost 340."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-6",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dana skips dinner on many days so that the children can eat. How would this household be classed?",
+   "stimulus": "food-insecurity-s2",
+   "options": [
+    "Food secure, since the children eat",
+    "Marginal food security",
+    "Low food security",
+    "Very low food security"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Parents often protect children first. That is why the share among children is much lower.",
+    "options": [
+     "One person goes without food.",
+     "That means worry without less food.",
+     "That means cheaper and less varied food, with little cut in the amount.",
+     "Right: an adult eats less because there is no money."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-7",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would help Dana most in this month?",
+   "stimulus": "food-insecurity-s2",
+   "options": [
+    "A course on how to cook cheaply",
+    "Help with food or rent of a few hundred dollars",
+    "A supermarket closer to home",
+    "A list of foods to avoid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good advice has to fit the cause. Here the cause is money.",
+    "options": [
+     "Skill helps a little, but 180 dollars cannot buy 680 dollars of food.",
+     "Right: the gap is about 500 dollars.",
+     "Distance is not the problem here.",
+     "It adds no food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-8",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these households are food insecure?",
+   "stimulus": "food-insecurity-s3",
+   "options": [
+    "P, Q and R",
+    "R",
+    "Q and R",
+    "P and S"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The line at three keeps a single worry from being counted as food insecurity.",
+    "options": [
+     "One problem does not reach the line.",
+     "Q counts as well.",
+     "Right: both have three problems or more.",
+     "They have one and none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-9",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the survey ask about food in relation to money, and not about calories eaten?",
+   "stimulus": "food-insecurity-s3",
+   "options": [
+    "Counting calories would take a laboratory and several weeks for each of the households",
+    "The question is whether means are short, not whether someone eats little by choice",
+    "People with little money eat the same number of calories as others",
+    "The answers are needed in order to set food prices"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A person can be food insecure and heavy. The cheapest calories are often low in nutrients.",
+    "options": [
+     "It can be done with a diet recall.",
+     "Right: people also eat less from illness or for religious reasons.",
+     "Some eat less, some do not.",
+     "The survey does not set prices."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-10",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People without a home are not in this survey of households. What does this do to the result?",
+   "stimulus": "food-insecurity-s3",
+   "options": [
+    "The true share is probably a little higher",
+    "The true share is probably much lower",
+    "Nothing, since surveys correct each gap",
+    "The survey becomes useless for comparing years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each number has a frame: who was asked, and who was not.",
+    "options": [
+     "Right: a group with a very high risk is missing.",
+     "The missing group has a high risk, not a low one.",
+     "They cannot correct for people they never reach.",
+     "The method is the same each year, so changes can still be seen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-11",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is household food insecurity?",
+   "options": [
+    "A diet with too much sugar and salt",
+    "A feeling of hunger before lunch",
+    "A shortage of food in the whole country, for example after a bad harvest or a war",
+    "Not being sure of enough food, because means are short"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is about access. The food is there, but not within reach of the household.",
+    "options": [
+     "That is a matter of quality.",
+     "That is normal.",
+     "US shops are full, and still 13.7% had trouble.",
+     "Right: it is a state of a household."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-12",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects are linked with food insecurity in studies? Select all that apply.",
+   "options": [
+    "More depression and stress in adults",
+    "Taller children",
+    "Poorer control of diabetes",
+    "Fewer visits to hospitals"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Most of these studies are observational. The link probably runs both ways: illness costs jobs and money too.",
+    "options": [
+     "Right: worry about food wears people down.",
+     "Growth tends to be the same or slower.",
+     "Right: food and medicine compete for the same money.",
+     "They are more frequent."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-13",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town opens a large supermarket in an area without one. Two years later diets there have hardly changed. What does this suggest?",
+   "options": [
+    "People there do not care about food, so nothing can help them to eat better",
+    "Distance was a smaller hurdle than income, prices and habits",
+    "The shop sold bad food",
+    "Supermarkets make diets worse in most places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Access is a real burden for people without a car. It is one part of the problem, not the whole.",
+    "options": [
+     "The result does not measure how much they care.",
+     "Right: several real studies found the same.",
+     "Nothing in the text says so.",
+     "Diets hardly changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-14",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the four pillars used by the United Nations.",
+   "why": {
+    "correct": "A shortage in one pillar is enough to break food security."
+   },
+   "specific": {
+    "frame": "There has to be enough food in the country: ___. People need money or land to get it: ___. The body has to use it well, with clean water and health care: ___. And this has to hold in each month: ___.",
+    "slots": {
+     "a": {
+      "label": "Pillar",
+      "options": [
+       "availability",
+       "stability",
+       "utilization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about time.",
+       "2": "That is about the body."
+      }
+     },
+     "b": {
+      "label": "Pillar",
+      "options": [
+       "access",
+       "availability",
+       "stability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about supply.",
+       "2": "That is about time."
+      }
+     },
+     "c": {
+      "label": "Pillar",
+      "options": [
+       "utilization",
+       "access",
+       "availability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about means.",
+       "2": "That is about supply."
+      }
+     },
+     "d": {
+      "label": "Pillar",
+      "options": [
+       "stability",
+       "utilization",
+       "access"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about the body.",
+       "2": "That is about means."
+      }
+     }
+    },
+    "model": "The pillars are availability, access, utilization and stability."
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-15",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The rents in a city rise by 15%, while pay and food prices stay the same. What will most likely happen to food insecurity there?",
+   "options": [
+    "It falls, since people move to cheaper food",
+    "It stays the same, since food costs what it did",
+    "It rises, since rent is paid before food",
+    "It ends, since shops lower their prices when demand falls"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why housing, wages and health costs belong in a chapter about food.",
+    "options": [
+     "Buying cheaper food is itself a sign of the problem.",
+     "The money left for food has changed.",
+     "Right: food is the part of a budget that gives way.",
+     "Nothing in the case says so."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-16",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study, children in food insecure homes had lower grades. An editor writes: \"Hunger makes children fail.\" What is the best comment?",
+   "options": [
+    "Poverty, stress and moves could explain part of it",
+    "It is proven, since grades are exact numbers",
+    "It is wrong, since food has no effect on learning",
+    "The study should have asked the teachers for their opinion of the parents"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The careful sentence is: \"Food insecurity is linked with lower grades.\"",
+    "options": [
+     "Right: they are confounders in an observational study.",
+     "Exact numbers can still have several causes.",
+     "Studies of school breakfast suggest some effect.",
+     "That would add bias."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-insecurity-17",
+   "unit": "food-systems",
+   "topic": "food-insecurity",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A food pantry gives each household 42 pounds of food at a visit. In one month 310 households came twice and 185 came once. How many pounds went out? Write the calculation.",
+   "why": {
+    "correct": "$310 \\times 2 + 185 = 805$ visits. $42 \\times 805 = 33{,}810$ pounds."
+   },
+   "setup": {
+    "answer": "42 * (310 * 2 + 185)",
+    "mistakes": [
+     {
+      "expr": "42 * (310 + 185)",
+      "why": "310 households came twice, so they count two visits."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       42,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           310,
+           2
+          ]
+         },
+         185
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "pounds",
+     "askUnit": false,
+     "tol": 20
+    }
+   }
+  }
+ ]
+}

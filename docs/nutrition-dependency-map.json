@@ -2523,7 +2523,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "food insecurity explained"
   },
@@ -12903,6 +12907,82 @@
    "dependsOn": [
     "fda-food"
    ]
+  },
+  {
+   "id": "food-security",
+   "term": "food security",
+   "aliases": [
+    "food secure"
+   ],
+   "taughtIn": "food-insecurity",
+   "dependsOn": []
+  },
+  {
+   "id": "household-food-insecurity",
+   "term": "household food insecurity",
+   "aliases": [
+    "food insecurity",
+    "food insecure",
+    "food-insecure"
+   ],
+   "taughtIn": "food-insecurity",
+   "dependsOn": [
+    "food-security"
+   ]
+  },
+  {
+   "id": "very-low-food-security",
+   "term": "very low food security",
+   "aliases": [],
+   "taughtIn": "food-insecurity",
+   "dependsOn": [
+    "household-food-insecurity"
+   ]
+  },
+  {
+   "id": "coping-strategy-food",
+   "term": "coping strategy (when food runs short)",
+   "aliases": [
+    "coping strategies"
+   ],
+   "taughtIn": "food-insecurity",
+   "dependsOn": [
+    "household-food-insecurity"
+   ]
+  },
+  {
+   "id": "low-food-access",
+   "term": "low access to food shops (food desert)",
+   "aliases": [
+    "food desert",
+    "food deserts"
+   ],
+   "taughtIn": "food-insecurity",
+   "dependsOn": [
+    "household-food-insecurity"
+   ]
+  },
+  {
+   "id": "food-bank",
+   "term": "food bank",
+   "aliases": [
+    "food banks",
+    "food pantry",
+    "food pantries"
+   ],
+   "taughtIn": "food-insecurity",
+   "dependsOn": [
+    "household-food-insecurity"
+   ]
+  },
+  {
+   "id": "poverty-line",
+   "term": "federal poverty line",
+   "aliases": [
+    "poverty line"
+   ],
+   "taughtIn": "food-insecurity",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
