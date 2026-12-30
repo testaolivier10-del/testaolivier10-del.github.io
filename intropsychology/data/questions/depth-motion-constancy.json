@@ -1,0 +1,625 @@
+{
+ "stimuli": {
+  "depth-motion-constancy-s1": {
+   "kind": "quantitative",
+   "title": "A drop under glass",
+   "text": "Eleanor Gibson and Richard Walk put infants who could already crawl on a board in the middle of a strong glass table. Under one half, a pattern lay right below the glass. Under the other half, it lay on the floor far below. The mothers called from each side in turn.",
+   "source": "Gibson and Walk, 1960, Scientific American",
+   "table": {
+    "caption": "The visual cliff",
+    "cols": [
+     "Infants",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Tested",
+      "36"
+     ],
+     [
+      "Left the board at all",
+      "27"
+     ],
+     [
+      "Of these, crawled onto the shallow side",
+      "27"
+     ],
+     [
+      "Of these, crept onto the deep side",
+      "3"
+     ]
+    ]
+   }
+  },
+  "depth-motion-constancy-s2": {
+   "kind": "quantitative",
+   "title": "One eye or two?",
+   "text": "Volunteers judge the distance of a rod with both eyes open and with one eye covered. Their heads are held still.",
+   "invented": true,
+   "table": {
+    "caption": "Errors in judging distance (invented data for practice)",
+    "cols": [
+     "True distance",
+     "Mean error, both eyes",
+     "Mean error, one eye"
+    ],
+    "rows": [
+     [
+      "0.5 m",
+      "1 cm",
+      "4 cm"
+     ],
+     [
+      "2 m",
+      "6 cm",
+      "18 cm"
+     ],
+     [
+      "40 m",
+      "5.0 m",
+      "5.2 m"
+     ]
+    ]
+   }
+  },
+  "depth-motion-constancy-s3": {
+   "kind": "quantitative",
+   "title": "How tall is that man?",
+   "text": "A man who is 1.8 m tall stands at three distances. His image on the retina gets smaller the farther he is. Viewers estimate his height, first in an open corridor, then through a tube in the dark that shows nothing but the man.",
+   "invented": true,
+   "table": {
+    "caption": "Estimated height of one man (invented data for practice)",
+    "cols": [
+     "Distance",
+     "Image on the retina (mm)",
+     "Estimate in the corridor (m)",
+     "Estimate through the tube (m)"
+    ],
+    "rows": [
+     [
+      "5 m",
+      "6.0",
+      "1.8",
+      "1.7"
+     ],
+     [
+      "10 m",
+      "3.0",
+      "1.8",
+      "1.2"
+     ],
+     [
+      "20 m",
+      "1.5",
+      "1.7",
+      "0.7"
+     ]
+    ]
+   }
+  },
+  "depth-motion-constancy-s4": {
+   "kind": "visual",
+   "title": "Reading a flat picture",
+   "text": "Look at the picture of the field with the path.",
+   "invented": true,
+   "figure": "depth-field-cues"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-depth-motion-constancy-1",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the infants who left the board went onto the deep side? Round to the nearest whole number.",
+   "stimulus": "depth-motion-constancy-s1",
+   "why": {
+    "correct": "$3/27 = 0.111$, or about 11%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        36
+       ]
+      },
+      "why": "You included the nine infants who never left the board."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-2",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can this study not show?",
+   "stimulus": "depth-motion-constancy-s1",
+   "options": [
+    "Whether the glass was strong enough",
+    "Whether crawling infants avoid a drop that they can see",
+    "Whether the mothers could make infants cross the deep side",
+    "Whether depth perception is present at birth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask about the age and the experience of those tested before you say \"inborn\".",
+    "options": [
+     "That was a condition for the test, not a question.",
+     "That is just what it shows.",
+     "Most infants stayed away although they were called.",
+     "Right: the infants were at least six months old and had had plenty of time to learn."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-3",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later, infants too young to crawl were laid on the glass. Their hearts beat a little more slowly over the deep side than over the shallow one. What is the best reading?",
+   "stimulus": "depth-motion-constancy-s1",
+   "options": [
+    "They see no difference between the two sides",
+    "They notice a difference but do not yet fear it",
+    "They had fallen asleep over the deep side",
+    "They fear the drop as much as older infants do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seeing depth and being afraid of it develop at different times.",
+    "options": [
+     "Then the heartbeat would be the same on both.",
+     "Right: a slower heartbeat goes with interest in infants. Fear would raise it, and that comes with experience in moving around.",
+     "Nothing suggests that, and awake infants were tested.",
+     "Fear usually makes the heart beat faster."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-4",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At 0.5 m, how many times as large is the error with one eye?",
+   "stimulus": "depth-motion-constancy-s2",
+   "why": {
+    "correct": "$4/1 = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the difference in centimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-5",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the second eye help so little at 40 m?",
+   "stimulus": "depth-motion-constancy-s2",
+   "options": [
+    "The image of the rod falls on the blind spot of both eyes",
+    "The second eye tires when it looks at something far away",
+    "The two eyes receive almost the same image from far away",
+    "At 40 m there are no cues to distance, so people guess at random"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Binocular cues are strongest within reach of your hands.",
+    "options": [
+     "They look straight at it, so it falls on the fovea.",
+     "Looking far away is restful for the eyes.",
+     "Right: retinal disparity shrinks with distance, and the eyes hardly turn in.",
+     "Cues for one eye still work, or the errors would be far larger."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-6",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Heads were held still. Which cue did this remove?",
+   "stimulus": "depth-motion-constancy-s2",
+   "options": [
+    "Motion parallax",
+    "Interposition",
+    "Linear perspective",
+    "Retinal disparity"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People who see with one eye use small head movements a great deal.",
+    "options": [
+     "Right: when you move your head, near things shift more than far ones.",
+     "One thing can still cover another.",
+     "Lines still come together with distance.",
+     "That works with a still head, as long as both eyes are open."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-7",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large is the image at 5 m as at 20 m?",
+   "stimulus": "depth-motion-constancy-s3",
+   "why": {
+    "correct": "$6.0/1.5 = 4$. At four times the distance, the image is a quarter as large."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That is the difference in millimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-8",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the corridor column show?",
+   "stimulus": "depth-motion-constancy-s3",
+   "options": [
+    "Apparent motion",
+    "Size constancy",
+    "Shape constancy",
+    "Retinal disparity"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You see a man far away, not a tiny man.",
+    "options": [
+     "The man stands still.",
+     "Right: the image shrinks to a quarter, and the estimate hardly changes.",
+     "That is about shape when the angle of view changes.",
+     "That is a cue to distance, and the column gives estimates of height."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-9",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does constancy break down in the tube?",
+   "stimulus": "depth-motion-constancy-s3",
+   "options": [
+    "Without cues to distance, the brain cannot correct the image size",
+    "Viewers look with less care through a tube",
+    "In the dark the pupils narrow and cut off the man's head",
+    "The tube makes the image on the retina smaller"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Constancy is a correction. Take away what it needs, and you see little more than the image.",
+    "options": [
+     "Right: size is judged from image and distance together. In the tube the distance is unknown.",
+     "That would add scatter. It would not shrink the estimates step by step.",
+     "Pupils widen in the dark, and they do not cut off parts of an image.",
+     "The image has the same size in both conditions."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-10",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cue does the cart at number 1 give?",
+   "stimulus": "depth-motion-constancy-s4",
+   "options": [
+    "Interposition",
+    "Motion parallax",
+    "Linear perspective",
+    "Convergence of the eyes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The object with the unbroken outline is in front.",
+    "options": [
+     "Right: the cart covers part of the hut, so it is seen as nearer.",
+     "Nothing moves in a picture.",
+     "That is given by the edges of the path.",
+     "That needs a real near object. The paper is flat."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-11",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cue does the path at number 2 give?",
+   "stimulus": "depth-motion-constancy-s4",
+   "options": [
+    "Relative height of the lamps",
+    "Interposition",
+    "Linear perspective",
+    "Retinal disparity"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Railway tracks and corridors do the same.",
+    "options": [
+     "The lamps stand at number 3.",
+     "Nothing covers the path at that place.",
+     "Right: its edges are taken as parallel, so their coming together means distance.",
+     "Both eyes get the same flat picture."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-12",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Your two eyes tell you that the page is flat. Why do you still see depth in the picture?",
+   "stimulus": "depth-motion-constancy-s4",
+   "options": [
+    "The eyes turn in more for the hills than for the cart",
+    "Binocular cues work in flat pictures",
+    "The brain stores a copy of the real field",
+    "Monocular cues work in flat pictures"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cue is a hint. The brain weighs many hints at once.",
+    "options": [
+     "They do not turn at all between two points on a page at one distance.",
+     "They report the flat page.",
+     "You have never seen this field.",
+     "Right: painters have used them for centuries. They win although the binocular cues say \"flat\"."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-13",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You look at your thumb close to your nose. Complete the statement.",
+   "why": {
+    "correct": "Blink with one eye and then the other, and the thumb seems to jump."
+   },
+   "specific": {
+    "frame": "Your eyes turn inward, which is ___. Each eye sees the thumb against a different part of the wall, which is ___. Both cues need two eyes, so they are ___.",
+    "slots": {
+     "a": {
+      "label": "Turning",
+      "options": [
+       "convergence",
+       "constancy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Constancy is seeing an object as unchanged. Here the eyes turn."
+      }
+     },
+     "b": {
+      "label": "Difference",
+      "options": [
+       "retinal disparity",
+       "linear perspective"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about lines that come together with distance."
+      }
+     },
+     "c": {
+      "label": "Kind",
+      "options": [
+       "binocular",
+       "monocular"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Monocular cues work with one eye."
+      }
+     }
+    },
+    "model": "The turning in is convergence. The difference between the images is retinal disparity. Both are binocular cues."
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-14",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Lights around a shop sign go on and off one after another, and a bright spot seems to run around the edge. What is this?",
+   "options": [
+    "Motion parallax",
+    "Common fate",
+    "An afterimage",
+    "Apparent motion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Films and animations work in the same way: still pictures in quick order.",
+    "options": [
+     "That comes from your own movement.",
+     "That groups things that move together. Here a single spot seems to move.",
+     "That stays in place on the retina after you look away.",
+     "Right: nothing moves. The brain links quick steps into one movement."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-15",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A white shirt in deep shade sends less light to your eye than a gray stone in the sun. Why does the shirt still look white?",
+   "options": [
+    "The pupils widen for the shirt and narrow for the stone at the same moment",
+    "Rods see the shirt and cones see the stone",
+    "White cloth sends out light of its own",
+    "The brain compares it with what lies around it in the same light"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Perception tries to tell you about the object, not about the lamp.",
+    "options": [
+     "The pupil lets the same light in for the whole view.",
+     "Both are seen in daylight, mainly with cones.",
+     "A shirt reflects light. It does not make any.",
+     "Right: the shirt is the lightest thing in the shade. This is lightness constancy."
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-16",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "From 100 m away, the image of a lighthouse on your retina is 4 mm high. How high is it, in millimeters, when you have sailed out to 500 m?",
+   "why": {
+    "correct": "The distance is $500/100 = 5$ times as large, so the image is a fifth: $4/5 = 0.8$ mm. Even so, you see the same lighthouse."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        500,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "The image shrinks with distance. Divide by 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-depth-motion-constancy-17",
+   "unit": "sensation-perception",
+   "topic": "depth-motion-constancy",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pilot has lost the sight in one eye. Which cues can still be used to judge distance? Select all that apply.",
+   "options": [
+    "Retinal disparity",
+    "Convergence",
+    "Motion parallax",
+    "The known size of houses and trees"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "At a distance, the cues that are lost would have helped little anyway.",
+    "options": [
+     "It needs a second image to compare.",
+     "It needs two eyes that turn toward each other.",
+     "Right: near ground sweeps by faster than far ground.",
+     "Right: a familiar thing that looks small must be far away."
+    ]
+   }
+  }
+ ]
+}
