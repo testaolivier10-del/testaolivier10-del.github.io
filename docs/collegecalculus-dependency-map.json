@@ -1683,7 +1683,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "monotone and bounded sequences explained"
   },
@@ -5723,7 +5725,7 @@
    ],
    "taughtIn": "trapezoid-midpoint",
    "dependsOn": [
-    "left-sum"
+    "left-right-sum"
    ]
   },
   {
@@ -5856,6 +5858,69 @@
    "dependsOn": [
     "squeeze-theorem",
     "limit-of-a-sequence"
+   ]
+  },
+  {
+   "id": "monotone-sequence",
+   "term": "monotone sequence",
+   "aliases": [
+    "monotonic sequence",
+    "increasing sequence",
+    "decreasing sequence"
+   ],
+   "taughtIn": "monotone-bounded",
+   "dependsOn": [
+    "sequence"
+   ]
+  },
+  {
+   "id": "bounded-sequence",
+   "term": "bounded sequence",
+   "aliases": [
+    "bounded above",
+    "bounded below",
+    "unbounded sequence"
+   ],
+   "taughtIn": "monotone-bounded",
+   "dependsOn": [
+    "sequence"
+   ]
+  },
+  {
+   "id": "least-upper-bound",
+   "term": "least upper bound",
+   "aliases": [
+    "greatest lower bound"
+   ],
+   "taughtIn": "monotone-bounded",
+   "dependsOn": [
+    "bounded-sequence"
+   ]
+  },
+  {
+   "id": "monotone-convergence-theorem",
+   "term": "monotone convergence theorem",
+   "aliases": [
+    "monotonic sequence theorem",
+    "bounded monotone sequence theorem"
+   ],
+   "taughtIn": "monotone-bounded",
+   "dependsOn": [
+    "monotone-sequence",
+    "bounded-sequence",
+    "convergent-sequence"
+   ]
+  },
+  {
+   "id": "mathematical-induction",
+   "term": "mathematical induction",
+   "aliases": [
+    "proof by induction",
+    "by induction"
+   ],
+   "taughtIn": "monotone-bounded",
+   "dependsOn": [
+    "recursive-sequence"
    ]
   }
  ],
