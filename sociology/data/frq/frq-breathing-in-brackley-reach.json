@@ -1,0 +1,208 @@
+{
+ "id": "frq-breathing-in-brackley-reach",
+ "type": "problem",
+ "points": 10,
+ "title": "Breathing in Brackley Reach",
+ "units": [
+  "health-medicine"
+ ],
+ "topics": [
+  "health-care-systems",
+  "health-disparities",
+  "social-epidemiology",
+  "sick-role",
+  "social-construction-health"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Asthma in three districts",
+  "invented": true,
+  "text": "Brackley Reach is a port city. Its health office counted asthma among children in three districts. Low Quay lies beside the truck road and has many damp rented flats. Trucks stop in Midtown as well. Highgarth lies on the hill. In Low Quay a mother, Teodora, says, \"When Nico coughs I stay home with him. The boss says once more and I am out. The inhaler is \\$60 after insurance, so we skip days.\" A city doctor says, \"These parents need to learn to use inhalers.\" The city can pay for one of two plans: lessons on inhalers in schools, or repairs in damp flats.",
+  "table": {
+   "caption": "Children in 2025 (invented data for practice)",
+   "cols": [
+    "",
+    "Low Quay",
+    "Midtown",
+    "Highgarth"
+   ],
+   "rows": [
+    [
+     "Children",
+     "8,000",
+     "10,000",
+     "5,000"
+    ],
+    [
+     "Had asthma on January 1",
+     "960",
+     "800",
+     "250"
+    ],
+    [
+     "New cases during the year",
+     "160",
+     "120",
+     "30"
+    ],
+    [
+     "Emergency visits for asthma",
+     "400",
+     "200",
+     "25"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For Low Quay and Highgarth, work out the prevalence of asthma on January 1 in percent and the incidence for every 1,000 children. (No child got well during the year. Divide by all children.)",
+   "rubric": [
+    {
+     "point": "Prevalence: Low Quay 960 ÷ 8,000 = 12%, Highgarth 250 ÷ 5,000 = 5%.",
+     "accept": [
+      "12% and 5%"
+     ]
+    },
+    {
+     "point": "Incidence: Low Quay 160 ÷ 8,000 × 1,000 = 20 per 1,000, Highgarth 30 ÷ 5,000 × 1,000 = 6 per 1,000.",
+     "accept": [
+      "20 and 6 per 1,000"
+     ]
+    }
+   ],
+   "sample": "Prevalence on January 1 was 960 ÷ 8,000 = 12% in Low Quay and 250 ÷ 5,000 = 5% in Highgarth. The incidence was 160 ÷ 8,000 × 1,000 = 20 new cases per 1,000 children in Low Quay and 30 ÷ 5,000 × 1,000 = 6 per 1,000 in Highgarth.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "ratePer",
+      "args": [
+       160,
+       8000,
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         960,
+         8000
+        ]
+       },
+       "why": "That is the prevalence in percent. The check asks for new cases in Low Quay for every 1,000 children."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What pattern do the three districts show together? Name it, and use Midtown in your answer.",
+   "rubric": [
+    {
+     "point": "The social gradient in health.",
+     "accept": [
+      "social gradient",
+      "step by step"
+     ]
+    },
+    {
+     "point": "Midtown lies between the two (8% on January 1, 12 new cases per 1,000), so the pattern is a ladder and not just poor against rich.",
+     "accept": [
+      "8%",
+      "12 per 1,000",
+      "in the middle"
+     ]
+    }
+   ],
+   "sample": "This is a social gradient. Midtown has a prevalence of 8% and an incidence of 12 per 1,000, which lies between Low Quay and Highgarth. Health gets better with each step and not just at the top."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain how Teodora's situation shows a limit of the sick role, and name the kind of cost that makes her skip the inhaler.",
+   "rubric": [
+    {
+     "point": "The sick role promises time off without blame, but a parent in an insecure job who cares for an ill child is not granted it.",
+     "accept": [
+      "not excused",
+      "insecure job",
+      "boss threatens her"
+     ]
+    },
+    {
+     "point": "Cost sharing (a copayment or out-of-pocket cost), so she is underinsured.",
+     "accept": [
+      "cost sharing",
+      "copayment",
+      "out-of-pocket",
+      "underinsured"
+     ]
+    }
+   ],
+   "sample": "The sick role frees people from duties and from blame. It depends on others who grant it. Teodora's boss does not, and the role says nothing on parents who care for an ill child. The \\$60 is cost sharing: she has insurance and still can't afford the treatment, so she is underinsured."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The doctor sees the cause in what parents know. State a different explanation that uses social determinants of health, with two facts from the text or table, and name one finding that would support the doctor's view instead.",
+   "rubric": [
+    {
+     "point": "Two facts such as the truck road, damp flats, the price of the inhaler or insecure work, tied to more cases or more emergency visits.",
+     "accept": [
+      "truck road",
+      "damp flats",
+      "price of the inhaler"
+     ]
+    },
+    {
+     "point": "A finding that would support the doctor, for example that many parents with inhalers at home use them in the wrong way, or that emergency visits fall after lessons alone.",
+     "accept": [
+      "use them wrongly",
+      "visits fall after lessons"
+     ]
+    }
+   ],
+   "sample": "The children of Low Quay breathe the air of the truck road and sleep in damp rooms. This can explain why more of them fall ill in the first place. The price of the inhaler explains why some of those who are ill end up in the emergency room. The doctor would be supported if a study found that many parents have the inhaler and use it wrongly, or that lessons alone bring down the visits."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Which plan would lower the incidence, and which might lower emergency visits without changing the incidence? Explain. Then say which part of the choice is a question of values.",
+   "rubric": [
+    {
+     "point": "Repairs can lower the incidence, since they remove a cause. Lessons help children who are already ill, so they can cut visits but bring no fewer new cases.",
+     "accept": [
+      "repairs lower new cases",
+      "lessons help those already ill"
+     ]
+    },
+    {
+     "point": "A question of values, for example how to weigh quick help for children who are ill now against fewer cases in later years, or whether to spend by need or equally.",
+     "accept": [
+      "now against later",
+      "who should come first",
+      "equal or by need"
+     ]
+    }
+   ],
+   "sample": "Repairs take away damp, one of the causes, so fewer children would fall ill. Lessons help children who have asthma already. They may keep them out of the emergency room, but the number of new cases would stay the same. Research can estimate both effects. Whether help for those who are ill now counts for more than fewer cases in the future is a question of values."
+  }
+ ]
+}
