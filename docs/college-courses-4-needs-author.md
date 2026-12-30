@@ -118,11 +118,11 @@ Doubts for a person, one line each.
 - Sociology chapters 20 to 22: theorists' dates and findings written from general knowledge are listed in the three self reports. Pew and ITU publish new figures each year (20.2, 20.3).
 - Introductory Psychology 9.8: the notes say that Kübler-Ross later said she had not meant her five responses as a fixed order. From memory: open her last book (On Grief and Grieving, 2005) to confirm.
 - Introductory Psychology chapters 9 and 10: what still comes from memory is listed in `college-courses-4-reviews/intropsychology-development-accuracy.md` and `intropsychology-motivation-emotion-accuracy.md`.
-- Nutrition 18.2 (food handling): temperatures and times come from two USDA FSIS pages read December 30, 2026, one without a date, one from 2020. Compare with the current FSIS chart before launch.
-- Nutrition 18.3 to 18.7: raw milk, ultra-processed food, dyes, GRAS, organic and engineered foods are told without a verdict. Please read the wording once, and check the status of dyes, GRAS and lead rules on the day of launch.
-- Nutrition 19.2: names the famine findings of 2024 and 2025 for parts of Sudan and Gaza, with the objection of the Israeli government. Please read this line once.
+- Nutrition 18.2 (food handling): cooking temperatures and rest times match the USDA FSIS chart of April 2025 (read December 30, 2026). Holding times come from two older FSIS pages.
+- Nutrition 18.3 to 18.7: raw milk, ultra-processed food, dyes, GRAS, organic and engineered foods are told without a verdict. Please read the wording once, and check the status of dyes, GRAS and lead rules on the day of launch. The GRAS rule proposed in August 2026 and the bioengineered label rule (changes on January 1, 2028) are still moving.
+- Nutrition 19.2: names the famine findings of 2024 and 2025 for parts of Sudan and Gaza, with the objection of the Israeli government. Please read this line once. The line on December 2025 (no area of Gaza in famine any more) is new.
 - Nutrition 19.4: SNAP amounts hold from October 2026 to September 2027; work rules, food limits and court cases change. Please read the wording once.
-- Nutrition chapters 18 and 19: facts written from memory are listed in `college-courses-4-reviews/nutrition-food-safety-self.md`.
+- Nutrition chapters 18 and 19: facts written from memory are listed in `college-courses-4-reviews/nutrition-food-safety-accuracy.md`.
 - Calculus 19 (written problem "A loop of icing"): the curve is a scaled member of a well known family whose loop length is a common exercise. Keep it, or choose another loop.
 - Calculus 20 and 21: the facts from general knowledge (orbits of Mars and Earth, Halley's dates, early roller coaster loops) are listed in the two self reports. Please check them once.
 - Developmental Psychology 14.6: "In most states laws protect people who call for help" in an overdose was not confirmed on a page (it stands in the notes and in question 14). Check once before launch.
