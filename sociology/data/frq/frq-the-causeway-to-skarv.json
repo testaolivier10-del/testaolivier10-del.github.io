@@ -1,0 +1,202 @@
+{
+ "id": "frq-the-causeway-to-skarv",
+ "type": "problem",
+ "points": 10,
+ "title": "The causeway to Skarv",
+ "units": [
+  "politics-power"
+ ],
+ "topics": [
+  "who-rules",
+  "power-authority",
+  "government-types",
+  "voting-participation"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Skarv votes on a causeway",
+  "invented": true,
+  "text": "Skarv is an island town of 5,000 adult citizens. For thirty years the ferry captain, old Runa Holt, settled what the island did. She held no office. \"She brought us through the winter of the ice,\" people say. Since her death the island elects a council under a written charter. In May citizens voted on a causeway to the mainland, and it passed. The table shows the vote. Three members of the council own land where the causeway will end. The local paper belongs to the builder. A cheaper plan for a second ferry was written by a teacher. It was left off the ballot, and the council's minutes do not mention it. After the vote the council leader says, \"The people have spoken. On Skarv everyone has a say.\"",
+  "table": {
+   "caption": "The May vote (invented data for practice)",
+   "cols": [
+    "Group",
+    "Adult citizens",
+    "Voted",
+    "Voted yes"
+   ],
+   "rows": [
+    [
+     "Homeowners",
+     "2,000",
+     "1,500",
+     "1,050"
+    ],
+    [
+     "Renters",
+     "2,400",
+     "960",
+     "336"
+    ],
+    [
+     "Seasonal workers",
+     "600",
+     "60",
+     "24"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the turnout of homeowners and of renters. Then give the share of all adult citizens who voted yes.",
+   "rubric": [
+    {
+     "point": "Turnout: homeowners 1,500 ÷ 2,000 = 75%, renters 960 ÷ 2,400 = 40%.",
+     "accept": [
+      "75% and 40%"
+     ]
+    },
+    {
+     "point": "Yes votes: 1,050 + 336 + 24 = 1,410, and 1,410 ÷ 5,000 = 28.2% of adult citizens.",
+     "accept": [
+      "28.2%",
+      "about 28%"
+     ]
+    }
+   ],
+   "sample": "Homeowners: 1,500 ÷ 2,000 = 75%. Renters: 960 ÷ 2,400 = 40%. In all 1,410 people voted yes, which is 1,410 ÷ 5,000 = 28.2% of the adult citizens.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1410,
+       5000
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1410,
+         2520
+        ]
+       },
+       "why": "That is the share of those who voted. The question asks for all adult citizens."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which type of authority did Runa Holt have, and which type does the council have? Give the evidence from the text for each.",
+   "rubric": [
+    {
+     "point": "Holt: charismatic authority, since people followed her for her deeds and she held no office.",
+     "accept": [
+      "charismatic",
+      "the winter of the ice",
+      "no office"
+     ]
+    },
+    {
+     "point": "The council: rational-legal authority, since it rests on a written charter and on election to an office.",
+     "accept": [
+      "rational-legal",
+      "charter",
+      "elected"
+     ]
+    }
+   ],
+   "sample": "Runa Holt had charismatic authority. She held no office, and people followed her because she had brought them through a hard winter. The council has rational-legal authority. Its right to decide comes from a written charter, and its members hold an office to which they were elected."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give two reasons, other than lack of interest, why turnout among renters and seasonal workers may be low.",
+   "rubric": [
+    {
+     "point": "One reason tied to resources, rules or time (for example shifts, registration after a move, or not being told of the vote).",
+     "accept": [
+      "work on the day",
+      "registration",
+      "no time"
+     ]
+    },
+    {
+     "point": "A second, different reason (for example that no group asked them, or that no option on the ballot suited them).",
+     "accept": [
+      "nobody asked",
+      "no real choice",
+      "not part of a group"
+     ]
+    }
+   ],
+   "sample": "Renters and seasonal workers move more often, so they may not be registered at their present address, and many work long shifts. They are also less likely to belong to a group that asks them to vote. The option that some of them might have wanted, the second ferry, was not on the ballot."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The council leader's words sound like the pluralist model. Use the case to argue against her from the power elite model, and then give one point that a pluralist could make in reply.",
+   "rubric": [
+    {
+     "point": "Power elite: council, land ownership, building firm and newspaper are linked in a small circle that gains from the decision.",
+     "accept": [
+      "three members own land",
+      "builder owns the paper",
+      "linked circle"
+     ]
+    },
+    {
+     "point": "A pluralist reply from the case or the model: there was an open vote that could have been lost, or this is one decision, and on others other groups may win.",
+     "accept": [
+      "open vote",
+      "one decision",
+      "others win on other issues"
+     ]
+    }
+   ],
+   "sample": "A follower of Mills would point to the ties. Three members of the council own land at the end of the causeway, and the builder owns the paper that informed the voters. The same few people decide, build, report and gain. A pluralist would answer that there was a free vote with a no side that could have won, and that one decision does not show who rules. On other issues renters or fishers might come out on top."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "What idea describes the fate of the ferry plan? Name one piece of evidence that would show if it was kept off the ballot on purpose.",
+   "rubric": [
+    {
+     "point": "Agenda control (a nondecision): the plan never came up for decision.",
+     "accept": [
+      "agenda control",
+      "nondecision"
+     ]
+    },
+    {
+     "point": "Fitting evidence, such as letters or messages of council members, the teacher's record of when and to whom the plan was sent, or interviews with staff.",
+     "accept": [
+      "letters",
+      "messages",
+      "interviews",
+      "record of receipt"
+     ]
+    }
+   ],
+   "sample": "This is agenda control. The power lies in deciding which questions are asked at all, and the vote does not show it. Letters or messages between council members about the plan would help, and so would proof of the date on which the teacher handed it in."
+  }
+ ]
+}
