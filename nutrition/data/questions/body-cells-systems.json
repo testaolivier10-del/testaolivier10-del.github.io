@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "body-cells-systems-s1": {
+   "kind": "quantitative",
+   "title": "How big are the parts?",
+   "text": "Sizes are in micrometers (µm). There are 1,000 µm in 1 millimeter.",
+   "source": "Typical textbook values, rounded",
+   "table": {
+    "caption": "Typical sizes",
+    "cols": [
+     "Part",
+     "Typical size (µm)"
+    ],
+    "rows": [
+     [
+      "Thickness of a cell membrane",
+      "0.008"
+     ],
+     [
+      "Length of a common gut bacterium",
+      "2"
+     ],
+     [
+      "Width of a red blood cell",
+      "8"
+     ],
+     [
+      "Height of a cell in the gut lining",
+      "25"
+     ]
+    ]
+   }
+  },
+  "body-cells-systems-s2": {
+   "kind": "quantitative",
+   "title": "One adult before and after lunch",
+   "text": "Blood flow to different parts of the body, in liters per minute, for one resting adult.",
+   "invented": true,
+   "table": {
+    "caption": "Blood flow (liters per minute) (invented data for practice)",
+    "cols": [
+     "Where the blood goes",
+     "Before lunch",
+     "One hour after lunch"
+    ],
+    "rows": [
+     [
+      "Digestive organs and liver",
+      "1.3",
+      "2.5"
+     ],
+     [
+      "Kidneys",
+      "1.1",
+      "1.1"
+     ],
+     [
+      "Resting muscles",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "Brain",
+      "0.7",
+      "0.7"
+     ],
+     [
+      "Everything else",
+      "0.9",
+      "0.9"
+     ],
+     [
+      "Total",
+      "5.0",
+      "6.2"
+     ]
+    ]
+   }
+  },
+  "body-cells-systems-s3": {
+   "kind": "quantitative",
+   "title": "Four kinds of cells",
+   "text": "The share of each cell that is filled by mitochondria.",
+   "invented": true,
+   "table": {
+    "caption": "Mitochondria in four cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Share filled by mitochondria"
+    ],
+    "rows": [
+     [
+      "Heart muscle cell",
+      "35%"
+     ],
+     [
+      "Muscle cell for short sprints",
+      "4%"
+     ],
+     [
+      "Fat storage cell",
+      "1%"
+     ],
+     [
+      "Red blood cell",
+      "0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-body-cells-systems-1",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list runs from the smallest level of the body to the largest?",
+   "options": [
+    "Molecule, tissue, cell, organ, organ system",
+    "Atom, molecule, cell, tissue, organ",
+    "Cell, atom, tissue, organ system, organ",
+    "Atom, cell, molecule, organ, tissue system"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Atoms join into molecules, molecules build cells, cells form tissues, tissues form organs, and organs work in systems.",
+    "options": [
+     "A tissue is made of many cells, so the cell comes before it.",
+     "Right: each level is built from the one before it.",
+     "A cell holds a huge number of atoms, and a system holds several organs.",
+     "Molecules are the parts of a cell, not the other way around."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-2",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many red blood cells, lying flat side by side, make a line 1 mm long?",
+   "stimulus": "body-cells-systems-s1",
+   "why": {
+    "correct": "1 mm is 1,000 µm. $\\frac{1000}{8} = 125$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8000,
+      "why": "That multiplies. You are asking how many 8 µm pieces fit in 1,000 µm, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        8
+       ]
+      },
+      "why": "1 mm is 1,000 µm, not 100 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-3",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gut lining is one cell thick. How many cell membranes, stacked up, would be as tall as one lining cell?",
+   "stimulus": "body-cells-systems-s1",
+   "why": {
+    "correct": "$\\frac{25}{0.008} = 3125$. A membrane is thin even next to one cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      0.008
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        0.008
+       ]
+      },
+      "why": "That multiplies the two sizes. Divide the height by the thickness."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        0.008
+       ]
+      },
+      "why": "8 µm is the red blood cell. The lining cell is 25 µm tall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-4",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A capillary is about as wide as a red blood cell. What follows from that?",
+   "stimulus": "body-cells-systems-s1",
+   "options": [
+    "Red blood cells stay out of capillaries",
+    "Several red blood cells travel side by side in a wide stream",
+    "Red blood cells pass through nearly in single file",
+    "The blood moves fastest in the capillaries"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A tight fit brings each cell close to the wall. That helps oxygen cross.",
+    "options": [
+     "They do pass through, bending a little as they go.",
+     "There is room for about one across the width.",
+     "Right: each one comes very close to the wall.",
+     "Blood is slowest there, which leaves time for exchange."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-5",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Before lunch, what percent of the blood flow went to the digestive organs and liver?",
+   "stimulus": "body-cells-systems-s2",
+   "why": {
+    "correct": "$\\frac{1.3}{5.0} \\times 100 = 26\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.3,
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.3,
+        6.2
+       ]
+      },
+      "why": "6.2 is the total after lunch. Use the total from the same column."
+     },
+     {
+      "value": 1.3,
+      "why": "That is the flow in liters per minute. Divide it by the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-6",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many extra liters of blood reach the digestive organs in 30 minutes at the after lunch rate, compared with before?",
+   "stimulus": "body-cells-systems-s2",
+   "why": {
+    "correct": "The rate went up by 2.5 − 1.3 = 1.2 L each minute. $1.2 \\times 30 = 36$ L. The same blood goes around many times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.5,
+        1.3
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the extra in one minute. Multiply by 30."
+     },
+     {
+      "value": 75,
+      "why": "That is all the flow in 30 minutes. Subtract what would have come anyway."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-7",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where did the extra flow to the digestive organs come from in this adult?",
+   "stimulus": "body-cells-systems-s2",
+   "options": [
+    "The heart pumped more blood each minute",
+    "The brain gave up part of its share",
+    "The muscles received less blood",
+    "The body made 1.2 L of new blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the rows. Only the digestive row and the total changed, and by the same amount.",
+    "options": [
+     "Right: the total rose by 1.2 L per minute, just as much as the gut gained.",
+     "The brain got 0.7 L per minute both times.",
+     "The muscles stayed at 1.0 L per minute.",
+     "Flow is how fast blood moves, not how much blood there is."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-8",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a larger blood flow to the gut useful after a meal?",
+   "stimulus": "body-cells-systems-s2",
+   "options": [
+    "It warms the food so that it can be swallowed",
+    "It brings blood cells into the food, where they help to break it down",
+    "It stops the other organs from working for a while",
+    "It brings oxygen and carries nutrients away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blood is a delivery service that works in both directions.",
+    "options": [
+     "The food has already been swallowed.",
+     "Blood stays in its vessels in a healthy gut.",
+     "The other organs kept the same flow.",
+     "Right: a busy organ needs both."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-9",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cell is best equipped to release energy with oxygen, hour after hour?",
+   "stimulus": "body-cells-systems-s3",
+   "options": [
+    "The fat storage cell",
+    "The heart muscle cell",
+    "The red blood cell",
+    "The sprint muscle cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mitochondria use oxygen to release energy. Cells that work without a break are full of them.",
+    "options": [
+     "It stores energy but has few mitochondria to release it.",
+     "Right: a third of it is mitochondria, and the heart never rests.",
+     "It has no mitochondria at all.",
+     "It works hard for seconds, with few mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-10",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Red blood cells are full of oxygen but have no mitochondria. What does this mean for them?",
+   "stimulus": "body-cells-systems-s3",
+   "options": [
+    "They use the oxygen faster than other cells do",
+    "They do not need any energy",
+    "They carry oxygen to other cells without using it up",
+    "They store oxygen until the body rests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Carrying oxygen and using oxygen are two jobs. Red blood cells do only the first.",
+    "options": [
+     "Without mitochondria they cannot use it this way.",
+     "Every living cell needs energy. They get theirs without oxygen.",
+     "Right: the cargo is delivered whole.",
+     "They hand it over within seconds, in the capillaries."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-11",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A heart muscle cell and a sprint muscle cell have the same volume. How many times more of the heart cell is filled by mitochondria?",
+   "stimulus": "body-cells-systems-s3",
+   "why": {
+    "correct": "$\\frac{35}{4} = 8.75$, so almost nine times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      35,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the difference in percentage points. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-12",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two ways the body sends messages.",
+   "why": {
+    "correct": "Nerves are quick and aimed. Hormones are slower and spread widely, and only cells that can detect them respond."
+   },
+   "specific": {
+    "frame": "A ___ sends a fast signal to one place. A hormone travels in the ___, so it reaches ___.",
+    "slots": {
+     "a": {
+      "label": "Fast signal",
+      "options": [
+       "nerve",
+       "capillary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A capillary is a blood vessel. It carries blood, not signals along a wire."
+      }
+     },
+     "b": {
+      "label": "Route",
+      "options": [
+       "blood",
+       "food in the gut"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hormones are released into the blood, not into the food."
+      }
+     },
+     "c": {
+      "label": "Reach",
+      "options": [
+       "cells in many parts of the body",
+       "the nearest cell and no other"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blood goes nearly everywhere, so a hormone does too."
+      }
+     }
+    },
+    "model": "A nerve sends a fast signal to one place. A hormone travels in the blood, so it reaches cells in many parts of the body."
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-13",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hormone reaches nearly every cell, but only some cells respond. Why?",
+   "options": [
+    "The heart steers it to the right organs",
+    "Most cells are asleep when it passes",
+    "It is used up by the first cells it meets",
+    "Only some cells have the part that detects it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cells detect a hormone with a matching protein, called a receptor. No receptor, no response.",
+    "options": [
+     "Blood carries it everywhere. The heart does not sort.",
+     "Cells do not need to be awake to respond.",
+     "Plenty passes by. Many tissues can respond to one hormone.",
+     "Right: a cell without that part ignores the message."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-14",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kidneys belong to the urinary system. Which change would you expect first if both kidneys worked poorly?",
+   "options": [
+    "Waste and extra water build up in the blood",
+    "Food is no longer broken down in the stomach",
+    "Air no longer reaches the lungs",
+    "Messages from nerves stop arriving"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kidneys clean the blood. Later chapters come back to them for water, sodium and protein.",
+    "options": [
+     "Right: the kidneys filter the blood and send waste out in urine.",
+     "That is the work of the digestive system.",
+     "Breathing is the work of the respiratory system.",
+     "Nerves belong to the nervous system."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-15",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the cell membrane are right? Select all that apply.",
+   "options": [
+    "It decides, in part, what gets into the cell",
+    "It is a solid wall that water does not cross",
+    "It is found around plant cells but not around human cells",
+    "It is made largely of fat-like molecules"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The membrane is thin, flexible and selective.",
+    "options": [
+     "Right: some substances slip through and others need a helper.",
+     "Not right: water crosses it, and it is flexible.",
+     "Not right: every cell has one. Plant cells have an extra wall outside it.",
+     "Right: they form a double layer."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-16",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a tissue? Select all that apply.",
+   "options": [
+    "A carbon atom in a slice of bread",
+    "The stomach",
+    "The sheet of cells that lines the gut",
+    "The digestive system"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A tissue is many similar cells with one job. An organ combines several tissues.",
+    "options": [
+     "Not right: an atom is far below the level of cells.",
+     "Not right: the stomach is an organ, made of several tissues.",
+     "Right: similar cells, one job.",
+     "Not right: that is several organs working together."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-cells-systems-17",
+   "unit": "digestion-absorption",
+   "topic": "body-cells-systems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cells that line the small intestine last about 4 days before they are replaced. About how many times is the lining renewed in a year of 365 days?",
+   "why": {
+    "correct": "$\\frac{365}{4} = 91$ times. That steady rebuilding is one reason the gut suffers early when nutrients run short."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      365,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 1.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        365,
+        4
+       ]
+      },
+      "why": "That multiplies. Ask how many 4 day periods fit in the year."
+     }
+    ]
+   }
+  }
+ ]
+}
