@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "divorce-remarriage-s1": {
+   "kind": "quantitative",
+   "title": "One year in Alder County",
+   "text": "Alder County and Birch County had the same number of divorces last year.",
+   "invented": true,
+   "table": {
+    "caption": "Two counties, one year (invented data for practice)",
+    "cols": [
+     "",
+     "Alder",
+     "Birch"
+    ],
+    "rows": [
+     [
+      "People",
+      "50,000",
+      "50,000"
+     ],
+     [
+      "Married people",
+      "24,000",
+      "12,000"
+     ],
+     [
+      "Divorces",
+      "150",
+      "150"
+     ],
+     [
+      "Weddings",
+      "300",
+      "240"
+     ]
+    ]
+   }
+  },
+  "divorce-remarriage-s2": {
+   "kind": "quantitative",
+   "title": "Younger and older, then and now",
+   "text": "The National Center for Family & Marriage Research worked out how many of each 1,000 married people divorced in a year.",
+   "source": "National Center for Family & Marriage Research, Bowling Green State University, Family Profile FP-25-24 (2025). The last figure for 2023 is worked out from a gap named in the text",
+   "table": {
+    "caption": "Refined divorce rate in the United States",
+    "cols": [
+     "Age",
+     "1990",
+     "2023"
+    ],
+    "rows": [
+     [
+      "15 to 24",
+      "47.2",
+      "19.2"
+     ],
+     [
+      "65 and over",
+      "1.8",
+      "6.1"
+     ],
+     [
+      "Any age",
+      "19.0",
+      "13.7"
+     ]
+    ]
+   }
+  },
+  "divorce-remarriage-s3": {
+   "kind": "text",
+   "title": "Two houses, one backpack",
+   "text": "Jun is eleven. Since last year Jun spends one week with each parent.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Monday.</b> At Mom's we eat at six. At Dad's we eat when Dad's done. I have a toothbrush in both.<br><b>Wednesday.</b> Dad's wife asked if I had homework. I said, \"You can't ask me that.\" She said, \"Then what can I ask you?\" We both did not know.<br><b>Friday.</b> The form at school has two lines: Mother, Father. I wrote Carmen in the margin.<br><b>Sunday.</b> Mom and Dad use a shared calendar and do not shout any more. My backpack is the only thing that lives in both houses."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-divorce-remarriage-1",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A widow with a son marries a man who has two daughters. What kind of family do the five form?",
+   "options": [
+    "A polygamous family",
+    "A one-parent family",
+    "A blended family",
+    "An extended family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Stepfamilies were common in earlier centuries too. In those days death made them, more often than divorce.",
+    "options": [
+     "Each adult has one spouse at a time.",
+     "There are two adults in the home now.",
+     "Right: children from earlier relationships live with a new couple.",
+     "That would add relatives such as a grandmother or an uncle."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-2",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the crude divorce rate in Alder County, for each 1,000 people?",
+   "stimulus": "divorce-remarriage-s1",
+   "why": {
+    "correct": "$\\frac{150}{50{,}000} \\times 1{,}000 = 3$. Birch County has the same crude rate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      150,
+      50000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        150,
+        24000,
+        1000
+       ]
+      },
+      "why": "You divided by married people. The crude rate uses the whole population."
+     },
+     {
+      "value": 150,
+      "why": "That is the count. A rate is per 1,000 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-3",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the refined divorce rate in Birch County, as divorces for each 1,000 married people?",
+   "stimulus": "divorce-remarriage-s1",
+   "why": {
+    "correct": "$\\frac{150}{12{,}000} \\times 1{,}000 = 12.5$. In Alder County it is $\\frac{150}{24{,}000} \\times 1{,}000 = 6.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      150,
+      12000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        150,
+        24000,
+        1000
+       ]
+      },
+      "why": "That is Alder County."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        150,
+        50000,
+        1000
+       ]
+      },
+      "why": "That is the crude rate. Divide by married people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-4",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The crude rates are equal and the refined rates are not. What does this show?",
+   "stimulus": "divorce-remarriage-s1",
+   "options": [
+    "One of the two rates was worked out wrongly",
+    "People in Birch marry more often",
+    "The counties are alike in each way that matters for divorce",
+    "Marriages in Birch end more often"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A crude rate can fall simply because fewer people marry.",
+    "options": [
+     "Both are right. They answer different questions.",
+     "Birch has fewer married people and fewer weddings.",
+     "They differ in how many people are married, and that is what matters here.",
+     "Right: half as many married people produce the same number of divorces."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-5",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper in Alder writes: \"300 weddings, 150 divorces: half of all marriages fail!\" What is the mistake?",
+   "stimulus": "divorce-remarriage-s1",
+   "options": [
+    "Weddings and divorces are recorded in different offices, so comparing them is not allowed",
+    "150 is not half of 300",
+    "The divorces come from weddings of many years",
+    "The paper forgot to count people who live together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To know what share of marriages end, follow the couples of one wedding year. For American weddings of recent decades, estimates lie around 40% or a little above.",
+    "options": [
+     "Where they are recorded does not matter.",
+     "The arithmetic is right. The comparison is not.",
+     "Right: the couples who divorced are not the couples who married.",
+     "That is another gap in the data and not the slip in this sum."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-6",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the rate for all ages fall from 1990 to 2023? Give the size of the fall.",
+   "stimulus": "divorce-remarriage-s2",
+   "why": {
+    "correct": "$\\frac{19 - 13.7}{19} = \\frac{5.3}{19} = 27.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        19,
+        13.7
+       ]
+      },
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5.3,
+      "why": "That is the fall in divorces per 1,000. Divide it by the rate at the start."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          19,
+          13.7
+         ]
+        },
+        13.7
+       ]
+      },
+      "why": "You divided by the end. A change is measured from the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-7",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which row shows the rise of gray divorce?",
+   "stimulus": "divorce-remarriage-s2",
+   "options": [
+    "65 and over",
+    "15 to 24",
+    "Any age",
+    "No row, since old people still divorce less often than the young"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Longer lives play a part: a couple of 65 may have twenty-five years ahead. So do second marriages, which end more often than first ones.",
+    "options": [
+     "Right: the rate more than tripled, from 1.8 to 6.1.",
+     "Here the rate fell by more than half.",
+     "This rate fell.",
+     "They do. Yet their rate rose, and the word is about that rise."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-8",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the rate among the youngest have dropped so sharply?",
+   "stimulus": "divorce-remarriage-s2",
+   "options": [
+    "Courts now refuse to divorce people under 25",
+    "People under 25 have become better at marriage by nature",
+    "The young of 1990 have grown older, and they are the same people as in the row for 2023",
+    "Those who marry young today are a small, special group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Couples who break up without a wedding do not show up in any divorce rate.",
+    "options": [
+     "No such rule exists.",
+     "Nature did not change in thirty years. Who marries did.",
+     "They are different people. Those of 1990 were over 45 by 2023.",
+     "Right: most others wait, live together first, or do not marry."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-9",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"We both did not know.\" What makes the role of a stepparent hard?",
+   "stimulus": "divorce-remarriage-s3",
+   "options": [
+    "The law forbids a stepparent to speak about school",
+    "Stepparents do not care about homework",
+    "It has few clear norms",
+    "A child can have just one parent at a time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In 1978 Cherlin called remarriage an incomplete institution for this reason. Even the names are open: what should Jun call her?",
+    "options": [
+     "Law may limit what she can sign. It does not forbid talk.",
+     "She asked about it.",
+     "Right: neither knows what she may ask or decide.",
+     "Jun has two and is getting to know a third adult."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-10",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the school form show?",
+   "stimulus": "divorce-remarriage-s3",
+   "options": [
+    "The school wishes to punish children of divorced parents",
+    "Institutions lag behind families",
+    "Carmen is not part of Jun's life",
+    "Jun's family is a deviant one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Culture lag from chapter 4 fits too: life has changed, and the paperwork has not.",
+    "options": [
+     "A form can shut someone out without any such wish.",
+     "Right: the lines still picture one home with one mother and one father.",
+     "Jun wrote her in, which says the reverse.",
+     "Perhaps one child in six lives in a blended family. The form is what is out of date."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-11",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line hints at what research finds to matter much for children after a divorce?",
+   "stimulus": "divorce-remarriage-s3",
+   "options": [
+    "\"Mom and Dad … do not shout any more\"",
+    "\"I have a toothbrush in both\"",
+    "\"At Mom's we eat at six\"",
+    "\"The form at school has two lines: Mother, Father. I wrote Carmen in the margin.\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Low conflict, enough money and steady contact with caring adults all go with better results on average.",
+    "options": [
+     "Right: open conflict harms children, in one home or two.",
+     "Practical, and not known to matter as much.",
+     "Different rules in two homes are something that most children learn to handle.",
+     "This is about the school's picture of families."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-12",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children whose parents divorced have, on average, more problems than other children. A study then finds that many had those problems before the divorce. What follows?",
+   "options": [
+    "Divorce has no effect on any child",
+    "The problems of the children are what made most of the parents divorce",
+    "Children should be asked before their parents marry",
+    "Part of the gap comes from what went before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For children in homes with constant fighting, some studies find that things get better after a divorce. For children who saw little conflict, it can come as a hard blow.",
+    "options": [
+     "Part of the gap can remain, and children differ.",
+     "It may happen. The finding does not show it for most.",
+     "This is a wish and does not follow from a finding.",
+     "Right: conflict or money trouble can lead to both."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-13",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple with two children lived on \\$96,000 a year. After the divorce the mother and the children live on \\$54,000, support payments included. By what percent did the income for each person in her home fall?",
+   "why": {
+    "correct": "Before: $\\frac{96{,}000}{4} = 24{,}000$. After: $\\frac{54{,}000}{3} = 18{,}000$. The fall is $\\frac{6{,}000}{24{,}000} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          96000,
+          4
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          54000,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        96000,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          96000,
+          54000
+         ]
+        },
+        96000
+       ]
+      },
+      "why": "That is the fall for the household. It now has three people and not four, so work it out for each person."
+     },
+     {
+      "value": 6000,
+      "why": "That is the fall in dollars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-14",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between 1970 and 2010 each American state came to allow no-fault divorce. How would a feminist scholar and a critic of the change be likely to disagree?",
+   "options": [
+    "The first would call divorce a sin and the second would call it a right",
+    "Freedom to leave against ease of leaving",
+    "The first would deny that marriages end more often than in 1950",
+    "They would disagree on whether the law has changed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both views have evidence to point to. Violence between spouses fell where one partner could leave alone, some studies found. Others found that women who had stayed home for years lost the most money.",
+    "options": [
+     "These are religious and legal claims, and they are given to the wrong sides.",
+     "Right: one stresses safety and choice, the other the weaker promise.",
+     "Both know the figures.",
+     "The change is a matter of record."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-15",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the United States in 2023, 34.4 of each 1,000 previously married men married again, and 18.5 of each 1,000 previously married women (National Center for Family & Marriage Research). How many times as high was the men's rate?",
+   "why": {
+    "correct": "$\\frac{34.4}{18.5} \\approx 1.86$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      34.4,
+      18.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34.4,
+        18.5
+       ]
+      },
+      "why": "That is the difference between the rates. Divide them."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18.5,
+        34.4
+       ]
+      },
+      "why": "You turned the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-16",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these, on average, go with a higher risk of divorce? Select all that apply.",
+   "options": [
+    "Marrying before the age of 20",
+    "Having a college degree",
+    "Low or unsteady income",
+    "Having been married for thirty years"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "These are averages in groups. They tell nobody how a particular marriage will go.",
+    "options": [
+     "Right: early marriages end more often.",
+     "Not right: it goes with a lower risk.",
+     "Right: money strain wears on a couple.",
+     "Not right: most divorces come in the first half of that span."
+    ]
+   }
+  },
+  {
+   "id": "sgy-divorce-remarriage-17",
+   "unit": "family",
+   "topic": "divorce-remarriage",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on rates and new beginnings after a divorce.",
+   "why": {
+    "correct": "Crude means the rough count over all people."
+   },
+   "specific": {
+    "frame": "Divorces for each 1,000 people of any kind give the ___ rate. A divorce at 63 is a ___ divorce. Marrying three times, one spouse after another, is ___.",
+    "slots": {
+     "a": {
+      "label": "Per 1,000 people",
+      "options": [
+       "crude",
+       "refined"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one divides by married people."
+      }
+     },
+     "b": {
+      "label": "At 63",
+      "options": [
+       "gray",
+       "no-fault"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about the legal grounds, not about age."
+      }
+     },
+     "c": {
+      "label": "One after another",
+      "options": [
+       "serial monogamy",
+       "polygamy",
+       "exogamy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That means several spouses at the same time.",
+       "2": "That is marrying outside a group."
+      }
+     }
+    },
+    "model": "Divorces for each 1,000 people of any kind give the crude rate. A divorce at 63 is a gray divorce. Marrying three times, one spouse after another, is serial monogamy."
+   }
+  }
+ ]
+}
