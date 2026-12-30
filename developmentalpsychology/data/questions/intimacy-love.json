@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "intimacy-love-s1": {
+   "kind": "quantitative",
+   "title": "Four couples, three scores",
+   "text": "In an invented study couples rate each part of love from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Average scores of each couple (invented data for practice)",
+    "cols": [
+     "Couple",
+     "Intimacy",
+     "Passion",
+     "Commitment"
+    ],
+    "rows": [
+     [
+      "Imre and Lotte, met three weeks ago",
+      "2",
+      "9",
+      "1"
+     ],
+     [
+      "Osei and Joan, married 41 years",
+      "9",
+      "3",
+      "9"
+     ],
+     [
+      "Karl and Renate, stay together for the house",
+      "2",
+      "1",
+      "8"
+     ],
+     [
+      "Dov and Miriam, married 6 years",
+      "8",
+      "8",
+      "9"
+     ]
+    ]
+   }
+  },
+  "intimacy-love-s2": {
+   "kind": "text",
+   "title": "No answer since noon",
+   "text": "Three people have sent a message to their partner at noon. It is now 4 p.m., and no answer has come.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ileana:</b> “She is in a meeting, I guess. I will hear tonight.” She goes back to work.</p><p><b>Gregor:</b> has written four more messages. “Are you angry? Did I do something?” He has not been able to work since one o'clock.</p><p><b>Thandi:</b> “Fine with me. I do not need to be in touch all day.” When he calls at five and says that he has had a hard day, she changes the subject.</p>"
+  },
+  "intimacy-love-s3": {
+   "kind": "quantitative",
+   "title": "The first ten years",
+   "text": "An invented study asks 120 couples who stayed together at three times. Both scales run from 1 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Average scores of 120 couples (invented data for practice)",
+    "cols": [
+     "Time together",
+     "Longing and excitement",
+     "Warmth and trust"
+    ],
+    "rows": [
+     [
+      "1 year",
+      "8.0",
+      "7.2"
+     ],
+     [
+      "5 years",
+      "6.2",
+      "7.7"
+     ],
+     [
+      "10 years",
+      "5.6",
+      "8.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-intimacy-love-1",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three parts make up love in Robert Sternberg's theory?",
+   "options": [
+    "Trust, money and children",
+    "Looks, luck and the right age for meeting a partner for life",
+    "Id, ego and superego",
+    "Intimacy, passion and commitment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Intimacy here means warmth and trust, not sex.",
+    "options": [
+     "These matter in many homes, but are not his three parts.",
+     "These may start something. They are not the parts of love.",
+     "This is Freud's division of the mind.",
+     "Right: closeness, longing, and the decision to stay."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-2",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which name does Sternberg give to the love of Osei and Joan?",
+   "stimulus": "intimacy-love-s1",
+   "options": [
+    "Infatuation",
+    "Companionate love",
+    "Empty love",
+    "Romantic love, since a marriage of 41 years has something romantic about it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With three parts, each high or low, he gets eight mixtures, from no love at all to all three.",
+    "options": [
+     "This is passion alone. It fits Imre and Lotte.",
+     "Right: high intimacy and commitment, little passion.",
+     "This is commitment alone. It fits Karl and Renate.",
+     "In his scheme romantic love is intimacy and passion without commitment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-3",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Imre wants to marry Lotte next week. What would Sternberg say about their triangle?",
+   "stimulus": "intimacy-love-s1",
+   "options": [
+    "It is complete, since passion is at 9",
+    "It is stable, because passion is the part that lasts longest",
+    "It has one long side; closeness needs time",
+    "It is empty"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It may become a full triangle. After three weeks nobody can know.",
+    "options": [
+     "Two of the three sides are very short.",
+     "Passion rises fast and is the least stable part.",
+     "Right: intimacy grows by talking, sharing and going through things.",
+     "Empty love is commitment without the other two."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-4",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average of the three scores of Dov and Miriam?",
+   "stimulus": "intimacy-love-s1",
+   "why": {
+    "correct": "$\\frac{8 + 8 + 9}{3} = 8.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       8,
+       8,
+       9
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          8,
+          8
+         ]
+        },
+        9
+       ]
+      },
+      "why": "That is the sum. Divide it by 3."
+     },
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         9,
+         3,
+         9
+        ]
+       ]
+      },
+      "why": "You have used the row of Osei and Joan."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-5",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Osei and Joan and also Dov and Miriam have high averages. What does an average hide here?",
+   "stimulus": "intimacy-love-s1",
+   "options": [
+    "Which parts the score is made of",
+    "How many couples were asked",
+    "Whether the scale starts at 0",
+    "That each couple has two people, so that the numbers have to be divided by two once more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also hides whether the two partners agree. A couple with 10 and 2 has the same mean as one with 6 and 6.",
+    "options": [
+     "Right: 7.0 and 8.3 are close, and passion is 3 in one case and 8 in the other.",
+     "The table names four.",
+     "The text gives the scale.",
+     "The scores are averages of the couple already."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-6",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose reaction resembles a secure pattern?",
+   "stimulus": "intimacy-love-s2",
+   "options": [
+    "Ileana's",
+    "Gregor's",
+    "Thandi's, since she stays calm and does not write again",
+    "Nobody's, because attachment ends with childhood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cindy Hazan and Phillip Shaver took up Bowlby's ideas in 1987 and asked adults about love. A little more than half described themselves in the secure way.",
+    "options": [
+     "Right: she trusts that he or she matters, and waits without alarm.",
+     "He fears being left. This is called anxious attachment.",
+     "She stays calm by keeping distance, and backs off when he needs her.",
+     "Partners become attachment figures in adult life."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-7",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What shows an avoidant pattern in Thandi, more than her calm?",
+   "stimulus": "intimacy-love-s2",
+   "options": [
+    "That she sent a message at noon",
+    "That she has a partner",
+    "That she is a woman",
+    "That she turns away when he brings a worry"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Researchers use two scales: worry about being left, and unease with closeness. Secure means low on both.",
+    "options": [
+     "Each of the three did.",
+     "Avoidant people have partners, too.",
+     "Avoidance is not tied to one gender.",
+     "Right: closeness and need make her uneasy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-8",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gregor's partner Femke answers calmly and keeps what she promises, for years. What do long studies suggest?",
+   "stimulus": "intimacy-love-s2",
+   "options": [
+    "Nothing can change, since the pattern was set in the first year of life",
+    "Gregor may become more secure",
+    "Femke will become anxious, too",
+    "Gregor will leave, because people with an anxious pattern get bored with calm partners"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The internal working model from the topic on attachment is a working model. It can be rewritten.",
+    "options": [
+     "Stability from infancy to adulthood is modest.",
+     "Right: steady experience with a partner can change what he expects.",
+     "This may happen in some couples, and is not the usual result.",
+     "No such rule has been found."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-9",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does longing fall from year 1 to year 10?",
+   "stimulus": "intimacy-love-s3",
+   "why": {
+    "correct": "$\\frac{8.0 - 5.6}{8.0} = 30\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8.0,
+        5.6
+       ]
+      },
+      8.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.0,
+        5.6
+       ]
+      },
+      "why": "That is the drop in points. Divide it by 8.0."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          8.0,
+          5.6
+         ]
+        },
+        5.6
+       ]
+      },
+      "why": "Divide by the starting value, 8.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-10",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the two columns show?",
+   "stimulus": "intimacy-love-s3",
+   "options": [
+    "Love disappears after five years",
+    "Both kinds rise together",
+    "Passionate love falls early, companionate love grows",
+    "Longing turns into dislike, and the couples stay together for other reasons, such as money"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Averages again: some couples report strong longing after decades.",
+    "options": [
+     "Warmth rises, and longing stays above the middle of the scale.",
+     "Longing falls from 8.0 to 5.6.",
+     "Right: most of the drop comes in the first years.",
+     "Warmth of 8.0 does not look like dislike."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-11",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The study asked just couples who stayed together. How may this bend the picture?",
+   "stimulus": "intimacy-love-s3",
+   "options": [
+    "It makes warmth look lower than it is",
+    "It makes warmth look as if it grew more than it does",
+    "It has no effect, because they were asked the same questions",
+    "It makes the couples look younger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is selective attrition from Chapter 1, applied to love.",
+    "options": [
+     "The other direction is more likely.",
+     "Right: couples whose warmth sank have left the sample.",
+     "The questions are the same. The people are a selected group.",
+     "Age is not measured here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-12",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts about how people find partners have good support? Select all that apply.",
+   "options": [
+    "Opposites attract in most lasting couples",
+    "People tend to choose partners of similar age, schooling and values",
+    "Being near each other often makes liking more likely",
+    "Looks are without influence on a first date"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Apps have changed where people meet. Couples who met online do about as well as others.",
+    "options": [
+     "Likeness is far more common than contrast.",
+     "Correct: one of the most stable findings about couples.",
+     "Correct: people have to meet, and repeated meeting itself raises liking.",
+     "They matter for first dates, for women and men."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-13",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is self-disclosure that builds closeness? Select all that apply.",
+   "options": [
+    "Telling a stranger on a bus one's whole life in ten minutes",
+    "Asking many questions and saying nothing about oneself",
+    "Posting a photo of one's lunch",
+    "Telling a friend about a fear, after the friend has told one of his"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Arthur Aron let pairs of strangers take turns with questions that became more personal. After 45 minutes they felt closer than pairs with small talk.",
+    "options": [
+     "Too much too soon makes many people pull back.",
+     "This is one-sided.",
+     "Nothing private is shared.",
+     "Correct: private, mutual, step by step."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-14",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Noemi lives alone, sees two friends a week and enjoys her evenings. Hektor shares a house with four people and feels that nobody knows him. Who is lonely, in the sense researchers use?",
+   "options": [
+    "Hektor",
+    "Noemi, since she lives alone",
+    "Both, since neither of them is married",
+    "Neither of them, because young adults have their friends and are not lonely"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lasting loneliness goes with worse sleep, mood and health.",
+    "options": [
+     "Right: loneliness is the gap between the bonds one has and the bonds one wants.",
+     "Living alone is a fact. She does not suffer from it.",
+     "Marriage is not part of the definition.",
+     "Young adults report loneliness at least as often as older ones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-15",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do friendships often thin out between 25 and 40?",
+   "options": [
+    "Friends matter less for health at this age",
+    "People become less likable with age",
+    "Adults find it harder to understand the feelings of a friend than teenagers do",
+    "Moves, jobs and small children take the time that they need"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Friends who meet or call at fixed times keep contact best.",
+    "options": [
+     "They matter through the whole of life.",
+     "No evidence supports this.",
+     "Understanding others improves on average.",
+     "Right: a friendship has no contract that keeps it alive by itself."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-16",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In September a class does not know the new student from Peru. She sits in the same seat by the door each day and says little. In December most of the class rate her as likable, more than students from another class do who see her photo for the first time. Which idea explains this best?",
+   "options": [
+    "Attraction to people like oneself",
+    "Self-disclosure",
+    "The mere exposure effect",
+    "Companionate love, which grows slowly over many months in the same room"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The effect turns round if the first meetings were unpleasant.",
+    "options": [
+     "Nothing is said about likeness.",
+     "She has said little about herself.",
+     "Right: seeing someone again and again makes liking more likely.",
+     "This needs a close bond, not a shared classroom."
+    ]
+   }
+  },
+  {
+   "id": "dvp-intimacy-love-17",
+   "unit": "early-adulthood",
+   "topic": "intimacy-love",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete Erikson's idea.",
+   "why": {
+    "correct": "He thought that identity has to come first. In many lives, women's above all, the two grow together."
+   },
+   "specific": {
+    "frame": "In early adulthood the task is ___. It means being close to another person without ___. The risk is ___.",
+    "slots": {
+     "a": {
+      "label": "Task",
+      "options": [
+       "intimacy",
+       "industry"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the task of the school years."
+      }
+     },
+     "b": {
+      "label": "Without",
+      "options": [
+       "losing oneself",
+       "sharing one's feelings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sharing feelings is part of closeness."
+      }
+     },
+     "c": {
+      "label": "Risk",
+      "options": [
+       "isolation",
+       "stagnation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the risk of midlife."
+      }
+     }
+    },
+    "model": "In early adulthood the task is intimacy. It means being close to another person without losing oneself. The risk is isolation."
+   }
+  }
+ ]
+}
