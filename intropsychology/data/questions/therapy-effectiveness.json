@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "therapy-effectiveness-s1": {
+   "kind": "quantitative",
+   "title": "How many people respond?",
+   "text": "Researchers combined 441 trials with 33,881 patients. \"Response\" means that symptoms fell by at least half.",
+   "source": "Cuijpers and colleagues, World Psychiatry, 2024",
+   "table": {
+    "caption": "Response to psychotherapy",
+    "cols": [
+     "Disorder",
+     "Share who responded to a talking treatment"
+    ],
+    "rows": [
+     [
+      "Major depressive disorder",
+      "42%"
+     ],
+     [
+      "PTSD",
+      "38%"
+     ],
+     [
+      "Panic disorder",
+      "38%"
+     ],
+     [
+      "Generalized anxiety disorder",
+      "36%"
+     ],
+     [
+      "Social anxiety disorder",
+      "32%"
+     ],
+     [
+      "Borderline personality disorder",
+      "24%"
+     ]
+    ]
+   }
+  },
+  "therapy-effectiveness-s2": {
+   "kind": "quantitative",
+   "title": "Three kinds of waiting",
+   "text": "In an invented trial, 300 adults with depression are assigned by chance to three groups. After four months the researchers count who has responded.",
+   "invented": true,
+   "table": {
+    "caption": "Response after four months (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Responded"
+    ],
+    "rows": [
+     [
+      "Waiting list",
+      "100",
+      "16"
+     ],
+     [
+      "Friendly talks with a student, no method",
+      "100",
+      "30"
+     ],
+     [
+      "Tested therapy",
+      "100",
+      "46"
+     ]
+    ]
+   }
+  },
+  "therapy-effectiveness-s3": {
+   "kind": "quantitative",
+   "title": "The bond",
+   "text": "A review combined 295 studies with more than 30,000 clients. It asked how the alliance between client and therapist goes together with the result.",
+   "source": "Flückiger and colleagues, Psychotherapy, 2018",
+   "table": {
+    "caption": "Alliance and outcome (rounded)",
+    "cols": [
+     "Setting",
+     "Correlation of alliance and outcome"
+    ],
+    "rows": [
+     [
+      "Face to face",
+      "0.28"
+     ],
+     [
+      "By internet",
+      "0.28"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-therapy-effectiveness-1",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of 250 people with depression in such a treatment, how many would you expect to respond?",
+   "stimulus": "therapy-effectiveness-s1",
+   "why": {
+    "correct": "$250 \\times 0.42 = 105$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      0.42
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        250,
+        0.58
+       ]
+      },
+      "why": "These are the people who would not respond."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-2",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reader says, \"42 percent! So therapy fails for 58 percent.\" What does the word \"response\" hide?",
+   "stimulus": "therapy-effectiveness-s1",
+   "options": [
+    "Trials count therapists and not patients",
+    "The people were not really depressed",
+    "Those who respond are cured",
+    "A gain of 40 percent counts as none"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The authors themselves say that the results are good and not good enough.",
+    "options": [
+     "They count patients.",
+     "They took part because they had the disorder.",
+     "A person with half of the symptoms may still be ill.",
+     "Right: the line is drawn at half. Many below it feel better, and others need more time or another treatment."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-3",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What has to be added to such a table before you can say that therapy <i>causes</i> the improvement?",
+   "stimulus": "therapy-effectiveness-s1",
+   "options": [
+    "The number of sessions per week",
+    "The year in which each trial was done",
+    "The names of the therapists",
+    "The share who respond without it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Improved after therapy is not the same as improved because of it.",
+    "options": [
+     "This is useful for planning, not for this question.",
+     "It helps to judge a trial. It does not give a comparison.",
+     "They would not show a cause.",
+     "Right: in these trials the control groups did worse for all the disorders in the review except borderline personality disorder, where the difference was not clear."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-4",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compared with the waiting list, how many people have to be treated so that one more responds? Round to one decimal place.",
+   "stimulus": "therapy-effectiveness-s2",
+   "why": {
+    "correct": "The gap is $46 - 16 = 30$ points. $100/30 = 3.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          46,
+          16
+         ]
+        }
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        46,
+        16
+       ]
+      },
+      "why": "This is the gap in points. Divide 100 by it."
+     },
+     {
+      "from": {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          100,
+          16
+         ]
+        },
+        2
+       ]
+      },
+      "why": "This compares the therapy with the friendly talks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-5",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the 16 people on the waiting list show?",
+   "stimulus": "therapy-effectiveness-s2",
+   "options": [
+    "An error in the count",
+    "The placebo effect of a pill",
+    "That waiting is a treatment",
+    "Natural recovery"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without this group, the therapy would get credit for all 46.",
+    "options": [
+     "Some recovery without treatment is expected.",
+     "Nobody got a pill.",
+     "Compared with the other groups, waiting did worst.",
+     "Right: many episodes ease with time, and very bad weeks tend to be followed by better ones."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-6",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the middle group tell us?",
+   "stimulus": "therapy-effectiveness-s2",
+   "options": [
+    "Friendly talks do harm",
+    "A method is not needed",
+    "Students are better than therapists",
+    "Attention helps, and the method adds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If you want to know what a method adds, compare it with friendly attention and not just with waiting.",
+    "options": [
+     "30 is more than 16.",
+     "46 is clearly more than 30.",
+     "The students’ group did less well.",
+     "Right: 14 points come with friendly talks and 16 more with the tested therapy."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-7",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How strong is the link?",
+   "stimulus": "therapy-effectiveness-s3",
+   "options": [
+    "Zero",
+    "Nearly perfect",
+    "Negative",
+    "Moderate and positive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is one of the steadiest findings in this field. It holds in each school of therapy.",
+    "options": [
+     "0.28 across 295 studies is no accident.",
+     "That would be close to 1.",
+     "The number is positive.",
+     "Right: a better bond goes with a better result, and many other things matter, too."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-8",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is surprising about the second row?",
+   "stimulus": "therapy-effectiveness-s3",
+   "options": [
+    "Online clients improve twice as much as others",
+    "Internet therapy has no therapist",
+    "A screen does not weaken the link",
+    "There is no bond online"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The number of online studies was much smaller, 23, so the figure is less certain.",
+    "options": [
+     "The table does not compare how much people improve.",
+     "In these studies there was one.",
+     "Right: many had expected that one has to share a room.",
+     "Then the link would be missing."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-9",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does a good bond cause a good result?",
+   "stimulus": "therapy-effectiveness-s3",
+   "options": [
+    "Yes, a correlation from 295 studies proves it",
+    "Perhaps, and the reverse as well",
+    "No, since the link is not perfect",
+    "No, since bonds are not a thing one can measure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For the client the advice is the same: if the bond does not feel right, say so or change.",
+    "options": [
+     "Many correlations are still correlations.",
+     "Right: the arrow can go both ways. Studies that measure session by session suggest that both happen.",
+     "A cause need not be the only one.",
+     "Short questionnaires for clients do it rather well."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-10",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by common factors?",
+   "options": [
+    "Genes that relatives share",
+    "Disorders that most people have",
+    "What most good therapies share",
+    "Mistakes that beginners in therapy tend to make in the first year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "They explain why therapies with quite different theories can give similar results.",
+    "options": [
+     "This belongs to a different topic.",
+     "The word is about treatments and not about illnesses.",
+     "Right: a trusting relationship, hope, an explanation that makes sense, and practice.",
+     "Common factors are helpful."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-11",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial finds that a new therapy beats a waiting list. Which questions should a careful reader ask before calling it better than what we have? Select all that apply.",
+   "options": [
+    "Would it beat another tested therapy?",
+    "Does the name sound modern?",
+    "Do the gains last a year?",
+    "Did the inventor write a popular book?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Effects are often largest when the inventors of a therapy test it themselves.",
+    "options": [
+     "Right: beating a waiting list is the lowest bar.",
+     "A name is not a result.",
+     "Right: many trials stop at the last session.",
+     "Sales say nothing about effect. If the inventor ran the trial, this does call for a repeat by others."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-12",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a review of response rates, 38% of people with PTSD responded. Of 400 people who begin, how many will need a further step, if all who do not respond need one?",
+   "why": {
+    "correct": "$400 \\times 0.38 = 152$ respond. $400 - 152 = 248$ do not."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.38
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.38
+       ]
+      },
+      "why": "These are the people who responded."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-13",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Explain the \"dodo bird\" debate.",
+   "why": {
+    "correct": "The name comes from Alice in Wonderland, where the dodo says that all have won and all must have prizes."
+   },
+   "specific": {
+    "frame": "In many comparisons, two real therapies do {a}. One side says that {b} does the work. The other side points to disorders such as OCD, where {c}.",
+    "slots": {
+     "a": {
+      "label": "Comparisons",
+      "options": [
+       "about equally well",
+       "nothing at all",
+       "harm in most cases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both do better than waiting.",
+       "2": "Some people get worse, but they are a minority."
+      }
+     },
+     "b": {
+      "label": "First side",
+      "options": [
+       "what therapies share",
+       "the length of the couch",
+       "the price"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is a joke and not a factor.",
+       "2": "Price does not explain it."
+      }
+     },
+     "c": {
+      "label": "Second side",
+      "options": [
+       "certain methods work better",
+       "no method works",
+       "friendly talk is enough"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Exposure and response prevention works well.",
+       "2": "For OCD it does little."
+      }
+     }
+    },
+    "model": "About equally well. What therapies share does the work. Certain methods work better."
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-14",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"My aunt drank celery juice for a month, and her depression went away.\" Which explanation does <i>not</i> need the juice?",
+   "options": [
+    "The juice cleaned her blood",
+    "Episodes often pass with time",
+    "Celery contains a natural antidepressant",
+    "She drank too little of it before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hope and a daily routine may have helped as well. That is fine, but it is not celery.",
+    "options": [
+     "This would need the juice as well.",
+     "Right: and she began when she felt worst, so she was likely to improve anyway.",
+     "This would need the juice, and there is no evidence for it.",
+     "This also gives the credit to the juice."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-15",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "EMDR asks people to recall a terrible event while their eyes follow a moving finger. It helps with PTSD. Studies that leave out the eye movements find results that are nearly as good. What follows?",
+   "options": [
+    "The safe return to the memory may do most",
+    "EMDR does not work",
+    "Eye movements heal memories by themselves in most people",
+    "PTSD goes away by itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That a treatment works and that its explanation is right are two different claims.",
+    "options": [
+     "Right: this part it shares with exposure. If the eye movements add something is still debated.",
+     "It does. The question is why.",
+     "This is the claim that such studies put in doubt.",
+     "The people in the control groups improved less."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-16",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sami’s therapist knows a method with good evidence. Sami, a night nurse and a believer, wants to include prayer and can come just twice a month. What would evidence-based practice do?",
+   "options": [
+    "Follow the manual to the letter",
+    "Send him away until he has time",
+    "Fit the method to his life",
+    "Drop the method and do what feels right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Meta-analyses find that respecting a client’s wishes lowers the number of people who quit.",
+    "options": [
+     "Research is one of three legs.",
+     "He needs help now, and there are ways.",
+     "Right: research, experience and the person belong together.",
+     "This leaves out the research."
+    ]
+   }
+  },
+  {
+   "id": "ips-therapy-effectiveness-17",
+   "unit": "treatment",
+   "topic": "therapy-effectiveness",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Can therapy do harm?",
+   "options": [
+    "Yes, most clients get worse",
+    "No, talking is harmless",
+    "Yes, in a small share of clients",
+    "No, since therapists have a license"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good therapists ask, \"Is this helping?\", and change the plan if it is not.",
+    "options": [
+     "Most improve.",
+     "Forced talks right after a disaster and digging for lost memories have hurt people.",
+     "Right: about one in ten or twenty gets worse, sometimes because of life, sometimes because of the therapy. Regular short questionnaires help to notice it in time.",
+     "A license is a protection and no guarantee."
+    ]
+   }
+  }
+ ]
+}
