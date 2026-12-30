@@ -2,24 +2,24 @@
  "stimuli": {
   "surveys-sampling-soc-s1": {
    "kind": "quantitative",
-   "title": "Who rides the night bus?",
-   "text": "A city wants to know what its 3,000 regular night bus riders need. A student stands at the campus stop and questions the first 100 riders who come by.",
+   "title": "What do the swimmers want?",
+   "text": "A city pool has 3,000 members and some money to spend. An assistant stands by the shallow end on a Saturday afternoon and questions the first 100 members who come by.",
    "invented": true,
    "table": {
-    "caption": "Night bus riders (invented data for practice)",
+    "caption": "Members of a city pool (invented data for practice)",
     "cols": [
      "Group",
-     "All regular riders",
-     "Riders questioned at the campus stop"
+     "All members",
+     "Members questioned by the shallow end"
     ],
     "rows": [
      [
-      "Night shift workers",
+      "Lap swimmers, mostly before work",
       "1,200",
       "18"
      ],
      [
-      "Students",
+      "Parents who bring children",
       "900",
       "71"
      ],
@@ -109,7 +109,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of all regular night riders are night shift workers?",
+   "q": "What percent of all pool members are lap swimmers?",
    "stimulus": "surveys-sampling-soc-s1",
    "why": {
     "correct": "$\\frac{1200}{3000} = 0.40$, or 40%."
@@ -129,7 +129,7 @@
     "mistakes": [
      {
       "value": 18,
-      "why": "That is their share of the student's sample. Use the column for all riders."
+      "why": "That is their share of the assistant's sample. Use the column for all members."
      }
     ]
    }
@@ -142,10 +142,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The city plans a stratified sample of 250 riders in which each group has the same share as among all riders. How many night shift workers should it include?",
+   "q": "The pool plans a stratified sample of 250 in which each group has the same share as among all members. How many lap swimmers should it include?",
    "stimulus": "surveys-sampling-soc-s1",
    "why": {
-    "correct": "Night shift workers are 40% of riders, and 40% of 250 is 100."
+    "correct": "Lap swimmers are 40% of members, and 40% of 250 is 100."
    },
    "numeric": {
     "from": {
@@ -168,7 +168,7 @@
     "mistakes": [
      {
       "value": 45,
-      "why": "You used 18%, the share in the campus sample. The plan should follow the shares among all riders."
+      "why": "You used 18%, their share of those questioned by the shallow end. The plan should follow the shares among all members."
      },
      {
       "from": {
@@ -191,21 +191,21 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "The student decides to stay at the campus stop until 1,000 riders have answered. What will this do?",
+   "q": "The assistant decides to stay by the shallow end until 1,000 members have answered. What will this do?",
    "stimulus": "surveys-sampling-soc-s1",
    "options": [
     "It will turn the sample into a random one",
     "It will repeat the same tilt on a larger scale",
-    "It will make the sample match the riders of the whole city",
+    "It will make the sample match the membership as a whole",
     "It will remove the tilt, because large samples correct themselves"
    ],
    "correct": 1,
    "why": {
     "correct": "Who can get into the sample matters more than how many do.",
     "options": [
-     "Chance still does not decide who is asked. The place does.",
-     "Right: students will still be about seven in ten of those questioned.",
-     "More people from one stop do not bring in riders who use other stops.",
+     "Chance still does not decide who is asked. The place and the hour do.",
+     "Right: parents will still be about seven in ten of those questioned.",
+     "More people from one spot do not bring in those who swim at dawn.",
      "Size shrinks chance error. It does nothing about a one-sided source."
     ]
    }
@@ -218,21 +218,21 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Asked at the campus stop, 80% want a later last bus. What may the student claim?",
+   "q": "Of those questioned, 80% want a water slide. What may the assistant claim?",
    "stimulus": "surveys-sampling-soc-s1",
    "options": [
-    "Most of the riders questioned at that stop want a later bus",
-    "Most night riders in the city want a later bus",
-    "Exactly 80% of students in the city want a later bus",
-    "The city should run a later bus"
+    "Most members questioned there that afternoon want a slide",
+    "Most members of the pool want a water slide",
+    "Exactly 80% of parents who use the pool want a water slide",
+    "The city should build a slide"
    ],
    "correct": 0,
    "why": {
     "correct": "A convenience sample can suggest questions. It cannot describe everyone.",
     "options": [
      "Right: the claim stays with the people who were asked.",
-     "Night shift workers are 40% of riders and 18% of this sample. They may want something else.",
-     "Nonstudents were asked too, and only students at one stop.",
+     "Lap swimmers are 40% of members and 18% of this sample. They may want something else.",
+     "Others were asked too, and only parents who came on one afternoon.",
      "That is a decision about money and goals. The survey gives one piece of evidence, and a weak one."
     ]
    }
