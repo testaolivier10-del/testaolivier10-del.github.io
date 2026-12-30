@@ -38,3 +38,7 @@ Doubts for a person, one line each.
 - Nutrition 8.11 and 8.12 (underweight, eating disorders): written without numbers or cases about intake. A clinician should read both before launch, and the help lines (988; SAMHSA 1-800-662-4357 in 7.7) should be checked on that day.
 - Nutrition 8.9 and 8.10: trial results of weight programs, medicines and surgery are told as evidence, without doses or advice. Please read the wording once; the drug approvals are dated December 2026.
 - Nutrition chapters 7 and 8: facts written from memory are listed in the two self reports.
+- Sociology 12.4 and 13.2: call or open each help line (911, 988, 1-800-799-7233, 88788, 1-800-656-4673, 1-800-677-1116) before launch; the numbers were written from general knowledge.
+- Sociology 12.1, 12.5 and 12.6: gender identity, same-sex marriage and queer theory are told as positions, no side taken. Please read the wording once. The counts of countries in 12.5 change often.
+- Sociology 13.2 and 13.4: one short paragraph on help in dying (with 988), and one line on sterilization laws. Please read the wording once.
+- Sociology chapters 12 and 13: theorists' dates and findings written from general knowledge are listed in the two self reports.
