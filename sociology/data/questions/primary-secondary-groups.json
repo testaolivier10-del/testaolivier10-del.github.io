@@ -1,0 +1,595 @@
+{
+ "stimuli": {
+  "primary-secondary-groups-s1": {
+   "kind": "quantitative",
+   "title": "Stairwell C",
+   "text": "A sociology student asks everyone in one apartment stairwell about the other people in it. The building has just started a shared tool closet run by the tenants.",
+   "invented": true,
+   "table": {
+    "caption": "One stairwell, two visits (invented data for practice)",
+    "cols": [
+     "",
+     "Before the closet",
+     "One year later"
+    ],
+    "rows": [
+     [
+      "Adults in the stairwell",
+      "40",
+      "40"
+     ],
+     [
+      "Know the first name of five or more neighbors",
+      "6",
+      "26"
+     ],
+     [
+      "Say \"we\" when they talk about the stairwell",
+      "4",
+      "22"
+     ],
+     [
+      "Meet at least once a month",
+      "0",
+      "18"
+     ]
+    ]
+   }
+  },
+  "primary-secondary-groups-s2": {
+   "kind": "text",
+   "title": "Three phone calls",
+   "text": "Read what Daria did on the day her car broke down. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>4:10 p.m.</b> Daria calls her sister. ‘I'm stuck.' Her sister does not ask what it costs or how long it takes. She gets her keys.<br><b>4:25 p.m.</b> Daria calls the accounting office where she works. ‘Employee 0417. I can't finish the Hall file today.' A voice she does not know says: ‘Noted. Please send the form.'<br><b>5:00 p.m.</b> Her sister's car passes a sign: 1 MILE TO THE LAKE RUNNERS' CLUBHOUSE. Daria does not belong to the club. ‘I want to be as fast as they are,' she says. ‘Next to them I feel like a snail.'"
+  },
+  "primary-secondary-groups-s3": {
+   "kind": "quantitative",
+   "title": "Two choirs, one bus",
+   "text": "Two choirs share a bus to a festival. Each singer gets ten snack bars to hand out to any five singers on the bus who are not friends of theirs. An observer counts where the bars go.",
+   "invented": true,
+   "table": {
+    "caption": "Who got the snack bars? (invented data for practice)",
+    "cols": [
+     "Bars given by",
+     "To the same choir",
+     "To the other choir"
+    ],
+    "rows": [
+     [
+      "Harbor Choir (30 singers)",
+      "213",
+      "87"
+     ],
+     [
+      "Hill Choir (30 singers)",
+      "192",
+      "108"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-primary-secondary-groups-1",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the people in a social group have that the people in an elevator lack?",
+   "options": [
+    "Repeated contact and a sense of \"we\"",
+    "A place where they are together at the same moment in time",
+    "A written list of members",
+    "The same age or the same job"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two tests: do they deal with each other, and do they feel that they belong together?",
+    "options": [
+     "Right: riders share a space for a minute and then part.",
+     "The riders have that too, so it cannot be the difference.",
+     "A family is a group and has no list.",
+     "People can share a trait and never meet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-2",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the adults said \"we\" about the stairwell after a year?",
+   "stimulus": "primary-secondary-groups-s1",
+   "why": {
+    "correct": "$\\frac{22}{40} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      22,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the number of adults. Divide it by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-3",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the share who know five or more first names rise?",
+   "stimulus": "primary-secondary-groups-s1",
+   "why": {
+    "correct": "From $\\frac{6}{40} = 15\\%$ to $\\frac{26}{40} = 65\\%$: a rise of 50 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        26,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        6,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the rise in people. Turn each count into a percent of 40 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-4",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits the stairwell before the closet opened?",
+   "stimulus": "primary-secondary-groups-s1",
+   "options": [
+    "A primary group whose members had grown apart over the years",
+    "A category of tenants, hardly a group",
+    "An aggregate, because they had gathered in one spot",
+    "A secondary group, because it had a clear purpose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same 40 people can be a category one year and close to a group the next.",
+    "options": [
+     "Nothing suggests that they were ever close.",
+     "Right: they shared an address, with almost no contact and little \"we\".",
+     "They were not gathered. They were spread over their own homes.",
+     "The shared purpose came with the closet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-5",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The student writes: \"The closet turned strangers into a group.\" What is the main weakness of this claim?",
+   "stimulus": "primary-secondary-groups-s1",
+   "options": [
+    "No similar stairwell without a closet was studied",
+    "Forty adults are too few to work out a percent",
+    "The answers were given by the tenants themselves",
+    "A sense of belonging is an opinion, so it is beyond the reach of research"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before and after is not enough. A control group would show what a year alone does.",
+    "options": [
+     "Right: something else that year may have brought people together, such as a broken boiler.",
+     "Percents can be worked out. The trouble is the missing comparison.",
+     "Asking is a fair way to learn whether people say \"we\".",
+     "The student studied it by how people talk and how often they meet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-6",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of group do Daria and her sister form?",
+   "stimulus": "primary-secondary-groups-s2",
+   "options": [
+    "A secondary group",
+    "A reference group and nothing else",
+    "An aggregate",
+    "A primary group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Charles Horton Cooley named the primary group in 1909.",
+    "options": [
+     "That would fit the office, where a task holds people together.",
+     "Her sister may be one too, but the passage shows a close personal tie.",
+     "They are bound by much more than being in one place.",
+     "Right: the tie is personal, and the help comes without a price."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-7",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which detail best marks the office as a secondary group?",
+   "stimulus": "primary-secondary-groups-s2",
+   "options": [
+    "The person at the office is calm and polite about it",
+    "The office is farther away than her sister",
+    "She gives a number and is asked for a form",
+    "She calls it second, after her sister"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a secondary group each member can be replaced. In a primary group that is hardly possible.",
+    "options": [
+     "People in secondary groups can be friendly or rude.",
+     "Distance does not make the difference.",
+     "Right: she is dealt with through her part in the work, not as a whole person.",
+     "\"Secondary\" is not about the order of the calls."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-8",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the Lake Runners to Daria?",
+   "stimulus": "primary-secondary-groups-s2",
+   "options": [
+    "An in-group, because she admires them",
+    "A reference group that she does not belong to",
+    "A primary group she hopes to win over",
+    "A social category of fast people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A reference group can be one you belong to, one you want to join or one you want to avoid.",
+    "options": [
+     "An in-group is one that she belongs to.",
+     "Right: she measures herself by them all the same.",
+     "She has no personal tie to them so far.",
+     "They are a club with members. For Daria they are also a yardstick."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-9",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Daria runs a mile in 8 minutes. The club average is 6:30. At her office most people cannot run a mile. What does this suggest about her feeling like a snail?",
+   "stimulus": "primary-secondary-groups-s2",
+   "options": [
+    "It depends on the group she compares herself with",
+    "It is a mistake, since 8 minutes is a fast time for any adult",
+    "It shows a lack of confidence that began in her childhood",
+    "It proves that clubs do harm to the people outside them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "How we judge ourselves often says as much about the comparison as about us.",
+    "options": [
+     "Right: next to her coworkers the same time would feel fast.",
+     "Fast and slow have no meaning until you say compared with whom.",
+     "The passage gives no hint of that, and the comparison is enough to explain it.",
+     "One feeling on one day proves nothing of the kind."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-10",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bars given by Harbor singers went to their own choir?",
+   "stimulus": "primary-secondary-groups-s3",
+   "why": {
+    "correct": "$213 + 87 = 300$ bars, and $\\frac{213}{300} = 71\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      213,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        87,
+        300
+       ]
+      },
+      "why": "That is the share that went to the other choir."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-11",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the table show?",
+   "stimulus": "primary-secondary-groups-s3",
+   "options": [
+    "The Harbor Choir disliked the Hill Choir",
+    "The Hill Choir gave away fewer bars in total",
+    "Both choirs favored their in-group",
+    "Singers handed out the bars by chance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Favoring \"us\" does not require hating \"them\". The two can come apart.",
+    "options": [
+     "Giving more to your own side is possible without dislike for the other.",
+     "Both gave away 300.",
+     "Right: each gave its own side more than half of the bars.",
+     "By chance the shares would come out near one half each."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-12",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Halfway, the bus gets stuck in mud and both choirs must push together. What would the classic summer camp study by Muzafer Sherif lead you to expect?",
+   "stimulus": "primary-secondary-groups-s3",
+   "options": [
+    "More rivalry, since any contact between two groups feeds conflict",
+    "Less of an \"us and them\" feeling after the push",
+    "No change, since people are born with their loyalties",
+    "The two choirs would each choose a new leader"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In 1954 Sherif's team watched two groups of boys become rivals at a camp in Oklahoma and then work together on tasks that neither could do alone.",
+    "options": [
+     "Contact in a contest did that at the camp. Shared goals did the opposite.",
+     "Right: a goal that takes both sides tends to weaken the line between them.",
+     "At the camp the loyalties were a few days old and shifted within weeks.",
+     "That is not what the study was about."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-13",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A book club met in a rented room for ten years. Its members now care for each other's children and spend holidays together. What happened?",
+   "options": [
+    "A secondary group took on the features of a primary group",
+    "A primary group became a secondary group",
+    "An aggregate turned into a social category",
+    "It stayed a secondary group, since it was founded for a purpose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two types are ends of a scale, and groups move along it.",
+    "options": [
+     "Right: ties that began with a task became personal.",
+     "It went the other way, from the books to the people.",
+     "They were a group with a purpose from the start.",
+     "How it began does not fix what it becomes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-14",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a flood, riders who had shared a train for years without speaking spent nine hours stuck in one car. They now sit together each morning and ask about each other's families. Which change took place?",
+   "options": [
+    "A social category became an out-group",
+    "A primary group turned into an aggregate for a day",
+    "A reference group became an in-group with rules",
+    "An aggregate became a group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An event that forces people to deal with each other can start a group.",
+    "options": [
+     "No one set them apart as \"them\".",
+     "They hardly knew each other before.",
+     "They were not measuring themselves by each other.",
+     "Right: contact and a sense of \"we\" were added to a shared place."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-15",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are social groups, as sociologists use the word? Select all that apply.",
+   "options": [
+    "A band that rehearses on Tuesdays",
+    "The left-handed people of Ohio",
+    "The people waiting at a red light",
+    "Four cousins who talk online every week"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask about contact and belonging, not about the number of people.",
+    "options": [
+     "Right: its members meet, share a goal and say \"we\".",
+     "Not right: they share a trait. That is a social category.",
+     "Not right: they share a place for a moment. That is an aggregate.",
+     "Right: contact and belonging do not need one room."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-16",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence describes a reference group at work? Select all that apply.",
+   "options": [
+    "Nora plans her savings by what the families on her street seem to save",
+    "Nora rides the elevator with six people from other floors",
+    "Nora's mother lends her money for a dentist",
+    "Nora sorts the mail with four coworkers each morning"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Look for comparison: someone takes a group's standard and holds it up to themselves.",
+    "options": [
+     "Right: the street is her yardstick.",
+     "Not right: they are an aggregate.",
+     "Not right: this shows the support of a primary group.",
+     "Not right: this is work in a secondary group."
+    ]
+   }
+  },
+  {
+   "id": "sgy-primary-secondary-groups-17",
+   "unit": "groups-organizations",
+   "topic": "primary-secondary-groups",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the contrast.",
+   "why": {
+    "correct": "Most of us live in both kinds every day."
+   },
+   "specific": {
+    "frame": "A primary group is held together by ___. A secondary group is held together by ___. In a secondary group people know each other mainly ___.",
+    "slots": {
+     "a": {
+      "label": "Primary group",
+      "options": [
+       "personal ties",
+       "a contract"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A contract fits an employer or a landlord, not a family dinner."
+      }
+     },
+     "b": {
+      "label": "Secondary group",
+      "options": [
+       "a task or goal",
+       "affection for its own sake"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the mark of a primary group."
+      }
+     },
+     "c": {
+      "label": "How people are known",
+      "options": [
+       "by the part they play",
+       "as whole persons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That takes time and closeness, as in a primary group."
+      }
+     }
+    },
+    "model": "A primary group is held together by personal ties. A secondary group is held together by a task or goal. In a secondary group people know each other mainly by the part they play."
+   }
+  }
+ ]
+}

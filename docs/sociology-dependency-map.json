@@ -822,7 +822,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "primary secondary and reference groups explained"
   },
@@ -3801,6 +3804,84 @@
    "dependsOn": [
     "culture",
     "values-culture"
+   ]
+  },
+  {
+   "id": "social-group",
+   "term": "social group",
+   "aliases": [],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "society",
+    "norm"
+   ]
+  },
+  {
+   "id": "aggregate",
+   "term": "aggregate",
+   "aliases": [],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "social-group"
+   ]
+  },
+  {
+   "id": "social-category",
+   "term": "social category",
+   "aliases": [],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "social-group"
+   ]
+  },
+  {
+   "id": "primary-group",
+   "term": "primary group",
+   "aliases": [],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "social-group"
+   ]
+  },
+  {
+   "id": "secondary-group",
+   "term": "secondary group",
+   "aliases": [],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "social-group",
+    "primary-group"
+   ]
+  },
+  {
+   "id": "in-group",
+   "term": "in-group",
+   "aliases": [
+    "ingroup"
+   ],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "social-group"
+   ]
+  },
+  {
+   "id": "out-group",
+   "term": "out-group",
+   "aliases": [
+    "outgroup"
+   ],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "in-group"
+   ]
+  },
+  {
+   "id": "reference-group",
+   "term": "reference group",
+   "aliases": [],
+   "taughtIn": "primary-secondary-groups",
+   "dependsOn": [
+    "social-group"
    ]
   }
  ],
