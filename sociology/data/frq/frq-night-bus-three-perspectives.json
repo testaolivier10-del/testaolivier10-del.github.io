@@ -1,0 +1,180 @@
+{
+ "id": "frq-night-bus-three-perspectives",
+ "type": "problem",
+ "points": 10,
+ "title": "The night bus, seen from three sides",
+ "units": [
+  "theories"
+ ],
+ "topics": [
+  "comparing-theories",
+  "functionalism",
+  "conflict-theory",
+  "symbolic-interactionism",
+  "exchange-rational-choice"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "After the night bus",
+  "invented": true,
+  "text": "A city stopped its night bus \"to save money\". The company that runs the buses, the owners of shops, and the city council had met three times before the decision. A driver who worked the route for years says, \"It was the only bus where people said good night to each other. The nurses kept a seat for the baker.\" A year later the city counts what the former night riders do now.",
+  "table": {
+   "caption": "Former night riders, one year later (invented data for practice)",
+   "cols": [
+    "Group",
+    "Night riders before",
+    "Changed or lost a job because of the hours"
+   ],
+   "rows": [
+    [
+     "Workers on night shifts",
+     "420",
+     "147"
+    ],
+    [
+     "Students and visitors",
+     "280",
+     "14"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For each group, give the percent who changed or lost a job. Then say in one sentence what the comparison shows.",
+   "rubric": [
+    {
+     "point": "35% of the night-shift workers and 5% of the students and visitors.",
+     "accept": [
+      "147/420 and 14/280 as percents"
+     ]
+    },
+    {
+     "point": "The burden of the change fell mostly on people who work at night.",
+     "accept": [
+      "the share is seven times as high for night-shift workers"
+     ]
+    }
+   ],
+   "sample": "The shares are $\\frac{147}{420} = 35\\%$ and $\\frac{14}{280} = 5\\%$. The change hit people who work at night far harder than the other riders: their share is seven times as high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       147,
+       420
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 147,
+       "why": "That is the number of workers. Divide by the 420 who rode before."
+      },
+      {
+       "value": 21,
+       "why": "You divided by all 700 riders. Use the 420 night-shift workers."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain the decision as a conflict theorist would. Use one detail about who took part and one about who carries the cost.",
+   "rubric": [
+    {
+     "point": "Groups with different interests and unequal power: the bus company, shop owners and council met, and the riders were not there.",
+     "accept": [
+      "the riders had no say",
+      "the interests of night workers were not represented"
+     ]
+    },
+    {
+     "point": "The cost falls on those with less power: night-shift workers lost jobs so that others could save money.",
+     "accept": [
+      "35% of the night workers paid the price"
+     ]
+    }
+   ],
+   "sample": "The city, the bus company and the shop owners have an interest in saving money, and they were in the room. The night-shift workers want to get to work, and nobody spoke for them. So the decision served those with more power, and the cost landed on the workers: 35% changed or lost a job."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name one latent function of the night bus and one dysfunction of ending it. Explain why each term fits.",
+   "rubric": [
+    {
+     "point": "Latent function: it brought night workers together, or gave them people who looked out for them. Nobody had planned that.",
+     "accept": [
+      "a place to know others",
+      "an unplanned service that people valued"
+     ]
+    },
+    {
+     "point": "Dysfunction: a harmful effect on the system or on a group, such as hospitals and bakeries losing night staff.",
+     "accept": [
+      "workers lose jobs",
+      "employers cannot fill night shifts"
+     ]
+    }
+   ],
+   "sample": "A latent function was the company that riders gave one another: they said good night and kept seats. The city ran the bus for transport, so this effect was not planned. A dysfunction of ending the bus is that hospitals and bakeries lose night staff, which disturbs services that the whole city needs."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What would a symbolic interactionist study in the driver's words? Give one question and one way to find an answer.",
+   "rubric": [
+    {
+     "point": "A question about meaning, such as what keeping a seat for the baker stood for among the riders.",
+     "accept": [
+      "what the bus meant to them",
+      "how riders showed that they belonged"
+     ]
+    },
+    {
+     "point": "A method that reaches meaning: talking with former riders and the driver, or riding a similar bus and watching.",
+     "accept": [
+      "long open conversations",
+      "observing greetings and seats"
+     ]
+    }
+   ],
+   "sample": "The question could be: what did it mean to the riders to keep a seat for the baker? It may have said \"you belong here\". To find out, talk with the nurses, the baker and the driver, or ride a night bus in another city for some weeks and note who greets whom and what follows."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A council member says, \"Those workers would have changed jobs anyway.\" A union says, \"They changed because the bus was gone.\" Describe a comparison that would help to decide, and say what each side expects to see.",
+   "rubric": [
+    {
+     "point": "A fair comparison: night-shift workers in a similar city that kept its night bus, over the same year.",
+     "accept": [
+      "night workers in the same city who never used the bus",
+      "the rate of job changes among the same workers in the year before"
+     ]
+    },
+    {
+     "point": "Different predictions: if the council member is right, the share is about 35% there too; if the union is right, it is clearly lower.",
+     "accept": [
+      "any clear statement of what each side expects"
+     ]
+    }
+   ],
+   "sample": "Take a similar city that kept its night bus and count how many night-shift workers changed or lost a job in the same year. If the council member is right, the share there should be close to 35% as well. If the union is right, it should be clearly lower."
+  }
+ ]
+}
