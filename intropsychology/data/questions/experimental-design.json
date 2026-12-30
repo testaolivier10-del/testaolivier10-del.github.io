@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "experimental-design-s1": {
+   "kind": "quantitative",
+   "title": "Does handwriting help memory for names?",
+   "text": "Researchers assign 90 adults at random to three groups. All hear the same 20 names at the same speed in the same room. One group writes each name by hand, one types it, and one only listens. A day later, all try to recall the names.",
+   "invented": true,
+   "table": {
+    "caption": "Names recalled a day later (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Average names recalled"
+    ],
+    "rows": [
+     [
+      "Writes by hand",
+      "30",
+      "9.0"
+     ],
+     [
+      "Types",
+      "30",
+      "7.5"
+     ],
+     [
+      "Only listens",
+      "30",
+      "6.0"
+     ]
+    ]
+   }
+  },
+  "experimental-design-s2": {
+   "kind": "quantitative",
+   "title": "Four ways to test a calm voice",
+   "text": "Four teams ask whether a slow, calm voice on a phone line makes callers less angry.",
+   "invented": true,
+   "table": {
+    "caption": "Four plans (invented data for practice)",
+    "cols": [
+     "Team",
+     "What they did"
+    ],
+    "rows": [
+     [
+      "K",
+      "Assigned 200 callers by coin flip to a calm voice or the usual voice, and then had them rate their anger"
+     ],
+     [
+      "L",
+      "Compared callers in the Denver office, which uses calm voices, with callers in the Boise office, which does not"
+     ],
+     [
+      "M",
+      "Asked 200 callers how calm the voice sounded and how angry they felt, and compared the answers"
+     ],
+     [
+      "N",
+      "Had 60 people hear both voices, half with the calm one first, and rate their anger after each"
+     ]
+    ]
+   }
+  },
+  "experimental-design-s3": {
+   "kind": "quantitative",
+   "title": "Plants, pay or praise?",
+   "text": "A call center wants fewer workers to quit. It assigns 240 new workers at random to three conditions for a year.",
+   "invented": true,
+   "table": {
+    "caption": "Workers who quit (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Workers",
+     "Quit within a year"
+    ],
+    "rows": [
+     [
+      "Usual treatment",
+      "80",
+      "28"
+     ],
+     [
+      "Weekly praise from a manager",
+      "80",
+      "20"
+     ],
+     [
+      "Small monthly bonus",
+      "80",
+      "18"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-experimental-design-1",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the parts of this experiment.",
+   "stimulus": "experimental-design-s1",
+   "why": {
+    "correct": "\"I change the <b>I</b>ndependent variable, and I record the <b>D</b>ependent one as <b>d</b>ata.\""
+   },
+   "specific": {
+    "frame": "The independent variable is ___. The dependent variable is ___. The control group is the one that ___.",
+    "slots": {
+     "a": {
+      "label": "Independent variable",
+      "options": [
+       "what people did while they heard the names",
+       "the number of names recalled",
+       "the speed at which the names were read"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is measured at the end, so it is the possible effect.",
+       "2": "The speed was the same for everyone, so it is not a variable here."
+      }
+     },
+     "b": {
+      "label": "Dependent variable",
+      "options": [
+       "the number of names recalled a day later",
+       "the number of people in each group",
+       "writing by hand"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All groups had 30 people.",
+       "2": "That is one version of the independent variable."
+      }
+     },
+     "c": {
+      "label": "Control group",
+      "options": [
+       "only listens",
+       "writes by hand",
+       "types"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That group gets a treatment that is being tested.",
+       "2": "Typing is a second treatment."
+      }
+     }
+    },
+    "model": "The independent variable is what people did while they heard the names. The dependent variable is the number of names recalled a day later. The control group is the one that only listens."
+   }
+  },
+  {
+   "id": "ips-experimental-design-2",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the handwriting group recall more names than the listening group?",
+   "stimulus": "experimental-design-s1",
+   "why": {
+    "correct": "(9.0 − 6.0) ÷ 6.0 = 0.50, or 50% more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      6,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the difference in names. Divide it by the 6.0 of the listening group."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        7.5,
+        9
+       ]
+      },
+      "why": "That compares handwriting with typing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-3",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were people assigned to the groups at random?",
+   "stimulus": "experimental-design-s1",
+   "options": [
+    "To make the sample represent adults in general",
+    "To make the three groups the same size",
+    "To make the groups alike, on average, at the start",
+    "To keep people from guessing what is being tested"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the groups start out alike, a later difference can be traced to the treatment.",
+    "options": [
+     "That is the job of random <i>sampling</i>, which is about who gets into the study.",
+     "Equal groups could be made without chance.",
+     "Right: good and poor memories are spread by chance over all three groups.",
+     "People can still guess, however they were assigned."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-4",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result allow the researchers to say?",
+   "stimulus": "experimental-design-s1",
+   "options": [
+    "In this study, writing names by hand improved recall",
+    "Writing by hand improves learning of most kinds, at any time",
+    "People who like to write have better memories",
+    "Writing and recall go together, but no cause can be named"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Random assignment plus equal treatment is what earns the word \"improved\".",
+    "options": [
+     "Right: the groups were formed by chance and treated alike apart from the task.",
+     "The study tested names, a day later. Other learning needs other tests.",
+     "Liking played no part. Chance decided who wrote.",
+     "That would be right for a correlational study. This was an experiment."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-5",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which team ran a quasi-experiment?",
+   "stimulus": "experimental-design-s2",
+   "options": [
+    "Team K, since it used a coin",
+    "Team L, since its groups existed already",
+    "Team M, since it asked questions",
+    "Team N, since people heard both voices"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Quasi\" means \"almost\". There are groups to compare, but chance did not form them.",
+    "options": [
+     "A coin flip is random assignment, so this is a true experiment.",
+     "Right: where people live decided the group, not chance.",
+     "No treatment was given. This is a correlational study.",
+     "Each person was in both conditions, in an order set by the team."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-6",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Denver callers were less angry. What is the main weakness of this comparison?",
+   "stimulus": "experimental-design-s2",
+   "options": [
+    "Two offices are fewer than three groups",
+    "Callers in the two cities heard different voices",
+    "Anger is a feeling, so it should not be rated",
+    "Callers in the two cities may differ in other ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without random assignment, the groups may have been different before the voice said a word.",
+    "options": [
+     "Two groups are enough for a comparison.",
+     "That is the treatment itself, not a weakness.",
+     "Ratings are a common way to measure feelings.",
+     "Right: waiting times, weather or kinds of problems may differ too."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-7",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did team N play the calm voice first for only half of the people?",
+   "stimulus": "experimental-design-s2",
+   "options": [
+    "So that half of the people served as a control group",
+    "So that the sample was random",
+    "So that being first or second would not favor one voice",
+    "So that people could choose the voice that they preferred"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is called counterbalancing. It spreads the effects of order evenly over the conditions.",
+    "options": [
+     "Each person hears both voices and is their own comparison.",
+     "The order of voices has nothing to do with how people were chosen.",
+     "Right: people may be more tired or more annoyed the second time.",
+     "The team set the order. Nobody chose."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-8",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two teams can best answer whether the voice <i>causes</i> less anger?",
+   "stimulus": "experimental-design-s2",
+   "options": [
+    "K and N",
+    "L and M",
+    "K and M",
+    "L and N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The experimenter must set the possible cause.",
+    "options": [
+     "Right: both teams decided, by plan and chance, who heard what and when.",
+     "L’s groups may differ in other ways, and M changed nothing.",
+     "K can. M only compared answers, so the direction is unknown.",
+     "N can. L’s two cities may differ in many ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-9",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the control group quit?",
+   "stimulus": "experimental-design-s3",
+   "why": {
+    "correct": "The usual treatment is the control condition: 28 ÷ 80 = 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      28,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the number of workers. Divide it by 80."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        28,
+        240
+       ]
+      },
+      "why": "Divide by the 80 workers in that group, not by all 240."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-10",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points lower was the rate with weekly praise than in the control group?",
+   "stimulus": "experimental-design-s3",
+   "why": {
+    "correct": "35% − 25% = 10 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        28,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        20,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is 8 <i>workers</i>. Turn both counts into percents of 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-11",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The manager says, \"Without the usual group we would have learned the same.\" Why is that wrong?",
+   "stimulus": "experimental-design-s3",
+   "options": [
+    "A study needs three groups to be an experiment",
+    "Then nobody would know how many quit anyway",
+    "The usual group was the largest of the three",
+    "The usual group shows that praise costs less"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A control group shows what happens without the treatment.",
+    "options": [
+     "Two conditions are enough. What matters is what is being compared.",
+     "Right: 25% sounds good or bad only next to the 35% with no change.",
+     "All three had 80 workers.",
+     "The table says nothing about cost."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-12",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an experiment have that a correlational study does not?",
+   "options": [
+    "Two variables that are measured for each person",
+    "Numbers that can be put into a graph",
+    "A large sample chosen at random",
+    "A variable that the researcher sets on purpose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changing one thing and holding the rest steady is what makes a cause visible.",
+    "options": [
+     "Correlational studies have those too.",
+     "Both kinds of study give numbers.",
+     "Some experiments use small convenience samples.",
+     "Right: the researcher changes the possible cause and watches the possible effect."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-13",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Do people eat more popcorn from a large bucket?\" Visitors are given a large or a small bucket by coin flip, and the popcorn left over is weighed. What is the dependent variable?",
+   "options": [
+    "The size of the bucket",
+    "The amount of popcorn eaten",
+    "The coin flip",
+    "The film that is shown"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say it as \"Does ___ affect ___?\" The second blank is the dependent variable.",
+    "options": [
+     "That is set by the researchers: the independent variable.",
+     "Right: it is measured, and it may depend on the bucket.",
+     "That is the way of assigning people.",
+     "It is not mentioned as something that varies."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-14",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about random assignment and random sampling are right? Select all that apply.",
+   "options": [
+    "They are two names for the same step",
+    "Random sampling helps you generalize to a population",
+    "Random assignment helps you draw conclusions about cause",
+    "An experiment with volunteers has to do without random assignment"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Sampling gets people into the study. Assignment sorts them inside it.",
+    "options": [
+     "They answer different questions: who is in the study, and who gets what.",
+     "Right: it decides who gets into the study.",
+     "Right: it decides which group each person joins.",
+     "It can. Volunteers can be put into groups by chance."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-15",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question could be tested with a true experiment? Select all that apply.",
+   "options": [
+    "Does a red or a blue button get more clicks?",
+    "Are people without siblings more independent than others?",
+    "Do people who grew up in cities sleep less?",
+    "Does being tall make people more confident?"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Ask whether the researcher could decide, by chance, who gets which level.",
+    "options": [
+     "Right: visitors can be shown one color or the other by chance.",
+     "Nobody can be assigned to have no siblings.",
+     "Childhood homes cannot be handed out by chance.",
+     "Height cannot be assigned."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-16",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two classes learn first aid. Class 1 practices on a dummy, and class 2 watches a video. Class 1 also gets twice as much time. Class 1 does better on the test. What went wrong with the design?",
+   "options": [
+    "More than one thing differed between the groups",
+    "The dependent variable was not measured for class 2",
+    "There was no difference between the two conditions",
+    "The study had an independent variable"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hold everything steady except the independent variable.",
+    "options": [
+     "Right: practice and extra time changed together, so either could be the cause.",
+     "Both classes took the test.",
+     "There were two: the method and the time.",
+     "Every experiment needs one. The trouble is a second one that nobody planned."
+    ]
+   }
+  },
+  {
+   "id": "ips-experimental-design-17",
+   "unit": "research-methods",
+   "topic": "experimental-design",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A company gives its app to 500 volunteers. After a month they are less anxious than before. There was no control group. What can the company claim?",
+   "options": [
+    "That the app reduces anxiety",
+    "That the app has no effect on anxiety",
+    "That anxiety fell while people were using the app",
+    "That the app works for volunteers but not for others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before and after with a single group leaves many other causes open.",
+    "options": [
+     "Time, attention or an easier month could have done it.",
+     "The study cannot show that either.",
+     "Right: this is what was seen, with no claim about why.",
+     "Nothing shows that it works for volunteers."
+    ]
+   }
+  }
+ ]
+}
