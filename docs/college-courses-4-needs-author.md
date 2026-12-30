@@ -76,10 +76,9 @@ Doubts for a person, one line each.
 - Sociology 15.4 and 15.6: school discipline by race, school choice, tests, lessons on race and gender. Please read the wording once; the count of choice programs (24 in 19 states, GAO, December 2026) comes from Education Week and changes fast.
 - Sociology chapters 13 to 15: facts still from general knowledge are listed in the three accuracy reports.
 - Nutrition 13.3, 13.5 and 13.8: iron poisoning, hemochromatosis, Wilson disease and the table of herbs and medicines. A clinician should read these lines once, and the Poison Control number (1-800-222-1222) should be checked before launch.
-- Nutrition 13.5: copper RDA while breastfeeding is given as 1,300 mcg from general knowledge; a page summary said 1,000. Look at the NIH table.
 - Nutrition 13.7: US and European panels disagree on whether chromium is essential. The page gives both, without a verdict. Please read the wording once.
 - Nutrition 14.5 and 14.6: heat illness and low energy availability (written without intake numbers; 988 is named). A sports doctor should read both once.
-- Nutrition chapters 13 and 14: facts written from memory are listed in `college-courses-4-reviews/nutrition-trace-minerals-self.md` and `nutrition-sports-nutrition-self.md`.
+- Nutrition chapters 13 and 14: facts written from memory are listed in `college-courses-4-reviews/nutrition-trace-minerals-accuracy.md` and `nutrition-sports-nutrition-accuracy.md`.
 - Introductory Psychology 14.10 and 14.11 (eating disorders, suicide): written without numbers, methods or cases about them. A clinician should read both before launch, and 988 and 911 should be checked on that day.
 - Introductory Psychology 14.9: MMR vaccine and autism (Danish study of 2019), with one line on the changed public statements of 2025. Check the wording on the day of launch.
 - Introductory Psychology 14.1, 14.7 and 14.9: Rosenhan's study, dissociative identity disorder and neurodiversity are told as disputes, no side taken. Please read the wording once.
