@@ -51,3 +51,6 @@ Doubts for a person, one line each.
 - Nutrition chapters 9 and 10: facts written from memory are listed in `college-courses-4-reviews/nutrition-water-electrolytes-self.md` and `nutrition-vitamins-overview-self.md`.
 - Nutrition 9.6: the debate on very low sodium intakes is told in one paragraph, without a verdict. Please read the wording once.
 - Nutrition 10.4, 10.5 and 10.7: folic acid before pregnancy, B12 treatment, warfarin and the vitamin K shot. A clinician should read these lines once.
+- Introductory Psychology chapters 10 and 11: facts written from memory are listed in `college-courses-4-reviews/intropsychology-motivation-emotion-self.md` and `intropsychology-stress-health-self.md`.
+- Introductory Psychology 10.2 and 10.3: hunger is told without amounts, weights or diets, and sexual motivation covers consent, infections and dysfunction in short. Please read the wording of both once.
+- Introductory Psychology 11.4 and 11.5: the smoking share for 2025 is an early release, and the World Happiness Report comes out every March. Check both before launch, and 988 in 11.3.
