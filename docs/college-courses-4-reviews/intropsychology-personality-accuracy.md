@@ -20,7 +20,7 @@ The written problem was solved again (16%). All 6 figures were looked at: no cha
 - What the author lists as read (Vukasović and Bratko 2015, the review of 65 Rorschach scores) was not opened again.
 
 ## Generality and overlap
-- Overlap run on both chapters: only field names and stock question openings in what was printed (the longest 30 runs of chapter 11, the first 21 of chapter 12).
+- Overlap run on both chapters: field names and stock phrases, plus two lines on the id and the ego (notes and glossary of 12.1) that nearly matched Developmental Psychology. Both were rewritten.
 
 ## Not done
 - No web search for lookalikes. Most worth one: the card sort before and after counseling (12.2; a classic design, invented numbers).

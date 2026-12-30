@@ -1,6 +1,6 @@
 # Introductory Psychology chapter 11, stress, health and work: second reader (2026-12-30)
 
-All 119 questions were solved before looking at the keys. **No wrong keys.** All 13 calculated answers were worked out again in plain Python, and no planned mistake equals its key.
+All 119 questions were solved before looking at the keys. **No wrong keys.** All 15 calculated answers were worked out again in plain Python, and no planned mistake equals its key.
 Both written problems were solved again (67%; 38%, gaps 0.4 and 2.8). All 7 figures were looked at: no change. Content check, map check, `checkFrq` and the term scan (also on explanations, lessons, glossary): clean.
 
 ## Changed
