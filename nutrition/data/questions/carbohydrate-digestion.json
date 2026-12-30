@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "carbohydrate-digestion-s1": {
+   "kind": "quantitative",
+   "title": "One mouthful of rice",
+   "text": "A volunteer eats rice with 50 g of starch. A thin tube takes samples along the way.",
+   "invented": true,
+   "table": {
+    "caption": "What happened to 50 g of starch (invented data for practice)",
+    "cols": [
+     "Place",
+     "Starch left uncut (g)",
+     "Short pieces and maltose (g)",
+     "Glucose taken up so far (g)"
+    ],
+    "rows": [
+     [
+      "Leaving the mouth",
+      "47",
+      "3",
+      "0"
+     ],
+     [
+      "Leaving the stomach",
+      "41",
+      "9",
+      "0"
+     ],
+     [
+      "End of the duodenum",
+      "9",
+      "24",
+      "17"
+     ],
+     [
+      "End of the small intestine",
+      "2",
+      "0",
+      "48"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-digestion-s2": {
+   "kind": "quantitative",
+   "title": "Which enzyme is missing?",
+   "text": "Three adults drink a test drink on separate days. The staff watch for a rise in blood glucose.",
+   "invented": true,
+   "table": {
+    "caption": "Results of four test drinks (invented data for practice)",
+    "cols": [
+     "Drink",
+     "Person A",
+     "Person B",
+     "Person C"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "rises",
+      "rises",
+      "rises"
+     ],
+     [
+      "Sucrose",
+      "rises",
+      "no rise, cramps",
+      "rises"
+     ],
+     [
+      "Lactose",
+      "rises",
+      "rises",
+      "no rise, cramps"
+     ],
+     [
+      "Starch",
+      "rises",
+      "small rise, cramps",
+      "rises"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-digestion-s3": {
+   "kind": "quantitative",
+   "title": "Water follows salt and sugar",
+   "text": "In a lab, a loop of small intestine is filled with 100 mL of fluid. After an hour the fluid left is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of water by a loop of intestine (invented data for practice)",
+    "cols": [
+     "Fluid",
+     "Left after one hour (mL)"
+    ],
+    "rows": [
+     [
+      "Plain water",
+      "92"
+     ],
+     [
+      "Water with sodium",
+      "88"
+     ],
+     [
+      "Water with glucose",
+      "90"
+     ],
+     [
+      "Water with sodium and glucose",
+      "64"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-carbohydrate-digestion-1",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where are double sugars split into single ones?",
+   "options": [
+    "In the mouth, by the amylase of the saliva",
+    "In the stomach, by acid",
+    "In the liver, by bile",
+    "On the lining of the small intestine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The last cut happens right next to the carrier that takes the sugar in.",
+    "options": [
+     "Saliva starts on starch. It does not split double sugars.",
+     "Acid does very little to them in the time available.",
+     "Bile works on fat and is not an enzyme.",
+     "Right: lactase, sucrase and maltase sit on the brush border."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-2",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the starch was digested and taken up as glucose by the end of the small intestine?",
+   "stimulus": "carbohydrate-digestion-s1",
+   "why": {
+    "correct": "$\\frac{48}{50} \\times 100 = 96\\%$. The other 2 g go on to the colon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      48,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        50
+       ]
+      },
+      "why": "That is the share left uncut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-3",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Amylase stops working in strong acid. Why did starch still fall in the stomach?",
+   "stimulus": "carbohydrate-digestion-s1",
+   "options": [
+    "Stomach acid is the main enzyme for starch",
+    "Saliva kept working inside the food",
+    "Pepsin cuts starch as well as protein",
+    "The stomach lining took up some of the starch whole"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The change is small. Most starch is cut after the pancreas adds its amylase.",
+    "options": [
+     "Acid is not an enzyme.",
+     "Right: a lump of food takes a while to mix with acid.",
+     "Pepsin fits protein.",
+     "Starch is far too large to be taken up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-4",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step does the pancreas explain?",
+   "stimulus": "carbohydrate-digestion-s1",
+   "options": [
+    "The large fall in the duodenum",
+    "The first 3 g cut in the mouth",
+    "The glucose taken up at the lining",
+    "The 2 g left at the very end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pancreatic juice enters in the first part of the small intestine.",
+    "options": [
+     "Right: its amylase cuts most of the starch there.",
+     "That is the work of saliva.",
+     "Carriers of the lining cells do that.",
+     "That part escaped digestion."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-5",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will most likely happen to the last 2 g?",
+   "stimulus": "carbohydrate-digestion-s1",
+   "options": [
+    "They are stored in the colon for the next day",
+    "Colon cells cut them with lactase",
+    "Bacteria ferment them",
+    "They turn into protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A little starch reaches the colon after most meals.",
+    "options": [
+     "The colon has no store for starch.",
+     "Lactase cuts lactose and sits in the small intestine.",
+     "Right: they get the starch that the enzymes missed.",
+     "Starch has no nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-6",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme does person C lack?",
+   "stimulus": "carbohydrate-digestion-s2",
+   "options": [
+    "Amylase",
+    "Lactase",
+    "Sucrase",
+    "Maltase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If glucose itself works, uptake is fine. Then look for the cut that fails.",
+    "options": [
+     "Starch gives a normal rise.",
+     "Right: lactose is the one drink that fails.",
+     "Sucrose gives a normal rise.",
+     "Starch digestion ends with maltase, and it works."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-7",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person B has trouble with sucrose and with starch. Which explanation fits both?",
+   "stimulus": "carbohydrate-digestion-s2",
+   "options": [
+    "The pancreas makes no juice",
+    "Glucose is unable to enter the lining cells",
+    "Lactase is missing",
+    "One enzyme cuts both at the lining"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A rare inherited lack of this double enzyme causes exactly this pattern.",
+    "options": [
+     "Then sucrose would still be split at the lining.",
+     "The glucose drink gave a normal rise.",
+     "Lactose gave a normal rise.",
+     "Right: sucrase is one half of a larger enzyme that also cuts short starch pieces."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-8",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the staff include the glucose drink?",
+   "stimulus": "carbohydrate-digestion-s2",
+   "options": [
+    "To give each person some energy first",
+    "To wash the other sugars out of the gut",
+    "To check that uptake itself works",
+    "To find out who likes sweet drinks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good test changes one step at a time.",
+    "options": [
+     "A small drink was not needed for that.",
+     "The tests were on separate days.",
+     "Right: glucose needs no cutting, so it tests the last step alone.",
+     "Taste was not the question."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-9",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more water was taken up with both than with sodium alone?",
+   "stimulus": "carbohydrate-digestion-s3",
+   "why": {
+    "correct": "Both: $100 - 64 = 36$ mL. Sodium alone: $100 - 88 = 12$ mL. $\\frac{36}{12} = 3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        64
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        88
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        88,
+        64
+       ]
+      },
+      "why": "You compared what was left. Subtract from 100 mL to find what was taken up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-10",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the last row?",
+   "stimulus": "carbohydrate-digestion-s3",
+   "options": [
+    "They enter together, and water follows",
+    "Glucose turns into water inside the cell",
+    "Sodium splits glucose into smaller pieces",
+    "The two make the fluid thicker, so less leaks out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This finding is behind the drink that saves lives in cholera.",
+    "options": [
+     "Right: the carrier needs both, and water moves after them.",
+     "A little water forms when fuel is used, far less than this.",
+     "Glucose enters whole.",
+     "The fluid is thin, and more was taken up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-11",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the drink for severe diarrhea contain glucose as well as salt?",
+   "stimulus": "carbohydrate-digestion-s3",
+   "options": [
+    "To hide the taste of the salt",
+    "To carry sodium and water into the body",
+    "To feed the bacteria that cause the illness",
+    "To replace the energy of missed meals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The amounts are set with care. Too much sugar would pull water into the gut and make things worse.",
+    "options": [
+     "The taste improves, but that is not the reason.",
+     "Right: sodium gets in much better with glucose.",
+     "That would not help the patient.",
+     "The amount of energy is small."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-12",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the starch.",
+   "why": {
+    "correct": "Long chain, short piece, single unit."
+   },
+   "specific": {
+    "frame": "Starch is cut by ___ from the saliva and the pancreas. The short pieces are cut by ___ on the lining cells. What enters the blood is ___.",
+    "slots": {
+     "a": {
+      "label": "First enzyme",
+      "options": [
+       "amylase",
+       "pepsin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pepsin cuts protein in the stomach."
+      }
+     },
+     "b": {
+      "label": "Last enzyme",
+      "options": [
+       "maltase",
+       "lactase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lactase fits lactose, not pieces of starch."
+      }
+     },
+     "c": {
+      "label": "Product",
+      "options": [
+       "glucose",
+       "maltose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Maltose is still a double sugar and has to be cut."
+      }
+     }
+    },
+    "model": "Starch is cut by amylase from the saliva and the pancreas. The short pieces are cut by maltase on the lining cells. What enters the blood is glucose."
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-13",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dessert has 24 g of sucrose and 12 g of lactose. After digestion, how many grams of glucose are there? Take half of each sugar as glucose.",
+   "why": {
+    "correct": "Sucrose gives 12 g and lactose gives 6 g: $12 + 6 = 18$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        12,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        24,
+        12
+       ]
+      },
+      "why": "That is all the sugar. Only half of each double sugar is glucose."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        2
+       ]
+      },
+      "why": "You left out the glucose from the lactose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-14",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lining takes up glucose at up to 60 g an hour in this example. A drink brings 45 g. What is the shortest time, in minutes, for all of it to be taken up?",
+   "why": {
+    "correct": "$\\frac{45}{60} = 0.75$ hours, which is 45 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        45,
+        60
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        60
+       ]
+      },
+      "why": "That is in hours. Multiply by 60 for minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-15",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens first to fructose and galactose after they enter the blood?",
+   "options": [
+    "They go to the brain as its main fuel",
+    "They leave in the urine",
+    "The liver takes most of them up",
+    "They link up again into sucrose and lactose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So the sugar that circulates in blood after a meal is nearly all glucose.",
+    "options": [
+     "The brain runs mainly on glucose.",
+     "Very little does.",
+     "Right: they arrive by the portal vein, and the liver changes them into glucose and other molecules.",
+     "The body does not make sucrose, and lactose is made in the milk glands."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-16",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A medicine blocks maltase and sucrase for a few hours. What do you expect after a meal of rice and juice? Select all that apply.",
+   "options": [
+    "A higher peak of blood glucose",
+    "More gas from the colon",
+    "Undigested fat in the stool",
+    "Less glucose from a glucose tablet"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Drugs of this kind exist for type 2 diabetes. Gas is their most common side effect.",
+    "options": [
+     "Not right: the sugar is set free more slowly, so the peak is lower.",
+     "Right: sugar that is not cut in time reaches the bacteria.",
+     "Not right: these enzymes do not work on fat.",
+     "Not right: glucose needs no cut before uptake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-digestion-17",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-digestion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps need no enzyme? Select all that apply.",
+   "options": [
+    "Uptake of glucose at the lining",
+    "Turning starch into maltose",
+    "Turning sucrose into single sugars",
+    "Travel of glucose in the portal vein"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Cutting needs enzymes. Moving needs carriers and blood.",
+    "options": [
+     "Right: a carrier does this, and nothing is cut.",
+     "Not right: that takes amylase.",
+     "Not right: that takes sucrase.",
+     "Right: it dissolves in plasma and flows along."
+    ]
+   }
+  }
+ ]
+}

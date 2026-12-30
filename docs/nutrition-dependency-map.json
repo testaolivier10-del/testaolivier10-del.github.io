@@ -658,7 +658,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "digesting carbohydrates explained"
   },
@@ -4349,6 +4353,72 @@
    "taughtIn": "fiber",
    "dependsOn": [
     "ingredient-list"
+   ]
+  },
+  {
+   "id": "disaccharidase",
+   "term": "disaccharidase",
+   "aliases": [
+    "disaccharidases"
+   ],
+   "taughtIn": "carbohydrate-digestion",
+   "dependsOn": [
+    "disaccharide",
+    "enterocyte",
+    "enzyme"
+   ]
+  },
+  {
+   "id": "lactase",
+   "term": "lactase",
+   "aliases": [],
+   "taughtIn": "carbohydrate-digestion",
+   "dependsOn": [
+    "disaccharidase",
+    "lactose"
+   ]
+  },
+  {
+   "id": "sucrase",
+   "term": "sucrase",
+   "aliases": [],
+   "taughtIn": "carbohydrate-digestion",
+   "dependsOn": [
+    "disaccharidase",
+    "sucrose"
+   ]
+  },
+  {
+   "id": "maltase",
+   "term": "maltase",
+   "aliases": [],
+   "taughtIn": "carbohydrate-digestion",
+   "dependsOn": [
+    "disaccharidase",
+    "maltose"
+   ]
+  },
+  {
+   "id": "sodium-glucose-cotransport",
+   "term": "sodium-glucose cotransport",
+   "aliases": [
+    "SGLT1"
+   ],
+   "taughtIn": "carbohydrate-digestion",
+   "dependsOn": [
+    "active-transport",
+    "glucose"
+   ]
+  },
+  {
+   "id": "oral-rehydration-solution",
+   "term": "oral rehydration solution",
+   "aliases": [
+    "oral rehydration solutions"
+   ],
+   "taughtIn": "carbohydrate-digestion",
+   "dependsOn": [
+    "sodium-glucose-cotransport"
    ]
   }
  ],
